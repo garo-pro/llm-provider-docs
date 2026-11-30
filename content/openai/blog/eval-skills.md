@@ -297,6 +297,67 @@ console.log({
 });
 ```
 
+```python
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+
+
+def run_codex(prompt, trace_path, project_dir):
+    result = subprocess.run(
+        ["codex", "exec", "--json", "--sandbox", "workspace-write", prompt],
+        cwd=project_dir,
+        capture_output=True,
+        text=True,
+        timeout=300,
+    )
+    trace_path.parent.mkdir(parents=True, exist_ok=True)
+    trace_path.write_text(result.stdout)
+    result.check_returncode()
+    return result
+
+
+def parse_jsonl(text):
+    return [json.loads(line) for line in text.splitlines() if line.strip()]
+
+
+def ran_npm_install(events):
+    return any(
+        event.get("type") == "item.completed"
+        and (item := event.get("item", {})).get("type") == "command_execution"
+        and item.get("status") == "completed"
+        and item.get("exit_code") == 0
+        and "npm install" in item.get("command", "")
+        for event in events
+    )
+
+
+def evaluate(project_dir):
+    trace_path = project_dir / "evals/artifacts/test-01.jsonl"
+    prompt = "Create a demo app named demo-app using the $setup-demo-app skill"
+    run_codex(prompt, trace_path, project_dir)
+    events = parse_jsonl(trace_path.read_text())
+    summary = {
+        "ranNpmInstall": ran_npm_install(events),
+        "hasPackageJson": (project_dir / "demo-app/package.json").is_file(),
+    }
+    print(json.dumps(summary))
+
+
+with tempfile.TemporaryDirectory(prefix="codex-skill-eval-") as directory:
+    project_dir = Path(directory)
+    skill_directory = project_dir / ".agents/skills/setup-demo-app"
+    skill_directory.mkdir(parents=True)
+    (skill_directory / "SKILL.md").write_text(
+        "---\nname: setup-demo-app\ndescription: Create a minimal demo application with npm.\n---\n"
+        "Create the requested app directory, write a package.json with a start script and "
+        "an index.js that prints Hello, and run npm install inside the app directory.\n"
+    )
+    subprocess.run(["git", "init", "--quiet", directory], check=True)
+    evaluate(project_dir)
+```
+
 ```go
 package main
 

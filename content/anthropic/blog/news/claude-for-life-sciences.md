@@ -36,7 +36,7 @@ Last week, we released [Agent Skills:](https://www.anthropic.com/news/skills) fo
 
 We’re developing a number of scientific skills for Claude, beginning with **`single-cell-rna-qc`** This skill performs quality control and filtering on single-cell RNA sequencing data, using [scverse](https://scverse.org/) best practices:
 
-![Claude performs quality control on single-cell RNA-seq data](https://assets.claude.com/02c1ece69f3db838351ce32154803ab2da4a3c6e.png?w=3840&q=75&fm=webp&fit=max)
+![Claude performs quality control on single-cell RNA-seq data](https://assets.claude.com/02c1ece69f3db838351ce32154803ab2da4a3c6e.png?w=2560&q=70&fm=webp&fit=max)
 
 *Claude performs quality control on single-cell RNA-seq data.*
 
@@ -48,7 +48,7 @@ Claude can be used for life sciences tasks like the following:
 
 - **Research, like literature reviews and developing hypotheses:** Claude can cite and summarize biomedical literature and generate testable ideas based on what it finds.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FkSl2mxseXkM%2Fmaxresdefault.jpg&w=3840&q=75)
+![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FkSl2mxseXkM%2Fmaxresdefault.jpg&w=2560&q=75)
 
 - **Generating protocols** : With the Benchling connector, Claude can draft study protocols, standard operating procedures and consent documents.
 - **Bioinformatics and data analysis** : Process and analyze genomic data with Claude Code. Claude can present its results in[slides, docs](https://www.anthropic.com/news/create-files) , or code notebook format.
@@ -72,7 +72,7 @@ Our partnerships with these labs helps us identify new applications for Claude, 
 
 Jonah Cool and Eric Kauderer-Abrams, who lead partnerships and R&D for Life Sciences at Anthropic, respectively, discuss this and other recent work below.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FsHImlfVM9r4%2Fmaxresdefault.jpg&w=3840&q=75)
+![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FsHImlfVM9r4%2Fmaxresdefault.jpg&w=2560&q=75)
 
 ## Getting started
 

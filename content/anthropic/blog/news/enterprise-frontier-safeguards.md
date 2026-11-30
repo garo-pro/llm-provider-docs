@@ -9,7 +9,7 @@ We developed EFS in close collaboration with more than 100 customers in industri
 
 EFS will be supported on Claude Code, Claude Enterprise, the Claude Platform, Amazon Bedrock, Claude Platform on AWS, Google’s Agent Platform, and Microsoft Foundry.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FFoteuzPpx7E%2Fmaxresdefault.jpg&w=3840&q=75)
+![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FFoteuzPpx7E%2Fmaxresdefault.jpg&w=2560&q=75)
 
 ## Solving the dilemma of frontier security
 
@@ -57,7 +57,7 @@ Customer-owned storage, Customer-Managed Encryption Keys, and fully automated re
 
 Anthropic doesn’t charge for Enterprise Frontier Safeguards. If customers elect to store their data in their cloud account, their cloud provider bills them for that storage, as well as reads, writes, and data egress fees, the same way it bills any other resource.
 
-![](https://assets.claude.com/021fdfc765d03eaac26f5d2aa9cb06111b7a9297.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/021fdfc765d03eaac26f5d2aa9cb06111b7a9297.png?w=2560&q=70&fm=webp&fit=max)
 
 ## Getting started
 

@@ -39,13 +39,13 @@ The modular bootstrap result came from several agents. The one that was assigned
 
 To understand the first problem, we need to start with something much more familiar: a walk through New York City.
 
-![Street map of Midtown Manhattan showing two routes from Penn Station (A) to the High Line (B). Path 1, in red, goes west and then south; Path 2, in blue, goes south and then west.](https://assets.claude.com/2119f27c7247c0d4f5a23749c13014bff2a6ceae.png?w=3840&q=75&fm=webp&fit=max)
+![Street map of Midtown Manhattan showing two routes from Penn Station (A) to the High Line (B). Path 1, in red, goes west and then south; Path 2, in blue, goes south and then west.](https://assets.claude.com/2119f27c7247c0d4f5a23749c13014bff2a6ceae.png?w=2560&q=70&fm=webp&fit=max)
 
 Imagine that you’re heading from Penn Station to the High Line entrance on West 30th Street and 10th Avenue, and there are two equally good routes. You could walk west along West 33rd Street and turn south, or head south first and then walk west along West 30th Street. Either way, you have to pick one. In the quantum world, though, that’s not true: a particle can take both routes simultaneously.
 
 This is most clearly demonstrated in the famous double-slit experiment. In this test, you fire particles, one at a time, at a barrier cut with two narrow slits, and record where, on a screen behind it, each one lands. Each particle lands at a particular point on the screen, as a particle should. But as you fire more of them, they build up a pattern of stripes that would only be possible if each one had passed through both slits, like a wave.
 
-![Diagram of the double-slit experiment. Two paths lead from an electron source (A) through two slits in a barrier to the same point (B) on a screen. Beside the screen, individual electron hits build up into a pattern of bright and dark stripes.](https://assets.claude.com/1993547fd83090335eb0e476fdf049fb340a9422.png?w=3840&q=75&fm=webp&fit=max)
+![Diagram of the double-slit experiment. Two paths lead from an electron source (A) through two slits in a barrier to the same point (B) on a screen. Beside the screen, individual electron hits build up into a pattern of bright and dark stripes.](https://assets.claude.com/1993547fd83090335eb0e476fdf049fb340a9422.png?w=2560&q=70&fm=webp&fit=max)
 
 To predict what a quantum particle will do more generally, physicists have to add up every path it could possibly take, known as its *possible histories*. Not every history counts equally; some contribute far more to the sum than others. It’s an extravagant and mysterious way to describe how a single particle behaves, but it’s also one of the most successful ideas in physics.
 
@@ -57,7 +57,7 @@ Our universe isn’t like that. The difference comes down to a quantity called t
 
 At any given temperature, two histories matter far more than all the others. Here, a “history” means an entire version of the universe: a particular shape of spacetime, along with everything in it. In one, the bowl is filled with an ordinary gas of particles—including gravitons, the particles believed to carry gravity. In the other, it contains a black hole. Whichever contributes more to the sum is, in effect, what we would observe—it “wins.” At low temperatures, the gas history wins, and the universe is full of gas; at high temperatures, the black-hole history wins, and the universe contains a black hole. At one particular temperature—which physicists now call the Hawking-Page temperature—the universe switches abruptly from one to the other. This is the phase transition.
 
-![A bar running from cold to hot. The cold side is blue and labeled “the graviton gas wins”; the hot side is red and labeled “the black hole wins.” A line marks the Hawking-Page temperature, where one switches to the other.](https://assets.claude.com/d913081b89811f38ba99ed3b443810f802c4895c.png?w=3840&q=75&fm=webp&fit=max)
+![A bar running from cold to hot. The cold side is blue and labeled “the graviton gas wins”; the hot side is red and labeled “the black hole wins.” A line marks the Hawking-Page temperature, where one switches to the other.](https://assets.claude.com/d913081b89811f38ba99ed3b443810f802c4895c.png?w=2560&q=70&fm=webp&fit=max)
 
 It’s a rare case where we can see two very different shapes of spacetime competing in the sum over histories, and can say which one wins.
 
@@ -103,11 +103,11 @@ Here’s how the modular bootstrap works. 3D gravity in anti-de Sitter spacetime
 
 To understand how that search works, we need to go back to the sum over spacetime histories. In 3D gravity, that means adding up different 3D shapes of spacetime. They can be simple, like a ball, or more complicated, like the donut and two-holed donut in the figure below. The spacetime is the inside of the shape—the dough inside the donut. Its surface, like the rim of the bowl in the earlier section, is where the quantum theory is “written,” in one fewer dimension.
 
-![Three shapes labeled “Spacetimes with holes”: a ball with no holes, a donut (or torus) with one hole, and a two-holed donut.](https://assets.claude.com/0aaa39ce8e656316eb9cc8febaedbbe561a83e4f.png?w=3840&q=75&fm=webp&fit=max)
+![Three shapes labeled “Spacetimes with holes”: a ball with no holes, a donut (or torus) with one hole, and a two-holed donut.](https://assets.claude.com/0aaa39ce8e656316eb9cc8febaedbbe561a83e4f.png?w=2560&q=70&fm=webp&fit=max)
 
 The modular bootstrap starts with a spacetime shaped like an ordinary, one-holed donut, or *torus*. There are two different ways to interpret this shape, depending on which direction we call “time” and which we call “space.” In the first, the long direction around the hole is time and the other, shorter loop, around the tube, is space. In the second, they’re swapped: the long loop is space and the shorter loop is time.
 
-![Two donut shapes with an arrow between them labeled “swap space and time.” On the left, time runs the long way around the hole and space is the short loop around the tube. On the right, space runs around the hole and time is the short loop.](https://assets.claude.com/9af4b5104bd6e996b926897d822e83232e5644ff.png?w=3840&q=75&fm=webp&fit=max)
+![Two donut shapes with an arrow between them labeled “swap space and time.” On the left, time runs the long way around the hole and space is the short loop around the tube. On the right, space runs around the hole and time is the short loop.](https://assets.claude.com/9af4b5104bd6e996b926897d822e83232e5644ff.png?w=2560&q=70&fm=webp&fit=max)
 
 In calculations like these, the length of the time loop sets the temperature: the shorter the loop, the hotter the universe. So swapping the two loops trades a cold universe for a hot one. The two interpretations correspond to the two competing histories that Hawking and Page studied. In 3D gravity there are no gravitons, but there is a transition similar to the one that Claude analyzed in N=4 super Yang-Mills theory.
 

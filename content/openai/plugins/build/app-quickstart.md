@@ -366,7 +366,13 @@ For Ruby 3.3, install the `mcp` (1.10.0), `rackup` (2.3.1), and `webrick` (1.9.2
 
 
 
-If you're using Python, refer to our [examples repository on GitHub](https://github.com/openai/openai-apps-sdk-examples) to see an example MCP server with the Python SDK.
+
+
+
+For Python 3.11 or later, install `mcp==1.30.0` and `uvicorn`. Save the Python example as `server.py`, keep `public/todo-widget.html` in the same project directory, and run `python server.py`. The server listens at `http://localhost:8787/mcp`.
+
+
+
 
 
 

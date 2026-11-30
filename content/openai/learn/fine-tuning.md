@@ -6,6 +6,7 @@
 
 - [Building with Open Models](https://www.youtube.com/watch?v=1HL2YHRj270): Talk covering how developers customize and deploy OpenAI’s open models.
 - [DevDay — distillation breakout](https://www.youtube.com/watch?v=CqWpJFK-hOo): DevDay session on model distillation techniques.
+- [Graders](https://platform.openai.com/docs/guides/graders): Guide to using graders for fine-tuning.
 - [Model distillation overview](https://platform.openai.com/docs/guides/distillation#page-top): Overview of distillation techniques for creating efficient models.
 - [Supervised fine-tuning overview](https://platform.openai.com/docs/guides/supervised-fine-tuning): Guide to supervised fine-tuning for customizing model behavior.
 - [Vision fine-tuning overview](https://platform.openai.com/docs/guides/vision-fine-tuning): Guide to fine-tuning models on vision tasks.

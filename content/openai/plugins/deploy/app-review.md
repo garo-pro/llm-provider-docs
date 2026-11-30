@@ -73,27 +73,7 @@ roles in the [OpenAI Platform Dashboard](https://platform.openai.com/settings/or
 - You are not using a local or testing endpoint
 - If the server returns UI, you defined a [content security policy (CSP)](https://developers.openai.com/plugins/build/chatgpt-ui#content-security-policy-csp) that allows the exact domains the component fetches from.
 
-### Template MCP server URLs
-
-Most plugins should submit a universal MCP server URL: a single hosted MCP endpoint that works for all users and organizations. Choose **Template** only if the plugin uses workspace-specific MCP server URLs, such as when each customer has a separate tenant, workspace, or managed MCP endpoint. We only support template-based URLs for trusted developers with whom we have an established relationship.
-
-Template submissions require two URL values:
-
-- **Example MCP Server URL:** A concrete, working MCP endpoint for review and automated checks.
-- **Template MCP Server URL:** The URL pattern that describes which part of the MCP endpoint changes across customer workspaces.
-
-The example MCP server URL must be a real endpoint that OpenAI can connect to during submission review. Don't enter a placeholder URL in the **Example MCP Server URL** field.
-
-Use placeholders in the **Template MCP Server URL** for the parts that a workspace admin will configure later. Placeholders must use `{name}` syntax, start with a letter, and contain only letters, numbers, or underscores. Each placeholder name must be unique.
-
-Make sure the concrete **Example MCP Server URL** matches the template pattern after replacing each placeholder with a real value.
-
-For example:
-
-```text
-Example MCP Server URL: https://acme.example.com/mcp
-Template MCP Server URL: https://{workspace}.example.com/mcp
-```
+For plugin templates, see [Package plugin templates](https://developers.openai.com/plugins/build/plugins#package-plugin-templates).
 
 ## Submit for review
 

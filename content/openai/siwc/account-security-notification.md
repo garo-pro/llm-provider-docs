@@ -102,7 +102,7 @@ on every server that accepts sessions.
 <details>
   <summary>Example: Validate a Logout Token</summary>
 
-Both examples allow five seconds of clock tolerance. Set `CLIENT_ID` to your registered app’s client ID.
+The examples allow five seconds of clock tolerance. Set the client ID to your registered app’s client ID.
 
 
 
@@ -276,6 +276,160 @@ def verify_logout_token(logout_token):
 
     return claims
 ```
+
+```go
+import (
+	"context"
+	"crypto/rsa"
+	"encoding/base64"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"math"
+	"math/big"
+	"net/http"
+	"os"
+	"strings"
+	"time"
+
+	"github.com/golang-jwt/jwt/v5"
+)
+
+const issuer = "https://auth.openai.com"
+const clientID = "oaiapp_example"
+const jwksURL = "https://auth.openai.com/.well-known/jwks.json"
+const logoutEvent = "http://schemas.openid.net/event/backchannel-logout"
+const clockTolerance = 5.0
+
+var errSigningKeys = errors.New("signing keys unavailable")
+
+var httpClient = &http.Client{
+	Timeout:       5 * time.Second,
+	CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+}
+
+// Resolve keys only from the configured issuer, never a URL supplied by a token.
+func signingKey(ctx context.Context, token *jwt.Token) (any, error) {
+	kid, ok := token.Header["kid"].(string)
+	if token.Method != jwt.SigningMethodRS256 || !ok || strings.TrimSpace(kid) == "" {
+		return nil, errors.New("invalid Logout Token signing header")
+	}
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, jwksURL, nil)
+	if err != nil {
+		return nil, err
+	}
+	response, err := httpClient.Do(request)
+	if err != nil {
+		return nil, fmt.Errorf("%w: %v", errSigningKeys, err)
+	}
+	defer response.Body.Close()
+	if response.StatusCode != http.StatusOK {
+		return nil, errSigningKeys
+	}
+	var keys struct {
+		Keys []struct{ Kid, Kty, Alg, Use, N, E string }
+	}
+	data, err := io.ReadAll(io.LimitReader(response.Body, 1<<20))
+	if err != nil {
+		return nil, fmt.Errorf("%w: %v", errSigningKeys, err)
+	}
+	if err := json.Unmarshal(data, &keys); err != nil {
+		return nil, errSigningKeys
+	}
+	var selected *rsa.PublicKey
+	for _, key := range keys.Keys {
+		if key.Kid != kid {
+			continue
+		}
+		if selected != nil || key.Kty != "RSA" || (key.Alg != "" && key.Alg != "RS256") || (key.Use != "" && key.Use != "sig") {
+			return nil, errors.New("invalid signing key")
+		}
+		n, err := base64.RawURLEncoding.DecodeString(key.N)
+		if err != nil {
+			return nil, errors.New("invalid RSA modulus")
+		}
+		e, err := base64.RawURLEncoding.DecodeString(key.E)
+		if err != nil || len(e) == 0 || len(e) > 4 {
+			return nil, errors.New("invalid RSA exponent")
+		}
+		exponent := new(big.Int).SetBytes(e).Int64()
+		modulus := new(big.Int).SetBytes(n)
+		if modulus.BitLen() < 2048 || exponent < 3 || exponent > 2147483647 || exponent%2 == 0 {
+			return nil, errors.New("invalid RSA key")
+		}
+		selected = &rsa.PublicKey{N: modulus, E: int(exponent)}
+	}
+	if selected == nil {
+		return nil, errSigningKeys
+	}
+	return selected, nil
+}
+
+func numericDate(value any) (float64, bool) {
+	number, ok := value.(json.Number)
+	if !ok {
+		return 0, false
+	}
+	result, err := number.Float64()
+	return result, err == nil && !math.IsNaN(result) && !math.IsInf(result, 0)
+}
+
+func nonemptyString(value any) bool {
+	text, ok := value.(string)
+	return ok && strings.TrimSpace(text) != ""
+}
+
+func verifyLogoutToken(ctx context.Context, rawToken string) (jwt.MapClaims, error) {
+	claims := jwt.MapClaims{}
+	_, err := jwt.ParseWithClaims(rawToken, claims, func(token *jwt.Token) (any, error) {
+		if token.Header["typ"] != "logout+jwt" {
+			return nil, errors.New("invalid Logout Token type")
+		}
+		return signingKey(ctx, token)
+	}, jwt.WithValidMethods([]string{"RS256"}), jwt.WithIssuer(issuer), jwt.WithAudience(clientID), jwt.WithExpirationRequired(), jwt.WithJSONNumber(), jwt.WithLeeway(5*time.Second))
+	if err != nil {
+		if errors.Is(err, errSigningKeys) {
+			return nil, errSigningKeys
+		}
+		return nil, errors.New("invalid Logout Token")
+	}
+	issuedAt, validIssued := numericDate(claims["iat"])
+	expiresAt, validExpires := numericDate(claims["exp"])
+	now := float64(time.Now().Unix())
+	notBefore := now
+	validNotBefore := true
+	if value, present := claims["nbf"]; present {
+		notBefore, validNotBefore = numericDate(value)
+	}
+	events, validEvents := claims["events"].(map[string]any)
+	event, validEvent := events[logoutEvent].(map[string]any)
+	subject, hasSubject := claims["sub"]
+	session, hasSession := claims["sid"]
+	_, hasNonce := claims["nonce"]
+	if !validIssued || !validExpires || issuedAt < now-120-clockTolerance || issuedAt > now+clockTolerance ||
+		expiresAt <= issuedAt || expiresAt > issuedAt+120 || expiresAt <= now-clockTolerance ||
+		!validNotBefore || notBefore > now+clockTolerance || !nonemptyString(claims["jti"]) ||
+		!validEvents || !validEvent || len(event) != 0 || hasNonce || (!hasSubject && !hasSession) ||
+		(hasSubject && !nonemptyString(subject)) || (hasSession && !nonemptyString(session)) {
+		return nil, errors.New("invalid Logout Token claims")
+	}
+	// The receiver must atomically reject repeated jti values until exp plus clock
+	// tolerance and invalidate matching application sessions using the verified sub/sid.
+	return claims, nil
+}
+```
+
+
+
+
+
+The Go example uses `github.com/golang-jwt/jwt/v5`. Treat `errSigningKeys` as a temporary server failure. For invalid tokens, reject the request without revoking sessions, and keep verifier diagnostics out of responses.
+
+
 
 
 After validation, use the returned claims to select and revoke sessions. In your

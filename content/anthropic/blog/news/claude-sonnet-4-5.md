@@ -19,19 +19,19 @@ Claude Sonnet 4.5 is available everywhere today. If you’re a developer, simply
 
 Claude Sonnet 4.5 is state-of-the-art on the SWE-bench Verified evaluation, which measures real-world software coding abilities. Practically speaking, we’ve observed it maintaining focus for more than 30 hours on complex, multi-step tasks.
 
-![Chart showing frontier model performance on SWE-bench Verified with Claude Sonnet 4.5 leading](https://assets.claude.com/6421e7049ff8b2c4591497ec92dc4157b2ac1b30.png?w=3840&q=75&fm=webp&fit=max)
+![Chart showing frontier model performance on SWE-bench Verified with Claude Sonnet 4.5 leading](https://assets.claude.com/6421e7049ff8b2c4591497ec92dc4157b2ac1b30.png?w=2560&q=70&fm=webp&fit=max)
 
 Claude Sonnet 4.5 represents a significant leap forward on computer use. On OSWorld, a benchmark that tests AI models on real-world computer tasks, Sonnet 4.5 now leads at 61.4%. Just four months ago, Sonnet 4 held the lead at 42.2%. Our [Claude for Chrome](https://www.anthropic.com/news/claude-for-chrome) extension puts these upgraded capabilities to use. In the demo below, we show Claude working directly in a browser, navigating sites, filling spreadsheets, and completing tasks.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FoXfVkbb7MCg%2Fmaxresdefault.jpg&w=3840&q=75)
+![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FoXfVkbb7MCg%2Fmaxresdefault.jpg&w=2560&q=75)
 
 The model also shows improved capabilities on a broad range of evaluations including reasoning and math:
 
-![Benchmark table comparing frontier models across popular public evals](https://assets.claude.com/b175666ddfa1ba0bc123826dc2537e59e810c021.png?w=3840&q=75&fm=webp&fit=max)
+![Benchmark table comparing frontier models across popular public evals](https://assets.claude.com/b175666ddfa1ba0bc123826dc2537e59e810c021.png?w=2560&q=70&fm=webp&fit=max)
 
 Experts in finance, law, medicine, and STEM found Sonnet 4.5 shows dramatically better domain-specific knowledge and reasoning compared to older models, including Opus 4.1.
 
-![](https://assets.claude.com/7175bc18c46562f1228280a7abda751219a2aae1.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/7175bc18c46562f1228280a7abda751219a2aae1.png?w=2560&q=70&fm=webp&fit=max)
 
 The model’s capabilities are also reflected in the experiences of early customers:
 
@@ -41,7 +41,7 @@ As well as being our most capable model, Claude Sonnet 4.5 is our most aligned f
 
 You can read a detailed set of safety and alignment evaluations, which for the first time includes tests using techniques from mechanistic interpretability, in the Claude Sonnet 4.5 [system card](https://www.anthropic.com/claude-sonnet-4-5-system-card).
 
-![](https://assets.claude.com/33efc283321feeff94dd80973dbcd38409806cf5.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/33efc283321feeff94dd80973dbcd38409806cf5.png?w=2560&q=70&fm=webp&fit=max)
 
 [system card](https://www.anthropic.com/claude-sonnet-4-5-system-card).
 
@@ -53,7 +53,7 @@ These classifiers might sometimes inadvertently flag normal content. We’ve mad
 
 We've spent more than six months shipping updates to Claude Code, so we know what it takes to [build](https://www.youtube.com/watch?v=DAQJvGjlgVM) and [design](https://www.youtube.com/watch?v=vLIDHi-1PVU) AI agents. We've solved hard problems: how agents should manage memory across long-running tasks, how to handle permission systems that balance autonomy with user control, and how to coordinate subagents working toward a shared goal.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FOZ-aLrJ0oVg%2Fmaxresdefault.jpg&w=3840&q=75)
+![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FOZ-aLrJ0oVg%2Fmaxresdefault.jpg&w=2560&q=75)
 
 Now we’re making all of this available to you. The [Claude Agent SDK](https://anthropic.com/engineering/building-agents-with-the-claude-agent-sdk) is the same infrastructure that powers Claude Code, but it shows impressive benefits for a very wide variety of tasks, not just coding. As of today, you can use it to build your own agents.
 
@@ -63,7 +63,7 @@ We built Claude Code because the tool we wanted didn’t exist yet. The Agent SD
 
 We’re releasing a temporary research preview alongside Claude Sonnet 4.5, called "[Imagine with Claude](https://claude.ai/imagine)".
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FdGiqrsv530Y%2Fmaxresdefault.jpg&w=3840&q=75)
+![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FdGiqrsv530Y%2Fmaxresdefault.jpg&w=2560&q=75)
 
 In this experiment, Claude generates software on the fly. No functionality is predetermined; no code is prewritten. What you see is Claude creating in real time, responding and adapting to your requests as you interact.
 

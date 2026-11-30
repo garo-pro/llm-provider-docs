@@ -28,7 +28,7 @@ Claude Sonnet 4 significantly improves on Sonnet 3.7's industry-leading capabili
 
 These models advance our customers' AI strategies across the board: Opus 4 pushes boundaries in coding, research, writing, and scientific discovery, while Sonnet 4 brings frontier performance to everyday use cases as an instant upgrade from Sonnet 3.7.
 
-![Bar chart comparison between Claude and other LLMs on software engineering tasks](https://assets.claude.com/23d990c96c0f9f124c74149c8eeb312edbffec50.png?w=3840&q=75&fm=webp&fit=max)
+![Bar chart comparison between Claude and other LLMs on software engineering tasks](https://assets.claude.com/23d990c96c0f9f124c74149c8eeb312edbffec50.png?w=2560&q=70&fm=webp&fit=max)
 
 ## Model improvements
 
@@ -48,7 +48,7 @@ New beta extensions for VS Code and JetBrains integrate Claude Code directly int
 
 Beyond the IDE, we're releasing an extensible Claude Code SDK, so you can build your own agents and applications using the same core agent as Claude Code. We're also releasing an example of what's possible with the SDK: Claude Code on GitHub, now in beta. Tag Claude Code on PRs to respond to reviewer feedback, fix CI errors, or modify code. To install, run /install-github-app from within Claude Code.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FL_WFEgry87M%2Fmaxresdefault.jpg&w=3840&q=75)
+![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FL_WFEgry87M%2Fmaxresdefault.jpg&w=2560&q=75)
 
 ## Getting started
 

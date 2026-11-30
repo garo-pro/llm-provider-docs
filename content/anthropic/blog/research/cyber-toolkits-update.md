@@ -5,7 +5,7 @@ URL Source: https://www.anthropic.com/research/cyber-toolkits-update
 Markdown Content:
 # AI models are showing a greater ability to find and exploit vulnerabilities on realistic cyber ranges
 
-![AI models are showing a greater ability to find and exploit vulnerabilities on realistic cyber ranges](https://assets.claude.com/f486d012d29c42f49d972dc1dc3b22a64d59fcc3.jpg?w=1920&q=75&fm=webp&fit=max)
+![AI models are showing a greater ability to find and exploit vulnerabilities on realistic cyber ranges](https://assets.claude.com/f486d012d29c42f49d972dc1dc3b22a64d59fcc3.jpg?w=2560&q=70&fm=webp&fit=max)
 
 *In a recent evaluation of AI models’ cyber capabilities, current Claude models can now succeed at multistage attacks on networks with dozens of hosts using only standard, open-source tools, instead of the custom tools needed by previous generations. This illustrates how barriers to the use of AI in relatively autonomous cyber workflows are rapidly coming down, and highlights the importance of security fundamentals like promptly patching known vulnerabilities.*
 

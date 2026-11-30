@@ -3,14 +3,14 @@ Title: The missing map of the sky
 URL Source: https://www.anthropic.com/research/the-missing-map-of-the-sky
 
 Markdown Content:
-![A semi-interactive view of our night sky through different imaging modes: UV, natural light, and infrared](https://assets.claude.com/085bcaec33b6ba0664592bc0920fbc1b704d6161.png?w=3840&q=75&fm=webp&fit=max)
+![A semi-interactive view of our night sky through different imaging modes: UV, natural light, and infrared](https://assets.claude.com/085bcaec33b6ba0664592bc0920fbc1b704d6161.png?w=2560&q=70&fm=webp&fit=max)
 
 The entire sky, with the galactic center in the middle, in the ultraviolet (combining far-UV 154 nm and near-UV 232 nm). About a third of this map, including much of the galactic plane, was predicted with Claude Science using the method outlined in this post. Additional layers of the map label each pixel as “measured” or “predicted” and provide uncertainty estimates; [you can see it here](https://menard.pha.jhu.edu/uvmap/). 
 
 
 When I teach astrophysics, I often begin by showing my students that the sky looks completely different depending on the wavelength you observe it in. Each brings out different features. In visible light, one mainly sees stars. Switching to infrared reveals the glow of tiny grains of dust concentrated in a band along the Milky Way. In radio waves, the stars and dust fade and hydrogen gas—the raw material from which new stars form—becomes visible. And in X-rays, one can see violent phenomena, like stars exploding, or matter spiraling into a black hole. Together, these features let astronomers understand how gas collapses into stars, how stars seed the galaxy with dust, and how galaxies like ours take shape.
 
-![Three views of the sky: in visible light, infrared and radio.](https://assets.claude.com/9bc23fb41757b514dcb735276338f0b9a2a541bf.jpg?w=3840&q=75&fm=webp&fit=max)
+![Three views of the sky: in visible light, infrared and radio.](https://assets.claude.com/9bc23fb41757b514dcb735276338f0b9a2a541bf.jpg?w=2560&q=70&fm=webp&fit=max)
 
 When talking about UV light and how it reveals dust illuminated by starlight, from the clouds around young stars to the rings left by stellar explosions, I have always had to apologize. The only UV map I could show was full of holes.
 
@@ -24,7 +24,7 @@ Statistical techniques exist to estimate the missing data and create a complete 
 
 ### Building the missing map
 
-![Four images showing the UV map being filled in. The first image has gaps, and they are progressively filled in.](https://assets.claude.com/ffffecf57d3c55d3d4890d503366964cfcb7b524.png?w=3840&q=75&fm=webp&fit=max)
+![Four images showing the UV map being filled in. The first image has gaps, and they are progressively filled in.](https://assets.claude.com/ffffecf57d3c55d3d4890d503366964cfcb7b524.png?w=2560&q=70&fm=webp&fit=max)
 
 This summer, I set out to make a complete UV map of the sky with [Claude Science](https://www.anthropic.com/news/claude-science-ai-workbench). The instructions were simple to state, but not to carry out: gather every available UV dataset, put them all on a common scale, merge them into a single map, and fill in every patch of sky that no UV telescope has ever observed.
 
@@ -42,7 +42,7 @@ To check how accurate the model’s predictions were, I asked Claude to take reg
 
 Finally, on top of this diffuse inpainted background, Claude added estimates of UV light from more than 100 million individual stars inferred from measurements by the European Space Agency’s Gaia satellite in visible light. The first version of the full UV map of the sky was complete.
 
-![A DAG diagram showing how data flowed through Claude Code](https://assets.claude.com/95faa19db730391c21f0f07283f38f9e7390c770.png?w=3840&q=75&fm=webp&fit=max)
+![A DAG diagram showing how data flowed through Claude Code](https://assets.claude.com/95faa19db730391c21f0f07283f38f9e7390c770.png?w=2560&q=70&fm=webp&fit=max)
 
 ### Trial and error
 
@@ -52,7 +52,7 @@ These were the footprints of individual GALEX observations. Each GALEX image cap
 
 I told Claude, “I can see discs with the imprint of individual observations; can you correct that?” The agents traced the problem back to the leftover atmospheric glow. Claude then corrected for that glow in all 38,000 observations. After a couple of hours of processing, the circles were gone.
 
-![](https://assets.claude.com/2e41059ecbfb6ea946c7e99baf2e7e3d46118324.jpg?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/2e41059ecbfb6ea946c7e99baf2e7e3d46118324.jpg?w=2560&q=70&fm=webp&fit=max)
 
 ### The final map
 

@@ -126,6 +126,65 @@ if not completed:
 print()
 ```
 
+```go
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log"
+	"os"
+	"time"
+
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/responses"
+)
+
+func run() error {
+	accessToken := os.Getenv("ACCESS_TOKEN")
+	if accessToken == "" {
+		return errors.New("ACCESS_TOKEN must contain a ChatGPT OAuth user token")
+	}
+	client := openai.NewClient(option.WithAPIKey(accessToken), option.WithBaseURL("https://api.openai.com/v1"), option.WithMaxRetries(0))
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+	stream := client.Responses.NewStreaming(ctx, responses.ResponseNewParams{
+		Model: "gpt-6.2-sol",
+		Input: responses.ResponseNewParamsInputUnion{OfInputItemList: responses.ResponseInputParam{
+			responses.ResponseInputItemParamOfMessage("Say exactly: Hello, world!", responses.EasyInputMessageRoleUser),
+		}},
+		Store: openai.Bool(false),
+	})
+	defer stream.Close()
+	completed := false
+	for stream.Next() {
+		event := stream.Current()
+		switch event.Type {
+		case "response.output_text.delta":
+			fmt.Print(event.AsResponseOutputTextDelta().Delta)
+		case "response.completed":
+			completed = true
+		case "response.failed", "response.incomplete", "error":
+			return fmt.Errorf("response stream ended with %s", event.Type)
+		}
+	}
+	if err := stream.Err(); err != nil {
+		return err
+	}
+	if !completed {
+		return errors.New("stream ended without response.completed")
+	}
+	fmt.Println()
+	return nil
+}
+
+func main() {
+	if err := run(); err != nil {
+		log.Fatal(err)
+	}
+}
+```
+
 
 ## 3. Wait for completed inference
 

@@ -64,11 +64,15 @@ don't receive or use a client secret. This guide covers
 identity scopes; [ChatGPT plan usage in open-source apps](https://developers.openai.com/siwc/token-sharing-open-source/sign-in)
 has a separate authorization and registration flow.
 
-Use a maintained OAuth or OpenID Connect library when possible. The Node.js
-  examples below show the backend operations with Node's `crypto` module and
-  `jose` for JWT verification. Wire them to your application routes and session
-  store. The sample's in-memory maps illustrate storage; production storage must
-  expire transactions and support atomic, one-time consumption across instances.
+Use a maintained OAuth or OpenID Connect library when possible. The examples
+  below show backend operations using Node's `crypto` module and `jose`, or
+  Python's `secrets` and `hashlib` modules, HTTPX, and PyJWT. The Go examples
+  use the standard library's HTTP and cryptography packages and
+  `github.com/golang-jwt/jwt/v5`. Wire them to your application routes and
+  session store. The Python session function returns an HTTPX response; send its
+  status and headers through your web framework's response API. The samples use
+  in-memory stores; production storage must expire transactions and support
+  atomic, one-time consumption across instances.
 
 ## 1. Add the sign-in button
 
@@ -108,8 +112,10 @@ can match to your application's logs. These IDs do not expose the underlying
 session or device data to OpenAI.
 
 Store these values with the sign-in transaction so you can add them to the
-authorization URL in the next step. The example passes `deviceToken`,
-`loginSessionId`, and `loginStartedAtMs` in the `signInMetadata` object.
+authorization URL in the next step. The TypeScript example passes `deviceToken`,
+`loginSessionId`, and `loginStartedAtMs` in the `signInMetadata` object. The Python
+example stores the corresponding `ext_` parameter names in `sign_in_metadata`.
+The Go example stores those names in the transaction’s `Metadata` values.
 
 ```typescript
 import type { JWTPayload } from "jose";
@@ -167,6 +173,175 @@ export function startSignIn(
 }
 ```
 
+```python
+import base64
+import hashlib
+import json
+import logging
+import os
+import secrets
+import time
+from dataclasses import dataclass, field
+from urllib.parse import parse_qs, quote_plus, urlencode, urlsplit
+
+import httpx
+import jwt
+
+CLIENT_ID = "oaiapp_example"
+REDIRECT_URI = "https://example.com/auth/openai/callback"
+ISSUER = "https://auth.openai.com"
+AUTHORIZATION_ENDPOINT = "https://auth.openai.com/api/accounts/authorize"
+TOKEN_ENDPOINT = "https://auth.openai.com/api/accounts/oauth/token"
+jwks = jwt.PyJWKClient("https://auth.openai.com/.well-known/jwks.json", timeout=5)
+
+
+@dataclass
+class SignInTransaction:
+    state: str
+    code_verifier: str
+    code_challenge: str
+    nonce: str
+    redirect_uri: str
+    expires_at: float
+    sign_in_metadata: dict = field(default_factory=dict)
+
+
+def create_sign_in_transaction(browser_session_id, sign_in_metadata=None):
+    verifier = secrets.token_urlsafe(64)
+    challenge = (
+        base64.urlsafe_b64encode(hashlib.sha256(verifier.encode("ascii")).digest())
+        .rstrip(b"=")
+        .decode("ascii")
+    )
+    transaction = SignInTransaction(
+        state=secrets.token_urlsafe(32),
+        code_verifier=verifier,
+        code_challenge=challenge,
+        nonce=secrets.token_urlsafe(32),
+        redirect_uri=REDIRECT_URI,
+        expires_at=time.time() + 600,
+        sign_in_metadata=dict(sign_in_metadata or {}),
+    )
+    transactions[browser_session_id] = transaction
+    return transaction
+
+
+def start_sign_in(browser_session_id, device_token, login_session_id):
+    return create_sign_in_transaction(
+        browser_session_id,
+        {
+            "ext_device_token": device_token,
+            "ext_login_session_id": login_session_id,
+            "ext_login_started_at_ms": int(time.time() * 1000),
+        },
+    )
+
+
+transactions: dict[str, SignInTransaction] = {}
+accounts = {}
+sessions = {}
+```
+
+```go
+import (
+	"context"
+	"crypto/rand"
+	"crypto/rsa"
+	"crypto/sha256"
+	"crypto/subtle"
+	"encoding/base64"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"math/big"
+	"net/http"
+	"net/url"
+	"os"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/golang-jwt/jwt/v5"
+)
+
+const clientID = "oaiapp_example"
+const redirectURI = "https://example.com/auth/openai/callback"
+const issuer = "https://auth.openai.com"
+const authorizationEndpoint = "https://auth.openai.com/api/accounts/authorize"
+const tokenEndpoint = "https://auth.openai.com/api/accounts/oauth/token"
+const jwksURL = "https://auth.openai.com/.well-known/jwks.json"
+
+var httpClient = &http.Client{
+	Timeout:       15 * time.Second,
+	CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+}
+
+type signInTransaction struct {
+	State, CodeVerifier, CodeChallenge, Nonce, RedirectURI string
+	ExpiresAt                                              time.Time
+	Metadata                                               url.Values
+}
+
+// One process owns these stores. Use shared, expiring storage with atomic
+// consumption across production workers. Bind the key to a secure pre-login session.
+var store = struct {
+	sync.Mutex
+	transactions map[string]signInTransaction
+	accounts     map[[3]string]string
+	sessions     map[string]applicationSession
+}{transactions: make(map[string]signInTransaction), accounts: make(map[[3]string]string), sessions: make(map[string]applicationSession)}
+
+func randomValue() (string, error) {
+	var value [32]byte
+	if _, err := rand.Read(value[:]); err != nil {
+		return "", err
+	}
+	return base64.RawURLEncoding.EncodeToString(value[:]), nil
+}
+
+func createSignInTransaction(browserSessionID string, metadata url.Values) (signInTransaction, error) {
+	if strings.TrimSpace(browserSessionID) == "" {
+		return signInTransaction{}, errors.New("missing browser session")
+	}
+	verifier, err := randomValue()
+	if err != nil {
+		return signInTransaction{}, err
+	}
+	state, err := randomValue()
+	if err != nil {
+		return signInTransaction{}, err
+	}
+	nonce, err := randomValue()
+	if err != nil {
+		return signInTransaction{}, err
+	}
+	digest := sha256.Sum256([]byte(verifier))
+	transaction := signInTransaction{State: state, CodeVerifier: verifier, CodeChallenge: base64.RawURLEncoding.EncodeToString(digest[:]), Nonce: nonce, RedirectURI: redirectURI, ExpiresAt: time.Now().Add(10 * time.Minute), Metadata: metadata}
+	store.Lock()
+	defer store.Unlock()
+	for id, pending := range store.transactions {
+		if !pending.ExpiresAt.After(time.Now()) {
+			delete(store.transactions, id)
+		}
+	}
+	if len(store.transactions) >= 1024 {
+		return signInTransaction{}, errors.New("too many pending sign-ins")
+	}
+	store.transactions[browserSessionID] = transaction
+	return transaction, nil
+}
+
+func startSignIn(browserSessionID, deviceToken, loginSessionID string) (signInTransaction, error) {
+	return createSignInTransaction(browserSessionID, url.Values{
+		"ext_device_token": {deviceToken}, "ext_login_session_id": {loginSessionID},
+		"ext_login_started_at_ms": {strconv.FormatInt(time.Now().UnixMilli(), 10)},
+	})
+}
+```
+
 
 The example expires transactions after 10 minutes. Store the browser session
 identifier in an `HttpOnly`, `Secure`, `SameSite=Lax` cookie. Keep the verifier and
@@ -217,6 +392,42 @@ export function buildAuthorizationUrl(transaction: SignInTransaction) {
 }
 ```
 
+```python
+def build_authorization_url(transaction):
+    params = {
+        "client_id": CLIENT_ID,
+        "redirect_uri": transaction.redirect_uri,
+        "response_type": "code",
+        "scope": "openid profile email",
+        "state": transaction.state,
+        "code_challenge": transaction.code_challenge,
+        "code_challenge_method": "S256",
+        "nonce": transaction.nonce,
+    }
+    for name in ("ext_device_token", "ext_login_session_id", "ext_login_started_at_ms"):
+        value = transaction.sign_in_metadata.get(name)
+        if value is not None:
+            params[name] = str(value)
+    return AUTHORIZATION_ENDPOINT + "?" + urlencode(params)
+```
+
+```go
+func buildAuthorizationURL(transaction signInTransaction) string {
+	params := url.Values{
+		"client_id": {clientID}, "redirect_uri": {transaction.RedirectURI},
+		"response_type": {"code"}, "scope": {"openid profile email"},
+		"state": {transaction.State}, "nonce": {transaction.Nonce},
+		"code_challenge": {transaction.CodeChallenge}, "code_challenge_method": {"S256"},
+	}
+	for _, name := range []string{"ext_device_token", "ext_login_session_id", "ext_login_started_at_ms"} {
+		if value := transaction.Metadata.Get(name); value != "" {
+			params.Set(name, value)
+		}
+	}
+	return authorizationEndpoint + "?" + params.Encode()
+}
+```
+
 
 These scopes apply to identity sign-in:
 
@@ -263,6 +474,70 @@ export function consumeSignInTransaction(
 }
 ```
 
+```python
+def single_parameter(params, name):
+    values = params.get(name, [])
+    if len(values) != 1 or not values[0]:
+        raise ValueError(f"Expected one nonempty {name} parameter")
+    return values[0]
+
+
+def consume_sign_in_transaction(browser_session_id, callback_url):
+    transaction = transactions.pop(browser_session_id, None)
+    params = parse_qs(urlsplit(callback_url).query, keep_blank_values=True)
+    returned_state = single_parameter(params, "state")
+    if (
+        transaction is None
+        or transaction.expires_at <= time.time()
+        or not secrets.compare_digest(
+            returned_state.encode(), transaction.state.encode()
+        )
+    ):
+        raise ValueError("Sign-in could not be verified")
+    if "error" in params:
+        raise ValueError("Sign-in could not be completed")
+    return single_parameter(params, "code"), transaction
+```
+
+```go
+func singleParameter(params url.Values, name string) (string, error) {
+	values := params[name]
+	if len(values) != 1 || values[0] == "" {
+		return "", errors.New("missing or duplicate callback parameter")
+	}
+	return values[0], nil
+}
+
+func consumeSignInTransaction(browserSessionID, callbackURL string) (string, signInTransaction, error) {
+	store.Lock()
+	transaction, exists := store.transactions[browserSessionID]
+	delete(store.transactions, browserSessionID)
+	store.Unlock()
+	invalid := errors.New("sign-in could not be verified")
+	callback, err := url.Parse(callbackURL)
+	if err != nil || !exists || !transaction.ExpiresAt.After(time.Now()) {
+		return "", transaction, invalid
+	}
+	expected, _ := url.Parse(transaction.RedirectURI)
+	if callback.Scheme != expected.Scheme || callback.Host != expected.Host || callback.Path != expected.Path || callback.User != nil || callback.Fragment != "" {
+		return "", transaction, invalid
+	}
+	params, err := url.ParseQuery(callback.RawQuery)
+	if err != nil {
+		return "", transaction, invalid
+	}
+	state, err := singleParameter(params, "state")
+	if err != nil || subtle.ConstantTimeCompare([]byte(state), []byte(transaction.State)) != 1 {
+		return "", transaction, invalid
+	}
+	if params.Has("error") {
+		return "", transaction, errors.New("sign-in could not be completed")
+	}
+	code, err := singleParameter(params, "code")
+	return code, transaction, err
+}
+```
+
 
 A missing, expired, reused, or mismatched transaction ends sign-in. Never redeem a
 code from an unverified callback. Clear temporary browser state on success and
@@ -300,6 +575,44 @@ export async function exchangePublicClientCode(
     },
     body,
   });
+}
+```
+
+```python
+def exchange_public_client_code(code, transaction):
+    return httpx.post(
+        TOKEN_ENDPOINT,
+        headers={"accept": "application/json"},
+        data={
+            "grant_type": "authorization_code",
+            "code": code,
+            "redirect_uri": transaction.redirect_uri,
+            "client_id": CLIENT_ID,
+            "code_verifier": transaction.code_verifier,
+        },
+        timeout=15,
+        follow_redirects=False,
+    )
+```
+
+```go
+func tokenRequest(ctx context.Context, code string, transaction signInTransaction) (*http.Request, error) {
+	params := url.Values{"grant_type": {"authorization_code"}, "code": {code}, "redirect_uri": {transaction.RedirectURI}, "client_id": {clientID}, "code_verifier": {transaction.CodeVerifier}}
+	request, err := http.NewRequestWithContext(ctx, http.MethodPost, tokenEndpoint, strings.NewReader(params.Encode()))
+	if err != nil {
+		return nil, err
+	}
+	request.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	request.Header.Set("Accept", "application/json")
+	return request, nil
+}
+
+func exchangePublicClientCode(ctx context.Context, code string, transaction signInTransaction) (*http.Response, error) {
+	request, err := tokenRequest(ctx, code, transaction)
+	if err != nil {
+		return nil, err
+	}
+	return httpClient.Do(request)
 }
 ```
 
@@ -343,6 +656,46 @@ export async function exchangeConfidentialClientCode(
 }
 ```
 
+```python
+def exchange_confidential_client_code(code, transaction):
+    client_secret = os.environ.get("OPENAI_CLIENT_SECRET")
+    if not client_secret:
+        raise ValueError("The confidential client requires its client secret")
+    credentials = f"{quote_plus(CLIENT_ID)}:{quote_plus(client_secret)}"
+    authorization = base64.b64encode(credentials.encode("ascii")).decode("ascii")
+    return httpx.post(
+        TOKEN_ENDPOINT,
+        headers={
+            "accept": "application/json",
+            "authorization": f"Basic {authorization}",
+        },
+        data={
+            "grant_type": "authorization_code",
+            "code": code,
+            "redirect_uri": transaction.redirect_uri,
+            "client_id": CLIENT_ID,
+            "code_verifier": transaction.code_verifier,
+        },
+        timeout=15,
+        follow_redirects=False,
+    )
+```
+
+```go
+func exchangeConfidentialClientCode(ctx context.Context, code string, transaction signInTransaction) (*http.Response, error) {
+	secret := os.Getenv("OPENAI_CLIENT_SECRET")
+	if secret == "" {
+		return nil, errors.New("the confidential client requires its client secret")
+	}
+	request, err := tokenRequest(ctx, code, transaction)
+	if err != nil {
+		return nil, err
+	}
+	request.SetBasicAuth(url.QueryEscape(clientID), url.QueryEscape(secret))
+	return httpClient.Do(request)
+}
+```
+
 
 Send the secret only through the HTTP Basic authorization header. Don't add it to
 the form body. A missing or invalid secret causes the request to fail; OpenAI
@@ -374,6 +727,53 @@ export async function readIdentityToken(tokenResponse: Response) {
 }
 ```
 
+```python
+def read_identity_token(token_response):
+    if not token_response.is_success:
+        request_id = token_response.headers.get(
+            "openai-request-id", token_response.headers.get("x-request-id")
+        )
+        logging.error(
+            "OpenAI token exchange failed: status=%s request_id=%s",
+            token_response.status_code,
+            request_id,
+        )
+        raise ValueError("OpenAI token exchange failed")
+    tokens = token_response.json()
+    if (
+        not isinstance(tokens, dict)
+        or not isinstance(tokens.get("id_token"), str)
+        or not tokens["id_token"]
+    ):
+        raise ValueError("The token response did not contain an ID token")
+    return tokens["id_token"]
+```
+
+```go
+func readIdentityToken(response *http.Response) (string, error) {
+	defer response.Body.Close()
+	if response.StatusCode < 200 || response.StatusCode >= 300 {
+		requestID := response.Header.Get("openai-request-id")
+		if requestID == "" {
+			requestID = response.Header.Get("x-request-id")
+		}
+		log.Printf("OpenAI token exchange failed: status=%d request_id=%q", response.StatusCode, requestID)
+		return "", errors.New("OpenAI token exchange failed")
+	}
+	var tokens struct {
+		IDToken string `json:"id_token"`
+	}
+	data, err := io.ReadAll(io.LimitReader(response.Body, 1<<20))
+	if err != nil {
+		return "", err
+	}
+	if json.Unmarshal(data, &tokens) != nil || strings.TrimSpace(tokens.IDToken) == "" {
+		return "", errors.New("the token response did not contain an ID token")
+	}
+	return tokens.IDToken, nil
+}
+```
+
 
 For standard identity-only sign-in, the required artifact is `id_token`. Don't
 require an OpenAI `access_token` or `refresh_token`; they aren't part of the
@@ -382,9 +782,9 @@ standard identity-only client contract.
 ## 6. Verify the ID token
 
 Verify the JWT signature against the issuer's JWKS before trusting identity
-claims. Check the issuer, audience, expiration, and original nonce. The example's
-`jwks` value uses `createRemoteJWKSet` from `jose` with the discovery document's
-`jwks_uri`.
+claims. Check the issuer, audience, expiration, and original nonce. The TypeScript
+example initializes `jwks` with `createRemoteJWKSet` from `jose`; Python uses
+`PyJWKClient` from PyJWT. Both use the discovery document's `jwks_uri`.
 
 ```typescript
 export async function verifyOpenAiIdentity(
@@ -412,6 +812,123 @@ export async function verifyOpenAiIdentity(
   }
 
   return payload;
+}
+```
+
+```python
+def verify_openai_identity(id_token, expected_nonce):
+    header = jwt.get_unverified_header(id_token)
+    if (
+        header.get("alg") != "RS256"
+        or not isinstance(header.get("kid"), str)
+        or not header["kid"]
+    ):
+        raise jwt.InvalidTokenError("Invalid ID token signing header")
+    key = jwks.get_signing_key_from_jwt(id_token)
+    identity = jwt.decode(
+        id_token,
+        key.key,
+        algorithms=["RS256"],
+        issuer=ISSUER,
+        audience=CLIENT_ID,
+        options={"require": ["iss", "aud", "sub", "exp", "iat", "nonce"]},
+        leeway=5,
+    )
+    nonce = identity.get("nonce")
+    if not isinstance(nonce, str) or not secrets.compare_digest(
+        nonce.encode(), expected_nonce.encode()
+    ):
+        raise jwt.InvalidTokenError("The ID token nonce did not match")
+    if not isinstance(identity["sub"], str) or not identity["sub"].strip():
+        raise jwt.InvalidTokenError("The ID token did not contain a subject")
+    if "sid" in identity and (
+        not isinstance(identity["sid"], str) or not identity["sid"].strip()
+    ):
+        raise jwt.InvalidTokenError(
+            "The ID token contained an invalid session identifier"
+        )
+    return identity
+```
+
+```go
+// Resolve keys only from the configured issuer, never a URL supplied by a token.
+func signingKey(ctx context.Context, token *jwt.Token) (any, error) {
+	kid, ok := token.Header["kid"].(string)
+	if token.Method != jwt.SigningMethodRS256 || !ok || strings.TrimSpace(kid) == "" {
+		return nil, errors.New("invalid ID token signing header")
+	}
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, jwksURL, nil)
+	if err != nil {
+		return nil, err
+	}
+	response, err := httpClient.Do(request)
+	if err != nil {
+		return nil, err
+	}
+	defer response.Body.Close()
+	if response.StatusCode != http.StatusOK {
+		return nil, errors.New("could not retrieve signing keys")
+	}
+	var keys struct {
+		Keys []struct{ Kid, Kty, Alg, Use, N, E string }
+	}
+	data, err := io.ReadAll(io.LimitReader(response.Body, 1<<20))
+	if err != nil {
+		return nil, err
+	}
+	if err := json.Unmarshal(data, &keys); err != nil {
+		return nil, errors.New("invalid signing key response")
+	}
+	var selected *rsa.PublicKey
+	for _, key := range keys.Keys {
+		if key.Kid != kid {
+			continue
+		}
+		if selected != nil || key.Kty != "RSA" || (key.Alg != "" && key.Alg != "RS256") || (key.Use != "" && key.Use != "sig") {
+			return nil, errors.New("invalid signing key")
+		}
+		n, err := base64.RawURLEncoding.DecodeString(key.N)
+		if err != nil {
+			return nil, errors.New("invalid RSA modulus")
+		}
+		e, err := base64.RawURLEncoding.DecodeString(key.E)
+		if err != nil || len(e) == 0 || len(e) > 4 {
+			return nil, errors.New("invalid RSA exponent")
+		}
+		exponent := new(big.Int).SetBytes(e).Int64()
+		modulus := new(big.Int).SetBytes(n)
+		if modulus.BitLen() < 2048 || exponent < 3 || exponent > 2147483647 || exponent%2 == 0 {
+			return nil, errors.New("invalid RSA key")
+		}
+		selected = &rsa.PublicKey{N: modulus, E: int(exponent)}
+	}
+	if selected == nil {
+		return nil, errors.New("unknown signing key")
+	}
+	return selected, nil
+}
+
+func verifyOpenAIIdentity(ctx context.Context, rawToken, expectedNonce string) (jwt.MapClaims, error) {
+	claims := jwt.MapClaims{}
+	_, err := jwt.ParseWithClaims(rawToken, claims, func(token *jwt.Token) (any, error) { return signingKey(ctx, token) },
+		jwt.WithValidMethods([]string{"RS256"}), jwt.WithIssuer(issuer), jwt.WithAudience(clientID), jwt.WithExpirationRequired(), jwt.WithIssuedAt(), jwt.WithJSONNumber(), jwt.WithLeeway(5*time.Second))
+	if err != nil {
+		return nil, errors.New("invalid OpenAI identity token")
+	}
+	nonce, _ := claims["nonce"].(string)
+	subject, _ := claims["sub"].(string)
+	issuedAt, err := claims.GetIssuedAt()
+	if err != nil || issuedAt == nil || expectedNonce == "" || subtle.ConstantTimeCompare([]byte(nonce), []byte(expectedNonce)) != 1 || strings.TrimSpace(subject) == "" {
+		return nil, errors.New("invalid identity claims")
+	}
+	if sid, exists := claims["sid"]; exists {
+		if value, ok := sid.(string); !ok || strings.TrimSpace(value) == "" {
+			return nil, errors.New("invalid session identifier")
+		}
+	}
+	return claims, nil
 }
 ```
 
@@ -499,6 +1016,49 @@ export function externalIdentityFor(identity: JWTPayload) {
 }
 ```
 
+```python
+def external_identity_for(identity):
+    return {
+        "provider": "openai",
+        "issuer": ISSUER,
+        "client_id": CLIENT_ID,
+        "subject": identity["sub"],
+        "email": identity.get("email"),
+        "name": identity.get("name"),
+        "picture": identity.get("picture"),
+    }
+
+
+def find_linked_account(identity):
+    return accounts.get((ISSUER, CLIENT_ID, identity["sub"]))
+
+
+def link_account(identity, local_user):
+    # Call only after identity verification and your account-linking consent flow.
+    accounts[(ISSUER, CLIENT_ID, identity["sub"])] = local_user
+```
+
+```go
+func externalIdentityFor(identity jwt.MapClaims) map[string]any {
+	return map[string]any{"provider": "openai", "issuer": issuer, "client_id": clientID, "subject": identity["sub"], "email": identity["email"], "name": identity["name"], "picture": identity["picture"]}
+}
+
+func findLinkedAccount(identity jwt.MapClaims) string {
+	subject, _ := identity["sub"].(string)
+	store.Lock()
+	defer store.Unlock()
+	return store.accounts[[3]string{issuer, clientID, subject}]
+}
+
+func linkAccount(identity jwt.MapClaims, localUserID string) {
+	// Call only after identity verification and explicit account-linking consent.
+	subject, _ := identity["sub"].(string)
+	store.Lock()
+	defer store.Unlock()
+	store.accounts[[3]string{issuer, clientID, subject}] = localUserID
+}
+```
+
 
 Apply an explicit account-linking policy:
 
@@ -543,6 +1103,106 @@ export function createApplicationSession(
   );
   response.writeHead(302, { Location: "/app" });
   response.end();
+}
+```
+
+```python
+def create_application_session(local_user, identity):
+    session_id = secrets.token_urlsafe(32)
+    sessions[session_id] = {
+        "user_id": local_user["id"],
+        "openai": {
+            "issuer": identity["iss"],
+            "client_id": CLIENT_ID,
+            "subject": identity["sub"],
+            "sid": identity.get("sid"),
+        },
+        "expires_at": time.time() + 8 * 60 * 60,
+    }
+    return httpx.Response(
+        302,
+        headers={
+            "Location": "/app",
+            "Set-Cookie": f"__Host-session={session_id}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=28800",
+        },
+    )
+
+
+def finish_sign_in(browser_session_id, callback_url, *, confidential=False):
+    code, transaction = consume_sign_in_transaction(browser_session_id, callback_url)
+    exchange = (
+        exchange_confidential_client_code
+        if confidential
+        else exchange_public_client_code
+    )
+    identity = verify_openai_identity(
+        read_identity_token(exchange(code, transaction)), transaction.nonce
+    )
+    local_user = find_linked_account(identity)
+    if local_user is None:
+        raise ValueError(
+            "Complete application account creation or explicit linking first"
+        )
+    return create_application_session(local_user, identity)
+```
+
+```go
+type applicationSession struct {
+	UserID, Issuer, ClientID, Subject, SID string
+	ExpiresAt                              time.Time
+}
+
+func createApplicationSession(w http.ResponseWriter, localUserID string, identity jwt.MapClaims) error {
+	sessionID, err := randomValue()
+	if err != nil {
+		return err
+	}
+	subject, _ := identity["sub"].(string)
+	sid, _ := identity["sid"].(string)
+	store.Lock()
+	for id, session := range store.sessions {
+		if !session.ExpiresAt.After(time.Now()) {
+			delete(store.sessions, id)
+		}
+	}
+	if len(store.sessions) >= 1024 {
+		store.Unlock()
+		return errors.New("too many application sessions")
+	}
+	store.sessions[sessionID] = applicationSession{UserID: localUserID, Issuer: issuer, ClientID: clientID, Subject: subject, SID: sid, ExpiresAt: time.Now().Add(8 * time.Hour)}
+	store.Unlock()
+	http.SetCookie(w, &http.Cookie{Name: "__Host-session", Value: sessionID, Path: "/", HttpOnly: true, Secure: true, SameSite: http.SameSiteLaxMode, MaxAge: 28800})
+	w.Header().Set("Location", "/app")
+	w.WriteHeader(http.StatusFound)
+	return nil
+}
+
+func finishSignIn(ctx context.Context, w http.ResponseWriter, browserSessionID, callbackURL string, confidential bool) error {
+	code, transaction, err := consumeSignInTransaction(browserSessionID, callbackURL)
+	if err != nil {
+		return err
+	}
+	exchange := exchangePublicClientCode
+	if confidential {
+		exchange = exchangeConfidentialClientCode
+	}
+	response, err := exchange(ctx, code, transaction)
+	if err != nil {
+		return err
+	}
+	rawToken, err := readIdentityToken(response)
+	if err != nil {
+		return err
+	}
+	identity, err := verifyOpenAIIdentity(ctx, rawToken, transaction.Nonce)
+	if err != nil {
+		return err
+	}
+	localUserID := findLinkedAccount(identity)
+	if localUserID == "" {
+		return errors.New("complete application account creation or explicit linking first")
+	}
+	return createApplicationSession(w, localUserID, identity)
 }
 ```
 

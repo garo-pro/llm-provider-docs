@@ -292,14 +292,9 @@ puts(is_correct ? "Correct!" : "Incorrect.")
 
 Explore the following resources to learn evaluation-driven development to scale apps from prototype to production. These resources will walk you through how to design rubrics and measure outputs against business goals.
 
-### Evals API
+### Run evaluations
 
-The OpenAI Platform provides an Evals API along with a dashboard that allows you to visually configure and run evals.
-You can create evals, run them with different models and prompts, and analyze the results to decide next steps.
-
-#### Learn and build
-
-Learn more about the Evals API and how to use it with the resources below.
+Use [Promptfoo](/api/docs/guides/promptfoo-codex) to define inputs and assertions, run an evaluation against multiple models or prompts, and compare the results. Keep your cases and assertions fixed when you change a model or prompt.
 
 ### Building guardrails
 

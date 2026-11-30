@@ -935,6 +935,81 @@ Plugin hooks use the same event schema as regular hooks. See
 [Hooks on Learn](https://learn.chatgpt.com/docs/hooks) for supported events,
 inputs, outputs, trust review, and current limitations.
 
+## Package plugin templates
+
+Plugin templates let you create a plugin for customers who each use a different MCP URL. The user (or a workspace administrator in an Enterprise deployment) provides the URL when activating the plugin. You retain control of its skills. We only support plugin templates for trusted developers with whom we have an established relationship.
+
+Each plugin template package must declare exactly one remote MCP server in `mcp.json`. You can provide multiple HTTPS URL templates for that server to support different customer deployments. Your service hosts the MCP server and exposes its tools; the ZIP supplies the connection definition and any shared skills, and doesn’t deploy the server.
+
+### Prepare the package
+
+Follow the [plugin structure](#plugin-structure) and [manifest field reference](#manifest-fields) for the ZIP layout, metadata, and optional resources.
+
+Don’t mix ordinary MCP server declarations with declarations that use URL templates.
+
+### Configure `mcp.json`
+
+Use this complete `mcp.json` example as a starting point:
+
+```json
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "acme": {
+      "type": "streamable-http",
+      "url": "https://demo.acme.example/mcp",
+      "extensions": {
+        "com.openai": {
+          "urlTemplates": [
+            "https://{tenant}.acme.example/mcp",
+            "https://mcp.acme.example/{workspace}/mcp"
+          ],
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "defaultScopes": ["data.read"]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+Follow the [MCP configuration reference](#bundled-mcp-servers-and-lifecycle-hooks) for the schema and server declaration. Put template and authentication settings inside the server’s `extensions["com.openai"]`, using the exact camelCase field name `urlTemplates`. The `url` and every URL template must use HTTPS.
+
+#### Example endpoint
+
+Set `url` to a concrete example that matches one listed URL template. In the example, `https://demo.acme.example/mcp` matches `https://{tenant}.acme.example/mcp` with `tenant = demo`.
+
+This URL is illustrative: OpenAI won’t connect to or verify it during review. It needn’t point to a running deployment, and you don’t need to supply credentials for it. The actual endpoint and authentication settings define a configured instance of the plugin. Authentication discovery uses that endpoint.
+
+#### URL templates
+
+Provide a nonempty array of distinct HTTPS patterns, each describing an alternative endpoint format for the same MCP server:
+
+- Each pattern must contain at least one `{name}` placeholder. Names must start with a letter and contain only letters, numbers, or underscores.
+- Use each placeholder name only once within a pattern. Different patterns can use different names.
+- Keep fixed host and path segments literal. Patterns aren’t regular expressions or wildcard expressions; use named placeholders instead of `*`.
+
+#### Authentication defaults
+
+Set `auth.type` to `oauth`; see the [OAuth configuration reference](#oauth-configuration-reference) for optional settings. For editable instance settings, the first available value wins in this order:
+
+1. Explicit settings for the instance
+2. Template defaults
+3. Defaults discovered from the actual MCP endpoint
+
+The effective configuration must be compatible with the endpoint’s supported capabilities. Edits apply only to that instance. Omit optional fields when the template shouldn’t provide a default; explicit empty scope lists and `false` values are meaningful and follow the same precedence. In the example, DCR is preferred and `data.read` is the default requested scope; DCR availability is confirmed against the actual instance endpoint.
+
+Don’t include client secrets, access tokens, API keys, or customer credentials in the package.
+
+### Skills and inherited updates
+
+Use the standard [Build skills](https://developers.openai.com/plugins/build/skills) format, and write skills for the connected instance instead of hard-coding an example tenant. Instances inherit the template’s icon, description, and shared skills, including updates from later published template releases. Publish changes through the [plugin update workflow](https://developers.openai.com/plugins/deploy/submission#update-your-published-plugin); local edits and draft uploads don’t reach instances.
+
 ## Publish official public plugins
 
 To publish a plugin for public use, submit it through the plugin submission

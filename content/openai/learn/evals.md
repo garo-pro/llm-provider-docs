@@ -4,12 +4,7 @@
 
 > Curated evals resources for OpenAI developers.
 
+- [Get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex): Set up repeatable evaluations with Promptfoo.
 - [Evals Best Practices](https://platform.openai.com/docs/guides/evaluation-best-practices): Best practices for designing and running evals.
-- [Getting Started with Evals](https://platform.openai.com/docs/guides/evaluation-getting-started): Step-by-step guide to setting up your first eval.
-- [Graders](https://platform.openai.com/docs/guides/graders): Guide to using graders for evaluations.
 - [Launch apps with evaluations](https://vimeo.com/1105244173): Video on incorporating evals when deploying AI products.
 - [Model optimization guide](https://platform.openai.com/docs/guides/model-optimization): Guide on optimizing OpenAI models for performance and cost.
-- [Prompt Optimizer](https://platform.openai.com/docs/guides/prompt-optimizer): Guide to refining prompts with the Prompt Optimizer.
-- [Working with the Evals API](https://platform.openai.com/docs/guides/evals): Guide to building evaluations with the Evals API.
-- [Eval Driven System Design - From Prototype to Production](/cookbook/examples/partners/eval_driven_system_design/receipt_inspection): Cookbook for eval-driven design of a receipt parsing automation workflow.
-- [Evals API Use-case - Responses Evaluation](/cookbook/examples/evaluation/use-cases/responses-evaluation): Cookbook to evaluate new models against stored Responses API logs.

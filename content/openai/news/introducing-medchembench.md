@@ -48,7 +48,7 @@ These errors change the identity of the molecule being analyzed. This example te
 
 **Figure 1. The same input, different molecules**
 
-![Molecular reconstruction comparison: GPT-6 Astra preserves the correct 18-atom ring, GPT-5.6 Sol produces a smaller ring, and GPT-5.6 Luna produces disconnected fragments.](https://images.ctfassets.net/kftzwdyauwt9/1VTqzHLMhkmIYnsS9nSqau/bff555251736290c430519e004502198/introducing-medchembench-structure-comparison.png?w=3840&q=90&fm=webp)
+![Molecular reconstruction comparison: GPT-6 Astra preserves the correct 18-atom ring, GPT-5.6 Sol produces a smaller ring, and GPT-5.6 Luna produces disconnected fragments.](https://images.ctfassets.net/kftzwdyauwt9/1GWWA799NeXQdomAfhwbBl/5a309ac3f4c480cbd09c5817d85d020a/medchembench-compound-17-corrected.png?w=3840&q=90&fm=webp)
 
 *These selected answers for compound 17 show a correct reconstruction, a smaller ring, and disconnected fragments.*
 

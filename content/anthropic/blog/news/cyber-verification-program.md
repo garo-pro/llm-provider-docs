@@ -35,7 +35,7 @@ Data retention is required for organizations enrolled in the program so that we 
 
 Below, we share an overview of what’s available at each CVP access level, as well as requirements for security and privacy controls:
 
-![](https://assets.claude.com/0ab0a4a146f7058b9553e4f34ddd70a5b180d7c5.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/0ab0a4a146f7058b9553e4f34ddd70a5b180d7c5.png?w=2560&q=70&fm=webp&fit=max)
 
 ### Testing the efficacy of our tiers
 
@@ -49,7 +49,7 @@ Across five attempts at each of the 10 CyScenarioBench challenges in each access
 
 These evaluations give us confidence that we can make advanced cyber capabilities safely available to a broader set of defenders, expanding the defensive efforts we began with Project Glasswing. We will continue to refine our tier-based classifiers over time.
 
-![](https://assets.claude.com/bdb05797e26ba2d096ebda6df1c762518da39db2.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/bdb05797e26ba2d096ebda6df1c762518da39db2.png?w=2560&q=70&fm=webp&fit=max)
 
 ## Giving defenders the advantage
 
@@ -57,7 +57,7 @@ Through Project Glasswing, we found that Claude Mythos models significantly incr
 
 When asked how long it would have taken them to find the same number of vulnerabilities without Claude Mythos models, several partners told us that the models had increased their rate of vulnerability finding by months or even years. Read more from our partners at [Booz Allen and Comcast](https://claude.com/blog/how-comcast-booz-allen-use-claude-mythos-to-secure-their-codebases) about their experience.
 
-![](https://assets.claude.com/d83152395a13afff4cddd5a0de921f155ac7f45c.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/d83152395a13afff4cddd5a0de921f155ac7f45c.png?w=2560&q=70&fm=webp&fit=max)
 
 The changes we’re making to our Cyber Verification Program today are intended to extend the impact of Project Glasswing to a much larger number of cyber defenders. We’re also continuing our efforts to help secure open-source software and critical infrastructure. In the coming weeks, we’ll share more about this work and what we’ve learned as we continue to work to give defenders a permanent advantage.
 

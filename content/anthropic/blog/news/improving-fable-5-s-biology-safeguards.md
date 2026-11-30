@@ -35,7 +35,7 @@ Over the past several weeks, we've carefully rewritten the classifier’s consti
 
 As is illustrated in the diagram below, these updates meant that—compared to at the time of Fable 5’s launch—the classifier will trigger for many fewer benign biology-related requests.
 
-![](https://assets.claude.com/e6d3c7b32cc8a0798c0ad58a2340f846b3c8af42.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/e6d3c7b32cc8a0798c0ad58a2340f846b3c8af42.png?w=2560&q=70&fm=webp&fit=max)
 
 ### Conclusions
 

@@ -11,7 +11,7 @@ These updates build on Sonnet 4.5’s state of the art performance on financial 
 
 We’re releasing [Claude for Excel](https://claude.com/claude-for-excel) in beta as a research preview. This allows users to work directly with Claude in a sidebar in Microsoft Excel, where Claude can read, analyze, modify, and create new Excel workbooks. Claude provides full transparency about the actions it takes: it tracks and explains its changes and lets users navigate directly to the cells it references in its explanations.
 
-![This picture depicts Claude for Excel.](https://assets.claude.com/d7cb340f16dd982ca0484980d87945c9c5aa55b5.png?w=3840&q=75&fm=webp&fit=max)
+![This picture depicts Claude for Excel.](https://assets.claude.com/d7cb340f16dd982ca0484980d87945c9c5aa55b5.png?w=2560&q=70&fm=webp&fit=max)
 
 This means that Claude can discuss how a spreadsheet works, modify it while preserving its structure and formula dependencies, debug and fix cell formulas, populate templates with new data and assumptions, or build new spreadsheets entirely from scratch.
 
@@ -44,7 +44,7 @@ Earlier this month, we introduced [Agent Skills](https://www.anthropic.com/news/
 - **Earnings analyses** , which research quarterly transcripts and financials to extract important metrics, guidance changes, and management commentary;
 - **Initiating coverage reports** with industry analysis, company deep-dives, and valuation frameworks.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FNcBnxbEC0Ng%2Fmaxresdefault.jpg&w=3840&q=75)
+![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FNcBnxbEC0Ng%2Fmaxresdefault.jpg&w=2560&q=75)
 
 As with Claude for Excel, these new skills are being rolled out in preview for Max, Enterprise, and Teams users. You can sign up on behalf of your team or organization [here](https://docs.google.com/forms/d/e/1FAIpQLSdXOB2bR7r_YhwENL1VplbgWvQ96YhInhHj5Fr9_V_MAOCiNQ/viewform).
 
@@ -54,7 +54,7 @@ Claude is already widely used by leading banking, asset management, insurance, a
 
 Below, Alexander Bricken, Applied AI Lead for Financial Services, and Nicholas Lin, Head of Product for Financial Services, discuss Anthropic’s research and product strategy within financial services, as well as customer examples.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2Fa8PmR-fNQ_0%2Fmaxresdefault.jpg&w=3840&q=75)
+![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2Fa8PmR-fNQ_0%2Fmaxresdefault.jpg&w=2560&q=75)
 
 ## Getting started
 

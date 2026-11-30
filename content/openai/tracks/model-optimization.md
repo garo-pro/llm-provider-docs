@@ -73,7 +73,7 @@ Vision fine-tuning allows you to teach the model what is special about each imag
 Distillation is a way to transfer a stronger model's behavior to a smaller "student" model, maintaining performance while improving speed and cost.
 With distillation, you can deliver the same experience with quicker responses at lower cost.
 
-We've now introduced distillation as a built-in feature in the OpenAI platform, working in tandem with our Evaluations product.
+Evaluate a distilled model to check that it preserves the behavior you need.
 
 Explore the following resources to learn more about the concept of distillation.
 
@@ -82,7 +82,7 @@ Explore the following resources to learn more about the concept of distillation.
 You can't measure a model's performance or compare it to other models if you don't have a way to evaluate it.
 This is where evals come in.
 
-You can use our Evals API and dashboard to create evals allowing to compare models on the same use cases.
+Use [Promptfoo](/api/docs/guides/promptfoo-codex) to compare models using the same test cases and assertions.
 
 A typical model optimization flow would look like this:
 
@@ -92,7 +92,7 @@ A typical model optimization flow would look like this:
 4. Distill the larger model's outputs to a smaller model
 5. Evaluate the new fine-tuned model's performance
 
-This process will be substantially different depending on your use case, and will likely require multiple iterations, but you can leverage the Evals dashboard to experiment and iterate fast.
+Compare the smaller model to your baseline after each change to measure where it improves or regresses.
 
 Next, we'll see how you can apply these techniques in practice.
 
@@ -103,7 +103,7 @@ In this section, we'll cover the practical aspects of fine-tuning, evals, and di
 ### Graders
 
 You can evaluate a task in many different ways—either checking correctness or subjectively evaluating output.
-You can do this with your own custom logic, or you can also use our graders API to define various graders you can use with our Evals product.
+Use [Promptfoo assertions](/api/docs/guides/promptfoo-codex) to check expected values or score responses against a rubric.
 
 ### Distillation in action
 

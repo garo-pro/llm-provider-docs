@@ -7,7 +7,7 @@ Markdown Content:
 
 Catch more bugs before they reach production.
 
-Code Review is out of research preview and available to Claude Team and Enterprise organizations.
+[Code Review](https://claude.com/product/code-review) is out of research preview and available to Claude Team and Enterprise organizations.
 
 Eligible Claude Enterprise organizations can claim at least $10,000 in Code Review credits by January 15, 2027. Credits expire 30 days after you claim them. [Terms apply.](https://support.claude.com/en/articles/17603594-free-code-review-promotional-credits-for-claude-enterprise)
 

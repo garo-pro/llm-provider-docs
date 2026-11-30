@@ -37,7 +37,7 @@ Mostly, agents are writing code. Interviewees described 100 pieces of software t
 
 How have human organizations harnessed these new assistants? We use our interviews to explore several aspects of these deployments. We begin by estimating how much value interviewees ascribe to AI deployments and relate that to a measure of how much organizational change they required to implement. Figure 1 plots nearly 300 AI applications that interviewees discussed in detail. We define an application as a specific AI use case in a specific company. We coded discussions of each application according to the value interviewees attributed to it and the extent to which the organization had to make significant organizational changes to accommodate it. These value assessments are primarily qualitative descriptions on the part of interviewees, not typically based on A/B tests or other quantitative assessments.[1](https://www.anthropic.com#footnote-1)
 
-![](https://assets.claude.com/c31ec00df169743b88562ec419df063053313cfd.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/c31ec00df169743b88562ec419df063053313cfd.png?w=2560&q=70&fm=webp&fit=max)
 
 **AI use cases by organization.**
 
@@ -51,7 +51,7 @@ There are several reasons why the most valuable applications led to significant 
 
 Next, we studied what, exactly, value means in the context of AI adoption. Figure 2 shows that interviewees described most AI applications as adding value by increasing a firm’s output rather than cutting costs. Around half of the applications that increased output were due to AI accelerating or expanding existing work. The other half were the result of AI improving the quality of products and services or creating new products altogether. For instance, a medical group improved service quality by using AI to give patients an up-front estimate of after-insurance costs. A commercial real estate manager mocked up vacant units for potential tenants with their own branding (“Here’s what your sandwich place would look like in this space”). A dental company introduced an after-hours AI answering service, so patients’ midnight calls no longer went to voicemail.
 
-![](https://assets.claude.com/b8a511edb078752c5aa30a54fcb1f882a39d5a2f.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/b8a511edb078752c5aa30a54fcb1f882a39d5a2f.png?w=2560&q=70&fm=webp&fit=max)
 
 **How often different types of AI value come up in 66 interviews.**
 
@@ -113,7 +113,7 @@ Likewise, an engineer at a government services firm considered using AI to custo
 
 Figure 3 summarizes the 140 pieces of software that interviewees described as being built with AI, broken down by the software’s purpose and the role of the person who worked with AI to build it. It shows that product features and technical infrastructure remain solidly within the purview of technical employees, while nontechnical employees focus on internal apps and dashboards. This implies that the bulk of software built by nondevelopers still requires support or infrastructure from technical employees.
 
-![](https://assets.claude.com/2cfb3389391d51357b0fcf4b360e0e20faaabaff.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/2cfb3389391d51357b0fcf4b360e0e20faaabaff.png?w=2560&q=70&fm=webp&fit=max)
 
 **Software built with AI, across technical and nontechnical functions.**
 
@@ -125,7 +125,7 @@ These uneven changes in productivity can also run into organizational politics. 
 
 Figure 4 summarizes the bottlenecks to deriving value from AI discussed across the interviews. Many involve the uneven acceleration of tasks. The difficulty of reviewing AI outputs came up again and again, as their volume swamped scarce human attention. In one incident, an agent added an errant “S” to an API endpoint and broke a carefully planned feature release. In other cases, when coding accelerated, other functions could not keep up. Uneven employee adoption was also common, as the enthusiasm of power users failed to rub off on their peers. Companies also often noted that they lacked the necessary context and infrastructure to support AI-generated software. By contrast, customer skepticism and regulation were rarely cited as bottlenecks. The bulk of bottlenecks appear to emerge from the process of adopting AI within the organization itself.
 
-![Embedded artifact](https://assets.claude.com/2dbedd21386ce0c58466096b0cc640231b76ce6c.png?w=3840&q=75&fm=webp&fit=max)
+![Embedded artifact](https://assets.claude.com/2dbedd21386ce0c58466096b0cc640231b76ce6c.png?w=2560&q=70&fm=webp&fit=max)
 
 **Bottlenecks to getting value from AI.**
 
@@ -147,7 +147,7 @@ When firms broaden employees’ roles, individuals become responsible for an ent
 
 As production—not just of code but also of legal research, data analysis, financial modeling, and other aspects of knowledge work—speeds up, agreeing on what to build across the organization can become slow and costly. But the more a single individual or a small team controls an entire workflow, the less these [coordination costs](https://doi.org/10.1086/209962) appear. One executive described rethinking their lead sourcing, account executive, and customer success roles, merging them into a single role that handles the whole customer life cycle. AI tools made keeping up with the details of each step in the deal process easier, and made the “context loss” associated with handing a task off to a colleague more costly. One startup founder described exclusively employing individual contributors and giving each of them ownership over a distinct part of the product and business. At another company, a manager explained that “we essentially collapse designer, product manager, engineer, and QA, and even infrastructure, into a singular role.” Another engineering leader aimed at “more full-body contact of engineers with customers.” Figure 5 shows examples of roles broadening from specific functions to whole workflows.
 
-![](https://assets.claude.com/91b8f4998c83a5b4af153c6d8ea6737c71a9e2f2.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/91b8f4998c83a5b4af153c6d8ea6737c71a9e2f2.png?w=2560&q=70&fm=webp&fit=max)
 
 **Examples of role broadening.**
 
@@ -171,7 +171,7 @@ Figure 6 shows what these role changes look like across a variety of jobs. As so
 
 Representatives at the largest firms we interviewed said they were systematically inventorying employees’ skills and tracking shifts in their labor needs to formalize these changes. At one HR support firm, an agentic workflow automated the work of a team that had assessed clients’ employees for benefits eligibility. The team pivoted to client-facing work, answering calls and providing high-touch customer support, which the company had not previously had the resources to do. At a construction company, a contract administrator helped automate their own data-gathering work and was redeployed to integrate AI across the company and maintain agentic workflows. Redeployments like these can keep automation from leading to layoffs.
 
-![Embedded artifact](https://assets.claude.com/6f10ea6a3d2cb3d21aa39137a38c40658925847b.png?w=3840&q=75&fm=webp&fit=max)
+![Embedded artifact](https://assets.claude.com/6f10ea6a3d2cb3d21aa39137a38c40658925847b.png?w=2560&q=70&fm=webp&fit=max)
 
 **Task reallocation across jobs.**
 

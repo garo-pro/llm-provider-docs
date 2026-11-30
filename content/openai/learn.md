@@ -15,7 +15,6 @@ Curated resources are listed here with their canonical destination URLs.
 - [Agents SDK — TypeScript](https://github.com/openai/openai-agents-js): TypeScript SDK for developing agents with OpenAI.
 - [Agents SDK quickstart](https://openai.github.io/openai-agents-python/quickstart/): Quickstart project for building agents with the Agents SDK.
 - [ChatKit advanced samples](https://github.com/openai/openai-chatkit-advanced-samples): Advanced samples showcasing the capabilities of ChatKit (part of AgentKit).
-- [ChatKit starter app](https://github.com/openai/openai-chatkit-starter-app): Integrate ChatKit with an Agent Builder workflow in your application.
 - [Computer Use API — starter app](https://github.com/openai/openai-cua-sample-app): Sample app showcasing Computer Use API integration.
 - [CS agents demo](https://github.com/openai/openai-cs-agents-demo): Demo showcasing customer service agents orchestration.
 - [Frontend testing demo](https://github.com/openai/openai-testing-agent-demo): Demo application for frontend testing using CUA.
@@ -35,8 +34,6 @@ Curated resources are listed here with their canonical destination URLs.
 - [Comparing Speech-to-Text Methods with the OpenAI API](https://developers.openai.com/cookbook/examples/speech_transcription_methods): Cookbook to compare speech-to-text methods and choose the right approach.
 - [Developing Hallucination Guardrails](https://developers.openai.com/cookbook/examples/developing_hallucination_guardrails): Cookbook to build hallucination guardrails with evals for support agents.
 - [Doing RAG on PDFs using File Search in the Responses API](https://developers.openai.com/cookbook/examples/file_search_responses): Cookbook to search PDFs with the Responses API file search tool.
-- [Eval Driven System Design - From Prototype to Production](https://developers.openai.com/cookbook/examples/partners/eval_driven_system_design/receipt_inspection): Cookbook for eval-driven design of a receipt parsing automation workflow.
-- [Evals API Use-case - Responses Evaluation](https://developers.openai.com/cookbook/examples/evaluation/use-cases/responses-evaluation): Cookbook to evaluate new models against stored Responses API logs.
 - [Fine-tuning with gpt-oss and Hugging Face Transformers](https://developers.openai.com/cookbook/articles/gpt-oss/fine-tune-transfomers): Authored by: Edward Beeching, Quentin Gallouédec, and Lewis Tunstall Large reasoning models like OpenAI o3 generate a chain-of-thought to improve the accuracy a
 - [Generate images with GPT Image](https://developers.openai.com/cookbook/examples/generate_images_with_gpt_image): Cookbook to generate and edit images with GPT Image capabilities.
 - [Generate images with high input fidelity](https://developers.openai.com/cookbook/examples/generate_images_with_high_input_fidelity): Cookbook to preserve image details using high input fidelity in Image API.
@@ -82,8 +79,8 @@ Curated resources are listed here with their canonical destination URLs.
 - [Fine-tuning guide](https://platform.openai.com/docs/guides/fine-tuning): Comprehensive guide to fine-tuning OpenAI models.
 - [Flex processing guide](https://platform.openai.com/docs/guides/flex-processing): Guide on how to reduce costs with flex processing
 - [Function calling guide](https://platform.openai.com/docs/guides/function-calling): Introduction to function calling with OpenAI models.
-- [Getting Started with Evals](https://platform.openai.com/docs/guides/evaluation-getting-started): Step-by-step guide to setting up your first eval.
-- [Graders](https://platform.openai.com/docs/guides/graders): Guide to using graders for evaluations.
+- [Get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex): Set up repeatable evaluations with Promptfoo.
+- [Graders](https://platform.openai.com/docs/guides/graders): Guide to using graders for fine-tuning.
 - [Image generation guide](https://platform.openai.com/docs/guides/image-generation): Guide to generating images using OpenAI models.
 - [Keep costs low & accuracy high](https://platform.openai.com/docs/guides/reasoning-best-practices#how-to-keep-costs-low-and-accuracy-high): Guide on balancing cost efficiency with model accuracy.
 - [Latency optimization guide](https://developers.openai.com/api/docs/guides/latency-optimization): Best practices for reducing model response latency.
@@ -97,7 +94,6 @@ Curated resources are listed here with their canonical destination URLs.
 - [Predicted outputs guide](https://platform.openai.com/docs/guides/predicted-outputs): Guide to understanding and using predicted outputs.
 - [Production best practices](https://platform.openai.com/docs/guides/production-best-practices): Guide on best practices for running AI applications in production
 - [Prompt engineering guide](https://platform.openai.com/docs/guides/realtime-transcription): Detailed guide on prompt engineering strategies.
-- [Prompt Optimizer](https://platform.openai.com/docs/guides/prompt-optimizer): Guide to refining prompts with the Prompt Optimizer.
 - [RAG technique overview](https://platform.openai.com/docs/guides/optimizing-llm-accuracy#retrieval-augmented-generation-rag): Overview of retrieval-augmented generation techniques.
 - [Rate limits guide](https://platform.openai.com/docs/guides/rate-limits): Guide to understanding and managing rate limits
 - [Realtime and audio guide](https://platform.openai.com/docs/guides/realtime): Guide to choosing realtime and audio build paths.
@@ -123,7 +119,6 @@ Curated resources are listed here with their canonical destination URLs.
 - [Voice agents guide](https://platform.openai.com/docs/guides/voice-agents): Guide to building voice agents using speech-to-speech API.
 - [Voice applications intro](https://platform.openai.com/docs/guides/voice-agents?voice-agent-architecture=speech-to-speech#speech-to-speech-realtime-architecture): Introduction to building voice-enabled applications with OpenAI.
 - [Web search guide](https://platform.openai.com/docs/guides/tools-web-search): Guide to using web search with the Responses API.
-- [Working with the Evals API](https://platform.openai.com/docs/guides/evals): Guide to building evaluations with the Evals API.
 
 ## Video
 - [4o image generation intro](https://www.youtube.com/watch?v=2f3K43FHRKo): Video introduction to 4o model image generation capabilities.

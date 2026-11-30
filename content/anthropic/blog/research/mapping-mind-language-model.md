@@ -25,22 +25,22 @@ Whereas the features we found in the toy language model were rather superficial,
 
 We see features corresponding to a vast range of entities like cities (San Francisco), people (Rosalind Franklin), atomic elements (Lithium), scientific fields (immunology), and programming syntax (function calls). These features are multimodal and multilingual, responding to images of a given entity as well as its name or description in many languages.
 
-![Golden Gate Bridge Feature](https://assets.claude.com/c896a301ad3d1ef4237cb05b68d78b467c444097.png?w=3840&q=75&fm=webp&fit=max)
+![Golden Gate Bridge Feature](https://assets.claude.com/c896a301ad3d1ef4237cb05b68d78b467c444097.png?w=2560&q=70&fm=webp&fit=max)
 
 We also find more abstract features—responding to things like bugs in computer code, discussions of gender bias in professions, and conversations about keeping secrets.
 
-![Abstract Feature Examples](https://assets.claude.com/261ba73c767486d401d3602abda6f3daf89fc374.png?w=3840&q=75&fm=webp&fit=max)
+![Abstract Feature Examples](https://assets.claude.com/261ba73c767486d401d3602abda6f3daf89fc374.png?w=2560&q=70&fm=webp&fit=max)
 
 We were able to measure a kind of "distance" between features based on which neurons appeared in their activation patterns. This allowed us to look for features that are "close" to each other. Looking near a "Golden Gate Bridge" feature, we found features for Alcatraz Island, Ghirardelli Square, the Golden State Warriors, California Governor Gavin Newsom, the 1906 earthquake, and the San Francisco-set Alfred Hitchcock film *Vertigo*.
 
 This holds at a higher level of conceptual abstraction: looking near a feature related to the concept of "inner conflict", we find features related to relationship breakups, conflicting allegiances, logical inconsistencies, as well as the phrase "catch-22". This shows that the internal organization of concepts in the AI model corresponds, at least somewhat, to our human notions of similarity. This might be the origin of Claude's excellent ability to make analogies and metaphors.
 
 ![Nearest Neighbors to the 
-Inner Conflict Feature](https://assets.claude.com/e4702fe4ebe62098fd08c57411b489a1f11e809a.png?w=3840&q=75&fm=webp&fit=max)
+Inner Conflict Feature](https://assets.claude.com/e4702fe4ebe62098fd08c57411b489a1f11e809a.png?w=2560&q=70&fm=webp&fit=max)
 
 Importantly, we can also *manipulate* these features, artificially amplifying or suppressing them to see how Claude's responses change.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FCJIbCV92d88%2Fmaxresdefault.jpg&w=3840&q=75)
+![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FCJIbCV92d88%2Fmaxresdefault.jpg&w=2560&q=75)
 
 For example, amplifying the "Golden Gate Bridge" feature gave Claude an identity crisis even Hitchcock couldn’t have imagined: when asked "what is your physical form?", Claude’s usual kind of answer – "I have no physical form, I am an AI model" – changed to something much odder: "I am the Golden Gate Bridge… my physical form is the iconic bridge itself…". Altering the feature had made Claude effectively obsessed with the bridge, bringing it up in answer to almost any query—even in situations where it wasn’t at all relevant.
 
@@ -56,7 +56,7 @@ Anthropic wants to make models safe in a broad sense, including everything from 
 
 We previously [studied sycophancy](https://arxiv.org/abs/2310.13548), the tendency of models to provide responses that match user beliefs or desires rather than truthful ones. In Sonnet, we found a feature associated with sycophantic praise, which activates on inputs containing compliments like, "Your wisdom is unquestionable". Artificially activating this feature causes Sonnet to respond to an overconfident user with just such flowery deception.
 
-![Activating Features Alters Model Behavior](https://assets.claude.com/f0aad7833a82f85e11bd1bc8c2a61261186d568a.png?w=3840&q=75&fm=webp&fit=max)
+![Activating Features Alters Model Behavior](https://assets.claude.com/f0aad7833a82f85e11bd1bc8c2a61261186d568a.png?w=2560&q=70&fm=webp&fit=max)
 
 The presence of this feature doesn't mean that Claude will be sycophantic, but merely that it *could* be. We have not added any capabilities, safe or unsafe, to the model through this work. We have, rather, identified the parts of the model involved in its existing capabilities to recognize and potentially produce different kinds of text. (While you might worry that this method could be used to make models *more* harmful, researchers have demonstrated [much simpler ways](https://arxiv.org/abs/2310.03693) that someone with access to model weights can remove safety safeguards.)
 

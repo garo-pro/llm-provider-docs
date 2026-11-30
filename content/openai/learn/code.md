@@ -6,7 +6,6 @@
 
 - [Sora starter app](https://github.com/openai/openai-sora-sample-app): Sample app showcasing integrations with Sora in the API.
 - [ChatKit advanced samples](https://github.com/openai/openai-chatkit-advanced-samples): Advanced samples showcasing the capabilities of ChatKit (part of AgentKit).
-- [ChatKit starter app](https://github.com/openai/openai-chatkit-starter-app): Integrate ChatKit with an Agent Builder workflow in your application.
 - [Plugin UI examples](https://github.com/openai/openai-apps-sdk-examples): Example UI and corresponding MCP servers for ChatGPT plugins.
 - [Agents SDK — Python](https://github.com/openai/openai-agents-python): Python SDK for developing agents with OpenAI.
 - [Agents SDK — TypeScript](https://github.com/openai/openai-agents-js): TypeScript SDK for developing agents with OpenAI.

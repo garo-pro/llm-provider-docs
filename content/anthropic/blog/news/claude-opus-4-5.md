@@ -7,7 +7,7 @@ Our newest model, Claude Opus 4.5, is available today. It’s intelligent, effic
 
 Claude Opus 4.5 is state-of-the-art on tests of real-world software engineering:
 
-![Chart comparing frontier models on SWE-bench Verified where Opus 4.5 scores highest](https://assets.claude.com/7022a87aeb6eab1458d68412bc927306224ea9eb.png?w=3840&q=75&fm=webp&fit=max)
+![Chart comparing frontier models on SWE-bench Verified where Opus 4.5 scores highest](https://assets.claude.com/7022a87aeb6eab1458d68412bc927306224ea9eb.png?w=2560&q=70&fm=webp&fit=max)
 
 Opus 4.5 is available today on our apps, our API, and on all three major cloud platforms. If you’re a developer, simply use `claude-opus-4-5-20251101` via the [Claude API](https://platform.claude.com/docs/en/about-claude/models/overview). Pricing is now $5/$25 per million tokens—making Opus-level capabilities accessible to even more users, teams, and enterprises.
 
@@ -27,9 +27,9 @@ The take-home test is designed to assess technical ability and judgment under ti
 
 Software engineering isn’t the only area on which Claude Opus 4.5 has improved. Capabilities are higher across the board—Opus 4.5 has better vision, reasoning, and mathematics skills than its predecessors, and it is state-of-the-art in many domains:[2](https://www.anthropic.com#footnote-2)
 
-![Comparison table showing frontier model performance across popular benchmarks](https://assets.claude.com/09de095098bf5eb5c64945a5a08938198ac25196.png?w=3840&q=75&fm=webp&fit=max)
+![Comparison table showing frontier model performance across popular benchmarks](https://assets.claude.com/09de095098bf5eb5c64945a5a08938198ac25196.png?w=2560&q=70&fm=webp&fit=max)
 
-![](https://assets.claude.com/c8852ce850bf63ef8225a261f39e717453a9f128.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/c8852ce850bf63ef8225a261f39e717453a9f128.png?w=2560&q=70&fm=webp&fit=max)
 
 The model’s capabilities outpace some of the benchmarks we use in our tests. A common benchmark for agentic capabilities is [τ2-bench](https://github.com/sierra-research/tau2-bench), which measures the performance of agents in real-world, multi-turn tasks. In one scenario, models have to act as an airline service agent helping a distressed customer. The benchmark expects models to refuse a modification to a basic economy booking since the airline doesn’t allow changes to that class of tickets. Instead, Opus 4.5 found an insightful (and legitimate) way to solve the problem: upgrade the cabin first, *then* modify the flights.
 
@@ -41,11 +41,11 @@ In other contexts, finding clever paths around intended constraints could count 
 
 As we state in our [system card](https://www.anthropic.com/claude-opus-4-5-system-card), Claude Opus 4.5 is the most robustly aligned model we have released to date and, we suspect, the best-aligned frontier model by any developer. It continues our trend towards safer and more secure models:
 
-![](https://assets.claude.com/d20daa7dc0e8fbd3fce3bcb0107c00992d12bb59.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/d20daa7dc0e8fbd3fce3bcb0107c00992d12bb59.png?w=2560&q=70&fm=webp&fit=max)
 
 Our customers often use Claude for critical tasks. They want to be assured that, in the face of malicious attacks by hackers and cybercriminals, Claude has the training and the “street smarts” to avoid trouble. With Opus 4.5, we’ve made substantial progress in robustness against prompt injection attacks, which smuggle in deceptive instructions to fool the model into harmful behavior. Opus 4.5 is harder to trick with prompt injection than any other frontier model in the industry:
 
-![](https://assets.claude.com/ec661234f9fc762a1ff7d54be956c62ae43ee7f5.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/ec661234f9fc762a1ff7d54be956c62ae43ee7f5.png?w=2560&q=70&fm=webp&fit=max)
 
 [Gray Swan](https://www.grayswan.ai/).
 
@@ -59,11 +59,11 @@ But different tasks call for different tradeoffs. Sometimes developers want a mo
 
 Set to a medium effort level, Opus 4.5 matches Sonnet 4.5’s best score on SWE-bench Verified, but uses 76% fewer output tokens. At its highest effort level, Opus 4.5 exceeds Sonnet 4.5 performance by 4.3 percentage points—while using 48% fewer tokens.
 
-![](https://assets.claude.com/de8c1e205f0d46298dc6fc6082b8fe706566dbaa.png?w=3840&q=75&fm=webp&fit=max)
+![](https://assets.claude.com/de8c1e205f0d46298dc6fc6082b8fe706566dbaa.png?w=2560&q=70&fm=webp&fit=max)
 
 With [effort control](https://platform.claude.com/docs/en/build-with-claude/effort), [context compaction](https://platform.claude.com/docs/en/build-with-claude/context-editing#client-side-compaction-sdk), and [advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use), Claude Opus 4.5 runs longer, does more, and requires less intervention.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2F2MJDdzSXL74%2Fmaxresdefault.jpg&w=3840&q=75)
+![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2F2MJDdzSXL74%2Fmaxresdefault.jpg&w=2560&q=75)
 
 Our [context management](https://platform.claude.com/docs/en/build-with-claude/context-editing) and [memory capabilities](https://platform.claude.com/docs/en/build-with-claude/context-editing#using-with-the-memory-tool) can dramatically boost performance on agentic tasks. Opus 4.5 is also very effective at managing a team of subagents, enabling the construction of complex, well-coordinated multi-agent systems. In our testing, the combination of all these techniques boosted Opus 4.5’s performance on a deep research evaluation by almost 15 percentage points<sup>[4](https://www.anthropic.com#footnote-4)</sup>.
 
@@ -75,10 +75,10 @@ Products like Claude Code show what’s possible when the kinds of upgrades we�
 
 Claude Code is also now [available in our desktop app](https://claude.ai/download), letting you run multiple local and remote sessions in parallel: perhaps one agent fixes bugs, another researches GitHub, and a third updates docs.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FzrcCS9oHjtI%2Fmaxresdefault.jpg&w=3840&q=75)
+![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FzrcCS9oHjtI%2Fmaxresdefault.jpg&w=2560&q=75)
 
 For [Claude app](https://www.claude.com/product/overview) users, long conversations no longer hit a wall—Claude automatically summarizes earlier context as needed, so you can keep the chat going. [Claude for Chrome](https://claude.ai/chrome), which lets Claude handle tasks across your browser tabs, is now available to all Max users. We announced [Claude for Excel](https://www.claude.com/claude-for-excel) in October, and as of today we've expanded beta access to all Max, Team, and Enterprise users. Each of these updates takes advantage of Claude Opus 4.5’s market-leading performance in using computers, spreadsheets, and handling long-running tasks.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FLpGpwhORWr0%2Fmaxresdefault.jpg&w=3840&q=75)
+![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FLpGpwhORWr0%2Fmaxresdefault.jpg&w=2560&q=75)
 
 For Claude and Claude Code users with access to Opus 4.5, we’ve removed Opus-specific caps. For Max and Team Premium users, we’ve increased overall usage limits, meaning you’ll have roughly the same number of Opus tokens as you previously had with Sonnet. We’re updating usage limits to make sure you’re able to use Opus 4.5 for daily work. These limits are specific to Opus 4.5. As future models surpass it, we expect to update limits as needed.

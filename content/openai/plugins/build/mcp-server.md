@@ -39,6 +39,14 @@ pip install mcp
 
 
 
+For these examples, use Python 3.11 or later and install the SDK with `python -m pip install mcp==1.30.0`. Save one example as `server.py` and run `python server.py`. In MCP Inspector, connect to `http://localhost:3000/mcp`.
+
+
+
+
+
+
+
 For the Ruby examples, use Ruby 3.3 and install `mcp` version `1.10.0`, `rackup` version `2.3`, and `webrick`. Save one complete server example as `main.rb`, then run `ruby main.rb`. It listens for Streamable HTTP requests at `http://localhost:3000/mcp`.
 
 
@@ -48,6 +56,20 @@ For the Ruby examples, use Ruby 3.3 and install `mcp` version `1.10.0`, `rackup`
 
 
 For the Go examples, use Go 1.26 or later and install `github.com/modelcontextprotocol/go-sdk` version `v1.8.0` in your Go module. Save one complete server example as `main.go`, then run `go run .`. It listens for Streamable HTTP requests at `http://localhost:3000/mcp`.
+
+
+
+
+
+
+
+Use Java 17 or later. Add these Maven dependencies to your project.
+
+- `io.modelcontextprotocol.sdk:mcp-core:1.1.5`
+- `io.modelcontextprotocol.sdk:mcp-json-jackson2:1.1.5`
+- `org.eclipse.jetty.ee10:jetty-ee10-servlet:12.0.41`
+
+Save one example in a `.java` file named after its public class. Run the class's `main` method, then connect to `http://localhost:3000/mcp` in MCP Inspector.
 
 
 
@@ -65,6 +87,15 @@ const server = new McpServer({
   name: "acme-projects",
   version: "1.0.0",
 });
+```
+
+```python
+from mcp.server.fastmcp import FastMCP
+
+server = FastMCP("acme-projects", port=3000, stateless_http=True, json_response=True)
+
+if __name__ == "__main__":
+    server.run(transport="streamable-http")
 ```
 
 ```go
@@ -112,6 +143,68 @@ func main() {
 		log.Fatal(err)
 	}
 	<-shutdownDone
+}
+```
+
+```java
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import io.modelcontextprotocol.json.jackson2.JacksonMcpJsonMapper;
+import io.modelcontextprotocol.server.McpServer;
+import io.modelcontextprotocol.server.McpStatelessSyncServer;
+import io.modelcontextprotocol.server.transport.DefaultServerTransportSecurityValidator;
+import io.modelcontextprotocol.server.transport.HttpServletStatelessServerTransport;
+import io.modelcontextprotocol.spec.McpSchema;
+import java.util.List;
+import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
+import org.eclipse.jetty.ee10.servlet.ServletHolder;
+import org.eclipse.jetty.server.Server;
+import org.eclipse.jetty.server.ServerConnector;
+
+public final class AppsSdkMcpCreateTheServer {
+  public static McpStatelessSyncServer createServer(HttpServletStatelessServerTransport transport) {
+    return McpServer.sync(transport)
+        .serverInfo("acme-projects", "1.0.0")
+        .capabilities(McpSchema.ServerCapabilities.builder().tools(false).build())
+        .build();
+  }
+
+  private AppsSdkMcpCreateTheServer() {}
+
+  public static void main(String[] args) throws Exception {
+    var mapper = new JacksonMcpJsonMapper(JsonMapper.builder().build());
+    var transport =
+        HttpServletStatelessServerTransport.builder()
+            .jsonMapper(mapper)
+            .messageEndpoint("/mcp")
+            .securityValidator(
+                DefaultServerTransportSecurityValidator.builder()
+                    .allowedHosts(List.of("localhost:*", "127.0.0.1:*"))
+                    .allowedOrigins(List.of("http://localhost:6274", "http://127.0.0.1:6274"))
+                    .build())
+            .build();
+    var server = createServer(transport);
+    var httpServer = new Server();
+    var connector = new ServerConnector(httpServer);
+    connector.setHost("127.0.0.1");
+    connector.setPort(3000);
+    httpServer.addConnector(connector);
+    var context = new ServletContextHandler();
+    context.setContextPath("/");
+    context.addServlet(new ServletHolder(transport), "/mcp");
+    httpServer.setHandler(context);
+    try {
+      httpServer.start();
+      System.out.println(
+          "MCP server listening at http://127.0.0.1:" + connector.getLocalPort() + "/mcp");
+      httpServer.join();
+    } finally {
+      try {
+        server.closeGracefully().block();
+      } finally {
+        httpServer.stop();
+      }
+    }
+  }
 }
 ```
 
@@ -224,6 +317,21 @@ const server = new McpServer(
 );
 ```
 
+```python
+from mcp.server.fastmcp import FastMCP
+
+server = FastMCP(
+    "acme-projects",
+    instructions="Before updating a project, call get_project to confirm its ID and current status.",
+    port=3000,
+    stateless_http=True,
+    json_response=True,
+)
+
+if __name__ == "__main__":
+    server.run(transport="streamable-http")
+```
+
 ```go
 package main
 
@@ -269,6 +377,70 @@ func main() {
 		log.Fatal(err)
 	}
 	<-shutdownDone
+}
+```
+
+```java
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import io.modelcontextprotocol.json.jackson2.JacksonMcpJsonMapper;
+import io.modelcontextprotocol.server.McpServer;
+import io.modelcontextprotocol.server.McpStatelessSyncServer;
+import io.modelcontextprotocol.server.transport.DefaultServerTransportSecurityValidator;
+import io.modelcontextprotocol.server.transport.HttpServletStatelessServerTransport;
+import io.modelcontextprotocol.spec.McpSchema;
+import java.util.List;
+import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
+import org.eclipse.jetty.ee10.servlet.ServletHolder;
+import org.eclipse.jetty.server.Server;
+import org.eclipse.jetty.server.ServerConnector;
+
+public final class AppsSdkMcpCreateTheServerWithInstructions {
+  public static McpStatelessSyncServer createServer(HttpServletStatelessServerTransport transport) {
+    return McpServer.sync(transport)
+        .serverInfo("acme-projects", "1.0.0")
+        .capabilities(McpSchema.ServerCapabilities.builder().tools(false).build())
+        .instructions(
+            "Before updating a project, call get_project to confirm its ID and current status.")
+        .build();
+  }
+
+  private AppsSdkMcpCreateTheServerWithInstructions() {}
+
+  public static void main(String[] args) throws Exception {
+    var mapper = new JacksonMcpJsonMapper(JsonMapper.builder().build());
+    var transport =
+        HttpServletStatelessServerTransport.builder()
+            .jsonMapper(mapper)
+            .messageEndpoint("/mcp")
+            .securityValidator(
+                DefaultServerTransportSecurityValidator.builder()
+                    .allowedHosts(List.of("localhost:*", "127.0.0.1:*"))
+                    .allowedOrigins(List.of("http://localhost:6274", "http://127.0.0.1:6274"))
+                    .build())
+            .build();
+    var server = createServer(transport);
+    var httpServer = new Server();
+    var connector = new ServerConnector(httpServer);
+    connector.setHost("127.0.0.1");
+    connector.setPort(3000);
+    httpServer.addConnector(connector);
+    var context = new ServletContextHandler();
+    context.setContextPath("/");
+    context.addServlet(new ServletHolder(transport), "/mcp");
+    httpServer.setHandler(context);
+    try {
+      httpServer.start();
+      System.out.println(
+          "MCP server listening at http://127.0.0.1:" + connector.getLocalPort() + "/mcp");
+      httpServer.join();
+    } finally {
+      try {
+        server.closeGracefully().block();
+      } finally {
+        httpServer.stop();
+      }
+    }
+  }
 }
 ```
 
@@ -434,6 +606,52 @@ server.registerTool(
 );
 ```
 
+```python
+from typing import Annotated, Literal
+from pydantic import BaseModel
+from mcp.server.fastmcp import FastMCP
+from mcp.types import CallToolResult, TextContent, ToolAnnotations
+
+server = FastMCP("docs-example", port=3000, stateless_http=True, json_response=True)
+
+
+class Project(BaseModel):
+    id: str
+    name: str
+    status: Literal["active", "archived"]
+
+
+class ProjectsOutput(BaseModel):
+    projects: list[Project]
+
+
+@server.tool(
+    title="List projects",
+    description="Use this when the user wants to find or review projects in their Acme workspace.",
+    annotations=ToolAnnotations(
+        readOnlyHint=True, openWorldHint=False, destructiveHint=False
+    ),
+)
+def list_projects(
+    status: Literal["active", "archived"] | None = None,
+) -> Annotated[CallToolResult, ProjectsOutput]:
+    # Local example data; replace with your application's project store.
+    projects = [
+        {"id": "project-1", "name": "Website", "status": "active"},
+        {"id": "project-2", "name": "Launch", "status": "archived"},
+    ]
+    if status is not None:
+        projects = [project for project in projects if project["status"] == status]
+    return CallToolResult(
+        content=[TextContent(type="text", text=f"Found {len(projects)} projects.")],
+        structuredContent={"projects": projects},
+    )
+
+
+if __name__ == "__main__":
+    server.run(transport="streamable-http")
+```
+
 ```go
 package main
 
@@ -511,6 +729,150 @@ func main() {
 		log.Fatal(err)
 	}
 	<-shutdownDone
+}
+```
+
+```java
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import io.modelcontextprotocol.json.jackson2.JacksonMcpJsonMapper;
+import io.modelcontextprotocol.server.McpServer;
+import io.modelcontextprotocol.server.McpStatelessSyncServer;
+import io.modelcontextprotocol.server.transport.DefaultServerTransportSecurityValidator;
+import io.modelcontextprotocol.server.transport.HttpServletStatelessServerTransport;
+import io.modelcontextprotocol.spec.McpSchema;
+import java.util.List;
+import java.util.Map;
+import org.eclipse.jetty.ee10.servlet.ServletContextHandler;
+import org.eclipse.jetty.ee10.servlet.ServletHolder;
+import org.eclipse.jetty.server.Server;
+import org.eclipse.jetty.server.ServerConnector;
+
+public final class AppsSdkMcpDefineToolsFromUserGoals {
+  public static McpStatelessSyncServer createServer(HttpServletStatelessServerTransport transport)
+      throws Exception {
+    var json = JsonMapper.builder().build();
+    var mapper = new JacksonMcpJsonMapper(json);
+    var tool =
+        McpSchema.Tool.builder()
+            .name("list_projects")
+            .title("List projects")
+            .description(
+                "Use this when the user wants to find or review projects in their Acme workspace.")
+            .inputSchema(
+                mapper,
+                """
+                {
+                  "type": "object",
+                  "properties": {
+                    "status": {"type": "string", "enum": ["active", "archived"]}
+                  }
+                }
+                """)
+            .outputSchema(
+                mapper,
+                """
+                {
+                  "type": "object",
+                  "properties": {
+                    "projects": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {"type": "string"},
+                          "name": {"type": "string"},
+                          "status": {"type": "string"}
+                        },
+                        "required": ["id", "name", "status"]
+                      }
+                    }
+                  },
+                  "required": ["projects"]
+                }
+                """)
+            .annotations(
+                json.readValue(
+                    """
+                    {
+                      "readOnlyHint": true,
+                      "openWorldHint": false,
+                      "destructiveHint": false
+                    }
+                    """,
+                    McpSchema.ToolAnnotations.class))
+            .build();
+    return McpServer.sync(transport)
+        .serverInfo("docs-example", "1.0.0")
+        .capabilities(McpSchema.ServerCapabilities.builder().tools(false).build())
+        .toolCall(
+            tool,
+            (exchange, request) -> {
+              var arguments = request.arguments();
+              Object status = arguments == null ? null : arguments.get("status");
+              if (arguments != null
+                  && arguments.containsKey("status")
+                  && (!(status instanceof String)
+                      || !("active".equals(status) || "archived".equals(status)))) {
+                return McpSchema.CallToolResult.builder()
+                    .isError(true)
+                    .addTextContent("status must be active or archived when provided")
+                    .build();
+              }
+              // Local example data; replace this with your application data.
+              var projects =
+                  List.of(
+                      Map.of("id", "project-1", "name", "Website", "status", "active"),
+                      Map.of("id", "project-2", "name", "Launch", "status", "archived"));
+              var selected =
+                  projects.stream()
+                      .filter(project -> status == null || status.equals(project.get("status")))
+                      .toList();
+              return McpSchema.CallToolResult.builder()
+                  .isError(false)
+                  .addTextContent("Found " + selected.size() + " projects.")
+                  .structuredContent(Map.of("projects", selected))
+                  .build();
+            })
+        .build();
+  }
+
+  private AppsSdkMcpDefineToolsFromUserGoals() {}
+
+  public static void main(String[] args) throws Exception {
+    var mapper = new JacksonMcpJsonMapper(JsonMapper.builder().build());
+    var transport =
+        HttpServletStatelessServerTransport.builder()
+            .jsonMapper(mapper)
+            .messageEndpoint("/mcp")
+            .securityValidator(
+                DefaultServerTransportSecurityValidator.builder()
+                    .allowedHosts(List.of("localhost:*", "127.0.0.1:*"))
+                    .allowedOrigins(List.of("http://localhost:6274", "http://127.0.0.1:6274"))
+                    .build())
+            .build();
+    var server = createServer(transport);
+    var httpServer = new Server();
+    var connector = new ServerConnector(httpServer);
+    connector.setHost("127.0.0.1");
+    connector.setPort(3000);
+    httpServer.addConnector(connector);
+    var context = new ServletContextHandler();
+    context.setContextPath("/");
+    context.addServlet(new ServletHolder(transport), "/mcp");
+    httpServer.setHandler(context);
+    try {
+      httpServer.start();
+      System.out.println(
+          "MCP server listening at http://127.0.0.1:" + connector.getLocalPort() + "/mcp");
+      httpServer.join();
+    } finally {
+      try {
+        server.closeGracefully().block();
+      } finally {
+        httpServer.stop();
+      }
+    }
+  }
 }
 ```
 
