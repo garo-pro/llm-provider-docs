@@ -1,48 +1,38 @@
-Title: Daybreak | OpenAI for cybersecurity
+Title: Daybreak: Frontier Intelligence for Cyber Defense
 
 URL Source: https://openai.com/daybreak
 
 Markdown Content:
-# Daybreak
+![GPT-6 Cyber](https://images.ctfassets.net/kftzwdyauwt9/5KH9JY2iG2cCh0WjDLXBBF/dbac04f649653f3c9c474e2619c9585e/gpt-6-cyber-art-card.png?w=3840&q=90&fm=webp)
 
-OpenAI’s cybersecurity program brings together AI capabilities, security solutions, partners, and support to help defenders protect the systems we all rely on.
+### GPT-6 Cyber
 
-## Apply for Daybreak Access
+Introducing GPT-6 Cyber, OpenAI’s cybersecurity model for finding exploitable vulnerabilities and developing fixes, trained to stay within authorized scope.
 
-Apply to use OpenAI's advanced cybersecurity capabilities as an individual or an organization. To responsibly offer these capabilities, we verify applicants and review how they plan to use OpenAI's models before approving access.
+Build continuous defense across your critical systems. Uncover complex vulnerabilities, test defenses, and develop fixes with OpenAI models.
 
-## Daybreak Blue
+Scan your code, prioritize findings by impact, and review proposed changes in Codex
 
-## Daybreak Red
+Use AI agents to investigate vulnerabilities and turn your security backlog into patches for review.
 
-Cybersecurity solutions
+Review code changes, assess dependency risks, and automate security checks throughout development.
 
-### AI products for cyber defense
+Test authorized applications to uncover attack paths and check whether patches prevent exploitation.
 
-Explore the Daybreak plugin, Daybreak Defense Factory for connected repositories, Daybreak Red Team for authorized security testing, and the Codex Security CLI and SDK for terminal workflows and custom integrations.
+Run workflows in Codex, integrate security checks into existing tools, or build directly with OpenAI models.
 
-![Daybreak interface showing prioritized security findings.](https://images.ctfassets.net/kftzwdyauwt9/5K02F4P6r7f6LpMq6XLFdw/5c193fda554a7f092d83b12ff020f3a5/daybreak-discovery-findings.png?w=3840&q=90&fm=webp)
+Run code scans from the CLI or in CI pipelines, including GitHub Actions. Use the SDK to bring structured findings into your existing tools.
 
-Daybreak Defense Network
+For defensive workflows, Daybreak Blue offers fewer refusals on supported OpenAI models. For authorized security testing, Daybreak Red gives eligible organizations access to specialized cyber models. Both tiers are available through the Codex app, CLI, and API. No approvals are required to start using the Daybreak plugin.
 
-### Work with a Daybreak partner
+Mozilla uses GPT‑6 Cyber to uncover complex Firefox vulnerabilities, validate findings, and help engineers ship fixes to millions of users.
 
-Find partners bringing OpenAI’s cyber capabilities into security products, integrations, and managed services. Building a security offering? Learn more about the Daybreak Defense Network and apply to partner with us.
+In red team exercises, Block moved from a submitted vulnerability to a proposed patch in 18 minutes using Daybreak.
 
-![Logos of partners in the Daybreak Defense Network.](https://images.ctfassets.net/kftzwdyauwt9/40WADz66HUAfj4yB9yFyZc/8018a14e9566b42171e2cae030f7e9a6/Daybreak_-_2.png?w=3840&q=90&fm=webp)
+Sophos reduced average response time from 38 minutes to 89 seconds for cases using AI agents built with Daybreak.
 
-Daybreak for Frontline Defenders
+We’ve developed an autonomous vulnerability discovery, exploitation, and patching pipeline.
 
-### Protect critical infrastructure
+Patch the Planet connects security researchers, maintainers, and incident responders to help address critical vulnerabilities across open source.
 
-Following our [call for collective action](https://openai.com/collective-cyberdefense/), OpenAI has committed $1 billion in subsidized Daybreak access, training, technical support, and partnerships. If you work for or with a utility, state or local government, community bank, nonprofit, or open-source project, register your interest.
-
-![A call for collective action on cyber defense, with supporting organization logos.](https://images.ctfassets.net/kftzwdyauwt9/1e0khh3BKVmgrcbvG7PaWT/1c89ffdd02826b2467606113fd9ed27d/Daybreak_-_5.png?w=3840&q=90&fm=webp)
-
-Patch the Planet
-
-### Fix open-source vulnerabilities
-
-Maintain an open-source project? Patch the Planet brings OpenAI, Trail of Bits, Calif, and HackerOne together to help you validate findings, test patches and coordinate disclosure.
-
-![Patch the Planet homepage with a globe rendered in colored text.](https://images.ctfassets.net/kftzwdyauwt9/6jDNYjAozVAMwF7iHoPm3C/cbb3a8a83f475c6ff49c8951a128b85a/Daybreak_-_4.png?w=3840&q=90&fm=webp)
+Bring vulnerability and attack path findings from existing tools into Daybreak for investigation and remediation.

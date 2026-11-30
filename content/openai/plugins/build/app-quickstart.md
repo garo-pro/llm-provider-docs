@@ -911,7 +911,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.eclipse.jetty.ee10.servlet.*;
 import org.eclipse.jetty.server.*;
 
-var mapper = new JacksonMcpJsonMapper(JsonMapper.builder().build());
+    var mapper = new JacksonMcpJsonMapper(JsonMapper.builder().build());
     String todoHtml = Files.readString(Path.of("public/todo-widget.html"));
     String todoOutputSchema =
 """

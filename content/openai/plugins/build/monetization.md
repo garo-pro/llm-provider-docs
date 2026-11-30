@@ -661,7 +661,7 @@ import java.io.FilterInputStream;
 import java.io.IOException;
 import java.util.concurrent.CountDownLatch;
 
-var mapper = new JacksonMcpJsonMapper(JsonMapper.builder().build());
+    var mapper = new JacksonMcpJsonMapper(JsonMapper.builder().build());
     var closed = new CountDownLatch(1);
     var input =
         new FilterInputStream(System.in) {
