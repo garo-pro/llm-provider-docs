@@ -2,6 +2,8 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
+**Historical examples.** The image model used for these runs [shut down on December 1, 2026](https://developers.openai.com/api/docs/deprecations#2026-06-02-gpt-image-model-deprecations). Before running the examples, set `params["model"]` in each `ModelRun` to [a supported image model](https://developers.openai.com/api/docs/guides/image-generation) and update its `label`. The saved images and scores reflect the original model.
+
 ## Introduction
 
 Image models are increasingly used in real product workflows—design

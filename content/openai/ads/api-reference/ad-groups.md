@@ -49,30 +49,34 @@ curl -X GET "https://api.ads.openai.com/v1/ad_groups?campaign_id=cmpn_101&limit=
 
 Create an ad group for a campaign.
 
-For a Hotel campaign in the limited beta, use `feed_set` with the campaign's Hotel feed ID, inventory type, schema profile, and [Hotel Set filters](https://developers.openai.com/ads/hotel-feeds#choose-hotel-set-filters). Use `fixed_bid` with click billing; `product_set` and automated bidding aren't supported for Hotel groups. See the [Hotel ad group example](https://developers.openai.com/ads/hotel-feeds#2-create-the-ad-group).
+For a Hotel campaign in the limited beta, use `feed_set` with the campaign's Hotel feed ID, inventory type, schema profile, and [Hotel Set filters](https://developers.openai.com/ads/hotel-feeds#choose-hotel-set-filters). Omit `product_set`. The example uses `fixed_bid` with click billing. Ask your account team which strategies your pilot account supports. See the [Hotel ad group example](https://developers.openai.com/ads/hotel-feeds#2-create-the-ad-group).
 
 `POST /ad_groups`
 
-| Field                                                                    | Type     | Required              | Notes                                                                               |
-| ------------------------------------------------------------------------ | -------- | --------------------- | ----------------------------------------------------------------------------------- |
-| `campaign_id`                                                            | string   | Yes                   | Parent campaign ID.                                                                 |
-| `name`                                                                   | string   | Yes                   | `3` to `1000` chars and must include a non-space character.                         |
-| `description`                                                            | string   | No                    | Ad group description.                                                               |
-| `context_hints`                                                          | string[] | No                    | Free-form audience or placement hints.                                              |
-| `status`                                                                 | string   | Yes                   | `active` or `paused`.                                                               |
-| `bidding_config.billing_event_type`                                      | string   | Yes                   | `impression` for impression campaigns; `click` for click and conversion campaigns.  |
-| `bidding_config.max_bid_micros`                                          | integer  | Yes                   | Minimum `1`; the maximum depends on campaign bidding type and account currency.     |
-| `bidding_config.custom_audience_bid_multipliers`                         | object[] | No                    | Bid adjustments for ready audiences eligible for bid multipliers.                   |
-| `bidding_config.custom_audience_bid_multipliers[].custom_audience_id`    | string   | Yes, in each item     | An audience returned by `GET /custom_audiences?intended_use=bid_multiplier`.        |
-| `bidding_config.custom_audience_bid_multipliers[].bid_multiplier_micros` | integer  | Yes, in each item     | `100000` to `10000000`, representing 0.1× to 10×.                                   |
-| `product_set`                                                            | object   | No                    | Inherits the campaign's feed when omitted. Include only to specify product filters. |
-| `product_set.product_feed_id`                                            | string   | Yes, in `product_set` | Must match the campaign's product feed.                                             |
-| `product_set.filters`                                                    | object[] | No                    | Product filters. Don't repeat the same field within one product set.                |
-| `product_set.filters[].field`                                            | string   | Yes, in each filter   | Feed attribute to filter.                                                           |
-| `product_set.filters[].operator`                                         | string   | Yes, in each filter   | `in`, `gt`, `gte`, `lt`, or `lte`.                                                  |
-| `product_set.filters[].values`                                           | string[] | Yes, in each filter   | Match values. Send numeric comparison values as strings, such as `"4.5"`.           |
+| Field                                                                    | Type     | Required                                  | Notes                                                                               |
+| ------------------------------------------------------------------------ | -------- | ----------------------------------------- | ----------------------------------------------------------------------------------- |
+| `campaign_id`                                                            | string   | Yes                                       | Parent campaign ID.                                                                 |
+| `name`                                                                   | string   | Yes                                       | `3` to `1000` chars and must include a non-space character.                         |
+| `description`                                                            | string   | No                                        | Ad group description.                                                               |
+| `context_hints`                                                          | string[] | No                                        | Free-form audience or placement hints.                                              |
+| `status`                                                                 | string   | Yes                                       | `active` or `paused`.                                                               |
+| `bidding_config.billing_event_type`                                      | string   | Yes                                       | `impression` for impression campaigns; `click` for click and conversion campaigns.  |
+| `bidding_config.strategy`                                                | string   | For explicit targets and Maximize Results | See [bid strategies](https://developers.openai.com/ads/bidding-and-budgets#choose-an-objective).                 |
+| `bidding_config.target_micros`                                           | integer  | For explicit targets                      | Average-cost goal in account-currency micros. Minimum `1`.                          |
+| `bidding_config.max_bid_micros`                                          | integer  | For fixed bids                            | Omit for explicit targets. Minimum `1`. Limits depend on objective and currency.    |
+| `bidding_config.custom_audience_bid_multipliers`                         | object[] | No                                        | Bid adjustments for ready audiences eligible for bid multipliers.                   |
+| `bidding_config.custom_audience_bid_multipliers[].custom_audience_id`    | string   | Yes, in each item                         | An audience returned by `GET /custom_audiences?intended_use=bid_multiplier`.        |
+| `bidding_config.custom_audience_bid_multipliers[].bid_multiplier_micros` | integer  | Yes, in each item                         | `100000` to `10000000`, representing 0.1× to 10×.                                   |
+| `product_set`                                                            | object   | No                                        | Inherits the campaign's feed when omitted. Include only to specify product filters. |
+| `product_set.product_feed_id`                                            | string   | Yes, in `product_set`                     | Must match the campaign's product feed.                                             |
+| `product_set.filters`                                                    | object[] | No                                        | Product filters. Don't repeat the same field within one product set.                |
+| `product_set.filters[].field`                                            | string   | Yes, in each filter                       | Feed attribute to filter.                                                           |
+| `product_set.filters[].operator`                                         | string   | Yes, in each filter                       | `in`, `gt`, `gte`, `lt`, or `lte`.                                                  |
+| `product_set.filters[].values`                                           | string[] | Yes, in each filter                       | Match values. Send numeric comparison values as strings, such as `"4.5"`.           |
 
 ### Field notes
+
+For [target bidding](https://developers.openai.com/ads/bidding-and-budgets#target-bidding), set `strategy` to `target_cpc` for clicks or `target_cpa` for conversions and provide `target_micros`. Even an explicit `fixed_bid` request can select a target for eligible standard ad groups. Check the returned `bidding_config` before activation. Targets return `target_strategy` and `target_micros`. Fixed bids return `strategy` and `max_bid_micros`.
 
 To adjust bids for matched customers without changing campaign eligibility,
 see [Custom Audiences](https://developers.openai.com/ads/custom-audiences#adjust-bids-for-an-audience).
@@ -95,9 +99,10 @@ passed as `60000` to the API. Currency fields respect your ad account's default
 currency.
 
 For a conversion-optimized campaign (oCPC), set
-`bidding_config.billing_event_type` to `click`. `max_bid_micros` is the CPA
-bid even though the billing event is a click. For example, `100000000` is a
-$100.00 CPA bid for a USD account. For a product-feed oCPC campaign in open
+`bidding_config.billing_event_type` to `click`. In a USD account, a legacy
+`max_bid_micros` of `100000000` can select a $100 Target CPA for
+eligible standard ad groups. Product-feed requests keep the fixed CPA bid
+unless you explicitly select an eligible target. For a product-feed oCPC campaign in open
 beta, use the same `POST /ad_groups` endpoint. The ad group automatically
 inherits the campaign's product feed. Include `product_set` only when you want
 to specify product filters; its `product_feed_id` must match the campaign's
@@ -140,7 +145,7 @@ Update an ad group with `POST`.
 `POST /ad_groups/{ad_group_id}`
 
 All fields are optional on update. `description` can be set to `null` to clear
-it. If you include `bidding_config`, send the full object. `status` accepts
+it. To switch strategies, send the billing event and the fields required for the new strategy. To change only an existing fixed or target amount, send the current `billing_event_type` and `max_bid_micros` in `bidding_config` and omit `strategy`. `status` accepts
 `active`, `paused`, or `archived`. For a product-feed campaign, include the full
 `product_set` object to change the feed or its filters. Retrieve the ad group
 after the update if you need the resulting `product_set`; the immediate update

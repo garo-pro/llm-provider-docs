@@ -146,4 +146,9 @@ HTTP/1.1 202 Accepted
 | `401 Unauthorized` | The bearer credential is missing, expired, revoked, or invalid.                            |
 | `403 Forbidden`    | The token is valid but does not have permission to trigger the requested workspace agent.  |
 | `404 Not Found`    | The trigger or run does not exist or is not visible to the caller's workspace.             |
-| `409 Conflict`     | The trigger could not be accepted because the channel or agent is not in a runnable state. |
+| `409 Conflict`     | The channel or agent may be unable to run, or the workspace may have insufficient credits. |
+
+If a trigger request returns `409 Conflict`, check `error.code`. Only
+`insufficient_workspace_credits` confirms that the workspace ran out of credits.
+In that case, ask a workspace admin to review the credit balance and spending
+settings.

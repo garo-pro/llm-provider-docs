@@ -185,6 +185,143 @@ func main() {
 }
 ```
 
+```java
+import com.openai.client.OpenAIClient;
+import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.core.http.StreamResponse;
+import com.openai.models.responses.EasyInputMessage;
+import com.openai.models.responses.ResponseCreateParams;
+import com.openai.models.responses.ResponseInputItem;
+import com.openai.models.responses.ResponseStreamEvent;
+import java.time.Duration;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+String accessToken = System.getenv("ACCESS_TOKEN");
+if (accessToken == null || accessToken.isBlank()) {
+  throw new IllegalStateException(
+      "ACCESS_TOKEN must contain the test user's OAuth access token");
+}
+OpenAIClient client =
+    OpenAIOkHttpClient.builder()
+        .apiKey(accessToken)
+        .baseUrl("https://api.openai.com/v1")
+        .maxRetries(0)
+        .timeout(Duration.ofMinutes(2))
+        .build();
+ResponseCreateParams params =
+    ResponseCreateParams.builder()
+        .model("gpt-6.2-sol")
+        .inputOfResponse(
+            List.of(
+                ResponseInputItem.ofEasyInputMessage(
+                    EasyInputMessage.builder()
+                        .role(EasyInputMessage.Role.USER)
+                        .content("Say exactly: Hello, world!")
+                        .build())))
+        .store(false)
+        .build();
+AtomicBoolean completed = new AtomicBoolean();
+try (StreamResponse<ResponseStreamEvent> stream = client.responses().createStreaming(params)) {
+  stream.stream()
+      .forEach(
+          event -> {
+            event.outputTextDelta().ifPresent(delta -> System.out.print(delta.delta()));
+            if (event.failed().isPresent()
+                || event.incomplete().isPresent()
+                || event.error().isPresent()) {
+              throw new IllegalStateException("Response did not complete successfully");
+            }
+            if (event.completed().isPresent()) completed.set(true);
+          });
+}
+if (!completed.get())
+  throw new IllegalStateException("Response stream ended before completion");
+System.out.println();
+```
+
+```csharp
+using System.ClientModel;
+using System.ClientModel.Primitives;
+using OpenAI.Responses;
+#pragma warning disable OPENAI001
+
+string accessToken = Environment.GetEnvironmentVariable("ACCESS_TOKEN")
+    ?? throw new InvalidOperationException("Provide the user's OAuth access token.");
+ArgumentException.ThrowIfNullOrWhiteSpace(accessToken);
+ResponsesClient client = new(new ApiKeyCredential(accessToken), new ResponsesClientOptions
+{
+    Endpoint = new Uri("https://api.openai.com/v1"),
+    RetryPolicy = new ClientRetryPolicy(0)
+});
+CreateResponseOptions options = new("gpt-6.2-sol",
+    [ResponseItem.CreateUserMessageItem("Say exactly: Hello, world!")])
+{
+    StreamingEnabled = true,
+    StoredOutputEnabled = false
+};
+using CancellationTokenSource deadline = new(TimeSpan.FromSeconds(120));
+await using var stream = await client.CreateResponseStreamingAsync(options, deadline.Token);
+bool completed = false;
+await foreach (StreamingResponseUpdate update in stream.WithCancellation(deadline.Token))
+{
+    switch (update)
+    {
+        case StreamingResponseOutputTextDeltaUpdate delta:
+            Console.Write(delta.Delta);
+            break;
+        case StreamingResponseCompletedUpdate:
+            completed = true;
+            break;
+        case StreamingResponseFailedUpdate or StreamingResponseIncompleteUpdate or StreamingResponseErrorUpdate:
+            throw new InvalidOperationException("Response did not complete successfully.");
+    }
+}
+if (!completed) throw new InvalidOperationException("Stream ended before response.completed.");
+Console.WriteLine();
+```
+
+```ruby
+require "openai"
+
+access_token = ENV.fetch("ACCESS_TOKEN")
+raise ArgumentError, "ACCESS_TOKEN must contain the user's OAuth token" if access_token.strip.empty?
+
+client = OpenAI::Client.new(
+  api_key: access_token,
+  base_url: "https://api.openai.com/v1",
+  max_retries: 0,
+  timeout: 120
+)
+stream = client.responses.stream(
+  model: "gpt-6.2-sol",
+  input: [
+    {
+      role: "user",
+      content: "Say exactly: Hello, world!"
+    }
+  ],
+  store: false
+)
+begin
+  stream.each do |event|
+    case event
+    when OpenAI::Models::Responses::ResponseTextDeltaEvent
+      print event.delta
+    when OpenAI::Models::Responses::ResponseFailedEvent,
+         OpenAI::Models::Responses::ResponseIncompleteEvent,
+         OpenAI::Models::Responses::ResponseErrorEvent
+      raise "Response did not complete successfully"
+    end
+  end
+  stream.get_final_response # Reject a stream that ends without response.completed.
+
+  puts
+ensure
+  stream.close
+end
+```
+
 
 ## 3. Wait for completed inference
 

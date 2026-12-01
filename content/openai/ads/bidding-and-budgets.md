@@ -12,11 +12,13 @@ Budget and bid examples use illustrative USD amounts. Use values appropriate to 
 
 Choose a strategy based on the control you need over bids and the outcome your campaign optimizes for.
 
-| Strategy             | Use when                                                                 | Compatible objectives            | Budget            | Bid amount               |
-| -------------------- | ------------------------------------------------------------------------ | -------------------------------- | ----------------- | ------------------------ |
-| Fixed bid            | You want to set and adjust the bid yourself                              | Impressions, clicks, conversions | Daily or lifetime | Provide `max_bid_micros` |
-| Maximize clicks      | You want OpenAI to adjust bids to seek more clicks from your budget      | Clicks                           | Daily             | Omit `max_bid_micros`    |
-| Maximize conversions | You want OpenAI to adjust bids to seek more conversions from your budget | Conversions                      | Daily             | Omit `max_bid_micros`    |
+| Strategy             | Use when                                                                 | Compatible objectives            | Budget                        | Bid amount               |
+| -------------------- | ------------------------------------------------------------------------ | -------------------------------- | ----------------------------- | ------------------------ |
+| Fixed bid            | You want to set and adjust the bid yourself                              | Impressions, clicks, conversions | Daily or lifetime             | Provide `max_bid_micros` |
+| Target CPC           | Aim for an average cost per click                                        | Clicks                           | Daily, or lifetime if enabled | Provide `target_micros`  |
+| Target CPA           | Aim for an average cost per conversion                                   | Conversions                      | Daily, or lifetime if enabled | Provide `target_micros`  |
+| Maximize clicks      | You want OpenAI to adjust bids to seek more clicks from your budget      | Clicks                           | Daily                         | Omit `max_bid_micros`    |
+| Maximize conversions | You want OpenAI to adjust bids to seek more conversions from your budget | Conversions                      | Daily                         | Omit `max_bid_micros`    |
 
 **Maximize Results** is the name for the `maximize_clicks` and `maximize_conversions` strategies. Both are available for standard and product-feed campaigns.
 
@@ -38,6 +40,8 @@ Use the following combinations of campaign objective and ad-group billing and bi
 | Campaign objective (`bidding_type`) | Billing event (`bidding_config.billing_event_type`) | Bid strategy (`bidding_config.strategy`) |
 | ----------------------------------- | --------------------------------------------------- | ---------------------------------------- |
 | `impressions`                       | `impression`                                        | `fixed_bid`                              |
+| `clicks`                            | `click`                                             | `target_cpc`                             |
+| `conversions`                       | `click`                                             | `target_cpa`                             |
 | `clicks`                            | `click`                                             | `fixed_bid`                              |
 | `clicks`                            | `click`                                             | `maximize_clicks`                        |
 | `conversions`                       | `click`                                             | `fixed_bid`                              |
@@ -76,17 +80,25 @@ Replace `ces_123` with your conversion event setting ID and the sample country w
 
 ### Check compatibility before creating an ad group
 
-- Match the strategy to the campaign objective: `maximize_clicks` for `clicks`, or `maximize_conversions` for `conversions`.
+- Match the strategy to the [campaign objective](#choose-an-objective).
 - Use `billing_event_type: "click"` for both Maximize Results strategies.
 - Use a daily campaign budget for Maximize Results.
-- Include `max_bid_micros` for `fixed_bid`; omit it for Maximize Results.
+- Include `max_bid_micros` for `fixed_bid`. Omit it for explicit targets and Maximize Results.
 - Use audience bid multipliers only with `fixed_bid`.
 
-Set `strategy` explicitly so the request expresses your intended behavior.
+## Target bidding
+
+Target bidding requires an eligible account and campaign. Use a daily budget unless your account supports target bidding with a lifetime budget. For an eligible ad group, set `bidding_config.strategy` to `target_cpc` for clicks or `target_cpa` for conversions. Set `target_micros` in millionths of the account currency and omit `max_bid_micros`. For example, `target_cpc` with `target_micros` set to `2000000` in a USD account sets a $2 average cost-per-click goal. Individual clicks can cost more or less.
+
+From November 18 through December 31, 2026, a legacy `max_bid_micros` request can also select a target when you create an eligible standard ad group or change its strategy on an enrolled account. This applies even if you specify `fixed_bid`. Product-feed ad groups keep fixed bidding on legacy requests. To switch an eligible product-feed ad group to a target, use the explicit target fields.
+
+Before activating the ad group, check its returned `bidding_config`. A target has `target_strategy` and `target_micros`. A fixed bid has `strategy` set to `fixed_bid` and an amount in `max_bid_micros`.
+
+To change the amount and preserve an existing fixed or target strategy, send the current `billing_event_type` and the new amount in `max_bid_micros`. Omit `strategy`.
 
 ## Fixed Bids
 
-Use `fixed_bid` to supply the bid for an ad group. All ads in the group share its bidding configuration.
+Use `fixed_bid` with `max_bid_micros` to request a fixed bid where available. Check whether the [target bidding rules](#target-bidding) apply. All ads in the group share its bidding configuration.
 
 ### Understand bid amounts
 
@@ -96,9 +108,12 @@ For impression bidding, the API expects a bid **per impression**. If you work wi
 
 Bid limits and permitted monetary precision depend on the account currency and campaign objective.
 
-### Create an ad group with a fixed bid
 
-First create a campaign with a compatible objective and budget. The following example uses an existing clicks campaign and an illustrative $2 click bid:
+
+
+### Request a $2 click bid
+
+First create a clicks campaign with a compatible budget. For eligible standard ad groups on enrolled USD accounts, this request can set a $2 average cost-per-click target. Individual clicks can cost more than $2.
 
 ```bash
 curl -X POST "https://api.ads.openai.com/v1/ad_groups" \
@@ -117,11 +132,11 @@ curl -X POST "https://api.ads.openai.com/v1/ad_groups" \
   }'
 ```
 
-Save the returned ad-group `id`. Confirm that `bidding_config` contains the requested billing event, strategy, and amount.
+Save the returned ad-group `id`. Before activation, [check the saved strategy and amount](#target-bidding) in `bidding_config`. For Target CPC, look for `target_strategy` set to `target_cpc` and check `target_micros`. For a fixed bid, look for `strategy` set to `fixed_bid` and check `max_bid_micros`.
 
 ### Update a fixed bid
 
-Send the desired configuration to the ad-group update endpoint. This example changes a clicks ad group's bid to $3 for a USD account:
+Use this example only if the clicks ad group already uses `fixed_bid`. It sets a $3 bid in a USD account. To update either a fixed bid or a target without specifying the strategy, follow the [amount update instructions](#target-bidding).
 
 ```bash
 curl -X POST "https://api.ads.openai.com/v1/ad_groups/adgrp_123" \
@@ -208,7 +223,7 @@ Supply a new `Idempotency-Key` for the new ad group. Confirm that the parent cam
 
 ## Changing Bid Strategies
 
-Update an ad group's `bidding_config` to switch between a fixed bid and Maximize Results. The new strategy must match the parent campaign's objective and budget.
+Update an ad group's `bidding_config` to request a fixed bid, a target, or Maximize Results. The new strategy must match the parent campaign's objective and budget.
 
 ### Inspect the current configuration
 
@@ -226,11 +241,11 @@ curl -G "https://api.ads.openai.com/v1/ad_groups/adgrp_123" \
 
 Check the campaign objective, budget type, and the ad group's current bid and audience multipliers.
 
-| Change                            | Required configuration                                                                         |
-| --------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Fixed bid to Maximize clicks      | Clicks campaign, daily budget, `strategy: "maximize_clicks"`, no `max_bid_micros`              |
-| Fixed bid to Maximize conversions | Conversions campaign, daily budget, `strategy: "maximize_conversions"`, no `max_bid_micros`    |
-| Maximize Results to fixed bid     | `strategy: "fixed_bid"` and an explicit `max_bid_micros` appropriate to the campaign objective |
+| Change                            | Required configuration                                                                      |
+| --------------------------------- | ------------------------------------------------------------------------------------------- |
+| Fixed bid to Maximize clicks      | Clicks campaign, daily budget, `strategy: "maximize_clicks"`, no `max_bid_micros`           |
+| Fixed bid to Maximize conversions | Conversions campaign, daily budget, `strategy: "maximize_conversions"`, no `max_bid_micros` |
+| Maximize Results to a bid amount  | Use the [target bidding rules](#target-bidding) to select and verify the strategy.          |
 
 ### Switch to Maximize Results
 
@@ -251,9 +266,9 @@ curl -X POST "https://api.ads.openai.com/v1/ad_groups/adgrp_123" \
 
 If the campaign uses a lifetime budget, first switch it to a daily budget and confirm the response. Then update the ad group. Switching budget types changes the spending limit that applies to every ad group in the campaign.
 
-### Switch back to a fixed bid
+### Switch back to a fixed bid?
 
-Supply the new bid explicitly. This example sets a $2 click bid for a USD clicks campaign:
+This request sets a $2 maximum only where fixed bidding is available. On an eligible standard ad group, switching from Maximize Results this way can set a $2 Target CPC instead.
 
 ```bash
 curl -X POST "https://api.ads.openai.com/v1/ad_groups/adgrp_123" \
@@ -268,13 +283,11 @@ curl -X POST "https://api.ads.openai.com/v1/ad_groups/adgrp_123" \
   }'
 ```
 
-Previously removed audience multipliers must be included again if you want to restore them.
-
 ### Verify the change
 
-Inspect the returned `bidding_config` and retrieve the ad group again if needed. Confirm the strategy, billing event, bid amount where applicable, and audience multipliers.
+[Check the saved strategy and amount](#target-bidding) in `bidding_config`. Confirm the billing event and any audience multipliers. Restore previously removed `custom_audience_bid_multipliers` only if the saved strategy is `fixed_bid`.
 
-The campaign keeps its existing objective and, for conversion campaigns, its selected event. Create a new campaign to change either. Switching between `fixed_bid` and Maximize Results changes how the ad group bids within that objective.
+The campaign keeps its existing objective and, for conversion campaigns, its selected event. Create a new campaign to change either.
 
 ## Campaign Budgets
 
@@ -282,10 +295,10 @@ Set a budget on the campaign to control spending across its ad groups. Use separ
 
 ### Choose a budget type
 
-| Budget type | Field                         | Use when                                                               |
-| ----------- | ----------------------------- | ---------------------------------------------------------------------- |
-| Daily       | `daily_spend_limit_micros`    | You want a daily spending limit or plan to use Maximize Results        |
-| Lifetime    | `lifetime_spend_limit_micros` | You want a total spending limit for the campaign and use fixed bidding |
+| Budget type | Field                         | Use when                                                        |
+| ----------- | ----------------------------- | --------------------------------------------------------------- |
+| Daily       | `daily_spend_limit_micros`    | You want a daily spending limit or plan to use Maximize Results |
+| Lifetime    | `lifetime_spend_limit_micros` | You want a total campaign limit and use an eligible strategy    |
 
 Provide exactly one budget field. A campaign cannot have both a daily and a lifetime budget.
 
@@ -358,7 +371,7 @@ For a USD account, this sets the daily budget to $75. It does not add $75 to the
 
 For a lifetime budget, send `lifetime_spend_limit_micros` with the new total. You cannot reduce a lifetime budget below the amount the campaign has already spent.
 
-When reducing a daily budget, also review the fixed bids and audience multipliers on its ad groups. The API can reject a budget that is below an ad group's effective bid.
+Before lowering a daily budget, check every non-archived ad group, including paused groups. Where enforced, the daily budget must cover each Target CPA or Target CPC and each effective fixed bid, including audience adjustments. Lower any conflicting target or bid, or choose a daily budget at least as high. Partner-managed requirements can vary.
 
 ### Switch from a lifetime budget to a daily budget
 

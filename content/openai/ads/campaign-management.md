@@ -103,7 +103,7 @@ curl -X POST "https://api.ads.openai.com/v1/ad_groups" \
   }'
 ```
 
-The campaign must belong to the selected ad account. Save the returned `id` for ad creation and future updates. Set the strategy explicitly. Fixed bidding requires `max_bid_micros`; Maximize Results requires omitting it.
+The campaign must belong to the selected ad account. Save the returned `id` for ad creation and future updates. Even with `fixed_bid`, the example can set a $2 Target CPC on eligible standard ad groups in a USD account. [Check whether the saved amount is an average target or a fixed bid](https://developers.openai.com/ads/bidding-and-budgets#target-bidding) before activation.
 
 ### Retrieve and list
 

@@ -199,9 +199,12 @@ For product-feed campaigns in open beta, use the same campaign endpoint and add
 `mode: "product_feed"` and the linked `product_feed_id`. You cannot change the
 campaign objective or selected conversion event after creation.
 
-Next, create each ad group with `billing_event_type` set to `click`. For an
-oCPC campaign, `max_bid_micros` is the CPA bid; for example, `100000000` is a
-$100.00 CPA bid for a USD account.
+Next, create each ad group with `billing_event_type` set to `click`. In a USD account,
+`max_bid_micros` of `100000000` can set a $100 goal for the average cost per conversion
+(Target CPA) for an eligible standard ad group. A legacy product-feed request
+keeps the $100 fixed CPA bid. Billing is still per valid click. See
+[target bidding](https://developers.openai.com/ads/bidding-and-budgets#target-bidding) to request a target
+explicitly and check the saved strategy before activation.
 
 ```bash
 curl -X POST "https://api.ads.openai.com/v1/ad_groups" \

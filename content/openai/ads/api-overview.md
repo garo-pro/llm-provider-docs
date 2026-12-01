@@ -69,7 +69,7 @@ Ad account
 
 ## Your First Campaign
 
-Let's create a paused campaign, an ad group, and an ad. This example creates a clicks campaign with a fixed bid. The budget and bid are illustrative USD amounts. Use values appropriate to your account's currency and your advertising plan.
+Let's create a paused campaign, an ad group, and an ad. This example requests a click bid. The budget and bid are illustrative USD amounts. Use values appropriate to your account's currency and your advertising plan.
 
 ### 1. Create the campaign
 
@@ -119,7 +119,7 @@ curl -X POST "https://api.ads.openai.com/v1/ad_groups" \
   }'
 ```
 
-Save the returned ad-group ID. The example maximum bid is $2 per click for a USD account.
+Save the returned ad-group ID. For an eligible standard ad group on an enrolled account, this request can set a $2 goal for the average cost per click (Target CPC). With fixed bidding, $2 is the maximum bid per click. [Check the saved strategy and amount](https://developers.openai.com/ads/bidding-and-budgets#target-bidding) before activation.
 
 ### 3. Upload a creative image
 

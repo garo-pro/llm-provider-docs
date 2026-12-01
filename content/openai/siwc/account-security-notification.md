@@ -423,11 +423,367 @@ func verifyLogoutToken(ctx context.Context, rawToken string) (jwt.MapClaims, err
 }
 ```
 
+```java
+import com.auth0.jwt.JWT;
+import com.auth0.jwt.algorithms.Algorithm;
+import com.auth0.jwt.interfaces.DecodedJWT;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.InputStream;
+import java.math.BigInteger;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.security.KeyFactory;
+import java.security.interfaces.RSAPublicKey;
+import java.security.spec.RSAPublicKeySpec;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Base64;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+
+// Replace with your approved registration. These are application-owned OAuth helpers.
+private static final String CLIENT_ID = "oaiapp_example";
+private static final String ISSUER = "https://auth.openai.com";
+private static final String JWKS_URL = ISSUER + "/.well-known/jwks.json";
+private static final ObjectMapper JSON = new ObjectMapper();
+private static final HttpClient HTTP =
+    HttpClient.newBuilder()
+        .connectTimeout(Duration.ofSeconds(5))
+        .followRedirects(HttpClient.Redirect.NEVER)
+        .build();
+
+// HTTP request timers stop at headers; bound body consumption separately.
+static byte[] readBody(InputStream body, Duration timeout) throws Exception {
+  var reader =
+      Executors.newSingleThreadExecutor(
+          task -> {
+            Thread thread = new Thread(task, "oauth-body-reader");
+            thread.setDaemon(true);
+            return thread;
+          });
+  try (body) {
+    var result =
+        reader.submit(
+            () -> {
+              byte[] bytes = body.readNBytes((1 << 20) + 1);
+              if (bytes.length > (1 << 20))
+                throw new IllegalArgumentException("Response too large");
+              return bytes;
+            });
+    try {
+      return result.get(timeout.toMillis(), TimeUnit.MILLISECONDS);
+    } finally {
+      result.cancel(true);
+    }
+  } finally {
+    reader.shutdownNow();
+  }
+}
+
+// Only trust the configured issuer's keys, never token-supplied jku or x5u URLs.
+private static RSAPublicKey signingKey(DecodedJWT token) throws Exception {
+  if (!"RS256".equals(token.getAlgorithm())
+      || token.getKeyId() == null
+      || token.getKeyId().isBlank()) throw new IllegalArgumentException("Invalid signing header");
+  HttpRequest request =
+      HttpRequest.newBuilder(URI.create(JWKS_URL)).timeout(Duration.ofSeconds(5)).GET().build();
+  HttpResponse<InputStream> response =
+      HTTP.send(request, HttpResponse.BodyHandlers.ofInputStream());
+  byte[] body = readBody(response.body(), Duration.ofSeconds(5));
+  if (response.statusCode() != 200) throw new IllegalStateException("Signing keys unavailable");
+  JsonNode keys = JSON.readTree(body).path("keys");
+  if (!keys.isArray()) throw new IllegalArgumentException("Invalid signing keys");
+  RSAPublicKey selected = null;
+  for (JsonNode key : keys) {
+    if (!token.getKeyId().equals(key.path("kid").asText())) continue;
+    if (selected != null
+        || !"RSA".equals(key.path("kty").asText())
+        || (key.has("alg") && !"RS256".equals(key.path("alg").asText()))
+        || (key.has("use") && !"sig".equals(key.path("use").asText())))
+      throw new IllegalArgumentException("Invalid signing key");
+    BigInteger n = new BigInteger(1, Base64.getUrlDecoder().decode(key.path("n").asText()));
+    BigInteger e = new BigInteger(1, Base64.getUrlDecoder().decode(key.path("e").asText()));
+    if (n.bitLength() < 2048
+        || e.compareTo(BigInteger.valueOf(3)) < 0
+        || e.bitLength() > 31
+        || !e.testBit(0)) throw new IllegalArgumentException("Invalid RSA key");
+    selected =
+        (RSAPublicKey) KeyFactory.getInstance("RSA").generatePublic(new RSAPublicKeySpec(n, e));
+  }
+  if (selected == null) throw new IllegalArgumentException("Unknown signing key");
+  return selected;
+}
+
+private static final String LOGOUT_EVENT = "http://schemas.openid.net/event/backchannel-logout";
+
+private static boolean nonempty(JsonNode value) {
+  return value != null && value.isTextual() && !value.asText().isBlank();
+}
+
+public static DecodedJWT verifyLogoutToken(String rawToken) throws Exception {
+  DecodedJWT untrusted = JWT.decode(rawToken);
+  if (!"logout+jwt".equals(untrusted.getType()))
+    throw new IllegalArgumentException("Invalid Logout Token type");
+  DecodedJWT verified =
+      JWT.require(Algorithm.RSA256(signingKey(untrusted), null))
+          .withIssuer(ISSUER)
+          .withAudience(CLIENT_ID)
+          .withClaimPresence("exp")
+          .withClaimPresence("iat")
+          .acceptLeeway(5)
+          .build()
+          .verify(rawToken);
+  JsonNode claims = JSON.readTree(Base64.getUrlDecoder().decode(verified.getPayload()));
+  JsonNode issued = claims.path("iat"), expires = claims.path("exp");
+  double now = Instant.now().getEpochSecond();
+  double iat = issued.asDouble(), exp = expires.asDouble();
+  JsonNode event = claims.path("events").path(LOGOUT_EVENT);
+  if (!issued.isNumber()
+      || !expires.isNumber()
+      || !Double.isFinite(iat)
+      || !Double.isFinite(exp)
+      || iat < now - 125
+      || iat > now + 5
+      || exp <= iat
+      || exp > iat + 120
+      || exp <= now - 5
+      || !nonempty(claims.get("jti"))
+      || !event.isObject()
+      || !event.isEmpty()
+      || claims.has("nonce")
+      || (!claims.has("sub") && !claims.has("sid"))
+      || (claims.has("sub") && !nonempty(claims.get("sub")))
+      || (claims.has("sid") && !nonempty(claims.get("sid")))
+      || (claims.has("nbf")
+          && (!claims.get("nbf").isNumber()
+              || !Double.isFinite(claims.get("nbf").asDouble())
+              || claims.get("nbf").asDouble() > now + 5)))
+    throw new IllegalArgumentException("Invalid Logout Token claims");
+  // The receiver must atomically reject repeated jti values until exp plus clock tolerance
+  // and invalidate matching application sessions using this verified sub/sid.
+  return verified;
+}
+```
+
+```csharp
+using System.IdentityModel.Tokens.Jwt;
+using System.Text.Json;
+using Microsoft.IdentityModel.Tokens;
+
+static async Task<JwtSecurityToken> VerifyLogoutTokenAsync(string rawToken)
+{
+    const string issuer = "https://auth.openai.com";
+    const string clientId = "oaiapp_example"; // Replace with your approved registration.
+    const string logoutEvent = "http://schemas.openid.net/event/backchannel-logout";
+    JwtSecurityTokenHandler validator = new() { MapInboundClaims = false, MaximumTokenSizeInBytes = 65536 };
+    JwtSecurityToken untrusted = validator.ReadJwtToken(rawToken);
+    if (untrusted.Header.Typ != "logout+jwt" || untrusted.Header.Alg != SecurityAlgorithms.RsaSha256 ||
+        string.IsNullOrWhiteSpace(untrusted.Header.Kid))
+        throw new SecurityTokenException("Invalid Logout Token header.");
+
+    // Trust only the fixed issuer's JWKS, never a key URL supplied by the token.
+    using CancellationTokenSource deadline = new(TimeSpan.FromSeconds(5));
+    using HttpClientHandler handler = new() { AllowAutoRedirect = false };
+    using HttpClient http = new(handler);
+    using HttpResponseMessage response = await http.GetAsync("https://auth.openai.com/.well-known/jwks.json",
+        HttpCompletionOption.ResponseHeadersRead, deadline.Token);
+    if (!response.IsSuccessStatusCode) throw new HttpRequestException("Could not retrieve the issuer's signing keys.");
+    await response.Content.LoadIntoBufferAsync(1_048_576, deadline.Token);
+    string json = await response.Content.ReadAsStringAsync(deadline.Token);
+    JsonWebKey[] keys = new JsonWebKeySet(json).Keys.Where(key => key.Kid == untrusted.Header.Kid).ToArray();
+    if (keys.Length != 1 || keys[0].Kty != "RSA" || keys[0].KeySize < 2048 ||
+        (!string.IsNullOrEmpty(keys[0].Use) && keys[0].Use != "sig") ||
+        (!string.IsNullOrEmpty(keys[0].Alg) && keys[0].Alg != SecurityAlgorithms.RsaSha256) ||
+        (keys[0].KeyOps.Count > 0 && !keys[0].KeyOps.Contains("verify")))
+        throw new SecurityTokenException("Unknown or invalid signing key.");
+    validator.ValidateToken(rawToken, new TokenValidationParameters
+    {
+        ValidIssuer = issuer,
+        ValidAudience = clientId,
+        IssuerSigningKey = keys[0],
+        ValidAlgorithms = [SecurityAlgorithms.RsaSha256],
+        ValidTypes = ["logout+jwt"],
+        RequireSignedTokens = true,
+        RequireExpirationTime = true,
+        ValidateIssuerSigningKey = true,
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ClockSkew = TimeSpan.FromSeconds(5)
+    }, out SecurityToken validated);
+    JwtSecurityToken token = (JwtSecurityToken)validated;
+    long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+    using JsonDocument payload = JsonDocument.Parse(token.Payload.SerializeToJson());
+    bool validEvent = payload.RootElement.TryGetProperty("events", out JsonElement events) &&
+        events.ValueKind == JsonValueKind.Object && events.TryGetProperty(logoutEvent, out JsonElement value) &&
+        value.ValueKind == JsonValueKind.Object && !value.EnumerateObject().Any();
+    bool hasSubject = token.Payload.ContainsKey("sub"), hasSession = token.Payload.ContainsKey("sid");
+    if (!payload.RootElement.TryGetProperty("iat", out JsonElement iat) || !iat.TryGetInt64(out long issued) ||
+        !payload.RootElement.TryGetProperty("exp", out JsonElement exp) || !exp.TryGetInt64(out long expires) ||
+        issued < now - 125 || issued > now + 5 || expires <= issued || expires > issued + 120 ||
+        !payload.RootElement.TryGetProperty("jti", out JsonElement tokenId) ||
+        tokenId.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(tokenId.GetString()) ||
+        !validEvent || token.Payload.ContainsKey("nonce") ||
+        !(hasSubject || hasSession) || (hasSubject && (payload.RootElement.GetProperty("sub").ValueKind != JsonValueKind.String ||
+            string.IsNullOrWhiteSpace(payload.RootElement.GetProperty("sub").GetString()))) ||
+        (hasSession && string.IsNullOrWhiteSpace(token.Payload["sid"] as string)))
+        throw new SecurityTokenException("Invalid Logout Token claims.");
+
+    // The receiver must atomically reject reused jti values until exp + 5 and
+    // revoke sessions matching this verified issuer/client and sub/sid.
+    return token;
+}
+
+string rawToken = Environment.GetEnvironmentVariable("OPENAI_LOGOUT_TOKEN")
+    ?? throw new InvalidOperationException("Provide a fresh Logout Token.");
+await VerifyLogoutTokenAsync(rawToken);
+Console.WriteLine("Logout Token verified");
+```
+
+```ruby
+require "json"
+require "jwt"
+require "net/http"
+require "timeout"
+require "uri"
+
+class ChatGPTBackchannelLogout
+  ISSUER = "https://auth.openai.com"
+  CLIENT_ID = "oaiapp_example" # Replace with your registered client ID.
+  LOGOUT_EVENT = "http://schemas.openid.net/event/backchannel-logout"
+
+  def verify_logout_token(raw_token)
+    raise ArgumentError, "Token is too large" if raw_token.bytesize > 65_536
+
+    _untrusted, header = JWT.decode(raw_token, nil, false, {})
+    raise ArgumentError, "Invalid Logout Token type" unless header["typ"] == "logout+jwt"
+
+    claims, = JWT.decode(
+      raw_token, signing_key(raw_token), true,
+      algorithms: ["RS256"], iss: ISSUER, verify_iss: true,
+      aud: CLIENT_ID, verify_aud: true,
+      required_claims: ["iss", "aud", "iat", "exp", "jti", "events"],
+      verify_expiration: false, verify_not_before: false, verify_iat: false
+    )
+    now = Time.now.to_f
+    issued = claims["iat"]
+    expires = claims["exp"]
+    not_before = claims.fetch("nbf", now)
+    valid = numeric_date?(issued) && numeric_date?(expires) &&
+            issued >= now - 125 && issued <= now + 5 &&
+            expires > issued && expires <= issued + 120 && expires > now - 5 &&
+            numeric_date?(not_before) && not_before <= now + 5 &&
+            nonempty?(claims["jti"]) && claims["events"].is_a?(Hash) &&
+            claims["events"][LOGOUT_EVENT] == {} && !claims.key?("nonce") &&
+            (claims.key?("sub") || claims.key?("sid")) &&
+            (!claims.key?("sub") || nonempty?(claims["sub"])) &&
+            (!claims.key?("sid") || nonempty?(claims["sid"]))
+    unless valid
+      raise ArgumentError, "Invalid Logout Token claims"
+    end
+
+    # The receiver must atomically reject reused jti values until exp + 5 and
+    # invalidate sessions matching this verified issuer/client and sub/sid.
+    claims
+  end
+
+  private
+
+  def nonempty?(value)
+    value.is_a?(String) && !value.strip.empty?
+  end
+
+  # Bound the entire exchange, including a slowly delivered body. Net::HTTP does
+  # not follow redirects; only the fixed issuer endpoints below are requested.
+  def request_json(uri, request, seconds)
+    Timeout.timeout(seconds) do
+      Net::HTTP.start(
+        uri.host, uri.port, use_ssl: true,
+        open_timeout: seconds, read_timeout: seconds, write_timeout: seconds
+      ) do |http|
+        http.max_retries = 0
+        http.request(request) do |response|
+          body = +""
+          response.read_body do |chunk|
+            raise "OAuth response is too large" if body.bytesize + chunk.bytesize > 1_048_576
+
+            body << chunk
+          end
+          unless response.is_a?(Net::HTTPSuccess)
+            warn "OpenAI OAuth request failed: status=#{response.code} request_id=#{response["x-request-id"]}"
+            raise "OpenAI OAuth request failed"
+          end
+          return JSON.parse(body)
+        end
+      end
+    end
+  end
+
+  def signing_key(raw_token)
+    raise ArgumentError, "Token is too large" if raw_token.bytesize > 65_536
+
+    _claims, header = JWT.decode(raw_token, nil, false, {})
+    unless header["alg"] == "RS256" && nonempty?(header["kid"])
+      raise ArgumentError, "Invalid signing header"
+    end
+
+    uri = URI("https://auth.openai.com/.well-known/jwks.json")
+    document = request_json(uri, Net::HTTP::Get.new(uri), 5)
+    keys = document.fetch("keys").select { |key| key["kid"] == header["kid"] }
+    raise ArgumentError, "Unknown or ambiguous signing key" unless keys.length == 1
+
+    key = keys.first
+    valid = key["kty"] == "RSA" && (!key.key?("alg") || key["alg"] == "RS256") &&
+            (!key.key?("use") || key["use"] == "sig") &&
+            (!key.key?("key_ops") || key["key_ops"].include?("verify"))
+    unless valid
+      raise ArgumentError, "Invalid signing key"
+    end
+
+    public_key = JWT::JWK.import(key).public_key
+    raise ArgumentError, "RSA key is too small" if public_key.n.num_bits < 2048
+
+    public_key
+  end
+
+  def numeric_date?(value)
+    value.is_a?(Integer) || (value.is_a?(Float) && value.finite?)
+  end
+end
+```
+
 
 
 
 
 The Go example uses `github.com/golang-jwt/jwt/v5`. Treat `errSigningKeys` as a temporary server failure. For invalid tokens, reject the request without revoking sessions, and keep verifier diagnostics out of responses.
+
+
+
+
+
+
+
+The Java example uses Jackson and Auth0 `java-jwt`. Pass the received token in `OPENAI_LOGOUT_TOKEN`. The command verifies the token; your endpoint must reject replayed token IDs and revoke the matching application sessions. Keep verifier diagnostics out of HTTP responses.
+
+
+
+
+
+
+
+The C# example uses .NET 10 and `System.IdentityModel.Tokens.Jwt`. Pass the received token in `OPENAI_LOGOUT_TOKEN`. The command verifies the token; your endpoint must reject replayed token IDs and revoke matching application sessions. Keep verifier diagnostics out of HTTP responses.
+
+
+
+
+
+
+
+The Ruby example uses the `jwt` gem and `Net::HTTP`. Pass the received token in `OPENAI_LOGOUT_TOKEN`. The command verifies the token; your endpoint must reject replayed token IDs and revoke matching application sessions. Keep verifier diagnostics out of HTTP responses.
 
 
 

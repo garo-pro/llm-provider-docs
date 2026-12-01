@@ -54,7 +54,7 @@ Create a campaign for the current ad account. The Ads belonging to a campaign wi
 
 For location, platform, and custom audience targeting, see [Campaign Targeting](https://developers.openai.com/ads/campaign-targeting).
 
-For the limited Hotel beta, use `feed_selection` with `inventory_type: "hotel"` and `schema_profile: "hotel_property_v1"`; omit `mode` and `product_feed_id`. Hotel campaigns require Clicks with manual CPC bidding and audience targeting for the entire United States. Omitted Hotel targeting defaults to the United States. See [Create Hotel ads](https://developers.openai.com/ads/hotel-feeds#create-hotel-ads) for the complete request and current restrictions.
+For the limited Hotel beta, use `feed_selection` with `inventory_type: "hotel"` and `schema_profile: "hotel_property_v1"`; omit `mode` and `product_feed_id`. Set `targeting.locations.countries` to the supported whole countries you want to reach. If you omit targeting, the API uses your account default. Verify the saved countries before activating the campaign. The guide uses Clicks with manual CPC as an example. Ask your account team which options your pilot account supports. See [Create Hotel ads](https://developers.openai.com/ads/hotel-feeds#create-hotel-ads) for the complete request and current restrictions.
 
 ### Defaults
 

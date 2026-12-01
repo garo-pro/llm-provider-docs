@@ -68,11 +68,32 @@ Use a maintained OAuth or OpenID Connect library when possible. The examples
   below show backend operations using Node's `crypto` module and `jose`, or
   Python's `secrets` and `hashlib` modules, HTTPX, and PyJWT. The Go examples
   use the standard library's HTTP and cryptography packages and
-  `github.com/golang-jwt/jwt/v5`. Wire them to your application routes and
-  session store. The Python session function returns an HTTPX response; send its
-  status and headers through your web framework's response API. The samples use
-  in-memory stores; production storage must expire transactions and support
-  atomic, one-time consumption across instances.
+  `github.com/golang-jwt/jwt/v5`. The Java examples use
+  `java.net.http.HttpClient`, Jackson, and Auth0 `java-jwt`. The Ruby examples
+  use `Net::HTTP`, standard cryptography libraries, and the `jwt` gem. The C#
+  examples use .NET 10, `HttpClient`, and `System.IdentityModel.Tokens.Jwt`.
+  Wire them to your application routes and session store. The Python session
+  function returns an HTTPX response; send its status and headers through your
+  web framework's response API. The Ruby session function returns a
+  Rack-compatible status, headers, and body tuple. The samples use in-memory
+  stores; production storage must expire transactions and support atomic,
+  one-time consumption across instances.
+
+
+
+
+The C# excerpts form one `WebsiteApplication` class. Combine them in order, then create one instance for your application routes. The session method returns a cookie header; send it as `Set-Cookie` when redirecting to `/app`. Implement session lookup and revocation in your application's session store.
+
+
+
+
+
+
+
+The Ruby excerpts form one `ChatGPTWebsiteSignIn` class. Combine them in order: the final excerpt closes the class and creates `application`. Have your routes call methods on that instance.
+
+
+
 
 ## 1. Add the sign-in button
 
@@ -342,6 +363,195 @@ func startSignIn(browserSessionID, deviceToken, loginSessionID string) (signInTr
 }
 ```
 
+```java
+import com.auth0.jwt.JWT;
+import com.auth0.jwt.algorithms.Algorithm;
+import com.auth0.jwt.interfaces.DecodedJWT;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.sun.net.httpserver.HttpExchange;
+import java.io.InputStream;
+import java.math.BigInteger;
+import java.net.URI;
+import java.net.URLDecoder;
+import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.security.KeyFactory;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.security.interfaces.RSAPublicKey;
+import java.security.spec.RSAPublicKeySpec;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Base64;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+
+private static final String REDIRECT_URI = "https://example.com/auth/openai/callback";
+private static final String AUTHORIZE_URL = "https://auth.openai.com/api/accounts/authorize";
+private static final String TOKEN_URL = "https://auth.openai.com/api/accounts/oauth/token";
+private static final SecureRandom RANDOM = new SecureRandom();
+// Single-process demonstration. Production workers need shared expiring storage and atomic take.
+// Obtain the browser session ID from a secure pre-login session, not a callback parameter.
+private static final Map<String, Transaction> TRANSACTIONS = new HashMap<>();
+private static final Map<IdentityKey, String> ACCOUNTS = new HashMap<>();
+private static final Map<String, Session> SESSIONS = new HashMap<>();
+
+public record Transaction(
+    String state,
+    String verifier,
+    String challenge,
+    String nonce,
+    String redirectUri,
+    Instant expiresAt,
+    Map<String, String> metadata) {}
+
+private static String randomValue() {
+  byte[] bytes = new byte[32];
+  RANDOM.nextBytes(bytes);
+  return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+}
+
+public static synchronized Transaction startSignIn(
+    String browserSessionId, String deviceToken, String loginSessionId) throws Exception {
+  if (browserSessionId == null || browserSessionId.isBlank())
+    throw new IllegalArgumentException("Missing browser session");
+  TRANSACTIONS.values().removeIf(t -> !t.expiresAt().isAfter(Instant.now()));
+  if (TRANSACTIONS.size() >= 1024) throw new IllegalStateException("Too many pending sign-ins");
+  String verifier = randomValue();
+  String challenge =
+      Base64.getUrlEncoder()
+          .withoutPadding()
+          .encodeToString(
+              MessageDigest.getInstance("SHA-256")
+                  .digest(verifier.getBytes(StandardCharsets.US_ASCII)));
+  Map<String, String> metadata = new HashMap<>();
+  if (deviceToken != null && !deviceToken.isBlank())
+    metadata.put("ext_device_token", deviceToken);
+  if (loginSessionId != null && !loginSessionId.isBlank())
+    metadata.put("ext_login_session_id", loginSessionId);
+  metadata.put("ext_login_started_at_ms", Long.toString(System.currentTimeMillis()));
+  Transaction transaction =
+      new Transaction(
+          randomValue(),
+          verifier,
+          challenge,
+          randomValue(),
+          REDIRECT_URI,
+          Instant.now().plusSeconds(600),
+          Map.copyOf(metadata));
+  TRANSACTIONS.put(browserSessionId, transaction);
+  return transaction;
+}
+```
+
+```csharp
+using System.Collections.Specialized;
+using System.IdentityModel.Tokens.Jwt;
+using System.Net.Http.Headers;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Web;
+using Microsoft.IdentityModel.Tokens;
+
+public sealed class WebsiteApplication
+{
+    // Replace these illustrative values with your approved registration.
+    private const string ClientId = "oaiapp_example";
+    private const string RedirectUri = "https://example.com/auth/openai/callback";
+    private const string Issuer = "https://auth.openai.com";
+    private readonly object gate = new();
+    private readonly Dictionary<string, Transaction> transactions = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, string> accounts = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, Session> sessions = new(StringComparer.Ordinal);
+    public sealed record Transaction(string State, string Verifier, string Challenge,
+        string Nonce, DateTimeOffset ExpiresAt, string? DeviceToken,
+        string? LoginSessionId, long LoginStartedAtMs);
+
+    public Transaction StartSignIn(string browserSessionId, string? deviceToken, string? loginSessionId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(browserSessionId);
+        string verifier = Base64UrlEncoder.Encode(RandomNumberGenerator.GetBytes(64));
+        Transaction transaction = new(RandomValue(), verifier,
+            Base64UrlEncoder.Encode(SHA256.HashData(Encoding.ASCII.GetBytes(verifier))),
+            RandomValue(), DateTimeOffset.UtcNow.AddMinutes(10), deviceToken,
+            loginSessionId, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        lock (gate)
+        {
+            foreach (string key in transactions.Where(p => p.Value.ExpiresAt <= DateTimeOffset.UtcNow)
+                .Select(p => p.Key).ToArray()) transactions.Remove(key);
+            if (transactions.Count >= 1024) throw new InvalidOperationException("Too many pending sign-ins.");
+            transactions[browserSessionId] = transaction;
+        }
+        return transaction;
+    }
+    private static string RandomValue() => Base64UrlEncoder.Encode(RandomNumberGenerator.GetBytes(32));
+```
+
+```ruby
+require "base64"
+require "digest"
+require "json"
+require "jwt"
+require "net/http"
+require "openssl"
+require "securerandom"
+require "timeout"
+require "uri"
+
+class ChatGPTWebsiteSignIn
+  CLIENT_ID = "oaiapp_example"
+  REDIRECT_URI = "https://example.com/auth/openai/callback"
+  ISSUER = "https://auth.openai.com"
+  TOKEN_ENDPOINT = URI("https://auth.openai.com/api/accounts/oauth/token")
+
+  def initialize
+    @transactions = {}
+    @accounts = {}
+    @sessions = {}
+    @lock = Mutex.new
+  end
+
+  def create_sign_in_transaction(browser_session_id, sign_in_metadata = {})
+    raise ArgumentError, "Missing browser session" unless nonempty?(browser_session_id)
+
+    verifier = SecureRandom.urlsafe_base64(64, false)
+    transaction = {
+      state: SecureRandom.urlsafe_base64(32, false),
+      code_verifier: verifier,
+      code_challenge: Base64.urlsafe_encode64(Digest::SHA256.digest(verifier), padding: false),
+      nonce: SecureRandom.urlsafe_base64(32, false),
+      redirect_uri: REDIRECT_URI,
+      expires_at: Time.now.to_f + 600,
+      sign_in_metadata: sign_in_metadata.dup.freeze
+    }.freeze
+    @lock.synchronize do
+      @transactions.delete_if { |_, value| value[:expires_at] <= Time.now.to_f }
+      raise "Too many pending sign-ins" if @transactions.length >= 1024
+
+      @transactions[browser_session_id] = transaction
+    end
+    transaction
+  end
+
+  def start_sign_in(browser_session_id, device_token, login_session_id)
+    create_sign_in_transaction(
+      browser_session_id,
+      ext_device_token: device_token,
+      ext_login_session_id: login_session_id,
+      ext_login_started_at_ms: (Time.now.to_f * 1000).to_i
+    )
+  end
+```
+
 
 The example expires transactions after 10 minutes. Store the browser session
 identifier in an `HttpOnly`, `Secure`, `SameSite=Lax` cookie. Keep the verifier and
@@ -426,6 +636,75 @@ func buildAuthorizationURL(transaction signInTransaction) string {
 	}
 	return authorizationEndpoint + "?" + params.Encode()
 }
+```
+
+```java
+private static String encode(String value) {
+  return URLEncoder.encode(value, StandardCharsets.UTF_8);
+}
+
+private static String form(Map<String, String> values) {
+  return values.entrySet().stream()
+      .map(e -> encode(e.getKey()) + "=" + encode(e.getValue()))
+      .collect(java.util.stream.Collectors.joining("&"));
+}
+
+public static String buildAuthorizationUrl(Transaction transaction) {
+  Map<String, String> params = new LinkedHashMap<>();
+  params.put("client_id", CLIENT_ID);
+  params.put("redirect_uri", transaction.redirectUri());
+  params.put("response_type", "code");
+  params.put("scope", "openid profile email");
+  params.put("state", transaction.state());
+  params.put("nonce", transaction.nonce());
+  params.put("code_challenge", transaction.challenge());
+  params.put("code_challenge_method", "S256");
+  for (String name :
+      new String[] {"ext_device_token", "ext_login_session_id", "ext_login_started_at_ms"}) {
+    if (transaction.metadata().containsKey(name))
+      params.put(name, transaction.metadata().get(name));
+  }
+  return AUTHORIZE_URL + "?" + form(params);
+}
+```
+
+```csharp
+public static Uri BuildAuthorizationUrl(Transaction transaction)
+{
+    NameValueCollection query = HttpUtility.ParseQueryString("");
+    query["client_id"] = ClientId;
+    query["redirect_uri"] = RedirectUri;
+    query["response_type"] = "code";
+    query["scope"] = "openid profile email";
+    query["state"] = transaction.State;
+    query["code_challenge"] = transaction.Challenge;
+    query["code_challenge_method"] = "S256";
+    query["nonce"] = transaction.Nonce;
+    if (transaction.DeviceToken is not null) query["ext_device_token"] = transaction.DeviceToken;
+    if (transaction.LoginSessionId is not null) query["ext_login_session_id"] = transaction.LoginSessionId;
+    query["ext_login_started_at_ms"] = transaction.LoginStartedAtMs.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    return new Uri("https://auth.openai.com/api/accounts/authorize?" + query);
+}
+```
+
+```ruby
+def build_authorization_url(transaction)
+  params = {
+    client_id: CLIENT_ID,
+    redirect_uri: transaction[:redirect_uri],
+    response_type: "code",
+    scope: "openid profile email",
+    state: transaction[:state],
+    code_challenge: transaction[:code_challenge],
+    code_challenge_method: "S256",
+    nonce: transaction[:nonce]
+  }
+  [:ext_device_token, :ext_login_session_id, :ext_login_started_at_ms].each do |name|
+    value = transaction[:sign_in_metadata][name]
+    params[name] = value.to_s unless value.nil?
+  end
+  "https://auth.openai.com/api/accounts/authorize?#{URI.encode_www_form(params)}"
+end
 ```
 
 
@@ -538,6 +817,98 @@ func consumeSignInTransaction(browserSessionID, callbackURL string) (string, sig
 }
 ```
 
+```java
+public record Callback(String code, Transaction transaction) {}
+
+private static boolean equal(String a, String b) {
+  return a != null
+      && b != null
+      && MessageDigest.isEqual(
+          a.getBytes(StandardCharsets.UTF_8), b.getBytes(StandardCharsets.UTF_8));
+}
+
+public static synchronized Callback consumeCallback(String browserSessionId, URI callback) {
+  Transaction transaction = TRANSACTIONS.remove(browserSessionId);
+  if (transaction == null || !transaction.expiresAt().isAfter(Instant.now()))
+    throw new IllegalArgumentException("Missing or expired sign-in");
+  URI expected = URI.create(transaction.redirectUri());
+  if (!Objects.equals(callback.getScheme(), expected.getScheme())
+      || !Objects.equals(callback.getRawAuthority(), expected.getRawAuthority())
+      || !Objects.equals(callback.getRawPath(), expected.getRawPath())
+      || callback.getUserInfo() != null
+      || callback.getFragment() != null
+      || callback.getRawQuery() == null)
+    throw new IllegalArgumentException("Invalid callback location");
+  Map<String, String> params = new HashMap<>();
+  for (String pair : callback.getRawQuery().split("&")) {
+    String[] parts = pair.split("=", 2);
+    String name = URLDecoder.decode(parts[0], StandardCharsets.UTF_8);
+    String value = parts.length == 2 ? URLDecoder.decode(parts[1], StandardCharsets.UTF_8) : "";
+    if (params.putIfAbsent(name, value) != null)
+      throw new IllegalArgumentException("Duplicate callback parameter");
+  }
+  if (!equal(params.get("state"), transaction.state()))
+    throw new IllegalArgumentException("Invalid state");
+  if (params.containsKey("error"))
+    throw new IllegalArgumentException("Sign-in could not be completed");
+  String code = params.get("code");
+  if (code == null || code.isBlank())
+    throw new IllegalArgumentException("Missing authorization code");
+  return new Callback(code, transaction);
+}
+```
+
+```csharp
+public (string Code, Transaction Transaction) ConsumeCallback(string browserSessionId, Uri callback)
+{
+    Transaction? transaction;
+    lock (gate) transactions.Remove(browserSessionId, out transaction);
+    if (callback.OriginalString.Length > 16384 ||
+        callback.GetLeftPart(UriPartial.Path) != RedirectUri ||
+        callback.UserInfo.Length != 0 || callback.Fragment.Length != 0)
+        throw new ArgumentException("Invalid callback URL.");
+    NameValueCollection query = HttpUtility.ParseQueryString(callback.Query);
+    if (query.AllKeys.Any(key => key is null || query.GetValues(key)?.Length != 1))
+        throw new ArgumentException("Duplicate callback parameters.");
+    string? Read(string name) => query.AllKeys.Contains(name, StringComparer.Ordinal) ? query[name] : null;
+    if (transaction is null || transaction.ExpiresAt <= DateTimeOffset.UtcNow ||
+        !SecureEquals(Read("state"), transaction.State))
+        throw new ArgumentException("Sign-in could not be verified.");
+    string? code = Read("code");
+    if (Read("error") is not null || string.IsNullOrWhiteSpace(code))
+        throw new ArgumentException("Sign-in could not be completed.");
+    return (code, transaction);
+}
+private static bool SecureEquals(string? actual, string expected) => actual is not null &&
+    CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(actual), Encoding.UTF8.GetBytes(expected));
+```
+
+```ruby
+def consume_sign_in_transaction(browser_session_id, callback_url)
+  transaction = @lock.synchronize { @transactions.delete(browser_session_id) }
+  callback = URI(callback_url)
+  expected = URI(REDIRECT_URI)
+  pairs = URI.decode_www_form(callback.query.to_s)
+  raise ArgumentError, "Duplicate callback parameters" unless pairs.map(&:first).uniq.length == pairs.length
+
+  params = pairs.to_h
+  state = params["state"]
+  unless callback.scheme == expected.scheme && callback.host == expected.host &&
+         callback.port == expected.port && callback.path == expected.path &&
+         callback.userinfo.nil? && callback.fragment.nil? && transaction &&
+         transaction[:expires_at] > Time.now.to_f && state.is_a?(String) && !state.empty? &&
+         state.bytesize == transaction[:state].bytesize &&
+         OpenSSL.fixed_length_secure_compare(state, transaction[:state])
+    raise ArgumentError, "Sign-in could not be verified"
+  end
+  if params.key?("error") || !nonempty?(params["code"])
+    raise ArgumentError, "Sign-in could not be completed"
+  end
+
+  [params["code"], transaction]
+end
+```
+
 
 A missing, expired, reused, or mismatched transaction ends sign-in. Never redeem a
 code from an unverified callback. Clear temporary browser state on success and
@@ -614,6 +985,69 @@ func exchangePublicClientCode(ctx context.Context, code string, transaction sign
 	}
 	return httpClient.Do(request)
 }
+```
+
+```java
+private static HttpRequest.Builder tokenRequest(Callback callback) {
+  String body =
+      form(
+          Map.of(
+              "grant_type",
+              "authorization_code",
+              "code",
+              callback.code(),
+              "redirect_uri",
+              callback.transaction().redirectUri(),
+              "client_id",
+              CLIENT_ID,
+              "code_verifier",
+              callback.transaction().verifier()));
+  return HttpRequest.newBuilder(URI.create(TOKEN_URL))
+      .timeout(Duration.ofSeconds(15))
+      .header("Content-Type", "application/x-www-form-urlencoded")
+      .header("Accept", "application/json")
+      .POST(HttpRequest.BodyPublishers.ofString(body));
+}
+
+public static HttpResponse<InputStream> exchangePublicClientCode(Callback callback)
+    throws Exception {
+  return HTTP.send(tokenRequest(callback).build(), HttpResponse.BodyHandlers.ofInputStream());
+}
+```
+
+```csharp
+public static async Task<JsonElement> ExchangePublicCodeAsync(string code, Transaction transaction)
+{
+    using HttpRequestMessage request = TokenRequest(code, transaction);
+    return await RequestJsonAsync(request, TimeSpan.FromSeconds(15));
+}
+private static HttpRequestMessage TokenRequest(string code, Transaction transaction) => new(
+    HttpMethod.Post, "https://auth.openai.com/api/accounts/oauth/token")
+{
+    Content = new FormUrlEncodedContent(new Dictionary<string, string>
+    {
+        ["grant_type"] = "authorization_code",
+        ["code"] = code,
+        ["redirect_uri"] = RedirectUri,
+        ["client_id"] = ClientId,
+        ["code_verifier"] = transaction.Verifier
+    })
+};
+```
+
+```ruby
+def exchange_public_client_code(code, transaction)
+  request = Net::HTTP::Post.new(TOKEN_ENDPOINT)
+  request["Accept"] = "application/json"
+  request.set_form_data(
+    grant_type: "authorization_code",
+    code: code,
+    redirect_uri: transaction[:redirect_uri],
+    client_id: CLIENT_ID,
+    code_verifier: transaction[:code_verifier]
+  )
+  request_json(TOKEN_ENDPOINT, request, 15)
+end
 ```
 
 
@@ -696,6 +1130,56 @@ func exchangeConfidentialClientCode(ctx context.Context, code string, transactio
 }
 ```
 
+```java
+public static HttpResponse<InputStream> exchangeConfidentialClientCode(Callback callback)
+    throws Exception {
+  String secret = System.getenv("OPENAI_CLIENT_SECRET");
+  if (secret == null || secret.isBlank())
+    throw new IllegalStateException("Client secret required");
+  String basic =
+      Base64.getEncoder()
+          .encodeToString(
+              (encode(CLIENT_ID) + ":" + encode(secret)).getBytes(StandardCharsets.UTF_8));
+  return HTTP.send(
+      tokenRequest(callback).header("Authorization", "Basic " + basic).build(),
+      HttpResponse.BodyHandlers.ofInputStream());
+}
+```
+
+```csharp
+public static async Task<JsonElement> ExchangeConfidentialCodeAsync(string code, Transaction transaction)
+{
+    string secret = Environment.GetEnvironmentVariable("OPENAI_CLIENT_SECRET")
+        ?? throw new InvalidOperationException("Missing client secret.");
+    ArgumentException.ThrowIfNullOrWhiteSpace(secret);
+    using HttpRequestMessage request = TokenRequest(code, transaction);
+    string credentials = HttpUtility.UrlEncode(ClientId) + ":" + HttpUtility.UrlEncode(secret);
+    request.Headers.Authorization = new AuthenticationHeaderValue("Basic",
+        Convert.ToBase64String(Encoding.UTF8.GetBytes(credentials)));
+    return await RequestJsonAsync(request, TimeSpan.FromSeconds(15));
+}
+```
+
+```ruby
+def exchange_confidential_client_code(code, transaction)
+  secret = ENV.fetch("OPENAI_CLIENT_SECRET")
+  raise ArgumentError, "Missing client secret" unless nonempty?(secret)
+
+  request = Net::HTTP::Post.new(TOKEN_ENDPOINT)
+  request["Accept"] = "application/json"
+  credentials = [CLIENT_ID, secret].map { |value| URI.encode_www_form_component(value) }.join(":")
+  request["Authorization"] = "Basic #{Base64.strict_encode64(credentials)}"
+  request.set_form_data(
+    grant_type: "authorization_code",
+    code: code,
+    redirect_uri: transaction[:redirect_uri],
+    client_id: CLIENT_ID,
+    code_verifier: transaction[:code_verifier]
+  )
+  request_json(TOKEN_ENDPOINT, request, 15)
+end
+```
+
 
 Send the secret only through the HTTP Basic authorization header. Don't add it to
 the form body. A missing or invalid secret causes the request to fail; OpenAI
@@ -772,6 +1256,63 @@ func readIdentityToken(response *http.Response) (string, error) {
 	}
 	return tokens.IDToken, nil
 }
+```
+
+```java
+public static String readIdentityToken(HttpResponse<InputStream> response) throws Exception {
+  byte[] body = readBody(response.body(), Duration.ofSeconds(15));
+  if (response.statusCode() < 200 || response.statusCode() >= 300) {
+    String requestId =
+        response
+            .headers()
+            .firstValue("openai-request-id")
+            .orElse(response.headers().firstValue("x-request-id").orElse(""));
+    System.err.println(
+        "Token exchange failed: status="
+            + response.statusCode()
+            + " request_id="
+            + JSON.writeValueAsString(requestId));
+    throw new IllegalStateException("Token exchange failed");
+  }
+  JsonNode token = JSON.readTree(body).path("id_token");
+  if (!token.isTextual() || token.asText().isBlank())
+    throw new IllegalArgumentException("Missing ID token");
+  return token.asText();
+}
+```
+
+```csharp
+public static string ReadIdentityToken(JsonElement tokens) =>
+    tokens.TryGetProperty("id_token", out JsonElement value) &&
+    value.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(value.GetString())
+        ? value.GetString()! : throw new ArgumentException("The response did not contain an ID token.");
+
+private static async Task<JsonElement> RequestJsonAsync(HttpRequestMessage request, TimeSpan timeout)
+{
+    // One deadline covers headers and the complete body, including slow responses.
+    using CancellationTokenSource deadline = new(timeout);
+    using HttpClientHandler handler = new() { AllowAutoRedirect = false };
+    using HttpClient http = new(handler);
+    request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+    using HttpResponseMessage response = await http.SendAsync(request,
+        HttpCompletionOption.ResponseHeadersRead, deadline.Token);
+    if (!response.IsSuccessStatusCode)
+        throw new HttpRequestException($"OpenAI OAuth request failed: HTTP {(int)response.StatusCode}.");
+    await response.Content.LoadIntoBufferAsync(1_048_576, deadline.Token);
+    using JsonDocument document = JsonDocument.Parse(await response.Content.ReadAsByteArrayAsync(deadline.Token));
+    return document.RootElement.Clone();
+}
+```
+
+```ruby
+def read_identity_token(tokens)
+  # request_json rejects non-success status codes without logging tokens.
+  unless tokens.is_a?(Hash) && nonempty?(tokens["id_token"])
+    raise ArgumentError, "The token response did not contain an ID token"
+  end
+
+  tokens["id_token"]
+end
 ```
 
 
@@ -932,6 +1473,246 @@ func verifyOpenAIIdentity(ctx context.Context, rawToken, expectedNonce string) (
 }
 ```
 
+```java
+// Replace with your approved registration. These are application-owned OAuth helpers.
+private static final String CLIENT_ID = "oaiapp_example";
+private static final String ISSUER = "https://auth.openai.com";
+private static final String JWKS_URL = ISSUER + "/.well-known/jwks.json";
+private static final ObjectMapper JSON = new ObjectMapper();
+private static final HttpClient HTTP =
+    HttpClient.newBuilder()
+        .connectTimeout(Duration.ofSeconds(5))
+        .followRedirects(HttpClient.Redirect.NEVER)
+        .build();
+
+// HTTP request timers stop at headers; bound body consumption separately.
+static byte[] readBody(InputStream body, Duration timeout) throws Exception {
+  var reader =
+      Executors.newSingleThreadExecutor(
+          task -> {
+            Thread thread = new Thread(task, "oauth-body-reader");
+            thread.setDaemon(true);
+            return thread;
+          });
+  try (body) {
+    var result =
+        reader.submit(
+            () -> {
+              byte[] bytes = body.readNBytes((1 << 20) + 1);
+              if (bytes.length > (1 << 20))
+                throw new IllegalArgumentException("Response too large");
+              return bytes;
+            });
+    try {
+      return result.get(timeout.toMillis(), TimeUnit.MILLISECONDS);
+    } finally {
+      result.cancel(true);
+    }
+  } finally {
+    reader.shutdownNow();
+  }
+}
+
+// Only trust the configured issuer's keys, never token-supplied jku or x5u URLs.
+private static RSAPublicKey signingKey(DecodedJWT token) throws Exception {
+  if (!"RS256".equals(token.getAlgorithm())
+      || token.getKeyId() == null
+      || token.getKeyId().isBlank()) throw new IllegalArgumentException("Invalid signing header");
+  HttpRequest request =
+      HttpRequest.newBuilder(URI.create(JWKS_URL)).timeout(Duration.ofSeconds(5)).GET().build();
+  HttpResponse<InputStream> response =
+      HTTP.send(request, HttpResponse.BodyHandlers.ofInputStream());
+  byte[] body = readBody(response.body(), Duration.ofSeconds(5));
+  if (response.statusCode() != 200) throw new IllegalStateException("Signing keys unavailable");
+  JsonNode keys = JSON.readTree(body).path("keys");
+  if (!keys.isArray()) throw new IllegalArgumentException("Invalid signing keys");
+  RSAPublicKey selected = null;
+  for (JsonNode key : keys) {
+    if (!token.getKeyId().equals(key.path("kid").asText())) continue;
+    if (selected != null
+        || !"RSA".equals(key.path("kty").asText())
+        || (key.has("alg") && !"RS256".equals(key.path("alg").asText()))
+        || (key.has("use") && !"sig".equals(key.path("use").asText())))
+      throw new IllegalArgumentException("Invalid signing key");
+    BigInteger n = new BigInteger(1, Base64.getUrlDecoder().decode(key.path("n").asText()));
+    BigInteger e = new BigInteger(1, Base64.getUrlDecoder().decode(key.path("e").asText()));
+    if (n.bitLength() < 2048
+        || e.compareTo(BigInteger.valueOf(3)) < 0
+        || e.bitLength() > 31
+        || !e.testBit(0)) throw new IllegalArgumentException("Invalid RSA key");
+    selected =
+        (RSAPublicKey) KeyFactory.getInstance("RSA").generatePublic(new RSAPublicKeySpec(n, e));
+  }
+  if (selected == null) throw new IllegalArgumentException("Unknown signing key");
+  return selected;
+}
+
+public static DecodedJWT verifyOpenAIIdentity(String rawToken, String expectedNonce)
+    throws Exception {
+  DecodedJWT untrusted = JWT.decode(rawToken);
+  DecodedJWT identity =
+      JWT.require(Algorithm.RSA256(signingKey(untrusted), null))
+          .withIssuer(ISSUER)
+          .withAudience(CLIENT_ID)
+          .withClaimPresence("exp")
+          .withClaimPresence("iat")
+          .acceptLeeway(5)
+          .build()
+          .verify(rawToken);
+  if (identity.getIssuedAtAsInstant() == null
+      || identity.getExpiresAtAsInstant() == null
+      || !identity.getExpiresAtAsInstant().isAfter(identity.getIssuedAtAsInstant())
+      || expectedNonce == null
+      || expectedNonce.isBlank()
+      || !equal(identity.getClaim("nonce").asString(), expectedNonce)
+      || identity.getSubject() == null
+      || identity.getSubject().isBlank())
+    throw new IllegalArgumentException("Invalid identity claims");
+  if (identity.getClaims().containsKey("sid")
+      && (identity.getClaim("sid").asString() == null
+          || identity.getClaim("sid").asString().isBlank()))
+    throw new IllegalArgumentException("Invalid session ID");
+  return identity;
+}
+```
+
+```csharp
+public static async Task<JwtSecurityToken> VerifyIdentityAsync(string idToken, string expectedNonce)
+{
+    ArgumentException.ThrowIfNullOrWhiteSpace(expectedNonce);
+    JwtSecurityTokenHandler handler = new() { MapInboundClaims = false, MaximumTokenSizeInBytes = 65536 };
+    JwtSecurityToken untrusted = handler.ReadJwtToken(idToken);
+    if (untrusted.Header.Alg != SecurityAlgorithms.RsaSha256 || string.IsNullOrWhiteSpace(untrusted.Header.Kid))
+        throw new SecurityTokenException("Invalid signing header.");
+    using HttpRequestMessage request = new(HttpMethod.Get, "https://auth.openai.com/.well-known/jwks.json");
+    JsonElement document = await RequestJsonAsync(request, TimeSpan.FromSeconds(5));
+    JsonWebKey[] keys = new JsonWebKeySet(document.GetRawText()).Keys
+        .Where(key => key.Kid == untrusted.Header.Kid).ToArray();
+    if (keys.Length != 1 || keys[0].Kty != "RSA" || keys[0].KeySize < 2048 ||
+        (!string.IsNullOrEmpty(keys[0].Use) && keys[0].Use != "sig") ||
+        (!string.IsNullOrEmpty(keys[0].Alg) && keys[0].Alg != SecurityAlgorithms.RsaSha256) ||
+        (keys[0].KeyOps.Count > 0 && !keys[0].KeyOps.Contains("verify")))
+        throw new SecurityTokenException("Unknown or invalid signing key.");
+    handler.ValidateToken(idToken, new TokenValidationParameters
+    {
+        ValidIssuer = Issuer,
+        ValidAudience = ClientId,
+        IssuerSigningKey = keys[0],
+        ValidAlgorithms = [SecurityAlgorithms.RsaSha256],
+        RequireSignedTokens = true,
+        RequireExpirationTime = true,
+        ValidateIssuerSigningKey = true,
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ClockSkew = TimeSpan.FromSeconds(5)
+    }, out SecurityToken validated);
+    JwtSecurityToken identity = (JwtSecurityToken)validated;
+    string? nonce = identity.Payload.GetValueOrDefault("nonce") as string;
+    long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+    using JsonDocument payload = JsonDocument.Parse(identity.Payload.SerializeToJson());
+    if (!payload.RootElement.TryGetProperty("sub", out JsonElement subject) ||
+        subject.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(subject.GetString()) ||
+        !SecureEquals(nonce, expectedNonce) ||
+        !payload.RootElement.TryGetProperty("iat", out JsonElement iat) ||
+        !iat.TryGetInt64(out long issued) || issued > now + 5 ||
+        (identity.Payload.ContainsKey("sid") && string.IsNullOrWhiteSpace(identity.Payload["sid"] as string)))
+        throw new SecurityTokenException("Invalid identity claims.");
+    string? authorizedParty = identity.Payload.GetValueOrDefault("azp") as string;
+    if ((identity.Audiences.Count() > 1 || identity.Payload.ContainsKey("azp")) && authorizedParty != ClientId)
+        throw new SecurityTokenException("Invalid authorized party.");
+    return identity;
+}
+```
+
+```ruby
+def verify_openai_identity(id_token, expected_nonce)
+  identity, = JWT.decode(
+    id_token, signing_key(id_token), true,
+    algorithms: ["RS256"], iss: ISSUER, verify_iss: true,
+    aud: CLIENT_ID, verify_aud: true, leeway: 5,
+    required_claims: ["iss", "aud", "sub", "exp", "iat", "nonce"]
+  )
+  now = Time.now.to_f
+  nonce = identity["nonce"]
+  valid = numeric_date?(identity["iat"]) && identity["iat"] <= now + 5 &&
+          numeric_date?(identity["exp"]) && identity["exp"] > now - 5 &&
+          nonempty?(nonce) && nonce.bytesize == expected_nonce.bytesize &&
+          OpenSSL.fixed_length_secure_compare(nonce, expected_nonce) &&
+          nonempty?(identity["sub"]) && (!identity.key?("sid") || nonempty?(identity["sid"]))
+  unless valid
+    raise ArgumentError, "Invalid identity claims"
+  end
+  if (identity["aud"].is_a?(Array) && identity["aud"].length > 1 && identity["azp"] != CLIENT_ID) ||
+     (identity.key?("azp") && identity["azp"] != CLIENT_ID)
+    raise ArgumentError, "Invalid authorized party"
+  end
+
+  identity
+end
+
+def nonempty?(value)
+  value.is_a?(String) && !value.strip.empty?
+end
+
+# Bound the entire exchange, including a slowly delivered body. Net::HTTP does
+# not follow redirects; only the fixed issuer endpoints below are requested.
+def request_json(uri, request, seconds)
+  Timeout.timeout(seconds) do
+    Net::HTTP.start(
+      uri.host, uri.port, use_ssl: true,
+      open_timeout: seconds, read_timeout: seconds, write_timeout: seconds
+    ) do |http|
+      http.max_retries = 0
+      http.request(request) do |response|
+        body = +""
+        response.read_body do |chunk|
+          raise "OAuth response is too large" if body.bytesize + chunk.bytesize > 1_048_576
+
+          body << chunk
+        end
+        unless response.is_a?(Net::HTTPSuccess)
+          warn "OpenAI OAuth request failed: status=#{response.code} request_id=#{response["x-request-id"]}"
+          raise "OpenAI OAuth request failed"
+        end
+        return JSON.parse(body)
+      end
+    end
+  end
+end
+
+def signing_key(raw_token)
+  raise ArgumentError, "Token is too large" if raw_token.bytesize > 65_536
+
+  _claims, header = JWT.decode(raw_token, nil, false, {})
+  unless header["alg"] == "RS256" && nonempty?(header["kid"])
+    raise ArgumentError, "Invalid signing header"
+  end
+
+  uri = URI("https://auth.openai.com/.well-known/jwks.json")
+  document = request_json(uri, Net::HTTP::Get.new(uri), 5)
+  keys = document.fetch("keys").select { |key| key["kid"] == header["kid"] }
+  raise ArgumentError, "Unknown or ambiguous signing key" unless keys.length == 1
+
+  key = keys.first
+  valid = key["kty"] == "RSA" && (!key.key?("alg") || key["alg"] == "RS256") &&
+          (!key.key?("use") || key["use"] == "sig") &&
+          (!key.key?("key_ops") || key["key_ops"].include?("verify"))
+  unless valid
+    raise ArgumentError, "Invalid signing key"
+  end
+
+  public_key = JWT::JWK.import(key).public_key
+  raise ArgumentError, "RSA key is too small" if public_key.n.num_bits < 2048
+
+  public_key
+end
+
+def numeric_date?(value)
+  value.is_a?(Integer) || (value.is_a?(Float) && value.finite?)
+end
+```
+
 
 Use a maintained JWT library, allow only a small clock-skew tolerance, cache JWKS
 responsibly, and refresh keys when an unfamiliar `kid` appears. This example
@@ -1057,6 +1838,88 @@ func linkAccount(identity jwt.MapClaims, localUserID string) {
 	defer store.Unlock()
 	store.accounts[[3]string{issuer, clientID, subject}] = localUserID
 }
+```
+
+```java
+public record IdentityKey(String issuer, String clientId, String subject) {}
+
+public static Map<String, Object> externalIdentityFor(DecodedJWT identity) {
+  Map<String, Object> external = new LinkedHashMap<>();
+  external.put("provider", "openai");
+  external.put("issuer", ISSUER);
+  external.put("client_id", CLIENT_ID);
+  external.put("subject", identity.getSubject());
+  for (String name : new String[] {"email", "name", "picture"})
+    external.put(name, identity.getClaim(name).asString());
+  return external;
+}
+
+public static synchronized String findLinkedAccount(DecodedJWT identity) {
+  return ACCOUNTS.get(new IdentityKey(ISSUER, CLIENT_ID, identity.getSubject()));
+}
+
+public static synchronized void linkAccount(DecodedJWT identity, String localUserId) {
+  // Call only with a verified identity, an authenticated local user, and explicit linking
+  // consent.
+  if (localUserId == null || localUserId.isBlank())
+    throw new IllegalArgumentException("Missing local user");
+  ACCOUNTS.put(new IdentityKey(ISSUER, CLIENT_ID, identity.getSubject()), localUserId);
+}
+```
+
+```csharp
+public string? FindLinkedAccount(JwtSecurityToken verifiedIdentity)
+{
+    lock (gate) return accounts.GetValueOrDefault(verifiedIdentity.Subject);
+}
+public void LinkAccount(JwtSecurityToken verifiedIdentity, string authenticatedLocalUserId, bool consentGranted)
+{
+    // Only pass the token returned by VerifyIdentityAsync, after the host
+    // authenticates the local account and verifies its consent POST's CSRF token.
+    ArgumentException.ThrowIfNullOrWhiteSpace(authenticatedLocalUserId);
+    if (!consentGranted) throw new ArgumentException("Account-linking consent is required.");
+    lock (gate)
+    {
+        string? existing = accounts.GetValueOrDefault(verifiedIdentity.Subject);
+        if (existing is not null && existing != authenticatedLocalUserId)
+            throw new InvalidOperationException("Identity is already linked.");
+        if (existing is null && accounts.Count >= 1024)
+            throw new InvalidOperationException("Account store is full.");
+        // This store is scoped to the fixed issuer and client above. Never merge by email.
+        accounts[verifiedIdentity.Subject] = authenticatedLocalUserId;
+    }
+}
+```
+
+```ruby
+def external_identity_for(identity)
+  {
+    provider: "openai",
+    issuer: ISSUER,
+    client_id: CLIENT_ID,
+    subject: identity.fetch("sub"),
+    email: identity["email"],
+    name: identity["name"],
+    picture: identity["picture"]
+  }
+end
+
+def find_linked_account(identity)
+  @lock.synchronize { @accounts[[ISSUER, CLIENT_ID, identity.fetch("sub")]] }
+end
+
+def link_account(identity, local_user)
+  # Only call after verification and explicit account-linking consent.
+  # Never select or merge accounts using the email claim alone.
+  @lock.synchronize do
+    key = [ISSUER, CLIENT_ID, identity.fetch("sub")]
+    if @accounts.key?(key) && @accounts[key].fetch("id") != local_user.fetch("id")
+      raise ArgumentError, "Identity is already linked"
+    end
+
+    @accounts[key] = local_user.dup.freeze
+  end
+end
 ```
 
 
@@ -1204,6 +2067,125 @@ func finishSignIn(ctx context.Context, w http.ResponseWriter, browserSessionID, 
 	}
 	return createApplicationSession(w, localUserID, identity)
 }
+```
+
+```java
+public record Session(
+    String userId,
+    String issuer,
+    String clientId,
+    String subject,
+    String sid,
+    Instant expiresAt) {}
+
+public static synchronized void createApplicationSession(
+    HttpExchange response, String localUserId, DecodedJWT identity) throws Exception {
+  SESSIONS.values().removeIf(s -> !s.expiresAt().isAfter(Instant.now()));
+  if (SESSIONS.size() >= 1024) throw new IllegalStateException("Too many sessions");
+  String sessionId = randomValue();
+  SESSIONS.put(
+      sessionId,
+      new Session(
+          localUserId,
+          ISSUER,
+          CLIENT_ID,
+          identity.getSubject(),
+          identity.getClaim("sid").asString(),
+          Instant.now().plusSeconds(28800)));
+  response
+      .getResponseHeaders()
+      .add(
+          "Set-Cookie",
+          "__Host-session="
+              + sessionId
+              + "; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=28800");
+  response.getResponseHeaders().set("Location", "/app");
+  response.sendResponseHeaders(302, -1);
+  response.close();
+}
+
+public static void finishSignIn(
+    HttpExchange response, String browserSessionId, URI callbackUrl, boolean confidential)
+    throws Exception {
+  Callback callback = consumeCallback(browserSessionId, callbackUrl);
+  HttpResponse<InputStream> tokenResponse =
+      confidential
+          ? exchangeConfidentialClientCode(callback)
+          : exchangePublicClientCode(callback);
+  DecodedJWT identity =
+      verifyOpenAIIdentity(readIdentityToken(tokenResponse), callback.transaction().nonce());
+  String userId = findLinkedAccount(identity);
+  if (userId == null)
+    throw new IllegalStateException("Complete account creation or explicit linking first");
+  createApplicationSession(response, userId, identity);
+}
+```
+
+```csharp
+public sealed record Session(string UserId, string Issuer, string ClientId,
+        string Subject, string? Sid, DateTimeOffset ExpiresAt);
+    public string CreateApplicationSession(string localUserId, JwtSecurityToken verifiedIdentity)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(localUserId);
+        string id = RandomValue();
+        lock (gate)
+        {
+            foreach (string key in sessions.Where(p => p.Value.ExpiresAt <= DateTimeOffset.UtcNow)
+                .Select(p => p.Key).ToArray()) sessions.Remove(key);
+            if (sessions.Count >= 1024) throw new InvalidOperationException("Session store is full.");
+            sessions.Add(id, new(localUserId, Issuer, ClientId, verifiedIdentity.Subject,
+                verifiedIdentity.Payload.GetValueOrDefault("sid") as string, DateTimeOffset.UtcNow.AddHours(8)));
+        }
+        // Return this as Set-Cookie on the host's redirect to /app. The host must
+        // look up this session on protected routes and rotate any previous session.
+        return $"__Host-session={id}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=28800";
+    }
+}
+```
+
+```ruby
+def create_application_session(local_user, identity)
+  session_id = SecureRandom.urlsafe_base64(32, false)
+  @lock.synchronize do
+    @sessions.delete_if { |_, value| value[:expires_at] <= Time.now.to_f }
+    raise "Too many application sessions" if @sessions.length >= 1024
+
+    @sessions[session_id] = {
+      user_id: local_user.fetch("id"),
+      openai: {
+        issuer: identity.fetch("iss"),
+        client_id: CLIENT_ID,
+        subject: identity.fetch("sub"),
+        sid: identity["sid"]
+      },
+      expires_at: Time.now.to_f + 28_800
+    }
+  end
+  [
+    302, {
+      "location" => "/app",
+      "set-cookie" => "__Host-session=#{session_id}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=28800"
+    }, []
+  ]
+end
+
+def finish_sign_in(browser_session_id, callback_url, confidential: false)
+  code, transaction = consume_sign_in_transaction(browser_session_id, callback_url)
+  tokens = if confidential
+             exchange_confidential_client_code(code, transaction)
+           else
+             exchange_public_client_code(code, transaction)
+           end
+  identity = verify_openai_identity(read_identity_token(tokens), transaction[:nonce])
+  local_user = find_linked_account(identity)
+  raise ArgumentError, "Complete account creation or explicit linking first" unless local_user
+
+  create_application_session(local_user, identity)
+end
+
+end
+
+application = ChatGPTWebsiteSignIn.new
 ```
 
 
