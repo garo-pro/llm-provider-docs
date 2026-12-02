@@ -3,6 +3,8 @@ Title: Helping people when they need it most
 URL Source: https://openai.com/index/helping-people-when-they-need-it-most
 
 Markdown Content:
+# Helping people when they need it most
+
 As ChatGPT adoption has grown worldwide, we’ve seen people turn to it not just for search, coding, and writing—but also deeply personal decisions that include [life advice(opens in a new window)](https://www.reddit.com/r/ChatGPT/comments/1k1dxpp/chatgpt_has_helped_me_more_than_15_years_of/), [coaching(opens in a new window)](https://www.reddit.com/r/ChatGPT/comments/1h5y9nq/how_i_turned_chatgpt_into_my_personal/), and [support(opens in a new window)](https://www.reddit.com/r/ChatGPT/comments/1kqwte8/chatgpt_is_actually_amazing_for_mental_health/).
 
 At this scale, we sometimes encounter people in serious mental and emotional distress. We [wrote about this a few weeks ago](https://openai.com/index/optimizing-chatgpt/) and had planned to share more after our next major update. However, recent heartbreaking cases of people using ChatGPT in the midst of acute crises weigh heavily on us, and we believe it’s important to share more now.

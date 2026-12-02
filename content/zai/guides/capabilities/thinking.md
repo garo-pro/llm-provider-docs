@@ -8,7 +8,7 @@ Deep Thinking is an advanced reasoning feature that enables Chain of Thought mec
 
 ## Features
 
-The Deep Thinking feature currently supports the latest models in the GLM-5.3, GLM-5.3-Flash, GLM-5.2, GLM-5.1, GLM-5, GLM-4.7, GLM-4.6 series. By enabling deep thinking, the model can:
+The Deep Thinking feature currently supports the latest models in the GLM-5.4, GLM-5.3, GLM-5.3-Flash, GLM-5.2, GLM-5.1, GLM-5, GLM-4.7, GLM-4.6 series. By enabling deep thinking, the model can:
 
 * **Multi-step Reasoning**: Break down complex problems into multiple steps for gradual analysis and resolution
 * **Logical Analysis**: Provide clear reasoning processes and logical chains
@@ -18,18 +18,18 @@ The Deep Thinking feature currently supports the latest models in the GLM-5.3, G
 
 ### Core Parameters
 
-Note: GLM-5.3 and GLM-5.3-Flash no longer support disabling thinking (an error will occur if the `thinking.type` parameter in the API request is set to `disabled`). Please ensure that thinking is enabled.
+Note: GLM-5.4, GLM-5.3 and GLM-5.3-Flash no longer support disabling thinking (an error will occur if the `thinking.type` parameter in the API request is set to `disabled`). Please ensure that thinking is enabled.
 
 * **`thinking.type`**: Controls the deep thinking mode
-  * `enabled` (default): Enable dynamic thinking. The model automatically determines whether to think: `GLM-5.2`, `GLM-5.1`, `GLM-5`, `GLM-4.6`auto-decide whether to think, while `GLM-5.3`, `GLM-5.3-Flash`, `GLM-4.7`use forced thinking
+  * `enabled` (default): Enable dynamic thinking. The model automatically determines whether to think: `GLM-5.2`, `GLM-5.1`, `GLM-5`, `GLM-4.6`auto-decide whether to think, while `GLM-5.4`, `GLM-5.3`, `GLM-5.3-Flash`, `GLM-4.7`use forced thinking
   * `disabled`: Disable deep thinking, provide direct answers
 * **`reasoning_effort`**: Controls the degree of reasoning within the thought chain, and is only supported by `GLM-5.2` and above.
-  * Available values: `max` (default and recommended, deep inference), `high` (enhanced inference), `low` (mild inference, only supported by GLM-5.3 and GLM-5.3-Flash)
+  * Available values: `max` (default and recommended, deep inference), `high` (enhanced inference), `low` (mild inference, only supported by GLM-5.4, GLM-5.3 and GLM-5.3-Flash)
   * In the API request:
-  * * For GLM-5.3 and GLM-5.3-Flash, only `max`, `high` and `low` are supported. Any other input will result in an error.
+  * * For GLM-5.4, GLM-5.3 and GLM-5.3-Flash, only `max`, `high` and `low` are supported. Any other input will result in an error.
   * * For GLM-5.2, the supported options are `max` (default and recommended, for deep inference), `xhigh`, `high` (enhanced inference), `medium`, `low`, `minimal`, and `none`. Among them, `none` or `minimal` indicate that the model stops thinking; `low`/`medium` are mapped to `high`; `xhigh` is mapped to `max`.
   * In the Coding Plan request:
-  * * For GLM-5.3 and GLM-5.3-Flash, `none`, `minimal`, and `low` are mapped to `low`; `medium`, `high` are mapped to `high`; `xhigh` and `max` are mapped to `max`.
+  * * For GLM-5.4, GLM-5.3 and GLM-5.3-Flash, `none`, `minimal`, and `low` are mapped to `low`; `medium`, `high` are mapped to `high`; `xhigh` and `max` are mapped to `max`.
   * * For GLM-5.2, `none` or `minimal` indicate that the model stops thinking; `low` / `medium` are mapped to `high`; `xhigh` is mapped to `max`.
 * **`model`**: A model that enables deep thinking, supported by `GLM-4.6` and above versions.
 
@@ -44,7 +44,7 @@ Note: GLM-5.3 and GLM-5.3-Flash no longer support disabling thinking (an error w
 > --header 'Authorization: Bearer YOUR_API_KEY' \
 > --header 'Content-Type: application/json' \
 > --data '{
->     "model": "glm-5.3",
+>     "model": "glm-5.4",
 >     "messages": [
 >         {
 >             "role": "user",
@@ -66,7 +66,7 @@ Note: GLM-5.3 and GLM-5.3-Flash no longer support disabling thinking (an error w
 > --header 'Authorization: Bearer YOUR_API_KEY' \
 > --header 'Content-Type: application/json' \
 > --data '{
->     "model": "glm-5.3",
+>     "model": "glm-5.4",
 >     "messages": [
 >         {
 >             "role": "user",
@@ -89,7 +89,7 @@ Note: GLM-5.3 and GLM-5.3-Flash no longer support disabling thinking (an error w
 > --header 'Authorization: Bearer YOUR_API_KEY' \
 > --header 'Content-Type: application/json' \
 > --data '{
->     "model": "glm-5.3",
+>     "model": "glm-5.4",
 >     "messages": [
 >         {
 >             "role": "user",
@@ -103,7 +103,7 @@ Note: GLM-5.3 and GLM-5.3-Flash no longer support disabling thinking (an error w
 > }'
 > ```
 >
-> **Disable deep thinking (GLM-5.3 is no longer supported, only GLM-5.2 supports it)**
+> **Disable deep thinking (GLM-5.4 and GLM-5.3 are no longer supported, only GLM-5.2 supports it)**
 >
 > ```bash theme={null}
 > curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
@@ -152,7 +152,7 @@ Note: GLM-5.3 and GLM-5.3-Flash no longer support disabling thinking (an error w
 >
 > # Create deep thinking request
 > response = client.chat.completions.create(
->     model="glm-5.3",
+>     model="glm-5.4",
 >     messages=[
 >         {"role": "user", "content": "Explain in detail the basic principles of quantum computing and analyze its potential impact in the field of cryptography"}
 >     ],
@@ -179,7 +179,7 @@ Note: GLM-5.3 and GLM-5.3-Flash no longer support disabling thinking (an error w
 >
 > # Create streaming deep thinking request
 > response = client.chat.completions.create(
->     model="glm-5.3",
+>     model="glm-5.4",
 >     messages=[
 >         {"role": "user", "content": "Design a recommendation system architecture for an e-commerce website, considering user behavior, product features, and real-time requirements"}
 >     ],
@@ -228,7 +228,7 @@ Note: GLM-5.3 and GLM-5.3-Flash no longer support disabling thinking (an error w
 >
 > # Use reasoning_effort to control reasoning level
 > response = client.chat.completions.create(
->     model="glm-5.3",
+>     model="glm-5.4",
 >     messages=[
 >         {"role": "user", "content": "Analyze the solution approach for this math problem"}
 >     ],
@@ -271,7 +271,7 @@ Response format with deep thinking enabled:
 ```json theme={null}
 {
   "created": 1677652288,
-  "model": "glm-5.3",
+  "model": "glm-5.4",
   "choices": [
     {
       "index": 0,

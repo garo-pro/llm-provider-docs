@@ -55,7 +55,7 @@ If you purchase an [API usage bundle](https://z.ai/usage-bundles) for a model, w
 > -H "Accept-Language: en-US,en" \
 > -H "Authorization: Bearer YOUR_API_KEY" \
 > -d '{
->     "model": "glm-5.3",
+>     "model": "glm-5.4",
 >     "messages": [
 >         {
 >             "role": "system",
@@ -100,7 +100,7 @@ If you purchase an [API usage bundle](https://z.ai/usage-bundles) for a model, w
 >
 > # Create chat completion request
 > response = client.chat.completions.create(
->     model="glm-5.3",
+>     model="glm-5.4",
 >     messages=[
 >         {
 >             "role": "system",
@@ -153,7 +153,7 @@ If you purchase an [API usage bundle](https://z.ai/usage-bundles) for a model, w
 >
 >         // Create chat completion request
 >         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
->             .model("glm-5.3")
+>             .model("glm-5.4")
 >             .messages(Arrays.asList(
 >                 ChatMessage.builder()
 >                     .role(ChatMessageRole.USER.value())
@@ -198,7 +198,7 @@ If you purchase an [API usage bundle](https://z.ai/usage-bundles) for a model, w
 > )
 >
 > completion = client.chat.completions.create(
->     model="glm-5.3",
+>     model="glm-5.4",
 >     messages=[
 >         {"role": "system", "content": "You are a smart and creative novelist"},
 >         {"role": "user", "content": "Please write a short fairy tale story as a fairy tale master"}
@@ -232,7 +232,7 @@ If you purchase an [API usage bundle](https://z.ai/usage-bundles) for a model, w
 >
 > async function main() {
 >     const completion = await client.chat.completions.create({
->         model: "glm-5.3",
+>         model: "glm-5.4",
 >         messages: [
 >             { role: "system", content: "You are a helpful AI assistant." },
 >             { role: "user", content: "Hello, please introduce yourself." }
@@ -285,7 +285,7 @@ If you purchase an [API usage bundle](https://z.ai/usage-bundles) for a model, w
 >         ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
 >             .addSystemMessage("You are a helpful AI assistant.")
 >             .addUserMessage("Hello, please introduce yourself.")
->             .model("glm-5.3")
+>             .model("glm-5.4")
 >             .build();
 >
 >         // Send request and get response

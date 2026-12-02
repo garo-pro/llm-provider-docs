@@ -29,9 +29,9 @@
 
 > The platform offers multiple models, and you can select the appropriate model based on your needs. For detailed model introductions, please refer to the [Models & Agents](https://docs.z.ai/guides/overview/overview.md).
 
-> [card] [GLM-5.3](https://docs.z.ai/guides/llm/glm-5.3.md)
+> [card] [GLM-5.4](https://docs.z.ai/guides/llm/glm-5.4.md)
 >
-> Z.ai’s latest flagship model, delivering comprehensive advancements in software engineering and agent capabilities.
+> Z.ai’s latest flagship model, delivering advanced generalized coding with the Loop Transformer architecture.
 
 > [card] [GLM-5.3-Flash](https://docs.z.ai/guides/vlm/glm-5.3-flash.md)
 >
@@ -77,7 +77,7 @@ After preparing your `API Key` and selecting a model, you can start making API c
 > -H "Accept-Language: en-US,en" \
 > -H "Authorization: Bearer YOUR_API_KEY" \
 > -d '{
->     "model": "glm-5.3",
+>     "model": "glm-5.4",
 >     "messages": [
 >         {
 >             "role": "system",
@@ -120,7 +120,7 @@ After preparing your `API Key` and selecting a model, you can start making API c
 >
 > # Create chat completion request
 > response = client.chat.completions.create(
->     model="glm-5.3",
+>     model="glm-5.4",
 >     messages=[
 >         {
 >             "role": "system",
@@ -173,7 +173,7 @@ After preparing your `API Key` and selecting a model, you can start making API c
 >
 >         // Create chat completion request
 >         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
->             .model("glm-5.3")
+>             .model("glm-5.4")
 >             .messages(Arrays.asList(
 >                 ChatMessage.builder()
 >                     .role(ChatMessageRole.USER.value())
@@ -218,7 +218,7 @@ After preparing your `API Key` and selecting a model, you can start making API c
 > )
 >
 > completion = client.chat.completions.create(
->     model="glm-5.3",
+>     model="glm-5.4",
 >     messages=[
 >         {"role": "system", "content": "You are a smart and creative novelist"},
 >         {"role": "user", "content": "Please write a short fairy tale story as a fairy tale master"}
@@ -252,7 +252,7 @@ After preparing your `API Key` and selecting a model, you can start making API c
 >
 > async function main() {
 >     const completion = await client.chat.completions.create({
->         model: "glm-5.3",
+>         model: "glm-5.4",
 >         messages: [
 >             { role: "system", content: "You are a helpful AI assistant." },
 >             { role: "user", content: "Hello, please introduce yourself." }
@@ -305,7 +305,7 @@ After preparing your `API Key` and selecting a model, you can start making API c
 >         ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
 >             .addSystemMessage("You are a helpful AI assistant.")
 >             .addUserMessage("Hello, please introduce yourself.")
->             .model("glm-5.3")
+>             .model("glm-5.4")
 >             .build();
 >
 >         // Send request and get response

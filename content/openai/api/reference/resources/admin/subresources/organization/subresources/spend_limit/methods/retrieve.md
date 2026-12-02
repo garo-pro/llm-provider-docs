@@ -34,7 +34,7 @@ Get the organization's hard spend limit.
 
       - `string`
 
-      - `"inactive" or "enforcing"`
+      - `APIKeySpendLimitEnforcementStatus = "inactive" or "enforcing"`
 
         Whether the hard spend limit is currently enforcing.
 

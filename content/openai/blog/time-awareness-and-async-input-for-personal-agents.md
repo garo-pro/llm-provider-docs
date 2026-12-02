@@ -2232,6 +2232,7 @@ const requests = new AbortController();
 const instructions =
   "You are a personal assistant. Deliver useful, well-sourced answers within the user's time constraints. " +
   "Ask for clarification when it would materially improve the result, and keep making progress while a reply is pending. " +
+  "Async tool results arrive in a later response. After completing independent work, end the current response so the application can return pending results. " +
   "State important uncertainties.";
 
 const tools: OpenAI.Responses.Tool[] = [

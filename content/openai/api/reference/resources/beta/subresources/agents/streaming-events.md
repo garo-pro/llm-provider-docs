@@ -947,7 +947,7 @@ Schema name: `SessionEventAgentSessionCreated`
 
       - `async: boolean`
 
-        Whether context is compacted in the background. Defaults to false.
+        Always false. Context compaction is blocking.
 
     - `experimental: optional object { time_awareness }`
 
@@ -4960,7 +4960,7 @@ Schema name: `SessionEventAgentSessionIdle`
 
       - `async: boolean`
 
-        Whether context is compacted in the background. Defaults to false.
+        Always false. Context compaction is blocking.
 
     - `experimental: optional object { time_awareness }`
 
@@ -6158,7 +6158,7 @@ Schema name: `SessionEventAgentSessionBudgetReached`
 
       - `async: boolean`
 
-        Whether context is compacted in the background. Defaults to false.
+        Always false. Context compaction is blocking.
 
     - `experimental: optional object { time_awareness }`
 
@@ -7356,7 +7356,7 @@ Schema name: `SessionEventAgentSessionInProgress`
 
       - `async: boolean`
 
-        Whether context is compacted in the background. Defaults to false.
+        Always false. Context compaction is blocking.
 
     - `experimental: optional object { time_awareness }`
 
@@ -8554,7 +8554,7 @@ Schema name: `SessionEventAgentSessionRequiresAction`
 
       - `async: boolean`
 
-        Whether context is compacted in the background. Defaults to false.
+        Always false. Context compaction is blocking.
 
     - `experimental: optional object { time_awareness }`
 
@@ -9752,7 +9752,7 @@ Schema name: `SessionEventAgentSessionFailed`
 
       - `async: boolean`
 
-        Whether context is compacted in the background. Defaults to false.
+        Always false. Context compaction is blocking.
 
     - `experimental: optional object { time_awareness }`
 

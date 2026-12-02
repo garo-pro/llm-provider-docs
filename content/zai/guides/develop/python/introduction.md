@@ -140,7 +140,7 @@ client = ZaiClient(api_key="your-api-key")
 
 # Create chat completion
 response = client.chat.completions.create(
-    model="glm-5.3",
+    model="glm-5.4",
     messages=[
         {"role": "user", "content": "Hello, please introduce yourself, Z.ai!"}
     ]
@@ -159,7 +159,7 @@ client = ZaiClient(api_key="your-api-key")
 
 # Create chat completion
 response = client.chat.completions.create(
-    model='glm-5.3',
+    model='glm-5.4',
     messages=[
         {'role': 'system', 'content': 'You are an AI writer.'},
         {'role': 'user', 'content': 'Tell a story about AI.'},
@@ -178,7 +178,7 @@ for chunk in response:
 from zai import ZaiClient
 client = ZaiClient(api_key="your-api-key")
 response = client.chat.completions.create(
-    model="glm-5.3",  # Please fill in the model name you want to call
+    model="glm-5.4",  # Please fill in the model name you want to call
     messages=[
         {"role": "user", "content": "As a marketing expert, please create an attractive slogan for my product"},
         {"role": "assistant", "content": "Of course, to create an attractive slogan, please tell me some information about your product"},
@@ -220,7 +220,7 @@ def main():
             
             # Create chat request
             response = client.chat.completions.create(
-                model="glm-5.3",
+                model="glm-5.4",
                 messages=conversation,
                 temperature=1.0,
                 max_tokens=1000
@@ -253,7 +253,7 @@ def robust_chat(message):
     
     try:
         response = client.chat.completions.create(
-            model="glm-5.3",
+            model="glm-5.4",
             messages=[{"role": "user", "content": message}]
         )
         return response.choices[0].message.content
@@ -374,7 +374,7 @@ tools = [
 client = ZaiClient(api_key="your-api-key")
 
 response = client.chat.completions.create(
-    model='glm-5.3',
+    model='glm-5.4',
     messages=[
         {'role': 'user', 'content': 'How\'s the weather in Beijing today?'}
     ],
@@ -408,7 +408,7 @@ client = ZaiClient(api_key="your-api-key")
 
 # Use web search tool
 response = client.chat.completions.create(
-    model='glm-5.3',
+    model='glm-5.4',
     messages=[
         {'role': 'system', 'content': 'You are a helpful assistant.'},
         {'role': 'user', 'content': 'What is artificial intelligence?'},
@@ -437,7 +437,7 @@ class StreamProcessor:
         self.client = client
         self.full_response = ""
     
-    def stream_chat(self, messages, model="glm-5.3", callback=None):
+    def stream_chat(self, messages, model="glm-5.4", callback=None):
         """Streaming chat processing"""
         stream = self.client.chat.completions.create(
             model=model,

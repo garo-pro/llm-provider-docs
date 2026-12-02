@@ -92,7 +92,7 @@ By defining function tools and handling function calls, AI models can perform va
 >
 > # Make conversation request
 > response = client.chat.completions.create(
->     model="glm-5.3",  # Use model that supports function calling
+>     model="glm-5.4",  # Use model that supports function calling
 >     messages=[
 >         {"role": "user", "content": "How's the weather in Beijing today?"}
 >     ],
@@ -121,7 +121,7 @@ By defining function tools and handling function calls, AI models can perform va
 >
 >     # Get final answer
 >     final_response = client.chat.completions.create(
->         model="glm-5.3",
+>         model="glm-5.4",
 >         messages=messages,
 >         tools=tools
 >     )
@@ -250,7 +250,7 @@ By defining function tools and handling function calls, AI models can perform va
 >         messages = [{"role": "user", "content": user_message}]
 >
 >         response = self.client.chat.completions.create(
->             model="glm-5.3",
+>             model="glm-5.4",
 >             messages=messages,
 >             tools=self.tools,
 >             tool_choice="auto"
@@ -277,7 +277,7 @@ By defining function tools and handling function calls, AI models can perform va
 >
 >             # Get final answer
 >             final_response = self.client.chat.completions.create(
->                 model="glm-5.3",
+>                 model="glm-5.4",
 >                 messages=messages,
 >                 tools=self.tools
 >             )

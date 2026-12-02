@@ -23,7 +23,7 @@ Installed apps can send notifications or add items to your menu bar or system tr
 
 People at Anthropic have used these to make:
 
-- [Linnet (opens in new tab)](https://claude.ai/artifact/HPtmhTpoSdHmRKNCJEUsoS) , a full layered image editor
+- [Wryneck (opens in new tab)](https://claude.ai/artifact/HPtmhTpoSdHmRKNCJEUsoS) , a full layered image editor
 - [Phosphor (opens in new tab)](https://claude.ai/artifact/UtJhPrH24ejRTTWRtohwbx) , a file manager that looks made for a movie set
 - [Sift (opens in new tab)](https://claude.ai/artifact/BDCr8b2L6rbJQXhsztAL2x) , which sets up folder rules and uses Claude to keep your stuff organized
 - [Tern (opens in new tab)](https://claude.ai/artifact/7QjDeZEKPQUsDUCmFEjvyy) , a terminal with Claude by your side to help and explain
@@ -31,7 +31,7 @@ People at Anthropic have used these to make:
 
 You can see more demo apps made by one of our engineers [here (opens in new tab)](https://claude.ai/artifact/9j53nCVcrSdZyCHtxUZkWJ).
 
-![Retro pixel-art desktop of demo apps made as artifacts, with the Library app menu open and four app windows](https://assets.claude.com/1d558aa9dd6599dfad2f4ae46a5f7bcff085d8bb.png)
+![Retro pixel-art desktop of demo apps made as artifacts, with the Library app menu open and four app windows](https://assets.claude.com/b79fdaacb4bebc3752c9cf51eecf1304984e7278.png)
 
 ## Permissions
 

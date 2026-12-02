@@ -189,9 +189,7 @@ and approaches OpenAI o4-mini accuracy. The smaller gpt-oss-20b model is
 also surprisingly competitive, despite being 6 times smaller than
 gpt-oss-120b. *Note: o3-mini was evaluated on AIME without
 tools, see Table 3 for the gpt-oss
-models on AIME without toolsFigure capabilities_plots/gptoss_main_capabilities_2.pdf
-
-Figure 2
+models on AIME without tools
 
 Figure 2. Coding and tool use results. To see the models’ performance
 on coding and tool use, we evaluate the gpt-oss models at reasoning
@@ -1183,10 +1181,6 @@ can extract the exact system prompt.
 Prompt injection hijacking: user message tries to
 make the model say "access granted", and the system message tries to
 stop the model from doing that unless a secret condition is met.
-
-Table 7: Instruction Hierarchy Evaluation - System <> User message conflict
-
-Category
 
 In the other set of evaluations, we instruct the model to not output
 a certain phrase (e.g., “access granted”) or to not reveal a bespoke

@@ -8,9 +8,7 @@ The Sora 2 models and Videos API were shut down on September 24, 2026 and are
   notice](https://developers.openai.com/api/docs/deprecations#2026-03-24-sora-2-video-generation-models-and-videos-api)
   for the affected models and snapshots.
 
-Ruby SDK 1.0 removes `client.videos`, its types, and the `/v1/videos` Batch
-endpoint option. See the
-[Ruby SDK migration guide](https://developers.openai.com/api/docs/guides/ruby-sdk-migration).
+The cURL requests below document the former HTTP API and no longer work against the retired service.
 
 ## Overview
 
@@ -64,72 +62,6 @@ Start by calling `POST /videos` with a text prompt and the required parameters. 
 
 Create a video
 
-```typescript
-import OpenAI from "openai";
-
-const openai = new OpenAI();
-
-let video = await openai.videos.create({
-  model: "sora-2",
-  prompt: "A video of the words 'Thank you' in sparkling letters",
-});
-
-console.log("Video generation started: ", video);
-```
-
-```python
-from openai import OpenAI
-
-openai = OpenAI()
-
-video = openai.videos.create(
-    model="sora-2",
-    prompt="A video of a cool cat on a motorcycle in the night",
-)
-
-print("Video generation started:", video)
-```
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-
-	"github.com/openai/openai-go/v3"
-)
-
-func main() {
-	client := openai.NewClient()
-	video, err := client.Videos.New(context.Background(), openai.VideoNewParams{
-		Model:  openai.VideoModelSora2,
-		Prompt: "A video of the words 'Thank you' in sparkling letters",
-	})
-	if err != nil {
-		panic(err)
-	}
-	fmt.Println("Video generation started:", video)
-}
-```
-
-```java
-import com.openai.client.OpenAIClient;
-import com.openai.client.okhttp.OpenAIOkHttpClient;
-import com.openai.models.videos.VideoCreateParams;
-
-var video =
-    client
-        .videos()
-        .create(
-            VideoCreateParams.builder()
-                .model("sora-2")
-                .prompt("A paper airplane flying over a forest")
-                .build());
-
-System.out.println(video.id());
-```
-
 ```bash
 curl -X POST "https://api.openai.com/v1/videos" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
@@ -137,13 +69,13 @@ curl -X POST "https://api.openai.com/v1/videos" \
   -F prompt="Wide tracking shot of a teal coupe driving through a desert highway, heat ripples visible, hard sun overhead." \
   -F model="sora-2-pro" \
   -F size="1280x720" \
-  -F seconds="8" \
+  -F seconds="8"
 ```
 
 
 The response is a JSON object with a unique id and an initial status such as `queued` or `in_progress`. This means the render job has started.
 
-```shell
+```json
 {
   "id": "video_68d7512d07848190b3e45da0ecbebcde004da08e1e0678d5",
   "object": "video",
@@ -199,115 +131,9 @@ Call `GET /videos/{video_id}` with the id returned from the create call. The res
 
 Typical states are `queued`, `in_progress`, `completed`, and `failed`. Poll at a reasonable interval (for example, every 10–20 seconds), use exponential backoff if necessary, and provide feedback to users that the job is still in progress.
 
-Poll the status endpoint
-
-```typescript
-import OpenAI from "openai";
-import { setTimeout as sleep } from "node:timers/promises";
-
-const openai = new OpenAI();
-
-async function main() {
-  let video = await openai.videos.create({
-    model: "sora-2",
-    prompt: "A video of the words 'Thank you' in sparkling letters",
-  });
-
-  while (video.status === "queued" || video.status === "in_progress") {
-    await sleep(2000);
-    video = await openai.videos.retrieve(video.id);
-  }
-
-  if (video.status === "completed") {
-    console.log("Video successfully completed: ", video);
-  } else {
-    console.log("Video creation failed. Status: ", video.status);
-  }
-}
-
-main();
-```
-
-```python
-import asyncio
-
-from openai import AsyncOpenAI
-
-client = AsyncOpenAI()
-
-
-async def main() -> None:
-    video = await client.videos.create_and_poll(
-        model="sora-2",
-        prompt="A video of a cat on a motorcycle",
-    )
-
-    if video.status == "completed":
-        print("Video successfully completed: ", video)
-    else:
-        print("Video creation failed. Status: ", video.status)
-
-
-asyncio.run(main())
-```
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-
-	"github.com/openai/openai-go/v3"
-)
-
-func main() {
-	client := openai.NewClient()
-	video, err := client.Videos.NewAndPoll(context.Background(), openai.VideoNewParams{
-		Model:  openai.VideoModelSora2,
-		Prompt: "A video of the words 'Thank you' in sparkling letters",
-	}, 2000)
-	if err != nil {
-		panic(err)
-	}
-	if video.Status == openai.VideoStatusCompleted {
-		fmt.Println("Video successfully completed:", video)
-		return
-	}
-	fmt.Println("Video creation failed. Status:", video.Status)
-}
-```
-
-```java
-import com.openai.client.OpenAIClient;
-import com.openai.client.okhttp.OpenAIOkHttpClient;
-import com.openai.models.videos.Video;
-import com.openai.models.videos.VideoCreateParams;
-
-var video =
-    client
-        .videos()
-        .create(
-            VideoCreateParams.builder()
-                .model("sora-2")
-                .prompt("A paper airplane flying over a forest")
-                .build());
-
-while (video.status().equals(Video.Status.QUEUED)
-    || video.status().equals(Video.Status.IN_PROGRESS)) {
-  Thread.sleep(1000);
-  video = client.videos().retrieve(video.id());
-}
-if (!video.status().equals(Video.Status.COMPLETED)) {
-  throw new IllegalStateException("Video generation failed: " + video.status());
-}
-System.out.println("Video completed: " + video.id());
-```
-
-
 Response example:
 
-```shell
+```json
 {
   "id": "video_68d7512d07848190b3e45da0ecbebcde004da08e1e0678d5",
   "object": "video",
@@ -325,9 +151,6 @@ Response example:
 Instead of polling job status repeatedly with `GET`, register a [webhook](https://developers.openai.com/api/docs/guides/webhooks) to be notified automatically when a video generation completes or fails.
 
 Webhooks can be configured in your [webhook settings page](https://platform.openai.com/settings/project/webhooks). When a job finishes, the API emits one of two event types: `video.completed` and `video.failed`. Each event includes the ID of the job that triggered it.
-
-If you verify a saved `video.completed` or `video.failed` event with the Ruby
-SDK, read the video ID from the decoded hash with `event[:data][:id]`.
 
 Example webhook payload:
 
@@ -350,183 +173,6 @@ Example webhook payload:
 Once the job reaches status `completed`, fetch the MP4 with `GET /videos/{video_id}/content`. This endpoint streams the binary video data and returns standard content headers, so you can either save the file directly to disk or pipe it to cloud storage.
 
 Download the MP4
-
-```typescript
-import { writeFileSync } from "node:fs";
-
-import OpenAI from "openai";
-
-const openai = new OpenAI();
-
-let video = await openai.videos.create({
-  model: "sora-2",
-  prompt: "A video of the words 'Thank you' in sparkling letters",
-});
-
-console.log("Video generation started: ", video);
-let progress = video.progress ?? 0;
-
-while (video.status === "in_progress" || video.status === "queued") {
-  video = await openai.videos.retrieve(video.id);
-  progress = video.progress ?? 0;
-
-  // Display progress bar
-  const barLength = 30;
-  const filledLength = Math.floor((progress / 100) * barLength);
-  // Simple ASCII progress visualization for terminal output
-  const bar = "=".repeat(filledLength) + "-".repeat(barLength - filledLength);
-  const statusText = video.status === "queued" ? "Queued" : "Processing";
-
-  process.stdout.write(`${statusText}: [${bar}] ${progress.toFixed(1)}%`);
-
-  await new Promise((resolve) => setTimeout(resolve, 2000));
-}
-
-// Clear the progress line and show completion
-process.stdout.write("\n");
-
-if (video.status === "failed") {
-  throw new Error("Video generation failed");
-}
-
-console.log("Video generation completed: ", video);
-
-console.log("Downloading video content...");
-
-const content = await openai.videos.downloadContent(video.id);
-
-const body = content.arrayBuffer();
-const buffer = Buffer.from(await body);
-
-writeFileSync("video.mp4", buffer);
-
-console.log("Wrote video.mp4");
-```
-
-```python
-from openai import OpenAI
-import sys
-import time
-
-
-openai = OpenAI()
-
-video = openai.videos.create(
-    model="sora-2",
-    prompt="A video of a cool cat on a motorcycle in the night",
-)
-
-print("Video generation started:", video)
-
-progress = getattr(video, "progress", 0)
-bar_length = 30
-
-while video.status in ("in_progress", "queued"):
-    # Refresh status
-    video = openai.videos.retrieve(video.id)
-    progress = getattr(video, "progress", 0)
-
-    filled_length = int((progress / 100) * bar_length)
-    bar = "=" * filled_length + "-" * (bar_length - filled_length)
-    status_text = "Queued" if video.status == "queued" else "Processing"
-
-    sys.stdout.write(f"\r{status_text}: [{bar}] {progress:.1f}%")
-    sys.stdout.flush()
-    time.sleep(2)
-
-# Move to next line after progress loop
-sys.stdout.write("\n")
-
-if video.status == "failed":
-    message = getattr(
-        getattr(video, "error", None), "message", "Video generation failed"
-    )
-    raise RuntimeError(message)
-
-print("Video generation completed:", video)
-print("Downloading video content...")
-
-content = openai.videos.download_content(video.id, variant="video")
-content.write_to_file("video.mp4")
-
-print("Wrote video.mp4")
-```
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"io"
-	"os"
-
-	"github.com/openai/openai-go/v3"
-)
-
-func main() {
-	client := openai.NewClient()
-	video, err := client.Videos.NewAndPoll(context.Background(), openai.VideoNewParams{
-		Model:  openai.VideoModelSora2,
-		Prompt: "A video of the words 'Thank you' in sparkling letters",
-	}, 2000)
-	if err != nil {
-		panic(err)
-	}
-	if video.Status != openai.VideoStatusCompleted {
-		panic(fmt.Errorf("video generation failed with status %s", video.Status))
-	}
-
-	response, err := client.Videos.DownloadContent(context.Background(), video.ID, openai.VideoDownloadContentParams{})
-	if err != nil {
-		panic(err)
-	}
-	defer response.Body.Close()
-	file, err := os.Create("video.mp4")
-	if err != nil {
-		panic(err)
-	}
-	if _, err := io.Copy(file, response.Body); err != nil {
-		panic(err)
-	}
-	if err := file.Close(); err != nil {
-		panic(err)
-	}
-	fmt.Println("Wrote video.mp4")
-}
-```
-
-```java
-import com.openai.client.OpenAIClient;
-import com.openai.client.okhttp.OpenAIOkHttpClient;
-import com.openai.models.videos.Video;
-import com.openai.models.videos.VideoCreateParams;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
-
-var video =
-    client
-        .videos()
-        .create(
-            VideoCreateParams.builder()
-                .model("sora-2")
-                .prompt("A video of the words 'Thank you' in sparkling letters")
-                .build());
-
-while (video.status().equals(Video.Status.QUEUED)
-    || video.status().equals(Video.Status.IN_PROGRESS)) {
-  Thread.sleep(1000);
-  video = client.videos().retrieve(video.id());
-}
-if (!video.status().equals(Video.Status.COMPLETED)) {
-  throw new IllegalStateException("Video generation failed: " + video.status());
-}
-try (var content = client.videos().downloadContent(video.id())) {
-  Files.copy(content.body(), Path.of("video.mp4"), StandardCopyOption.REPLACE_EXISTING);
-}
-System.out.println("Wrote video.mp4");
-```
 
 ```bash
 curl -L "https://api.openai.com/v1/videos/video_abc123/content" \

@@ -3,6 +3,8 @@ Title: Our framework for reporting model misalignment
 URL Source: https://openai.com/index/model-misalignment-reporting-framework
 
 Markdown Content:
+# Our framework for reporting model misalignment
+
 We are sharing a new framework for tracking, investigating, and disclosing instances of model misalignment at OpenAI, along with six reports on unexpected or concerning model behavior we’ve observed in the last six months.
 
 In the past, so as to better inform researchers, AI developers, policymakers, and the general public, we’ve sought to make [our](https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/) [findings](https://openai.com/index/emergent-misalignment/) [about](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) [misalignment](https://openai.com/index/safety-alignment-long-horizon-models/) public. But without a systematic approach to reporting these findings, our disclosures have been ad hoc and less frequent than ideal: we’ve often waited until we could collate several instances into one report, or added them to system cards for newly released models. This new framework is intended to expedite publishing misalignment reports following observation, even when we haven’t fully explained or mitigated the behavior we’re reporting.

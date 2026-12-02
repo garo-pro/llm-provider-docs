@@ -76,6 +76,7 @@ Default `max_tokens` and maximum supported `max_tokens` for each model:
 
 | Model Code | Default max\_tokens | Maximum max\_tokens |
 | :- | :-: | :-: |
+| glm-5.4 | 65536 | 131072 |
 | glm-5.3 | 65536 | 131072 |
 | glm-5.3-flash | 65536 | 131072 |
 | glm-5.2 | 65536 | 131072 |

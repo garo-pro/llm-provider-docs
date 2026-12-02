@@ -3,6 +3,10 @@ Title: Offering Zero Data Retention for frontier models
 URL Source: https://openai.com/index/offering-zero-data-retention-for-frontier-models
 
 Markdown Content:
+# Offering Zero Data Retention for frontier models
+
+Previewing Private Safety Processing, which strengthens safeguards across interactions while remaining compatible with ZDR.
+
 *Update on September 22, 2026:* *We are rolling out Private Safety Processing to API customers, with access expanding in phases. Private Safety Processing enables us to continue offering ZDR as frontier models become more capable. This is just the beginning, as we continue working with our customers on collaborative approaches to privacy and safety. Learn more about Private Safety Processing in our* *__developer guide__*(opens in a new window)*.*
 
 Zero Data Retention gives eligible API customers a clear promise: OpenAI does not retain their prompts or model responses after a request is processed. Customer content is not available to OpenAI personnel for review<sup>, and enterprise customer data is not used to train our models unless customers explicitly opt-in.</sup>

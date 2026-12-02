@@ -3,6 +3,8 @@ Title: Broad access through consistent standards
 URL Source: https://openai.com/index/broad-access-through-consistent-standards
 
 Markdown Content:
+# Broad access through consistent standards
+
 Over the past few months, we’ve worked with customers and partners to align safety policies across services that provide our models. We’re also updating our Usage Policies to make those requirements clearer and easier for developers to follow.
 
 Models such as GPT‑6 Astra expand what developers and businesses can build. As those capabilities grow, we’re working to keep safeguards effective and consistently applied across the services that offer our models.

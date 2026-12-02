@@ -1260,7 +1260,7 @@ managed:
 | `hooks` | CLI | Org-wide [hooks](https://code.claude.com/docs/en/hooks.md) |
 | `managedMcpServers` | CLI | Remote MCP servers [provided to every matching developer](https://code.claude.com/docs/en/managed-mcp.md#provide-servers-through-managed-settings) alongside the servers they add themselves, `http` and `sse` only. See [MCP servers in a policy](#mcp-servers-in-a-policy). Requires Claude Code v2.1.259 or later on the gateway server and on clients. Earlier clients ignore the key. |
 
-Because these settings arrive over the network, the CLI shows each developer a security approval dialog before applying the settings listed below:
+Because these settings arrive over the network, the CLI shows each developer a security approval dialog before applying settings such as the following:
 
 * `hooks`
 * `env` variables that require the developer's approval, such as proxy and base-URL variables
@@ -1286,7 +1286,12 @@ To test a policy change, start the gateway against a throwaway Postgres database
 
 #### Context window in terminal sessions
 
-Terminal sessions signed in through `/login` use the 1M context window for Opus 4.7 and later, Sonnet 5 and later, and the Fable models. The model ID needs no `[1m]` suffix, and sessions compact at about 967K tokens. Before Claude Code v2.1.287 on the developer's machine, Claude Code treated the Opus and Fable models as having a 200K window unless the model ID ended in `[1m]`.
+Terminal sessions signed in through `/login` use the 1M context window for Opus 4.7 and later, Sonnet 5 and later, and the Fable models. By default, sessions compact near the [auto-compact window tuned for the model](https://code.claude.com/docs/en/model-config.md#compaction-near-400k-on-a-1m-model), which is 400K tokens on current models. To get these defaults on a machine with an older Claude Code version, have the developer update:
+
+* **Before v2.1.334**: sessions with the 1M window compacted at about 967K tokens
+* **Before v2.1.287**: Claude Code treated the Opus and Fable models as having a 200K window unless the model ID ended in `[1m]`
+
+To keep the full window in these sessions, put the [`modelSettings` entries for your organization](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model) in the policy's `cli` block.
 
 To have terminal sessions compact at the 200K boundary instead, set the [auto-compact window](https://code.claude.com/docs/en/model-config.md#set-the-auto-compact-window) in the policy's `env`:
 
@@ -1675,11 +1680,7 @@ When the developer signs out, or signs in to a different gateway, exports to the
 
 #### When a destination fails
 
-The gateway doesn't buffer, retry, or store telemetry, so it drops an export that doesn't reach a destination rather than delivering it late. Each destination succeeds or fails on its own, and the exporting client receives a success response either way, so a failed delivery appears only in the gateway's log.
-
-After five consecutive failed deliveries to a destination, the gateway pauses forwarding to it in 30-second stretches, logging each pause, until a delivery succeeds. Any error response, timeout, or connection error counts as a failed delivery, except `400`, `413`, `415`, `422`, and `431`, which mean the collector refused that export's payload as malformed or too large.
-
-A refused payload neither advances nor resets the failure count: the gateway keeps forwarding to the destination and logs a warning naming it and the status, on the destination's first refusal and every hundredth after.
+The gateway doesn't buffer, retry, or store telemetry, so it drops an export that doesn't reach a destination. The gateway logs a warning when a destination fails, and the exporting client receives a success response either way.
 
 ### HTTP tuning
 

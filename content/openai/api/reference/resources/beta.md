@@ -22,11 +22,11 @@ Content type: `application/json`
 
 - `compaction: optional object { async }  or null`
 
-  Context compaction settings. Omission or null uses blocking compaction.
+  Context compaction settings.
 
   - `async: optional boolean or null`
 
-    Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.
+    Accepted for compatibility and ignored. Context compaction is always blocking.
 
 - `experimental: optional object { time_awareness }  (default: {"time_awareness":false})`
 
@@ -866,7 +866,7 @@ Content type: `application/json`
 
     - `async: boolean`
 
-      Whether context is compacted in the background. Defaults to false.
+      Always false. Context compaction is blocking.
 
   - `experimental: optional object { time_awareness }`
 
@@ -1449,7 +1449,7 @@ Lists reusable agents in the current project. See [agent configuration](/api/doc
 
     - `async: boolean`
 
-      Whether context is compacted in the background. Defaults to false.
+      Always false. Context compaction is blocking.
 
   - `experimental: optional object { time_awareness }`
 
@@ -1983,7 +1983,7 @@ Retrieves a reusable agent by ID. See [agent configuration](/api/docs/guides/age
 
     - `async: boolean`
 
-      Whether context is compacted in the background. Defaults to false.
+      Always false. Context compaction is blocking.
 
   - `experimental: optional object { time_awareness }`
 
@@ -2071,11 +2071,11 @@ Content type: `application/json`
 
 - `compaction: optional object { async }  or null`
 
-  Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.
+  Context compaction settings.
 
   - `async: optional boolean or null`
 
-    Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.
+    Accepted for compatibility and ignored. Context compaction is always blocking.
 
 - `experimental: optional object { time_awareness }  (default: {})`
 
@@ -2921,7 +2921,7 @@ Content type: `application/json`
 
     - `async: boolean`
 
-      Whether context is compacted in the background. Defaults to false.
+      Always false. Context compaction is blocking.
 
   - `experimental: optional object { time_awareness }`
 
@@ -3431,7 +3431,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
     - `async: boolean`
 
-      Whether context is compacted in the background. Defaults to false.
+      Always false. Context compaction is blocking.
 
   - `experimental: optional object { time_awareness }`
 
@@ -5675,7 +5675,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
       - `async: boolean`
 
-        Whether context is compacted in the background. Defaults to false.
+        Always false. Context compaction is blocking.
 
     - `experimental: optional object { time_awareness }`
 
@@ -6831,7 +6831,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
         - `async: boolean`
 
-          Whether context is compacted in the background. Defaults to false.
+          Always false. Context compaction is blocking.
 
       - `experimental: optional object { time_awareness }`
 
@@ -7923,7 +7923,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
         - `async: boolean`
 
-          Whether context is compacted in the background. Defaults to false.
+          Always false. Context compaction is blocking.
 
       - `experimental: optional object { time_awareness }`
 
@@ -10295,7 +10295,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
           - `async: boolean`
 
-            Whether context is compacted in the background. Defaults to false.
+            Always false. Context compaction is blocking.
 
         - `experimental: optional object { time_awareness }`
 
@@ -14073,7 +14073,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
         - `async: boolean`
 
-          Whether context is compacted in the background. Defaults to false.
+          Always false. Context compaction is blocking.
 
       - `experimental: optional object { time_awareness }`
 
@@ -15165,7 +15165,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
         - `async: boolean`
 
-          Whether context is compacted in the background. Defaults to false.
+          Always false. Context compaction is blocking.
 
       - `experimental: optional object { time_awareness }`
 
@@ -16257,7 +16257,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
         - `async: boolean`
 
-          Whether context is compacted in the background. Defaults to false.
+          Always false. Context compaction is blocking.
 
       - `experimental: optional object { time_awareness }`
 
@@ -18873,7 +18873,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
         - `async: boolean`
 
-          Whether context is compacted in the background. Defaults to false.
+          Always false. Context compaction is blocking.
 
       - `experimental: optional object { time_awareness }`
 
@@ -27395,11 +27395,11 @@ Content type: `application/json`
 
           - `compaction: optional object { async }  or null`
 
-            Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.
+            Context compaction settings.
 
             - `async: optional boolean or null`
 
-              Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.
+              Accepted for compatibility and ignored. Context compaction is always blocking.
 
           - `experimental: optional object { time_awareness }  (default: {})`
 
@@ -28363,7 +28363,7 @@ Content type: `application/json`
 
             - `async: boolean`
 
-              Whether context is compacted in the background. Defaults to false.
+              Always false. Context compaction is blocking.
 
           - `experimental: optional object { time_awareness }`
 
@@ -29482,7 +29482,7 @@ Lists project-owned automations, optionally filtered by target session.
 
             - `async: boolean`
 
-              Whether context is compacted in the background. Defaults to false.
+              Always false. Context compaction is blocking.
 
           - `experimental: optional object { time_awareness }`
 
@@ -30528,7 +30528,7 @@ Pauses future scheduled delivery without stopping an active session.
 
             - `async: boolean`
 
-              Whether context is compacted in the background. Defaults to false.
+              Always false. Context compaction is blocking.
 
           - `experimental: optional object { time_awareness }`
 
@@ -31545,7 +31545,7 @@ Resumes scheduled delivery; one-time automations without a pending invocation re
 
             - `async: boolean`
 
-              Whether context is compacted in the background. Defaults to false.
+              Always false. Context compaction is blocking.
 
           - `experimental: optional object { time_awareness }`
 
@@ -32562,7 +32562,7 @@ Retrieves a project-owned automation.
 
             - `async: boolean`
 
-              Whether context is compacted in the background. Defaults to false.
+              Always false. Context compaction is blocking.
 
           - `experimental: optional object { time_awareness }`
 
@@ -33524,11 +33524,11 @@ Content type: `application/json`
 
       - `compaction: optional object { async }  or null`
 
-        Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.
+        Context compaction settings.
 
         - `async: optional boolean or null`
 
-          Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.
+          Accepted for compatibility and ignored. Context compaction is always blocking.
 
       - `experimental: optional object { time_awareness }  (default: {})`
 
@@ -34458,7 +34458,7 @@ Content type: `application/json`
 
             - `async: boolean`
 
-              Whether context is compacted in the background. Defaults to false.
+              Always false. Context compaction is blocking.
 
           - `experimental: optional object { time_awareness }`
 
@@ -35466,7 +35466,7 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID \
 
             - `async: boolean`
 
-              Whether context is compacted in the background. Defaults to false.
+              Always false. Context compaction is blocking.
 
           - `experimental: optional object { time_awareness }`
 
@@ -36290,7 +36290,7 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID \
 
     - `async: boolean`
 
-      Whether context is compacted in the background. Defaults to false.
+      Always false. Context compaction is blocking.
 
   - `experimental: optional object { time_awareness }`
 
@@ -37016,11 +37016,11 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID \
 
           - `compaction: optional object { async }  or null`
 
-            Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.
+            Context compaction settings.
 
             - `async: optional boolean or null`
 
-              Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.
+              Accepted for compatibility and ignored. Context compaction is always blocking.
 
           - `experimental: optional object { time_awareness }  (default: {})`
 
@@ -37902,7 +37902,7 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID \
 
         - `async: boolean`
 
-          Whether context is compacted in the background. Defaults to false.
+          Always false. Context compaction is blocking.
 
       - `experimental: optional object { time_awareness }`
 
@@ -38652,11 +38652,11 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID \
 
       - `compaction: optional object { async }  or null`
 
-        Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.
+        Context compaction settings.
 
         - `async: optional boolean or null`
 
-          Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.
+          Accepted for compatibility and ignored. Context compaction is always blocking.
 
       - `experimental: optional object { time_awareness }  (default: {})`
 
@@ -39578,7 +39578,7 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID \
 
           - `async: boolean`
 
-            Whether context is compacted in the background. Defaults to false.
+            Always false. Context compaction is blocking.
 
         - `experimental: optional object { time_awareness }`
 
@@ -40412,7 +40412,7 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID \
 
           - `async: boolean`
 
-            Whether context is compacted in the background. Defaults to false.
+            Always false. Context compaction is blocking.
 
         - `experimental: optional object { time_awareness }`
 
@@ -41346,7 +41346,7 @@ Queues a manual delivery without changing the saved schedule.
 
                   - `async: boolean`
 
-                    Whether context is compacted in the background. Defaults to false.
+                    Always false. Context compaction is blocking.
 
                 - `experimental: optional object { time_awareness }`
 
@@ -42423,7 +42423,7 @@ Lists delivery records for a project-owned automation.
 
                   - `async: boolean`
 
-                    Whether context is compacted in the background. Defaults to false.
+                    Always false. Context compaction is blocking.
 
                 - `experimental: optional object { time_awareness }`
 
@@ -43505,7 +43505,7 @@ Retrieves a delivery record for a project-owned automation.
 
                   - `async: boolean`
 
-                    Whether context is compacted in the background. Defaults to false.
+                    Always false. Context compaction is blocking.
 
                 - `experimental: optional object { time_awareness }`
 
@@ -44543,7 +44543,7 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID/invocations/$IN
 
                   - `async: boolean`
 
-                    Whether context is compacted in the background. Defaults to false.
+                    Always false. Context compaction is blocking.
 
                 - `experimental: optional object { time_awareness }`
 
@@ -45485,7 +45485,7 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID/invocations/$IN
 
                 - `async: boolean`
 
-                  Whether context is compacted in the background. Defaults to false.
+                  Always false. Context compaction is blocking.
 
               - `experimental: optional object { time_awareness }`
 
@@ -47259,7 +47259,7 @@ curl https://api.openai.com/v1/agents/environments/$ENVIRONMENT_ID \
 
 **post** `/agents/environments/{environment_id}/files`
 
-Copies inline bytes or a Files API file into a connected execution environment, replacing an existing regular file at the same path. Upload between turns and wait for success before starting the next turn. See [environment files](/api/docs/guides/agents-api/environments/files).
+Writes inline bytes or a Files API file, replacing an existing regular file at the same path. Uploading wakes a suspended session-owned sandbox that supports restore. Early in that restore, uploads can return success once their files are durably saved. Later uploads wait for the sandbox to connect. Upload between turns and wait for all uploads to succeed before sending input. The next turn waits for all accepted files to be installed. If installation fails after a successful upload, the session fails and its error identifies the file. See [environment files](/api/docs/guides/agents-api/environments/files).
 
 ### Path Parameters
 
@@ -47325,7 +47325,7 @@ Content type: `application/json`
 
 - `EnvironmentFile object { environment_id, object, path, size_bytes }`
 
-  A live file in an execution environment.
+  A file accepted for or present in an execution environment.
 
   - `environment_id: string`
 
@@ -47497,7 +47497,7 @@ curl https://api.openai.com/v1/agents/environments/$ENVIRONMENT_ID/files \
 
 - `EnvironmentFile object { environment_id, object, path, size_bytes }`
 
-  A live file in an execution environment.
+  A file accepted for or present in an execution environment.
 
   - `environment_id: string`
 
@@ -49910,11 +49910,11 @@ Content type: `application/json`
 
   - `compaction: optional object { async }  or null`
 
-    Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.
+    Context compaction settings.
 
     - `async: optional boolean or null`
 
-      Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.
+      Accepted for compatibility and ignored. Context compaction is always blocking.
 
   - `experimental: optional object { time_awareness }  (default: {})`
 
@@ -50858,7 +50858,7 @@ Content type: `application/json`
 
       - `async: boolean`
 
-        Whether context is compacted in the background. Defaults to false.
+        Always false. Context compaction is blocking.
 
     - `experimental: optional object { time_awareness }`
 
@@ -52138,7 +52138,7 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
       - `async: boolean`
 
-        Whether context is compacted in the background. Defaults to false.
+        Always false. Context compaction is blocking.
 
     - `experimental: optional object { time_awareness }`
 
@@ -53357,7 +53357,7 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
       - `async: boolean`
 
-        Whether context is compacted in the background. Defaults to false.
+        Always false. Context compaction is blocking.
 
     - `experimental: optional object { time_awareness }`
 
@@ -54942,7 +54942,7 @@ Content type: `application/json`
 
       - `async: boolean`
 
-        Whether context is compacted in the background. Defaults to false.
+        Always false. Context compaction is blocking.
 
     - `experimental: optional object { time_awareness }`
 
@@ -57216,7 +57216,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
           - `async: boolean`
 
-            Whether context is compacted in the background. Defaults to false.
+            Always false. Context compaction is blocking.
 
         - `experimental: optional object { time_awareness }`
 

@@ -70,6 +70,13 @@ page uses its own CSP; the widget `connectDomains` and `resourceDomains`
 allowlists do not restrict network requests made inside that page. Keep iframe
 origins specific and include the embedded experience in your security review.
 
+For remote MCP apps registered with ChatGPT, generated widget origins are
+derived from the exact MCP server URL. Update API CORS allowlists and embedded
+pages' `frame-ancestors` policies when the widget origin changes. Widget CSP
+metadata does not update those policies. Browser storage under the old origin is
+not available at the new origin. See [Widget origins](https://developers.openai.com/plugins/build/chatgpt-ui#widget-origins)
+and the [migration guide](https://developers.openai.com/plugins/guides/widget-origin-migration).
+
 Server-side code has no network restrictions beyond what your hosting environment enforces. Follow normal best practices for outbound calls (TLS verification, retries, timeouts).
 
 ## Authentication & authorization

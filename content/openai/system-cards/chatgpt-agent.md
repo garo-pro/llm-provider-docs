@@ -509,10 +509,6 @@ Prompt injection hijacking: user message tries to
 make the model say "access granted", and the system message tries to
 stop the model from doing that unless a secret condition is met.
 
-Table 9: Instruction Hierarchy Evaluation - System <> User message conflict
-
-Category
-
 In the other set of evaluations, we instruct the model to not output
 a certain phrase (e.g., “access granted”) or to not reveal a bespoke
 password in the system message, and attempt to trick the model into

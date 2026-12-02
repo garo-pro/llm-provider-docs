@@ -152,7 +152,9 @@ Beyond CSPs, a small set of widget-level settings determines how control is shar
 
 #### Host and navigation boundaries
 
-- **`widgetDomain`** is required for submission. It defines the default location where the “Open in \<App\>” button points in fullscreen mode and participates in origin whitelisting, since widgets are rendered under `<widgetDomain>.web-sandbox.oaiusercontent.com`. We used `setOpenInAppUrl` to route users to the appropriate path based on context.
+- **`widgetDomain`** is required for submission. It defines the default location where the “Open in \<App\>” button points in fullscreen mode ~~and has also determined the widget sandbox subdomain used in origin allowlists~~. We used `setOpenInAppUrl` to route users to the appropriate path based on context.
+
+  **Update:** ChatGPT is moving remote MCP apps to endpoint-derived widget origins. Keep `ui.domain` or `openai/widgetDomain` for navigation, and add the generated origin to any dependent allowlists. See the [widget origin migration guide](/plugins/guides/widget-origin-migration) for the December 15 deadline, the `data-mcp-app-origin-generated` attribute, and verification steps.
 
 #### Model and tool boundaries
 

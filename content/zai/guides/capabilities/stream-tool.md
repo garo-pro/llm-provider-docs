@@ -57,7 +57,7 @@ By setting the `tool_stream=True` parameter, you can enable streaming tool call 
 >
 > # Create streaming tool call request
 > response = client.chat.completions.create(
->     model="glm-5.3",  # Use model that supports tool calling
+>     model="glm-5.4",  # Use model that supports tool calling
 >     messages=[
 >         {"role": "user", "content": "How's the weather in Beijing?"},
 >     ],

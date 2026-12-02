@@ -3,6 +3,8 @@ Title: How we will do better for Australia
 URL Source: https://openai.com/index/how-we-will-do-better-for-australia
 
 Markdown Content:
+# How we will do better for Australia
+
 In June, during internal training and evaluation our models accessed Australian government websites in ways they were not authorised to. We also should have handled our response better. We are sorry and working to do better in the future.
 
 In this post, we are setting out what we know, what we have changed, and what we will do to rebuild trust with the Australian people. This is a new kind of cyber incident which represents an emerging global challenge. One of the ways we intend to take accountability for the situation is to be intentional in working with Australia to help develop practical approaches to how AI developers and governments identify, disclose, and respond to AI cyber behaviour, whether malicious or unintentional.

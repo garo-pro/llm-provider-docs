@@ -154,7 +154,7 @@ public class BasicChat {
         
         // Create chat completion request
         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
-            .model("glm-5.3")
+            .model("glm-5.4")
             .messages(Arrays.asList(
                 ChatMessage.builder()
                     .role(ChatMessageRole.USER.value())
@@ -193,7 +193,7 @@ public class StreamingChat {
         
         // Create streaming chat request
         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
-            .model("glm-5.3")
+            .model("glm-5.4")
             .messages(Arrays.asList(
                 ChatMessage.builder()
                     .role(ChatMessageRole.USER.value())
@@ -259,7 +259,7 @@ public class ChatBot {
         
         // Create request
         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
-            .model("glm-5.3")
+            .model("glm-5.4")
             .messages(conversation)
             .temperature(0.6f)
             .maxTokens(1000)
@@ -376,7 +376,7 @@ public class FunctionCallingExample {
         
         // Create request
         ChatCompletionCreateParams request = ChatCompletionCreateParams.builder()
-                .model("glm-5.3")
+                .model("glm-5.4")
                 .messages(Collections.singletonList(
                         ChatMessage.builder()
                                 .role(ChatMessageRole.USER.value())

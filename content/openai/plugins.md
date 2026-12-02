@@ -38,6 +38,7 @@ Use this as a lightweight map for AI tools. Each Plugins page has a Markdown twi
 
 ## Guides
 - [Local services Get Quote conversion spec](https://developers.openai.com/plugins/guides/local-services-request-quote-conversion-spec.md): Contract for integrating a local services quote-request plugin into ChatGPT's conversion flow.
+- [Migrate to generated widget origins](https://developers.openai.com/plugins/guides/widget-origin-migration.md): Prepare origin allowlists, embedded pages, and browser storage for the new widget subdomains.
 - [Optimize Metadata](https://developers.openai.com/plugins/guides/optimize-metadata.md): Improve discovery and behavior with rich metadata.
 - [Product checkout conversion spec](https://developers.openai.com/plugins/guides/product-checkout-conversion-spec.md): Contract for integrating a product checkout plugin into ChatGPT's conversion flow.
 - [Restaurant reservation conversion spec](https://developers.openai.com/plugins/guides/restaurant-reservation-conversion-spec.md): Contract for integrating a restaurant reservation plugin into ChatGPT's Reserve flow.

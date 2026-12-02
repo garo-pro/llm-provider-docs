@@ -4,10 +4,6 @@
 
 # GLM-5.4
 
-> [!TIP]
->
-> GLM-5.4 is now available to all GLM Coding Plan users. For users on weekly quota plans, the available quota for GLM-5.4 is increased to 1.5× that of GLM-5.3. The Model API will be made available upon completion of the security assessment.
-
 ## Overview
 
 **GLM-5.4** is Z.ai's latest flagship model and the first built on the Loop Transformer architecture, reaching intelligence levels comparable to 2T-3T parameter models. It marks the start of Generalized Coding, where code becomes the foundation for solving a much wider range of tasks and unlocking new capabilities:
@@ -39,6 +35,14 @@ Driven by improvements in both coding and vision, GLM-5.4 generalizes well beyon
 > 128K
 
 ## How to Use
+
+#### **Model API**
+
+* **Model Code**：`glm-5.4`
+* **API Documentation**：[Chat Completion API](https://docs.z.ai/api-reference/introduction.md)
+* **Parameter Settings**：Text parameters are consistent with GLM-5.3, with support for a 1M-token context window.
+* **Image Parameters**：Add a content block with `type: image_url` to` messages[].content[]`, and pass the image URL (recommended) or a Base64 Data URL through `image_url.url`. Multiple images can be added by including multiple `image_url` content blocks.
+* **Recommended Settings**： `temperature: 1`, `top_p: 0.95`, and `reasoning_effort: max`. `thinking.type` only supports `enabled`; we recommend setting `thinking.clear_thinking: false`. For streaming requests, we recommend enabling both stream: true and `tool_stream: true`.
 
 #### **GLM Coding Plan**
 

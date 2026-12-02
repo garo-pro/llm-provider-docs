@@ -18,13 +18,15 @@ For some tasks, ChatGPT uses a [browser running on a computer in the cloud](http
 
 ChatGPT’s cloud browser can visit your site, but when someone asks ChatGPT to use your site on their behalf, your firewall may block or interrupt the visit. That can prevent the person from completing what they came to do, such as making a purchase. To help those requests go through reliably, add ChatGPT’s agent profile to your firewall’s allowlist. You can do this while keeping other security controls in place.
 
-<h3 id="enable-heading">Recognize ChatGPT’s agent profile as an approved visitor</h3>
+<h3 id="enable-heading">Identify and recognize ChatGPT’s agent profile as an approved visitor</h3>
 
 To help keep usage reliable, see the instructions to recognize ChatGPT’s agent for your CDN or firewall below.
 
 Akamai, Cloudflare, HUMAN, and Vercel verify ChatGPT request signatures automatically.
 
 If you use another provider, follow the manual verification instructions under “Other CDNs and firewalls.”
+
+To ensure OpenAI consistently sends Web Bot Auth signatures with browser traffic to your site, email [webbotauth-inbox@openai.com](mailto:webbotauth-inbox@openai.com).
 
 <button type="button" id="toggle-all" aria-controls="providers">Expand all</button>
 
@@ -179,7 +181,7 @@ For more information, see [Vercel’s support for Web Bot Auth](https://vercel.c
 
 <h5 id="message-signatures">How message signatures work</h5>
 
-ChatGPT uses Web Bot Auth to identify certain automated browser requests. This guidance applies to signed cloud browser requests, not web crawlers. Web Bot Auth uses the HTTP Message Signatures standard, [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421.html).
+ChatGPT can use Web Bot Auth to identify certain automated browser requests. This guidance applies to signed cloud browser requests, not web crawlers. Web Bot Auth uses the HTTP Message Signatures standard, [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421.html).
 
 A signed request includes:
 

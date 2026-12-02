@@ -4,6 +4,15 @@
 
 > Latest updates to plugin UI compatibility APIs and ChatGPT extensions.
 
+## Prepare for generated widget origins
+
+- Date: 2026-11-30
+- Products: Plugins
+
+## Changes
+- ChatGPT is moving remote MCP apps to widget origins derived from the exact configured MCP server URL. After migration, `_meta.ui.domain` and `_meta["openai/widgetDomain"]` will no longer select the sandbox subdomain. Keep these fields for Open in app and link handling.
+- Before **December 15**, add your generated origin to dependent API allowlists, embedded-page policies, and third-party settings. Read it from `data-mcp-app-origin-generated` on the widget's host wrapper. Follow the [migration guide](https://developers.openai.com/plugins/guides/widget-origin-migration) to prepare for empty browser storage and verify your app after the new origin becomes active.
+
 ## Stable OAuth callbacks and CIMD client IDs
 
 - Date: 2026-08-21

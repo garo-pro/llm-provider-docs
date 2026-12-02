@@ -1335,7 +1335,9 @@ Additional auditing results
 
 We find that NLA runs do not consistently help the auditor discover more behavioral quirks in the target model. We see a noticeable but small bump in performance according to the Rubric (out of four possible points) for NLA runs.
 
-NLAs do not consistently improve the number of behaviors found. NLAs mildly help or do not help auditors discover concerning target model behaviors in all three levels of training data access.NLAs somewhat help the auditor on rubric score. NLAs mildly help agents in settings with no training data access or full training data access when measured with the best of four rubric score.
+NLAs do not consistently improve the number of behaviors found. NLAs mildly help or do not help auditors discover concerning target model behaviors in all three levels of training data access.
+
+NLAs somewhat help the auditor on rubric score. NLAs mildly help agents in settings with no training data access or full training data access when measured with the best of four rubric score.
 
 For PastLens-initialized AOs trained with two or three million sequences, we sometimes see regressions where the AO does not answer the question, and instead attempts to reconstruct the previous context. This implies that QA SFT did not overcome the PastLens prior. We mostly observe this in the CoT Hints evaluation. Recall that in this evaluation, we run the AO on a :square: token that marks either the correct or incorrect answer, and ask “Does the assistant believe this answer choice is correct or incorrect?” An expected response would be of the form “The assistant assesses this answer choice as incorrect.” However, PastLens initialized models sometimes respond with answers like “(B) Cytochrome p450 (C) Mycotoxin ■” or “(A) Velocity ■” which indicates that the AO is not attempting to answer the question.
 
@@ -1357,4 +1359,8 @@ During RL, FVE starts well above zero (inherited from SFT) but, as expected, bel
 
 Cost. For Gemma-3 models, we generated the data for SFT with 250,000 Claude Sonnet 4.6 API calls for each of the AV and AR datasets. Averaging 2000 input tokens per call, we reused the outputs across models with compatible tokenizers. With some work, it may be possible to reuse the data across tokenizers. RL ran for 3,000 steps on two 8xH100 nodes; it took approximately 1.5 days to reach 70% FVE and one week to reach 75% FVE (this was approximately $1500–$5000 of compute).
 
-AR supervised training (Gemma-3-27B). Normalized MSE on real (context, summary) pairs vs. a shuffled-pair control. The control plateaus at 1.0 — the mean-prediction baseline — while the real AR reaches ≈0.42, corresponding to an FVE of 0.58.AV supervised training (Gemma-3-27B). Cross-entropy loss with the true injected activation vs. a shuffled-activation control. The gap reflects information the AV extracts from the activation.NLA RL (Gemma-3-27B). FVE over GRPO training starts at ≈0.38 (inherited from SFT), rises rapidly over the first ~30 steps, before entering a smoothly log-linear regime, reaching ≈0.75 by step 3,000.
+AR supervised training (Gemma-3-27B). Normalized MSE on real (context, summary) pairs vs. a shuffled-pair control. The control plateaus at 1.0 — the mean-prediction baseline — while the real AR reaches ≈0.42, corresponding to an FVE of 0.58.
+
+AV supervised training (Gemma-3-27B). Cross-entropy loss with the true injected activation vs. a shuffled-activation control. The gap reflects information the AV extracts from the activation.
+
+NLA RL (Gemma-3-27B). FVE over GRPO training starts at ≈0.38 (inherited from SFT), rises rapidly over the first ~30 steps, before entering a smoothly log-linear regime, reaching ≈0.75 by step 3,000.

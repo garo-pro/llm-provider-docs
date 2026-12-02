@@ -303,7 +303,7 @@ For the Codex example, save this as `.mcp.json` at the plugin root. This format 
 
 #### Agent Plugins format
 
-Save this complete manifest as plugin.json at the plugin root:
+Save this manifest as `plugin.json` at the ZIP root.
 
 ```json
 {

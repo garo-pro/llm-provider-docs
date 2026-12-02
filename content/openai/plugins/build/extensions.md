@@ -5,10 +5,6 @@
 OpenAI MCP Extensions enables developers to hook their plugins into key surfaces
 of the ChatGPT user experience, including the sidebar, composer, and file viewers.
 
-Plugin extensions on the web are coming soon to ChatGPT Free and Go users.
-  Existing plugin functionality is unaffected. Composer mentions are available
-  only in the ChatGPT desktop app.
-
 <img src="https://developers.openai.com/images/apps-sdk/extensions/chatgpt-plugin-surfaces.webp"
   alt="Illustration of plugin extensions across the ChatGPT sidebar, settings, composer, conversation, and side panel."
   width="1600"
@@ -78,7 +74,7 @@ Declaring support for an extension takes just a few lines of SDK code.
 | | [Deep links](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#deep-links)                                    | Take users directly to a specific page or item within your sidebar app.                                      |
 | | [Extended model context](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#uiupdate-model-context-extensions) | Control annotations and how attached context appears in the composer.                                        |
 | | [Extended message sending](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#prompt-target-and-send-behavior) | Send messages to the current conversation, or a new one on desktop and Work on the web.                      |
-| | [Composer mentions](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#composer-at-mentions)                   | Let users find and select content from your plugin in the ChatGPT desktop composer.                          |
+| | [Composer mentions](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#composer-at-mentions)                   | Let users find and select content from your plugin in the ChatGPT composer.                                  |
 | | [Extended forms](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#openai-form-elicitation)                   | Ask users for structured input or let them choose from images, then return their response to your tool.      |
 | | [Plugin onboarding](https://developers.openai.com/plugins/build/plugins#add-an-onboarding-skill)                                                         | Guide users through setup in a new or existing conversation.                                                 |
 

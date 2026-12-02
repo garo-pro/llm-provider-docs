@@ -8,9 +8,9 @@ GLM offers multiple thinking modes for different scenarios. The sections below e
 
 ## **Default Thinking Behaviour**
 
-Thinking is activated by default in GLM-5.3 GLM-5.3-Flash GLM-5.2 GLM-5.1 GLM-5 GLM-4.7 series, different from the default hybrid thinking in GLM-4.6.
+Thinking is activated by default in GLM-5.4 GLM-5.3 GLM-5.3-Flash GLM-5.2 GLM-5.1 GLM-5 GLM-4.7 series, different from the default hybrid thinking in GLM-4.6.
 
-> If you want to disable thinking, use the following (note that `GLM-5.3` and `GLM-5.3-Flash` use forced thinking and cannot be disabled):
+> If you want to disable thinking, use the following (note that `GLM-5.4`, `GLM-5.3` and `GLM-5.3-Flash` use forced thinking and cannot be disabled):
 
 ```bash theme={null}
 "thinking": {

@@ -85,7 +85,7 @@ from langchain_openai import ChatOpenAI
 # Create Z.AI LLM instance
 llm = ChatOpenAI(
     temperature=0.6,
-    model="glm-5.3",
+    model="glm-5.4",
     openai_api_key="your-Z.AI-api-key",
     openai_api_base="https://api.z.ai/api/paas/v4/"
 )
@@ -93,7 +93,7 @@ llm = ChatOpenAI(
 # Or use environment variables
 llm = ChatOpenAI(
     temperature=0.6,
-    model="glm-5.3",
+    model="glm-5.4",
     openai_api_key=os.getenv("ZAI_API_KEY"),
     openai_api_base="https://api.z.ai/api/paas/v4/"
 )
@@ -110,7 +110,7 @@ from langchain.schema import HumanMessage, SystemMessage
 # Create LLM instance
 llm = ChatOpenAI(
     temperature=0.7,
-    model="glm-5.3",
+    model="glm-5.4",
     openai_api_key="your-Z.AI-api-key",
     openai_api_base="https://api.z.ai/api/paas/v4/"
 )
@@ -134,7 +134,7 @@ from langchain_openai import ChatOpenAI
 
 # Create LLM
 llm = ChatOpenAI(
-    model="glm-5.3",
+    model="glm-5.4",
     openai_api_key="your-Z.AI-api-key",
     openai_api_base="https://api.z.ai/api/paas/v4/"
 )
@@ -173,7 +173,7 @@ from langchain.memory import ConversationBufferMemory
 # Create LLM
 llm = ChatOpenAI(
     temperature=1.0,
-    model="glm-5.3",
+    model="glm-5.4",
     openai_api_key="your-Z.AI-api-key",
     openai_api_base="https://api.z.ai/api/paas/v4/"
 )
@@ -224,7 +224,7 @@ os.environ["TAVILY_API_KEY"] = "your-tavily-api-key"
 
 # Create LLM
 llm = ChatOpenAI(
-    model="glm-5.3",
+    model="glm-5.4",
     openai_api_key="your-Z.AI-api-key",
     openai_api_base="https://api.z.ai/api/paas/v4/"
 )
@@ -253,7 +253,7 @@ from langchain.schema import HumanMessage
 
 # Create LLM with streaming output
 llm = ChatOpenAI(
-    model="glm-5.3",
+    model="glm-5.4",
     openai_api_key="your-Z.AI-api-key",
     openai_api_base="https://api.z.ai/api/paas/v4/",
     streaming=True,

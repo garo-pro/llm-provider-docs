@@ -1745,6 +1745,40 @@ Treat the resource URI as a cache key. When you make a breaking change to the
 HTML, JavaScript, or CSS, publish a new URI and update every tool that
 references it.
 
+### Widget origins
+
+ChatGPT hosts widget HTML in a sandbox. For remote MCP apps registered with
+ChatGPT, the generated widget origin has this form:
+
+```text
+https://mcp-endpoint-<hash>.web-sandbox.oaiusercontent.com
+```
+
+`<hash>` is the first 32 lowercase hexadecimal characters of the SHA-256 hash of
+the exact configured MCP server URL, encoded as UTF-8. The hash step does not
+normalize the URL. A different path, trailing slash, or query string produces a
+different origin. App registrations that use the same exact endpoint share the
+same generated origin. MCP servers configured directly in Codex Desktop use
+registration-based widget origins instead.
+
+During the [widget origin migration](https://developers.openai.com/plugins/guides/widget-origin-migration), a
+widget can still use an origin derived from its declared domain. Inspect
+`data-mcp-app-origin-generated` on the widget host wrapper to find the generated
+origin. This attribute contains the full origin and can differ from the active
+iframe origin until the app migrates. It is outside the HTML supplied by the widget.
+
+Keep `_meta.ui.domain` or its compatibility alias,
+`_meta["openai/widgetDomain"]`, set to your app's domain. ChatGPT uses this
+metadata for features such as **Open in app** and link handling. After migration,
+it no longer selects the widget sandbox subdomain. Do not replace it with the
+generated origin. Domain metadata is still required when submitting a plugin
+with UI; see the [resource metadata reference](https://developers.openai.com/plugins/reference#component-resource-meta-fields).
+
+When an origin changes, `localStorage` and IndexedDB data from the previous
+origin are not available at the new origin. Keep durable data on your backend
+and let the widget initialize with empty browser storage. If you change the
+configured MCP endpoint, update dependent origin allowlists before switching.
+
 ### Content security policy (CSP)
 
 Declare the exact domains the component connects to or loads resources from:
@@ -1752,6 +1786,13 @@ Declare the exact domains the component connects to or loads resources from:
 - `connectDomains` for API requests.
 - `resourceDomains` for scripts, styles, images, and other assets.
 - `frameDomains` only when the component must embed specific iframe origins.
+
+These widget CSP fields allow destinations. They do not configure the CORS
+response headers for your API or an embedded page's `frame-ancestors` policy.
+If your API uses CORS, it must allow the widget origin. An embedded page's
+`frame-ancestors` directive in its `Content-Security-Policy` response header
+must allow every ancestor origin, including the widget sandbox and ChatGPT. See the [migration guide](https://developers.openai.com/plugins/guides/widget-origin-migration#update-embedded-pages-that-use-frame-ancestors)
+for an example and verification steps.
 
 Nested frames are blocked by default. Keep each allowlist as narrow as possible.
 The plugin review process checks the declared policy against the UI behavior.

@@ -61,7 +61,7 @@ Authorization: Bearer YOUR_API_KEY
 > --header 'Accept-Language: en-US,en' \
 > --header 'Content-Type: application/json' \
 > --data '{
->     "model": "glm-5.3",
+>     "model": "glm-5.4",
 >     "messages": [
 >         {
 >             "role": "user",
@@ -117,7 +117,7 @@ curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
 --header 'Accept-Language: en-US,en' \
 --header 'Content-Type: application/json' \
 --data '{
-    "model": "glm-5.3",
+    "model": "glm-5.4",
     "messages": [
         {
             "role": "user",
@@ -137,7 +137,7 @@ curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
 --header 'Accept-Language: en-US,en' \
 --header 'Content-Type: application/json' \
 --data '{
-    "model": "glm-5.3",
+    "model": "glm-5.4",
     "messages": [
         {
             "role": "user",
@@ -156,7 +156,7 @@ curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
 --header 'Accept-Language: en-US,en' \
 --header 'Content-Type: application/json' \
 --data '{
-    "model": "glm-5.3",
+    "model": "glm-5.4",
     "messages": [
         {
             "role": "system",
@@ -186,7 +186,7 @@ curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
 > import requests
 > import json
 >
-> def call_zai_api(messages, model="glm-5.3"):
+> def call_zai_api(messages, model="glm-5.4"):
 >     url = "https://api.z.ai/api/paas/v4/chat/completions"
 >
 >     headers = {
@@ -220,7 +220,7 @@ curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
 > [tab] JavaScript
 >
 > ```javascript theme={null}
-> async function callZAPI(messages, model = 'glm-5.3') {
+> async function callZAPI(messages, model = 'glm-5.4') {
 >     const url = 'https://api.z.ai/api/paas/v4/chat/completions';
 >
 >     const response = await fetch(url, {
@@ -281,7 +281,7 @@ curl --location 'https://api.z.ai/api/paas/v4/chat/completions' \
 >         messages.put("role", "user");
 >         messages.put("content", "Hello, please introduce yourself");
 >         Map<String, Object> requestBody = new HashMap<>();
->         requestBody.put("model", "glm-5.3");
+>         requestBody.put("model", "glm-5.4");
 >         requestBody.put("messages", Collections.singletonList(messages));
 >         requestBody.put("temperature", 1.0);
 >
