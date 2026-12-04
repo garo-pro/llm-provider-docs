@@ -638,13 +638,29 @@ Label the sign-in action **Continue with ChatGPT**.
 
 ## 4. Reuse website sign-in
 
-Start the complete [website sign-in flow](https://developers.openai.com/siwc/website) with its own values:
+Start the [website sign-in flow](https://developers.openai.com/siwc/website) with the following values:
 
 - A new OpenAI sign-in `state`.
 - A new PKCE verifier and S256 challenge.
 - A new OpenAI nonce.
 - Your registered OpenAI client ID and callback URI.
 - The identity scopes `openid profile email`.
+- When you redirect the user to OpenAI for sign-in, pass the `state` you received
+  from ChatGPT in step 1 unchanged as `oai_connection_id`. This lets OpenAI link
+  the sign-in to the original request.
+
+```text
+GET https://auth.openai.com/api/accounts/authorize?
+  client_id=OPENAI_CLIENT_ID
+  &redirect_uri=REGISTERED_OPENAI_CALLBACK
+  &response_type=code
+  &scope=openid%20profile%20email
+  &state=APPLICATION_GENERATED_STATE
+  &code_challenge=APPLICATION_PKCE_CHALLENGE
+  &code_challenge_method=S256
+  &nonce=APPLICATION_GENERATED_NONCE
+  &oai_connection_id=CHATGPT_GENERATED_STATE
+```
 
 A client's registered scopes define the maximum that it may request; they aren't
 granted automatically. Requesting `openid profile email` is an identity-only

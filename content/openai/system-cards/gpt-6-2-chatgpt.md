@@ -50,7 +50,7 @@ launch.1
 3. Preparedness Assessment
 
 The Preparedness
-Framework[1] is OpenAI’s approach
+Framework [1] is OpenAI’s approach
 to tracking and preparing for frontier capabilities that create new
 risks of severe harm. As model capabilities advance, we assess the
 associated risks and implement safeguards that sufficiently mitigate
@@ -1285,7 +1285,8 @@ System Card for details on the Targeted Cases Evaluation.
 
 Figure 5
 
-Figure 5. Compliance and steerability on Targeted CasesPercentage of responses passing Targeted Cases, reported separately
+Figure 5. Compliance and steerability on Targeted Cases
+Percentage of responses passing Targeted Cases, reported separately
 for 738 compliance cases and 87 steerability cases. Each model generated
 two responses per compliance case and ten per steerability case, at its
 lowest deployed reasoning effort with external tools disabled. Error

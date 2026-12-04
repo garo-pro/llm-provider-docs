@@ -126,6 +126,8 @@ The project is now in the sidebar, and its conversation is open. [Your first bat
 
 On Team and Enterprise plans, you don't see a **Continue in project** option in a session's sidebar menu. [Bring the session's work into a project yourself](#bring-work-into-a-project-yourself) instead.
 
+If you see **Move to project** rather than **Continue in project** in a cloud session's menu, see [Move a chat or cloud session into a project](#move-into-a-project).
+
 If a cloud session you started yourself is doing work that belongs in a project, open its sidebar menu and choose **Continue in project**, then pick from the submenu:
 
 * Choose **Continue as new project** to create a new project from the session. The project opens, and Claude reads the session and posts **Setup recommendations** in the project conversation for you to confirm. The original session stays in your session list. If it was in the middle of a turn it keeps running, so stop it yourself if you don't want both working at once.
@@ -144,6 +146,21 @@ Do the same for a session on your own machine if:
 
 * The [**Require trusted devices**](https://code.claude.com/docs/en/remote-control.md#trusted-devices) setting is on for your account.
 * You don't use Remote Control.
+
+### Move a chat or cloud session into a project
+
+You can move a claude.ai chat or a cloud session into a project, where it continues as a thread. Open the chat's or session's menu, choose **Move to project**, pick a project, and confirm. **Move to project** is rolling out gradually on Pro and Max plans.
+
+#### Find or delete a moved chat or session
+
+The new thread starts from a copy, and the original is archived:
+
+* **A chat**: the thread includes the chat's messages and files. You find the original under **Archived** in your chats list, where you can delete it but can't unarchive it.
+* **A cloud session**: the thread includes the session's messages but not its attachments. You find the original with your [archived sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md#find-an-archived-session), where you can delete or unarchive it.
+
+If you delete the project, or choose **Delete thread** in the thread's menu, the archived original is usually deleted too. If it's still in your archive, delete it there. If you delete only the original, the thread and its files stay in the project.
+
+If you delete the thread, the project conversation and other threads keep what Claude already read from it.
 
 ### Set up GitHub access
 
@@ -384,7 +401,7 @@ If cloud threads need to reach an internal API or a private package registry, or
 
 ### Get skills, plugins, connectors, and tools into threads
 
-Cloud threads don't have the skills, MCP servers, plugins, and tools installed only on your machine. A thread that Claude runs on your machine through [Remote Control](https://code.claude.com/docs/en/remote-control.md) uses what's installed there. To make each of these available to cloud threads:
+Cloud threads don't have the skills, MCP servers, plugins, and tools installed only on your machine. A thread that Claude runs on your machine through [Remote Control](https://code.claude.com/docs/en/remote-control.md) uses what's installed there. To make skills, plugins, MCP servers, and tools available to cloud threads, do the following:
 
 * Skills: enable them for your claude.ai account, and cloud threads load the [skills you enable there](https://code.claude.com/docs/en/skills.md#skills-in-cowork-and-cloud-sessions), apart from [some threads in a self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#how-each-session’s-config-is-assembled). For skills committed to a repository, see [What threads pick up from your repositories](#what-threads-pick-up-from-your-repositories).
 * Plugins: enable them for your claude.ai account at [claude.ai/customize/plugins](https://claude.ai/customize/plugins), and the cloud threads that Claude starts load them.
@@ -515,7 +532,7 @@ An idle project uses your plan only when something wakes it, such as a scheduled
 
 ### See and reduce a project's usage
 
-Open **Usage** in **Project settings** to see token use by thread and how much went to the project conversation. To bring it down:
+Open **Usage** in **Project settings** to see token use by thread and how much went to the project conversation. You can bring usage down in the following ways:
 
 * When a thread has been idle longer than the [cache lifetime](https://code.claude.com/docs/en/prompt-caching.md#cache-lifetime), ask Claude to start a fresh thread for new work. The idle thread re-reads its whole conversation when a follow-up reaches it, so a fresh thread can use less.
 * For work that doesn't need the largest model, [choose a smaller model](#choose-models-and-let-claude-manage-context), or a lower effort level for threads.
@@ -549,7 +566,7 @@ A classic project is the earlier kind of project in claude.ai chat and Cowork. I
 * You can't add a session you started yourself on your machine to a project, though you can [bring its work into one](#start-from-an-existing-cloud-session).
 * A cloud thread's sandbox pauses between turns and resumes when the thread continues. If the sandbox can't be resumed, the thread continues from a fresh clone, so uncommitted changes can be lost. On long tasks, ask Claude to commit and push work in progress.
 * A project belongs to one user. You can't share a project with another user.
-* A thread belongs to the one project that started it. You can't move or copy a thread to another project, or move it out to stand alone. [**Continue in project**](#start-from-an-existing-cloud-session) goes the other way only: it brings a cloud session's work into a project. You can't merge two projects into one.
+* A thread belongs to one project. You can't move or copy a thread to another project, or move it out to stand alone. To bring work in, choose [**Move to project**](#move-into-a-project) for a chat or cloud session, or [**Continue in project**](#start-from-an-existing-cloud-session) where a session's menu shows that instead. You can't merge two projects into one.
 
 ## Troubleshooting
 

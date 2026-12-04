@@ -1848,7 +1848,7 @@ Content type: `application/json`
 
     - `consumed: integer or null`
 
-      Best-effort recorded spend floored to whole USD cents, or null when unavailable.
+      Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.
 
       `minimum: 0`
 
@@ -1884,7 +1884,7 @@ Content type: `application/json`
 
   - `usage: TokenUsage or null`
 
-    Best-effort token usage for the session, or null if unknown. Recorded usage may change.
+    Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.
 
     - `input_tokens: integer`
 
@@ -2077,7 +2077,7 @@ curl https://api.openai.com/v1/agents/sessions \
 
 **delete** `/agents/sessions/{session_id}`
 
-Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Running execution must be cancelled first. Physical cleanup may continue asynchronously. See [managing sessions](/api/docs/guides/agents-api/sessions/manage).
+Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Deletion may stop an active turn. If an active turn prevents deletion, cancel it or wait for it to finish, then retry. Physical cleanup may continue asynchronously. See [managing sessions](/api/docs/guides/agents-api/sessions/manage).
 
 ### Path Parameters
 
@@ -3128,7 +3128,7 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
     - `consumed: integer or null`
 
-      Best-effort recorded spend floored to whole USD cents, or null when unavailable.
+      Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.
 
       `minimum: 0`
 
@@ -3164,7 +3164,7 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
   - `usage: TokenUsage or null`
 
-    Best-effort token usage for the session, or null if unknown. Recorded usage may change.
+    Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.
 
     - `input_tokens: integer`
 
@@ -4347,7 +4347,7 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
     - `consumed: integer or null`
 
-      Best-effort recorded spend floored to whole USD cents, or null when unavailable.
+      Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.
 
       `minimum: 0`
 
@@ -4383,7 +4383,7 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
   - `usage: TokenUsage or null`
 
-    Best-effort token usage for the session, or null if unknown. Recorded usage may change.
+    Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.
 
     - `input_tokens: integer`
 
@@ -5932,7 +5932,7 @@ Content type: `application/json`
 
     - `consumed: integer or null`
 
-      Best-effort recorded spend floored to whole USD cents, or null when unavailable.
+      Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.
 
       `minimum: 0`
 
@@ -5968,7 +5968,7 @@ Content type: `application/json`
 
   - `usage: TokenUsage or null`
 
-    Best-effort token usage for the session, or null if unknown. Recorded usage may change.
+    Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.
 
     - `input_tokens: integer`
 
@@ -8206,7 +8206,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
         - `consumed: integer or null`
 
-          Best-effort recorded spend floored to whole USD cents, or null when unavailable.
+          Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.
 
           `minimum: 0`
 
@@ -8242,7 +8242,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
       - `usage: TokenUsage or null`
 
-        Best-effort token usage for the session, or null if unknown. Recorded usage may change.
+        Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.
 
         - `input_tokens: integer`
 
@@ -8548,7 +8548,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
       - `usage: TokenUsage or null`
 
-        Best-effort token usage for the turn, or null if unknown. Recorded usage may change.
+        Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.
 
       - `prompt_cache_options: optional object { ttl }  or null`
 
@@ -10187,6 +10187,10 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
         - `"closed"`
 
           The subagent is closed.
+
+      - `usage: optional TokenUsage or null`
+
+        Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.
 
     - `type: "agent.session.subagent.created" (default: "agent.session.subagent.created")`
 
@@ -12313,6 +12317,48 @@ Lists subagents in a session, including nested and closed subagents. See [subage
 
       The subagent is closed.
 
+  - `usage: optional TokenUsage or null`
+
+    Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.
+
+    - `input_tokens: integer`
+
+      The number of input tokens used by the agent.
+
+      `format: int64`
+
+    - `input_tokens_details: object { cached_tokens }`
+
+      A breakdown of the agent's input token usage.
+
+      - `cached_tokens: integer`
+
+        The number of input tokens retrieved from the prompt cache.
+
+        `format: int64`
+
+    - `output_tokens: integer`
+
+      The number of output tokens generated by the agent.
+
+      `format: int64`
+
+    - `output_tokens_details: object { reasoning_tokens }`
+
+      A breakdown of the agent's output token usage.
+
+      - `reasoning_tokens: integer`
+
+        The number of output tokens used for reasoning.
+
+        `format: int64`
+
+    - `total_tokens: integer`
+
+      The total number of input and output tokens used by the agent.
+
+      `format: int64`
+
 - `first_id: string or null`
 
   The ID of the first resource in `data`, or `null` if the page is empty.
@@ -12362,7 +12408,18 @@ curl https://api.openai.com/v1/agents/sessions/$SESSION_ID/subagents \
       "opened_at": 0,
       "parent_agent_id": "parent_agent_id",
       "session_id": "session_id",
-      "status": "active"
+      "status": "active",
+      "usage": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 0
+      }
     }
   ],
   "first_id": "first_id",
@@ -12394,7 +12451,7 @@ Retrieves a subagent belonging to this session. See [subagent workflows](/api/do
 
 ### Returns
 
-- `Subagent object { id, closed_at, instructions, 6 more }`
+- `Subagent object { id, closed_at, instructions, 7 more }`
 
   A subagent created within a session.
 
@@ -12490,6 +12547,48 @@ Retrieves a subagent belonging to this session. See [subagent workflows](/api/do
 
       The subagent is closed.
 
+  - `usage: optional TokenUsage or null`
+
+    Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.
+
+    - `input_tokens: integer`
+
+      The number of input tokens used by the agent.
+
+      `format: int64`
+
+    - `input_tokens_details: object { cached_tokens }`
+
+      A breakdown of the agent's input token usage.
+
+      - `cached_tokens: integer`
+
+        The number of input tokens retrieved from the prompt cache.
+
+        `format: int64`
+
+    - `output_tokens: integer`
+
+      The number of output tokens generated by the agent.
+
+      `format: int64`
+
+    - `output_tokens_details: object { reasoning_tokens }`
+
+      A breakdown of the agent's output token usage.
+
+      - `reasoning_tokens: integer`
+
+        The number of output tokens used for reasoning.
+
+        `format: int64`
+
+    - `total_tokens: integer`
+
+      The total number of input and output tokens used by the agent.
+
+      `format: int64`
+
 ### Example
 
 ```http
@@ -12515,7 +12614,18 @@ curl https://api.openai.com/v1/agents/sessions/$SESSION_ID/subagents/$SUBAGENT_I
   "opened_at": 0,
   "parent_agent_id": "parent_agent_id",
   "session_id": "session_id",
-  "status": "active"
+  "status": "active",
+  "usage": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 0,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 0
+  }
 }
 ```
 
@@ -13922,7 +14032,7 @@ Lists all turns of this subagent, including turns after a resume. See [subagent 
 
   - `usage: TokenUsage or null`
 
-    Best-effort token usage for the turn, or null if unknown. Recorded usage may change.
+    Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.
 
     - `input_tokens: integer`
 
@@ -14272,7 +14382,7 @@ Retrieves a turn belonging to this subagent. See [subagent workflows](/api/docs/
 
   - `usage: TokenUsage or null`
 
-    Best-effort token usage for the turn, or null if unknown. Recorded usage may change.
+    Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.
 
     - `input_tokens: integer`
 
@@ -15931,7 +16041,7 @@ Lists turns by creation time and turn ID. The after cursor is exclusive in the s
 
   - `usage: TokenUsage or null`
 
-    Best-effort token usage for the turn, or null if unknown. Recorded usage may change.
+    Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.
 
     - `input_tokens: integer`
 
@@ -16275,7 +16385,7 @@ Retrieves a turn's current status, timestamps, usage, and error. Returns 404 if 
 
   - `usage: TokenUsage or null`
 
-    Best-effort token usage for the turn, or null if unknown. Recorded usage may change.
+    Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.
 
     - `input_tokens: integer`
 
@@ -16571,7 +16681,7 @@ curl https://api.openai.com/v1/agents/sessions/$SESSION_ID/turns/$TURN_ID \
 
   - `usage: TokenUsage or null`
 
-    Best-effort token usage for the turn, or null if unknown. Recorded usage may change.
+    Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.
 
     - `input_tokens: integer`
 

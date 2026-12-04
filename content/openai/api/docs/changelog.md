@@ -6,6 +6,14 @@
 
 Upcoming deprecations are listed on the [deprecations page](/api/docs/deprecations).
 
+## December, 2026
+
+### Dec 3
+
+Feature
+
+Released [Health alerts](https://developers.openai.com/api/docs/guides/health-alerts) which allows platform users to get notified when certain metrics violate thresholds or when certain events are triggered, through the configured notification mechanisms.
+
 ## November, 2026
 
 ### Nov 24

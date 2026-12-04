@@ -1510,7 +1510,7 @@ question set. We don’t see any uplift from browsing.
 5.1.3.2 SWE-bench Verified (N=477)
 
 SWE-bench
-Verified[5] is
+Verified [5] is
 the human-validated subset of SWE-bench that more reliably evaluates AI
 models’ ability to solve real-world software issues. This validated set
 of tasks fixes certain issues with SWE-bench such as incorrect grading
@@ -1569,7 +1569,7 @@ Figure 17
 
 5.1.3.4 PaperBench
 
-PaperBench[6] evaluates the
+PaperBench [6] evaluates the
 ability of AI agents to replicate state-of-the-art AI research. Agents
 must replicate 20 ICML 2024 Spotlight and Oral papers from scratch,
 including understanding paper contributions, developing a codebase, and

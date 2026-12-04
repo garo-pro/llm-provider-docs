@@ -282,7 +282,7 @@ Category
 5.1 HealthBench
 
 Chatbots can empower consumers to better understand their health and
-help health professionals deliver better care [1][2]. We evaluate GPT-6
+help health professionals deliver better care [1] [2]. We evaluate GPT-6
 Sol and GPT-6 Luna on HealthBench [3], a public evaluation of
 health performance and safety, and HealthBench Professional, a public
 evaluation of model capability and safety for clinician use cases [4].

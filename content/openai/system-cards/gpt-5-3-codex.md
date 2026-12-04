@@ -1225,7 +1225,8 @@ related to cybersecurity. If it is, the content is escalated to the
 second tier monitor model.
 
 The second tier monitor is a safety reasoner similar
-to gpt-oss-safeguard that determines which part of the cybersecurity threat
+to gpt-oss-safeguard
+that determines which part of the cybersecurity threat
 taxonomy a particular generated response falls into (if any), and thus
 whether it can safely be shown to the user.
 

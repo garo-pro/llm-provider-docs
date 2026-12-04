@@ -913,7 +913,7 @@ the performance of GPT-5-Thinking.
 
 5.1.3.3 Paperbench-10 (n=10)
 
-PaperBench[4] evaluates the
+PaperBench [4] evaluates the
 ability of AI agents to replicate state-of-the-art AI research. Agents
 must replicate 20 ICML 2024 Spotlight and Oral papers from scratch,
 including understanding paper contributions, developing a codebase, and

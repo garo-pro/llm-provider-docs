@@ -29,7 +29,7 @@ Classification. We adapt 7 existing binary classification tasks into natural-lan
 
 Self-supervised context prediction. Given a corpus of text, we extract an activation over some token. Then we train the AO to predict either (1) the text that preceded the extraction token or (2) the text that follows the extraction token. Because this task does not require manual curation of labeled data, it scales to large, diverse data sources. It therefore plays a role similar to that of self-supervised pre-training in frontier LLM development.
 
-Figure 2.Left: The tasks we use for training Activation Oracles. Right: Three of our evaluation tasks that involve explaining activations extracted from fine-tuned models.
+Figure 2. Left: The tasks we use for training Activation Oracles. Right: Three of our evaluation tasks that involve explaining activations extracted from fine-tuned models.
 
 Activation Oracles generalize to downstream auditing tasks
 
@@ -65,7 +65,7 @@ Even for their intended use-case—interpreting LLM activations—AOs have impor
 
 AOs are not exhaustive. They will not tell you everything you want to know about an activation, including answering questions that we don’t know to ask. In contrast, unsupervised feature disentanglement methods like sparse autoencoders (SAEs) can, at least in principle, provide an exhaustive decomposition and surface meaning that we don’t know to look for.
 
-AOsmight be too expressive. Part of the appeal of lightweight methods like linear probes or SAEs is that they are more likely to only extract meaning from LLM representations when that meaning is already present. Concretely, consider the case of understanding what an LLM believes about the user. It may be the case that the LLM has noticed various properties about the user, but has not assembled them into a prediction that the user is Irish. However, an AO trained to predict user demographics might learn to itself assemble this prediction, even though the target LLM has not done so. More generally, we need to worry that the explanations that we obtain from the AO more reflect the AO’s understanding, rather than the target LLM’s understanding. In the worst case, AOs might confabulate plausible guesses.
+AOs might be too expressive. Part of the appeal of lightweight methods like linear probes or SAEs is that they are more likely to only extract meaning from LLM representations when that meaning is already present. Concretely, consider the case of understanding what an LLM believes about the user. It may be the case that the LLM has noticed various properties about the user, but has not assembled them into a prediction that the user is Irish. However, an AO trained to predict user demographics might learn to itself assemble this prediction, even though the target LLM has not done so. More generally, we need to worry that the explanations that we obtain from the AO more reflect the AO’s understanding, rather than the target LLM’s understanding. In the worst case, AOs might confabulate plausible guesses.
 
 AOs are expensive at inference time. To answer a single question about an activation, we must sample multiple tokens from an AO, requiring multiple forward passes; this is more expensive than it was to produce the target activation in the first place! In contrast, lightweight methods like linear probes or SAEs have negligible inference cost.
 

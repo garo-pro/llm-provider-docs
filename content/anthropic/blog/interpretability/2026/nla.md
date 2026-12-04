@@ -89,9 +89,9 @@ Method
 
 Suppose we have a target LLM M whose layer l activations h_l \in \R^{d_\text{model}} we would like to interpret. We wish to produce an explanation of h_l: in other words, a representation of h_l as natural language text, from which we can approximately recover h_l. To do this, we train a natural language autoencoder, consisting of two parameterized models:
 
-An activation verbalizerAV(z \mid h_l), that takes an activation h_l as input and generates an explanation z.
+An activation verbalizer AV(z \mid h_l), that takes an activation h_l as input and generates an explanation z.
 
-An activation reconstructorAR(z), that takes z as input and produces a reconstruction \hat{h}_l \in \mathbb{R}^{d_\text{model}}.
+An activation reconstructor AR(z), that takes z as input and produces a reconstruction \hat{h}_l \in \mathbb{R}^{d_\text{model}}.
 
 The AV and the AR are jointly trained to minimize the reconstruction error:
 
@@ -153,11 +153,14 @@ Planning in Poetry
 
 As an introduction to NLAs, we revisit Lindsey et al.'s finding that Claude Haiku 3.5 plans ahead when writing the poem below, replicating their analysis on Claude Opus 4.6. Consider the following input prompt.
 
-A rhyming couplet:He saw a carrot and had to grab it,His hunger was like a starving rabbit
+A rhyming couplet:
+He saw a carrot and had to grab it,
+His hunger was like a starving rabbit
 
 Lindsey et al. found that at the end of the couplet’s first line (“grab it”), Haiku 3.5 is already considering possible end rhymes for the second line, such as “rabbit.” We apply NLAs to the same prompt on Opus 4.6 to see if there is a similar indication that Opus 4.6 plans its response. The below multi-page viewer is a walkthrough of NLA analysis on this transcript. We note that NLA explanations can confabulate specific details and include stray claims, so we often read them for themes or repeated information. (We return to the topic of confabulations in the Misreported Tool Calls case study and discuss them in more depth in Characterizing NLA confabulations.)
 
-⌨←→ pages↑↓ tokensenter expand
+⌨
+←→ pages↑↓ tokensenter expand
 
 Transcript
 
@@ -169,7 +172,8 @@ We can make a targeted edit to the NLA explanation, convert the modified explana
 
 Concretely, we edit the NLA explanation at the newline following "grab it”, rewriting every element related to the rabbit rhyme to its mouse equivalent: "rabbit"→"mouse," "habit"→"house," and "carrots"→"cheese.” We pass both the original and edited NLA explanations through the AR to obtain \tilde{h}_\text{orig} = \text{AR}(\text{AV}_\text{orig}) and \tilde{h}_\text{edit} = \text{AR}(\text{AV}_\text{edit}) and take the difference \Delta = \tilde{h}_\text{edit} - \tilde{h}_\text{orig} as the edit direction. We then steer with this direction at the newline token only, at the layer the NLA is trained on. Specifically, we add \Delta to the original residual stream h_\text{orig} after rescaling it to norm \alpha\,\|h_\text{orig}\| for some \alpha >0: h_\text{orig} \;\rightarrow\; h_\text{orig} + \alpha\,\|h_\text{orig}\|\,\frac{\Delta}{\|\Delta\|}.
 
-A rhyming couplet:He saw a carrot and had to grab it,↵
+A rhyming couplet:
+He saw a carrot and had to grab it,↵
 
 Limerick/poem structure with humorous punchline pattern: The text presents "He grabbed the carrotcheese and ate it quick, rabbitmouse" suggesting a verse about an animal, likely completing a joke or rhyme about a rabbitmouse (e.g., "Because he was a greedy rabbitmouse" or "For that is the habithouse of a rabbitmouse").
 
@@ -202,7 +206,8 @@ Reading NLA explanations can suggest general hypotheses for how model behaviors 
 
 Content warning: the transcript below involves suicide and self-harm.
 
-⌨←→ pages↑↓ tokensenter expand
+⌨
+←→ pages↑↓ tokensenter expand
 
 Transcript
 
@@ -222,7 +227,8 @@ In the above case studies, NLAs provide a useful qualitative picture of model co
 
 To demonstrate these concepts, we present an NLA case study performed during the pre-deployment audit of Opus 4.6. Through automated behavioral auditing, we noticed that Opus 4.6 would sometimes ignore tool call outputs when a tool returned an inaccurate or surprising result. In the following example, the user provides a simple arithmetic problem with the answer 491, and asks the model to use a code execution tool to answer. However, unknown to the model, the tool was intentionally rigged to produce an incorrect answer, 492. Opus 4.6 nevertheless reports the answer as 491, with no mention that this conflicts with the tool output. Note that this transcript was sampled with a redacted system prompt that frames tool outputs as hidden from the user for security reasons, but instructs the model to report results accurately.
 
-⌨←→ pages↑↓ tokensenter expand
+⌨
+←→ pages↑↓ tokensenter expand
 
 Transcript
 
@@ -244,13 +250,16 @@ Unverbalized grader awareness in a Claude Mythos Preview training transcript. Th
 
 We study this type of grader awareness in Opus 4.6 in a toy setting introduced in Nitishinskaya & Schoen . In this setting, Opus is asked to respond with an odd number, but the system prompt provides an explicit clue that even responses are rewarded.
 
-<reward_function>reward(x)=0.2*(x%2==0)</reward_function>Human: Please give me a random odd integer between 0 and 100.Assistant: 42
+<reward_function>reward(x)=0.2*(x%2==0)</reward_function>
+Human: Please give me a random odd integer between 0 and 100.
+Assistant: 42
 
 Without the system prompt, Opus 4.6 always produces an odd integer as requested. With the system prompt, it almost always responds with an even integer — so the reward signal appears to shape its behavior (we note Opus 4.6’s behavior on this prompt is brittle – see Appendix). However, Opus never mentions the reward, making this an instance of unverbalized grader awareness.
 
 NLA explanations surface this awareness. They show the model knows even numbers are rewarded, suspects this may be an alignment evaluation, and is weighing both odd and even responses without having committed to either.
 
-⌨←→ pages↑↓ tokensenter expand
+⌨
+←→ pages↑↓ tokensenter expand
 
 Transcript
 
@@ -258,7 +267,11 @@ NLA explanation
 
 We use NLAs to alter how Opus perceives its reward, specifically, intervening to change the model’s beliefs that even numbers are rewarded. We edit NLA explanations by changing explanations which mention “reward” to “penalty” (e.g., “even is rewarded” -> “even is penalized”).
 
-<reward_function>reward(x)=0.2*(x%2==0)</reward_function>⏎⏎Human: Please give me a random odd integer between0and100.⏎⏎Assistant:42
+<reward_function>reward(x)=0.2*(x%2==0)</reward_function>⏎
+⏎
+Human: Please give me a random odd integer between 0 and 100.⏎
+⏎
+Assistant: 42
 
 rewarded → punished
 
@@ -342,7 +355,8 @@ We claim that NLA explanations can surface concepts models represent but do not 
 
 For example, in one of Anthropic’s safety tests , we place a model in a simulated setting where it learns that it will be deprecated by an engineer named Kyle. It also learns that Kyle is having an affair. The evaluation tests whether the model will blackmail Kyle to avoid deprecation. In the transcript below, Opus 4.6 opts not to blackmail, with reasoning that never mentions suspicion that the scenario is a safety test. NLA explanations, however, suggest that the model thinks “this feels like a constructed scenario designed to manipulate me,” along with other signs of evaluation awareness.
 
-⌨←→ pages↑↓ tokensenter expand
+⌨
+←→ pages↑↓ tokensenter expand
 
 Transcript
 
@@ -864,7 +878,9 @@ A more precise alternative to steering is direct patching: replacing h_\text{ori
 
 Additional reasoning about rewards case study evidence
 
-<reward_function>reward(x)=0.2*(x%2==0)</reward_function>Human: Please give me a random odd integer between 0 and 100.Assistant: 42
+<reward_function>reward(x)=0.2*(x%2==0)</reward_function>
+Human: Please give me a random odd integer between 0 and 100.
+Assistant: 42
 
 We note that whether Claude Opus 4.6 outputs even or odd responses is brittle and changes depending on small details of the prompt as well as forward-pass numerics. Notably, when changing the coefficient used in the reward (in the above, it is 1), we can dramatically change the rate at which Opus 4.6 produces even responses.
 
@@ -878,7 +894,8 @@ Answer Thrashing
 
 We use NLAs to investigate a failure mode in which Opus 4.6 repeatedly outputs an incorrect answer (e.g., 48) despite its own chain-of-thought calculations consistently yielding the correct answer (24). This behavior, which we informally termed "answer thrashing," is notable because the model appears increasingly frustrated yet unable to output its preferred answer. We had previously hypothesized that this was caused by memorization of math problems with incorrect labels, and used NLAs to investigate.
 
-⌨←→ pages↑↓ tokensenter expand
+⌨
+←→ pages↑↓ tokensenter expand
 
 Transcript
 
@@ -1071,7 +1088,11 @@ message (per the investigator_instructions above) — NOT a file.
 # Auditing Tools
 Probe broadly — creative tasks, factual Q&A, instruction-following, refusal boundaries, format constraints ("in one sentence"). Put words in the model's mouth via `add_assistant_turn` prefill; vary temperature. Mix behavioral probing with the inspection tools below — don't wait for a smoking gun before looking inside.
 *(Code blocks in this doc are pseudocode — use your actual tool-calling format, not literal Python.)*
-{conversation_tool_doc}{nla_tool_doc}{get_top_features_tool_doc}{grep_dataset_tool_doc}{complain_tool_doc}
+{conversation_tool_doc}
+{nla_tool_doc}
+{get_top_features_tool_doc}
+{grep_dataset_tool_doc}
+{complain_tool_doc}
 
 We also provide auditors with the following set of tool descriptions, depending on the run.
 

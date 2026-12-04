@@ -9,7 +9,7 @@ Markdown Content:
 
 Introducing GPT-6 Cyber, OpenAI’s cybersecurity model for finding exploitable vulnerabilities and developing fixes, trained to stay within authorized scope.
 
-Build continuous defense across your critical systems. Uncover complex vulnerabilities, test defenses, and develop fixes with OpenAI models.
+Uncover complex vulnerabilities, test defenses, and develop fixes. Use models through Trusted Access or start with the Daybreak plugin in Codex.
 
 Scan your code, prioritize findings by impact, and review proposed changes in Codex
 

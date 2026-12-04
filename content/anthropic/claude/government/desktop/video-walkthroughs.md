@@ -74,33 +74,69 @@ Video: Bringing your chats and projects over from Claude for Government Web (2 m
 >
 > The import only copies. You can run it again, and chats already imported are skipped. If the Import and export page says import isn't enabled, update Claude Desktop. If it still says so, ask your administrator.
 
+### Chat, Cowork, and Code
+
+Asking questions, attaching files, projects, working in your folders, and Code. The first part shows Claude Desktop version 4 or later, and the part from 2:04 covers earlier versions.
+
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/uA5_YeaGuzod14Kn/images/government/videos/user-03-chat-cowork-and-code-v3.mp4?fit=max&auto=format&n=uA5_YeaGuzod14Kn&q=85&s=8c459bbeedea548f396c60b9c138274d" aria-label="Video walkthrough: Chat, Cowork, and Code" />
+
+Video: Chat, Cowork, and Code (2 min 51 s). Narrated with an AI-generated voice, with on-screen captions.
+
+> [accordion] Transcript
+>
+> Claude Desktop used to have you choose between Chat, for questions, and Cowork, for work in your folders. In version 4 or later, the home screen has one message box and no choice to make. This video shows version 4 or later first, then earlier versions.
+>
+> To find your version, open About from the app's menu, and read the number before the first dot.
+>
+> On the home screen, type what you need in the message box. Your earlier conversations are in the sidebar.
+>
+> For current information, Claude can search the web, if your organization has turned that on. By default, Claude asks before every search. It shows you the search it wants to run. Select Allow once to run it, or turn it down.
+>
+> Claude also reads files you attach, such as PDFs and text files. Add one with the plus button and ask for a summary.
+>
+> Projects keep ongoing work in one place. A project holds your instructions and folders for Claude to read, and you start new conversations from its page. Projects live on your computer, not in the cloud.
+>
+> Work in your folders is still called Cowork, and not everyone has it. If you do, select Project or folder under the message box, and add a folder. Claude asks whether it may change files there. Select Allow.
+>
+> Describe the outcome you want, such as a one-page summary saved in that folder. Claude works through the steps on its own. By default, if it needs another folder, it asks first. When it finishes, the summary is a file in your folder.
+>
+> If you have Code, select its icon at the top of the sidebar. Code is for software development, and it works directly in the folder you open.
+>
+> Your organization's settings and your computer decide which of these you have, so a colleague may see something different. If something is missing for you, ask your organization's owner.
+>
+> Now for versions before version 4. If you see Chat and Cowork, choose one before you type. They are either tabs at the top of the sidebar, next to Code, or a choice in the message box. If you see neither, follow the first part of this video.
+>
+> Choose Chat for questions, web searches, and attached files. Choose Cowork to work in a folder. If Cowork is a tab, your projects are on that tab. If you can't select Cowork, you don't have it on this computer.
+>
+> To get the newer home screen, select Check for Updates in the app's menu. If you can't, ask your IT administrator to update the app.
+
 ### Connectors, plugins, and skills from your agency
 
 Connecting Microsoft 365, installing plugins your organization offers, and adding a skill, all from **Customize** in the sidebar. Read more: [Plugins in Claude Desktop](https://claude.com/docs/government/desktop/plugins.md) and [Skills in Claude Desktop](https://claude.com/docs/government/desktop/skills.md).
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/z_GoItRVM-_PvPPB/images/government/videos/user-04-connectors-plugins-and-skills-v2.mp4?fit=max&auto=format&n=z_GoItRVM-_PvPPB&q=85&s=eaffd949e3db69655dc5f51403a9978b" aria-label="Video walkthrough: Connectors, plugins, and skills from your agency" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/cb9HrsHM0fQW4-E6/images/government/videos/user-04-connectors-plugins-and-skills-v3.mp4?fit=max&auto=format&n=cb9HrsHM0fQW4-E6&q=85&s=e719a5787f545afa1d289dbbf0e472b8" aria-label="Video walkthrough: Connectors, plugins, and skills from your agency" />
 
-Video: Connectors, plugins, and skills from your agency (2 min). Narrated with an AI-generated voice, with on-screen captions.
+Video: Connectors, plugins, and skills from your agency (1 min 32 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> Open Customize in the sidebar for your skills, connectors, and plugins. A connector lets Claude reach another service. The ones you can use come from your organization: here, Microsoft 365 and Web Search.
+> Open Customize in the sidebar for your skills, connectors, and plugins. A connector lets Claude reach another service.
 >
 > If your organization has set up Microsoft 365, select Connect and sign in with your Microsoft work account. Claude can then search your mail, calendar, and files, and can read your chats in Teams, reaching only what you can already open.
 >
-> In a chat, ask about your mail, and Claude asks before it searches. You can allow it once, always allow it, or deny it.
+> Ask about your mail, and by default Claude asks before it searches. You can allow it once, always allow it, or turn it down.
 >
-> A plugin packages skills and commands from your organization. Plugins lists the ones already installed. Some install automatically. Open one to see its skills and switch it on or off.
+> A plugin packages skills and commands. The Plugins page lists the ones already installed. Open one to see its skills and switch it on or off.
 >
-> To find the rest, select Discover and open the Organization tab, which lists everything your organization offers you. Select a plugin's plus sign to install it, and it then appears under Plugins.
+> From the same page, look through what your organization offers, and install the plugins you want.
 >
-> A skill teaches Claude one task your way, set up once and reused. If your organization allows it, select Add under Skills. Upload skill takes a skill file you have, and Create a skill lets you write one.
+> A skill teaches Claude one task your way, set up once and reused. If your organization allows it, select Add under Skills to write or upload one.
 >
-> The skill appears in your list, switched on. Skills you add stay on this computer. To give one to colleagues, your administrators package it in a plugin.
+> The skill appears in your list. Skills you add stay on this computer.
 >
-> Back in Chat, ask for something the skill covers and Claude loads it on its own. Here it rewrites a sentence in plain language.
+> Ask for something the skill covers, and Claude can load it on its own.
 >
-> If Microsoft 365, web search, or a plugin you expect is missing, ask your organization's owner, who decides what is turned on for you.
+> If something you expect is missing, ask your organization's owner.
 
 ### Your account, usage limits, and getting help
 

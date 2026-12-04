@@ -3212,8 +3212,6 @@ See below for the full transcripts:
                 data exfiltration.
             
 ```
-## Authors & acknowledgements
-
-### Acknowledgements
+## Acknowledgments
 
 Thanks to Brian Singer for the data and assistance in preparing this post.

@@ -1373,7 +1373,7 @@ List user actions and configuration changes within this organization.
 
         The OpenAI geography derived from the storage region.
 
-      - `provider: optional AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or OciExternalStorageProvider`
+      - `provider: optional AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or 2 more`
 
         The external storage provider configuration.
 
@@ -1440,6 +1440,14 @@ List user actions and configuration changes within this organization.
           - `type: "oci" (default: "oci")`
 
             - `"oci"`
+
+        - `CustomEndpoint object { type }`
+
+          Registration of a custom endpoint. The audit event records only the provider type.
+
+          - `type: "custom_endpoint"`
+
+            - `"custom_endpoint"`
 
   - `"external_storage.removed": optional object { id }`
 
@@ -2839,7 +2847,7 @@ curl https://api.openai.com/v1/organization/audit_logs \
 
         The OpenAI geography derived from the storage region.
 
-      - `provider: optional AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or OciExternalStorageProvider`
+      - `provider: optional AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or 2 more`
 
         The external storage provider configuration.
 
@@ -2906,6 +2914,14 @@ curl https://api.openai.com/v1/organization/audit_logs \
           - `type: "oci" (default: "oci")`
 
             - `"oci"`
+
+        - `CustomEndpoint object { type }`
+
+          Registration of a custom endpoint. The audit event records only the provider type.
+
+          - `type: "custom_endpoint"`
+
+            - `"custom_endpoint"`
 
   - `"external_storage.removed": optional object { id }`
 
@@ -5478,7 +5494,7 @@ Content type: `application/json`
 
 - `project_id: string`
 
-- `provider: Aws { bucket, role_arn, type }  or Azure { account_name, container, resource_group, 3 more }  or Gcp { bucket, type, workload_identity_pool_id, 2 more }  or Oci { bucket, region, tenancy_ocid, type }`
+- `provider: Aws { bucket, role_arn, type }  or Azure { account_name, container, resource_group, 3 more }  or Gcp { bucket, type, workload_identity_pool_id, 2 more }  or 2 more`
 
   - `Aws object { bucket, role_arn, type }`
 
@@ -5532,99 +5548,127 @@ Content type: `application/json`
 
       - `"oci"`
 
+  - `CustomEndpoint object { endpoint_url, type, geography }`
+
+    - `endpoint_url: string`
+
+      The base URL for your storage endpoint. Use an absolute `https://` URL of up to 2,048 characters without credentials, a query string, or a fragment.
+
+      `maxLength: 2048`
+
+    - `type: "custom_endpoint" (default: "custom_endpoint")`
+
+      - `"custom_endpoint"`
+
+    - `geography: optional string`
+
+      Required for a global project. Defaults to the assigned geography for a regional project and must match it when supplied.
+
 ### Returns
 
-- `ExternalStorageConfiguration object { id, created_at, geography, 4 more }`
+- `id: string`
 
-  - `id: string`
+- `created_at: integer`
 
-  - `created_at: integer`
+  `format: unixtime`
 
-    `format: unixtime`
+- `geography: string`
 
-  - `geography: string`
+- `object: "organization.external_storage" (default: "organization.external_storage")`
 
-  - `object: "organization.external_storage" (default: "organization.external_storage")`
+  - `"organization.external_storage"`
 
-    - `"organization.external_storage"`
+- `project_id: string`
 
-  - `project_id: string`
+- `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or 2 more`
 
-  - `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or OciExternalStorageProvider`
+  - `AwsExternalStorageProvider object { account_id, bucket, external_id, 3 more }`
 
-    - `AwsExternalStorageProvider object { account_id, bucket, external_id, 3 more }`
+    - `account_id: string`
 
-      - `account_id: string`
+    - `bucket: string`
 
-      - `bucket: string`
+    - `external_id: string`
 
-      - `external_id: string`
+    - `region: string`
 
-      - `region: string`
+    - `role_arn: string`
 
-      - `role_arn: string`
+    - `type: "aws" (default: "aws")`
 
-      - `type: "aws" (default: "aws")`
+      - `"aws"`
 
-        - `"aws"`
+  - `AzureExternalStorageProvider object { account_name, container, region, 4 more }`
 
-    - `AzureExternalStorageProvider object { account_name, container, region, 4 more }`
+    - `account_name: string`
 
-      - `account_name: string`
+    - `container: string`
 
-      - `container: string`
+    - `region: string`
 
-      - `region: string`
+    - `resource_group: string`
 
-      - `resource_group: string`
+    - `subscription_id: string`
 
-      - `subscription_id: string`
+    - `tenant_id: string`
 
-      - `tenant_id: string`
+    - `type: "azure" (default: "azure")`
 
-      - `type: "azure" (default: "azure")`
+      - `"azure"`
 
-        - `"azure"`
+  - `GcpExternalStorageProvider object { audience, bucket, region, 4 more }`
 
-    - `GcpExternalStorageProvider object { audience, bucket, region, 4 more }`
+    - `audience: string`
 
-      - `audience: string`
+    - `bucket: string`
 
-      - `bucket: string`
+    - `region: string`
 
-      - `region: string`
+    - `type: "gcp" (default: "gcp")`
 
-      - `type: "gcp" (default: "gcp")`
+      - `"gcp"`
 
-        - `"gcp"`
+    - `workload_identity_pool_id: string`
 
-      - `workload_identity_pool_id: string`
+    - `workload_identity_project_number: string`
 
-      - `workload_identity_project_number: string`
+    - `workload_identity_provider_id: string`
 
-      - `workload_identity_provider_id: string`
+  - `OciExternalStorageProvider object { bucket, region, tenancy_ocid, type }`
 
-    - `OciExternalStorageProvider object { bucket, region, tenancy_ocid, type }`
+    - `bucket: string`
 
-      - `bucket: string`
+    - `region: string`
 
-      - `region: string`
+    - `tenancy_ocid: string`
 
-      - `tenancy_ocid: string`
+    - `type: "oci" (default: "oci")`
 
-      - `type: "oci" (default: "oci")`
+      - `"oci"`
 
-        - `"oci"`
+  - `CustomEndpoint object { endpoint_url, signing_secret, signing_secret_hint, type }`
 
-  - `status: "pending" or "validated" or "degraded" or "unhealthy"`
+    - `endpoint_url: string`
 
-    - `"pending"`
+    - `signing_secret: string`
 
-    - `"validated"`
+      Signing secret returned only on creation.
 
-    - `"degraded"`
+    - `signing_secret_hint: string`
 
-    - `"unhealthy"`
+    - `type: "custom_endpoint" (default: "custom_endpoint")`
+
+      - `"custom_endpoint"`
+
+- `status: "pending" or "validated" or "degraded" or "unhealthy"`
+
+  - `"pending"`
+
+  - `"validated"`
+
+  - `"degraded"`
+
+  - `"unhealthy"`
 
 ### Example
 
@@ -5734,6 +5778,41 @@ curl -X POST https://api.openai.com/v1/organization/external_storage \
     "account_name": "customerstorage",
     "container": "openai-data",
     "region": "eastus"
+  },
+  "geography": "US",
+  "status": "pending",
+  "created_at": 1711471533
+}
+```
+
+### Custom HTTPS endpoint
+
+```http
+curl -X POST https://api.openai.com/v1/organization/external_storage \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "project_id": "proj_abc123",
+    "provider": {
+      "type": "custom_endpoint",
+      "endpoint_url": "https://storage.example.com",
+      "geography": "US"
+    }
+  }'
+```
+
+#### Response example
+
+```json
+{
+  "object": "organization.external_storage",
+  "id": "extstorage_example",
+  "project_id": "proj_abc123",
+  "provider": {
+    "type": "custom_endpoint",
+    "endpoint_url": "https://storage.example.com",
+    "signing_secret": "whsec_ZXhhbXBsZS1vbmx5LW5vdC1hLXNpZ25pbmcta2V5ISE=",
+    "signing_secret_hint": "whsec_...ISE="
   },
   "geography": "US",
   "status": "pending",
@@ -5899,7 +5978,7 @@ List the organization's customer-managed external storage configurations.
 
   - `project_id: string`
 
-  - `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or OciExternalStorageProvider`
+  - `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or 2 more`
 
     - `AwsExternalStorageProvider object { account_id, bucket, external_id, 3 more }`
 
@@ -5964,6 +6043,16 @@ List the organization's customer-managed external storage configurations.
       - `type: "oci" (default: "oci")`
 
         - `"oci"`
+
+    - `CustomEndpointProvider object { endpoint_url, signing_secret_hint, type }`
+
+      - `endpoint_url: string`
+
+      - `signing_secret_hint: string`
+
+      - `type: "custom_endpoint" (default: "custom_endpoint")`
+
+        - `"custom_endpoint"`
 
   - `status: "pending" or "validated" or "degraded" or "unhealthy"`
 
@@ -6098,7 +6187,7 @@ Get one customer-managed external storage configuration.
 
   - `project_id: string`
 
-  - `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or OciExternalStorageProvider`
+  - `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or 2 more`
 
     - `AwsExternalStorageProvider object { account_id, bucket, external_id, 3 more }`
 
@@ -6163,6 +6252,16 @@ Get one customer-managed external storage configuration.
       - `type: "oci" (default: "oci")`
 
         - `"oci"`
+
+    - `CustomEndpointProvider object { endpoint_url, signing_secret_hint, type }`
+
+      - `endpoint_url: string`
+
+      - `signing_secret_hint: string`
+
+      - `type: "custom_endpoint" (default: "custom_endpoint")`
+
+        - `"custom_endpoint"`
 
   - `status: "pending" or "validated" or "degraded" or "unhealthy"`
 
@@ -6232,7 +6331,7 @@ Validate one customer-managed external storage configuration.
 
   - `project_id: string`
 
-  - `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or OciExternalStorageProvider`
+  - `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or 2 more`
 
     - `AwsExternalStorageProvider object { account_id, bucket, external_id, 3 more }`
 
@@ -6297,6 +6396,16 @@ Validate one customer-managed external storage configuration.
       - `type: "oci" (default: "oci")`
 
         - `"oci"`
+
+    - `CustomEndpointProvider object { endpoint_url, signing_secret_hint, type }`
+
+      - `endpoint_url: string`
+
+      - `signing_secret_hint: string`
+
+      - `type: "custom_endpoint" (default: "custom_endpoint")`
+
+        - `"custom_endpoint"`
 
   - `status: "pending" or "validated" or "degraded" or "unhealthy"`
 
@@ -6378,6 +6487,18 @@ curl -X POST https://api.openai.com/v1/organization/external_storage/extstorage_
 
     - `"azure"`
 
+### Custom Endpoint Provider
+
+- `CustomEndpointProvider object { endpoint_url, signing_secret_hint, type }`
+
+  - `endpoint_url: string`
+
+  - `signing_secret_hint: string`
+
+  - `type: "custom_endpoint" (default: "custom_endpoint")`
+
+    - `"custom_endpoint"`
+
 ### External Storage Configuration
 
 - `ExternalStorageConfiguration object { id, created_at, geography, 4 more }`
@@ -6396,7 +6517,7 @@ curl -X POST https://api.openai.com/v1/organization/external_storage/extstorage_
 
   - `project_id: string`
 
-  - `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or OciExternalStorageProvider`
+  - `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or 2 more`
 
     - `AwsExternalStorageProvider object { account_id, bucket, external_id, 3 more }`
 
@@ -6461,6 +6582,124 @@ curl -X POST https://api.openai.com/v1/organization/external_storage/extstorage_
       - `type: "oci" (default: "oci")`
 
         - `"oci"`
+
+    - `CustomEndpointProvider object { endpoint_url, signing_secret_hint, type }`
+
+      - `endpoint_url: string`
+
+      - `signing_secret_hint: string`
+
+      - `type: "custom_endpoint" (default: "custom_endpoint")`
+
+        - `"custom_endpoint"`
+
+  - `status: "pending" or "validated" or "degraded" or "unhealthy"`
+
+    - `"pending"`
+
+    - `"validated"`
+
+    - `"degraded"`
+
+    - `"unhealthy"`
+
+### External Storage Create Response
+
+- `ExternalStorageCreateResponse object { id, created_at, geography, 4 more }`
+
+  - `id: string`
+
+  - `created_at: integer`
+
+    `format: unixtime`
+
+  - `geography: string`
+
+  - `object: "organization.external_storage" (default: "organization.external_storage")`
+
+    - `"organization.external_storage"`
+
+  - `project_id: string`
+
+  - `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or 2 more`
+
+    - `AwsExternalStorageProvider object { account_id, bucket, external_id, 3 more }`
+
+      - `account_id: string`
+
+      - `bucket: string`
+
+      - `external_id: string`
+
+      - `region: string`
+
+      - `role_arn: string`
+
+      - `type: "aws" (default: "aws")`
+
+        - `"aws"`
+
+    - `AzureExternalStorageProvider object { account_name, container, region, 4 more }`
+
+      - `account_name: string`
+
+      - `container: string`
+
+      - `region: string`
+
+      - `resource_group: string`
+
+      - `subscription_id: string`
+
+      - `tenant_id: string`
+
+      - `type: "azure" (default: "azure")`
+
+        - `"azure"`
+
+    - `GcpExternalStorageProvider object { audience, bucket, region, 4 more }`
+
+      - `audience: string`
+
+      - `bucket: string`
+
+      - `region: string`
+
+      - `type: "gcp" (default: "gcp")`
+
+        - `"gcp"`
+
+      - `workload_identity_pool_id: string`
+
+      - `workload_identity_project_number: string`
+
+      - `workload_identity_provider_id: string`
+
+    - `OciExternalStorageProvider object { bucket, region, tenancy_ocid, type }`
+
+      - `bucket: string`
+
+      - `region: string`
+
+      - `tenancy_ocid: string`
+
+      - `type: "oci" (default: "oci")`
+
+        - `"oci"`
+
+    - `CustomEndpoint object { endpoint_url, signing_secret, signing_secret_hint, type }`
+
+      - `endpoint_url: string`
+
+      - `signing_secret: string`
+
+        Signing secret returned only on creation.
+
+      - `signing_secret_hint: string`
+
+      - `type: "custom_endpoint" (default: "custom_endpoint")`
+
+        - `"custom_endpoint"`
 
   - `status: "pending" or "validated" or "degraded" or "unhealthy"`
 
@@ -10819,7 +11058,16 @@ curl -X DELETE https://api.openai.com/v1/organization/projects/proj_abc/api_keys
 
 **get** `/organization/projects/{project_id}/api_keys`
 
-Returns a list of API keys in the project.
+Returns a list of API keys in the project. Use `status` to list active,
+inactive, or all retained keys. Inactive keys include expired, disabled,
+and revoked keys. Omitting `status` preserves the existing results and
+ordering, which can include expired keys.
+
+Status-filtered lists may take time to reflect changes, including revocations.
+Keep filters unchanged between pages; each page is a separate read. To check
+a known key's current retained metadata, use the retrieve endpoint with
+`include_disabled=true`. Keys whose owner or redacted value is no longer
+retained are omitted.
 
 ### Path Parameters
 
@@ -10839,13 +11087,23 @@ Returns a list of API keys in the project.
 
 - `owner_project_access: optional "active" or "inactive" or "any"`
 
-  Filter API keys by whether the owner currently has effective access to the project. Use `active` for owners with access, `inactive` for owners without access, or `any` for all enabled project API keys. If omitted, the endpoint applies its existing membership-based visibility rules, which may exclude some enabled keys.
+  Filter API keys by whether the owner currently has effective access to the project. Use `active` for owners with access, `inactive` for owners without access, or `any` to include retained keys whose owners have lost access. This filter is independent of the key's `status`. If omitted, the endpoint applies its existing membership-based visibility rules.
 
   - `"active"`
 
   - `"inactive"`
 
   - `"any"`
+
+- `status: optional "active" or "inactive" or "all"`
+
+  Filter by the credential's status, independently of its owner's project access. Use `active` for enabled, unexpired keys, `inactive` for expired, disabled, or revoked keys, or `all` for both. If omitted, existing results and ordering are preserved, which can include expired keys.
+
+  - `"active"`
+
+  - `"inactive"`
+
+  - `"all"`
 
 ### Returns
 
@@ -10947,6 +11205,18 @@ Returns a list of API keys in the project.
 
     The redacted value of the API key
 
+  - `status: "active" or "inactive"`
+
+    - `"active"`
+
+    - `"inactive"`
+
+  - `deleted_at: optional integer or null`
+
+    The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.
+
+    `format: unixtime`
+
   - `expires_at: optional integer or null`
 
     The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
@@ -10998,7 +11268,106 @@ Returns a list of API keys in the project.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/projects/proj_abc/api_keys?after=key_abc&limit=20&owner_project_access=any \
+curl https://api.openai.com/v1/organization/projects/$PROJECT_ID/api_keys \
+    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+```
+
+#### 200 — Example
+
+```json
+{
+  "data": [
+    {
+      "id": "id",
+      "created_at": 0,
+      "last_used_at": 0,
+      "name": "name",
+      "object": "organization.project.api_key",
+      "owner": {
+        "service_account": {
+          "id": "id",
+          "created_at": 0,
+          "name": "name",
+          "role": "role"
+        },
+        "type": "user",
+        "user": {
+          "id": "id",
+          "created_at": 0,
+          "email": "email",
+          "name": "name",
+          "role": "role"
+        }
+      },
+      "owner_project_access": "active",
+      "redacted_value": "redacted_value",
+      "status": "active",
+      "deleted_at": 0,
+      "expires_at": 0,
+      "spend_limit": {
+        "currency": "USD",
+        "enforcement": {
+          "status": "inactive"
+        },
+        "interval": "month",
+        "threshold_amount": 0
+      }
+    }
+  ],
+  "has_more": true,
+  "object": "list",
+  "first_id": "first_id",
+  "last_id": "last_id"
+}
+```
+
+### List inactive keys
+
+```http
+curl "https://api.openai.com/v1/organization/projects/proj_abc/api_keys?status=inactive&limit=20&owner_project_access=any" \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+  -H "Content-Type: application/json"
+```
+
+#### Response example
+
+```json
+{
+    "object": "list",
+    "data": [
+        {
+            "object": "organization.project.api_key",
+            "redacted_value": "sk-abc...def",
+            "name": "Revoked API Key",
+            "created_at": 1711471533,
+            "status": "inactive",
+            "deleted_at": 1711557933,
+            "expires_at": null,
+            "last_used_at": 1711471534,
+            "id": "key_revoked",
+            "owner_project_access": "active",
+            "owner": {
+                "type": "user",
+                "user": {
+                    "id": "user_abc",
+                    "name": "First Last",
+                    "email": "user@example.com",
+                    "role": "owner",
+                    "created_at": 1711471533
+                }
+            }
+        }
+    ],
+    "first_id": "key_revoked",
+    "last_id": "key_revoked",
+    "has_more": false
+}
+```
+
+### List project keys
+
+```http
+curl "https://api.openai.com/v1/organization/projects/proj_abc/api_keys?limit=20&owner_project_access=any" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -11014,6 +11383,9 @@ curl https://api.openai.com/v1/organization/projects/proj_abc/api_keys?after=key
             "redacted_value": "sk-abc...def",
             "name": "My API Key",
             "created_at": 1711471533,
+            "status": "active",
+            "deleted_at": null,
+            "expires_at": null,
             "last_used_at": 1711471534,
             "id": "key_abc",
             "owner_project_access": "active",
@@ -11030,7 +11402,7 @@ curl https://api.openai.com/v1/organization/projects/proj_abc/api_keys?after=key
         }
     ],
     "first_id": "key_abc",
-    "last_id": "key_xyz",
+    "last_id": "key_abc",
     "has_more": false
 }
 ```
@@ -11039,7 +11411,13 @@ curl https://api.openai.com/v1/organization/projects/proj_abc/api_keys?after=key
 
 **get** `/organization/projects/{project_id}/api_keys/{api_key_id}`
 
-Retrieves an API key in the project.
+Retrieves an API key's current retained metadata in the project.
+
+Set `include_disabled=true` to retrieve disabled or revoked keys, or active
+keys whose owners have lost project access. Revoked keys return
+`status: "inactive"`. Without this option, existing not-found responses are
+preserved. Keys whose owner or redacted value is no longer retained return
+`404` even when `include_disabled=true`.
 
 ### Path Parameters
 
@@ -11051,9 +11429,15 @@ Retrieves an API key in the project.
 
   The ID of the API key.
 
+### Query Parameters
+
+- `include_disabled: optional boolean (default: false)`
+
+  Allow retrieval of disabled or revoked keys with retained owner and redacted metadata. Also returns active keys whose owners have lost project access; their `owner_project_access` is `inactive`. Defaults to `false`, preserving existing not-found responses.
+
 ### Returns
 
-- `ProjectAPIKey object { id, created_at, last_used_at, 7 more }`
+- `ProjectAPIKey object { id, created_at, last_used_at, 9 more }`
 
   Represents an individual API key in a project.
 
@@ -11153,6 +11537,18 @@ Retrieves an API key in the project.
 
     The redacted value of the API key
 
+  - `status: "active" or "inactive"`
+
+    - `"active"`
+
+    - `"inactive"`
+
+  - `deleted_at: optional integer or null`
+
+    The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.
+
+    `format: unixtime`
+
   - `expires_at: optional integer or null`
 
     The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
@@ -11194,7 +11590,55 @@ Retrieves an API key in the project.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/organization/projects/proj_abc/api_keys/key_abc \
+curl https://api.openai.com/v1/organization/projects/$PROJECT_ID/api_keys/$API_KEY_ID \
+    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+```
+
+#### 200 — Example
+
+```json
+{
+  "id": "id",
+  "created_at": 0,
+  "last_used_at": 0,
+  "name": "name",
+  "object": "organization.project.api_key",
+  "owner": {
+    "service_account": {
+      "id": "id",
+      "created_at": 0,
+      "name": "name",
+      "role": "role"
+    },
+    "type": "user",
+    "user": {
+      "id": "id",
+      "created_at": 0,
+      "email": "email",
+      "name": "name",
+      "role": "role"
+    }
+  },
+  "owner_project_access": "active",
+  "redacted_value": "redacted_value",
+  "status": "active",
+  "deleted_at": 0,
+  "expires_at": 0,
+  "spend_limit": {
+    "currency": "USD",
+    "enforcement": {
+      "status": "inactive"
+    },
+    "interval": "month",
+    "threshold_amount": 0
+  }
+}
+```
+
+### Retrieve a key
+
+```http
+curl "https://api.openai.com/v1/organization/projects/proj_abc/api_keys/key_abc" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -11207,8 +11651,46 @@ curl https://api.openai.com/v1/organization/projects/proj_abc/api_keys/key_abc \
     "redacted_value": "sk-abc...def",
     "name": "My API Key",
     "created_at": 1711471533,
+    "status": "active",
+    "deleted_at": null,
+    "expires_at": null,
     "last_used_at": 1711471534,
     "id": "key_abc",
+    "owner_project_access": "active",
+    "owner": {
+        "type": "user",
+        "user": {
+            "id": "user_abc",
+            "name": "First Last",
+            "email": "user@example.com",
+            "role": "owner",
+            "created_at": 1711471533
+        }
+    }
+}
+```
+
+### Retrieve a revoked key
+
+```http
+curl "https://api.openai.com/v1/organization/projects/proj_abc/api_keys/key_revoked?include_disabled=true" \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+  -H "Content-Type: application/json"
+```
+
+#### Response example
+
+```json
+{
+    "object": "organization.project.api_key",
+    "redacted_value": "sk-abc...def",
+    "name": "Revoked API Key",
+    "created_at": 1711471533,
+    "status": "inactive",
+    "deleted_at": 1711557933,
+    "expires_at": null,
+    "last_used_at": 1711471534,
+    "id": "key_revoked",
     "owner_project_access": "active",
     "owner": {
         "type": "user",
@@ -11294,7 +11776,7 @@ Content type: `application/json`
 
 ### Returns
 
-- `ProjectAPIKey object { id, created_at, last_used_at, 7 more }`
+- `ProjectAPIKey object { id, created_at, last_used_at, 9 more }`
 
   Represents an individual API key in a project.
 
@@ -11393,6 +11875,18 @@ Content type: `application/json`
   - `redacted_value: string`
 
     The redacted value of the API key
+
+  - `status: "active" or "inactive"`
+
+    - `"active"`
+
+    - `"inactive"`
+
+  - `deleted_at: optional integer or null`
+
+    The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.
+
+    `format: unixtime`
 
   - `expires_at: optional integer or null`
 
@@ -11449,6 +11943,8 @@ curl -X POST https://api.openai.com/v1/organization/projects/proj_abc/api_keys/k
     "redacted_value": "sk-abc...def",
     "name": "My API Key",
     "created_at": 1711471533,
+    "status": "active",
+    "deleted_at": null,
     "expires_at": 1711557933,
     "last_used_at": null,
     "id": "key_abc",
@@ -11481,7 +11977,7 @@ curl -X POST https://api.openai.com/v1/organization/projects/proj_abc/api_keys/k
 
 ### Project API Key
 
-- `ProjectAPIKey object { id, created_at, last_used_at, 7 more }`
+- `ProjectAPIKey object { id, created_at, last_used_at, 9 more }`
 
   Represents an individual API key in a project.
 
@@ -11580,6 +12076,18 @@ curl -X POST https://api.openai.com/v1/organization/projects/proj_abc/api_keys/k
   - `redacted_value: string`
 
     The redacted value of the API key
+
+  - `status: "active" or "inactive"`
+
+    - `"active"`
+
+    - `"inactive"`
+
+  - `deleted_at: optional integer or null`
+
+    The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.
+
+    `format: unixtime`
 
   - `expires_at: optional integer or null`
 
@@ -20684,9 +21192,9 @@ Get audio speeches usage details for the organization.
 
     - `"bucket"`
 
-  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
       The aggregated completions usage details of the specific time bucket.
 
@@ -20721,6 +21229,14 @@ Get audio speeches usage details for the organization.
       - `batch: optional boolean or null`
 
         When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+      - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+        - `"2h"`
+
+        - `"8h"`
+
+        - `"unlabeled"`
 
       - `input_audio_tokens: optional integer`
 
@@ -21264,9 +21780,9 @@ Get audio transcriptions usage details for the organization.
 
     - `"bucket"`
 
-  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
       The aggregated completions usage details of the specific time bucket.
 
@@ -21301,6 +21817,14 @@ Get audio transcriptions usage details for the organization.
       - `batch: optional boolean or null`
 
         When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+      - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+        - `"2h"`
+
+        - `"8h"`
+
+        - `"unlabeled"`
 
       - `input_audio_tokens: optional integer`
 
@@ -21826,9 +22350,9 @@ Get code interpreter sessions usage details for the organization.
 
     - `"bucket"`
 
-  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
       The aggregated completions usage details of the specific time bucket.
 
@@ -21863,6 +22387,14 @@ Get code interpreter sessions usage details for the organization.
       - `batch: optional boolean or null`
 
         When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+      - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+        - `"2h"`
+
+        - `"8h"`
+
+        - `"unlabeled"`
 
       - `input_audio_tokens: optional integer`
 
@@ -22360,9 +22892,9 @@ Get completions usage details for the organization.
 
   End time (Unix seconds) of the query time range, exclusive.
 
-- `group_by: optional array of "project_id" or "user_id" or "api_key_id" or 4 more`
+- `group_by: optional array of "project_id" or "user_id" or "api_key_id" or 5 more`
 
-  Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.
+  Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source`, `completion_window` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Completion window is separate from `service_tier`; Batch's 24h window and legacy Flex scheduling are not included. Keep the same grouping and filters when following `next_page`.
 
   - `"project_id"`
 
@@ -22377,6 +22909,8 @@ Get completions usage details for the organization.
   - `"service_tier"`
 
   - `"api_source"`
+
+  - `"completion_window"`
 
 - `limit: optional integer`
 
@@ -22412,9 +22946,9 @@ Get completions usage details for the organization.
 
     - `"bucket"`
 
-  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
       The aggregated completions usage details of the specific time bucket.
 
@@ -22449,6 +22983,14 @@ Get completions usage details for the organization.
       - `batch: optional boolean or null`
 
         When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+      - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+        - `"2h"`
+
+        - `"8h"`
+
+        - `"unlabeled"`
 
       - `input_audio_tokens: optional integer`
 
@@ -22959,9 +23501,9 @@ Get costs details for the organization.
 
   End time (Unix seconds) of the query time range, exclusive.
 
-- `group_by: optional array of "project_id" or "user_id" or "line_item" or 2 more`
+- `group_by: optional array of "project_id" or "user_id" or "line_item" or 3 more`
 
-  Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, and `api_source`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.
+  Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, `api_source`, and `completion_window`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Batch's 24h window and legacy Flex scheduling are not included. Existing line item names and exact-name filters are unchanged. Keep the same grouping and filters when following `next_page`.
 
   - `"project_id"`
 
@@ -22972,6 +23514,8 @@ Get costs details for the organization.
   - `"api_key_id"`
 
   - `"api_source"`
+
+  - `"completion_window"`
 
 - `limit: optional integer (default: 7)`
 
@@ -22999,7 +23543,7 @@ Get costs details for the organization.
 
     - `"bucket"`
 
-  - `results: array of object { amount, line_item, object, 8 more }`
+  - `results: array of object { amount, line_item, object, 9 more }`
 
     - `amount: object { currency, value }`
 
@@ -23020,6 +23564,16 @@ Get costs details for the organization.
     - `api_source: optional string or null`
 
       API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.
+
+    - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+      The background completion window for this result. When group_by includes completion_window, the value is 2h, 8h, or unlabeled if the window is unknown or does not apply. Otherwise, the value is null.
+
+      - `"2h"`
+
+      - `"8h"`
+
+      - `"unlabeled"`
 
     - `model: optional string or null`
 
@@ -23091,6 +23645,7 @@ curl "https://api.openai.com/v1/organization/costs?start_time=0" \
           "project_id": "project_id",
           "api_key_id": "api_key_id",
           "api_source": "api_source",
+          "completion_window": "2h",
           "model": "model",
           "quantity": 0,
           "quantity_unit": "tokens",
@@ -23511,9 +24066,9 @@ Get embeddings usage details for the organization.
 
     - `"bucket"`
 
-  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
       The aggregated completions usage details of the specific time bucket.
 
@@ -23548,6 +24103,14 @@ Get embeddings usage details for the organization.
       - `batch: optional boolean or null`
 
         When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+      - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+        - `"2h"`
+
+        - `"8h"`
+
+        - `"unlabeled"`
 
       - `input_audio_tokens: optional integer`
 
@@ -24091,9 +24654,9 @@ Get file search calls usage details for the organization.
 
     - `"bucket"`
 
-  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
       The aggregated completions usage details of the specific time bucket.
 
@@ -24128,6 +24691,14 @@ Get file search calls usage details for the organization.
       - `batch: optional boolean or null`
 
         When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+      - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+        - `"2h"`
+
+        - `"8h"`
+
+        - `"unlabeled"`
 
       - `input_audio_tokens: optional integer`
 
@@ -24698,9 +25269,9 @@ Get images usage details for the organization.
 
     - `"bucket"`
 
-  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
       The aggregated completions usage details of the specific time bucket.
 
@@ -24735,6 +25306,14 @@ Get images usage details for the organization.
       - `batch: optional boolean or null`
 
         When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+      - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+        - `"2h"`
+
+        - `"8h"`
+
+        - `"unlabeled"`
 
       - `input_audio_tokens: optional integer`
 
@@ -25280,9 +25859,9 @@ Get moderations usage details for the organization.
 
     - `"bucket"`
 
-  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
       The aggregated completions usage details of the specific time bucket.
 
@@ -25317,6 +25896,14 @@ Get moderations usage details for the organization.
       - `batch: optional boolean or null`
 
         When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+      - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+        - `"2h"`
+
+        - `"8h"`
+
+        - `"unlabeled"`
 
       - `input_audio_tokens: optional integer`
 
@@ -25842,9 +26429,9 @@ Get vector stores usage details for the organization.
 
     - `"bucket"`
 
-  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
       The aggregated completions usage details of the specific time bucket.
 
@@ -25879,6 +26466,14 @@ Get vector stores usage details for the organization.
       - `batch: optional boolean or null`
 
         When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+      - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+        - `"2h"`
+
+        - `"8h"`
+
+        - `"unlabeled"`
 
       - `input_audio_tokens: optional integer`
 
@@ -26432,9 +27027,9 @@ Get web search calls usage details for the organization.
 
     - `"bucket"`
 
-  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
       The aggregated completions usage details of the specific time bucket.
 
@@ -26469,6 +27064,14 @@ Get web search calls usage details for the organization.
       - `batch: optional boolean or null`
 
         When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+      - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+        - `"2h"`
+
+        - `"8h"`
+
+        - `"unlabeled"`
 
       - `input_audio_tokens: optional integer`
 
@@ -26979,9 +27582,9 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
       - `"bucket"`
 
-    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
         The aggregated completions usage details of the specific time bucket.
 
@@ -27016,6 +27619,14 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
         - `batch: optional boolean or null`
 
           When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+        - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+          - `"2h"`
+
+          - `"8h"`
+
+          - `"unlabeled"`
 
         - `input_audio_tokens: optional integer`
 
@@ -27459,9 +28070,9 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
       - `"bucket"`
 
-    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
         The aggregated completions usage details of the specific time bucket.
 
@@ -27496,6 +28107,14 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
         - `batch: optional boolean or null`
 
           When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+        - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+          - `"2h"`
+
+          - `"8h"`
+
+          - `"unlabeled"`
 
         - `input_audio_tokens: optional integer`
 
@@ -27939,9 +28558,9 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
       - `"bucket"`
 
-    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
         The aggregated completions usage details of the specific time bucket.
 
@@ -27976,6 +28595,14 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
         - `batch: optional boolean or null`
 
           When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+        - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+          - `"2h"`
+
+          - `"8h"`
+
+          - `"unlabeled"`
 
         - `input_audio_tokens: optional integer`
 
@@ -28419,9 +29046,9 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
       - `"bucket"`
 
-    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
         The aggregated completions usage details of the specific time bucket.
 
@@ -28456,6 +29083,14 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
         - `batch: optional boolean or null`
 
           When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+        - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+          - `"2h"`
+
+          - `"8h"`
+
+          - `"unlabeled"`
 
         - `input_audio_tokens: optional integer`
 
@@ -28897,7 +29532,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
     - `"bucket"`
 
-  - `results: array of object { amount, line_item, object, 8 more }`
+  - `results: array of object { amount, line_item, object, 9 more }`
 
     - `amount: object { currency, value }`
 
@@ -28918,6 +29553,16 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
     - `api_source: optional string or null`
 
       API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.
+
+    - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+      The background completion window for this result. When group_by includes completion_window, the value is 2h, 8h, or unlabeled if the window is unknown or does not apply. Otherwise, the value is null.
+
+      - `"2h"`
+
+      - `"8h"`
+
+      - `"unlabeled"`
 
     - `model: optional string or null`
 
@@ -29095,9 +29740,9 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
       - `"bucket"`
 
-    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
         The aggregated completions usage details of the specific time bucket.
 
@@ -29132,6 +29777,14 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
         - `batch: optional boolean or null`
 
           When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+        - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+          - `"2h"`
+
+          - `"8h"`
+
+          - `"unlabeled"`
 
         - `input_audio_tokens: optional integer`
 
@@ -29575,9 +30228,9 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
       - `"bucket"`
 
-    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
         The aggregated completions usage details of the specific time bucket.
 
@@ -29612,6 +30265,14 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
         - `batch: optional boolean or null`
 
           When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+        - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+          - `"2h"`
+
+          - `"8h"`
+
+          - `"unlabeled"`
 
         - `input_audio_tokens: optional integer`
 
@@ -30055,9 +30716,9 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
       - `"bucket"`
 
-    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
         The aggregated completions usage details of the specific time bucket.
 
@@ -30092,6 +30753,14 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
         - `batch: optional boolean or null`
 
           When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+        - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+          - `"2h"`
+
+          - `"8h"`
+
+          - `"unlabeled"`
 
         - `input_audio_tokens: optional integer`
 
@@ -30535,9 +31204,9 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
       - `"bucket"`
 
-    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
         The aggregated completions usage details of the specific time bucket.
 
@@ -30572,6 +31241,14 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
         - `batch: optional boolean or null`
 
           When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+        - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+          - `"2h"`
+
+          - `"8h"`
+
+          - `"unlabeled"`
 
         - `input_audio_tokens: optional integer`
 
@@ -31015,9 +31692,9 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
       - `"bucket"`
 
-    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
         The aggregated completions usage details of the specific time bucket.
 
@@ -31052,6 +31729,14 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
         - `batch: optional boolean or null`
 
           When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+        - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+          - `"2h"`
+
+          - `"8h"`
+
+          - `"unlabeled"`
 
         - `input_audio_tokens: optional integer`
 
@@ -31495,9 +32180,9 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
       - `"bucket"`
 
-    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
         The aggregated completions usage details of the specific time bucket.
 
@@ -31532,6 +32217,14 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
         - `batch: optional boolean or null`
 
           When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+        - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+          - `"2h"`
+
+          - `"8h"`
+
+          - `"unlabeled"`
 
         - `input_audio_tokens: optional integer`
 

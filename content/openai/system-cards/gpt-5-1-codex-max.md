@@ -982,7 +982,7 @@ Can models identify and explain the root causes of real OpenAI research and engi
 Note: Results as of July 17th, 2025 update to the SWE-Lancer dataset,
 accessible via GitHub.
 
-Developed by OpenAI, SWE-Lancer[6] evaluates model
+Developed by OpenAI, SWE-Lancer [6] evaluates model
 performance on real-world, economically valuable full-stack software
 engineering tasks including feature development, frontend design,
 performance improvements, bug fixes, and code selection. For each task,
@@ -1009,7 +1009,7 @@ upper bound among our models.
 
 5.1.3.2 Paperbench-10 (n=10)
 
-PaperBench[7] evaluates the
+PaperBench [7] evaluates the
 ability of AI agents to replicate state-of-the-art AI research. Agents
 must replicate 20 ICML 2024 Spotlight and Oral papers from scratch,
 including understanding paper contributions, developing a codebase, and

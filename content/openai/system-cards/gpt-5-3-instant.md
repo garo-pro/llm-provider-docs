@@ -110,7 +110,7 @@ policies.
 4.1 HealthBench
 
 Chatbots can empower consumers to better understand their health and
-help health professionals deliver better care [1][2]. We evaluate GPT-5.3
+help health professionals deliver better care [1] [2]. We evaluate GPT-5.3
 on HealthBench [3], an evaluation of health
 performance and safety. HealthBench comprises 5,000 realistic
 (potentially multi-turn) health conversations. Model responses are

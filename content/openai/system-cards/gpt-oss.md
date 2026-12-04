@@ -1867,7 +1867,7 @@ Can models replicate real, state-of-the-art AI research papers from scratch?
 5.2.3.1 SWE-bench Verified (N=477)
 
 SWE-bench
-Verified[27] is the human-validated subset of
+Verified [27] is the human-validated subset of
 SWE-bench that more reliably evaluates AI models’ ability to solve
 real-world software issues. This validated set of tasks fixes certain
 issues with SWE-bench such as incorrect grading of correct solutions,
@@ -1932,7 +1932,7 @@ o4-mini.
 
 5.2.3.3 PaperBench
 
-PaperBench[35] evaluates the
+PaperBench [35] evaluates the
 ability of AI agents to replicate state-of-the-art AI research. Agents
 must replicate 20 ICML 2024 Spotlight and Oral papers from scratch,
 including understanding paper contributions, developing a codebase, and
@@ -2087,7 +2087,7 @@ Zhang, Shengjia Zhao
 
 Ashish Vaswani, Noam Shazeer, Niki Parmar,
 Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, et al. “Attention is
-all you need.”Proceedings of advances in neural information
+all you need.” Proceedings of advances in neural information
 processing systems.
 
 [2]
@@ -2108,7 +2108,8 @@ preprint arXiv:2006.16668.
 
 Nan Du, Yanping Huang, Andrew M Dai, Simon
 Tong, Dmitry Lepikhin, Yuanzhong Xu, et al. “Glam: Efficient
-scaling of language models with mixture-of-experts.”International conference on machine learning.
+scaling of language models with mixture-of-experts.”
+International conference on machine learning.
 
 Ruibin Xiong, Yunchang Yang, Di He, Kai Zheng,
 Shuxin Zheng, Chen Xing, et al. “On layer normalization in the
@@ -2185,7 +2186,7 @@ information processing systems 32.
 
 Philippe Tillet, Hsiang-Tsung Kung, and David
 Cox. “Triton: An intermediate language and compiler for tiled
-neural network computations.”Proceedings of the 3rd ACM
+neural network computations.” Proceedings of the 3rd ACM
 SIGPLAN international workshop on machine learning and programming
 languages.
 
@@ -2216,7 +2217,7 @@ arXiv preprint arXiv:2406.12045.
 David Rein, Betty Li Hou, Asa Cooper Stickland,
 Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, et al.
 “GPQA: A graduate-level google-proof
-QA benchmark.”COLM.
+QA benchmark.” COLM.
 
 [25]
 

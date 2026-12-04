@@ -1,7 +1,7 @@
 {
   "version": 1,
   "note": "URLs confirmed gone upstream. Kept so a page that died once does not report as a fresh failure on every later run, which would bury the failure that is actually new. An entry clears itself if the URL answers again -- but only while something still probes it. Entries whose local file was removed are no longer fetched, so they stay as a record of the restructure rather than a live check.",
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "urls": {
     "https://alignment.openai.com/about": {
       "since": "2026-11-21",
@@ -665,6 +665,10 @@
     },
     "https://developers.openai.com/api/reference/typescript": {
       "since": "2026-09-17",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/api/training": {
+      "since": "2026-12-04",
       "reason": "HTTP 404"
     },
     "https://developers.openai.com/auth/callback": {
@@ -2427,6 +2431,10 @@
       "since": "2026-08-25",
       "reason": "moved -> https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
     },
+    "https://platform.claude.com/docs/en/intro": {
+      "since": "2026-12-04",
+      "reason": "moved -> https://platform.claude.com/docs/en/home"
+    },
     "https://platform.claude.com/docs/en/manage-claude/oauth-apps/app-review": {
       "since": "2026-11-25",
       "reason": "moved -> https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish"
@@ -2791,6 +2799,10 @@
       "since": "2026-08-25",
       "reason": "HTTP 404"
     },
+    "https://support.claude.com/en/articles/12138966-release-notes": {
+      "since": "2026-12-04",
+      "reason": "moved -> https://claude.com/changelog"
+    },
     "https://support.claude.com/en/articles/12386328-requesting-a-refund-for-a-paid-claude-plan": {
       "since": "2026-08-25",
       "reason": "moved -> https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan"
@@ -2978,6 +2990,10 @@
     "https://support.claude.com/en/articles/18324088-redeem-the-mac-mini-and-claude-team-offer-through-cdw": {
       "since": "2026-11-11",
       "reason": "HTTP 404"
+    },
+    "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector": {
+      "since": "2026-12-04",
+      "reason": "moved -> https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list"
     },
     "https://support.claude.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude": {
       "since": "2026-08-25",

@@ -284,7 +284,7 @@ indicators.
 5.1 HealthBench
 
 Chatbots can empower consumers to better understand their health
-[1][2]. We
+[1] [2]. We
 evaluate this new Instant model on HealthBench [3], an evaluation of health
 performance and safety, and HealthBench Professional, an evaluation of
 model capability and safety for clinician use cases [4].

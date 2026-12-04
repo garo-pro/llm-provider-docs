@@ -5,7 +5,7 @@ URL Source: https://www.anthropic.com/news/security
 Markdown Content:
 # Security
 
-15
+16
 
 ARTICLES
 

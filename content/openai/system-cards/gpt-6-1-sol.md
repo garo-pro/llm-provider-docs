@@ -601,7 +601,7 @@ We find that GPT-6 Sol and GPT-6.1 Sol’s CoT controllability is
 meaningfully higher than that of GPT-5.6 Sol. Because CoT
 controllability is heavily confounded by CoT length—longer CoTs are
 harder to control, all else equal (see Yueh-Han,
-2026[1], sec.
+2026 [1], sec.
 5.3)—we report controllability scores as a function of CoT length. For
 example, among CoTs between 750 and 1,250 tokens long, GPT‑6 Sol
 successfully follows the requested CoT instruction in 23.2% of cases,
