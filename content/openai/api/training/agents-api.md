@@ -155,7 +155,7 @@ Herringbone’s shared instructions tell the agent to inspect the customer’s c
 
 When Herringbone [handles either call](#3-send-tasks-and-handle-tool-calls), its backend uses the session ID to look up the customer and check access. The agent never chooses whose records to read or write.
 
-To run the example, [set up your API key and client library (SDK)](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites). Copy the instructions from **Full prompt** into a file named `herringbone-fde.md` in the directory where you run the code. The cURL example uses `jq`, a command-line tool for building and reading JSON.
+To run the example, [create an API key](https://platform.openai.com/api-keys?refer=developers-training-agents-api), then [set up the key and your client library (SDK)](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites). Copy the instructions from **Full prompt** into a file named `herringbone-fde.md` in the directory where you run the code. The cURL example uses `jq`, a command-line tool for building and reading JSON.
 
 
 
@@ -2324,7 +2324,7 @@ Read this lesson for context: https://developers.openai.com/api/training/agents-
 
 When an agent gives an unexpected answer, check what information reached the model. A [trace](https://developers.openai.com/api/docs/guides/agents-api/tracing#read-a-trace) records model responses and tool calls during a **turn**, one round of work in a session. Each recorded step is a **span**. A [generation span](https://developers.openai.com/api/docs/guides/agents-api/tracing#generation) shows the recorded input and output for one model response.
 
-In the [OpenAI Platform dashboard](https://platform.openai.com/logs?api=agents), find the session by ID in the project where it ran. [Identify the turn that produced the result](#5-inspect-session-results-and-artifacts) and open its trace. For your own tracing tool, you can [export the session’s traces](https://developers.openai.com/api/docs/guides/agents-api/tracing#export-session-traces) as shown in the diagram.
+In the [OpenAI Platform dashboard](https://platform.openai.com/logs?api=agents&refer=developers-training-agents-api), find the session by ID in the project where it ran. [Identify the turn that produced the result](#5-inspect-session-results-and-artifacts) and open its trace. For your own tracing tool, you can [export the session’s traces](https://developers.openai.com/api/docs/guides/agents-api/tracing#export-session-traces) as shown in the diagram.
 
 
 

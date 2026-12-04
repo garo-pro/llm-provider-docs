@@ -70,7 +70,7 @@ Herringbone’s shared instructions tell the agent to inspect the customer’s c
 
 When Herringbone [handles either call](https://developers.openai.com/api/training/agents-api/3-send-tasks-and-handle-tool-calls.md), its backend uses the session ID to look up the customer and check access. The agent never chooses whose records to read or write.
 
-To run the example, [set up your API key and client library (SDK)](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites). Copy the instructions from **Full prompt** into a file named `herringbone-fde.md` in the directory where you run the code. The cURL example uses `jq`, a command-line tool for building and reading JSON.
+To run the example, [create an API key](https://platform.openai.com/api-keys?refer=developers-training-agents-api), then [set up the key and your client library (SDK)](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites). Copy the instructions from **Full prompt** into a file named `herringbone-fde.md` in the directory where you run the code. The cURL example uses `jq`, a command-line tool for building and reading JSON.
 
 
 

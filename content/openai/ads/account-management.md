@@ -59,7 +59,7 @@ Use `legal_name`, `account_name`, or `brand_name` to update names independently.
 Omitted names remain unchanged. Legacy `name` sets all three names to the same
 value; don't combine it with the individual name fields.
 
-See the [API reference](https://developers.openai.com/ads/api-reference/ad-account#update-account-brand-metadata)
+See the [API reference](https://developers.openai.com/ads/reference/resources/ad_account/methods/update_ad_account)
 for field requirements and errors.
 
 ### Check review after updating

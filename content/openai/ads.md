@@ -7,6 +7,7 @@
 Use this as a compact map of the Ads docs. Each page has a Markdown twin at `/ads/<slug>.md`.
 
 ## Documentation sets
+- [Ads API reference](https://developers.openai.com/ads/reference/overview.md): Generated endpoints, parameters, response schemas, and HTTP examples.
 - [Combined Ads docs](https://developers.openai.com/ads/llms-full.txt): Single-file Markdown export of the Ads docs.
 
 ## Account Management
@@ -22,15 +23,8 @@ Use this as a compact map of the Ads docs. Each page has a Markdown twin at `/ad
 - [Quickstart](https://developers.openai.com/ads/api-quickstart.md): Launch your first Ads API workflow
 
 ## Api Reference
-- [Ad Account](https://developers.openai.com/ads/api-reference/ad-account.md): Manage account metadata and account-wide spending limits.
-- [Ad Groups](https://developers.openai.com/ads/api-reference/ad-groups.md): Create, list, retrieve, update, and change ad group state.
-- [Ads](https://developers.openai.com/ads/api-reference/ads.md): Create, list, retrieve, update, preview, and change ad state.
-- [Audit Logs](https://developers.openai.com/ads/api-reference/audit-logs.md): Review recorded changes to resources in an ad account.
 - [Authentication](https://developers.openai.com/ads/api-reference/authentication.md): Setting up bearer token authentication.
-- [Campaigns](https://developers.openai.com/ads/api-reference/campaigns.md): Create, list, retrieve, update, and change campaign state.
-- [Conversion Setup](https://developers.openai.com/ads/api-reference/conversion-setup.md): Create pixels, Conversions API keys, and event settings.
-- [Files](https://developers.openai.com/ads/api-reference/files.md): Upload remote images or binary files and reuse the returned file ID in ad creatives.
-- [Insights](https://developers.openai.com/ads/api-reference/insights.md): Retrieve aggregated insights data across ad accounts, campaigns, ad groups, and ads.
+- [Insights queries](https://developers.openai.com/ads/api-reference/insights.md): Choose a reporting scope, group and filter results, and interpret delivery and conversion insights.
 
 ## Bidding And Budgets
 - [Bidding & Budgets](https://developers.openai.com/ads/bidding-and-budgets.md): Choose campaign objectives, bid strategies, and spending limits.
@@ -52,6 +46,9 @@ Use this as a compact map of the Ads docs. Each page has a Markdown twin at `/ad
 
 ## Conversions Api
 - [Conversions API](https://developers.openai.com/ads/conversions-api.md): Server-to-server conversion events.
+
+## Creative Assets
+- [Upload creative assets](https://developers.openai.com/ads/creative-assets.md): Upload images for ad creatives or account icons, or upload customer lists for custom audiences. Use the returned file IDs in those workflows.
 
 ## Custom Audiences
 - [Custom Audiences](https://developers.openai.com/ads/custom-audiences.md): Create, update, and combine customer audiences for campaign targeting and bid adjustments.

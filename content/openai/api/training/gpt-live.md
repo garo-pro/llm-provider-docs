@@ -114,25 +114,25 @@ In the example below, GPT-Live delegates the caller’s question to `gpt-6-luna`
 
 <h3 id="try-the-playground">Try it yourself</h3>
 
-Try a conversation with GPT-Live using this embedded version of the [API Playground](https://platform.openai.com/audio/live?refer=developers-playground).
+Try a conversation with GPT-Live using this embedded version of the [API Playground](https://platform.openai.com/audio/live?refer=developers-training-gpt-live).
 
 
 
 [Open the GPT-Live playground in Lesson 1](https://developers.openai.com/api/training/gpt-live#try-the-playground).
 
-[Open Playground](https://platform.openai.com/audio/live?refer=developers-playground)
+[Open Playground](https://platform.openai.com/audio/live?refer=developers-training-gpt-live)
 
 
 
 
 
-Sign in to the OpenAI Playground to start a new session billed to your API account. Your ChatGPT plan may include API credits; [check eligibility](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions) or [add credits](https://platform.openai.com/settings/organization/billing/overview).
+Sign in to the OpenAI Playground to start a new session billed to your API account. Your ChatGPT plan may include API credits; [check eligibility](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions) or [add credits](https://platform.openai.com/settings/organization/billing/overview?refer=developers-training-gpt-live).
 
 
 
 #### Build your own voice app with Codex
 
-To build a voice app of your own, [install the ChatGPT desktop app](https://chatgpt.com/download/) and [add the OpenAI Developers plugin](codex://plugins/install/openai-developers?marketplace=openai-curated). The plugin can help you set up your API key and get the app running.
+To build a voice app of your own, [install the ChatGPT desktop app](https://chatgpt.com/download/) and [add the OpenAI Developers plugin](codex://plugins/install/openai-developers?marketplace=openai-curated). The plugin can help you set up your [API key](https://platform.openai.com/api-keys?refer=developers-training-gpt-live) and get the app running.
 
 
 

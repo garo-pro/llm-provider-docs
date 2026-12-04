@@ -6,7 +6,7 @@ Understand how your ads are performing, what they cost, and which outcomes they 
 
 Examples use an ad account-scoped Advertiser API key, `${OPENAI_ADS_API_KEY}`, and sample IDs such as `cmpn_123`. Replace these with your key and resource IDs. Keep the API key on your server.
 
-The sample reporting period is September 1–7, 2026, for an account in the `America/New_York` timezone. Use dates and the timezone appropriate to your account. See the [Insights API reference](https://developers.openai.com/ads/api-reference/insights) for complete request and response details.
+The sample reporting period is September 1–7, 2026, for an account in the `America/New_York` timezone. Use dates and the timezone appropriate to your account. See the [Insights queries guide](https://developers.openai.com/ads/api-reference/insights) for grouping and filtering workflows, and the [ad account insights reference](https://developers.openai.com/ads/reference/resources/ad_account/methods/get_ad_account_insights) for request and response details.
 
 ## Insights API
 
@@ -44,7 +44,7 @@ Use `time_granularity=none` when you want a total for the whole period instead o
 
 To include campaigns, ad groups, or ads with no impressions, add `includes[]=zero_impression_items` to an unsegmented report.
 
-Responses are paginated. Follow the [reference's pagination guidance](https://developers.openai.com/ads/api-reference/insights) when retrieving a complete report across many entities or dates.
+Responses are paginated. Follow the [pagination parameters in the generated reference](https://developers.openai.com/ads/reference/resources/ad_account/methods/get_ad_account_insights) when retrieving a complete report across many entities or dates.
 
 You can include conversion metrics in these reports. For a dedicated attributed-conversion report, see [Conversion Reporting & Attribution](#conversion-reporting--attribution).
 
@@ -326,7 +326,7 @@ Add these fields to a complete reporting request, using exact event names recogn
 
 New events without conversion settings become selectable after their received-event history is published. Publication delays and retention limits can affect which names are recognized.
 
-Invalid selectors return HTTP 400. See [Conversion insights](https://developers.openai.com/ads/api-reference/insights#conversion-insights) for selector limits and validation rules.
+Invalid selectors return HTTP 400. See [Conversion insights](https://developers.openai.com/ads/reference/resources/conversions/methods/post_conversion_insights) for selector limits and validation rules.
 
 Selecting names filters nested event details without recalculating goal counts or summary sales. Retained rows with no matching events have `attributed_events: []`; this does not confirm that historical event processing is complete.
 

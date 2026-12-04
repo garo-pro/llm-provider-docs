@@ -8,7 +8,7 @@
 
 When an agent gives an unexpected answer, check what information reached the model. A [trace](https://developers.openai.com/api/docs/guides/agents-api/tracing#read-a-trace) records model responses and tool calls during a **turn**, one round of work in a session. Each recorded step is a **span**. A [generation span](https://developers.openai.com/api/docs/guides/agents-api/tracing#generation) shows the recorded input and output for one model response.
 
-In the [OpenAI Platform dashboard](https://platform.openai.com/logs?api=agents), find the session by ID in the project where it ran. [Identify the turn that produced the result](https://developers.openai.com/api/training/agents-api/5-inspect-session-results-and-artifacts.md) and open its trace. For your own tracing tool, you can [export the session’s traces](https://developers.openai.com/api/docs/guides/agents-api/tracing#export-session-traces) as shown in the diagram.
+In the [OpenAI Platform dashboard](https://platform.openai.com/logs?api=agents&refer=developers-training-agents-api), find the session by ID in the project where it ran. [Identify the turn that produced the result](https://developers.openai.com/api/training/agents-api/5-inspect-session-results-and-artifacts.md) and open its trace. For your own tracing tool, you can [export the session’s traces](https://developers.openai.com/api/docs/guides/agents-api/tracing#export-session-traces) as shown in the diagram.
 
 
 

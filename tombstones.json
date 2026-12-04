@@ -463,6 +463,34 @@
       "since": "2026-11-23",
       "reason": "moved -> https://code.claude.com/docs/en/routines"
     },
+    "https://developers.openai.com/ads/api-reference/ad-account": {
+      "since": "2026-12-04",
+      "reason": "moved -> https://developers.openai.com/ads/reference/resources/ad_account"
+    },
+    "https://developers.openai.com/ads/api-reference/ad-groups": {
+      "since": "2026-12-04",
+      "reason": "moved -> https://developers.openai.com/ads/reference/resources/ad_groups"
+    },
+    "https://developers.openai.com/ads/api-reference/ads": {
+      "since": "2026-12-04",
+      "reason": "moved -> https://developers.openai.com/ads/reference/resources/ads"
+    },
+    "https://developers.openai.com/ads/api-reference/audit-logs": {
+      "since": "2026-12-04",
+      "reason": "moved -> https://developers.openai.com/ads/reference/resources/audit_logs"
+    },
+    "https://developers.openai.com/ads/api-reference/campaigns": {
+      "since": "2026-12-04",
+      "reason": "moved -> https://developers.openai.com/ads/reference/resources/campaigns"
+    },
+    "https://developers.openai.com/ads/api-reference/conversion-setup": {
+      "since": "2026-12-04",
+      "reason": "moved -> https://developers.openai.com/ads/reference/resources/conversions"
+    },
+    "https://developers.openai.com/ads/api-reference/files": {
+      "since": "2026-12-04",
+      "reason": "moved -> https://developers.openai.com/ads/reference/resources/upload"
+    },
     "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/runloop": {
       "since": "2026-10-19",
       "reason": "HTTP 404"
@@ -877,6 +905,30 @@
     },
     "https://developers.openai.com/resources/imagegen": {
       "since": "2026-09-17",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/resources/playground": {
+      "since": "2026-12-04",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/resources/playground/chat": {
+      "since": "2026-12-04",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/resources/playground/decisions": {
+      "since": "2026-12-04",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/resources/playground/images": {
+      "since": "2026-12-04",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/resources/playground/live": {
+      "since": "2026-12-04",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/resources/playground/live-expression": {
+      "since": "2026-12-04",
       "reason": "HTTP 404"
     },
     "https://developers.openai.com/resources/scaling": {
