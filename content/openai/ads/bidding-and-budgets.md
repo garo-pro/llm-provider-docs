@@ -92,9 +92,14 @@ Target bidding requires an eligible account and campaign. Use a daily budget unl
 
 From November 18 through December 31, 2026, a legacy `max_bid_micros` request can also select a target when you create an eligible standard ad group or change its strategy on an enrolled account. This applies even if you specify `fixed_bid`. Product-feed ad groups keep fixed bidding on legacy requests. To switch an eligible product-feed ad group to a target, use the explicit target fields.
 
+On January 1, 2027, OpenAI will deprecate the Max Bid and Max CPC fields. Update your integration to use the new target fields before then.
+
 Before activating the ad group, check its returned `bidding_config`. A target has `target_strategy` and `target_micros`. A fixed bid has `strategy` set to `fixed_bid` and an amount in `max_bid_micros`.
 
-To change the amount and preserve an existing fixed or target strategy, send the current `billing_event_type` and the new amount in `max_bid_micros`. Omit `strategy`.
+To change only the amount, keep the current `billing_event_type` in `bidding_config`.
+
+- For a fixed bid, send the new amount in `max_bid_micros` and omit `strategy`.
+- For a target, set `strategy` to the current `target_strategy` value (`target_cpc` or `target_cpa`). Send the new amount in `target_micros` and omit `max_bid_micros`.
 
 ## Fixed Bids
 
@@ -136,7 +141,7 @@ Save the returned ad-group `id`. Before activation, [check the saved strategy an
 
 ### Update a fixed bid
 
-Use this example only if the clicks ad group already uses `fixed_bid`. It sets a $3 bid in a USD account. To update either a fixed bid or a target without specifying the strategy, follow the [amount update instructions](#target-bidding).
+Use this example only if the clicks ad group already uses `fixed_bid`. It explicitly requests `fixed_bid` and sets a $3 bid in a USD account. To change only the amount, follow the [instructions for fixed bids and targets](#target-bidding).
 
 ```bash
 curl -X POST "https://api.ads.openai.com/v1/ad_groups/adgrp_123" \

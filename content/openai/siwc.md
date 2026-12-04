@@ -15,8 +15,11 @@ Use this as a compact map of Sign in with ChatGPT docs. Each page has a Markdown
 ## ChatGPT plugin
 - [In your ChatGPT plugin](https://developers.openai.com/siwc/chatgpt-plugin.md): Reuse Sign in with ChatGPT inside your plugin's connector authorization flow.
 
+## Native Mobile
+- [In your iOS or Android app](https://developers.openai.com/siwc/native-mobile.md): Add Sign in with ChatGPT to a mobile app with a direct app callback or a callback to your website backend.
+
 ## Quickstart
-- [Quickstart](https://developers.openai.com/siwc/quickstart.md): Choose a Sign in with ChatGPT integration for your website, plugin, or open-source client.
+- [Quickstart](https://developers.openai.com/siwc/quickstart.md): Choose a Sign in with ChatGPT integration for your website, mobile app, plugin, or open-source client.
 
 ## Request Client Id
 - [Request a client ID](https://developers.openai.com/siwc/request-client-id.md): Request a client ID for your Sign in with ChatGPT integration.

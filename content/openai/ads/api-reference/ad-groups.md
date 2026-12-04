@@ -145,7 +145,11 @@ Update an ad group with `POST`.
 `POST /ad_groups/{ad_group_id}`
 
 All fields are optional on update. `description` can be set to `null` to clear
-it. To switch strategies, send the billing event and the fields required for the new strategy. To change only an existing fixed or target amount, send the current `billing_event_type` and `max_bid_micros` in `bidding_config` and omit `strategy`. `status` accepts
+it. To switch strategies, send the billing event and the fields required for the new strategy.
+
+To change only the amount, send the current `billing_event_type` in `bidding_config`. For a fixed bid, send `max_bid_micros` and omit `strategy`. For a target, set `strategy` to the current `target_strategy` value (`target_cpc` or `target_cpa`). Send the new amount in `target_micros` and omit `max_bid_micros`.
+
+`status` accepts
 `active`, `paused`, or `archived`. For a product-feed campaign, include the full
 `product_set` object to change the feed or its filters. Retrieve the ad group
 after the update if you need the resulting `product_set`; the immediate update

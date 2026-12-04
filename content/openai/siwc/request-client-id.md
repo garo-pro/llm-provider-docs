@@ -5,12 +5,20 @@
 Sign in with ChatGPT is currently offered to a select group of commercial partners.
 To join the waitlist, complete the [Sign in with ChatGPT interest form](https://openai.com/form/sign-in-with-chatgpt-interest/).
 
+## Find OAuth apps in the dashboard
+
+Select your OpenAI Platform organization, then open [OAuth apps](https://platform.openai.com/oauth-apps).
+
+- **If OAuth apps is missing**, Sign in with ChatGPT probably isn't enabled for your organization.
+- **If you can't create or manage a client**, you need to be an organization owner or have the **OAuth apps → Manage** permission. Ask an owner to grant that permission in **Settings → Organization → People**. They can create a role under **Roles** and assign it to you under **Members**.
+
 ## OAuth client lifecycle
 
 ### 1. Register your client
 
-In **OAuth apps**, select **Register app**. Register each site's exact callback
-URL, then select **Submit for review**.
+Reuse your website's OAuth client for iOS and Android in the same environment. Keep the existing callback when your [website backend handles sign-in](https://developers.openai.com/siwc/native-mobile#redirect-through-your-website-backend). For a [direct app callback](https://developers.openai.com/siwc/native-mobile#redirect-directly-to-your-app), add the exact HTTPS URL of the iOS Universal Link or Android App Link to your public client's redirect URLs.
+
+If you don't have a client for this environment, select **Register app** in **OAuth apps**. Enter each exact callback URL, then select **Submit for review**.
 
 Staging and production use the same [issuer](https://developers.openai.com/siwc/website#before-you-begin),
 `https://auth.openai.com`.

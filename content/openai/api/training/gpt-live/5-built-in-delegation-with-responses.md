@@ -204,15 +204,15 @@ As before, the answer goes back to GPT-Live automatically so it can respond out 
 
 
 
-### Sharing application context with GPT Live
+### Sharing application context with GPT-Live
 
-Let’s say we want users to keep browsing while they talk to GPT Live. Our application can share what they’re looking at so they can ask questions about the page.
+Let’s say we want users to keep browsing while they talk to GPT-Live. Our application can share what they’re looking at so they can ask questions about the page.
 
 The shopper asks, “Hi, would this travel case fit either of the cameras that we were looking at earlier, ideally also with the lens?” GPT-Live answers, “It’ll fit either camera body, but you’d need to remove the lens.”
 
 
 
-Here’s how we can share application context with GPT Live.
+Here’s how we can share application context with GPT-Live.
 
 
 
@@ -224,7 +224,7 @@ When our server creates a new session, it can include a summary of what the user
 
 
 
-As the shopper browses, we can keep GPT Live up to date by sending page changes with `session.thinking.append`.
+As the shopper browses, we can keep GPT-Live up to date by sending page changes with `session.thinking.append`.
 
 
 
@@ -232,7 +232,7 @@ As the shopper browses, we can keep GPT Live up to date by sending page changes 
 
 
 
-The browser can use `response.item.create` to make an image or screenshot available to a vision-capable Responses model. To have Responses analyze it right away, send `response.create`. You can also leave the image queued until GPT Live delegates a question about it.
+The browser can use `response.item.create` to make an image or screenshot available to a vision-capable Responses model. To have Responses analyze it right away, send `response.create`. You can also leave the image queued until GPT-Live delegates a question about it.
 
 
 

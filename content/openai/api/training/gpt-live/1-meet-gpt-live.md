@@ -4,7 +4,7 @@
 
 ## 1. Meet GPT-Live
 
-GPT-Live is our new generation of voice models that make talking with AI feel more like a natural conversation. We first introduced it in [ChatGPT](https://openai.com/index/introducing-gpt-live/). With [GPT-Live 1.1](https://developers.openai.com/api/docs/models/gpt-live-1.1) in the API, you can bring that same voice experience to your own applications.
+GPT-Live is our new generation of voice models that make talking with AI feel more like a natural conversation. We first introduced it in [ChatGPT](https://openai.com/index/introducing-gpt-live/). With [GPT-Live-1.1](https://developers.openai.com/api/docs/models/gpt-live-1.1) in the API, you can bring that same voice experience to your own applications.
 
 Let’s look at the two key ideas behind GPT-Live.
 

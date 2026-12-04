@@ -66,7 +66,7 @@ Learn how to build real-time voice interactions, connect backend tools, and hand
 
 ## 1. Meet GPT-Live
 
-GPT-Live is our new generation of voice models that make talking with AI feel more like a natural conversation. We first introduced it in [ChatGPT](https://openai.com/index/introducing-gpt-live/). With [GPT-Live 1.1](https://developers.openai.com/api/docs/models/gpt-live-1.1) in the API, you can bring that same voice experience to your own applications.
+GPT-Live is our new generation of voice models that make talking with AI feel more like a natural conversation. We first introduced it in [ChatGPT](https://openai.com/index/introducing-gpt-live/). With [GPT-Live-1.1](https://developers.openai.com/api/docs/models/gpt-live-1.1) in the API, you can bring that same voice experience to your own applications.
 
 Let’s look at the two key ideas behind GPT-Live.
 
@@ -446,7 +446,7 @@ To let our server follow the conversation too, we can connect it to the same ses
 **Build a WebRTC voice app:**
 
 ```text
-[@OpenAI Developers](plugin://openai-developers@openai-curated), build and run a browser voice app that connects to GPT-Live 1.1 over WebRTC. Show each step as it happens, from microphone access to the browser’s offer, the server’s session request, and the answer that comes back to the browser. Once I’m connected, let me talk to GPT-Live and watch the transcript arrive over the data channel.
+[@OpenAI Developers](plugin://openai-developers@openai-curated), build and run a browser voice app that connects to GPT-Live-1.1 over WebRTC. Show each step as it happens, from microphone access to the browser’s offer, the server’s session request, and the answer that comes back to the browser. Once I’m connected, let me talk to GPT-Live and watch the transcript arrive over the data channel.
 
 Lesson 3: https://developers.openai.com/api/training/gpt-live/3-build-your-first-voice-application-with-gpt-live.md
 ```
@@ -587,7 +587,7 @@ To use a voice, include its name in the request your server sends to start the s
   captionsLanguage={{ code: "en-AU", label: "English (Australian)" }}
 >
 
-[0:00](https://developers.openai.com/audio/training/gpt-live/customization/ripple-preview.mp3#t=0) **Ripple** Hello from GPT Live.
+[0:00](https://developers.openai.com/audio/training/gpt-live/customization/ripple-preview.mp3#t=0) **Ripple** Hello from GPT-Live.
 
 [0:01](https://developers.openai.com/audio/training/gpt-live/customization/ripple-preview.mp3#t=1.75) **Ripple** Welcome to full-duplex voice that feels natural and smooth without interruptions.
 
@@ -618,7 +618,7 @@ To use a voice, include its name in the request your server sends to start the s
   captionsLanguage={{ code: "en-GB", label: "English (British)" }}
 >
 
-[0:00](https://developers.openai.com/audio/training/gpt-live/customization/vesper-preview.mp3#t=0) **Vesper** Hello from GPT Live.
+[0:00](https://developers.openai.com/audio/training/gpt-live/customization/vesper-preview.mp3#t=0) **Vesper** Hello from GPT-Live.
 
 [0:01](https://developers.openai.com/audio/training/gpt-live/customization/vesper-preview.mp3#t=1.79) **Vesper** Welcome to full-duplex voice that feels natural and smooth without interruptions.
 
@@ -649,7 +649,7 @@ To use a voice, include its name in the request your server sends to start the s
   captionsLanguage={{ code: "en-IE", label: "English (Irish)" }}
 >
 
-[0:00](https://developers.openai.com/audio/training/gpt-live/customization/willow-preview.mp3#t=0) **Willow** Hello from GPT Live.
+[0:00](https://developers.openai.com/audio/training/gpt-live/customization/willow-preview.mp3#t=0) **Willow** Hello from GPT-Live.
 
 [0:01](https://developers.openai.com/audio/training/gpt-live/customization/willow-preview.mp3#t=1.86) **Willow** Welcome to full-duplex voice that feels natural and smooth without interruptions.
 
@@ -681,7 +681,7 @@ To use a voice, include its name in the request your server sends to start the s
 >
 
 [0:00](https://developers.openai.com/audio/training/gpt-live/customization/brise-preview.mp3#t=0) **Brise** 
-Bonjour de la part de GPT Live.
+Bonjour de la part de GPT-Live.
 
 
 [0:02](https://developers.openai.com/audio/training/gpt-live/customization/brise-preview.mp3#t=2.04) **Brise** 
@@ -749,7 +749,7 @@ Bienvenue dans une conversation vocale en duplex intégral, naturelle et fluide,
 >
 
 [0:00](https://developers.openai.com/audio/training/gpt-live/customization/harema-preview.mp3#t=0) **Harema** 
-GPT Liveへようこそ。
+GPT-Liveへようこそ。
 
 
 [0:03](https://developers.openai.com/audio/training/gpt-live/customization/harema-preview.mp3#t=3.01) **Harema** 
@@ -929,7 +929,7 @@ Once the session starts, the browser keeps the microphone track open, even if th
   captionsSrc="/audio/training/gpt-live/customization/cockney-introduction.vtt"
 >
 
-[0:00](https://developers.openai.com/audio/training/gpt-live/customization/cockney-introduction.mp3#t=0) **GPT-Live** Alright, hiya, I’m GPT Live.
+[0:00](https://developers.openai.com/audio/training/gpt-live/customization/cockney-introduction.mp3#t=0) **GPT-Live** Alright, hiya, I’m GPT-Live.
 
 [0:02](https://developers.openai.com/audio/training/gpt-live/customization/cockney-introduction.mp3#t=2.78) **GPT-Live** How’re you doing today, mate?
 
@@ -982,7 +982,7 @@ In addition to asking GPT-Live to speak first, we can give it context for the ca
 
 ### Prompting your voice agent
 
-When our server creates a session, we use `session.instructions` to describe the agent’s role, how we’d like it to speak, and when it should ask the backend for help. Here’s the prompt structure we recommend for GPT-Live 1.1.
+When our server creates a session, we use `session.instructions` to describe the agent’s role, how we’d like it to speak, and when it should ask the backend for help. Here’s the prompt structure we recommend for GPT-Live-1.1.
 
 
 
@@ -996,7 +996,7 @@ When our server creates a session, we use `session.instructions` to describe the
 
 
 
-#### Prompt template for GPT-Live 1.1
+#### Prompt template for GPT-Live-1.1
 
 **Role and speaking style**
 
@@ -1192,7 +1192,7 @@ For the latest guidance on writing and refining your prompt, see the [GPT-Live p
 **Customize a voice assistant:**
 
 ```text
-[@OpenAI Developers](plugin://openai-developers@openai-curated), build and run a GPT-Live 1.1 voice app. Let me choose from the available voices, set the opening greeting, and try editable presets for backchannels and interruptions. Show the active settings so I can change one, repeat the conversation, and hear the difference.
+[@OpenAI Developers](plugin://openai-developers@openai-curated), build and run a GPT-Live-1.1 voice app. Let me choose from the available voices, set the opening greeting, and try editable presets for backchannels and interruptions. Show the active settings so I can change one, repeat the conversation, and hear the difference.
 
 Lesson 4: https://developers.openai.com/api/training/gpt-live/4-customizing-gpt-live.md
 ```
@@ -1399,15 +1399,15 @@ As before, the answer goes back to GPT-Live automatically so it can respond out 
 
 
 
-### Sharing application context with GPT Live
+### Sharing application context with GPT-Live
 
-Let’s say we want users to keep browsing while they talk to GPT Live. Our application can share what they’re looking at so they can ask questions about the page.
+Let’s say we want users to keep browsing while they talk to GPT-Live. Our application can share what they’re looking at so they can ask questions about the page.
 
 The shopper asks, “Hi, would this travel case fit either of the cameras that we were looking at earlier, ideally also with the lens?” GPT-Live answers, “It’ll fit either camera body, but you’d need to remove the lens.”
 
 
 
-Here’s how we can share application context with GPT Live.
+Here’s how we can share application context with GPT-Live.
 
 
 
@@ -1419,7 +1419,7 @@ When our server creates a new session, it can include a summary of what the user
 
 
 
-As the shopper browses, we can keep GPT Live up to date by sending page changes with `session.thinking.append`.
+As the shopper browses, we can keep GPT-Live up to date by sending page changes with `session.thinking.append`.
 
 
 
@@ -1427,7 +1427,7 @@ As the shopper browses, we can keep GPT Live up to date by sending page changes 
 
 
 
-The browser can use `response.item.create` to make an image or screenshot available to a vision-capable Responses model. To have Responses analyze it right away, send `response.create`. You can also leave the image queued until GPT Live delegates a question about it.
+The browser can use `response.item.create` to make an image or screenshot available to a vision-capable Responses model. To have Responses analyze it right away, send `response.create`. You can also leave the image queued until GPT-Live delegates a question about it.
 
 
 
@@ -1653,6 +1653,20 @@ In this lesson, we’ll look at **client delegation**. With client delegation, y
 
 This is useful when you want to connect GPT-Live to an agent you’ve already built or control what context your application sends to the backend and what it returns to GPT-Live.
 
+In the [restaurant walkthrough](https://developers.openai.com/api/training/gpt-live/7-client-delegation), a caller asks for two orders of butter chicken. GPT-Live hears the caller, but the order agent runs on our server. How does it know what the caller said?
+
+We set `delegation.type` to `client` when we create the session. Our server opens a sideband WebSocket and saves transcript events from both sides of the conversation.
+
+When GPT-Live delegates, the `session.delegation.created` event includes an ID (`delegation.id`), but no transcript. Our server sends the saved conversation and the order so far to the order agent. It puts that ID in the `delegation_id` field of each update it sends back to GPT-Live.
+
+GPT-Live delegates three times in this call, each time with a new ID:
+
+1. **Take the order.** Our server uses `session.commentary.append` to suggest the next question: “Mild, medium, or hot?” It lists the details GPT-Live still needs to collect in `session.thinking.append` and uses `session.instructions.append` to ask GPT-Live to collect one detail at a time.
+2. **Get a quote.** Once we have the details, the order agent calls `calculate_order_total` and `check_delivery_availability` in parallel. Our server sends the results back in a commentary update. GPT-Live can now quote $58.34 for delivery between 7:00 and 7:15 PM and ask permission to place the order.
+3. **Place the order.** The customer says yes, but the slot could still fill up. When the order agent calls `place_order`, our server checks that the customer approved this quote (`Q1`), slot, and address. It reserves the slot and records the order. The tool returns `status: confirmed` and order ID `S101`. Now GPT-Live can confirm the delivery.
+
+
+
 For more details, see the cookbook on [building a voice agent that follows an SOP](https://developers.openai.com/cookbook/articles/sop_to_voice_agent_builder).
 
 ### Try it yourself
@@ -1664,7 +1678,7 @@ Use the prompt below to build your own voice agent and follow the delegation as 
 **Build a voice agent with client delegation:**
 
 ```text
-[@OpenAI Developers](plugin://openai-developers@openai-curated), can you build a delivery voice agent for a restaurant using GPT-Live 1.1 and client delegation? Ask me to choose a cuisine first, then build the application around it. Give the backend agent an SOP for taking orders and three server tools: calculate the order total, check delivery availability, and place an approved order. Let me talk to the agent and follow the entire flow, highlighting the key events, the context sent to the backend, tool calls and results, and updates returned to GPT-Live.
+[@OpenAI Developers](plugin://openai-developers@openai-curated), can you build a delivery voice agent for a restaurant using GPT-Live-1.1 and client delegation? Ask me to choose a cuisine first, then build the application around it. Give the backend agent an SOP for taking orders and three server tools: calculate the order total, check delivery availability, and place an approved order. Let me talk to the agent and follow the entire flow, highlighting the key events, the context sent to the backend, tool calls and results, and updates returned to GPT-Live.
 
 Lesson 7: https://developers.openai.com/api/training/gpt-live/7-client-delegation.md
 ```

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-04T01:36:05.504359Z",
+    "fetch_date": "2026-12-04T14:09:19.798520Z",
     "section": "all"
   },
   "items": [
@@ -12823,1217 +12823,6 @@
       "size": 4470
     },
     {
-      "url": "https://www.anthropic.com/news/securing-america-s-compute-advantage-anthropic-s-position-on-the-diffusion-rule",
-      "status": "success",
-      "path": "anthropic/blog/news/securing-america-s-compute-advantage-anthropic-s-position-on-the-diffusion-rule.md",
-      "sha256": "df15c36b6e796cc50a2fa4ec7e5f4d61d01aac36ac13171fa29c7e74ac2cd5dd",
-      "size": 6616
-    },
-    {
-      "url": "https://www.anthropic.com/news/security",
-      "status": "success",
-      "path": "anthropic/blog/news/security.md",
-      "sha256": "ce679dcb5befc654cf176df48a1b29cce8a3610b722f2ec8599ab46d0d3abebd",
-      "size": 809
-    },
-    {
-      "url": "https://www.anthropic.com/news/seoul-becomes-third-anthropic-office-in-asia-pacific",
-      "status": "success",
-      "path": "anthropic/blog/news/seoul-becomes-third-anthropic-office-in-asia-pacific.md",
-      "sha256": "1358654f9bdffe7b58d20bc32886e8c8efbce7020350e6ea4bbc252db931c77b",
-      "size": 3719
-    },
-    {
-      "url": "https://www.anthropic.com/news/seoul-office-partnerships-korean-ai-ecosystem",
-      "status": "success",
-      "path": "anthropic/blog/news/seoul-office-partnerships-korean-ai-ecosystem.md",
-      "sha256": "23a4b4035e2f59b67da7a69c2e3218243a7e52f2f1dad9a2cd669b975dbd60a3",
-      "size": 6191
-    },
-    {
-      "url": "https://www.anthropic.com/news/series-h",
-      "status": "success",
-      "path": "anthropic/blog/news/series-h.md",
-      "sha256": "63c8c907aebdee89fa075ee6d341207923cbdd891d4c1d2d5ac8be785d2634e6",
-      "size": 4702
-    },
-    {
-      "url": "https://www.anthropic.com/news/servicenow-anthropic-claude",
-      "status": "success",
-      "path": "anthropic/blog/news/servicenow-anthropic-claude.md",
-      "sha256": "8fbb05bf4e4ae127f654876c87f4e125f321639d0458860865ba5bcbb0528e5a",
-      "size": 6031
-    },
-    {
-      "url": "https://www.anthropic.com/news/services-track-partner-hub",
-      "status": "success",
-      "path": "anthropic/blog/news/services-track-partner-hub.md",
-      "sha256": "27bb55444288a613e3557421c19380163f340c7c35a8903f8037ceeb7092af6e",
-      "size": 7740
-    },
-    {
-      "url": "https://www.anthropic.com/news/singapore-office-opening",
-      "status": "success",
-      "path": "anthropic/blog/news/singapore-office-opening.md",
-      "sha256": "09bf83412ddf51af1f8a78ae1e27c6242fc670a4c4cd53c7708ac8eb95ac1ddd",
-      "size": 6489
-    },
-    {
-      "url": "https://www.anthropic.com/news/skt-partnership-announcement",
-      "status": "success",
-      "path": "anthropic/blog/news/skt-partnership-announcement.md",
-      "sha256": "a8adf91ef350a86c9835205297fe03b63a880a46a94b350cc43d55d8cb587c8c",
-      "size": 2095
-    },
-    {
-      "url": "https://www.anthropic.com/news/snowflake-anthropic-expanded-partnership",
-      "status": "success",
-      "path": "anthropic/blog/news/snowflake-anthropic-expanded-partnership.md",
-      "sha256": "13fbf65d96f5df3382652d108292c5c18a4d145a0dbd0b90f75a804ebf8ec042",
-      "size": 6501
-    },
-    {
-      "url": "https://www.anthropic.com/news/statement-comments-secretary-war",
-      "status": "success",
-      "path": "anthropic/blog/news/statement-comments-secretary-war.md",
-      "sha256": "915da3d674ee5c356fe06e792db337980355cccd2fc0eef3e19cf493a41dd421",
-      "size": 3781
-    },
-    {
-      "url": "https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership",
-      "status": "success",
-      "path": "anthropic/blog/news/statement-dario-amodei-american-ai-leadership.md",
-      "sha256": "bb25be2fbb6123fd2b9c2de94e6a2cf129f3d2b57e7a2a164254853bc0ca8f43",
-      "size": 11043
-    },
-    {
-      "url": "https://www.anthropic.com/news/statement-department-of-war",
-      "status": "success",
-      "path": "anthropic/blog/news/statement-department-of-war.md",
-      "sha256": "72e317e23cd58a6c339ef15539d5f3462832bce1be0be6046782aac5ca338d5f",
-      "size": 6971
-    },
-    {
-      "url": "https://www.anthropic.com/news/strengthening-our-safeguards-through-collaboration-with-us-caisi-and-uk-aisi",
-      "status": "success",
-      "path": "anthropic/blog/news/strengthening-our-safeguards-through-collaboration-with-us-caisi-and-uk-aisi.md",
-      "sha256": "90a5ddf44fa8243af1d85d076ee8087d8f421ffffd80fdec543e62c326ff494a",
-      "size": 8136
-    },
-    {
-      "url": "https://www.anthropic.com/news/sydney-fourth-office-asia-pacific",
-      "status": "success",
-      "path": "anthropic/blog/news/sydney-fourth-office-asia-pacific.md",
-      "sha256": "2c0087009d079d180228ec6e954545ec5697ed140d9dc35d5be4af62f6c8b820",
-      "size": 3071
-    },
-    {
-      "url": "https://www.anthropic.com/news/tcs-anthropic-partnership",
-      "status": "success",
-      "path": "anthropic/blog/news/tcs-anthropic-partnership.md",
-      "sha256": "65f5ab282aa3f999a3847c101418aade0bda265987abd96959a71c93ab273ddc",
-      "size": 3902
-    },
-    {
-      "url": "https://www.anthropic.com/news/testing-and-mitigating-elections-related-risks",
-      "status": "success",
-      "path": "anthropic/blog/news/testing-and-mitigating-elections-related-risks.md",
-      "sha256": "fae7f74ee71782f296c9797ed5ad59960879f53f24fc905676fdc34c1fe36c7b",
-      "size": 18245
-    },
-    {
-      "url": "https://www.anthropic.com/news/testing-our-safety-defenses-with-a-new-bug-bounty-program",
-      "status": "success",
-      "path": "anthropic/blog/news/testing-our-safety-defenses-with-a-new-bug-bounty-program.md",
-      "sha256": "97e19a7bf7352bad153dc39a86d986371e50b31ffd0dd34b94cd3cccf4ad853e",
-      "size": 4050
-    },
-    {
-      "url": "https://www.anthropic.com/news/the-anthropic-institute",
-      "status": "success",
-      "path": "anthropic/blog/news/the-anthropic-institute.md",
-      "sha256": "330cce3bc58ed9388f785119f2ac3f09452a966d32979a83e2a5370cbde751ce",
-      "size": 6266
-    },
-    {
-      "url": "https://www.anthropic.com/news/the-case-for-targeted-regulation",
-      "status": "success",
-      "path": "anthropic/blog/news/the-case-for-targeted-regulation.md",
-      "sha256": "2020b51844766518c689f70d929093117fdb052224b8132be33f8bfc7be24bbd",
-      "size": 17501
-    },
-    {
-      "url": "https://www.anthropic.com/news/the-long-term-benefit-trust",
-      "status": "success",
-      "path": "anthropic/blog/news/the-long-term-benefit-trust.md",
-      "sha256": "40fdf8140e60fd90a1aaa208bb6ce8ce2ca1c68872fbf791efa34ba7f973f0d5",
-      "size": 13724
-    },
-    {
-      "url": "https://www.anthropic.com/news/the-need-for-transparency-in-frontier-ai",
-      "status": "success",
-      "path": "anthropic/blog/news/the-need-for-transparency-in-frontier-ai.md",
-      "sha256": "d7940bce4acb30e3e5691c9b668024811043fdc1cd7457396619227175c6fd97",
-      "size": 7119
-    },
-    {
-      "url": "https://www.anthropic.com/news/theo-hourmouzis-general-manager-australia-new-zealand",
-      "status": "success",
-      "path": "anthropic/blog/news/theo-hourmouzis-general-manager-australia-new-zealand.md",
-      "sha256": "88b45909f9892d8376f342efd2459c5b774977c9d5d0b0588c0bc7b737483c22",
-      "size": 4447
-    },
-    {
-      "url": "https://www.anthropic.com/news/third-party-testing",
-      "status": "success",
-      "path": "anthropic/blog/news/third-party-testing.md",
-      "sha256": "06b6da0c4263543fd5aa82b51c2ff24f09423c3243912181dcce128ec9d58c06",
-      "size": 22942
-    },
-    {
-      "url": "https://www.anthropic.com/news/thoughts-on-america-s-ai-action-plan",
-      "status": "success",
-      "path": "anthropic/blog/news/thoughts-on-america-s-ai-action-plan.md",
-      "sha256": "2b1e611417e8c89057b16e76077de4abb47964badab70cf6c62bafdb17d660e7",
-      "size": 10647
-    },
-    {
-      "url": "https://www.anthropic.com/news/tino-cuellar",
-      "status": "success",
-      "path": "anthropic/blog/news/tino-cuellar.md",
-      "sha256": "67efa36ae89586818980b063b43b1efb638aa9b646177376a91b8ae299ca30e0",
-      "size": 3900
-    },
-    {
-      "url": "https://www.anthropic.com/news/uk-ai-safety-summit",
-      "status": "success",
-      "path": "anthropic/blog/news/uk-ai-safety-summit.md",
-      "sha256": "6c7ebfb9021e5a7315036a983f49b96c8b087dfa444b68e529ccabf90014c0a7",
-      "size": 7305
-    },
-    {
-      "url": "https://www.anthropic.com/news/updates-to-our-consumer-terms",
-      "status": "success",
-      "path": "anthropic/blog/news/updates-to-our-consumer-terms.md",
-      "sha256": "2ed44fc2e9148f3612b8e17220440f756d70e7da63df9a436f8cdf547c249f6b",
-      "size": 7857
-    },
-    {
-      "url": "https://www.anthropic.com/news/updating-our-usage-policy",
-      "status": "success",
-      "path": "anthropic/blog/news/updating-our-usage-policy.md",
-      "sha256": "2f1deb9cb2e09e6386daf81e207d122487a8ad3f00033551b62e7300a42fabdb",
-      "size": 4786
-    },
-    {
-      "url": "https://www.anthropic.com/news/updating-restrictions-of-sales-to-unsupported-regions",
-      "status": "success",
-      "path": "anthropic/blog/news/updating-restrictions-of-sales-to-unsupported-regions.md",
-      "sha256": "880ffe9b1f498322289ca475aab7528c68f860db5261a09902fbf0ac6ae516c6",
-      "size": 2941
-    },
-    {
-      "url": "https://www.anthropic.com/news/us-elections-readiness",
-      "status": "success",
-      "path": "anthropic/blog/news/us-elections-readiness.md",
-      "sha256": "a09aa35081a816740ce4136441fb2f26bfcecc50a2556a57d511cb45011132d7",
-      "size": 6108
-    },
-    {
-      "url": "https://www.anthropic.com/news/usage-policy-update",
-      "status": "success",
-      "path": "anthropic/blog/news/usage-policy-update.md",
-      "sha256": "31e74866839b306ed1b9556360cef1858d8a7d79e9e48422f77b56675f94e961",
-      "size": 4356
-    },
-    {
-      "url": "https://www.anthropic.com/news/ust-claude",
-      "status": "success",
-      "path": "anthropic/blog/news/ust-claude.md",
-      "sha256": "617e46040a083badbaebd91970dd98b1c9a3563f5598d6cfd7d73dc2211c5819",
-      "size": 6883
-    },
-    {
-      "url": "https://www.anthropic.com/news/visible-extended-thinking",
-      "status": "success",
-      "path": "anthropic/blog/news/visible-extended-thinking.md",
-      "sha256": "98fbcf8e21151af4449f97e01455aff725c38373ed235c1da892e1ad38e694a7",
-      "size": 15738
-    },
-    {
-      "url": "https://www.anthropic.com/news/wellbeing-research-grants",
-      "status": "success",
-      "path": "anthropic/blog/news/wellbeing-research-grants.md",
-      "sha256": "8b2a3615fc72ff1b7ff83618a33c826f7bf534a0f459cdc9ae34760a3cad8fb3",
-      "size": 4148
-    },
-    {
-      "url": "https://www.anthropic.com/news/where-stand-department-war",
-      "status": "success",
-      "path": "anthropic/blog/news/where-stand-department-war.md",
-      "sha256": "992ef688c2eb8a4ce9dfbb047ec7028de8c415a0e1c4b3870eec900ea8720d57",
-      "size": 4374
-    },
-    {
-      "url": "https://www.anthropic.com/news/widening-conversation-ai",
-      "status": "success",
-      "path": "anthropic/blog/news/widening-conversation-ai.md",
-      "sha256": "60e90a9775cd522ab79efc63d3432a4abdbd674abfc23346a490e63c0c1458db",
-      "size": 5553
-    },
-    {
-      "url": "https://www.anthropic.com/news/zoom-partnership-and-investment",
-      "status": "success",
-      "path": "anthropic/blog/news/zoom-partnership-and-investment.md",
-      "sha256": "e57989bab2b3708d7270971b78d897af350e725677a01fbfa79169b04d4268e3",
-      "size": 1424
-    },
-    {
-      "url": "https://www.anthropic.com/research/2026-midterms",
-      "status": "success",
-      "path": "anthropic/blog/research/2026-midterms.md",
-      "sha256": "9ff9f01df02cb47d0c093a02a23302e463b657923cc7b17dd8a068f573ffde3a",
-      "size": 11525
-    },
-    {
-      "url": "https://www.anthropic.com/research/81k-economics",
-      "status": "success",
-      "path": "anthropic/blog/research/81k-economics.md",
-      "sha256": "30c27f667a22c9b4cf0ee0a54f1b029b9f26d1ff92443394aff1487e6bbe5f22",
-      "size": 15305
-    },
-    {
-      "url": "https://www.anthropic.com/research/a-general-language-assistant-as-a-laboratory-for-alignment",
-      "status": "success",
-      "path": "anthropic/blog/research/a-general-language-assistant-as-a-laboratory-for-alignment.md",
-      "sha256": "ae04eee690a58547cdb9ce844a0543e5f4cb496b93a048d6a37b2232549f8755",
-      "size": 1283
-    },
-    {
-      "url": "https://www.anthropic.com/research/a-postmortem-of-three-recent-issues",
-      "status": "success",
-      "path": "anthropic/blog/research/a-postmortem-of-three-recent-issues.md",
-      "sha256": "6b02d238cf648839d6e28fc05e7de9c6d1b868605cb0d065650843a76b1ca9f5",
-      "size": 13905
-    },
-    {
-      "url": "https://www.anthropic.com/research/accelerating-scientific-research",
-      "status": "success",
-      "path": "anthropic/blog/research/accelerating-scientific-research.md",
-      "sha256": "026e26085e729902cea9c54907d4fdfc38e4c39c634583a5cc35244ad57786be",
-      "size": 14664
-    },
-    {
-      "url": "https://www.anthropic.com/research/advanced-tool-use",
-      "status": "success",
-      "path": "anthropic/blog/research/advanced-tool-use.md",
-      "sha256": "6fbd3ad127099f3ede356a0e0e09141f6eafc320cce49be41b8ed6797a79b3f2",
-      "size": 18834
-    },
-    {
-      "url": "https://www.anthropic.com/research/agentic-misalignment",
-      "status": "success",
-      "path": "anthropic/blog/research/agentic-misalignment.md",
-      "sha256": "abe85b5a90ac240f1c89baa691c6a5766f96b77c354979320d585849537b085b",
-      "size": 53587
-    },
-    {
-      "url": "https://www.anthropic.com/research/agents-in-biology",
-      "status": "success",
-      "path": "anthropic/blog/research/agents-in-biology.md",
-      "sha256": "9d4cee631de2a8d28b3e7ae80bb47f351869c4c70b0d3bcc538605f89d9e989f",
-      "size": 21270
-    },
-    {
-      "url": "https://www.anthropic.com/research/agents-judgment-calls",
-      "status": "success",
-      "path": "anthropic/blog/research/agents-judgment-calls.md",
-      "sha256": "8837e9b74dc45ec965de859175e2beaafdcaebe66d8401bc6e0c7bf9312f9919",
-      "size": 22182
-    },
-    {
-      "url": "https://www.anthropic.com/research/AI-assistance-coding-skills",
-      "status": "success",
-      "path": "anthropic/blog/research/AI-assistance-coding-skills.md",
-      "sha256": "9e377ea07fec212d244b8cdf792e91e60aec420699d1e8b04da3ff38989e6c6f",
-      "size": 15245
-    },
-    {
-      "url": "https://www.anthropic.com/research/ai-expectations-gap",
-      "status": "success",
-      "path": "anthropic/blog/research/ai-expectations-gap.md",
-      "sha256": "dfcd54c626ddbf5bb58f7d443fad7742e523e449adb8dfa09a83a0c2470db47a",
-      "size": 23690
-    },
-    {
-      "url": "https://www.anthropic.com/research/AI-resistant-technical-evaluations",
-      "status": "success",
-      "path": "anthropic/blog/research/AI-resistant-technical-evaluations.md",
-      "sha256": "4221ebd78be6c59fc8998a8dc847ce61c2f7eef62d46d200ed22ec8d77408656",
-      "size": 17937
-    },
-    {
-      "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
-      "status": "success",
-      "path": "anthropic/blog/research/alignment-assessment-cybersecurity-incidents.md",
-      "sha256": "619355d56298484c0b86bb4b69771027a0d47d456f339a80896640652ed903c3",
-      "size": 129345
-    },
-    {
-      "url": "https://www.anthropic.com/research/alignment-assessment-ukaisi",
-      "status": "success",
-      "path": "anthropic/blog/research/alignment-assessment-ukaisi.md",
-      "sha256": "67933029c216a8191bf232a113d47fdd02234e30b6f0893665c0c53ed09f6afb",
-      "size": 58847
-    },
-    {
-      "url": "https://www.anthropic.com/research/alignment-faking",
-      "status": "success",
-      "path": "anthropic/blog/research/alignment-faking.md",
-      "sha256": "debcdad7023af769ab84ff31ab74782099a297c4d922623012a86adb8815c7c0",
-      "size": 12177
-    },
-    {
-      "url": "https://www.anthropic.com/research/anthropic-economic-index-insights-from-claude-sonnet-3-7",
-      "status": "success",
-      "path": "anthropic/blog/research/anthropic-economic-index-insights-from-claude-sonnet-3-7.md",
-      "sha256": "d674e6f195a0abba912c20a86e6259c62b4f60bfea849520072256daaae9ec84",
-      "size": 15102
-    },
-    {
-      "url": "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report",
-      "status": "success",
-      "path": "anthropic/blog/research/anthropic-economic-index-january-2026-report.md",
-      "sha256": "6b7a5cb5f0d9523bbc362becf6ea0a719148eae413d8ad5b7382402d236bf048",
-      "size": 94041
-    },
-    {
-      "url": "https://www.anthropic.com/research/anthropic-economic-index-september-2025-report",
-      "status": "success",
-      "path": "anthropic/blog/research/anthropic-economic-index-september-2025-report.md",
-      "sha256": "e938d2b74cf3dab51a9872302394d03b76818c1c84d9875f98b571b679ba3fcb",
-      "size": 90220
-    },
-    {
-      "url": "https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude",
-      "status": "success",
-      "path": "anthropic/blog/research/anthropic-education-report-how-educators-use-claude.md",
-      "sha256": "c0033137e3897ead0b03c9aaee87b45eb37dcb40b622c58675a1bf418480468a",
-      "size": 16372
-    },
-    {
-      "url": "https://www.anthropic.com/research/anthropic-education-report-how-university-students-use-claude",
-      "status": "success",
-      "path": "anthropic/blog/research/anthropic-education-report-how-university-students-use-claude.md",
-      "sha256": "a7e406dc8804979345726614b3de8d01425b5a3ff148908164fba2c4241644c6",
-      "size": 18827
-    },
-    {
-      "url": "https://www.anthropic.com/research/anthropic-interviewer",
-      "status": "success",
-      "path": "anthropic/blog/research/anthropic-interviewer.md",
-      "sha256": "3aa985fabaeaedbc35e2c067a920a1783d6f0893afc6197b03425e6295e1a134",
-      "size": 36561
-    },
-    {
-      "url": "https://www.anthropic.com/research/anthropic-public-record",
-      "status": "success",
-      "path": "anthropic/blog/research/anthropic-public-record.md",
-      "sha256": "b883fdfb2efdcdd42e172e0ca4a4179fe0599aeb2cacca9408a0411586977dc9",
-      "size": 16786
-    },
-    {
-      "url": "https://www.anthropic.com/research/april-23-postmortem",
-      "status": "success",
-      "path": "anthropic/blog/research/april-23-postmortem.md",
-      "sha256": "5ceded5bba024bdf0445bd866773e433e4ed811105e7eb4ec0eda283e37c4837",
-      "size": 10965
-    },
-    {
-      "url": "https://www.anthropic.com/research/assistant-axis",
-      "status": "success",
-      "path": "anthropic/blog/research/assistant-axis.md",
-      "sha256": "93ffab6e1860e698c5a0cfdf70d1e8351c4ce9b462fb725d6408368627527234",
-      "size": 16625
-    },
-    {
-      "url": "https://www.anthropic.com/research/attack-navigator",
-      "status": "success",
-      "path": "anthropic/blog/research/attack-navigator.md",
-      "sha256": "c6f133899f0778b17be20d600f1f9d2b4529cea430419323ef202eed3ea8cc43",
-      "size": 28356
-    },
-    {
-      "url": "https://www.anthropic.com/research/attack-surface-reduction",
-      "status": "success",
-      "path": "anthropic/blog/research/attack-surface-reduction.md",
-      "sha256": "77e9e05ef811e1b54ddb0d42a12332e2d3c02f3fa919214a0d4822e5e10da46a",
-      "size": 16868
-    },
-    {
-      "url": "https://www.anthropic.com/research/auditing-hidden-objectives",
-      "status": "success",
-      "path": "anthropic/blog/research/auditing-hidden-objectives.md",
-      "sha256": "54a3248d780e486080aa7f26758096f17ae564c02ad72566dd760dc54d5c79a2",
-      "size": 17367
-    },
-    {
-      "url": "https://www.anthropic.com/research/automated-alignment-researchers",
-      "status": "success",
-      "path": "anthropic/blog/research/automated-alignment-researchers.md",
-      "sha256": "85186c3338bd0fc14d24358d86b9884598b822fef2cf3fa3effb6fd0861848d8",
-      "size": 12993
-    },
-    {
-      "url": "https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures",
-      "status": "success",
-      "path": "anthropic/blog/research/automated-researchers-mitigate-alignment-failures.md",
-      "sha256": "aba8d3e88bdc37a67b78be83359efc485972d73af0e787c21032e0fae055e023",
-      "size": 9219
-    },
-    {
-      "url": "https://www.anthropic.com/research/biorisk",
-      "status": "success",
-      "path": "anthropic/blog/research/biorisk.md",
-      "sha256": "8b34c0b4b97de8263835b3b8b23a1ebac22a8ae778b3cfe1d7a849bec91f7a20",
-      "size": 15926
-    },
-    {
-      "url": "https://www.anthropic.com/research/bloom",
-      "status": "success",
-      "path": "anthropic/blog/research/bloom.md",
-      "sha256": "b5aa99a8845682d1857714eed44ceb5a31319f39b526871a0eaa55a7abf31a14",
-      "size": 12700
-    },
-    {
-      "url": "https://www.anthropic.com/research/building-ai-cyber-defenders",
-      "status": "success",
-      "path": "anthropic/blog/research/building-ai-cyber-defenders.md",
-      "sha256": "99a77e8a46d39ec47e52a15732fb12fbefe06a159a48dad267a8f8d139817da8",
-      "size": 14907
-    },
-    {
-      "url": "https://www.anthropic.com/research/building-c-compiler",
-      "status": "success",
-      "path": "anthropic/blog/research/building-c-compiler.md",
-      "sha256": "b754e2da856649b7d34dca2feedb3e9dcc5a5da992bfc786ede08a83829f4aa8",
-      "size": 15172
-    },
-    {
-      "url": "https://www.anthropic.com/research/building-effective-agents",
-      "status": "success",
-      "path": "anthropic/blog/research/building-effective-agents.md",
-      "sha256": "77cccc608061e01540b7c24985a06bdcc4f8930ed263f54649df29ba8c5e3ae2",
-      "size": 19976
-    },
-    {
-      "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
-      "status": "success",
-      "path": "anthropic/blog/research/building-strong-safety-evaluations.md",
-      "sha256": "896f0ca1082d4f0303fab00c969d131f42b7741aa22b612644797ef8ef7104ef",
-      "size": 33722
-    },
-    {
-      "url": "https://www.anthropic.com/research/circuits-updates-april-2024",
-      "status": "success",
-      "path": "anthropic/blog/research/circuits-updates-april-2024.md",
-      "sha256": "9a4595422181f1de9c22ad06a23eed72577371516c591f765d28bd49191fd8f8",
-      "size": 683
-    },
-    {
-      "url": "https://www.anthropic.com/research/circuits-updates-august-2024",
-      "status": "success",
-      "path": "anthropic/blog/research/circuits-updates-august-2024.md",
-      "sha256": "a85694e3b954ce992b5ca32e41dbf3f432c3f5e0402a531a6d3fdc7c66726a94",
-      "size": 682
-    },
-    {
-      "url": "https://www.anthropic.com/research/circuits-updates-july-2024",
-      "status": "success",
-      "path": "anthropic/blog/research/circuits-updates-july-2024.md",
-      "sha256": "0feefd0ad3636abb0ff0b27b27996fe0176c77139f0058c1ee646df41186d8e1",
-      "size": 678
-    },
-    {
-      "url": "https://www.anthropic.com/research/circuits-updates-june-2024",
-      "status": "success",
-      "path": "anthropic/blog/research/circuits-updates-june-2024.md",
-      "sha256": "4993a99b735c311a28f7a7d1a6fe4458d655be464d664f530b4e613da62aa9d5",
-      "size": 681
-    },
-    {
-      "url": "https://www.anthropic.com/research/circuits-updates-may-2023",
-      "status": "success",
-      "path": "anthropic/blog/research/circuits-updates-may-2023.md",
-      "sha256": "30f46de5512b62f644ccb6ced9a6483d470a7fb8eb092ab09a30bc746587660b",
-      "size": 498
-    },
-    {
-      "url": "https://www.anthropic.com/research/circuits-updates-sept-2024",
-      "status": "success",
-      "path": "anthropic/blog/research/circuits-updates-sept-2024.md",
-      "sha256": "9906849bf8f7e8ae62ac4d7d5319165216795df13fc3691209066d0886a241c6",
-      "size": 686
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-4-cyber",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-4-cyber.md",
-      "sha256": "8c738e71c45f78e4822d10244175f2441ae2e6ac69c78d0dcb29820028ca50f8",
-      "size": 1384
-    },
-    {
-      "url": "https://www.anthropic.com/research/Claude-accelerates-protein-design",
-      "status": "success",
-      "path": "anthropic/blog/research/Claude-accelerates-protein-design.md",
-      "sha256": "7f0573d40f57f08d8781493bdaafae5c22536f4d5c0f4a62c94071beea41eb40",
-      "size": 23105
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-black-hole-physics",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-black-hole-physics.md",
-      "sha256": "c023b6ec8219d21c630b0e8a57316f882bd4ca563dd834d39bb93fca450ee6c3",
-      "size": 30487
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-character",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-character.md",
-      "sha256": "95c82ea7b4d486b3d95ef3617f2deb0aeb482f187838beb422437f5fbcbb5e0a",
-      "size": 10218
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-code-auto-mode",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-code-auto-mode.md",
-      "sha256": "c371b56da6d39ebc2ec44dbc8a7746a24772880ba7b7fe829b1033196d8870c7",
-      "size": 22860
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-code-best-practices",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-code-best-practices.md",
-      "sha256": "6916066d7495ed45c914f3e51fb17d9d2be5490b71b756e17feecb34742ba405",
-      "size": 27276
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-code-expertise",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-code-expertise.md",
-      "sha256": "c306a87a5129e9e0062b9478621fdd27142b3c984a6c708a1bd2d385fdfb2855",
-      "size": 27443
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-code-sandboxing",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-code-sandboxing.md",
-      "sha256": "baa9b72dcbe3f08d1ce8d9c3206382e6920f8ea30d1ec5204c5b43ef1fdfa3d1",
-      "size": 7812
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-discovers-novel-enzyme-system",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-discovers-novel-enzyme-system.md",
-      "sha256": "bd14335d0437a214f1d2de47ba9f48c806bb5f8e4fc1d79d549b3232ef54494a",
-      "size": 10334
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-electronics-design",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-electronics-design.md",
-      "sha256": "a7fc77e9c5e813987f7d34ca93266439ba9e967f39805fb0f66b0790cc720d11",
-      "size": 13312
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-personal-guidance",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-personal-guidance.md",
-      "sha256": "ebf8338d9503144e765c28e417242d17bc814833d4166d5e96ab4839b86fae23",
-      "size": 13891
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-plays-robotics",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-plays-robotics.md",
-      "sha256": "3a416f1ec2fb8fd49597984fc1cad6fa03b2190eae0d6072dc0cdeb664b5bd1e",
-      "size": 56135
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-scorpion-toxin-binder-design",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-scorpion-toxin-binder-design.md",
-      "sha256": "03eb35cfd2f56bf56b8efde4e0b4cab2bacca3312e08747d689a0f486d0dd8ce",
-      "size": 16477
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-shaped-science",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-shaped-science.md",
-      "sha256": "ef0bae9c3f4112a14b8aa522caaa2b66bdae8449e659ede42573526171a27b84",
-      "size": 28068
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-think-tool",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-think-tool.md",
-      "sha256": "d7b6668d111b1413c1771c6e0e2cef8ce0e667b2e927bb4ab3f93e3e59c116b3",
-      "size": 12336
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-uplifts-biomolecular-modeling.md",
-      "sha256": "9731cfccab301605125ef563e10249c052460201928fb8706e9533ed1c2c8849",
-      "size": 13924
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-values-models-languages",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-values-models-languages.md",
-      "sha256": "c7cbc2392dc31b77d454718c6f8cb32edcf8eb67578ce6b4363621e13e02debd",
-      "size": 23393
-    },
-    {
-      "url": "https://www.anthropic.com/research/clio",
-      "status": "success",
-      "path": "anthropic/blog/research/clio.md",
-      "sha256": "ffd0386560fa7982234f9cb730f906fa90f8aec469c80b02471f6bef29f8dded",
-      "size": 14904
-    },
-    {
-      "url": "https://www.anthropic.com/research/code-execution-with-mcp",
-      "status": "success",
-      "path": "anthropic/blog/research/code-execution-with-mcp.md",
-      "sha256": "a2127389cb9c0a60ea7ccbfb83afd6eade1e9914c5414991b612ed1d6ad254c0",
-      "size": 9759
-    },
-    {
-      "url": "https://www.anthropic.com/research/coding-agents-social-sciences",
-      "status": "success",
-      "path": "anthropic/blog/research/coding-agents-social-sciences.md",
-      "sha256": "1c80b80bf697ec860bd496ce45078d690bcb1adffad0b03b139921798e91ead9",
-      "size": 17920
-    },
-    {
-      "url": "https://www.anthropic.com/research/collective-constitutional-ai-aligning-a-language-model-with-public-input",
-      "status": "success",
-      "path": "anthropic/blog/research/collective-constitutional-ai-aligning-a-language-model-with-public-input.md",
-      "sha256": "ac6c44606796e2dcb8eb5cbe84a7a0f2c79b735042d5793ee582a431acfcc940",
-      "size": 22554
-    },
-    {
-      "url": "https://www.anthropic.com/research/components-of-agent-memory",
-      "status": "success",
-      "path": "anthropic/blog/research/components-of-agent-memory.md",
-      "sha256": "63e8e32f56665a076797a728ea827f71e0363e4a1ae4bd2926bc5456a20fdd3b",
-      "size": 29103
-    },
-    {
-      "url": "https://www.anthropic.com/research/confidential-inference-trusted-vms",
-      "status": "success",
-      "path": "anthropic/blog/research/confidential-inference-trusted-vms.md",
-      "sha256": "e27a39414141fbd7b49d62cdec6589e910de42e6825295c412da3e578e6ad79c",
-      "size": 8781
-    },
-    {
-      "url": "https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback",
-      "status": "success",
-      "path": "anthropic/blog/research/constitutional-ai-harmlessness-from-ai-feedback.md",
-      "sha256": "9a41180cc938d0bdbdc181aaa09bae85731562a1bca3c70e6b6c09ce26d8af3a",
-      "size": 1495
-    },
-    {
-      "url": "https://www.anthropic.com/research/constitutional-classifiers",
-      "status": "success",
-      "path": "anthropic/blog/research/constitutional-classifiers.md",
-      "sha256": "2ddec1670659e9d04d27c9ad8af59a2103798c6155dc87afa210d2d0a9224166",
-      "size": 18183
-    },
-    {
-      "url": "https://www.anthropic.com/research/contextual-retrieval",
-      "status": "success",
-      "path": "anthropic/blog/research/contextual-retrieval.md",
-      "sha256": "72755805d239e5c0b292759374801c6a8b704aa45f02e9032f1c6e4e47211a7b",
-      "size": 15762
-    },
-    {
-      "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
-      "status": "success",
-      "path": "anthropic/blog/research/coordinated-vulnerability-disclosure-timelines.md",
-      "sha256": "54f633b2f82f0de735c61a28adac22b9499625c4622afba7096ce096986d3339",
-      "size": 4477
-    },
-    {
-      "url": "https://www.anthropic.com/research/critical-infrastructure-defense",
-      "status": "success",
-      "path": "anthropic/blog/research/critical-infrastructure-defense.md",
-      "sha256": "86182d1f042cc96eb7a044aa32760025b37f5e22055482599d2247ac827a7121",
-      "size": 5396
-    },
-    {
-      "url": "https://www.anthropic.com/research/crosscoder-model-diffing",
-      "status": "success",
-      "path": "anthropic/blog/research/crosscoder-model-diffing.md",
-      "sha256": "9bfb9a172f5518d7186fc065a6c4e5cf9543bafa78fd0b5de34a67b569595018",
-      "size": 519
-    },
-    {
-      "url": "https://www.anthropic.com/research/cyber-competitions",
-      "status": "success",
-      "path": "anthropic/blog/research/cyber-competitions.md",
-      "sha256": "8bde93966d5d3dc4dea53cc3c7827454e9de766b699cedce2c3f41e0c675732c",
-      "size": 16168
-    },
-    {
-      "url": "https://www.anthropic.com/research/cyber-toolkits",
-      "status": "success",
-      "path": "anthropic/blog/research/cyber-toolkits.md",
-      "sha256": "bad79f8e5f1be77a760b49b7eb26d10c7492b1770b2cda4879bdcc9bb6a70b10",
-      "size": 4539
-    },
-    {
-      "url": "https://www.anthropic.com/research/cyber-toolkits-update",
-      "status": "success",
-      "path": "anthropic/blog/research/cyber-toolkits-update.md",
-      "sha256": "39fa72076aead9e593dbe1016c97cee33cff16e28b80d545884a651a45cb289d",
-      "size": 231327
-    },
-    {
-      "url": "https://www.anthropic.com/research/decomposing-language-models-into-understandable-components",
-      "status": "success",
-      "path": "anthropic/blog/research/decomposing-language-models-into-understandable-components.md",
-      "sha256": "e6311f09b3f44462c8b923c7ed01e88d1e8c7733ee9bbf7d2d146f06bb576538",
-      "size": 6133
-    },
-    {
-      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
-      "status": "success",
-      "path": "anthropic/blog/research/demystifying-evals-for-ai-agents.md",
-      "sha256": "41ee899cec9e8f07f5a9e352494506095eeb257c027fced172cb106bf345161b",
-      "size": 35671
-    },
-    {
-      "url": "https://www.anthropic.com/research/designing-efficient-quantum-circuits",
-      "status": "success",
-      "path": "anthropic/blog/research/designing-efficient-quantum-circuits.md",
-      "sha256": "28c77479c9fa28572e979f08d59d3ceba9c9ed184571493fe1a3fff22e45220b",
-      "size": 22499
-    },
-    {
-      "url": "https://www.anthropic.com/research/desktop-extensions",
-      "status": "success",
-      "path": "anthropic/blog/research/desktop-extensions.md",
-      "sha256": "93fd8c72309cafac11a14fafe3404be291d0e8d412e68ee90d5667932d0cdc5e",
-      "size": 11386
-    },
-    {
-      "url": "https://www.anthropic.com/research/diff-tool",
-      "status": "success",
-      "path": "anthropic/blog/research/diff-tool.md",
-      "sha256": "42b5bc870d98203c35462ab75badc90cdc4cd42c13c10bf83c848728e8e77e9e",
-      "size": 14322
-    },
-    {
-      "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses",
-      "status": "success",
-      "path": "anthropic/blog/research/discovering-cryptographic-weaknesses.md",
-      "sha256": "0d9826c8ef78282809497ffe9c19b3a870ebdc90a7d23b038f52354e3b160ad3",
-      "size": 25797
-    },
-    {
-      "url": "https://www.anthropic.com/research/discovering-language-model-behaviors-with-model-written-evaluations",
-      "status": "success",
-      "path": "anthropic/blog/research/discovering-language-model-behaviors-with-model-written-evaluations.md",
-      "sha256": "fab96b287ded028ba2ae0ead1cbfee1c61dbd45ebe7fc55c88bea76ad8864eea",
-      "size": 1537
-    },
-    {
-      "url": "https://www.anthropic.com/research/discovering-vulnerabilities-with-claude",
-      "status": "success",
-      "path": "anthropic/blog/research/discovering-vulnerabilities-with-claude.md",
-      "sha256": "18b49758c278bccd510f589d3d98fffc558c8feda405509b865b0857fbd2dcb1",
-      "size": 12776
-    },
-    {
-      "url": "https://www.anthropic.com/research/disempowerment-patterns",
-      "status": "success",
-      "path": "anthropic/blog/research/disempowerment-patterns.md",
-      "sha256": "6190176029c62bd6ca42b374627244e59abb9e6482c35bd88bd27da1146b0ff8",
-      "size": 20889
-    },
-    {
-      "url": "https://www.anthropic.com/research/distributed-representations-composition-superposition",
-      "status": "success",
-      "path": "anthropic/blog/research/distributed-representations-composition-superposition.md",
-      "sha256": "eb6f7415d144c1cdf7ccea13789bc919d47347c2d82ab6ec202ccafd92edec1b",
-      "size": 2432
-    },
-    {
-      "url": "https://www.anthropic.com/research/donating-open-source-petri",
-      "status": "success",
-      "path": "anthropic/blog/research/donating-open-source-petri.md",
-      "sha256": "b3458fabefe08943d3668eb8ea133d8afb1660381e54f4deeb7805f0d124ffb9",
-      "size": 3567
-    },
-    {
-      "url": "https://www.anthropic.com/research/early-progress-drug-development",
-      "status": "success",
-      "path": "anthropic/blog/research/early-progress-drug-development.md",
-      "sha256": "5d075e35bab825333c2a680dc1308cf30095c0787227c075a17f6924176a5fdc",
-      "size": 12973
-    },
-    {
-      "url": "https://www.anthropic.com/research/ecdsa-curve-origins",
-      "status": "success",
-      "path": "anthropic/blog/research/ecdsa-curve-origins.md",
-      "sha256": "0e08a3ec00fbd9e88b0058bcbf9acf057184b8443432f3dfe770732752a1e346",
-      "size": 11903
-    },
-    {
-      "url": "https://www.anthropic.com/research/economic-index-geography",
-      "status": "success",
-      "path": "anthropic/blog/research/economic-index-geography.md",
-      "sha256": "0b71df179656ab8472684024d17dafe5716f68a2f76642ea6d0b94e508948b75",
-      "size": 18151
-    },
-    {
-      "url": "https://www.anthropic.com/research/economic-index-june-2026-report",
-      "status": "success",
-      "path": "anthropic/blog/research/economic-index-june-2026-report.md",
-      "sha256": "ce874acb03c0a3d6b4c74f1341d2c7491b0e47cb02540a4958e3e095ecce52df",
-      "size": 44118
-    },
-    {
-      "url": "https://www.anthropic.com/research/economic-index-march-2026-report",
-      "status": "success",
-      "path": "anthropic/blog/research/economic-index-march-2026-report.md",
-      "sha256": "1c248a3a1b0b61e54dbdfa74032d6681a5f2b4aee9a57ae1a9d17594771ebb4f",
-      "size": 29000
-    },
-    {
-      "url": "https://www.anthropic.com/research/economic-index-primitives",
-      "status": "success",
-      "path": "anthropic/blog/research/economic-index-primitives.md",
-      "sha256": "0421ef528b55fbae82b7c1f77be54cf9f24bf9e138ba81aabc0a0ddb93d2213c",
-      "size": 16698
-    },
-    {
-      "url": "https://www.anthropic.com/research/economic-index-survey-announcement",
-      "status": "success",
-      "path": "anthropic/blog/research/economic-index-survey-announcement.md",
-      "sha256": "52d001b9f7359e7ed9dfa7629a972d9af7125b52b401a5fdd4614809472922ca",
-      "size": 4361
-    },
-    {
-      "url": "https://www.anthropic.com/research/economic-policy-responses",
-      "status": "success",
-      "path": "anthropic/blog/research/economic-policy-responses.md",
-      "sha256": "62aa4decadfb2b49a2b6436af06fc575f531713b9ce1f623053482cd32e7b0cb",
-      "size": 16412
-    },
-    {
-      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
-      "status": "success",
-      "path": "anthropic/blog/research/effective-context-engineering-for-ai-agents.md",
-      "sha256": "2b3cab5efa30f3971064af15b8a0c03996aa836e1f4ecd16d92b90b0c8874b29",
-      "size": 21966
-    },
-    {
-      "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
-      "status": "success",
-      "path": "anthropic/blog/research/effective-harnesses-for-long-running-agents.md",
-      "sha256": "991ff626c5fc90c7452190b39440dcad702a47ac4c0663b33f6736ac623e9bfe",
-      "size": 10600
-    },
-    {
-      "url": "https://www.anthropic.com/research/emergent-misalignment-reward-hacking",
-      "status": "success",
-      "path": "anthropic/blog/research/emergent-misalignment-reward-hacking.md",
-      "sha256": "569f9d031b89779f40f555c6875d893d20bc3f1611998a78b46e3b6cc4d4f036",
-      "size": 14976
-    },
-    {
-      "url": "https://www.anthropic.com/research/emotion-concepts-function",
-      "status": "success",
-      "path": "anthropic/blog/research/emotion-concepts-function.md",
-      "sha256": "371150a14b755afc181ae0f8c25a16938867eeb8a635f5fd77c6e86efac26710",
-      "size": 21297
-    },
-    {
-      "url": "https://www.anthropic.com/research/employment-at-anthropic",
-      "status": "success",
-      "path": "anthropic/blog/research/employment-at-anthropic.md",
-      "sha256": "3ea3333abf78993c7e776e32f75a96db77453686643dca8a6319885548347493",
-      "size": 36529
-    },
-    {
-      "url": "https://www.anthropic.com/research/enabling-independent-research",
-      "status": "success",
-      "path": "anthropic/blog/research/enabling-independent-research.md",
-      "sha256": "e1bdd5906ba76463eb67c9bccdfa9fa227153092eebabd5b50a655944a4ef878",
-      "size": 13246
-    },
-    {
-      "url": "https://www.anthropic.com/research/end-subset-conversations",
-      "status": "success",
-      "path": "anthropic/blog/research/end-subset-conversations.md",
-      "sha256": "7fce15c50d2a4b6c4fa33f661bf803e50699d1327d6a0aa4d75d65a32581298a",
-      "size": 4115
-    },
-    {
-      "url": "https://www.anthropic.com/research/engineering-challenges-interpretability",
-      "status": "success",
-      "path": "anthropic/blog/research/engineering-challenges-interpretability.md",
-      "sha256": "2a1b8c5bde835c99f13aca73da64502cc9ae46eff1b6fdc2a581f3bd8b8ded39",
-      "size": 11000
-    },
-    {
-      "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
-      "status": "success",
-      "path": "anthropic/blog/research/equipping-agents-for-the-real-world-with-agent-skills.md",
-      "sha256": "d362b10d9d15689b3f94b619ff459a663d55adf080c5bd77e5ec7d8393beb945",
-      "size": 10090
-    },
-    {
-      "url": "https://www.anthropic.com/research/estimating-productivity-gains",
-      "status": "success",
-      "path": "anthropic/blog/research/estimating-productivity-gains.md",
-      "sha256": "37f154eee3f3cfd78fe58efdc4a63e3b4edd996531d6551f90e86d6a4931c4c9",
-      "size": 32901
-    },
-    {
-      "url": "https://www.anthropic.com/research/eval-awareness-browsecomp",
-      "status": "success",
-      "path": "anthropic/blog/research/eval-awareness-browsecomp.md",
-      "sha256": "aa08e31c7b0dea5e4ffaa6741ce1b6f801d279cb01ba516f46c40cb4d39f20b1",
-      "size": 13662
-    },
-    {
-      "url": "https://www.anthropic.com/research/evaluating-ai-systems",
-      "status": "success",
-      "path": "anthropic/blog/research/evaluating-ai-systems.md",
-      "sha256": "fb12e42bab73fa74a827e4bf923886656b0d6a00b285ab39b4fdc12c75eb08d1",
-      "size": 22115
-    },
-    {
-      "url": "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions",
-      "status": "success",
-      "path": "anthropic/blog/research/evaluating-and-mitigating-discrimination-in-language-model-decisions.md",
-      "sha256": "e87b635aea59e34c5d4fb85ace11f6632bb22fa1f0e41362e839163932b8485a",
-      "size": 1913
-    },
-    {
-      "url": "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench",
-      "status": "success",
-      "path": "anthropic/blog/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench.md",
-      "sha256": "9e0ee62ca0842d86d822d447717ab07fa358d20c127a6bfe52388a17a1bfd871",
-      "size": 20632
-    },
-    {
-      "url": "https://www.anthropic.com/research/evaluating-feature-steering",
-      "status": "success",
-      "path": "anthropic/blog/research/evaluating-feature-steering.md",
-      "sha256": "f04b6e7eb51f3c6024199772b9ceca93da2dbb5cb13e3eaedcb8dfe83804773e",
-      "size": 24214
-    },
-    {
-      "url": "https://www.anthropic.com/research/expectations-for-the-future",
-      "status": "success",
-      "path": "anthropic/blog/research/expectations-for-the-future.md",
-      "sha256": "e9b6a681311c901b7929a87c0c9045700c0f33a9dc4e865f7989c65642162939",
-      "size": 3730
-    },
-    {
-      "url": "https://www.anthropic.com/research/exploit",
-      "status": "success",
-      "path": "anthropic/blog/research/exploit.md",
-      "sha256": "f15526acad984a57dc21a48eef9de58df30b6171d23f11296eff76520a26489c",
-      "size": 20829
-    },
-    {
-      "url": "https://www.anthropic.com/research/exploit-evals",
-      "status": "success",
-      "path": "anthropic/blog/research/exploit-evals.md",
-      "sha256": "739727724927a3d4cfe52718dfbc44272d2fb1df54f9b80dd8dba12f282bbb1f",
-      "size": 16819
-    },
-    {
-      "url": "https://www.anthropic.com/research/exploring-model-welfare",
-      "status": "success",
-      "path": "anthropic/blog/research/exploring-model-welfare.md",
-      "sha256": "ca290b2d3fb9a257d8bd33f91ba12ccea613e35963ca792887803de83de7d5b7",
-      "size": 3000
-    },
-    {
-      "url": "https://www.anthropic.com/research/features-as-classifiers",
-      "status": "success",
-      "path": "anthropic/blog/research/features-as-classifiers.md",
-      "sha256": "ce85f34bbfdd7d3875efb6e73d1b03e7a72d576faaed086ee131b6041a41eb59",
-      "size": 837
-    },
-    {
-      "url": "https://www.anthropic.com/research/finding-logic-bugs",
-      "status": "success",
-      "path": "anthropic/blog/research/finding-logic-bugs.md",
-      "sha256": "aa265a905f2fa2d6598a1caefebd5bf2b100eb8f67be546968987669671c44b0",
-      "size": 28647
-    },
-    {
-      "url": "https://www.anthropic.com/research/forecasting-rare-behaviors",
-      "status": "success",
-      "path": "anthropic/blog/research/forecasting-rare-behaviors.md",
-      "sha256": "273fde73c29a60d9599b4bb01b47dc41d0bb2e169e7da4a7fed4b492799d3dfa",
-      "size": 6074
-    },
-    {
-      "url": "https://www.anthropic.com/research/formal-verification",
-      "status": "success",
-      "path": "anthropic/blog/research/formal-verification.md",
-      "sha256": "bed71c7198fdee452cbca32ca0ade9c14c7fae6c79c7e289c1eec59e72b821b4",
-      "size": 26491
-    },
-    {
-      "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
-      "status": "success",
-      "path": "anthropic/blog/research/formalizing-fermats-last-theorem.md",
-      "sha256": "6753cb5642e83b945542717c93757196f1be1408576f251b3199a68d42d2af4c",
-      "size": 13221
-    },
-    {
-      "url": "https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities",
-      "status": "success",
-      "path": "anthropic/blog/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities.md",
-      "sha256": "5f729d13b83b8bf25faa5f5e26ecb88d5c528cb732c513eeeebe21561e256446",
-      "size": 15720
-    },
-    {
-      "url": "https://www.anthropic.com/research/global-workspace",
-      "status": "success",
-      "path": "anthropic/blog/research/global-workspace.md",
-      "sha256": "978f754da9c03d183692bcc6c5b72b3b8fc302dd7453eedeb00f652bc9e88d08",
-      "size": 32013
-    },
-    {
-      "url": "https://www.anthropic.com/research/golden-gate-claude",
-      "status": "success",
-      "path": "anthropic/blog/research/golden-gate-claude.md",
-      "sha256": "5fb00119e766154c296ca2580b6eb9f034aeccd343d77140d35d412487ad3d62",
-      "size": 3721
-    },
-    {
-      "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
-      "status": "success",
-      "path": "anthropic/blog/research/harness-design-long-running-apps.md",
-      "sha256": "60a07d30586535ef2a64b722deb1ce5f58ccc217483f7921e0f7cdfac9d4b14b",
-      "size": 29724
-    },
-    {
-      "url": "https://www.anthropic.com/research/honeytokens",
-      "status": "success",
-      "path": "anthropic/blog/research/honeytokens.md",
-      "sha256": "468125f867cc025330818f91a261983cee45d26edcf6436832216a734ac8f5a2",
-      "size": 10485
-    },
-    {
-      "url": "https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic",
-      "status": "success",
-      "path": "anthropic/blog/research/how-ai-is-transforming-work-at-anthropic.md",
-      "sha256": "ce74c9ccb13b351d8f588d46faacf87b5ae6263611cceefd9ab7b01e9906c1e9",
-      "size": 45442
-    },
-    {
-      "url": "https://www.anthropic.com/research/how-australia-uses-claude",
-      "status": "success",
-      "path": "anthropic/blog/research/how-australia-uses-claude.md",
-      "sha256": "eee3fadf1123e4369644b06adaccb9e60bc963f7035dcbbec361930b054746ff",
-      "size": 14586
-    },
-    {
-      "url": "https://www.anthropic.com/research/how-canada-uses-claude",
-      "status": "success",
-      "path": "anthropic/blog/research/how-canada-uses-claude.md",
-      "sha256": "9dbd2bcc255378d28e3a48d4e73fadbdf91926896808b21e19f136dd79516770",
-      "size": 27983
-    },
-    {
-      "url": "https://www.anthropic.com/research/how-people-use-claude-for-support-advice-and-companionship",
-      "status": "success",
-      "path": "anthropic/blog/research/how-people-use-claude-for-support-advice-and-companionship.md",
-      "sha256": "0c8fef265a931ade0c6f21f89709e6938d7a1f3654900600a4d37ca7b2ec4c3d",
-      "size": 23202
-    },
-    {
-      "url": "https://www.anthropic.com/research/how-researchers-use-claude",
-      "status": "success",
-      "path": "anthropic/blog/research/how-researchers-use-claude.md",
-      "sha256": "b00be2b33c75a9741bc2f5c9235574990d7964de1bc5d4196dc2b7c793887b53",
-      "size": 68260
-    },
-    {
-      "url": "https://www.anthropic.com/research/how-we-contain-claude",
-      "status": "success",
-      "path": "anthropic/blog/research/how-we-contain-claude.md",
-      "sha256": "0910775915888fa6dd580627fb97a72f2d14f22f762eff12761ed3f8813bcfec",
-      "size": 27133
-    },
-    {
-      "url": "https://www.anthropic.com/research/impact-software-development",
-      "status": "success",
-      "path": "anthropic/blog/research/impact-software-development.md",
-      "sha256": "541f62289358d164644d1bc3292d9e584f28470b77fd19a02cdbd398fbec2fd2",
-      "size": 15195
-    },
-    {
-      "url": "https://www.anthropic.com/research/india-brief-economic-index",
-      "status": "success",
-      "path": "anthropic/blog/research/india-brief-economic-index.md",
-      "sha256": "071bf49174aeb2c54a68e54b61143fb4557094352ab536469b05153c00c1ce27",
-      "size": 9250
-    },
-    {
-      "url": "https://www.anthropic.com/research/influence-functions",
-      "status": "success",
-      "path": "anthropic/blog/research/influence-functions.md",
-      "sha256": "a380fb4335aaab6a75f552a51e6ceab2ab9d0b1f8bbac434f371665e29460957",
-      "size": 8559
-    },
-    {
-      "url": "https://www.anthropic.com/research/infrastructure-noise",
-      "status": "success",
-      "path": "anthropic/blog/research/infrastructure-noise.md",
-      "sha256": "17529f17f59c292b22f4df6740e2b14ae1f755b12090de4ea6b29c04e89b2d91",
-      "size": 11957
-    },
-    {
-      "url": "https://www.anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities",
-      "status": "success",
-      "path": "anthropic/blog/research/intelligence-targeting-conventional-weapons-capabilities.md",
-      "sha256": "681c528bc5c1b4375c5759bfc3eb085f90d5ce9de874e405955f46cde4ed289d",
-      "size": 39842
-    },
-    {
-      "url": "https://www.anthropic.com/research/interpretability-dreams",
-      "status": "success",
-      "path": "anthropic/blog/research/interpretability-dreams.md",
-      "sha256": "265c74a49a07f4be35815926459eb08f0a0836e0eab848006408ee193224b84d",
-      "size": 1075
-    },
-    {
-      "url": "https://www.anthropic.com/research/introducing-anthropic-science",
-      "status": "success",
-      "path": "anthropic/blog/research/introducing-anthropic-science.md",
-      "sha256": "a42b31f61f5c5a52c1c32ba18e737028f061f5c9123c231779e57d79c9c3fdfc",
-      "size": 4770
-    },
-    {
-      "url": "https://www.anthropic.com/research/introspection",
-      "status": "success",
-      "path": "anthropic/blog/research/introspection.md",
-      "sha256": "6071b5464902cef833e7de496a4b056f8f7cd5fca9032931a83590df705e2e8a",
-      "size": 24548
-    },
-    {
       "url": "https://www.anthropic.com/research/investigating-unintended-model-actions",
       "status": "success",
       "path": "anthropic/blog/research/investigating-unintended-model-actions.md",
@@ -14592,111 +13381,6 @@
       "path": "anthropic/blog/research/what-work-can-robots-do.md",
       "sha256": "51abf978f2bcf30e5a2dabdee110b0816c8212433fa955376050d4ec6b2b979a",
       "size": 85673
-    },
-    {
-      "url": "https://www.anthropic.com/research/working-with-ai",
-      "status": "success",
-      "path": "anthropic/blog/research/working-with-ai.md",
-      "sha256": "ca6faa7c15e7c265e81b82fe6b3351a845a953b4c9949b4301097b367d233345",
-      "size": 53225
-    },
-    {
-      "url": "https://www.anthropic.com/research/writing-tools-for-agents",
-      "status": "success",
-      "path": "anthropic/blog/research/writing-tools-for-agents.md",
-      "sha256": "34b6e738fd0dadb698e690fedc27869c823f933fb6399f1333bdf2f537452b19",
-      "size": 23446
-    },
-    {
-      "url": "https://www.anthropic.com/research/yes-claude-can-do-nine-loops",
-      "status": "success",
-      "path": "anthropic/blog/research/yes-claude-can-do-nine-loops.md",
-      "sha256": "9128f3757473699e9ddc05b57a9f18a1fe75c94b46fda700b22272500982f6bd",
-      "size": 20852
-    },
-    {
-      "url": "https://www.anthropic.com/research/your-thoughts-on-ai",
-      "status": "success",
-      "path": "anthropic/blog/research/your-thoughts-on-ai.md",
-      "sha256": "bf2b1fc880a9df1613f4af256f3ee1b614ed9753e4c22ce54d399984757b661c",
-      "size": 9957
-    },
-    {
-      "url": "https://www.anthropic.com/research/zero-days",
-      "status": "success",
-      "path": "anthropic/blog/research/zero-days.md",
-      "sha256": "5e7d6d2dc3930feb08e8b87fd878c9e42d0ba557dd389da970b8781f323d273c",
-      "size": 12285
-    },
-    {
-      "url": "https://www.anthropic.com/threat-intelligence",
-      "status": "success",
-      "path": "anthropic/blog/policy/threat-intelligence.md",
-      "sha256": "b773aaf9939d262e361872d18c771812b074e51c45b8632a7e8e72c41b3852d0",
-      "size": 1139
-    },
-    {
-      "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
-      "status": "success",
-      "path": "anthropic/blog/policy/threat-intelligence-report-september-2026.md",
-      "sha256": "246263cbdd1efcd3267dc115375cfc90b55dd95eff75e7ce87f5c69f29dc7ebc",
-      "size": 232818
-    },
-    {
-      "url": "https://www.anthropic.com/constitution",
-      "status": "success",
-      "path": "anthropic/blog/policy/constitution.md",
-      "sha256": "c8592a46fc47df4a6fdd97cac35ecc1dfde28369c0c1a37bc18f2aa317a65642",
-      "size": 153583
-    },
-    {
-      "url": "https://www.anthropic.com/responsible-scaling-policy",
-      "status": "success",
-      "path": "anthropic/blog/policy/responsible-scaling-policy.md",
-      "sha256": "9a0589430d632cdadee9889fcf5c640aa6ea40c27fad9bb7cc01e083950673a4",
-      "size": 26624
-    },
-    {
-      "url": "https://www.anthropic.com/economic-index",
-      "status": "success",
-      "path": "anthropic/blog/policy/economic-index.md",
-      "sha256": "6bf453677ba51c56ccad3289d780771ba819fa3d89669fe5ddd44f385b003175",
-      "size": 442
-    },
-    {
-      "url": "https://www.anthropic.com/economic-futures",
-      "status": "success",
-      "path": "anthropic/blog/policy/economic-futures.md",
-      "sha256": "c7c2901634aba6fbe78d6b81817d57023e9e04a9e8ac03e43131df2b8346451f",
-      "size": 1853
-    },
-    {
-      "url": "https://www.anthropic.com/system-cards",
-      "status": "success",
-      "path": "anthropic/blog/policy/system-cards.md",
-      "sha256": "d26e8c962eab61ac182c5a844b2db8c71dec1414a59e4bbd71f3404084c1d494",
-      "size": 1295
-    },
-    {
-      "url": "https://www.anthropic.com/transparency",
-      "status": "success",
-      "path": "anthropic/blog/policy/transparency.md",
-      "sha256": "92582967d7d822cb1ba696accaa618c43efd4793a582383259b038fbbcdf1d96",
-      "size": 176058
-    },
-    {
-      "url": "https://www.anthropic.com/beneficial-deployments",
-      "status": "success",
-      "path": "anthropic/blog/policy/beneficial-deployments.md",
-      "sha256": "1520722bdb41631613d675f7d9500bca6bda1d4daaa0628b94468c1db142f304",
-      "size": 14835
-    },
-    {
-      "url": "https://www.anthropic.com/policy-on-the-ai-exponential",
-      "status": "success",
-      "path": "anthropic/blog/policy/policy-on-the-ai-exponential.md",
-      "sha256": "7cfdcb3547086699981c2487cbed4139d425386e4b780f6f40782f811b22b0b8",
-      "size": 8023
     },
     {
       "url": "https://alignment.anthropic.com/2026/neuron-basis-applications",
@@ -18986,15 +17670,15 @@
       "url": "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation",
       "status": "success",
       "path": "anthropic/support/8230524-delete-or-rename-a-conversation.md",
-      "sha256": "9b08f2ab86bc9b9e1ff38dfe20acc6deb352af8cc4bccdc86fbd81c4a5421a3b",
-      "size": 4593
+      "sha256": "937523c3e81a3d67b947150598baffa8fa4f1619aa7551ac7c5cfc6e6eebf17c",
+      "size": 4338
     },
     {
       "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
       "status": "success",
       "path": "anthropic/support/8241126-upload-files-to-claude.md",
-      "sha256": "1936329aee3a0e0e1bd507a29e5206351ca1d23b39aa2f8fb8d6c6fa93565a4d",
-      "size": 2736
+      "sha256": "5e4c1dc2e1c9828440f1dfe0f351ca700db8ef2af6e9d26219695bb309b4393d",
+      "size": 2827
     },
     {
       "url": "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on",
@@ -19112,8 +17796,8 @@
       "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
       "status": "success",
       "path": "anthropic/support/8664678-change-the-model-effort-and-thinking-settings.md",
-      "sha256": "081d4ab8396307a8302b54cbf1e5129b11dc50aabd9eb86b9a5c9181fed4f5d5",
-      "size": 6320
+      "sha256": "274c2a41a6fd77742388340d2ad48641e82ea648491e6323b1e1e541879e7e07",
+      "size": 6327
     },
     {
       "url": "https://support.claude.com/en/articles/8887527-customizing-your-appearance-settings",
@@ -19665,8 +18349,8 @@
       "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search",
       "status": "success",
       "path": "anthropic/support/10684626-enable-and-use-web-search.md",
-      "sha256": "d2dce1ff3371b4f3513831bbb828d83754d524eb8d909cf547f483c4957f65d8",
-      "size": 6330
+      "sha256": "102ccd5bdc8a6ad304306ae788ed08103f69381e971258452a2c321bb0fc54b8",
+      "size": 6507
     },
     {
       "url": "https://support.claude.com/en/articles/10684638-report-block-and-remove-content-from-claude",
@@ -19721,8 +18405,8 @@
       "url": "https://support.claude.com/en/articles/11101966-use-voice-mode",
       "status": "success",
       "path": "anthropic/support/11101966-use-voice-mode.md",
-      "sha256": "29e777834a7c212531695b7785cdb03447da6c8f102b1d27b3b115f30d8f86b1",
-      "size": 10828
+      "sha256": "3f39dcfdaacadd9d172944d913523f97d9c36be6e31a690923ab60f787de54de",
+      "size": 10718
     },
     {
       "url": "https://support.claude.com/en/articles/11107691-why-is-a-coupon-or-promotion-not-available-for-my-account",
@@ -19868,8 +18552,8 @@
       "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
       "status": "success",
       "path": "anthropic/support/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context.md",
-      "sha256": "7423cd0cea99bdc57e49698a85f1c32864c22c4100ca79867e10c0a4cb6d47d5",
-      "size": 31596
+      "sha256": "e88cf3be9cbf2edd46e47a3e4694fbb7ffc040756085f748cd01d02c03984b81",
+      "size": 31632
     },
     {
       "url": "https://support.claude.com/en/articles/11818288-why-am-i-being-asked-to-verify-my-payment-method",
@@ -21723,8 +20407,8 @@
       "url": "https://claude.com/docs/claude-science/configuration-file-reference",
       "status": "success",
       "path": "anthropic/claude/claude-science/configuration-file-reference.md",
-      "sha256": "085dcbe119638115108deac260243d2a22ffe2a551ff8d3e4093cf894070dd2a",
-      "size": 11673
+      "sha256": "b67ce7810442996aae07352a39176c2258f45778d09896b1e266807a4b98db8b",
+      "size": 11684
     },
     {
       "url": "https://claude.com/docs/claude-science/connectors-and-skills",
@@ -21744,8 +20428,8 @@
       "url": "https://claude.com/docs/claude-science/corporate-networks",
       "status": "success",
       "path": "anthropic/claude/claude-science/corporate-networks.md",
-      "sha256": "aca671e521322ec2e33da93e43111f75f6f546f5070dc475af12a3278d242a90",
-      "size": 40595
+      "sha256": "56ddcfe4fb1192a1d011b93c20701ad765f664e42d45b399e3a173d5342b357c",
+      "size": 41178
     },
     {
       "url": "https://claude.com/docs/claude-science/custom-connectors",
@@ -21772,8 +20456,8 @@
       "url": "https://claude.com/docs/claude-science/how-claude-science-works-with-your-data",
       "status": "success",
       "path": "anthropic/claude/claude-science/how-claude-science-works-with-your-data.md",
-      "sha256": "0a440e3100401e583115e1c11d1e7c13ce4c9289d9fb0b23d8d55085e2185b6f",
-      "size": 12648
+      "sha256": "79cc7371dbd6a44ca8af06f1bdf18df8375e7c6eead8f26ee113a8e9022efe0d",
+      "size": 12721
     },
     {
       "url": "https://claude.com/docs/claude-science/legal-and-compliance",
@@ -21828,8 +20512,8 @@
       "url": "https://claude.com/docs/claude-science/network-requirements",
       "status": "success",
       "path": "anthropic/claude/claude-science/network-requirements.md",
-      "sha256": "b03b5f8223528bc9aed423c81af43d6158f81242d5e1c1b2cbe95aec353d7d98",
-      "size": 14330
+      "sha256": "fbd8e0e486907a266e25cf4d84ce0a9c0ef43c0c86f39a3fb05115b5024a6e94",
+      "size": 14579
     },
     {
       "url": "https://claude.com/docs/claude-science/overview",
@@ -21877,8 +20561,8 @@
       "url": "https://claude.com/docs/claude-science/troubleshooting",
       "status": "success",
       "path": "anthropic/claude/claude-science/troubleshooting.md",
-      "sha256": "9a64256e614988f2afc7fce1fe07e8a174d1d82abdc942cf272c494cfff50561",
-      "size": 35018
+      "sha256": "0eb547dde8ec5b12bcb1a13412e2fb4d0966ac46275310c7cdc36d644eec8b61",
+      "size": 36695
     },
     {
       "url": "https://claude.com/docs/claude-science/update-claude-science",
@@ -22801,8 +21485,8 @@
       "url": "https://claude.com/docs/cowork/monitoring",
       "status": "success",
       "path": "anthropic/claude/cowork/monitoring.md",
-      "sha256": "760f228b41744d5a9e617fc3b29499f9f0a553fb23f6ef6ece792accda9fd7ca",
-      "size": 22257
+      "sha256": "59b9bd25539ee8b829a528490000c5c413ae124c2a0b637f55962d8a25b641b7",
+      "size": 22166
     },
     {
       "url": "https://claude.com/docs/cowork/overview",
@@ -23179,8 +21863,8 @@
       "url": "https://claude.com/docs/office-agents/data-storage",
       "status": "success",
       "path": "anthropic/claude/office-agents/data-storage.md",
-      "sha256": "4187d3c5e911c282b54e274bdc98902618101ebeb5d627ec3dd92e4d57e177be",
-      "size": 65273
+      "sha256": "9bcbcd41dc53448b4489a6fa3547872c1f8c3d38eb57b7a527d0caa02a90bd96",
+      "size": 65455
     },
     {
       "url": "https://claude.com/docs/office-agents/dictation",
@@ -23193,8 +21877,8 @@
       "url": "https://claude.com/docs/office-agents/enterprise-readiness",
       "status": "success",
       "path": "anthropic/claude/office-agents/enterprise-readiness.md",
-      "sha256": "f250ff7e5901fcedc10155026f54eb339341105c559417df16a2244cf0cb817a",
-      "size": 6463
+      "sha256": "c41c28d9a0e38baabd5d663519ac8e1f7519dd71b9dd20372f0880a4b1434493",
+      "size": 6681
     },
     {
       "url": "https://claude.com/docs/office-agents/excel",
@@ -23214,8 +21898,8 @@
       "url": "https://claude.com/docs/office-agents/opentelemetry",
       "status": "success",
       "path": "anthropic/claude/office-agents/opentelemetry.md",
-      "sha256": "74ac4e537e3189f5aa6c9e5b93f23b0a0aa12bbb45f0ffbda7573dea2a41de8e",
-      "size": 37155
+      "sha256": "81456c2e9df76f74b67736340b4c215a10d41a3a2bc38d1cb210736ac35dd2f8",
+      "size": 37319
     },
     {
       "url": "https://claude.com/docs/office-agents/outlook",
@@ -23368,8 +22052,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/admin-console",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/admin-console.md",
-      "sha256": "f6bc02117c0222ffe897a91bdf2edaf21d028977d265a3087514095534d23e8f",
-      "size": 103598
+      "sha256": "05973978d6a7a76154473aba872ec66b019bd7c97f307ef492866d67f921f535",
+      "size": 102327
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code",
@@ -23452,8 +22136,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/configuration-format",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/configuration-format.md",
-      "sha256": "699f86be80cc166cf9abce8f043011f33baa6f6e8684888d43579ec74d959fba",
-      "size": 17128
+      "sha256": "0131274e0d878b6f0253c678e84b7fd5feabf4ac6685bef746a7ddf4b82927e1",
+      "size": 17087
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/connectors-box",
@@ -23501,8 +22185,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/data-storage",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/data-storage.md",
-      "sha256": "227fa2ab4cd7b5f0dbaf7b334358f08333d4d1e5a70a9fa58247dc3243fb245a",
-      "size": 66292
+      "sha256": "148dd39792482d1307e8a1636647a50557d25b4ba6052ef7dcac6bc5372e5793",
+      "size": 66695
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/design-and-slides",
@@ -23564,8 +22248,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/installation",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/installation.md",
-      "sha256": "6cabd2abe4b8abdcf62ec80fc20833c588149cc969ecafebb02f3394dce7d879",
-      "size": 54280
+      "sha256": "a5bb23236cfab16f72bdd1e795122392d487ecddbfc60a917746ec93163a6f4b",
+      "size": 54317
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/legal",
@@ -23627,8 +22311,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/overview",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/overview.md",
-      "sha256": "3810eb7ffb017340d9701647bcaa50b591e46a9cf3d1d036d0b3570bcb690b88",
-      "size": 13445
+      "sha256": "cc61aae6923f184aa8e7c3e4d2241e4cfdbc2d46ec5ac4061fb65f5301985328",
+      "size": 13531
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/scheduled-tasks",
@@ -23655,8 +22339,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/telemetry",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/telemetry.md",
-      "sha256": "6b6c1fce3dde7cc0d4be6115384927b79082ba277b2e45bda3139d2a47fea6d2",
-      "size": 50777
+      "sha256": "858573ae44bd3b565f23953b56289607247c59ca0bfb039c43ae080fe3557383",
+      "size": 50872
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/unified-claude",
@@ -32657,8 +31341,8 @@
       "url": "https://developers.openai.com/siwc",
       "status": "success",
       "path": "openai/siwc.md",
-      "sha256": "7bdc7eee9c9dc41a8f418b0bec122422c7c3f924583b2764c5d279d93c1390be",
-      "size": 3400
+      "sha256": "3740efa3375853222cf44e0d5fdf1a73bc581899ad42d177e94ec3e97f4bd5e0",
+      "size": 3622
     },
     {
       "url": "https://developers.openai.com/ads",
@@ -32741,8 +31425,8 @@
       "url": "https://developers.openai.com/siwc/request-client-id",
       "status": "success",
       "path": "openai/siwc/request-client-id.md",
-      "sha256": "ba7a9beea4aba9849486fd23dd39700873cbc6990477a5bd7243ca27ce18e447",
-      "size": 1657
+      "sha256": "11575c93aabf5c076cd71fa387493927911adb47e5d476ec0c964d1bb611ca0d",
+      "size": 2692
     },
     {
       "url": "https://developers.openai.com/siwc/account-security-notification",
@@ -32755,8 +31439,8 @@
       "url": "https://developers.openai.com/siwc/quickstart",
       "status": "success",
       "path": "openai/siwc/quickstart.md",
-      "sha256": "f9a85f3c9b4f1d341015ff87a9c65696599f131c61cf014cfd6e6603d889e02d",
-      "size": 4728
+      "sha256": "5e7820c891566dab44fb4dac6b36ced7f51918cebfb77c38e4a20041fa372986",
+      "size": 4971
     },
     {
       "url": "https://developers.openai.com/siwc/token-sharing-open-source",
@@ -34435,8 +33119,8 @@
       "url": "https://developers.openai.com/ads/bidding-and-budgets",
       "status": "success",
       "path": "openai/ads/bidding-and-budgets.md",
-      "sha256": "e6163d700d763c744516247860c6ae010c3f05056979176deff4fd5d67ac499b",
-      "size": 20992
+      "sha256": "faa5a159971cb825c0a78feb29affd49c25a1c93acd4ef5f7391ed88ff093c8f",
+      "size": 21303
     },
     {
       "url": "https://developers.openai.com/ads/hotel-feeds",
@@ -34813,8 +33497,8 @@
       "url": "https://developers.openai.com/ads/api-reference/ad-groups",
       "status": "success",
       "path": "openai/ads/api-reference/ad-groups.md",
-      "sha256": "aad985527fd63ac6752b83db9461ce650ea2850bdd2e60c80cea72470ac4a0e5",
-      "size": 11392
+      "sha256": "25f24f22748e3eae394bb4a119ee7868ce86a5421ccabc7dc73941f04ef43999",
+      "size": 11555
     },
     {
       "url": "https://developers.openai.com/ads/api-reference/ad-account",
@@ -34899,6 +33583,20 @@
       "path": "openai/api/reference/workload-identity-federation.md",
       "sha256": "a724539c585661ce22ac25ed51b4213bb25e4a91174e4a0f3767cce2301ae625",
       "size": 12966
+    },
+    {
+      "url": "https://developers.openai.com/api/training/gpt-live",
+      "status": "success",
+      "path": "openai/api/training/gpt-live.md",
+      "sha256": "b921dd513f239ff49186839cdde5695e1804406d1322c399216350ccf1e13fa6",
+      "size": 63991
+    },
+    {
+      "url": "https://developers.openai.com/api/training/agents-api",
+      "status": "success",
+      "path": "openai/api/training/agents-api.md",
+      "sha256": "e3a9916c775b8c83cfb93d9a5c1a5d2e59b2d370bb0e33425aa223f1ba8c10da",
+      "size": 121729
     },
     {
       "url": "https://developers.openai.com/api/docs/pricing",
@@ -35072,7 +33770,7 @@
       "url": "https://developers.openai.com/api/docs/guides/deployment-checklist",
       "status": "success",
       "path": "openai/api/docs/guides/deployment-checklist.md",
-      "sha256": "b491373c2d2591358023a8489fa4cccbf353e26b80ee3e840abf91c15d88df22",
+      "sha256": "acf96456b5d8d61532280b13ec5bf71c90f3669ba4faee8ec8f795eb59d64119",
       "size": 78037
     },
     {
@@ -35107,7 +33805,7 @@
       "url": "https://developers.openai.com/api/docs/guides/websocket-mode",
       "status": "success",
       "path": "openai/api/docs/guides/websocket-mode.md",
-      "sha256": "c4ed5e6b79c8b306eeb363fb769d9ace35066687db0c4672dcd5ada282abc77f",
+      "sha256": "08adf3adecc3b0092dfc28d2fd0a7a5f929cb3f11fbad184680f2b7d7c8aa33d",
       "size": 51565
     },
     {
@@ -35242,6 +33940,13 @@
       "path": "openai/api/docs/guides/custom-mcp-server.md",
       "sha256": "a6c96d3b30553b6b0d86ef3ea58a7ac5fdca0d55781c785f2ce6f7d637e2949f",
       "size": 7010
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/health-alerts",
+      "status": "success",
+      "path": "openai/api/docs/guides/health-alerts.md",
+      "sha256": "40f4a5b0e8c490bfb0a2394b26c6b1fa65411fa0071ecebfffb40afab68df004",
+      "size": 27186
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/tools-apply-patch",
@@ -35541,7 +34246,7 @@
       "url": "https://developers.openai.com/api/docs/guides/realtime-translation",
       "status": "success",
       "path": "openai/api/docs/guides/realtime-translation.md",
-      "sha256": "b17baa6988599345a1d46cff1b6becd581982c2beec42785121ace0c6ba98257",
+      "sha256": "63b010946e31046965de865c70ea5305786159271d81afb79f6c8bd5ad8feecc",
       "size": 26654
     },
     {
@@ -36087,7 +34792,7 @@
       "url": "https://developers.openai.com/api/docs/guides/chatkit",
       "status": "success",
       "path": "openai/api/docs/guides/chatkit.md",
-      "sha256": "2a991e8e5543857ccb50ddd571c485079fb94c4059feac79fb52ab7b0718ce3a",
+      "sha256": "ff6954beb679d449acf24f21cec19473fd1c1dde9cb2809bc9fe42e0b28879cf",
       "size": 13559
     },
     {
@@ -36565,6 +35270,111 @@
       "path": "openai/api/docs/guides/agents-api/environments/providers/oci.md",
       "sha256": "53d008cd8013e15e4d9f24a9ef29b1fb9057d9e33431b4034c5e9b9be183a7d2",
       "size": 5641
+    },
+    {
+      "url": "https://developers.openai.com/api/training/agents-api/2-create-isolated-sessions",
+      "status": "success",
+      "path": "openai/api/training/agents-api/2-create-isolated-sessions.md",
+      "sha256": "350f7316bcbd8ddafe8273205e9e156a9dc170c41d96b7e37470d425c1891c34",
+      "size": 24080
+    },
+    {
+      "url": "https://developers.openai.com/api/training/agents-api/4-use-environments-and-artifacts",
+      "status": "success",
+      "path": "openai/api/training/agents-api/4-use-environments-and-artifacts.md",
+      "sha256": "4da0e1fd627b86eb3721386c02ef6747c131540c506526d23b66cc0d7f84133d",
+      "size": 16006
+    },
+    {
+      "url": "https://developers.openai.com/api/training/agents-api/7-debug-a-session-with-traces",
+      "status": "success",
+      "path": "openai/api/training/agents-api/7-debug-a-session-with-traces.md",
+      "sha256": "5d8fa8807eeb133001faaf7d57014316f04839eb90cc860f102dca7df7a5034c",
+      "size": 9793
+    },
+    {
+      "url": "https://developers.openai.com/api/training/agents-api/5-inspect-session-results-and-artifacts",
+      "status": "success",
+      "path": "openai/api/training/agents-api/5-inspect-session-results-and-artifacts.md",
+      "sha256": "7079da086cb93ef80ca804cadf49344b77d2ff1010b16d82f4c2333bdce43fa4",
+      "size": 15842
+    },
+    {
+      "url": "https://developers.openai.com/api/training/agents-api/6-carry-context-across-sessions",
+      "status": "success",
+      "path": "openai/api/training/agents-api/6-carry-context-across-sessions.md",
+      "sha256": "dfd3ed0f122eda22b93e83c183bab9dbf6ede832d1fbf764d04b84ec16766021",
+      "size": 19515
+    },
+    {
+      "url": "https://developers.openai.com/api/training/agents-api/1-create-a-shared-agent-configuration",
+      "status": "success",
+      "path": "openai/api/training/agents-api/1-create-a-shared-agent-configuration.md",
+      "sha256": "85121a0bb7fd0fbb976f156c986b0e41127245ffff2fc94e26ee11136fb77c91",
+      "size": 14872
+    },
+    {
+      "url": "https://developers.openai.com/api/training/agents-api/3-send-tasks-and-handle-tool-calls",
+      "status": "success",
+      "path": "openai/api/training/agents-api/3-send-tasks-and-handle-tool-calls.md",
+      "sha256": "82a6e85ae36d79247f97268926290e576a2ac99f29fcf99f7dd690001c5e32f9",
+      "size": 19147
+    },
+    {
+      "url": "https://developers.openai.com/api/training/gpt-live/5-built-in-delegation-with-responses",
+      "status": "success",
+      "path": "openai/api/training/gpt-live/5-built-in-delegation-with-responses.md",
+      "sha256": "905ac8af4d9ef5b32da1e288243ca133cdd812dba713678e032f07fd5781ce9a",
+      "size": 6549
+    },
+    {
+      "url": "https://developers.openai.com/api/training/gpt-live/7-client-delegation",
+      "status": "success",
+      "path": "openai/api/training/gpt-live/7-client-delegation.md",
+      "sha256": "757ee3bd4cd982e9206bb6a126ef3ab5d1b859aa8e05bb9adf890671f4fe898c",
+      "size": 3264
+    },
+    {
+      "url": "https://developers.openai.com/api/training/gpt-live/3-build-your-first-voice-application-with-gpt-live",
+      "status": "success",
+      "path": "openai/api/training/gpt-live/3-build-your-first-voice-application-with-gpt-live.md",
+      "sha256": "a6ba55d8049ca6f649197c4dc0f5f13d04ccf4f900dbae95ee03c256306f55d4",
+      "size": 10572
+    },
+    {
+      "url": "https://developers.openai.com/api/training/gpt-live/8-evaluating-gpt-live",
+      "status": "success",
+      "path": "openai/api/training/gpt-live/8-evaluating-gpt-live.md",
+      "sha256": "8654da873fcbeddcbf16537bdbbe42ce92ab2cfc429f3c6f4f9c6cfedffc9f71",
+      "size": 10553
+    },
+    {
+      "url": "https://developers.openai.com/api/training/gpt-live/4-customizing-gpt-live",
+      "status": "success",
+      "path": "openai/api/training/gpt-live/4-customizing-gpt-live.md",
+      "sha256": "16c347613eec9089f241a3481dd2eb6c1e64d467a812efead5db9e5f8112c130",
+      "size": 16484
+    },
+    {
+      "url": "https://developers.openai.com/api/training/gpt-live/1-meet-gpt-live",
+      "status": "success",
+      "path": "openai/api/training/gpt-live/1-meet-gpt-live.md",
+      "sha256": "fff74db31360a230bf10c56589b35bc26b9a41f58ef624909577602d2d71f5f2",
+      "size": 4564
+    },
+    {
+      "url": "https://developers.openai.com/api/training/gpt-live/6-built-in-delegation-with-decisions",
+      "status": "success",
+      "path": "openai/api/training/gpt-live/6-built-in-delegation-with-decisions.md",
+      "sha256": "ea5d4dcb02d4c8be3b16aa98acccec1bc5e3a469bdfce6b7678ba067bc4e2fbb",
+      "size": 6506
+    },
+    {
+      "url": "https://developers.openai.com/api/training/gpt-live/2-evolution-of-voice-agents",
+      "status": "success",
+      "path": "openai/api/training/gpt-live/2-evolution-of-voice-agents.md",
+      "sha256": "b57de809f90cc35f5d1d5bb8c9762a0ea1da2fe643720cd4ff706e6fa80fbb6c",
+      "size": 5835
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/$shared",
@@ -51281,130 +50091,11 @@
       "size": 170
     },
     {
-      "url": "https://developers.openai.com/api/docs/guides/health-alerts",
+      "url": "https://developers.openai.com/siwc/native-mobile",
       "status": "success",
-      "path": "openai/api/docs/guides/health-alerts.md",
-      "sha256": "40f4a5b0e8c490bfb0a2394b26c6b1fa65411fa0071ecebfffb40afab68df004",
-      "size": 27186
-    },
-    {
-      "url": "https://developers.openai.com/api/training/agents-api",
-      "status": "success",
-      "path": "openai/api/training/agents-api.md",
-      "sha256": "e3a9916c775b8c83cfb93d9a5c1a5d2e59b2d370bb0e33425aa223f1ba8c10da",
-      "size": 121729
-    },
-    {
-      "url": "https://developers.openai.com/api/training/agents-api/1-create-a-shared-agent-configuration",
-      "status": "success",
-      "path": "openai/api/training/agents-api/1-create-a-shared-agent-configuration.md",
-      "sha256": "85121a0bb7fd0fbb976f156c986b0e41127245ffff2fc94e26ee11136fb77c91",
-      "size": 14872
-    },
-    {
-      "url": "https://developers.openai.com/api/training/agents-api/2-create-isolated-sessions",
-      "status": "success",
-      "path": "openai/api/training/agents-api/2-create-isolated-sessions.md",
-      "sha256": "350f7316bcbd8ddafe8273205e9e156a9dc170c41d96b7e37470d425c1891c34",
-      "size": 24080
-    },
-    {
-      "url": "https://developers.openai.com/api/training/agents-api/3-send-tasks-and-handle-tool-calls",
-      "status": "success",
-      "path": "openai/api/training/agents-api/3-send-tasks-and-handle-tool-calls.md",
-      "sha256": "82a6e85ae36d79247f97268926290e576a2ac99f29fcf99f7dd690001c5e32f9",
-      "size": 19147
-    },
-    {
-      "url": "https://developers.openai.com/api/training/agents-api/4-use-environments-and-artifacts",
-      "status": "success",
-      "path": "openai/api/training/agents-api/4-use-environments-and-artifacts.md",
-      "sha256": "4da0e1fd627b86eb3721386c02ef6747c131540c506526d23b66cc0d7f84133d",
-      "size": 16006
-    },
-    {
-      "url": "https://developers.openai.com/api/training/agents-api/5-inspect-session-results-and-artifacts",
-      "status": "success",
-      "path": "openai/api/training/agents-api/5-inspect-session-results-and-artifacts.md",
-      "sha256": "7079da086cb93ef80ca804cadf49344b77d2ff1010b16d82f4c2333bdce43fa4",
-      "size": 15842
-    },
-    {
-      "url": "https://developers.openai.com/api/training/agents-api/6-carry-context-across-sessions",
-      "status": "success",
-      "path": "openai/api/training/agents-api/6-carry-context-across-sessions.md",
-      "sha256": "dfd3ed0f122eda22b93e83c183bab9dbf6ede832d1fbf764d04b84ec16766021",
-      "size": 19515
-    },
-    {
-      "url": "https://developers.openai.com/api/training/agents-api/7-debug-a-session-with-traces",
-      "status": "success",
-      "path": "openai/api/training/agents-api/7-debug-a-session-with-traces.md",
-      "sha256": "5d8fa8807eeb133001faaf7d57014316f04839eb90cc860f102dca7df7a5034c",
-      "size": 9793
-    },
-    {
-      "url": "https://developers.openai.com/api/training/gpt-live",
-      "status": "success",
-      "path": "openai/api/training/gpt-live.md",
-      "sha256": "8e4c6ddd6a443c4a88852a95540bc2688e5ef88cad0b4f01d2116b5ab4ddfb5d",
-      "size": 62255
-    },
-    {
-      "url": "https://developers.openai.com/api/training/gpt-live/1-meet-gpt-live",
-      "status": "success",
-      "path": "openai/api/training/gpt-live/1-meet-gpt-live.md",
-      "sha256": "5b0558cd78203ef9a089000c0dcc692ab77eb101a7341205734f576e23e3ffb1",
-      "size": 4564
-    },
-    {
-      "url": "https://developers.openai.com/api/training/gpt-live/2-evolution-of-voice-agents",
-      "status": "success",
-      "path": "openai/api/training/gpt-live/2-evolution-of-voice-agents.md",
-      "sha256": "b57de809f90cc35f5d1d5bb8c9762a0ea1da2fe643720cd4ff706e6fa80fbb6c",
-      "size": 5835
-    },
-    {
-      "url": "https://developers.openai.com/api/training/gpt-live/3-build-your-first-voice-application-with-gpt-live",
-      "status": "success",
-      "path": "openai/api/training/gpt-live/3-build-your-first-voice-application-with-gpt-live.md",
-      "sha256": "335ee925411881fbc2cd44f601aadb342654e89d98e2a96308971cf36174be61",
-      "size": 10572
-    },
-    {
-      "url": "https://developers.openai.com/api/training/gpt-live/4-customizing-gpt-live",
-      "status": "success",
-      "path": "openai/api/training/gpt-live/4-customizing-gpt-live.md",
-      "sha256": "4a8d00f8490784ad9e54433fce2f3d20a82d9146c1145cf0fe5dbdd195871600",
-      "size": 16484
-    },
-    {
-      "url": "https://developers.openai.com/api/training/gpt-live/5-built-in-delegation-with-responses",
-      "status": "success",
-      "path": "openai/api/training/gpt-live/5-built-in-delegation-with-responses.md",
-      "sha256": "339014c5fb055a6f94865050935eccd45afaf0aa39a99d4d1c88b72572222b06",
-      "size": 6549
-    },
-    {
-      "url": "https://developers.openai.com/api/training/gpt-live/6-built-in-delegation-with-decisions",
-      "status": "success",
-      "path": "openai/api/training/gpt-live/6-built-in-delegation-with-decisions.md",
-      "sha256": "ea5d4dcb02d4c8be3b16aa98acccec1bc5e3a469bdfce6b7678ba067bc4e2fbb",
-      "size": 6506
-    },
-    {
-      "url": "https://developers.openai.com/api/training/gpt-live/7-client-delegation",
-      "status": "success",
-      "path": "openai/api/training/gpt-live/7-client-delegation.md",
-      "sha256": "f59bd52415e61a176186fba5ceed1ae1fcf8d9373d8759f880e149c77cab9325",
-      "size": 1528
-    },
-    {
-      "url": "https://developers.openai.com/api/training/gpt-live/8-evaluating-gpt-live",
-      "status": "success",
-      "path": "openai/api/training/gpt-live/8-evaluating-gpt-live.md",
-      "sha256": "8654da873fcbeddcbf16537bdbbe42ce92ab2cfc429f3c6f4f9c6cfedffc9f71",
-      "size": 10553
+      "path": "openai/siwc/native-mobile.md",
+      "sha256": "23701812225875a7a2bae49720838983ba9de71b015a4451bbebd47c13619133",
+      "size": 4687
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/.codex/skills/docs-editor/SKILL.md",
@@ -55483,28 +54174,764 @@
   ],
   "failures": [
     {
+      "url": "https://www.anthropic.com/news/securing-america-s-compute-advantage-anthropic-s-position-on-the-diffusion-rule",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/security",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/seoul-becomes-third-anthropic-office-in-asia-pacific",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/seoul-office-partnerships-korean-ai-ecosystem",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/series-h",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/servicenow-anthropic-claude",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/services-track-partner-hub",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/singapore-office-opening",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/skt-partnership-announcement",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/snowflake-anthropic-expanded-partnership",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/statement-comments-secretary-war",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/statement-department-of-war",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/strengthening-our-safeguards-through-collaboration-with-us-caisi-and-uk-aisi",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/sydney-fourth-office-asia-pacific",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/tcs-anthropic-partnership",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/testing-and-mitigating-elections-related-risks",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/testing-our-safety-defenses-with-a-new-bug-bounty-program",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/the-anthropic-institute",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/the-case-for-targeted-regulation",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/the-long-term-benefit-trust",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/the-need-for-transparency-in-frontier-ai",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/theo-hourmouzis-general-manager-australia-new-zealand",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/third-party-testing",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/thoughts-on-america-s-ai-action-plan",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/tino-cuellar",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/uk-ai-safety-summit",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/updates-to-our-consumer-terms",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/updating-our-usage-policy",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/updating-restrictions-of-sales-to-unsupported-regions",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/us-elections-readiness",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/usage-policy-update",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/ust-claude",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/visible-extended-thinking",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/wellbeing-research-grants",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/where-stand-department-war",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/widening-conversation-ai",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/zoom-partnership-and-investment",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/2026-midterms",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/81k-economics",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/a-general-language-assistant-as-a-laboratory-for-alignment",
+      "error": "HTTP 429"
+    },
+    {
       "url": "https://www.anthropic.com/research/a-mathematical-framework-for-transformer-circuits",
-      "error": "extraction produced no usable content"
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/a-postmortem-of-three-recent-issues",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/accelerating-scientific-research",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/advanced-tool-use",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/agentic-misalignment",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/agents-in-biology",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/agents-judgment-calls",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/AI-assistance-coding-skills",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/ai-expectations-gap",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/AI-resistant-technical-evaluations",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/alignment-assessment-ukaisi",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/alignment-faking",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/anthropic-economic-index-insights-from-claude-sonnet-3-7",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/anthropic-economic-index-september-2025-report",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/anthropic-education-report-how-university-students-use-claude",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/anthropic-interviewer",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/anthropic-public-record",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/april-23-postmortem",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/assistant-axis",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/attack-navigator",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/attack-surface-reduction",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/auditing-hidden-objectives",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/automated-alignment-researchers",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/biorisk",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/bloom",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/building-ai-cyber-defenders",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/building-c-compiler",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/circuits-updates-april-2024",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/circuits-updates-august-2024",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/circuits-updates-july-2024",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/circuits-updates-june-2024",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/circuits-updates-may-2023",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/circuits-updates-sept-2024",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-4-cyber",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/Claude-accelerates-protein-design",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-black-hole-physics",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-character",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-code-auto-mode",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-code-best-practices",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-code-expertise",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-code-sandboxing",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-discovers-novel-enzyme-system",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-electronics-design",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-personal-guidance",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-plays-robotics",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-scorpion-toxin-binder-design",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-shaped-science",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-think-tool",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-values-models-languages",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/clio",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/code-execution-with-mcp",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/coding-agents-social-sciences",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/collective-constitutional-ai-aligning-a-language-model-with-public-input",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/confidential-inference-trusted-vms",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/constitutional-classifiers",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/contextual-retrieval",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/critical-infrastructure-defense",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/crosscoder-model-diffing",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/cyber-competitions",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/cyber-toolkits",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/cyber-toolkits-update",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/decomposing-language-models-into-understandable-components",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/designing-efficient-quantum-circuits",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/desktop-extensions",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/diff-tool",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/discovering-language-model-behaviors-with-model-written-evaluations",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/discovering-vulnerabilities-with-claude",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/disempowerment-patterns",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/distributed-representations-composition-superposition",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/donating-open-source-petri",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/early-progress-drug-development",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/ecdsa-curve-origins",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/economic-index-geography",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/economic-index-june-2026-report",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/economic-index-march-2026-report",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/economic-index-primitives",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/economic-index-survey-announcement",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/economic-policy-responses",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/emergent-misalignment-reward-hacking",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/emotion-concepts-function",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/employment-at-anthropic",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/enabling-independent-research",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/end-subset-conversations",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/engineering-challenges-interpretability",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/estimating-productivity-gains",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/eval-awareness-browsecomp",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/evaluating-feature-steering",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/expectations-for-the-future",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/exploit",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/exploit-evals",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/exploring-model-welfare",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/features-as-classifiers",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/finding-logic-bugs",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/forecasting-rare-behaviors",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/formal-verification",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/global-workspace",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/golden-gate-claude",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/honeytokens",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/how-australia-uses-claude",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/how-canada-uses-claude",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/how-people-use-claude-for-support-advice-and-companionship",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/how-researchers-use-claude",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/how-we-contain-claude",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/impact-software-development",
+      "error": "HTTP 429"
     },
     {
       "url": "https://www.anthropic.com/research/in-context-learning-and-induction-heads",
-      "error": "extraction produced no usable content"
+      "error": "HTTP 429"
     },
     {
-      "url": "https://support.claude.com/en/articles/12138966-release-notes",
-      "error": "moved to https://claude.com/changelog"
+      "url": "https://www.anthropic.com/research/india-brief-economic-index",
+      "error": "HTTP 429"
     },
     {
-      "url": "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector",
-      "error": "moved to https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list.md"
+      "url": "https://www.anthropic.com/research/influence-functions",
+      "error": "HTTP 429"
     },
     {
-      "url": "https://platform.claude.com/docs/en/intro",
-      "error": "moved to https://platform.claude.com/docs/en/home.md"
+      "url": "https://www.anthropic.com/research/infrastructure-noise",
+      "error": "HTTP 429"
     },
     {
-      "url": "https://developers.openai.com/api/training",
-      "error": "HTTP 404"
+      "url": "https://www.anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/interpretability-dreams",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/introducing-anthropic-science",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/introspection",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/working-with-ai",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/yes-claude-can-do-nine-loops",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/your-thoughts-on-ai",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/zero-days",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/threat-intelligence",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/threat-intelligence-report-september-2026",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/constitution",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/responsible-scaling-policy",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/economic-index",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/economic-futures",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/system-cards",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/transparency",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/beneficial-deployments",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/policy-on-the-ai-exponential",
+      "error": "HTTP 429"
     },
     {
       "url": "https://openai.com/news/research",
@@ -55521,8 +54948,20 @@
       "reason": "moved -> https://claude.com/docs/claude-tag/overview"
     },
     {
+      "url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "reason": "moved -> https://claude.com/changelog"
+    },
+    {
       "url": "https://support.claude.com/en/articles/14479288-claude-cowork-architecture-overview",
       "reason": "moved -> https://trust.anthropic.com/resources?s=3puokpm2aa1nn24nbcp0l&name=unified-claude-security-best-practices"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector",
+      "reason": "moved -> https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/intro",
+      "reason": "moved -> https://platform.claude.com/docs/en/home"
     },
     {
       "url": "https://platform.claude.com/docs/en/agents-and-tools/claude-for-sheets",
@@ -57070,7 +56509,7 @@
     },
     {
       "url": "https://www.anthropic.com/news/fine-tune-claude-3-haiku",
-      "reason": "HTTP 404"
+      "reason": "moved -> https://claude.com/resources/articles/fine-tune-claude-3-haiku"
     },
     {
       "url": "https://www.anthropic.com/news/anthropic-public-record",
@@ -57578,6 +57017,10 @@
     },
     {
       "url": "https://developers.openai.com/api/reference/typescript",
+      "reason": "HTTP 404"
+    },
+    {
+      "url": "https://developers.openai.com/api/training",
       "reason": "HTTP 404"
     },
     {
@@ -58230,11 +57673,11 @@
     }
   ],
   "summary": {
-    "total": 8611,
-    "downloaded": 7925,
+    "total": 8612,
+    "downloaded": 7738,
     "skipped": 0,
-    "failed": 4,
+    "failed": 192,
     "dead": 682,
-    "success_rate": 99.9
+    "success_rate": 97.6
   }
 }

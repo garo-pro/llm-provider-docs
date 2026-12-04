@@ -9,7 +9,7 @@ and optional ChatGPT plan usage:
 - **For users:** Sign in with an existing ChatGPT account. Eligible ChatGPT Plus
   and Pro users can use their ChatGPT plan for AI requests in participating apps
   and manage app usage and access in ChatGPT settings.
-- **For partner apps:** Offer a familiar sign-in option on your website or in your
+- **For partner apps:** Offer a familiar sign-in option on your website, in your mobile app, or in your
   ChatGPT plugin. Apps approved for ChatGPT plan usage can also complete eligible
   AI requests with usage included in the user's ChatGPT plan or available credits.
 - **For open-source developers:** Let users run AI workloads in your tools with
@@ -29,6 +29,7 @@ partners and selected private clients.
 | Start here                                                                    | What it is                                                                                                   |
 | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | [Sign-in on your website](https://developers.openai.com/siwc/website)                                      | ChatGPT users bring their identity into your product to sign up or sign in with an account they already use. |
+| [Sign-in on iOS and Android](https://developers.openai.com/siwc/native-mobile)                             | Users sign in through the system browser and return to your mobile app.                                      |
 | [Sign-in for your ChatGPT plugin](https://developers.openai.com/siwc/chatgpt-plugin)                       | Users sign in to your app through ChatGPT with less OAuth friction.                                          |
 | [ChatGPT plan usage in your open-source app](https://developers.openai.com/siwc/token-sharing-open-source) | Eligible ChatGPT Plus and Pro users can use their ChatGPT plan for AI requests in your product.              |
 

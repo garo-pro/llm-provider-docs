@@ -40,7 +40,7 @@ To use a voice, include its name in the request your server sends to start the s
   captionsLanguage={{ code: "en-AU", label: "English (Australian)" }}
 >
 
-[0:00](https://developers.openai.com/audio/training/gpt-live/customization/ripple-preview.mp3#t=0) **Ripple** Hello from GPT Live.
+[0:00](https://developers.openai.com/audio/training/gpt-live/customization/ripple-preview.mp3#t=0) **Ripple** Hello from GPT-Live.
 
 [0:01](https://developers.openai.com/audio/training/gpt-live/customization/ripple-preview.mp3#t=1.75) **Ripple** Welcome to full-duplex voice that feels natural and smooth without interruptions.
 
@@ -71,7 +71,7 @@ To use a voice, include its name in the request your server sends to start the s
   captionsLanguage={{ code: "en-GB", label: "English (British)" }}
 >
 
-[0:00](https://developers.openai.com/audio/training/gpt-live/customization/vesper-preview.mp3#t=0) **Vesper** Hello from GPT Live.
+[0:00](https://developers.openai.com/audio/training/gpt-live/customization/vesper-preview.mp3#t=0) **Vesper** Hello from GPT-Live.
 
 [0:01](https://developers.openai.com/audio/training/gpt-live/customization/vesper-preview.mp3#t=1.79) **Vesper** Welcome to full-duplex voice that feels natural and smooth without interruptions.
 
@@ -102,7 +102,7 @@ To use a voice, include its name in the request your server sends to start the s
   captionsLanguage={{ code: "en-IE", label: "English (Irish)" }}
 >
 
-[0:00](https://developers.openai.com/audio/training/gpt-live/customization/willow-preview.mp3#t=0) **Willow** Hello from GPT Live.
+[0:00](https://developers.openai.com/audio/training/gpt-live/customization/willow-preview.mp3#t=0) **Willow** Hello from GPT-Live.
 
 [0:01](https://developers.openai.com/audio/training/gpt-live/customization/willow-preview.mp3#t=1.86) **Willow** Welcome to full-duplex voice that feels natural and smooth without interruptions.
 
@@ -134,7 +134,7 @@ To use a voice, include its name in the request your server sends to start the s
 >
 
 [0:00](https://developers.openai.com/audio/training/gpt-live/customization/brise-preview.mp3#t=0) **Brise** 
-Bonjour de la part de GPT Live.
+Bonjour de la part de GPT-Live.
 
 
 [0:02](https://developers.openai.com/audio/training/gpt-live/customization/brise-preview.mp3#t=2.04) **Brise** 
@@ -202,7 +202,7 @@ Bienvenue dans une conversation vocale en duplex intégral, naturelle et fluide,
 >
 
 [0:00](https://developers.openai.com/audio/training/gpt-live/customization/harema-preview.mp3#t=0) **Harema** 
-GPT Liveへようこそ。
+GPT-Liveへようこそ。
 
 
 [0:03](https://developers.openai.com/audio/training/gpt-live/customization/harema-preview.mp3#t=3.01) **Harema** 
@@ -382,7 +382,7 @@ Once the session starts, the browser keeps the microphone track open, even if th
   captionsSrc="/audio/training/gpt-live/customization/cockney-introduction.vtt"
 >
 
-[0:00](https://developers.openai.com/audio/training/gpt-live/customization/cockney-introduction.mp3#t=0) **GPT-Live** Alright, hiya, I’m GPT Live.
+[0:00](https://developers.openai.com/audio/training/gpt-live/customization/cockney-introduction.mp3#t=0) **GPT-Live** Alright, hiya, I’m GPT-Live.
 
 [0:02](https://developers.openai.com/audio/training/gpt-live/customization/cockney-introduction.mp3#t=2.78) **GPT-Live** How’re you doing today, mate?
 
@@ -435,7 +435,7 @@ In addition to asking GPT-Live to speak first, we can give it context for the ca
 
 ### Prompting your voice agent
 
-When our server creates a session, we use `session.instructions` to describe the agent’s role, how we’d like it to speak, and when it should ask the backend for help. Here’s the prompt structure we recommend for GPT-Live 1.1.
+When our server creates a session, we use `session.instructions` to describe the agent’s role, how we’d like it to speak, and when it should ask the backend for help. Here’s the prompt structure we recommend for GPT-Live-1.1.
 
 
 
@@ -449,7 +449,7 @@ When our server creates a session, we use `session.instructions` to describe the
 
 
 
-#### Prompt template for GPT-Live 1.1
+#### Prompt template for GPT-Live-1.1
 
 **Role and speaking style**
 
@@ -645,7 +645,7 @@ For the latest guidance on writing and refining your prompt, see the [GPT-Live p
 **Customize a voice assistant:**
 
 ```text
-[@OpenAI Developers](plugin://openai-developers@openai-curated), build and run a GPT-Live 1.1 voice app. Let me choose from the available voices, set the opening greeting, and try editable presets for backchannels and interruptions. Show the active settings so I can change one, repeat the conversation, and hear the difference.
+[@OpenAI Developers](plugin://openai-developers@openai-curated), build and run a GPT-Live-1.1 voice app. Let me choose from the available voices, set the opening greeting, and try editable presets for backchannels and interruptions. Show the active settings so I can change one, repeat the conversation, and hear the difference.
 
 Lesson 4: https://developers.openai.com/api/training/gpt-live/4-customizing-gpt-live.md
 ```
