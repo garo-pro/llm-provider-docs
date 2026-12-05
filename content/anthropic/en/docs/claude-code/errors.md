@@ -2581,7 +2581,7 @@ When automatic compaction runs on this error, it normally summarizes your oldest
 
 Claude Code skips this recovery when the content it would carry forward holds no model reply and less than about 1,000 tokens of your own text, such as a short retry sent after an oversized paste. Run `/clear` to start fresh. Before v2.1.269, compaction failed whenever it couldn't summarize a whole exchange, so a session in that state hit this error again on every turn.
 
-A single-exchange conversation has no earlier turns to summarize. When automatic compaction would have run on one, you see one of the messages below instead.
+If you see one of the messages below, your conversation is a single exchange, with no earlier turns to summarize.
 
 When the API doesn't report token counts in its error, the message quotes the provider's error after `the provider said:` or reads:
 
@@ -4798,7 +4798,7 @@ When you try to disable a plugin that a required plugin depends on, Claude Code 
 
 **What to do:**
 
-* Ask an Owner of your claude.ai organization to change the plugin's required status in [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory)
+* Ask an Owner of your claude.ai organization to change the plugin's required status on the [plugins page in **Organization settings**](https://claude.ai/admin-settings/skills?tab=inventory)
 
 ### Plugin was not uninstalled
 

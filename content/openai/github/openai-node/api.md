@@ -787,6 +787,56 @@ Methods:
 
 - <code title="get /agents/sessions/{session_id}/turns/{turn_id}/items">client.beta.agents.sessions.turns.items.<a href="./src/resources/beta/agents/sessions/turns/items.ts">list</a>(turnID, { ...params }) -> AgentSessionItemsConversationCursorPage</code>
 
+### HistoryStores
+
+Types:
+
+- <code><a href="./src/resources/beta/agents/history-stores/history-stores.ts">HistoryStore</a></code>
+- <code><a href="./src/resources/beta/agents/history-stores/history-stores.ts">HistoryStoreDeleted</a></code>
+
+Methods:
+
+- <code title="post /agents/history_stores">client.beta.agents.historyStores.<a href="./src/resources/beta/agents/history-stores/history-stores.ts">create</a>({ ...params }) -> HistoryStore</code>
+- <code title="get /agents/history_stores/{store_id}">client.beta.agents.historyStores.<a href="./src/resources/beta/agents/history-stores/history-stores.ts">retrieve</a>(storeID) -> HistoryStore</code>
+- <code title="post /agents/history_stores/{store_id}">client.beta.agents.historyStores.<a href="./src/resources/beta/agents/history-stores/history-stores.ts">update</a>(storeID, { ...params }) -> HistoryStore</code>
+- <code title="get /agents/history_stores">client.beta.agents.historyStores.<a href="./src/resources/beta/agents/history-stores/history-stores.ts">list</a>({ ...params }) -> HistoryStoresPage</code>
+- <code title="delete /agents/history_stores/{store_id}">client.beta.agents.historyStores.<a href="./src/resources/beta/agents/history-stores/history-stores.ts">delete</a>(storeID) -> HistoryStoreDeleted</code>
+
+#### Sessions
+
+Methods:
+
+- <code title="get /agents/history_stores/{store_id}/sessions">client.beta.agents.historyStores.sessions.<a href="./src/resources/beta/agents/history-stores/sessions.ts">list</a>(storeID, { ...params }) -> AgentSessionsTokenPage</code>
+
+### MemoryStores
+
+Types:
+
+- <code><a href="./src/resources/beta/agents/memory-stores/memory-stores.ts">MemoryStore</a></code>
+
+Methods:
+
+- <code title="post /agents/memory_stores">client.beta.agents.memoryStores.<a href="./src/resources/beta/agents/memory-stores/memory-stores.ts">create</a>({ ...params }) -> MemoryStore</code>
+- <code title="get /agents/memory_stores/{store_id}">client.beta.agents.memoryStores.<a href="./src/resources/beta/agents/memory-stores/memory-stores.ts">retrieve</a>(storeID) -> MemoryStore</code>
+- <code title="post /agents/memory_stores/{store_id}">client.beta.agents.memoryStores.<a href="./src/resources/beta/agents/memory-stores/memory-stores.ts">update</a>(storeID, { ...params }) -> MemoryStore</code>
+- <code title="get /agents/memory_stores">client.beta.agents.memoryStores.<a href="./src/resources/beta/agents/memory-stores/memory-stores.ts">list</a>({ ...params }) -> MemoryStoresPage</code>
+
+#### Notes
+
+Types:
+
+- <code><a href="./src/resources/beta/agents/memory-stores/notes.ts">MemoryNote</a></code>
+- <code><a href="./src/resources/beta/agents/memory-stores/notes.ts">MemoryNoteDeleted</a></code>
+- <code><a href="./src/resources/beta/agents/memory-stores/notes.ts">MemoryNoteMetadata</a></code>
+
+Methods:
+
+- <code title="post /agents/memory_stores/{store_id}/notes">client.beta.agents.memoryStores.notes.<a href="./src/resources/beta/agents/memory-stores/notes.ts">create</a>(storeID, { ...params }) -> MemoryNote</code>
+- <code title="get /agents/memory_stores/{store_id}/notes/{note_id}">client.beta.agents.memoryStores.notes.<a href="./src/resources/beta/agents/memory-stores/notes.ts">retrieve</a>(noteID, { ...params }) -> MemoryNote</code>
+- <code title="post /agents/memory_stores/{store_id}/notes/{note_id}">client.beta.agents.memoryStores.notes.<a href="./src/resources/beta/agents/memory-stores/notes.ts">update</a>(noteID, { ...params }) -> MemoryNote</code>
+- <code title="get /agents/memory_stores/{store_id}/notes">client.beta.agents.memoryStores.notes.<a href="./src/resources/beta/agents/memory-stores/notes.ts">list</a>(storeID, { ...params }) -> MemoryNoteMetadataPage</code>
+- <code title="delete /agents/memory_stores/{store_id}/notes/{note_id}">client.beta.agents.memoryStores.notes.<a href="./src/resources/beta/agents/memory-stores/notes.ts">delete</a>(noteID, { ...params }) -> MemoryNoteDeleted</code>
+
 ## Responses
 
 Types:
@@ -1253,11 +1303,11 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/admin/organization/usage.ts">CostQuantityUnit</a></code>
-- <code><a href="./src/resources/admin/organization/usage.ts">UsageCostsResponse</a></code>
 - <code><a href="./src/resources/admin/organization/usage.ts">UsageAudioSpeechesResponse</a></code>
 - <code><a href="./src/resources/admin/organization/usage.ts">UsageAudioTranscriptionsResponse</a></code>
 - <code><a href="./src/resources/admin/organization/usage.ts">UsageCodeInterpreterSessionsResponse</a></code>
 - <code><a href="./src/resources/admin/organization/usage.ts">UsageCompletionsResponse</a></code>
+- <code><a href="./src/resources/admin/organization/usage.ts">UsageCostsResponse</a></code>
 - <code><a href="./src/resources/admin/organization/usage.ts">UsageDecisionsResponse</a></code>
 - <code><a href="./src/resources/admin/organization/usage.ts">UsageEmbeddingsResponse</a></code>
 - <code><a href="./src/resources/admin/organization/usage.ts">UsageFileSearchCallsResponse</a></code>
@@ -1450,6 +1500,7 @@ Types:
 
 - <code><a href="./src/resources/admin/organization/external-storage.ts">AwsExternalStorageProvider</a></code>
 - <code><a href="./src/resources/admin/organization/external-storage.ts">AzureExternalStorageProvider</a></code>
+- <code><a href="./src/resources/admin/organization/external-storage.ts">CustomEndpointProvider</a></code>
 - <code><a href="./src/resources/admin/organization/external-storage.ts">ExternalStorageConfiguration</a></code>
 - <code><a href="./src/resources/admin/organization/external-storage.ts">ExternalStorageDeleted</a></code>
 - <code><a href="./src/resources/admin/organization/external-storage.ts">GcpExternalStorageProvider</a></code>
