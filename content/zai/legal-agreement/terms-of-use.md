@@ -4,11 +4,11 @@
 
 # Terms of Use
 
-**Last Update:** April 14, 2026
+**Last Update:** December 5, 2026
 
 Welcome to Z.ai!
 
-**These terms of use (“Terms”) form an agreement between JINGSHENG HENGXING TECHNOLOGY PTE.LTD (“we”, “our”, or “us”) and you (“you”) as a user of the Z.ai accessible via z.ai/model-api (“Services”), governing your access and use of Z.ai for services or tools for your own purposes, internal organizational use, or for the benefit of end users. If you are enterprises or developers using the API services (“API Services”) available on Z.ai, you are also subject to the Additional Terms for API Services (“Additional Terms”).**
+These terms of use ("**Terms**") form an agreement between JINGSHENG HENGXING TECHNOLOGY PTE.LTD ("**we**", "**our**", or "**us**") and you ("**you**"). They govern your access to and use of Z.ai's products and services, including the Z.ai chat interface and API services (collectively, the "Services"), for your own purposes, internal organizational use, or for the benefit of end users. The Services consist of Consumer Services and Business Services. The same account may be a Consumer User and a Business User. The applicable rules depend on the product you are using. If you access or use the API services ("**API Services**") available on Z.ai, you are also subject to the Additional Terms for API Services ("**Additional Terms**"). These Additional Terms apply whenever you access or use API Services, regardless of whether you are a natural person, a sole proprietor, or an organization. In case of conflict between the Terms and the Additional Terms with respect to API Services, the Additional Terms prevail.
 
 Please ensure that you carefully read and fully understand all the terms and conditions herein. These Terms, along with our Privacy Policy, guidelines, rules, interpretations, announcements, notices, and other content that have been published or may be published in the future by Z.ai (**“Platform Rules”**), constitute the terms and conditions you must adhere to when using Z.ai. If you are a minor under the laws of your country or state of residence, you should review these Terms with your legal guardian.
 
@@ -16,11 +16,19 @@ By using our Services or confirming your acceptance of these Terms (whichever oc
 
 Except as otherwise expressly provided, any new functions or products provided by Z.ai and their associated services shall be unconditionally governed by these Terms.
 
-## I. Definition
+## I. Definitions
 
-**"Z.ai"** shall mean the platform operated by JINGSHENG HENGXING TECHNOLOGY PTE.LTD that provides generative AI services (such as API services) to individual and business users, including new service types we may develop from time to time. (also referred to as the **“Services”**).
+1. **"Z.ai"** shall mean the platform operated by JINGSHENG HENGXING TECHNOLOGY PTE.LTD that provides generative AI services (such as API services) to Consumer Users and Business Users, including new service types we may develop from time to time. (also referred to as the **"Services"**).
 
-**"Platform Rules"** shall mean all rules, interpretations, announcements, notices, and other content that have been published or may be published in the future by the Z.ai.
+2. **"Platform Rules"** shall mean all rules, interpretations, announcements, notices, and other content that have been published or may be published in the future by the Z.ai.
+
+3. **"Consumer Services"** means the Z.ai chat interface and other end-user features accessed via z.ai, excluding Business Services.
+
+4. **"Business Services"** means the API Services and any features made available to organizations under a business, team, or enterprise plan.
+
+5. **"Consumer User"** means you when using Consumer Services.
+
+6. **"Business User"** means you when using Business Services (including API Services).
 
 ## II. Registration and Security
 
@@ -34,9 +42,9 @@ We have the right to restrict, suspend or terminate your access to or use of the
 
 1. You have the right to use the Services provided by the Z.ai in accordance with the terms and conditions of these Terms and Platform Rules. As generative artificial intelligence technology, models, and products continue to evolve, along with changes in laws and regulations, we may add, upgrade, modify, suspend, or terminate services, or make necessary adjustments to the technology, method, and performance of the Services. If such changes may affect your rights, we will promptly notify you through in-site notifications, website announcements, or via email. If you continue to use the Services after the changes, it indicates your acceptance of the adjusted service content.
 
-2. As a user of our Service, you should comply with the requirements of these Terms, adhere to principles of voluntariness, equality, fairness, and good faith, not use this service to infringe upon the legitimate rights and interests of others or to seek improper gains, and not disrupt the normal order of the internet platform. You should comply with any and all applicable laws, regulations and policies of jurisdictions including but not limited to the United States, the European Union and/or other government authorities.
+2. As a user of our Service, you should comply with the requirements of these Terms, adhere to principles of voluntariness, equality, fairness, and good faith, not use this service to infringe upon the legitimate rights and interests of others or to seek improper gains, and not disrupt the normal order of the internet platform. You should comply with any and all applicable laws, regulations and policies of jurisdictions.
 
-3. When using Z.ai services , you should comply with relevant laws, regulations, and platform rules, ensuring that you possess the necessary qualifications and capacities required by laws and regulations in the jurisdiction where the services are used. You are prohibited from engaging in or facilitating any of the following actions or any other illegal activities, including but not limited to:
+3. When using Z.ai services, you should comply with relevant laws, regulations, and platform rules, ensuring that you possess the necessary qualifications and capacities required by laws and regulations in the jurisdiction where the services are used. You are prohibited from engaging in or facilitating any of the following actions or any other illegal activities, including but not limited to:
 
    a) Using the Services in any way that compromises or threatens critical infrastructure or national security.
 
@@ -76,7 +84,7 @@ We have the right to restrict, suspend or terminate your access to or use of the
 
    e) You may not bypass, circumvent, or disseminate methods or techniques designed to bypass or circumvent the security measures implemented by Z.ai to prevent actions prohibited under these Terms.
 
-   f) You may not use Z.ai to develop, train, or enhance any algorithms, models, or technologies that directly or indirectly compete with us is prohibited.
+   f) You may not use Z.ai to develop, train, or enhance any algorithms, models, or technologies that directly or indirectly compete with us.
 
    g) Any other usage that may harm our interests is strictly forbidden.
 
@@ -116,13 +124,83 @@ We have the right to restrict, suspend or terminate your access to or use of the
 
     b) You acknowledge and agree that your use of third-party data,models, plug-ins, APIs, or other applications is subject to the terms and agreements of the respective third-party providers. If your Input contains illegal or inappropriate content, certain third-party services may refuse to generate Outputs for you.
 
-11. If you use our service in the United States, you, together with your affiliates, employees, service providers, end users and any third parties under your direction or control, shall not use the Services to:process, store, or transmit any technical data, software, or content subject to the ITAR administered by the U.S. Department of State, or the EAR administered by the U.S. Department of Commerce;
+c) **Connected Third-Party Accounts.** When you use a connector to access a third-party account, you authorize us to access information and take actions in that account only as needed to carry out your instructions and only within the permissions you have granted us. The third-party provider's permission settings may further limit what we can access or do. You are responsible for ensuring that your instructions are lawful and that the permissions you grant are appropriate for the task. Except as required by applicable law, we have no obligation to independently verify either matter when acting within those instructions and permissions. By connecting an account, you confirm that you have the authority to grant us the access you request, that our use of that access as instructed complies with the provider's rules, and that your arrangements with the provider do not impose additional obligations on us. You are responsible for the consequences if the provider detects your use of the connector and, as a result, restricts or terminates your access. You are also responsible for complying with the provider's applicable terms, including its privacy terms, for resolving disputes between you and the provider, and for the consequences of granting permissions or giving instructions beyond your authority. To the extent permitted by applicable law, we are not liable for losses arising from those matters when we have acted within your instructions and the permissions you granted.
 
-    a) process, store, or transmit any Protected Health Information (PHI) or other data regulated under the Health Insurance Portability and Accountability Act （HIPAA）, its implementing regulations, or any amendments thereto;
+11. If you use our service in the United States, you, together with your affiliates, employees, service providers, end users and any third parties under your direction or control, shall not use the Services to:
 
-    b) process, store, or transmit any Nonpublic Personal Information (NPI) subject to the GLBA, or any regulations promulgated thereunder; or
+    a) process, store, or transmit any technical data, software, or content subject to the ITAR administered by the U.S. Department of State, or the EAR administered by the U.S. Department of Commerce;
 
-    c) process or store personal information of children under the age of 13 in a manner that violates COPPA or any regulations promulgated thereunder.
+    b) process, store, or transmit any Protected Health Information (PHI) or other data regulated under the Health Insurance Portability and Accountability Act （HIPAA）, its implementing regulations, or any amendments thereto;
+
+    c) process, store, or transmit any Nonpublic Personal Information (NPI) subject to the GLBA, or any regulations promulgated thereunder; or
+
+    d) process or store personal information of children under the age of 13 in a manner that violates COPPA or any regulations promulgated thereunder.
+
+12. **Managed Agents**
+
+    a) **Managed Execution and Authorization**
+
+    Managed Agents is a service that lets you configure agents and have us run them on your behalf. When you use Managed Agents, you authorize us to create sessions, call models and tools, run scheduled tasks, and generate outputs within the scope you configure. You are responsible for your agent configurations, the permissions you grant to tools, and the instructions you give your agents. An end user's input, a response from a third party, or a tool result does not, by itself, constitute authorization from you or your administrator. High-impact actions, such as sending messages, deleting data, publishing content externally, or making payments, require express authorization for the specific action from you or an administrator with the necessary permissions.
+
+    Organization administrators may view and manage agents and related data across all projects in their organization. Project members may view and manage agents and related data only in projects to which they belong. The data accessible to each role depends on the permissions set by the organization and the capabilities described in the product documentation. It may include session records, agent configurations, tool permissions, information about stored credentials, task logs, and outputs.
+
+    The organization is responsible for assigning roles and permissions and for actions its administrators take in that capacity, including viewing, managing, exporting, and deleting data. The organization must inform members that they are using a managed environment and that administrators may access and process the data members submit and the associated logs within the scope of their permissions. The organization must obtain any necessary consent or authorization from its members. The organization and the administrators concerned are responsible for disputes and losses arising from a failure to give the required notice, unauthorized access by an administrator, or an administrator's misuse of member data. If a member leaves or is removed, a member's role changes, or the organization is dissolved, administrators may delete, transfer, or otherwise handle the relevant data associated with that member.
+
+    b) **Tool Execution and Confirmation**
+
+    You may configure tools to run automatically or to require confirmation before execution. You may also disable individual tools. Built-in tools and Model Context Protocol (MCP) tools are enabled by default. For high-impact actions, you must obtain the necessary authorization in advance and choose confirmation settings appropriate to the risk. The product documentation describes the confirmation options available for each method of access. If you use a third-party channel that does not support confirmation before execution, enable only tools that you have authorized to run automatically.
+
+    Stopping or deleting a session does not undo actions the session has already initiated in an external service. Tasks already in progress are billed based on actual usage under the applicable billing rules.
+
+    c) **Third-Party Tools**
+
+    Agents may use tools we operate, tools offered or made available through Z.ai by third-party providers, third-party MCP tools or APIs you specify, and tools you run yourself. Where a third-party provider is involved, its applicable terms govern your use of its tools or services.
+
+    For tools provided by a third party or run by you, our responsibility is limited to the parts of the tool call and the return of results that we control. To the extent permitted by applicable law, we are not responsible for the security, availability, or legal compliance of those tools to the extent these matters are outside our control. You must assess whether the tools are suitable for your use and are responsible for the consequences of using them.
+
+    d) **Stored Credentials**
+
+    You may store credentials for third-party services, such as OAuth tokens and API keys, with us solely for use by the agents you configure. We will keep those credentials confidential, control access to them, and will not use them to train models.
+
+    Deleting a credential from Z.ai does not revoke the authorization you granted to the third-party provider. To revoke that authorization, use the provider's settings or the revocation option we make available. You are responsible for losses caused by your misconfiguration, misuse in violation of applicable requirements, or grant of permissions beyond the scope you are authorized to grant.
+
+    e) **Connected Channels and End Users**
+
+    If you connect an agent to a group chat, email service, website customer support channel, workplace tool, or another service used by end users, you are the provider of the service you offer to those end users. You must obtain any necessary consent, provide the notices required by applicable law, and comply with applicable requirements for labeling AI-generated or synthetic content.
+
+    Organization administrators and project members may view sessions, resources, and configurations within the scope of their respective permissions. The product documentation describes which group messages, quoted messages, attachments, and shared memories an agent can access. Disconnecting a channel does not automatically delete existing sessions, memories, or audit records. Those records remain subject to the applicable retention rules.
+
+    f) **Intellectual Property**
+
+    You and any other applicable rights holders retain your respective rights in the agents you configure and the code and skills you upload. We may use those materials only as needed to host and run your agents. Rights in content returned by a third-party tool are governed by your agreement with the relevant provider. Open-source components remain subject to their applicable licenses.
+
+13. **Cloud**
+
+    a) Cloud stores files you upload and can also automatically save files generated for you by Z.ai. Files and other content you upload or store through Cloud or other file storage features must comply with applicable law, these Terms, and the Platform Rules. Your content must not infringe the rights of others. We may review content for security and compliance purposes as permitted by law. If we determine, through monitoring, a complaint, or otherwise, that content violates these requirements, we may remove it or block access to it without prior notice and, depending on the circumstances, restrict or discontinue the relevant service.
+
+    b) You should keep up-to-date backups of important files and other content. We have no obligation to restore content removed because of your violation of these requirements if the removal was consistent with applicable law and these Terms.
+
+14. **Website Publishing and Hosting**
+
+    a) **Hosting infrastructure.** We use cloud infrastructure provided by Alibaba Cloud to deploy, run, and host websites for you. Your use of this feature is subject to these Terms and the applicable Platform Rules.
+
+    b) **Publication, commercial use, and operation of your website.** Before publishing a website, you must review its content and functionality, check what information will be made public, and ensure that you have the necessary rights or permissions. **You may not use a website generated, published, or hosted through this feature for commercial purposes unless we separately and expressly authorize you to do so. Purchasing a plan does not, by itself, grant that authorization.**
+
+    Once you publish a website, anyone may access the content you make public. You are responsible for ensuring that the content and configurations you provide and the activities you conduct through your website comply with applicable law. You must not distribute unlawful information, infringe the rights of others, or compromise network or data security.
+
+    You are responsible for the products, services, and commitments you offer to others through your website. By providing website generation, publishing, or hosting, we do not approve, endorse, recommend, or guarantee your website content, business activities, or transactions. You are responsible for handling disputes arising from your content, business activities, or commitments to others and for any resulting liability under applicable law.
+
+    c) **Service availability and liability.** Cloud infrastructure failures and network disruptions may affect website deployment or access. If this happens, we will provide reasonable troubleshooting assistance and coordinate with the relevant providers as appropriate. To the extent permitted by applicable law, we are not liable for losses directly caused by your unlawful use of the feature, your failure to follow operating instructions clearly brought to your attention, or defects in code or configurations you supply or modify.
+
+    **We do not guarantee that this feature will meet your particular requirements or that your website will always be available, operate without interruption, or be free of errors. To the extent permitted by applicable law, we are not liable for publication failures, interruptions in access, or data loss caused by failures, changes, suspensions, or discontinuation of third-party cloud services, or by other events beyond our reasonable control. We are also not liable for resulting business interruption, loss of business opportunities, loss of anticipated profits, or other indirect losses.** Nothing in this paragraph relieves us of liability for our own breach of these Terms or our own fault, or of any liability we must bear under applicable law.
+
+    d) **Enforcement.** If we have reasonable grounds to believe that your website contains unlawful content, infringes the rights of others, or threatens network or data security, we may take measures proportionate to the risk. These may include requiring you to correct the issue, restricting access, suspending the website, or taking it offline. We will cooperate with the competent authorities as required by applicable law.
+
+    e) **Resource limits, service term, and termination.** The service details shown to you before you activate or use this feature specify the applicable resource limits, period of use, conditions under which hosting resources may be reclaimed, and any fees. Once a website is taken offline, it will no longer be accessible to the public through this feature. When the service expires or ends, we will handle the associated hosting resources and data in accordance with the rules disclosed to you in advance. You should make copies of any content or data you need to keep before that happens.
+
+    Resource limits cover the number of websites you may have online at the same time, monthly data transfer, monthly requests, and storage space. If your Z.ai account is linked to a ZCode account, websites published through either service count toward the same limits. **If you exceed your monthly data transfer or request limit, public access will be suspended for the remainder of that month. Republishing the same website replaces the live version. The previous version is not retained.**
+
+    **Unless applicable law requires otherwise or we expressly agree otherwise with you, we do not undertake to provide ongoing backups, long-term storage, or recovery of website content or data generated while your website is running. If data cannot be recovered because you failed to make a backup after receiving clear instructions to do so, used the feature incorrectly, or the hosting resources were reclaimed in accordance with applicable law and these Terms, we have no obligation to restore the data or compensate you for the resulting loss.**
 
 ## IV. Content
 
@@ -140,19 +218,19 @@ We have the right to restrict, suspend or terminate your access to or use of the
 
 3. You further agree and acknowledge that:
 
-   a) Service Improvement and Development. For individual users, we reserve the right to process any User Content to improve our existing Services and/or to develop new products and services, including for our internal business operations and for the benefit of other customers. You hereby explicitly authorize and consent to our: (i) utilization and storage of User Content that does not constitute personal data for the purpose of developing and improving our machine learning and artificial intelligence technologies; and (ii) processing and storage of such User Content in locations outside of the jurisdiction where you access or use the Services.
+   a) Service Improvement and Development. For Consumer Users, we reserve the right to process any User Content to improve our Services and/or products. You hereby consent to our: (i) utilization and storage of User Content that does not constitute personal data for the purpose of developing and improving our machine learning and artificial intelligence technologies; and (ii) processing and storage of such User Content in locations outside of the jurisdiction where you access or use the Services.
 
-   b) Data Collection and Usage. We may collect performance and usage metrics and data pertaining to your access and/or utilization of the Services, which may include, but is not limited to, model versions, inferences, upload times, as well as processing, diagnostic, and other technical data. We retain the right to use such metrics and data to enhance the quality, functionality, and other aspects of the Services and their underlying technologies.
+   b) Data Collection and Usage. We may collect technical and operational metrics about your access to and use of the Services, such as model versions invoked, request timestamps, token counts, latency, status codes, error and crash reports, and similar diagnostic data necessary to operate, secure, maintain, and improve the quality, reliability, and performance of the Services.
 
    c) Public Sharing of User Content. Should you activate any features or functionalities of the Services (as applicable, and which we may, at our sole discretion, make available from time to time) that enable the public sharing of any User Content, you hereby agree and acknowledge that, notwithstanding any other provision within these Terms, any individual or entity with whom you have shared such content shall have the unrestricted right to access, use, save, reproduce, distribute, display, and transmit such content without limitation. You further agree that we shall not be held liable to you for any consequences arising from such public sharing and subsequent use of the User Content by third parties.
 
 4. **Ownership of User Content.** As between you and us, and to the fullest extent permitted by applicable law, you retain all rights, title, and interest in the Prompts you submit and the Outputs generated specifically at your request and provided to you as a response to your submitted Prompts. You acknowledge and agree that the Outputs generated may lack uniqueness and could be similar or identical to Outputs generated for other users or any Third Party. Consequently, your rights in specific Outputs, if any, may not extend to Outputs generated at the request of other users or any Third Party.
 
-5. **Our Use of User Content.** For individual users, we may use User Content to provide, maintain, develop, and improve our Services, comply with laws, enforce our terms, and ensure Service safety. Contact us with any concerns about our use of User Content. You grant us and our affiliates an unconditional, irrevocable, non-exclusive, royalty-free, fully transferable, sub-licensable, perpetual, worldwide license to access, use, host, modify, communicate, reproduce, adapt, create derivative works from, publish, perform, and distribute your User Content, and to authorize others to do so, in any format and on any platform. You also grant us a similar license to use your username and profile picture to identify you as the source of User Content. We may disclose your identity to third parties, including advisors, subcontractors, and those claiming User Content infringes their rights.
+5. **Our Use of User Content.** For Consumer Users, we may use User Content to provide, maintain, develop, and improve our Services, comply with laws, enforce our terms, and ensure Service safety. Contact us with any concerns about our use of User Content. You also grant us a similar license to use your username and profile picture to identify you as the source of User Content. We may disclose your identity to third parties, including advisors, subcontractors, and those claiming User Content infringes their rights.
 
 6. You waive any rights to prior review or approval of marketing materials related to User Content, and all privacy and publicity rights. You also waive any moral rights under the Copyright Act 2021 of Singapore, the rights described in Article 6bis of the Berne Convention for Protection of Literary and Artistic Works 1886, or any other rights of a similar laws. If any such rights cannot be waived, you agree not to assert them.
 
-7. **For enterprises and developers using API Services, we will not use your User Content for developing or improving Services unless you explicitly agree to such use. Please refer to Additional Terms for further details.**
+7. **For Business Users using API Services, we will only use User Content submitted through API Services as necessary to provide the API Services, comply with applicable law, enforce our policies, prevent abuse, operate, maintain and improve the Services. We will not train models on such User Content, except as necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback and troubleshooting requests you submit. Aggregated or de-identified statistics that are not associated with you or your End Users are not User Content.**
 
 ## V. IP Rights and Usage Terms
 
@@ -210,7 +288,7 @@ We have the right to restrict, suspend or terminate your access to or use of the
 
    f) If you are an individual, you must sign the notice. If you are an organization, the notice must bear your official seal.
 
-4. **Processing and response time.** Upon verifying the authenticity of your claim, we will remove or disable access to the reported content. Please be aware that due to the time required for artificial intelligence model training, our removal or disabling measures may not take effect immediately. We appreciate your understanding.
+4. **Processing and response time.** Upon verifying the authenticity of your claim, we will remove or disable access to the reported content. Please be aware that due to the time required for artificial intelligence model training, our removal or disabling measures may not take effect immediately. Due to technical processing, caching, and distribution across our systems, our removal or disabling measures may not take effect immediately. We appreciate your understanding.
 
 5. We will only process English-language copyright notices that strictly comply with the applicable laws, and these Terms. Non-compliant notices will not be processed.
 
@@ -220,7 +298,7 @@ We have the right to restrict, suspend or terminate your access to or use of the
 
 ## VII. Paid Accounts
 
-1. When you use our fee-based Services, you may need to prepay for such Services. Your balance will be consumed if you use our paid services, and we reserve the right to suspend services if your balance are insufficient.
+1. When you use our fee-based Services, you may need to prepay for such Services. Your balance will be consumed if you use our paid services, and we reserve the right to suspend services if your balance is insufficient.
 
 2. We have the right to determine the charging standards for fee-based services. The specific charging standards including but not limited to recharge methods, billing prices, consumption methods, and free quota for paid services are subject to the standards published on the relevant fee-based service pages. You may choose and pay for the corresponding Services according to your needs.
 
@@ -246,13 +324,13 @@ TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW:
 
 1. **Service limitations and no guarantees.** You acknowledge that despite our best efforts, due to inherent technical limitations in the technology supporting Z.ai’s services, we cannot guarantee the following:
 
-   a) Z.ai may not meet your specific needs or expectations, and any products, services, or content obtained through we may not fulfill your intended purposes.
+   a) Z.ai may not meet your specific needs or expectations, and any products, services, or content obtained through us may not fulfill your intended purposes.
 
    b) We do not guarantee that the content generated by Z.ai will be 100% accurate, reliable, complete, functional, timely, secure, error-free, uninterrupted, or continuously stable. You should not rely on Z.ai’s Outputs as your sole source of factual information or as a substitute for professional advice.
 
    c) Although Z.ai applies AI-driven filtering mechanisms, some Outputs may still contain inaccuracies, inconsistencies, or material that could be deemed inappropriate. The Output of our Services does not represent the views or opinions of us, and you are responsible for assessing its accuracy and suitability, including conducting human review where necessary.
 
-   d) Z.ai does not comprehend user inputs in the same way as a human, nor does it recognize underlying risks or ethical implications. The Outputs does not constitute advice or recommendations. You must make independent decisions based on your circumstances, and we are not liable for any risks or direct or indirect losses arising from reliance on Z.ai.
+   d) Z.ai does not comprehend user inputs in the same way as a human, nor does it recognize underlying risks or ethical implications. The Outputs do not constitute advice or recommendations. You must make independent decisions based on your circumstances, and we are not liable for any risks or direct or indirect losses arising from reliance on Z.ai.
 
 2. **Exemption from liability for service disruptions.** Z.ai fulfills its basic obligations as required by law; however, we are not liable for any failure, defect, delay, or modification in service performance due to:
 
@@ -264,13 +342,9 @@ TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW:
 
 3. **"As is" and "as available" disclaimer.** Unless otherwise explicitly stated in a written agreement, all information, content, materials, products, and services provided through Z.ai, including its generated content, are offered strictly on an “as is” and “as available” basis without any warranties of any kind.
 
-4. **Exclusion of certain damages.** Neither we nor our affiliates, licensors, suppliers, or distributors shall be liable for any indirect, incidental, special, consequential, or exemplary damages. This includes, but is not limited to, damages for lost profits, loss of goodwill, loss of data, loss of use, or other intangible losses, even if we were advised of the possibility of such damages.
+4. **Exclusion of certain damages.** Neither we nor our affiliates, licensors, suppliers, or distributors shall be liable for any indirect, incidental, special, consequential, or exemplary damages. This includes, but is not limited to, damages for lost profits, loss of goodwill, loss of data, loss of use, or other intangible losses, even if we were advised of the possibility of such damages. We are not liable for data deletion or loss caused by your own deletion or misoperation, force majeure, or third-party causes. After termination, we have no obligation to retain or return your data except as required by law. Nothing in this Section IX excludes liability that cannot be excluded under applicable law.
 
-5. **Cap on liability.** Our total liability under these Terms shall not exceed the greater of:
-
-   a) The amount you paid for the service that led to the claim within the 6 months preceding the liability, or
-
-   b) One hundred dollars (\$100).
+5. **Cap on liability.** Our total aggregate liability arising out of or relating to these Terms shall not exceed the service fees you actually incurred for applicable Services that gave rise to the claim, in the one (1) month immediately preceding the event giving rise to such claim. Gift credits, coupons, unused prepaid amounts, and free services are not counted. For free, trial, or beta service, total liability shall not exceed one hundred US dollars (US\$100).
 
 6. **Jurisdictional variations.** Some jurisdictions do not allow certain warranty disclaimers or limitations on liability. In such cases, the limitations set forth in this section will apply only to the maximum extent permitted by the laws of your country or state of residence, and you may have additional rights under local law.
 
@@ -312,7 +386,7 @@ TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW:
 
 2. **Termination by us.** We reserve the right to terminate your access to the services by deleting your account under the following circumstances:
 
-   a) **Violation of the service agreement** – If you breach the terms of these Terms, we may terminate your access in accordance with its enforcement policies. You will be notified upon termination. If you attempt to re-register under your own or any third party’s name after termination, we reserves the right to terminate your access again.
+   a) **Violation of the service agreement** – If you breach the terms of these Terms, we may terminate your access in accordance with its enforcement policies. You will be notified upon termination. If you attempt to re-register under your own or any third party’s name after termination, we reserve the right to terminate your access again.
 
    b) **Inability to contact you** – If the email or phone number provided during registration is no longer valid or cannot receive messages, and you fail to update your contact details within three business days after being notified, or if we cannot reach you through any means provided at registration.
 
@@ -328,7 +402,7 @@ TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW:
 
 ## XII. General
 
-1. **Entire agreement.** These Terms represent the complete and final agreement between you and us regarding the Services and any related matters, replacing any previous written or verbal agreements on the same subject.
+1. **Entire agreement.** These Terms represent the complete and final agreement between you and us regarding the Services and any related matters. Notwithstanding the foregoing, if you and we have entered into a separate written agreement governing the retention or use of your User Content (including any restriction on model training or a zero data retention arrangement), that agreement prevails over any conflicting provision of these Terms or the Additional Terms. Such an agreement will not be superseded or amended by any update to these Terms or the Additional Terms unless you and we expressly agree in writing.
 
 2. **Updates and changes.** We continually develop and improve our Services and may update these Terms or the Services themselves from time to time. Changes may occur due to:
 
@@ -342,7 +416,7 @@ TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW:
 
    e) Adaptation to new technologies.
 
-   We will notify you of these changes by updating our website, sending an email, or using other appropriate communication methods with at least 30 days advance notice.
+   We might give you reasonable advance notice of changes to these Terms or the Services that materially affect your rights or obligations.
 
    Any changes take effect as soon as they are posted on our website. If you disagree with the updated Terms, you must stop using the Services immediately and notify us in writing to close your account. Continuing to use the Services after notification means you accept the updated Terms.
 
@@ -356,7 +430,7 @@ TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW:
 
 7. **No assignment without consent.** You cannot transfer, assign, sublicense, or subcontract your rights or obligations under these Terms to anyone else without our prior written consent.
 
-8. **Breach and remedial actions.** If you engage in any of the following actions, it will be considered a breach of contract, and we reserve the right to take appropriate measures:
+8. **Breach and remedial actions.** We may take the following measures to address actual or suspected breaches of these Terms.
 
    a) We have the right to review your registration information and service usage. If we identify or suspect any issues, we may issue inquiries or require corrective action. If you fail to provide a reasonable response within a reasonable timeframe, we may take measures such as restricting, blocking, or deleting your registration information or service access.
 
@@ -392,7 +466,7 @@ You have the right to submit complaints and reports by emailing [user\_feedback@
 
 ## Additional Terms for API Services
 
-The use of API services (**“API Services”**) by business and developers on Z.ai platform is also governed by these Additional Terms for API Services (**“Additional Terms”**). Terms that are not defined in these Additional Terms have the meanings given in the Terms. For business and developers’ use of API Services, in case any inconsistency exists between the Terms and Additional Terms, the Additional Terms shall prevail.
+The use of API services (**“API Services”**) by Business Users on Z.ai platform is also governed by these Additional Terms for API Services (**“Additional Terms”**). Terms that are not defined in these Additional Terms have the meanings given in the Terms. For Business Users' use of API Services, in case any inconsistency exists between the Terms and Additional Terms, the Additional Terms shall prevail.
 
 ### 1. Use API Services
 
@@ -402,13 +476,13 @@ b) You are solely responsible for the systems, applications, or functions develo
 
 c) You shall establish organizational and technical measures in accordance with the requirements provided under applicable laws and regulations, including but not limited to user management, data security, monitoring, warning, and emergency disposal, to ensure the integrity, confidentiality, and availability of your systems, networks, information, and data, preventing risks such as data security, public opinion, or misuse and abuse of products or services.
 
-d) You must truthfully and accurately disclose the use of models from the Z.ai (and other models, if applicable) in accordance with relevant regulations and supervisory requirements. You may not make false or misleading disclosures, labels or displays regarding products and services that are not making use of models from the Z.ai
+d) You must truthfully and accurately disclose the use of models from the Z.ai (and other models, if applicable) in accordance with relevant regulations and supervisory requirements. You may not make false or misleading disclosures, labels or displays regarding products and services that are not making use of models from the Z.ai.
 
 e) Given that API-returned information may not be flawless, you shall promptly take deletion, blocking, withdrawal and other disposal measures in accordance with the law for illegal and harmful information discovered or notified, to ensure lawful and compliant operation of applications.
 
 f) You and End Users must not engage in any of the following improper uses of the Z.ai during your use of our API Services, including but not limited to:
 
-i. Use the Services and End User Content (as defined in Section 3) in a way that violate applicable laws or our policies;
+i. Use the Services and End User Content (as defined in Section 3) in a way that violates applicable laws or our policies;
 
 ii. Any attempt to extract data, parameters, or code from the Z.ai;
 
@@ -428,7 +502,7 @@ ix. Any tampering with or falsification of software instructions or operational 
 
 x. Any access to or use of our software and services through unauthorized third-party software, plugins, add-ons, or systems, or any development/publication/distribution of such tools;
 
-xi. Any direct or authorized interference with the Z.ai, including its components, modules, or data, whether conducted personally or through third-party software;
+xi. Any direct or unauthorized interference with the Z.ai, including its components, modules, or data, whether conducted personally or through third-party software;
 
 xii. Except for authorized integration with your specific business scenarios, any use of the Z.ai's models, prompts, or model-generated content for the development, training, labeling, fine-tuning, optimization, iteration, or similar activities related to external models is strictly prohibited. Furthermore, any utilization of platform models or exported data to develop, train, or enhance algorithms or models that compete with us;
 
@@ -440,11 +514,13 @@ xiv. Any other unauthorized actions or usage potentially detrimental to our inte
 
 a) We will collect and process data you provide as set forth in the Data Processing Addendum for API Services.
 
+b) Unless you have entered into a separate written agreement with us that provides otherwise, we may retain such Inputs and Outputs solely as necessary to provide the API Services, to detect, prevent, and address abuse, fraud, security incidents, and violations of our policies, to comply with applicable law or a valid legal process, or to address feedback or troubleshooting requests you submit. Retained content is kept only to the minimum extent necessary for the purpose that justified its retention and is not used to train models except as provided in these Additional Terms. If you have entered into a separate written agreement with us that sets out different storage or retention terms (including zero data retention), that agreement prevails over this Section 2.
+
 ### 3. End User Content
 
 a) You and End User might provide Input and generate Output (collectively **"End User Content"**) through the applications or services you provided/developed by using our API Services. We won't claim ownership over your Input and End User Content.
 
-b) We will only use End User Content as necessary to provide you with the API Services, comply with applicable law, enforce our policies, and prevent abuse. \[We will not use End User Content to develop or improve Services, unless you explicitly agree to such use.]
+b) We will only use End User Content as necessary to provide you with the API Services, comply with applicable law, enforce our policies, prevent abuse, and operate, maintain, improve the Services. We will not train models on End User Content, except as necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback or troubleshooting requests you submit. Aggregated or de-identified statistics that are not associated with you or your End Users are not End User Content and may be used to operate, maintain, and improve the Services.
 
 c) You are responsible for all End User Content. You warrant that the Input has all rights, licenses and permission required to provide Input to the Services. You are responsible for managing the accuracy, safety, legality, and compliance of End User Content, establishing mechanisms including but not limited to content review, user management, data security, monitoring and early warning, and emergency response.
 
