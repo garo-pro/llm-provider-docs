@@ -15,7 +15,7 @@ GLM Coding Team Plan is a self-service subscription for enterprises and teams. B
 * **on-demand usage overage and budget control**: Keep services running after the included quota is used by enabling on-demand usage overage. Set per-member spending limits to protect key projects and prevent unexpected costs from high-frequency usage.
   \
   (*Limited-time offer: Overage usage is billed at a 10% discount from the model API list price.*)
-* **Centralized billing and invoicing**: Consolidate billing, invoicing, and reconciliation across the organization. Verified enterprises can request special VAT invoices, reducing finance and reimbursement overhead.
+* **Centralized billing and invoicing**: Consolidate billing, invoicing, and reconciliation across the organization. Special VAT invoices can be requested if required, reducing finance and reimbursement overhead.
 * **Data is not used for model training by default**: Code, prompts, conversations, and related content are excluded from model training by default, helping protect your organization’s core R\&D assets.
 * **Early access to new flagship models and features (*Premium Seat only*)**: Get priority access to the latest models to help teams continuously improve their AI coding experience and development efficiency.
 * **Priority access during peak hours (*Premium Seat only*)**: Benefit from more reliable resource allocation and response times during periods of high demand, with fewer delays, rate limits, and productivity disruptions.
