@@ -82,9 +82,11 @@ for review from the [plugin submission portal](https://platform.openai.com/plugi
 
 ### Start the review process
 
-In the plugin submission portal:
+Before you upload the ZIP, include the server URL and
+[authentication settings](https://developers.openai.com/plugins/deploy/submission#configure-authentication-for-submission)
+in the MCP manifest.
 
-1. Add your MCP server details (as well as OAuth credentials if OAuth is selected), and then select **Scan Tools**.
+1. In the dashboard, check the server settings, enter the OAuth client secret if required, and select **Scan Tools**.
 2. Complete the required fields in the submission form and check all confirmation boxes. You will need to provide the plugin name, logo, description, company and privacy policy URLs, MCP and tool information, test prompts and responses, and localization information.
 3. Select **Submit for review**.
 

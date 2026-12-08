@@ -106,8 +106,8 @@ confirmation.
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `plugin_name_mismatch`       | The package name in an update must match the existing plugin name.                                                                                                                                                                                                                          |
 | `plugin_version_unchanged`   | A new release must use a different manifest `version`; reusing the published version requires confirmation.                                                                                                                                                                                 |
-| `mcp_configuration_excluded` | MCP configuration is excluded unless your organization is approved for [local MCP submissions](https://developers.openai.com/plugins/deploy/desktop-only). For a local MCP plugin, ask your OpenAI representative to confirm the submitting organization is allowlisted. Submit remote MCP servers through **With MCP**. |
-| `app_configuration_excluded` | ZIP uploads must not include `apps` or `.app.json`. Submit remote MCP servers through **With MCP**; for local MCP servers, follow the [desktop-only submission instructions](https://developers.openai.com/plugins/deploy/desktop-only).                                                                                 |
+| `mcp_configuration_excluded` | **Skills only** skips MCP settings unless your organization has approval for [local MCP submissions](https://developers.openai.com/plugins/deploy/desktop-only). For a remote MCP server, include its URL and [authentication settings](https://developers.openai.com/plugins/deploy/submission#configure-authentication-for-submission) in your ZIP. |
+| `app_configuration_excluded` | Remove `apps` and `.app.json` from the ZIP. Declare remote servers in the MCP manifest. For local servers, follow the [desktop-only submission instructions](https://developers.openai.com/plugins/deploy/desktop-only).                                                                                                 |
 | `claude_format_normalized`   | `.claude-plugin/plugin.json` is converted to `.codex-plugin/plugin.json`, with missing interface defaults and normalized text fields added by the portal.                                                                                                                                   |
 | `manifest_normalized`        | The portal saves the normalized manifest as `.codex-plugin/plugin.json`; changed fields require confirmation.                                                                                                                                                                               |
 | `developer_name_defaulted`   | The listing’s developer name is set automatically from your selected verified developer identity, regardless of the name in your ZIP.                                                                                                                                                       |
@@ -319,6 +319,27 @@ these generated files. Fix the source portable configuration; don't rename
 | `mcp_server_name_empty`       | Every MCP server name must contain at least one non-whitespace character.                     |
 | `mcp_server_wrong_type`       | Each `mcpServers.<server-name>` value must be an object containing that server's declaration. |
 
+### Incomplete MCP authentication
+
+If you see `mcp_auth_incomplete`, the ZIP is missing required authentication
+settings or uses an unsupported method, such as an API key. Edit the remote server's
+`extensions["com.openai"].auth` object in `mcp.json` (Agent Plugins) or
+`.mcp.json` (Codex).
+
+If the server doesn't use authentication, set `type` to `"none"`.
+
+If `type` is `"oauth"` or `"mixed"`, include `authorizationUrl` and `tokenUrl` even if
+your provider publishes them in discovery metadata. Use HTTPS for all OAuth
+endpoints. Set `client.mode` to match your provider.
+
+- For `"dcr"`, add `registrationUrl` to `auth`.
+- For `"provided"`, add `client.clientId`.
+- For `"cimd"`, include only `mode` in `client`.
+
+Check the [MCP authentication examples](https://developers.openai.com/plugins/build/plugins#configure-mcp-authentication),
+rebuild the ZIP, and upload it again. Enter any client secret in the dashboard.
+Never include it in the ZIP.
+
 ## Skill errors
 
 | Name                                      | Requirement                                                                                   |
@@ -436,8 +457,10 @@ dimension limits below. These rules apply to packaged branding assets.
 
 The shared package checks validate `.app.json` when a plugin references
 registered MCP servers. The submission portal doesn't publish references to
-existing integrations. A **Skills only** upload removes `.app.json`. Use
-**With MCP** to submit the MCP server directly.
+existing integrations. A **Skills only** upload removes `.app.json`. For a public
+submission, include the remote server's URL and
+[authentication settings](https://developers.openai.com/plugins/deploy/submission#configure-authentication-for-submission)
+in the MCP manifest.
 
 For local or workspace packages, the top-level `apps` object maps each MCP
 server alias to a registered server entry. These configuration names and error
@@ -456,7 +479,7 @@ codes retain their literal `app` spelling.
 | `app_id_format`                 | Each server entry's `id` must begin with `asdk_app_`, `connector_`, or `templated_apps_`, followed by a letter or digit and then only letters, digits, `_`, or `-`. |
 | `app_entry_optional_wrong_type` | Each server entry's `optional` value must be `true` or `false` when provided.                                                                                       |
 | `app_entry_required_wrong_type` | Each server entry's `required` value must be `true` or `false` when provided.                                                                                       |
-| `app_not_eligible`              | A local or workspace package must reference an eligible, available MCP server. Directory submissions must use **With MCP** and submit the MCP server directly.      |
+| `app_not_eligible`              | A local or workspace package must reference an eligible, available MCP server. For directory submissions, declare the server in the MCP manifest.                   |
 
 ## Package warnings
 

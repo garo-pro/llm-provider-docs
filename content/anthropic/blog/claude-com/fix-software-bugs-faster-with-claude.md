@@ -109,7 +109,7 @@ Every edit is local, permissioned, and reversible. By default, Claude Code reque
 
 ### Validate fixes with tests
 
-Claude Code generates and runs tests verifying the bug is resolved and surrounding behavior remains stable:
+Claude Code [generates and runs tests verifying the bug is resolved](https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills) and surrounding behavior remains stable:
 
 - Write a test that reproduces this bug
 - Generate integration tests for this fix
@@ -126,7 +126,7 @@ Generates descriptive commit messages, crafts clear PR descriptions, links chang
 
 **Claude.ai**: Ideal for quick error analysis, hypothesis generation, and understanding stack traces. Free web interface accessible from any browser, desktop, or mobile device. No setup required.
 
-**Claude Code**: Built for autonomous debugging across large codebases. Handles multi-file investigations, and implements fixes. Requires npm installation and Claude API or Claude subscription.
+**Claude Code**: Built for [autonomous debugging across large codebases](https://claude.com/resources/articles/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start). Handles multi-file investigations, and implements fixes. Requires npm installation and Claude API or Claude subscription.
 
 ## Real results: Ramp's faster incident resolution
 

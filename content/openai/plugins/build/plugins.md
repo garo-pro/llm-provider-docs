@@ -681,7 +681,7 @@ Plugins containing lifecycle hooks aren't eligible for the
 Configure portable MCP servers in root `mcp.json`. Include the Agent Plugins
 MCP schema and a named entry under `mcpServers`.
 
-Remote HTTP server:
+This remote server doesn't require sign-in, so its `auth.type` is `"none"`.
 
 ```json
 {
@@ -689,43 +689,44 @@ Remote HTTP server:
   "mcpServers": {
     "docs": {
       "type": "streamable-http",
-      "url": "https://example.com/mcp"
+      "url": "https://example.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": { "type": "none" }
+        }
+      }
     }
   }
 }
 ```
 
-For public submission, submit the remote HTTPS endpoint through **With MCP**.
-For local MCP servers, follow
-[Submit desktop-only plugins](https://developers.openai.com/plugins/deploy/desktop-only).
-
 #### Configure MCP authentication
 
-Declare authentication under each server's
-`extensions["com.openai"].auth` object in `mcp.json`. These settings belong to
-the MCP server, not the OpenAI extension in `plugin.json`.
+For a new public submission, set `extensions["com.openai"].auth.type` on the
+remote server entry in `mcp.json`.
 
-Choose an authentication method for your server:
+| Server access                   | `auth.type` |
+| ------------------------------- | ----------- |
+| No sign-in required             | `"none"`    |
+| OAuth required                  | `"oauth"`   |
+| Both anonymous and OAuth access | `"mixed"`   |
 
-| Method                            | Configuration                                                    |
-| --------------------------------- | ---------------------------------------------------------------- |
-| No authentication                 | `auth.type: "none"`                                              |
-| OAuth                             | `auth.type: "oauth"`, with optional client registration settings |
-| Public and OAuth-protected access | `auth.type: "mixed"`                                             |
-| API key                           | `auth.type: "api_key"`, with a header scheme                     |
+For `oauth` and `mixed`, include `authorizationUrl`, `tokenUrl`, and `client.mode`
+in `auth`. For dynamic client registration, also include `registrationUrl`.
+Use HTTPS for all endpoints. Include these URLs even if your server publishes
+them in its [OAuth metadata](https://developers.openai.com/plugins/build/auth#publish-oauth-metadata-from-your-authorization-server).
 
-The manifest declares connection settings, not secret credentials. For portal
-setup, client secret entry, and supported submission methods, see
-[Configure authentication for submission](https://developers.openai.com/plugins/deploy/submission#configure-authentication-for-submission).
+These [upload requirements](https://developers.openai.com/plugins/deploy/submission#configure-authentication-for-submission)
+don't apply to local development or [desktop-only MCP servers](https://developers.openai.com/plugins/deploy/desktop-only).
+For [plugin templates](#package-plugin-templates), OpenAI can discover endpoints
+from each customer's server.
 
 #### Use a registered OAuth client
 
-Use `client.mode: "provided"` when you have registered an OAuth application
-with your provider. Set `clientId` to that application's client ID. This
-configures the plugin's OAuth client.
-
-For example, configure a remote server with a registered client and explicit
-OAuth endpoints:
+If you registered an OAuth client with your provider, set `client.mode` to
+`"provided"` and put its ID in `client.clientId`. If the client needs a secret,
+enter it in the dashboard when you connect the server. Never include a client
+secret in the ZIP.
 
 ```json
 {
@@ -738,13 +739,13 @@ OAuth endpoints:
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://example.com/oauth/authorize",
+            "tokenUrl": "https://example.com/oauth/token",
             "client": {
               "mode": "provided",
               "clientId": "docs-client",
               "tokenEndpointAuthMethod": "client_secret_basic"
             },
-            "authorizationUrl": "https://example.com/oauth/authorize",
-            "tokenUrl": "https://example.com/oauth/token",
             "baseScopes": ["docs:read"]
           }
         }
@@ -754,88 +755,80 @@ OAuth endpoints:
 }
 ```
 
-Replace the URL, client ID, endpoints, and scopes with your provider's values.
-Omit endpoint overrides when OAuth discovery supplies them. Register the
-callback URL used by the connection flow with your OAuth provider.
+Register the callback URL from the dashboard with your OAuth provider.
+If you set `client.tokenEndpointAuthMethod`, choose a method your provider supports.
 
-Keep the client secret out of the package. The manifest doesn't accept a
-`clientSecret` field; supply it through the connection setup flow.
-
-Choose the token endpoint authentication method your provider supports:
-
-- `client_secret_basic`: Send client credentials using HTTP Basic authentication.
-- `client_secret_post`: Send client credentials in the token request body.
-- `none`: Use a public client without a client secret.
-
-The schema also accepts `private_key_jwt`. Declaring that method doesn't
-configure signing keys. Check the [submission requirements](https://developers.openai.com/plugins/deploy/submission#configure-authentication-for-submission)
-before choosing it for a public plugin.
+- Use `client_secret_basic` to send credentials with HTTP Basic authentication.
+- Use `client_secret_post` to send credentials in the token request body.
+- Use `none` for a public client that has no secret.
+- Use `private_key_jwt` to sign a client assertion. Keep the private key out of the ZIP.
 
 #### Use automatic OAuth client registration
 
-For Dynamic Client Registration (DCR), use this `auth` object at the same
-location as the previous example.
-Omit `registrationUrl` if discovery supplies it.
+For Dynamic Client Registration (DCR), include your provider's registration
+endpoint in the server's `auth` object.
 
 ```json
 {
   "type": "oauth",
+  "authorizationUrl": "https://example.com/oauth/authorize",
+  "tokenUrl": "https://example.com/oauth/token",
+  "registrationUrl": "https://example.com/oauth/register",
   "client": {
     "mode": "dcr"
-  },
-  "registrationUrl": "https://example.com/oauth/register"
+  }
 }
 ```
 
-To prefer Client Identifier Metadata Document (CIMD), use:
+To use a Client ID Metadata Document (CIMD), set `client.mode` to `"cimd"`.
 
 ```json
 {
   "type": "oauth",
+  "authorizationUrl": "https://example.com/oauth/authorize",
+  "tokenUrl": "https://example.com/oauth/token",
   "client": {
     "mode": "cimd"
   }
 }
 ```
 
-Don't include `clientId` or client credentials in a `dcr` or `cimd` client
-object. CIMD preference doesn't disable the DCR fallback.
+For `dcr` and `cimd`, include only `mode` in the `client` object.
 
 #### OAuth configuration reference
 
-These fields belong inside `extensions["com.openai"].auth`. Use
-`type: "oauth"`, or `type: "mixed"` for both unauthenticated and OAuth access.
-Mixed authentication doesn't combine OAuth with a fixed API key. Omitted
-optional values remain available for discovery.
+For a new public submission with a fixed MCP URL, put these OAuth fields
+in the server's `extensions["com.openai"].auth` object. For customer-specific
+URLs, see [plugin templates](#package-plugin-templates).
 
-| Field                            | Type             | Description                                                                                                         |
-| -------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `client`                         | Object           | Optional client registration configuration.                                                                         |
-| `client.mode`                    | String           | `provided`, `dcr`, or `cimd`. Required when `client` is present.                                                    |
-| `client.clientId`                | String           | Required for a `provided` client.                                                                                   |
-| `client.tokenEndpointAuthMethod` | String           | Optional method for a provided client: `none`, `client_secret_basic`, `client_secret_post`, or `private_key_jwt`.   |
-| `authorizationUrl`               | String           | Authorization endpoint override.                                                                                    |
-| `tokenUrl`                       | String           | Token endpoint override.                                                                                            |
-| `registrationUrl`                | String           | Dynamic registration endpoint override.                                                                             |
-| `authorizationServerBase`        | String           | Authorization server base override.                                                                                 |
-| `resource`                       | String           | OAuth resource identifier override.                                                                                 |
-| `baseScopes`                     | Array of strings | Scopes included on every OAuth request.                                                                             |
-| `defaultScopes`                  | Array of strings | Default scope override. An empty array requests no default scopes; omit the field to use client or server defaults. |
-| `oidcEnabled`                    | boolean          | OpenID Connect (OIDC) override.                                                                                     |
-| `oidcConfigurationUrl`           | String           | OIDC discovery endpoint override.                                                                                   |
-| `oidcUserinfoEndpoint`           | String           | OIDC user information endpoint override.                                                                            |
-| `oidcScopesSupported`            | Array of strings | Supported OIDC scope override.                                                                                      |
+| Field                            | Type             | Description                                                                                             |
+| -------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------- |
+| `type`                           | String           | Required. Use `oauth` for OAuth access or `mixed` for both anonymous and OAuth access.                  |
+| `authorizationUrl`               | String           | Required. Your provider's authorization endpoint (`authorization_endpoint`).                            |
+| `tokenUrl`                       | String           | Required. Your provider's token endpoint (`token_endpoint`).                                            |
+| `registrationUrl`                | String           | Required for `dcr`. Your provider's registration endpoint (`registration_endpoint`).                    |
+| `client`                         | Object           | Required. Specifies how the client identifies itself.                                                   |
+| `client.mode`                    | String           | Required. Use `provided`, `dcr`, or `cimd`.                                                             |
+| `client.clientId`                | String           | Required for `provided`. Use the ID from your OAuth provider.                                           |
+| `client.tokenEndpointAuthMethod` | String           | Optional for `provided`. Use `none`, `client_secret_basic`, `client_secret_post`, or `private_key_jwt`. |
+| `authorizationServerBase`        | String           | Optional. Base URL of the authorization server.                                                         |
+| `resource`                       | String           | Optional. OAuth resource identifier.                                                                    |
+| `baseScopes`                     | Array of strings | Optional. Scopes to include on every OAuth request.                                                     |
+| `defaultScopes`                  | Array of strings | Optional. Omit to use the client or server defaults. Use `[]` to request no default scopes.             |
+| `oidcEnabled`                    | boolean          | Optional. Whether to use OpenID Connect (OIDC).                                                         |
+| `oidcConfigurationUrl`           | String           | Optional. OIDC discovery endpoint.                                                                      |
+| `oidcUserinfoEndpoint`           | String           | Optional. OIDC UserInfo endpoint.                                                                       |
+| `oidcScopesSupported`            | Array of strings | Optional. OIDC scopes the provider supports.                                                            |
 
-Use scope strings containing at least one non-whitespace character and absolute
-HTTP or HTTPS URLs without embedded
-credentials or fragments for endpoint overrides. Public submission still
-requires a remote HTTPS MCP endpoint. Field names are case-sensitive: use
-`clientId` inside `client`, not a top-level `oauth.client_id`.
+Use absolute HTTPS URLs without credentials or fragments for the MCP server
+and all OAuth and OIDC endpoints, including optional ones. Field names are
+case-sensitive. Each scope must contain at least one non-whitespace character.
 
 #### Fixed bearer tokens and API keys
 
-A server that accepts a fixed bearer token without an OAuth authorization
-flow uses API-key authentication. Its manifest `auth` declaration is:
+Public remote MCP submissions don't support API keys or fixed bearer tokens.
+For other uses, the manifest supports the following `auth` declaration for a
+fixed bearer token.
 
 ```json
 {
@@ -849,12 +842,9 @@ it doesn't contain the token. The schema also accepts `headerScheme: "basic"`
 and `headerScheme: "custom_header"`. A custom header requires `headerName`,
 which is only allowed with `custom_header`; `Host` isn't allowed.
 
-API-key declarations aren't supported by the submission portal's connection
-form. See [Authentication limitations](https://developers.openai.com/plugins/deploy/submission#authentication-limitations)
-before submitting a plugin that requires an API key.
-
 An OAuth access token may also use the bearer scheme. A fixed token doesn't
-replace OAuth client registration or user authorization.
+replace OAuth client registration or user authorization. See
+[Authentication limitations](https://developers.openai.com/plugins/deploy/submission#authentication-limitations).
 
 #### Configure installed server policy
 
@@ -996,7 +986,7 @@ Provide a nonempty array of distinct HTTPS patterns, each describing an alternat
 
 #### Authentication defaults
 
-Set `auth.type` to `oauth`; see the [OAuth configuration reference](#oauth-configuration-reference) for optional settings. For editable instance settings, the first available value wins in this order:
+Set `auth.type` to `oauth`. In a plugin template, you can omit endpoints that vary by customer. OpenAI checks these sources in order and uses the first value it finds for each editable [OAuth setting](#oauth-configuration-reference).
 
 1. Explicit settings for the instance
 2. Template defaults

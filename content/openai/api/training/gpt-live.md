@@ -543,6 +543,153 @@ Create `index.html` alongside `server.ts` with this structure, then paste the br
 </html>
 ```
 
+```typescript
+const start = document.createElement("button");
+start.textContent = "Start conversation";
+const stop = document.createElement("button");
+stop.textContent = "End conversation";
+stop.disabled = true;
+const status = document.createElement("p");
+const audio = new Audio();
+audio.autoplay = true;
+audio.controls = true;
+const userHeading = document.createElement("h2");
+userHeading.textContent = "You";
+const userTranscript = document.createElement("p");
+const assistantHeading = document.createElement("h2");
+assistantHeading.textContent = "GPT-Live";
+const assistantTranscript = document.createElement("p");
+const transcriptFragments = [];
+document.body.append(start, stop, status, audio, userHeading, userTranscript, assistantHeading, assistantTranscript);
+let peer;
+let events;
+let microphone;
+let closeTimeout;
+let ready = false;
+let finalized = false;
+function cleanup() {
+    clearTimeout(closeTimeout);
+    microphone?.getTracks().forEach((track) => track.stop());
+    events?.close();
+    peer?.close();
+    audio.srcObject = null;
+    ready = false;
+    start.disabled = false;
+    stop.disabled = true;
+}
+start.addEventListener("click", async () => {
+    start.disabled = true;
+    finalized = false;
+    userTranscript.textContent = "";
+    assistantTranscript.textContent = "";
+    transcriptFragments.length = 0;
+    status.textContent = "Connecting…";
+    try {
+        const connection = new RTCPeerConnection();
+        peer = connection;
+        connection.addEventListener("track", (event) => {
+            audio.srcObject = new MediaStream([event.track]);
+            audio.play().catch(() => {
+                status.textContent =
+                    "Select play on the audio controls to hear the assistant.";
+            });
+        });
+        microphone = await navigator.mediaDevices.getUserMedia({ audio: true });
+        for (const track of microphone.getAudioTracks()) {
+            connection.addTrack(track, microphone);
+        }
+        // Create the event channel before creating the SDP offer.
+        events = connection.createDataChannel("oai-events");
+        events.addEventListener("message", ({ data }) => {
+            const event = JSON.parse(data);
+            if (event.type === "session.started") {
+                ready = true;
+                stop.disabled = false;
+                status.textContent = "Connected: " + event.session.id;
+            }
+            else if (event.type === "session.closed") {
+                finalized = true;
+                console.log("Final session usage", event.usage);
+                console.log("Transcript fragments", transcriptFragments);
+                status.textContent = "Conversation ended.";
+                cleanup();
+            }
+            else if (event.type === "session.input_transcript.delta") {
+                userTranscript.textContent += event.delta;
+                transcriptFragments.push(event);
+            }
+            else if (event.type === "session.output_transcript.delta") {
+                assistantTranscript.textContent += event.delta;
+                transcriptFragments.push(event);
+            }
+        });
+        events.addEventListener("close", (event) => {
+            if (event.target !== events)
+                return;
+            if (!finalized) {
+                status.textContent = "Disconnected without final session usage.";
+                cleanup();
+            }
+        });
+        const offer = await connection.createOffer();
+        await connection.setLocalDescription(offer);
+        if (connection.iceGatheringState !== "complete") {
+            await new Promise((resolve, reject) => {
+                const timeout = setTimeout(() => {
+                    connection.removeEventListener("icegatheringstatechange", onState);
+                    reject(new Error("Timed out while gathering ICE candidates"));
+                }, 10_000);
+                function onState() {
+                    if (connection.iceGatheringState !== "complete")
+                        return;
+                    clearTimeout(timeout);
+                    connection.removeEventListener("icegatheringstatechange", onState);
+                    resolve(undefined);
+                }
+                connection.addEventListener("icegatheringstatechange", onState);
+                onState();
+            });
+        }
+        const sdp = connection.localDescription?.sdp;
+        if (!sdp)
+            throw new Error("Missing local SDP offer");
+        const response = await fetch("/api/session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sdp }),
+        });
+        if (!response.ok)
+            throw new Error(await response.text());
+        const result = await response.json();
+        console.log("Created session", result.session.id);
+        await connection.setRemoteDescription({
+            type: "answer",
+            sdp: result.transport.sdp,
+        });
+        // The HTTP request started this session. Do not send session.start here.
+    }
+    catch (error) {
+        status.textContent =
+            error instanceof Error ? error.message : String(error);
+        cleanup();
+    }
+});
+stop.addEventListener("click", () => {
+    if (!ready || !events || events.readyState !== "open")
+        return;
+    stop.disabled = true;
+    status.textContent = "Finishing the conversation…";
+    // The session.closed handler is already registered. Keep media and events
+    // alive while pending work drains; only clean up after the final event.
+    events.send(JSON.stringify({ type: "session.close" }));
+    closeTimeout = window.setTimeout(() => {
+        status.textContent = "Incomplete finalization: no session.closed event.";
+        cleanup();
+    }, 15_000);
+});
+```
+
+
 </details>
 
 Run `node --experimental-strip-types server.ts`, open `http://localhost:3000`, and select **Start conversation**. Allow microphone access and wait for Connected. Try asking for a lunch idea. You should hear the reply and see separate text for you and GPT-Live. If your browser blocks audio playback, use the audio controls on the page. Select **End conversation** when you're done. Running your own session uses your project's [GPT-Live credits or paid balance](https://developers.openai.com/api/docs/models/gpt-live-1.1).
@@ -828,11 +975,311 @@ To use the voice in a GPT-Live session, our server includes the voice ID in the 
 
 **Session request**
 
+```json
+{
+  "session": {
+    "model": "gpt-live-1.1",
+    "audio": {
+      "output": {
+        "voice": {
+          "id": "voice_123"
+        }
+      }
+    },
+    "instructions": "An adult man with a Cockney accent from East London. Quick, chatty, lively delivery.",
+    "input": []
+  },
+  "transport": {
+    "type": "webrtc",
+    "sdp": "<SDP offer from the browser>"
+  }
+}
+```
+
+
 **Create the voice · create-voice.sh**
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+voice=$(curl --fail-with-body --silent --show-error \
+  https://api.openai.com/v1/audio/voices \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @- <<'JSON'
+{
+  "type": "prompt",
+  "model": "auto",
+  "name": "Cockney accent",
+  "prompt": "An adult man with a Cockney accent from East London. Quick, chatty, lively delivery."
+}
+JSON
+)
+printf '%s\n' "$voice" > cockney-voice.json
+
+```
+
 
 **Use the voice · server.ts**
 
+```typescript
+import express from "express";
+import type { InitialItem } from "openai/resources/live/live";
+import OpenAI from "openai";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+
+const app = express();
+const client = new OpenAI({ maxRetries: 0 });
+const port = 3000;
+const origin = `http://localhost:${port}`;
+const indexPath = resolve("index.html");
+
+const agent = {
+  "voice": "willow",
+  "voiceFile": "cockney-voice.json",
+  "instructions": "",
+  "opening": ""
+};
+
+// Both creation methods return a voice ID. Text-based voices also include the prompt.
+const savedVoice = agent.voiceFile
+  ? JSON.parse(await readFile(agent.voiceFile, "utf8"))
+  : null;
+if (
+  savedVoice &&
+  (typeof savedVoice.id !== "string" ||
+    !savedVoice.id ||
+    (savedVoice.prompt != null && typeof savedVoice.prompt !== "string"))
+) {
+  throw new Error(
+    "Expected a saved voice with an id and an optional text prompt"
+  );
+}
+
+function developerMessage(text: string): InitialItem {
+  return {
+    type: "message",
+    role: "developer",
+    content: [{ type: "input_text", text }],
+  };
+}
+
+app.use(express.json({ limit: "64kb" }));
+app.get("/", async (_request, response) => {
+  response.type("html").send(await readFile(indexPath, "utf8"));
+});
+
+// Local-only demo. Add your application's authentication and authorization
+// before exposing session creation to other users.
+app.post("/api/session", async (request, response) => {
+  if (request.headers.origin !== origin) {
+    response.status(403).json({ error: "Unexpected request origin" });
+    return;
+  }
+  if (typeof request.body?.sdp !== "string" || !request.body.sdp.trim()) {
+    response.status(400).json({ error: "An SDP offer is required" });
+    return;
+  }
+  if (!process.env.OPENAI_API_KEY) {
+    response.status(503).json({ error: "Set OPENAI_API_KEY on the server" });
+    return;
+  }
+
+  try {
+    const result = await client.live.create({
+      session: {
+        model: "gpt-live-1.1",
+        audio: {
+          output: { voice: savedVoice ? { id: savedVoice.id } : agent.voice },
+        },
+        instructions: [savedVoice?.prompt, agent.instructions]
+          .filter(Boolean)
+          .join("\n\n"),
+        input: agent.opening ? [developerMessage(agent.opening)] : [],
+      },
+      transport: {
+        type: "webrtc",
+        sdp: request.body.sdp,
+      },
+    });
+    response.status(201).json(result);
+  } catch (error) {
+    if (!(error instanceof OpenAI.APIError)) throw error;
+    console.error("Live session creation failed", error.status);
+    response
+      .status(error.status ?? 502)
+      .json({ error: "Live session creation failed" });
+  }
+});
+
+app.listen(port, "127.0.0.1", () => console.log(`Open ${origin}`));
+```
+
+
 **Connect the browser · index.html**
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My GPT-Live conversation</title>
+</head>
+<body>
+<script type="module">
+const start = document.createElement("button");
+start.textContent = "Start conversation";
+const stop = document.createElement("button");
+stop.textContent = "End conversation";
+stop.disabled = true;
+const status = document.createElement("p");
+const audio = new Audio();
+audio.autoplay = true;
+audio.controls = true;
+const userHeading = document.createElement("h2");
+userHeading.textContent = "You";
+const userTranscript = document.createElement("p");
+const assistantHeading = document.createElement("h2");
+assistantHeading.textContent = "GPT-Live";
+const assistantTranscript = document.createElement("p");
+const transcriptFragments = [];
+document.body.append(start, stop, status, audio, userHeading, userTranscript, assistantHeading, assistantTranscript);
+let peer;
+let events;
+let microphone;
+let closeTimeout;
+let ready = false;
+let finalized = false;
+function cleanup() {
+    clearTimeout(closeTimeout);
+    microphone?.getTracks().forEach((track) => track.stop());
+    events?.close();
+    peer?.close();
+    audio.srcObject = null;
+    ready = false;
+    start.disabled = false;
+    stop.disabled = true;
+}
+start.addEventListener("click", async () => {
+    start.disabled = true;
+    finalized = false;
+    userTranscript.textContent = "";
+    assistantTranscript.textContent = "";
+    transcriptFragments.length = 0;
+    status.textContent = "Connecting…";
+    try {
+        const connection = new RTCPeerConnection();
+        peer = connection;
+        connection.addEventListener("track", (event) => {
+            audio.srcObject = new MediaStream([event.track]);
+            audio.play().catch(() => {
+                status.textContent =
+                    "Select play on the audio controls to hear the assistant.";
+            });
+        });
+        microphone = await navigator.mediaDevices.getUserMedia({ audio: true });
+        // Keep the input track active, including silence before the caller speaks.
+        for (const track of microphone.getAudioTracks()) {
+            connection.addTrack(track, microphone);
+        }
+        // Create the event channel before creating the SDP offer.
+        events = connection.createDataChannel("oai-events");
+        events.addEventListener("message", ({ data }) => {
+            const event = JSON.parse(data);
+            if (event.type === "session.started") {
+                ready = true;
+                stop.disabled = false;
+                status.textContent = "Connected: " + event.session.id;
+            }
+            else if (event.type === "session.closed") {
+                finalized = true;
+                console.log("Final session usage", event.usage);
+                console.log("Transcript fragments", transcriptFragments);
+                status.textContent = "Conversation ended.";
+                cleanup();
+            }
+            else if (event.type === "session.input_transcript.delta") {
+                userTranscript.textContent += event.delta;
+                transcriptFragments.push(event);
+            }
+            else if (event.type === "session.output_transcript.delta") {
+                assistantTranscript.textContent += event.delta;
+                transcriptFragments.push(event);
+            }
+        });
+        events.addEventListener("close", (event) => {
+            if (event.target !== events)
+                return;
+            if (!finalized) {
+                status.textContent = "Disconnected without final session usage.";
+                cleanup();
+            }
+        });
+        const offer = await connection.createOffer();
+        await connection.setLocalDescription(offer);
+        if (connection.iceGatheringState !== "complete") {
+            await new Promise((resolve, reject) => {
+                const timeout = setTimeout(() => {
+                    connection.removeEventListener("icegatheringstatechange", onState);
+                    reject(new Error("Timed out while gathering ICE candidates"));
+                }, 10_000);
+                function onState() {
+                    if (connection.iceGatheringState !== "complete")
+                        return;
+                    clearTimeout(timeout);
+                    connection.removeEventListener("icegatheringstatechange", onState);
+                    resolve(undefined);
+                }
+                connection.addEventListener("icegatheringstatechange", onState);
+                onState();
+            });
+        }
+        const sdp = connection.localDescription?.sdp;
+        if (!sdp)
+            throw new Error("Missing local SDP offer");
+        const response = await fetch("/api/session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sdp }),
+        });
+        if (!response.ok)
+            throw new Error(await response.text());
+        const result = await response.json();
+        console.log("Created session", result.session.id);
+        await connection.setRemoteDescription({
+            type: "answer",
+            sdp: result.transport.sdp,
+        });
+        // The HTTP request started this session. Do not send session.start here.
+    }
+    catch (error) {
+        status.textContent =
+            error instanceof Error ? error.message : String(error);
+        cleanup();
+    }
+});
+stop.addEventListener("click", () => {
+    if (!ready || !events || events.readyState !== "open")
+        return;
+    stop.disabled = true;
+    status.textContent = "Finishing the conversation…";
+    // The session.closed handler is already registered. Keep media and events
+    // alive while pending work drains; only clean up after the final event.
+    events.send(JSON.stringify({ type: "session.close" }));
+    closeTimeout = window.setTimeout(() => {
+        status.textContent = "Incomplete finalization: no session.closed event.";
+        cleanup();
+    }, 15_000);
+});
+</script>
+</body>
+</html>
+```
+
+
 
 #### Create a voice from a recording
 
@@ -873,13 +1320,310 @@ We can now use that voice in any GPT-Live session by including its ID when we st
 
 **Upload the consent recording**
 
+```bash
+curl https://api.openai.com/v1/audio/voice_consents \
+  -X POST \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -F "name=test_consent" \
+  -F "language=en" \
+  -F "recording=@$HOME/tmp/voice_consent/consent_recording.wav;type=audio/x-wav"
+```
+
+
 **Create the voice**
+
+```bash
+curl https://api.openai.com/v1/audio/voices \
+  -X POST \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -F "name=test_voice" \
+  -F "audio_sample=@$HOME/tmp/voice_consent/audio_sample_recording.wav;type=audio/x-wav" \
+  -F "consent=cons_123abc"
+```
+
 
 **Use the voice in a session**
 
+```json
+{
+  "session": {
+    "model": "gpt-live-1.1",
+    "audio": {
+      "output": {
+        "voice": {
+          "id": "voice_456"
+        }
+      }
+    },
+    "instructions": "Be a helpful voice assistant. Keep replies brief.",
+    "input": []
+  },
+  "transport": {
+    "type": "webrtc",
+    "sdp": "<SDP offer from the browser>"
+  }
+}
+```
+
+
 **server.ts**
 
+```typescript
+import express from "express";
+import type { InitialItem } from "openai/resources/live/live";
+import OpenAI from "openai";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+
+const app = express();
+const client = new OpenAI({ maxRetries: 0 });
+const port = 3000;
+const origin = `http://localhost:${port}`;
+const indexPath = resolve("index.html");
+
+const agent = {
+  "voice": "willow",
+  "voiceFile": "recorded-voice.json",
+  "instructions": "Be a helpful voice assistant. Keep replies brief.",
+  "opening": ""
+};
+
+// Both creation methods return a voice ID. Text-based voices also include the prompt.
+const savedVoice = agent.voiceFile
+  ? JSON.parse(await readFile(agent.voiceFile, "utf8"))
+  : null;
+if (
+  savedVoice &&
+  (typeof savedVoice.id !== "string" ||
+    !savedVoice.id ||
+    (savedVoice.prompt != null && typeof savedVoice.prompt !== "string"))
+) {
+  throw new Error(
+    "Expected a saved voice with an id and an optional text prompt"
+  );
+}
+
+function developerMessage(text: string): InitialItem {
+  return {
+    type: "message",
+    role: "developer",
+    content: [{ type: "input_text", text }],
+  };
+}
+
+app.use(express.json({ limit: "64kb" }));
+app.get("/", async (_request, response) => {
+  response.type("html").send(await readFile(indexPath, "utf8"));
+});
+
+// Local-only demo. Add your application's authentication and authorization
+// before exposing session creation to other users.
+app.post("/api/session", async (request, response) => {
+  if (request.headers.origin !== origin) {
+    response.status(403).json({ error: "Unexpected request origin" });
+    return;
+  }
+  if (typeof request.body?.sdp !== "string" || !request.body.sdp.trim()) {
+    response.status(400).json({ error: "An SDP offer is required" });
+    return;
+  }
+  if (!process.env.OPENAI_API_KEY) {
+    response.status(503).json({ error: "Set OPENAI_API_KEY on the server" });
+    return;
+  }
+
+  try {
+    const result = await client.live.create({
+      session: {
+        model: "gpt-live-1.1",
+        audio: {
+          output: { voice: savedVoice ? { id: savedVoice.id } : agent.voice },
+        },
+        instructions: [savedVoice?.prompt, agent.instructions]
+          .filter(Boolean)
+          .join("\n\n"),
+        input: agent.opening ? [developerMessage(agent.opening)] : [],
+      },
+      transport: {
+        type: "webrtc",
+        sdp: request.body.sdp,
+      },
+    });
+    response.status(201).json(result);
+  } catch (error) {
+    if (!(error instanceof OpenAI.APIError)) throw error;
+    console.error("Live session creation failed", error.status);
+    response
+      .status(error.status ?? 502)
+      .json({ error: "Live session creation failed" });
+  }
+});
+
+app.listen(port, "127.0.0.1", () => console.log(`Open ${origin}`));
+```
+
+
 **index.html**
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My GPT-Live conversation</title>
+</head>
+<body>
+<script type="module">
+const start = document.createElement("button");
+start.textContent = "Start conversation";
+const stop = document.createElement("button");
+stop.textContent = "End conversation";
+stop.disabled = true;
+const status = document.createElement("p");
+const audio = new Audio();
+audio.autoplay = true;
+audio.controls = true;
+const userHeading = document.createElement("h2");
+userHeading.textContent = "You";
+const userTranscript = document.createElement("p");
+const assistantHeading = document.createElement("h2");
+assistantHeading.textContent = "GPT-Live";
+const assistantTranscript = document.createElement("p");
+const transcriptFragments = [];
+document.body.append(start, stop, status, audio, userHeading, userTranscript, assistantHeading, assistantTranscript);
+let peer;
+let events;
+let microphone;
+let closeTimeout;
+let ready = false;
+let finalized = false;
+function cleanup() {
+    clearTimeout(closeTimeout);
+    microphone?.getTracks().forEach((track) => track.stop());
+    events?.close();
+    peer?.close();
+    audio.srcObject = null;
+    ready = false;
+    start.disabled = false;
+    stop.disabled = true;
+}
+start.addEventListener("click", async () => {
+    start.disabled = true;
+    finalized = false;
+    userTranscript.textContent = "";
+    assistantTranscript.textContent = "";
+    transcriptFragments.length = 0;
+    status.textContent = "Connecting…";
+    try {
+        const connection = new RTCPeerConnection();
+        peer = connection;
+        connection.addEventListener("track", (event) => {
+            audio.srcObject = new MediaStream([event.track]);
+            audio.play().catch(() => {
+                status.textContent =
+                    "Select play on the audio controls to hear the assistant.";
+            });
+        });
+        microphone = await navigator.mediaDevices.getUserMedia({ audio: true });
+        // Keep the input track active, including silence before the caller speaks.
+        for (const track of microphone.getAudioTracks()) {
+            connection.addTrack(track, microphone);
+        }
+        // Create the event channel before creating the SDP offer.
+        events = connection.createDataChannel("oai-events");
+        events.addEventListener("message", ({ data }) => {
+            const event = JSON.parse(data);
+            if (event.type === "session.started") {
+                ready = true;
+                stop.disabled = false;
+                status.textContent = "Connected: " + event.session.id;
+            }
+            else if (event.type === "session.closed") {
+                finalized = true;
+                console.log("Final session usage", event.usage);
+                console.log("Transcript fragments", transcriptFragments);
+                status.textContent = "Conversation ended.";
+                cleanup();
+            }
+            else if (event.type === "session.input_transcript.delta") {
+                userTranscript.textContent += event.delta;
+                transcriptFragments.push(event);
+            }
+            else if (event.type === "session.output_transcript.delta") {
+                assistantTranscript.textContent += event.delta;
+                transcriptFragments.push(event);
+            }
+        });
+        events.addEventListener("close", (event) => {
+            if (event.target !== events)
+                return;
+            if (!finalized) {
+                status.textContent = "Disconnected without final session usage.";
+                cleanup();
+            }
+        });
+        const offer = await connection.createOffer();
+        await connection.setLocalDescription(offer);
+        if (connection.iceGatheringState !== "complete") {
+            await new Promise((resolve, reject) => {
+                const timeout = setTimeout(() => {
+                    connection.removeEventListener("icegatheringstatechange", onState);
+                    reject(new Error("Timed out while gathering ICE candidates"));
+                }, 10_000);
+                function onState() {
+                    if (connection.iceGatheringState !== "complete")
+                        return;
+                    clearTimeout(timeout);
+                    connection.removeEventListener("icegatheringstatechange", onState);
+                    resolve(undefined);
+                }
+                connection.addEventListener("icegatheringstatechange", onState);
+                onState();
+            });
+        }
+        const sdp = connection.localDescription?.sdp;
+        if (!sdp)
+            throw new Error("Missing local SDP offer");
+        const response = await fetch("/api/session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sdp }),
+        });
+        if (!response.ok)
+            throw new Error(await response.text());
+        const result = await response.json();
+        console.log("Created session", result.session.id);
+        await connection.setRemoteDescription({
+            type: "answer",
+            sdp: result.transport.sdp,
+        });
+        // The HTTP request started this session. Do not send session.start here.
+    }
+    catch (error) {
+        status.textContent =
+            error instanceof Error ? error.message : String(error);
+        cleanup();
+    }
+});
+stop.addEventListener("click", () => {
+    if (!ready || !events || events.readyState !== "open")
+        return;
+    stop.disabled = true;
+    status.textContent = "Finishing the conversation…";
+    // The session.closed handler is already registered. Keep media and events
+    // alive while pending work drains; only clean up after the final event.
+    events.send(JSON.stringify({ type: "session.close" }));
+    closeTimeout = window.setTimeout(() => {
+        status.textContent = "Incomplete finalization: no session.closed event.";
+        cleanup();
+    }, 15_000);
+});
+</script>
+</body>
+</html>
+```
+
 
 </details>
 
@@ -969,7 +1713,262 @@ If we want to open with a disclosure, we can leave out the greeting and send `se
 
 **server.ts**
 
+```typescript
+import express from "express";
+import type { InitialItem } from "openai/resources/live/live";
+import OpenAI from "openai";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+
+const app = express();
+const client = new OpenAI({ maxRetries: 0 });
+const port = 3000;
+const origin = `http://localhost:${port}`;
+const indexPath = resolve("index.html");
+
+const agent = {
+  "voice": "willow",
+  "voiceFile": "cockney-voice.json",
+  "instructions": "",
+  "opening": "Greet the caller now in English. Introduce yourself as GPT-Live and ask how they’re doing today. Then pause and listen."
+};
+
+// Both creation methods return a voice ID. Text-based voices also include the prompt.
+const savedVoice = agent.voiceFile
+  ? JSON.parse(await readFile(agent.voiceFile, "utf8"))
+  : null;
+if (
+  savedVoice &&
+  (typeof savedVoice.id !== "string" ||
+    !savedVoice.id ||
+    (savedVoice.prompt != null && typeof savedVoice.prompt !== "string"))
+) {
+  throw new Error(
+    "Expected a saved voice with an id and an optional text prompt"
+  );
+}
+
+function developerMessage(text: string): InitialItem {
+  return {
+    type: "message",
+    role: "developer",
+    content: [{ type: "input_text", text }],
+  };
+}
+
+app.use(express.json({ limit: "64kb" }));
+app.get("/", async (_request, response) => {
+  response.type("html").send(await readFile(indexPath, "utf8"));
+});
+
+// Local-only demo. Add your application's authentication and authorization
+// before exposing session creation to other users.
+app.post("/api/session", async (request, response) => {
+  if (request.headers.origin !== origin) {
+    response.status(403).json({ error: "Unexpected request origin" });
+    return;
+  }
+  if (typeof request.body?.sdp !== "string" || !request.body.sdp.trim()) {
+    response.status(400).json({ error: "An SDP offer is required" });
+    return;
+  }
+  if (!process.env.OPENAI_API_KEY) {
+    response.status(503).json({ error: "Set OPENAI_API_KEY on the server" });
+    return;
+  }
+
+  try {
+    const result = await client.live.create({
+      session: {
+        model: "gpt-live-1.1",
+        audio: {
+          output: { voice: savedVoice ? { id: savedVoice.id } : agent.voice },
+        },
+        instructions: [savedVoice?.prompt, agent.instructions]
+          .filter(Boolean)
+          .join("\n\n"),
+        input: agent.opening ? [developerMessage(agent.opening)] : [],
+      },
+      transport: {
+        type: "webrtc",
+        sdp: request.body.sdp,
+      },
+    });
+    response.status(201).json(result);
+  } catch (error) {
+    if (!(error instanceof OpenAI.APIError)) throw error;
+    console.error("Live session creation failed", error.status);
+    response
+      .status(error.status ?? 502)
+      .json({ error: "Live session creation failed" });
+  }
+});
+
+app.listen(port, "127.0.0.1", () => console.log(`Open ${origin}`));
+```
+
+
 **index.html**
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My GPT-Live conversation</title>
+</head>
+<body>
+<script type="module">
+const start = document.createElement("button");
+start.textContent = "Start conversation";
+const stop = document.createElement("button");
+stop.textContent = "End conversation";
+stop.disabled = true;
+const status = document.createElement("p");
+const audio = new Audio();
+audio.autoplay = true;
+audio.controls = true;
+const userHeading = document.createElement("h2");
+userHeading.textContent = "You";
+const userTranscript = document.createElement("p");
+const assistantHeading = document.createElement("h2");
+assistantHeading.textContent = "GPT-Live";
+const assistantTranscript = document.createElement("p");
+const transcriptFragments = [];
+document.body.append(start, stop, status, audio, userHeading, userTranscript, assistantHeading, assistantTranscript);
+let peer;
+let events;
+let microphone;
+let closeTimeout;
+let ready = false;
+let finalized = false;
+function cleanup() {
+    clearTimeout(closeTimeout);
+    microphone?.getTracks().forEach((track) => track.stop());
+    events?.close();
+    peer?.close();
+    audio.srcObject = null;
+    ready = false;
+    start.disabled = false;
+    stop.disabled = true;
+}
+start.addEventListener("click", async () => {
+    start.disabled = true;
+    finalized = false;
+    userTranscript.textContent = "";
+    assistantTranscript.textContent = "";
+    transcriptFragments.length = 0;
+    status.textContent = "Connecting…";
+    try {
+        const connection = new RTCPeerConnection();
+        peer = connection;
+        connection.addEventListener("track", (event) => {
+            audio.srcObject = new MediaStream([event.track]);
+            audio.play().catch(() => {
+                status.textContent =
+                    "Select play on the audio controls to hear the assistant.";
+            });
+        });
+        microphone = await navigator.mediaDevices.getUserMedia({ audio: true });
+        // Keep the input track active, including silence before the caller speaks.
+        for (const track of microphone.getAudioTracks()) {
+            connection.addTrack(track, microphone);
+        }
+        // Create the event channel before creating the SDP offer.
+        events = connection.createDataChannel("oai-events");
+        events.addEventListener("message", ({ data }) => {
+            const event = JSON.parse(data);
+            if (event.type === "session.started") {
+                ready = true;
+                stop.disabled = false;
+                status.textContent = "Connected: " + event.session.id;
+            }
+            else if (event.type === "session.closed") {
+                finalized = true;
+                console.log("Final session usage", event.usage);
+                console.log("Transcript fragments", transcriptFragments);
+                status.textContent = "Conversation ended.";
+                cleanup();
+            }
+            else if (event.type === "session.input_transcript.delta") {
+                userTranscript.textContent += event.delta;
+                transcriptFragments.push(event);
+            }
+            else if (event.type === "session.output_transcript.delta") {
+                assistantTranscript.textContent += event.delta;
+                transcriptFragments.push(event);
+            }
+        });
+        events.addEventListener("close", (event) => {
+            if (event.target !== events)
+                return;
+            if (!finalized) {
+                status.textContent = "Disconnected without final session usage.";
+                cleanup();
+            }
+        });
+        const offer = await connection.createOffer();
+        await connection.setLocalDescription(offer);
+        if (connection.iceGatheringState !== "complete") {
+            await new Promise((resolve, reject) => {
+                const timeout = setTimeout(() => {
+                    connection.removeEventListener("icegatheringstatechange", onState);
+                    reject(new Error("Timed out while gathering ICE candidates"));
+                }, 10_000);
+                function onState() {
+                    if (connection.iceGatheringState !== "complete")
+                        return;
+                    clearTimeout(timeout);
+                    connection.removeEventListener("icegatheringstatechange", onState);
+                    resolve(undefined);
+                }
+                connection.addEventListener("icegatheringstatechange", onState);
+                onState();
+            });
+        }
+        const sdp = connection.localDescription?.sdp;
+        if (!sdp)
+            throw new Error("Missing local SDP offer");
+        const response = await fetch("/api/session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sdp }),
+        });
+        if (!response.ok)
+            throw new Error(await response.text());
+        const result = await response.json();
+        console.log("Created session", result.session.id);
+        await connection.setRemoteDescription({
+            type: "answer",
+            sdp: result.transport.sdp,
+        });
+        // The HTTP request started this session. Do not send session.start here.
+    }
+    catch (error) {
+        status.textContent =
+            error instanceof Error ? error.message : String(error);
+        cleanup();
+    }
+});
+stop.addEventListener("click", () => {
+    if (!ready || !events || events.readyState !== "open")
+        return;
+    stop.disabled = true;
+    status.textContent = "Finishing the conversation…";
+    // The session.closed handler is already registered. Keep media and events
+    // alive while pending work drains; only clean up after the final event.
+    events.send(JSON.stringify({ type: "session.close" }));
+    closeTimeout = window.setTimeout(() => {
+        status.textContent = "Incomplete finalization: no session.closed event.";
+        cleanup();
+    }, 15_000);
+});
+</script>
+</body>
+</html>
+```
+
 
 </details>
 
@@ -979,6 +1978,62 @@ If we want to open with a disclosure, we can leave out the greeting and send `se
 
 
 In addition to asking GPT-Live to speak first, we can give it context for the call. Here the session request includes the learner’s preference for hints and the last two messages from their previous lesson.
+
+```json
+{
+  "session": {
+    "model": "gpt-live-1.1",
+    "audio": {
+      "output": {
+        "voice": "willow"
+      }
+    },
+    "instructions": "You’re a math tutor.",
+    "input": [
+      {
+        "type": "message",
+        "role": "developer",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Give the learner one hint at a time, then let them try again."
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Can we practice fractions next time?"
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "output_text",
+            "text": "Sure. Let’s start with halves and quarters."
+          }
+        ]
+      }
+    ]
+  },
+  "transport": {
+    "type": "webrtc",
+    "sdp": "<SDP offer from the browser>"
+  }
+}
+```
+
+
+
+
+
+
 
 ### Prompting your voice agent
 
@@ -1214,6 +2269,59 @@ Now let’s walk through how this works.
 
 
 
+```json
+{
+  "session": {
+    "model": "gpt-live-1.1",
+    "audio": {
+      "output": {
+        "voice": "marin"
+      }
+    },
+    "input": [
+      {
+        "role": "developer",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Greet the shopper now in English. Say you're Scout, their shopping assistant, and ask what they're looking for. Then pause and listen."
+          }
+        ]
+      }
+    ],
+    "instructions": "You are Scout, a friendly shopping assistant. If the shopper only names a product category, ask what they plan to use it for. Keep the question short and open-ended. Delegate to the backend when you know what the shopper needs. Wait for its findings before recommending anything. Briefly explain each option and its price in everyday language.",
+    "delegation": {
+      "type": "responses",
+      "responses": {
+        "model": "gpt-6-luna",
+        "instructions": "Research the shopper's request using the conversation so far. Use web search to check current listings. Recommend up to two options that fit the shopper's needs. For each, give the product name, listed price and one reason it fits. Cite the listing for each price and flag any uncertainty about availability.",
+        "tools": [
+          {
+            "type": "web_search",
+            "search_content_types": [
+              "image",
+              "text"
+            ],
+            "image_settings": {
+              "max_results": 10,
+              "caption": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "transport": {
+    "type": "webrtc",
+    "sdp": "<browser SDP offer>"
+  }
+}
+```
+
+
+
+
+
 When our server creates a session, we set the delegation type to `responses` and choose the backend model and its tools. A tool can run on OpenAI’s servers or in our application. We’ll start with web search, which OpenAI hosts. As before, we tell GPT-Live when to delegate and put the detailed instructions in the backend prompt.
 
 
@@ -1289,6 +2397,97 @@ The answer also goes back to GPT-Live automatically, so it can respond to the us
 ### Using a custom tool with Responses
 
 Now let’s give Responses a custom tool that searches our store’s inventory instead of the web.
+
+
+
+```markdown
+# Store inventory
+
+Fictional electronics store listings. Prices are in US dollars. Attributes contain product-specific information.
+
+<!-- vale Vale.Spelling = NO -->
+
+| Category   | Product                      | Price | Attributes                              | Details                                                                     |
+| ---------- | ---------------------------- | ----- | --------------------------------------- | --------------------------------------------------------------------------- |
+| Camera     | Canon EOS R100 kit           | 499   | {"included_lens":"RF-S 18–45mm"}        | Compact entry-level mirrorless camera with a built-in viewfinder.           |
+| Headphones | Everyday Wireless Headphones | 79    | {}                                      | Lightweight over-ear headphones with a folding design.                      |
+| Camera     | Canon EOS R50 kit            | 749   | {"included_lens":"RF-S 18–45mm"}        | Compact mirrorless camera with subject tracking and a flip-out touchscreen. |
+| Tripod     | Compact Travel Tripod        | 89    | {}                                      | Portable aluminum tripod with a carrying case.                              |
+| Camera     | Nikon Z fc kit               | 999   | {"included_lens":"NIKKOR Z DX 16–50mm"} | Mirrorless camera with manual dials and a flip-out screen.                  |
+| Headphones | Studio Wireless Headphones   | 149   | {}                                      | Wireless headphones with active noise cancellation.                         |
+| Tripod     | Carbon Travel Tripod         | 249   | {}                                      | Lightweight carbon-fiber tripod with a ball head.                           |
+
+<!-- vale Vale.Spelling = YES -->
+
+```
+
+
+```json
+{
+  "session": {
+    "model": "gpt-live-1.1",
+    "audio": {
+      "output": {
+        "voice": "marin"
+      }
+    },
+    "input": [
+      {
+        "role": "developer",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "Greet the shopper now in English. Say you're Scout, their shopping assistant, and ask what they're looking for. Then pause and listen."
+          }
+        ]
+      }
+    ],
+    "instructions": "You are Scout, a friendly shopping assistant. If the shopper only names a product category, ask what they plan to use it for. Keep the question short and open-ended. Delegate to the backend when you know what the shopper needs. Wait for its findings before recommending anything. Briefly explain each option and its price in everyday language.",
+    "delegation": {
+      "type": "responses",
+      "responses": {
+        "model": "gpt-6-luna",
+        "instructions": "Use search_catalog to find listings for the shopper’s request. Compare the returned details with the shopper’s needs. Recommend up to two matches, giving the price and why each fits. Use only the catalog results. If the shopper revises the search criteria, search again before answering. If nothing fits, say so.",
+        "tools": [
+          {
+            "type": "function",
+            "name": "search_catalog",
+            "description": "Search our store catalog by product category and price. Returns matching listings with prices and product details.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "description": "Product category as a singular noun."
+                },
+                "max_price": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Maximum price in USD, or null if no budget was given."
+                }
+              },
+              "required": [
+                "category",
+                "max_price"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true
+          }
+        ]
+      }
+    }
+  },
+  "transport": {
+    "type": "webrtc",
+    "sdp": "<browser SDP offer>"
+  }
+}
+```
+
+
 
 
 
@@ -1430,6 +2629,109 @@ As the shopper browses, we can keep GPT-Live up to date by sending page changes 
 The browser can use `response.item.create` to make an image or screenshot available to a vision-capable Responses model. To have Responses analyze it right away, send `response.create`. You can also leave the image queued until GPT-Live delegates a question about it.
 
 
+
+
+
+```typescript
+// Build the summary from the store’s own catalog and the shopper’s selection.
+export function createContextSession(
+  client,
+  sdpOffer,
+  pageContext,
+  settings = { model: "gpt-live-1.1" }
+) {
+  return client.live.create({
+    session: {
+      ...settings,
+      input: [
+        {
+          type: "message",
+          role: "developer",
+          content: [{ type: "input_text", text: pageContext }],
+        },
+      ],
+    },
+    transport: { type: "webrtc", sdp: sdpOffer },
+  });
+}
+
+```
+
+
+```typescript
+// Call this when the shopper opens an accessory on the website.
+/**
+ * @param {{ readyState: string, send: (data: string) => void }} channel
+ * @param {unknown} accessory
+ * @param {string} eventId
+ */
+export function shareAccessory(
+  channel,
+  accessory,
+  eventId = crypto.randomUUID()
+) {
+  if (channel.readyState !== "open")
+    throw new Error("Data channel is not open");
+  channel.send(
+    JSON.stringify({
+      type: "session.thinking.append",
+      event_id: eventId,
+      delegation_id: null,
+      content: JSON.stringify(accessory),
+    })
+  );
+}
+
+```
+
+
+```json
+[
+  {
+    "type": "session.thinking.append",
+    "event_id": "accessory_open_1",
+    "delegation_id": null,
+    "content": "{\"name\":\"Compact travel case\",\"color\":\"Terracotta\",\"price\":39,\"fit\":\"Fits a Canon EOS R100 or EOS R50 body. Remove the lens before storing either camera.\",\"currency\":\"USD\"}"
+  },
+  {
+    "type": "session.thinking.appended",
+    "start_ms": 34800,
+    "end_ms": 35000,
+    "event_id": "event_EnV7SGzKSs0B9l7wEjs74",
+    "client_event_id": "accessory_open_1"
+  }
+]
+```
+
+
+```typescript
+// The session must use Responses delegation with a vision-capable model.
+export function addVisualContext(channel, question, screenshotUrl) {
+  const content = [];
+  if (question) content.push({ type: "input_text", text: question });
+  content.push({
+    type: "input_image",
+    image_url: screenshotUrl,
+    detail: "auto",
+  });
+  channel.send(
+    JSON.stringify({
+      type: "response.item.create",
+      item: {
+        type: "message",
+        role: "user",
+        content,
+      },
+    })
+  );
+}
+
+// Optional: start a response from the application. A spoken question can also trigger delegation.
+export function requestAnswer(channel) {
+  channel.send(JSON.stringify({ type: "response.create" }));
+}
+
+```
 
 
 

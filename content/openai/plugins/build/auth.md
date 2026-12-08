@@ -71,6 +71,10 @@ That single header lets ChatGPT discover the metadata URL even if it has not see
 
 #### Publish OAuth metadata from your authorization server
 
+If you submit a new public plugin with a fixed MCP URL, also list your
+[OAuth endpoints and client mode](https://developers.openai.com/plugins/deploy/submission#configure-authentication-for-submission)
+in the ZIP. Publishing discovery metadata doesn't replace this step.
+
 - Your identity provider must expose one of the well-known discovery documents so ChatGPT can read its configuration:
   - OAuth 2.0 metadata at `https://auth.yourcompany.com/.well-known/oauth-authorization-server`
   - OpenID Connect metadata at `https://auth.yourcompany.com/.well-known/openid-configuration`

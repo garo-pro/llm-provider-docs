@@ -427,7 +427,7 @@ The play sits in Stage 5: Deploy because the release gate is the clearest case, 
           "matcher": "Bash",
           "hooks": [
             { "type": "command",
-              "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/production-gate.sh" }
+              "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/production-gate.sh" }
           ]
         }
       ]
@@ -439,7 +439,11 @@ The play sits in Stage 5: Deploy because the release gate is the clearest case, 
 ```
 #!/bin/bash
 # Production deploys require a named release authorization
-cmd=$(jq -r '.tool_input.command' < /dev/stdin)
+shopt -s nocasematch
+if ! cmd=$(jq -er '.tool_input.command'); then
+   echo "The release gate couldn't read the command. Is jq installed?" >&2
+   exit 2
+fi
 if [[ "$cmd" == *"deploy"* && "$cmd" == *"production"* ]]; then
    if [ -z "$RELEASE_APPROVAL" ]; then
      echo "Production deploys need a release authorization." >&2
@@ -448,6 +452,8 @@ if [[ "$cmd" == *"deploy"* && "$cmd" == *"production"* ]]; then
 fi
 exit 0
 ```
+Make the script executable: `chmod +x .claude/hooks/production-gate.sh`. A hook in project settings doesn’t run if Claude starts in a subfolder, so put any gate that must always hold in managed settings. This gate only checks Bash commands, so deploy tools that Claude calls over MCP need a gate of their own.
+
 #### Governance considerations
 
 Hooks are the approval gates. The gate condition is enforced every time, for everyone. Allow and block decisions are logged with a timestamp. The gate also defines what counts as approval, whether that's an approved change ticket or the release manager's sign-off.

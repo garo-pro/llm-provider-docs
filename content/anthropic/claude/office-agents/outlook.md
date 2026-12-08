@@ -759,6 +759,36 @@ can send mail, messages, or invites. Claude asks for your approval before
 each connector action, unless you selected the "Always allow" button for that
 connector, such as "Always allow Microsoft 365 tools", on its approval card.
 
+The add-in saves the "Always allow mailbox search" switch, the "Always allow"
+choices, and the permission mode on the device, not with your account. They
+stay for the next person who uses the add-in there, even under a different
+Claude account or Microsoft 365 account. Signing out does not clear them. To
+keep these approvals from applying to the next person, take these steps before
+someone else uses the device:
+
+* Turn off the "Always allow mailbox search" switch in Settings. That clears
+  mailbox search only.
+* Select "Ask before edits" in the permission mode menu, in the row with the +
+  button at the message box. If the menu is hidden, Claude already asks before
+  edits.
+* Switch off each connector that you allowed. Select the + button at the
+  message box, then "Connectors". The add-in then stops offering that
+  connector's tools to Claude on this device, but it keeps the connector's
+  "Always allow" choice. The add-in refuses any call that Claude still makes
+  to that connector. The choice applies again when someone switches the
+  connector back on.
+* If you selected "Always allow on this device" on the card that asks to let
+  Claude work across your open Office apps, turn off "Let Claude work across
+  files" in Settings. Claude asks again after someone turns the setting back
+  on.
+
+No setting in the add-in clears a connector's "Always allow" choice. Deleting
+the add-in's data on the device removes the choice, for example when you or an
+administrator clear the Office add-in cache on Windows. That also deletes chat
+history, memory notes, uploaded skills, connector registrations, and settings,
+for every Claude for M365 add-in that uses the same storage. See
+[Data retention](https://claude.com/docs/office-agents/data-storage.md#data-retention).
+
 Some approval cards have no "Always allow" button, and Claude asks every
 time:
 
