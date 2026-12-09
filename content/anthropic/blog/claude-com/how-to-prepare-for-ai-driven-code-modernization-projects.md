@@ -7,7 +7,7 @@ Markdown Content:
 
 How to organize AI-driven modernization projects for critical systems and regulated enterprises.
 
-*In our **Notes from the Field** series, Anthropic forward deployed engineers share best practices inspired by real customer deployments. In this article, we share our experience managing large code modernization projects.*
+*In our [**Notes from the Field**](https://claude.com/resources/collections/notes-from-the-field) series, Anthropic forward deployed engineers share best practices inspired by real customer deployments. In this article, we share our experience managing large code modernization projects.*
 
 [Code modernizations](https://claude.com/resources/articles/how-ai-helps-break-cost-barrier-cobol-modernization) once scoped as multi-year, all-hands efforts can now finish in months (or [weeks](https://claude.com/resources/articles/ai-code-migration)), but the organizational work on either side often remains the same.
 

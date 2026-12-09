@@ -7,7 +7,7 @@ Markdown Content:
 
 CodeRabbit built a layer on Claude that sits between a coding request and a coding agent, producing a structured coding plan the team can review before any code gets generated.
 
-*In our series,* ***How startups build with Claude***, we highlight how startups are transforming their industries with AI. In this article, we share how CodeRabbit built an agent orchestration layer that plans before AI generates code.
+*In our series,* [***How startups build with Claude***](https://claude.com/resources/collections/how-startups-build-with-claude), we highlight how startups are transforming their industries with AI. In this article, we share how CodeRabbit built an agent orchestration layer that plans before AI generates code.
 
 | The quick pitch |  | 
 |---|---|

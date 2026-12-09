@@ -7,7 +7,7 @@ Markdown Content:
 
 Inside a platform that indexes 26M+ SEC filings, earnings call transcripts, IR presentations, consensus estimates, and private data across 14,000+ companies and 27 global markets, and how the team behind it built AI that validates every number to the exact filing, page, and line item.
 
-*In our series, **How startups build with Claude**, we highlight how startups are transforming their industries with AI. In this article, we share how Kepler built a trust and verification layer for AI in financial services.*
+*In our series, [**How startups build with Claude**](https://claude.com/resources/collections/how-startups-build-with-claude), we highlight how startups are transforming their industries with AI. In this article, we share how Kepler built a trust and verification layer for AI in financial services.*
 
 | The quick pitch |  | 
 |---|---|

@@ -5,11 +5,11 @@ URL Source: https://claude.com/resources/articles/code-review
 Markdown Content:
 # Bringing Code Review to Claude Code
 
-Practical guidance on how to structure agent tasks using three common workflow patterns, with tradeoffs and benefits for each.
+Code Review sends a team of agents to every pull request to find, verify, and rank bugs before they reach production.
 
 **Update:** [Code Review is now generally available](https://claude.com/resources/articles/code-review-is-now-generally-available).
 
-Today we're introducing Code Review, which dispatches a team of agents on every PR to catch the bugs that skims miss, built for depth, not speed. It's the system we run on nearly every PR at Anthropic. Now in research preview for Team and Enterprise.
+Today we're introducing [Code Review](https://claude.com/product/code-review), which dispatches a team of agents on every PR to catch the bugs that skims miss, built for depth, not speed. It's the system we run on nearly every PR at Anthropic. Now generally available for Team and Enterprise.
 
 ## **Managing the review bottleneck**
 
@@ -45,7 +45,7 @@ Admins have many ways to control spend and usage:
 
 ## **Getting started**
 
-Code Review is available now as a research preview in beta for Team and Enterprise plans.
+Code Review is now generally available for Team and Enterprise plans.
 
 - **For admins** : Enable Code Review in your [Claude Code settings](http://claude.ai/admin-settings/claude-code) , install the GitHub App, and select repositories you’d like to run reviews on.
 - **For developers** : Once enabled, reviews run automatically on new PRs. No configuration needed.

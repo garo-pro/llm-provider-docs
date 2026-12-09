@@ -136,6 +136,8 @@ print(f"https://mcp-endpoint-{url_hash}.web-sandbox.oaiusercontent.com")
 ```
 
 ```go
+package main
+
 import (
 	"crypto/sha256"
 	"fmt"

@@ -7,7 +7,7 @@ Markdown Content:
 
 How Insight Health, Tennr, and Medallion are building human-agent teams with Claude Tag.
 
-Healthcare organizations are using [Claude Tag (beta)](https://support.claude.com/en/articles/15594475-what-is-claude-tag), which brings Claude into Slack as [a teammate](https://academy.claude.com/courses/building-effective-human-agent-teams), to help them triage production alerts, maintain internal tools, and answer questions about payer rules. While Claude Tag isn't yet covered by Anthropic's [Business Associate Agreement](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers), several healthcare organizations are using it today in channels and with connectors that never touch protected health information (PHI).
+Healthcare organizations are using [Claude Tag](https://support.claude.com/en/articles/15594475-what-is-claude-tag), which brings Claude into Slack as [a teammate](https://academy.claude.com/courses/building-effective-human-agent-teams), to help them triage production alerts, maintain internal tools, and answer questions about payer rules. While Claude Tag isn't yet covered by Anthropic's [Business Associate Agreement](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers), several healthcare organizations are using it today in channels and with connectors that never touch protected health information (PHI).
 
 Mention @Claude in a channel and it reads the thread, uses the tools you've connected, does the work, and reports back. It remembers what happens in each channel, so long-running work never needs re-explaining, and it can watch a channel and step in on its own when you let it.
 

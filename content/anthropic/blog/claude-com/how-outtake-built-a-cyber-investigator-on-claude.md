@@ -7,7 +7,7 @@ Markdown Content:
 
 How Outtake ensures multi-hour agent sessions stay on track to uncover attack network operations
 
-*In our series,* **How startups build with Claude,** we highlight how startups are transforming their industries with AI. In this article, we share how Outtake built an autonomous cyber investigator that detects, investigates, and dismantles digital threats, from cloned login pages to entire adversarial networks.
+*In our series,* **[How startups build with Claude](https://claude.com/resources/collections/how-startups-build-with-claude),** we highlight how startups are transforming their industries with AI. In this article, we share how Outtake built an autonomous cyber investigator that detects, investigates, and dismantles digital threats, from cloned login pages to entire adversarial networks.
 
 | The quick pitch |  | 
 |---|---|

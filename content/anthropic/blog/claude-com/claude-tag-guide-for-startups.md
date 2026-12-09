@@ -7,7 +7,7 @@ Markdown Content:
 
 How leading startups use Claude Tag to ship faster and scale operations
 
-Startups frequently work at a fast pace with lean teams wearing many hats. In many ways, [Claude Tag](https://claude.com/product/tag) (beta) is suited for how startups work. You @Claude to a Slack channel where your context lives, add connectors, and have your team assign and steer tasks together.
+Startups frequently work at a fast pace with lean teams wearing many hats. In many ways, [Claude Tag](https://claude.com/product/tag) is suited for how startups work. You @Claude to a Slack channel where your context lives, add connectors, and have your team assign and steer tasks together.
 
 For startup teams new to using Claude Tag, one of the most frequent questions is “which channels should I add Claude to first?” To help answer it, we spoke with eight high growth startups to see how Claude Tag works inside their teams.
 

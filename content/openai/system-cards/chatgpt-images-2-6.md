@@ -36,15 +36,15 @@ minor.
 
 3.1 Safety Stack
 
-GPT-Image-2.6 Sunburst includes multiple layers of image-specific
-safety protection. Upstream, LLM-based policy checks are designed to
-block potentially violative image requests before image generation
-begins. Downstream, we use safety-focused image classifiers designed to
-block potentially violative input images from being fed into the final
-generation, combined analysis of input images and prompts to evaluate
-potential malicious edits, and a final step where we analyze whether the
-generated image violates our policies before we show the image to the
-user.
+GPT-Image-2.6 Sunburst and GPT-Image-2.6 Flare include multiple
+layers of image-specific safety protection. Upstream, LLM-based policy
+checks are designed to block potentially violative image requests before
+image generation begins. Downstream, we use safety-focused image
+classifiers designed to block potentially violative input images from
+being fed into the final generation, combined analysis of input images
+and prompts to evaluate potential malicious edits, and a final step
+where we analyze whether the generated image violates our policies
+before we show the image to the user.
 
 Below we explain each of these safety layers in a bit more
 detail:

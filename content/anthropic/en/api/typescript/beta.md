@@ -422,6 +422,7 @@ type AnthropicBeta =
   | "ce-claude-code-managed-settings-2026-10-06"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "platform-efs-attestation-2026-11-05"
   | "user-profiles-billing-2026-10-01"
   /** @deprecated This value is no longer needed. Remove it from your requests. */
   | "message-batches-2024-09-24"
@@ -1127,6 +1128,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
 
+- `InferenceGeoRequiredError` (HTTP status 400, error code `inference_geo_required`)
+
+  The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+
 - `OrganizationOnHoldError` (HTTP status 400, error code `organization_on_hold`)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -1261,11 +1266,6 @@ type Model =
   | "claude-sonnet-4-6"
   | "claude-haiku-4-5"
   | "claude-haiku-4-5-20251001"
-  /**
-   * New class of intelligence, strongest in coding and cybersecurity
-   * @deprecated Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-   */
-  | "claude-mythos-preview"
   /**
    * Powerful intelligence for long-running agents and coding
    * @deprecated Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
@@ -1659,7 +1659,7 @@ interface BetaRedactedThinkingBlockParam {
 interface BetaToolUseBlockParam {
   type: "tool_use";
   id: string; // pattern: ^[a-zA-Z0-9_-]+$
-  input: Record<string, unknown>;
+  input: unknown;
   name: string; // minLength: 1, maxLength: 200
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null;
@@ -1682,7 +1682,7 @@ interface BetaToolResultBlockParam {
 interface BetaServerToolUseBlockParam {
   type: "server_tool_use";
   id: string; // pattern: ^srvtoolu_[a-zA-Z0-9_]+$
-  input: Record<string, unknown>;
+  input: unknown;
   /** - `"advisor"`: beta header: advisor-tool-2026-03-01 */
   name: "advisor" | "web_search" | "web_fetch" | "code_execution" | "bash_code_execution" | "text_editor_code_execution" | "tool_search_tool_regex" | "tool_search_tool_bm25";
   /** Create a cache control breakpoint at this content block. */
@@ -1751,7 +1751,7 @@ interface BetaToolSearchToolResultBlockParam {
 interface BetaMCPToolUseBlockParam {
   type: "mcp_tool_use";
   id: string; // pattern: ^[a-zA-Z0-9_-]+$
-  input: Record<string, unknown>;
+  input: unknown;
   name: string;
   /** The name of the MCP server */
   server_name: string;
@@ -2432,7 +2432,7 @@ interface BetaRedactedThinkingBlock {
 interface BetaToolUseBlock {
   type: "tool_use";
   id: string; // pattern: ^[a-zA-Z0-9_-]+$
-  input: Record<string, unknown>;
+  input: unknown;
   name: string; // minLength: 1
   caller?: BetaDirectCaller | BetaServerToolCaller | BetaServerToolCaller20260120;
   /** For a toolset member tool_use, the toolset family. */
@@ -2442,7 +2442,7 @@ interface BetaToolUseBlock {
 interface BetaServerToolUseBlock {
   type: "server_tool_use";
   id: string; // pattern: ^srvtoolu_[a-zA-Z0-9_]+$
-  input: Record<string, unknown>;
+  input: unknown;
   /** - `"advisor"`: beta header: advisor-tool-2026-03-01 */
   name: "advisor" | "web_search" | "web_fetch" | "code_execution" | "bash_code_execution" | "text_editor_code_execution" | "tool_search_tool_regex" | "tool_search_tool_bm25";
   caller?: BetaDirectCaller | BetaServerToolCaller | BetaServerToolCaller20260120;
@@ -2495,7 +2495,7 @@ interface BetaToolSearchToolResultBlock {
 interface BetaMCPToolUseBlock {
   type: "mcp_tool_use";
   id: string; // pattern: ^[a-zA-Z0-9_-]+$
-  input: Record<string, unknown>;
+  input: unknown;
   /** The name of the MCP tool */
   name: string;
   /** The name of the MCP server */
@@ -16543,18 +16543,10 @@ console.log(betaUserProfile.id);
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -16564,7 +16556,29 @@ console.log(betaUserProfile.id);
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 }
 ```
 
@@ -16578,16 +16592,14 @@ interface UserProfileCreateParams {
    * - `"passthrough"`: The user profile represents a company that the platform resells Claude access to.
    */
   access_type?: "application" | "passthrough";
-  /** Platform's own identifier for this user. Not enforced unique. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`. */
-  external_id?: string | null; // minLength: 1, maxLength: 255, beta header: user-profiles-2026-03-24 or user-profiles-2026-08-18
   /** Details about the entity this profile represents, as the platform states them. Every field is optional. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which take the top-level `external_id` (and, under `user-profiles-2026-08-18`, `external_user_onboarded_at`) instead. */
   external_user_details?: BetaUserProfileExternalUserDetailsParams;
-  /** When the entity this profile represents opened its account with the platform, in RFC 3339 format: for an `application` profile, when the end-user signed up; for a `passthrough` profile, when the company became the platform's customer. Must be a complete timestamp no more than 1 minute in the future. Optional. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`. */
-  external_user_onboarded_at?: string; // format: date-time, beta header: user-profiles-2026-08-18
   /** Free-form key-value data to attach to this user profile. Maximum 16 keys, with keys up to 64 characters and values up to 512 characters. Values must be non-empty strings. */
   metadata?: Record<string, string>;
   /** Optional for all profiles. Real-world name of the entity this profile represents (company or individual); for a company the platform resells Claude access to (`access_type` `passthrough`), that company's name where known. Maximum 255 characters. */
   name?: string | null; // minLength: 1, maxLength: 255
+  /** Policy attestations to record on the new profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. A key sent with `null` records nothing. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it. */
+  policy_attestations?: Record<string, BetaUserProfilePolicyAttestationParams | null>;
   /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
@@ -16604,28 +16616,30 @@ interface BetaUserProfile {
   type: "user_profile";
   /** Unique identifier for this user profile, prefixed `uprof_`. */
   id: string;
-  /** When this user profile was created, in RFC 3339 format. */
-  created_at: string; // format: date-time
-  /** Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars. */
-  metadata: Record<string, string>;
-  /** Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one. */
-  name: string | null;
-  /** Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight. */
-  trust_grants: Record<string, BetaUserProfileTrustGrant>; // beta header: user-profiles-2026-03-24 or user-profiles-2026-08-18 or user-profiles-2026-09-04
-  /** When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp. */
-  updated_at: string; // format: date-time
   /**
    * How the platform uses the API for this entity: `application` (default) or `passthrough`. Absent under the legacy `user-profiles-2026-03-24` beta header.
    * - `"application"`: The user profile represents an individual end-user of a product that the platform builds on the API. New profiles get this value by default.
    * - `"passthrough"`: The user profile represents a company that the platform resells Claude access to.
    */
-  access_type?: "application" | "passthrough";
-  /** Platform's own identifier for this user. Not enforced unique. Legacy field, present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, the value is `external_user_details.reference_id`. */
-  external_id?: string | null; // beta header: user-profiles-2026-03-24 or user-profiles-2026-08-18
+  access_type: "application" | "passthrough";
+  /** When this user profile was created, in RFC 3339 format. */
+  created_at: string; // format: date-time
+  /** The enforcement actions open on this profile; empty when none is open. Absent under the `user-profiles-2026-09-04` and earlier beta headers. */
+  enforcement_actions: Array<BetaUserProfileEnforcementAction>;
+  /** Anthropic's enforcement status of this profile, from its open enforcement actions and any identity check under review, by the first rule that applies: `banned` while any open action is a `ban`; `pending` while a restriction that an identity check can clear is open, the end user has submitted that check, Anthropic's review of it has not ended, and no open action's `reason` is `account_compromise`; `restricted` while any action is open; `unrestricted` while none is. Absent under the `user-profiles-2026-09-04` and earlier beta headers. */
+  enforcement_status: BetaUserProfileEnforcementStatus;
   /** Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`. */
-  external_user_details?: BetaUserProfileExternalUserDetails;
-  /** When the entity this profile represents opened its account with the platform, as stated by the platform, in RFC 3339 format (UTC). `null` until the platform supplies one. Legacy field, present only under the `user-profiles-2026-08-18` beta header; without a legacy header, the value is `external_user_details.onboarded_at`. */
-  external_user_onboarded_at?: string | null; // format: date-time, beta header: user-profiles-2026-08-18
+  external_user_details: BetaUserProfileExternalUserDetails;
+  /** Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars. */
+  metadata: Record<string, string>;
+  /** Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one. */
+  name: string | null;
+  /** Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds. */
+  policy_attestations: Record<string, BetaUserProfilePolicyAttestation>;
+  /** The profile's standing in each Anthropic program, such as the Cyber Verification Program. Present when the request sends no user-profiles beta header; absent under the `user-profiles-2026-09-04` and earlier beta headers, which serve `trust_grants` instead. */
+  programs: BetaUserProfilePrograms;
+  /** When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp. */
+  updated_at: string; // format: date-time
 }
 ```
 
@@ -16654,10 +16668,11 @@ interface BetaUserProfileExternalUserDetailsParams {
   reference_id?: string | null; // minLength: 1, maxLength: 255
 }
 
-interface BetaUserProfileTrustGrant {
-  /** Status of the trust grant. */
-  status: "active" | "pending" | "rejected";
-}
+type BetaUserProfilePolicyAttestationParams = BetaUserProfilePolicyAttestationListMatch | BetaUserProfilePolicyAttestationDefinition;
+
+type BetaUserProfileEnforcementAction = BetaUserProfileEnforcementActionRestriction | BetaUserProfileEnforcementActionBan;
+
+type BetaUserProfileEnforcementStatus = "unrestricted" | "pending" | "restricted" | "banned";
 
 interface BetaUserProfileExternalUserDetails {
   /**
@@ -16679,6 +16694,107 @@ interface BetaUserProfileExternalUserDetails {
   onboarded_at: string | null; // format: date-time
   /** The platform's own reference for the entity. `null` until the platform supplies one. */
   reference_id: string | null;
+}
+
+type BetaUserProfilePolicyAttestation = BetaUserProfilePolicyAttestationListMatch | BetaUserProfilePolicyAttestationDefinition | BetaUserProfilePolicyAttestationUnspecified;
+
+interface BetaUserProfilePrograms {
+  /** The profile's standing in the Cyber Verification Program. `null` when the profile has no status in it. Only retrieving the profile gives the full answer: a list or update response can show `null`, or a status other than `active`, for a profile that reads `active` when retrieved. */
+  cyber: BetaUserProfileCyberProgram | null;
+  /** The profile's standing in Enterprise Frontier Safeguards. `null` unless the platform's attestation for the program is in place on this profile, or the entity it represents has applied to the program. A list of user profiles does not report this program: there it reads `null` for every profile, so retrieve the profile to read it. */
+  efs: BetaUserProfileEfsProgram | null;
+}
+
+/** The platform found the end customer in a version of the attestation key's eligibility list. */
+interface BetaUserProfilePolicyAttestationListMatch {
+  type: "list";
+  /** ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`. */
+  eligibility_list_id: string;
+}
+
+/** The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`. */
+interface BetaUserProfilePolicyAttestationDefinition {
+  type: "policy";
+}
+
+/** Anthropic has limited how it serves the end user until the action is resolved. The end user may still be served in part. */
+interface BetaUserProfileEnforcementActionRestriction {
+  type: "restriction";
+  /** The action's ID (`enac_...`), stable while the action is open. */
+  id: string;
+  /** The next step on the action: `verify` or `null`. `verify`: the end user can clear it now by passing an identity check. `null`: there is nothing the end user can do now to clear it, including while Anthropic reviews an identity check the end user submitted. */
+  action: BetaUserProfileEnforcementActionNextStep | null;
+  /** When the action ends on its own, in RFC 3339 format; it stops showing once this time has passed. `null` when it has no end date, and always `null` when `reason` is `account_compromise`. */
+  expires_at: string | null; // format: date-time
+  /** When Anthropic opened the action, in RFC 3339 format. */
+  opened_at: string; // format: date-time
+  /** Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`. */
+  reason: BetaUserProfileEnforcementActionReason;
+}
+
+/** Anthropic has stopped serving the end user where the ban applies and does not plan to serve them there again. */
+interface BetaUserProfileEnforcementActionBan {
+  type: "ban";
+  /** The action's ID (`enac_...`), stable while the action is open. */
+  id: string;
+  /** Always `null`: the end user cannot clear a ban. */
+  action: BetaUserProfileEnforcementActionNextStep | null;
+  /** Always `null`: a ban has no end date. */
+  expires_at: string | null; // format: date-time
+  /** When Anthropic opened the action, in RFC 3339 format. */
+  opened_at: string; // format: date-time
+  /** Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`. */
+  reason: BetaUserProfileEnforcementActionReason;
+}
+
+type BetaUserProfileEnforcementActionNextStep = "verify";
+
+type BetaUserProfileEnforcementActionReason = "unsupported_region" | "fraud_or_abuse" | "high_harm" | "usage_policy_violation" | "account_compromise" | "unspecified";
+
+/** The attestation was recorded without saying how it was established. */
+interface BetaUserProfilePolicyAttestationUnspecified {
+  type: "unspecified";
+}
+
+interface BetaUserProfileCyberProgram {
+  /** What a request that names the profile must allow to get the relaxed safeguards of every `active` tier. `null` when no tier is `active`, and wherever `tiers` is `{}`. */
+  requirements: BetaUserProfileCyberRequirements | null;
+  /** `active` when at least one tier is `active`, or when the profile has the program's access to earlier models. That access is not a tier: a profile that has it alone reads `active` with every tier `inactive`, or with `tiers` `{}` on a response that does not report tiers. When nothing is `active`, `pending` means that an application or enrollment is under review, or that what Anthropic approved does not yet apply to this profile, and `rejected` means that the application or enrollment was declined. */
+  status: BetaUserProfileProgramStatus;
+  /** The program's tiers, keyed by tier: `a` (Specialized Access), `b` (Red Team Access) and `c` (Defense Access). A response reports either every tier or none. When it reports them, as retrieving the profile normally does, every tier has a key, whether or not it applies to the profile. When it does not, as in the list of user profiles, `tiers` is `{}`, which does not mean that the tiers are inactive. No tier implies another, so read the tier you need. Anthropic may add tiers; ignore a key you do not recognize. */
+  tiers: Record<string, BetaUserProfileCyberTier>;
+}
+
+interface BetaUserProfileEfsProgram {
+  /** The program's features, keyed by feature: `data_retention_exemption` (use of models that normally require data retention, without the data being retained), `cmek` (customer-managed encryption keys) and `storage` (customer-owned storage). Every feature that the caller's organization may read has a key, whether or not it is approved; a missing key does not mean that the feature is inactive. Anthropic may add features; ignore a key you do not recognize. */
+  features: Record<string, BetaUserProfileEfsFeature>;
+  /** Anthropic's decision on the entity the profile represents: `pending` while it is awaited, `active` once Anthropic has approved the entity for the program, or `rejected` once Anthropic has declined or has removed the entity from the program. `active` does not mean that any one feature is approved: read the feature you need in `features`. */
+  status: BetaUserProfileProgramStatus;
+}
+
+interface BetaUserProfileEfsFeature {
+  /** `active` when Anthropic has approved the entity the profile represents to use the feature, otherwise `inactive`. `active` does not mean that the feature is set up or switched on, which is a separate step. */
+  status: "active" | "inactive";
+}
+
+interface BetaUserProfileCyberRequirements {
+  /** Whether Anthropic must be able to retain the request's inference data. */
+  data_retention: boolean;
+  /** Whether Anthropic personnel must be allowed to review the data retained from the request. */
+  human_review: boolean;
+}
+
+type BetaUserProfileProgramStatus =
+  /** The profile is in the program. */
+  | "active"
+  /** The profile is not in the program yet, and something is still awaited. */
+  | "pending"
+  /** The profile is not in the program and nothing is awaited: Anthropic has declined, or has withdrawn an earlier approval. */
+  | "rejected";
+
+interface BetaUserProfileCyberTier {
+  /** `active` when the tier applies to the profile, otherwise `inactive`. The response does not say why a tier is `inactive`: it can be in review, declined, withdrawn, never applied for, or approved but not applied to this profile. */
+  status: "active" | "inactive";
 }
 ```
 
@@ -16713,18 +16829,10 @@ for await (const betaUserProfile of client.beta.userProfiles.list()) {
   "data": [
     {
       "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-      "created_at": "2026-03-15T10:00:00Z",
-      "metadata": {},
-      "name": "Example User",
-      "trust_grants": {
-        "cyber": {
-          "status": "active"
-        }
-      },
-      "type": "user_profile",
-      "updated_at": "2026-03-15T10:00:00Z",
       "access_type": "application",
-      "external_id": "user_12345",
+      "created_at": "2026-03-15T10:00:00Z",
+      "enforcement_actions": [],
+      "enforcement_status": "unrestricted",
       "external_user_details": {
         "account_status": "active",
         "country": "US",
@@ -16734,7 +16842,19 @@ for await (const betaUserProfile of client.beta.userProfiles.list()) {
         "onboarded_at": "2024-11-02T08:15:00Z",
         "reference_id": "user_12345"
       },
-      "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+      "metadata": {},
+      "name": "Example User",
+      "policy_attestations": {},
+      "programs": {
+        "cyber": {
+          "requirements": null,
+          "status": "active",
+          "tiers": {}
+        },
+        "efs": null
+      },
+      "type": "user_profile",
+      "updated_at": "2026-03-15T10:00:00Z"
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
@@ -16745,6 +16865,8 @@ for await (const betaUserProfile of client.beta.userProfiles.list()) {
 
 ```ts
 interface UserProfileListParams {
+  /** Return only the user profiles whose `enforcement_status` is one of these values: `unrestricted`, `pending`, `restricted` or `banned`. Repeat the parameter to match any of several. With it set, a page may hold fewer than `limit` profiles, or none, and still carry a `next_page`: the service examines a bounded number of profiles per request, and only a null `next_page` means the listing is complete. Rejected with `invalid_request_error` under the `user-profiles-2026-09-04` and earlier beta headers. Fails with `overloaded_error` when a profile's enforcement actions cannot be read for the moment. */
+  enforcement_status?: Array<BetaUserProfileEnforcementStatus>; // query parameter
   /** The maximum number of user profiles to return, from 1 to 100. Defaults to 20. */
   limit?: number; // query parameter, format: int32
   /**
@@ -16798,18 +16920,10 @@ console.log(betaUserProfile.id);
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -16819,7 +16933,29 @@ console.log(betaUserProfile.id);
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 }
 ```
 
@@ -16868,18 +17004,10 @@ console.log(betaUserProfile.id);
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -16889,7 +17017,29 @@ console.log(betaUserProfile.id);
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 }
 ```
 
@@ -16906,16 +17056,14 @@ interface UserProfileUpdateParams {
    * - `"passthrough"`: The user profile represents a company that the platform resells Claude access to.
    */
   access_type?: "application" | "passthrough" | null;
-  /** If present, replaces the stored external_id. Omit to leave unchanged. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`. */
-  external_id?: string | null; // minLength: 1, maxLength: 255, beta header: user-profiles-2026-03-24 or user-profiles-2026-08-18
   /** Details about the entity this profile represents, as the platform states them. Each field sent replaces the stored value; omit a field to leave it unchanged. Once set, a value cannot be cleared and `null` is rejected. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers. */
   external_user_details?: BetaUserProfileExternalUserDetailsParams;
-  /** If present, replaces the stored account creation time. Omit to leave unchanged; once set, the value cannot be cleared and `null` is rejected. Must be a complete RFC 3339 timestamp no more than 1 minute in the future. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`. */
-  external_user_onboarded_at?: string; // format: date-time, beta header: user-profiles-2026-08-18
   /** Key-value pairs to merge into the stored metadata. Keys provided overwrite existing values. To remove a key, set its value to an empty string. Keys not provided are left unchanged. Maximum 16 keys, with keys up to 64 characters and values up to 512 characters. */
   metadata?: Record<string, string>;
   /** If present, replaces the stored name. Omit to leave unchanged. Maximum 255 characters. */
   name?: string | null; // minLength: 1, maxLength: 255
+  /** Policy attestations to merge into the stored set, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation, and replaces the stored value whole. A key sent with `null` is withdrawn. Keys not provided are left unchanged. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it. */
+  policy_attestations?: Record<string, BetaUserProfilePolicyAttestationParams | null>;
   /** Optional header to specify the beta version(s) you want to use. */
   betas?: Array<AnthropicBeta>; // header parameter
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
@@ -17120,6 +17268,229 @@ interface BetaUserProfileEnrollEndUserAction {
   type: "enroll_end_user";
 }
 ```
+
+## Beta › User Profiles › Eligibility Lists
+
+### List Eligibility Lists
+
+- Signature: `client.beta.userProfiles.eligibilityLists.list(params: EligibilityListListParams, options?: RequestOptions): PageCursor<BetaEligibilityList>`
+- Endpoint: `GET /v1/user_profiles/eligibility_lists`
+- Beta header: `anthropic-beta: platform-efs-attestation-2026-11-05`
+
+List the versions of the eligibility list that `policy` names, newest first. To learn whether the newest version has changed from the one you hold, send `limit=1` and compare the `id`. Only platforms that Anthropic has approved for this can call it.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+// Automatically fetches more pages as needed.
+for await (const betaEligibilityList of client.beta.userProfiles.eligibilityLists.list({
+  policy: "policy"
+})) {
+  console.log(betaEligibilityList.id);
+}
+```
+
+#### Example response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "elst_011CZkZEw1jJdr7oATSiWoB2",
+      "created_at": "2026-11-20T17:00:00Z",
+      "file": {
+        "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+        "size_bytes": 5641440
+      },
+      "policy": "efs_edc_20261119",
+      "type": "eligibility_list"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+#### Parameters
+
+```ts
+interface EligibilityListListParams {
+  /** The policy attestation key that names the list. A value that names no list returns no versions. */
+  policy: string; // query parameter
+  /** The maximum number of versions to return, from 1 to 1000. Defaults to 20. */
+  limit?: number; // query parameter, format: int32
+  /** The cursor for the page to return, taken from `next_page` in a previous response. Leave it out to get the first page. */
+  page?: string; // query parameter
+  /** This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+  /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
+  workspace_id?: string; // header parameter
+}
+```
+
+#### Returns
+
+```ts
+/** One version of an eligibility list: the organizations that Anthropic has determined meet the definition in one of its policies. Each version is complete, is one file, and never changes. */
+interface BetaEligibilityList {
+  /** Object type. Always `eligibility_list`. */
+  type: "eligibility_list";
+  /** Unique identifier for this version, prefixed `elst_`. Each version of a list has a new one. */
+  id: string;
+  /** When Anthropic published this version, in RFC 3339 format. */
+  created_at: string; // format: date-time
+  /** The length and hash of this version's file, for checking a downloaded copy. */
+  file: BetaEligibilityListFile;
+  /** The policy attestation key that names this version's list. */
+  policy: string;
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
+#### Types
+
+```ts
+interface BetaEligibilityListFile {
+  /** The SHA-256 of the file's bytes, as 64 lowercase hexadecimal characters. */
+  sha256: string;
+  /** The file's length in bytes. */
+  size_bytes: number; // format: int32
+}
+```
+
+### Get Eligibility List
+
+- Signature: `client.beta.userProfiles.eligibilityLists.retrieve(eligibilityListID: string, params?: EligibilityListRetrieveParams, options?: RequestOptions): BetaEligibilityList`
+- Endpoint: `GET /v1/user_profiles/eligibility_lists/{eligibility_list_id}`
+- Beta header: `anthropic-beta: platform-efs-attestation-2026-11-05`
+
+Read one version of an eligibility list. Only platforms that Anthropic has approved for this can call it.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaEligibilityList = await client.beta.userProfiles.eligibilityLists.retrieve(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+);
+
+console.log(betaEligibilityList.id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "id": "elst_011CZkZEw1jJdr7oATSiWoB2",
+  "created_at": "2026-11-20T17:00:00Z",
+  "file": {
+    "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "size_bytes": 5641440
+  },
+  "policy": "efs_edc_20261119",
+  "type": "eligibility_list"
+}
+```
+
+#### Parameters
+
+```ts
+/** The ID of the version to read (`elst_...`). */
+eligibilityListID: string; // path parameter
+
+interface EligibilityListRetrieveParams {
+  /** This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+  /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
+  workspace_id?: string; // header parameter
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaEligibilityListNotFoundError` (HTTP status 404, error code `eligibility_list_not_found`)
+
+  No version of an eligibility list that the organization can read has this ID.
+
+- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
+### Download Eligibility List
+
+- Signature: `client.beta.userProfiles.eligibilityLists.download(eligibilityListID: string, params?: EligibilityListDownloadParams, options?: RequestOptions): Response`
+- Endpoint: `GET /v1/user_profiles/eligibility_lists/{eligibility_list_id}/content`
+- Beta header: `anthropic-beta: platform-efs-attestation-2026-11-05`
+
+Download the file of one version of an eligibility list. Compare the copy's length and SHA-256 with the version's `file.size_bytes` and `file.sha256`, and download again if either differs. Only platforms that Anthropic has approved for this can call it.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const response = await client.beta.userProfiles.eligibilityLists.download(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+);
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
+#### Parameters
+
+```ts
+/** The ID of the version whose file to download (`elst_...`). */
+eligibilityListID: string; // path parameter
+
+interface EligibilityListDownloadParams {
+  /** This endpoint is in beta: requests must send `platform-efs-attestation-2026-11-05` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+  /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
+  workspace_id?: string; // header parameter
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaEligibilityListFileRetiredError` (HTTP status 404, error code `eligibility_list_file_retired`)
+
+  The version's file has been retired. List the versions again and download the newest.
+
+- `BetaEligibilityListNotFoundError` (HTTP status 404, error code `eligibility_list_not_found`)
+
+  No version of an eligibility list that the organization can read has this ID.
+
+- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 ## Beta › User Profiles › Providers › Google › Data Controls
 
@@ -18809,7 +19180,7 @@ type BetaComplianceReviewCaseStatusFilter =
   | "closed";
 
 interface BetaComplianceReviewEnforcementAction {
-  /** The kind of action. New values can appear, so accept a value that you don't know. */
+  /** The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know. */
   type: string;
 }
 
@@ -22499,7 +22870,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 #### Types
 
@@ -22964,7 +23335,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 ## Beta › Organization › Providers › Google › Projects › Data Controls
 
@@ -23368,7 +23739,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 #### Types
 
@@ -24066,7 +24437,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 - `WorkspaceCreatedIncompleteError` (HTTP status 503, error code `workspace_created_incomplete`)
 
@@ -24361,7 +24732,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 - `ChangeOutcomeUnknownError` (HTTP status 503, error code `change_outcome_unknown`)
 
@@ -25585,13 +25956,12 @@ activity feed returns them once it is enabled again. `state` reflects
 whether the Compliance API is enabled.
 
 A request that sets `state` to its current value succeeds and leaves the
-resource unchanged. A `disabled` request stays in effect until a later
-`enabled` request or the organization's next provisioning action that
-enables Access Transparency: enabling Access Transparency also enables
-the Compliance API, which serves its activity events, so such
-provisioning (including re-runs) re-enables the Compliance API even
-after a `disabled` request. Automated provisioning never disables
-compliance settings.
+resource unchanged. Automated provisioning never disables compliance
+settings.
+
+A `disabled` request that would turn the Compliance API off can be refused
+with a 400 error (`error_code` `compliance_api_in_use`) if the organization
+has a feature that requires it. The error message says which feature.
 
 #### Example request
 
@@ -25637,6 +26007,10 @@ interface ComplianceSettingUpdateParams {
 #### Errors
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `ComplianceAPIInUseError` (HTTP status 400, error code `compliance_api_in_use`)
+
+  The Compliance API can't be disabled because the organization has a feature that requires it. The error message says which feature. For help, contact Anthropic support.
 
 - `SandboxEgressRestrictedError` (HTTP status 403, error code `sandbox_egress_restricted`)
 
@@ -26480,8 +26854,7 @@ sorted by project ID. Classic projects are reported by
 `/apps/chat/projects` instead. Use `group_by[]` to break projects out per
 member or per RBAC group, and `filter[]` to scope results; the parameter
 descriptions list the supported dimensions. Available to organizations on
-a Claude Enterprise plan that have these projects turned on; other
-organizations get a 404. Requires an API key with the `read:analytics`
+a Claude Enterprise plan. Requires an API key with the `read:analytics`
 scope.
 
 #### Example request
@@ -30446,7 +30819,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaSkillNameTakenError` (HTTP status 409, error code `skill_name_taken`)
 
-  One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
 - `BetaRegistrationPendingError` (HTTP status 503, error code `registration_pending`)
 
@@ -30610,8 +30983,8 @@ with a 400 (`error_code` `scan_failed`); a `warn` is accepted. If the scan outco
 cannot be read at that moment, the request fails with a retryable 503 instead.
 When the Plugin is in the organization's
 library marketplace, a version other than the one served is also refused with a 409
-when an organization skill that this API does not list has since taken the name of
-one of its skills: `error_code` `skill_name_taken`, with that name in
+when it would add a skill with the name of an organization skill that this API does
+not list: `error_code` `skill_name_taken`, with that name in
 `details.skill_name`. A member-owned Plugin cannot be updated here (403).
 
 This endpoint does not write installation settings; they are written at
@@ -30719,7 +31092,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaSkillNameTakenError` (HTTP status 409, error code `skill_name_taken`)
 
-  One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
 ### List Plugins
 
@@ -31065,7 +31438,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaSkillNameTakenError` (HTTP status 409, error code `skill_name_taken`)
 
-  One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
 - `BetaRegistrationPendingError` (HTTP status 503, error code `registration_pending`)
 
@@ -32204,7 +32577,7 @@ Register an OpenTelemetry destination for the organization.
 
 The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#add-a-destination) to learn more about adding a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#add-a-destination) to learn more about adding a destination.
 
 #### Example request
 
@@ -32314,14 +32687,14 @@ interface BetaTelemetryDestinationTracesParams {
   content_mode?: BetaTelemetryDestinationContentMode | null;
   /** Whether the destination receives traces. Defaults to true on create. It cannot be null. */
   enabled?: boolean;
-  /** The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing. The same rules as for `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as `endpoint_url`. At most 2,048 characters. On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers. */
+  /** The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing. The same rules as for the destination's `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as the destination's `endpoint_url`. At most 2,048 characters. On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to the destination's `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers. */
   endpoint_url?: string | null; // maxLength: 2048
   /** The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies. On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum. */
   max_content_bytes?: number | null; // format: int32
 }
 
 interface BetaTelemetryDestinationDeliveryHealth {
-  /** A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet. Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details. `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#delivery-errors) to learn the likely cause of each error. */
+  /** A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet. Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details. `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#delivery-errors) to learn the likely cause of each error. */
   last_error: string | null;
   /** Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails. */
   last_error_at: string | null; // format: date-time
@@ -32336,7 +32709,7 @@ interface BetaTelemetryDestinationTraces {
   content_mode: BetaTelemetryDestinationContentMode;
   /** Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings. */
   enabled: boolean;
-  /** The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one. When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended. */
+  /** The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one. When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended. */
   endpoint_url: string | null;
   /** The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies. Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `content_mode` is `metadata_only` keeps this value. It applies once `content_mode` is `content`. */
   max_content_bytes: number | null; // format: int32
@@ -32427,7 +32800,7 @@ interface BetaTelemetryDestinationDisabledReasonRedirect {
 
 List the organization's destinations, newest first, optionally only those that cover given workspaces.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#set-up-api-tracing) to learn more about destinations.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript) to learn more about destinations.
 
 #### Example request
 
@@ -32505,7 +32878,7 @@ interface TelemetryDestinationListParams {
 
 Read a destination's configuration, state, and most recent delivery results.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
 
 #### Example request
 
@@ -32580,7 +32953,7 @@ Send at least one field. Omitted fields keep their stored values, except the reg
 
 If another request changes the destination while the update runs, the API returns a 409 `conflict_error`. Read the destination again, then retry the update.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#delivery-and-health) to learn more about changing a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#delivery-and-health) to learn more about changing a destination.
 
 #### Example request
 
@@ -32682,7 +33055,7 @@ Delete a destination and its workspace list.
 
 The API stops sending spans to the destination. The spans of the workspaces it covered still go to the other destinations that cover them. A deleted destination can't be read, listed, or restored.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#delivery-and-health) to learn more about managing a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#delivery-and-health) to learn more about managing a destination.
 
 #### Example request
 
@@ -32818,7 +33191,7 @@ List the workspaces on a destination's workspace list, newest entry first.
 
 A destination whose `workspaces.type` is `all` doesn't have a list, so its page is empty. The list includes archived workspaces.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 #### Example request
 
@@ -32896,7 +33269,7 @@ Under `include` the workspace's spans start going to the destination. Under `exc
 
 Adding a workspace that is already on the list changes nothing and returns the existing entry. An archived workspace that isn't on the list yet can't be added. A destination whose `workspaces.type` is `all` doesn't have a list, so the API returns 400. To change which workspaces such a destination covers, update its `workspaces`.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 #### Example request
 
@@ -32952,7 +33325,7 @@ Under `include` the workspace's spans stop going to the destination. Under `excl
 
 The API returns 404 when the workspace isn't on the list. A destination whose `workspaces.type` is `all` doesn't have a list, so the API returns 400.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=typescript#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 #### Example request
 

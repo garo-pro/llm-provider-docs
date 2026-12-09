@@ -8,7 +8,7 @@ Markdown Content:
 Inside a clinical data abstraction platform processing 22,000 surgical cases a year—and how the team reached 99% accuracy by getting context engineering right.
 
 
-*In our new series, **How startups build with Claude**, we highlight how hypergrowth organizations are transforming their industries with AI. In this article, we share engineering lessons learned behind the creation of Lighthouse, Carta Healthcare's clinical data abstraction platform, and why context engineering matters as much as model capability when you’re building AI-powered systems at scale.*
+*In our new series, [**How startups build with Claude**](https://claude.com/resources/collections/how-startups-build-with-claude), we highlight how hypergrowth organizations are transforming their industries with AI. In this article, we share engineering lessons learned behind the creation of Lighthouse, Carta Healthcare's clinical data abstraction platform, and why context engineering matters as much as model capability when you’re building AI-powered systems at scale.*
 
 | The quick pitch |  | 
 |---|---|

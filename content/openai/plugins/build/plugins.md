@@ -954,6 +954,10 @@ Use this complete `mcp.json` example as a starting point:
             "https://{tenant}.acme.example/mcp",
             "https://mcp.acme.example/{workspace}/mcp"
           ],
+          "templateHelpUrls": {
+            "serverUrlGuide": "https://docs.acme.example/find-your-mcp-url",
+            "oauthSetupGuide": "https://docs.acme.example/register-oauth-client"
+          },
           "auth": {
             "type": "oauth",
             "client": {
@@ -983,6 +987,15 @@ Provide a nonempty array of distinct HTTPS patterns, each describing an alternat
 - Each pattern must contain at least one `{name}` placeholder. Names must start with a letter and contain only letters, numbers, or underscores.
 - Use each placeholder name only once within a pattern. Different patterns can use different names.
 - Keep fixed host and path segments literal. Patterns aren’t regular expressions or wildcard expressions; use named placeholders instead of `*`.
+
+#### Setup guides
+
+Customers see links to your guides as they set up a plugin from your template.
+
+- `serverUrlGuide` appears when customers enter their MCP server URL. Link to instructions for finding that URL.
+- `oauthSetupGuide` appears when customers enter credentials for a custom OAuth client. Link to instructions for registering the client and getting the required credentials, such as a client ID and secret.
+
+Both links are optional. Add `templateHelpUrls` alongside `urlTemplates` in the server’s `extensions["com.openai"]` and use an absolute HTTPS URL for each guide you include.
 
 #### Authentication defaults
 

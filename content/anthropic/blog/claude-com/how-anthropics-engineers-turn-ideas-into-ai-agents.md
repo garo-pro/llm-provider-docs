@@ -7,7 +7,7 @@ Markdown Content:
 
 The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
 
-*In our Notes from the Field series, Anthropic forward deployed engineers and technical deployment leads share best practices from real customer deployments. In this article, we share the process* *we run with customers to take a single agent from an idea to production. Our goal is to enable* *enterprises to run this process* *with their own technical and business teams.*
+*In our [Notes from the Field](https://claude.com/resources/collections/notes-from-the-field) series, Anthropic forward deployed engineers and technical deployment leads share best practices from real customer deployments. In this article, we share the process* *we run with customers to take a single agent from an idea to production. Our goal is to enable* *enterprises to run this process* *with their own technical and business teams.*
 
 Today, an enterprise team can build a working agent prototype in days. In our experience, getting that prototype into production takes much longer, especially in regulated industries, and most of that time goes to the work around the agent rather than the agent itself. For example, the working team needs:
 
@@ -143,7 +143,7 @@ Next, we design the agent platform, which includes the MCP servers that connect 
 
 On a first build, we typically design these platform components alongside the use case, because they are hard to get right in the abstract. After that, the platform should carry over, so each new agent in the same business unit builds on it rather than redesigning it.
 
-**MCP servers.** We decide how each tool in the architecture connects to the company's systems, which in practice means designing the MCP servers. List the reads and writes each step needs, group them into servers (usually one per source system), and design tools around the agent's tasks rather than mirroring every API endpoint. [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents) goes deeper on tool design.
+**MCP servers.** We decide how each tool in the architecture connects to the company's systems, which in practice means [designing the MCP servers](https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp). List the reads and writes each step needs, group them into servers (usually one per source system), and design tools around the agent's tasks rather than mirroring every API endpoint. [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents) goes deeper on tool design.
 
 **Agent runtime.** The agent runtime is the sandboxed environment where the agent runs and its tools execute, and its design must account for isolation, credential handling, and network access. [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment) goes deeper on sandboxing options.
 
@@ -182,7 +182,7 @@ In practice, the steps overlap, as we keep adding to the evals and [hillclimbing
 
 ### 06 Build the agent prototype
 
-Here we build the day zero prototype, using the SOP and the ARD as the basis of the first agent spec. The prototype brings together the agent's core building blocks: the system prompt, the skills that capture how the work is done, the tools it uses to reach company systems, and the knowledge it draws on. These are the same pieces the team will refine during hillclimbing.
+Here we build the day zero prototype, using the SOP and the ARD as the basis of the first agent spec. The prototype brings together the agent's core building blocks: the system prompt, [the skills that capture how the work is done](https://claude.com/resources/articles/building-agents-with-skills-equipping-agents-for-specialized-work), the tools it uses to reach company systems, and the knowledge it draws on. These are the same pieces the team will refine during hillclimbing.
 
 Once the SMEs have reacted to the demo, we build the first working version of the agent on the chosen runtime.
 

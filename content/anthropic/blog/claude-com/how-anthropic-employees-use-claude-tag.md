@@ -73,7 +73,7 @@ This feedback loop inspired Molly to create a new routine, instructing Claude to
 
 Each of the workflows we’ve shared above is saving Anthropic employees hours or days of work, and enables projects that simply wouldn’t have happened before. What workflows or projects would your team hand over to Claude first?
 
-Claude Tag, currently in public beta, is available on Team and Enterprise plans, on Anthropic’s first-party service. Set it up for your workspace at [claude.ai/admin-settings/claude-tag](https://claude.ai/admin-settings/claude-tag) or learn more at [claude.com/docs/claude-tag](https://claude.com/docs/claude-tag).
+Claude Tag is available on Team and Enterprise plans, on Anthropic’s first-party service. Set it up for your workspace at [claude.ai/admin-settings/claude-tag](https://claude.ai/admin-settings/claude-tag) or learn more at [claude.com/docs/claude-tag](https://claude.com/docs/claude-tag).
 
 *Turnaround times in this post reflect individual employees' experiences with specific tasks; results vary with the task, the tools connected, and how Claude Tag is set up.*
 

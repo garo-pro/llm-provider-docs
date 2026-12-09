@@ -119,4 +119,4 @@ Keep state out of the process from the start. I’d also avoid running any criti
 
 ## Additional CI resources
 
-I’ve also written how we accelerated [CI on call using Claude Tag](https://claude.com/resources/articles/ai-ci-cd-on-call) (beta).
+I’ve also written how we accelerated [CI on call using Claude Tag](https://claude.com/resources/articles/ai-ci-cd-on-call).
