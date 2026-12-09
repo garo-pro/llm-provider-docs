@@ -122,7 +122,9 @@ type AnthropicBeta =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
   | "platform-efs-attestation-2026-11-05"
@@ -1131,7 +1133,8 @@ type BetaResponseToolUnion =
   | BetaAdvisorTool20260301 // beta header: advisor-tool-2026-03-01
   | BetaToolSearchToolBm25_20251119
   | BetaToolSearchToolRegex20251119
-  | BetaMCPToolset; // beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15
+  | BetaMCPToolset // beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15
+  | BetaWaitTool20261101;
 
 /** A custom tool definition, as sent. */
 interface BetaResponseTool {
@@ -1618,6 +1621,17 @@ interface BetaMCPToolset {
   default_config?: BetaMCPToolDefaultConfig;
   /** The server's tool listing, pinned: when present, the server is not asked for its tools before sampling and exactly these entries, with `default_config` and `configs` applied, are the toolset's tools. Copy it from the `mcp_tool_listing` block of an earlier response. */
   tools?: Array<BetaMCPToolParam> | null; // beta header: mcp-client-2026-09-15
+}
+
+/** The tool that the model calls when it has nothing to do until a running tool call has a result. Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call. The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to. */
+interface BetaWaitTool20261101 {
+  type: "wait_20261101";
+  /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+  name: "wait";
+  /** Create a cache control breakpoint at this content block. */
+  cache_control?: BetaCacheControlEphemeral | null;
+  /** The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait. */
+  max_wait_seconds?: number; // minimum: 1, maximum: 86400
 }
 
 interface BetaResponseToolInputSchema {

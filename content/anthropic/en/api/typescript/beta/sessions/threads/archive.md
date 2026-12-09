@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/typescript/beta/sessions/threads/ar
 
 # Archive Session Thread
 
+See the [Amazon Bedrock version](/docs/en/api/typescript/beta/bedrock/sessions/threads/archive.md) of this page.
+
 - Signature: `client.beta.sessions.threads.archive(threadID: string, params: ThreadArchiveParams, options?: RequestOptions): BetaManagedAgentsSessionThread`
 - Endpoint: `POST /v1/sessions/{session_id}/threads/{thread_id}/archive`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
@@ -194,7 +196,9 @@ type AnthropicBeta =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
   | "platform-efs-attestation-2026-11-05"
@@ -367,6 +371,8 @@ interface BetaManagedAgentsCustomTool {
   /** JSON Schema for custom tool input parameters. */
   input_schema: BetaManagedAgentsCustomToolInputSchema;
   name: string;
+  /** Permission policy for this tool. Can be absent when none was set, which means always_allow. */
+  permission_policy?: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy;
 }
 
 /** An AWS IAM role principal as returned in API responses. */

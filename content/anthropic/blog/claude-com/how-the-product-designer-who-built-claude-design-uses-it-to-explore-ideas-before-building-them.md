@@ -5,7 +5,7 @@ URL Source: https://claude.com/resources/articles/how-the-product-designer-who-b
 Markdown Content:
 # How the product designer who built Claude Design uses it to explore ideas before building them
 
-*Nate Parrott, a product designer at Anthropic, shares how he uses Claude Design (in beta) to explore, iterate on, and share visual ideas early, from product prototypes to slide decks and animations.*
+*Nate Parrott, a product designer at Anthropic, shares how he uses Claude Design to explore, iterate on, and share visual ideas early, from product prototypes to slide decks and animations.*
 
 In the fall of 2025, I was the only product designer on [Claude Code for VS Code](https://code.claude.com/docs/en/vs-code), working with two engineers to reimagine everything Claude Code does for a friendly interface outside the terminal. We [shipped the beta](https://www.anthropic.com/news/enabling-claude-code-to-work-more-autonomously) at the end of September, [Opus 4.5 arrived](https://www.anthropic.com/news/claude-opus-4-5) in November, and the Claude Code team started shipping fast and aggressively. The engineers were shipping far more than before, while I was still delivering at the pace I always had. I needed to find a way to catch up.
 

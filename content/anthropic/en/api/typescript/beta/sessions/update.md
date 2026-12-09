@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/typescript/beta/sessions/update
 
 # Update Session
 
+See the [Amazon Bedrock version](/docs/en/api/typescript/beta/bedrock/sessions/update.md) of this page.
+
 - Signature: `client.beta.sessions.update(sessionID: string, params: SessionUpdateParams, options?: RequestOptions): BetaManagedAgentsSession`
 - Endpoint: `POST /v1/sessions/{session_id}`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
@@ -83,6 +85,9 @@ console.log(betaManagedAgentsSession.id);
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "budget": null,
   "created_at": "2026-03-15T10:00:00Z",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -187,6 +192,8 @@ interface BetaManagedAgentsSession {
   agent: BetaManagedAgentsSessionAgent;
   /** When the session was archived. Null if not archived. */
   archived_at: string | null; // format: date-time
+  /** Whether the agent can keep working and respond to messages while its tool calls run. */
+  async_tools: BetaManagedAgentsSessionAsyncTools;
   /** The session's enforced spend ceiling, or null when no budget is set. */
   budget: BetaManagedAgentsBudgetLimit | null;
   /** A timestamp in RFC 3339 format */
@@ -281,7 +288,9 @@ type AnthropicBeta =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
   | "platform-efs-attestation-2026-11-05"
@@ -324,6 +333,8 @@ interface BetaManagedAgentsSessionAgent {
   tools: Array<BetaManagedAgentsAgentToolset20260401 | BetaManagedAgentsMCPToolset | BetaManagedAgentsCustomTool>;
   version: number; // format: int32
 }
+
+type BetaManagedAgentsSessionAsyncTools = BetaManagedAgentsSessionAsyncToolsEnabled | BetaManagedAgentsSessionAsyncToolsDisabled;
 
 interface BetaManagedAgentsOutcomeEvaluationResource {
   type: "outcome_evaluation";
@@ -395,7 +406,7 @@ interface BetaManagedAgentsMCPToolsetParams {
   default_config?: BetaManagedAgentsMCPToolsetDefaultConfigParams | null;
 }
 
-/** A custom tool that is executed by the API client rather than the agent. When the agent calls this tool, an `agent.custom_tool_use` event is emitted and the session goes idle, waiting for the client to provide the result via a `user.custom_tool_result` event. */
+/** A custom tool that the API client runs rather than the agent. Calls reach the client as `agent.custom_tool_use` events, and each event says what the client does next. The tool's `permission_policy` sets how the server decides each call: it allows the call (`always_allow`), asks for a `user.tool_confirmation` first (`always_ask`), or judges each call and can allow it, ask or refuse it (`auto`). */
 interface BetaManagedAgentsCustomToolParams {
   type: "custom";
   /** Description of what the tool does, shown to the agent to help it decide when to use the tool. */
@@ -404,6 +415,8 @@ interface BetaManagedAgentsCustomToolParams {
   input_schema: BetaManagedAgentsCustomToolInputSchema;
   /** Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens. */
   name: string; // minLength: 1, maxLength: 128, pattern: ^[a-zA-Z0-9_-]{1,128}$
+  /** Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow. */
+  permission_policy?: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy | null;
 }
 
 interface BetaManagedAgentsMCPToolConfigParams {
@@ -629,6 +642,16 @@ interface BetaMonetaryAmount {
 
 type BetaCurrency = "USD";
 
+/** The agent can keep working while its tool calls run. */
+interface BetaManagedAgentsSessionAsyncToolsEnabled {
+  type: "enabled";
+}
+
+/** The agent waits for the results of its tool calls before resuming work. */
+interface BetaManagedAgentsSessionAsyncToolsDisabled {
+  type: "disabled";
+}
+
 interface BetaManagedAgentsGitHubRepositoryResource {
   type: "github_repository";
   id: string;
@@ -753,6 +776,8 @@ interface BetaManagedAgentsCustomTool {
   /** JSON Schema for custom tool input parameters. */
   input_schema: BetaManagedAgentsCustomToolInputSchema;
   name: string;
+  /** Permission policy for this tool. Can be absent when none was set, which means always_allow. */
+  permission_policy?: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy;
 }
 
 /** An AWS IAM role principal as returned in API responses. */

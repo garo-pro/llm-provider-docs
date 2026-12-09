@@ -115,7 +115,11 @@ Create Skill
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -173,7 +177,7 @@ Create Skill
 
 ## Body parameters (form-data)
 
-- `files: array of file`
+- `"files[]": array of file`
 
   Files to upload for the skill.
 

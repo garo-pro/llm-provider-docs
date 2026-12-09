@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/python/beta/memory_stores/create
 
 # Create a Memory Store
 
+See the [Amazon Bedrock version](/docs/en/api/python/beta/bedrock/memory_stores/create.md) of this page.
+
 `beta.memory_stores.create(**kwargs) -> BetaManagedAgentsMemoryStore`
 
 **POST** `/v1/memory_stores`
@@ -133,7 +135,11 @@ Create a Memory Store
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

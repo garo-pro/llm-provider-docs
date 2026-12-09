@@ -7,7 +7,7 @@ Markdown Content:
 
 How you manage sessions, context, and compaction in Claude Code shapes your results more than you might expect. Here's a practical guide to making the right call at every turn.
 
-We released **`/usage`**, a new slash command to help you understand your usage with Claude Code. This feature was informed by a number of conversations with customers.
+We released **`/usage`**, a new slash command to help you [understand your usage with Claude Code](https://claude.com/resources/articles/maximizing-the-value-of-your-claude-code-sessions). This feature was informed by a number of conversations with customers.
 
 What came up again and again in these calls is that there is a lot of variance in how users manage their sessions, especially with our new update to 1 million context in Claude Code.
 

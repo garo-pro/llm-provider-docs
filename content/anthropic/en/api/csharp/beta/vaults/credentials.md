@@ -293,7 +293,11 @@ Create a Credential
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
@@ -673,7 +677,11 @@ List Credentials
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
@@ -1045,7 +1053,11 @@ Retrieve a Credential
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
@@ -1551,7 +1563,11 @@ Update a Credential
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
@@ -1917,7 +1933,11 @@ Delete a Credential
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
@@ -2127,7 +2147,11 @@ Archive a Credential
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 
@@ -2493,7 +2517,11 @@ Validate an MCP OAuth Credential
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 

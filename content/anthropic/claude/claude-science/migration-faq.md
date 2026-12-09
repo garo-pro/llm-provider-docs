@@ -42,7 +42,7 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > 3. Follow the steps to choose the **orgs** folder inside your Claude Science folder.
 > 4. Choose the projects to add, and review what comes with them.
 >
-> You can also add work from another account or organization you used if that work is stored on the same computer. Some organizations' work can't be added to another. The copy follows the settings of the account or organization you add it to, so make sure you're allowed to move it. Memories about you, websites you allowed, and skills you published don't come with it. To add your memories, and on Pro, Max, or Ultra the websites you allowed, sign in to the account and organization you used them with.
+> You can also add work from another account or organization you used if that work is stored on the same computer. Some organizations' work can't be added to another. You also may not be able to add work from a Team or Enterprise organization that you've left or that you use with a different login. The copy follows the settings of the account or organization you add it to, so make sure you're allowed to move it. Memories about you, websites you allowed, and skills you published don't come with it. To add your memories, and on Pro, Max, or Ultra the websites you allowed, sign in to the account and organization you used them with.
 >
 > How long it takes depends on how much you add. You can add more at any time, including after your access ends, and you don't need access to the app to do it.
 >
@@ -65,6 +65,8 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > * Project instructions.
 > * Project memory. Claude uses it in new chats in the project, not in chats you moved.
 >
+> A project with more than about 2,000 files or 10 GB may come over as several projects, with "(older chats)" or "(more files)" after the name.
+>
 > **You can also choose to add:**
 >
 > * Memories about you.
@@ -79,10 +81,10 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > **Doesn't come over automatically, but you can set it up again in Claude:**
 >
 > * Connector sign-ins, custom connectors, and cloud storage connections, where Claude supports them. On Team and Enterprise, an Owner usually [adds custom connectors](https://claude.com/docs/connectors/custom/add-unlisted.md#on-a-team-or-enterprise-plan), then you connect with your own account.
-> * You can set up remote compute, like clusters and lab machines (Pro, Max, and Ultra, or Team and some Enterprise organizations once your admin turns it on). It now connects over HTTPS instead of SSH.
+> * You can set up remote compute, like clusters and lab machines (Pro, Max, and Ultra, or Team and Enterprise where it's available, once your admin turns it on). It now connects over HTTPS instead of SSH.
 > * Permissions you gave the app. Add folders from the + menu in the Claude desktop app, choose Auto or Manual in the chat box, and choose "Always allow" for connector actions when Claude asks. You can also choose it in Plugins or Customize > Connectors, whichever your sidebar shows. On Team and Enterprise, your admin may limit these options.
 > * Websites you allowed (Team and Enterprise). Copy your list, or find it in the full report you can download after adding, and ask your admin to add them.
-> * Modal connections. New plugin coming soon from Modal. Check the Claude Directory for updates. You keep your Modal account, images, and data.
+> * Modal connections. New [plugin](https://claude.ai/directory/modal) for Modal available in the Claude Directory. You keep your Modal account, images, and data.
 > * BioNeMo NIM connections. New plugin for BioNeMo NIM coming soon from NVIDIA. Check the Claude Directory for updates.
 >
 > **Doesn't come over, and isn't available in Claude yet:**
@@ -99,7 +101,7 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 > * Other tools' results, helper agents' replies, and earlier versions of edited messages. Most code Claude ran comes as separate files in the project, with what it printed, and doesn't show in chats.
 > * Specialists and custom skills, if your admin blocks custom skills (Team and Enterprise). You can download or copy them from the app. See "How do I download my work from the app?"
 >
-> When you finish, you'll see any skipped skills, Specialists, or large files on the last screen, and you can download the full report. To keep older versions of files, see "How do I download my work from the app?"
+> When you finish, you'll see any skipped skills, Specialists, or large files on the last screen, and you can download the full report. On Pro, Max, and Ultra, that screen also has an **Add** button for some of your custom connectors, so you don't have to type them in again. To keep older versions of files, see "How do I download my work from the app?"
 
 > [accordion] What's changing?
 >
@@ -113,11 +115,11 @@ These dates apply even if Claude Science in Claude isn't available to you by the
 
 > [accordion] Can Claude Science run code on my own computer?
 >
-> Yes, [through the Claude desktop app](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer) on an Apple silicon Mac, or a Windows PC with an Intel or AMD processor. On Enterprise, your admin needs to turn it on first. To help protect your computer, code runs in a virtual machine, separate from your other files and software. For large jobs or GPUs, [connect a server or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster) instead.
+> Yes, [through the Claude desktop app](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer) on an Apple silicon Mac, or a Windows PC with an Intel or AMD processor. On Enterprise, your admin needs to turn it on first. To help protect your computer, code runs in a virtual machine, separate from your other files and software. For large jobs or GPUs, [connect a server or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster) instead. You can connect your Mac the same way to use its GPU.
 
 > [accordion] Can I connect my lab's server or cluster?
 >
-> Yes, if it runs Linux. You connect it by [running one command on it](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster), even if you'd already connected it to the Claude Science app. On Team and Enterprise, your admin needs to turn this on first, and it isn't available to every Enterprise organization yet.
+> Yes, if it runs Linux or is an Apple silicon Mac. You connect it by [running one command on it](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster), even if you'd already connected it to the Claude Science app. On Team and Enterprise, your admin needs to turn this on first, and it isn't available to every Enterprise organization yet. Code on the machine runs in a [sandbox](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#turn-off-the-sandbox) by default. This helps keep your machine and data safe by limiting which files and sites the code can reach.
 
 > [accordion] What if I can't use Claude Science in Claude, or add my work, yet?
 >

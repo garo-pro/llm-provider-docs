@@ -119,7 +119,11 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -805,6 +809,16 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
                       maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
           - `is_error: optional boolean`
+
+          - `status: optional "running" or "completed" or "failed"`
+
+            The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+            - `"running"`
+
+            - `"completed"`
+
+            - `"failed"`
 
           - `toolset_name: optional string or null`
 
@@ -3405,6 +3419,39 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
                           The tool's description as the MCP server lists it.
 
+                    - `BetaWaitTool20261101 object`
+
+                      The tool that the model calls when it has nothing to do until a running
+                      tool call has a result.
+
+                      Declare it from the first request of a conversation, so that `tools` does not
+                      change midway. A request must declare it once `messages` holds a `tool_result`
+                      whose `status` is `running`, or a later result for the same call.
+
+                      The API does not wait. After a `wait` call, send your next request when a
+                      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                      with a `tool_result` of its own, and send each ready result as a `tool_result`
+                      with the `tool_use_id` of the call that it belongs to.
+
+                      - `type: "wait_20261101"`
+
+                      - `name: "wait"`
+
+                        Name of the tool.
+
+                        This is how the tool will be called by the model and in `tool_use` blocks.
+
+                      - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                        Create a cache control breakpoint at this content block.
+
+                      - `max_wait_seconds: optional number`
+
+                        The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                        minimum: 1, maximum: 86400
+
               - `cache_control: optional BetaCacheControlEphemeral or null`
 
                 Create a cache control breakpoint at this content block.
@@ -4345,13 +4392,26 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
     Allows configuring enabled status and defer_loading for all tools
     from an MCP server, with optional per-tool overrides.
 
+  - `BetaWaitTool20261101 object`
+
+    The tool that the model calls when it has nothing to do until a running
+    tool call has a result.
+
+    Declare it from the first request of a conversation, so that `tools` does not
+    change midway. A request must declare it once `messages` holds a `tool_result`
+    whose `status` is `running`, or a later result for the same call.
+
+    The API does not wait. After a `wait` call, send your next request when a
+    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+    with a `tool_result` of its own, and send each ready result as a `tool_result`
+    with the `tool_use_id` of the call that it belongs to.
+
 - `output_format: optional BetaJSONOutputFormat or null`
 
-  **Deprecated**
+  **Deprecated**: Use `output_config.format` instead. This parameter will be removed in a future release.
 
-  Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=http)
-
-  A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+  A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=http)
 
 ## Returns
 
@@ -7341,6 +7401,39 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
                       The tool's description as the MCP server lists it.
 
+                - `BetaWaitTool20261101 object`
+
+                  The tool that the model calls when it has nothing to do until a running
+                  tool call has a result.
+
+                  Declare it from the first request of a conversation, so that `tools` does not
+                  change midway. A request must declare it once `messages` holds a `tool_result`
+                  whose `status` is `running`, or a later result for the same call.
+
+                  The API does not wait. After a `wait` call, send your next request when a
+                  result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                  your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                  with a `tool_result` of its own, and send each ready result as a `tool_result`
+                  with the `tool_use_id` of the call that it belongs to.
+
+                  - `type: "wait_20261101"`
+
+                  - `name: "wait"`
+
+                    Name of the tool.
+
+                    This is how the tool will be called by the model and in `tool_use` blocks.
+
+                  - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                    Create a cache control breakpoint at this content block.
+
+                  - `max_wait_seconds: optional number`
+
+                    The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                    minimum: 1, maximum: 86400
+
         - `BetaResponseToolRemovalBlock object`
 
           An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -8576,6 +8669,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
 
+- `media_download_failed` (HTTP status 400)
+
+  One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
+
+- `media_processing_failed` (HTTP status 400)
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
 - `organization_on_hold` (HTTP status 400)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -8591,6 +8692,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `request_body_encoding_unsupported` (HTTP status 400)
 
   The request's `Content-Encoding` is not supported.
+
+- `request_json_values_limit_exceeded` (HTTP status 400)
+
+  The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 - `thread_already_continued` (HTTP status 400)
 
@@ -8627,6 +8732,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `linked_organization_spend_limit_reached` (HTTP status 402)
 
   The organization linked to the request's user profile has reached a spend limit that it set, or lacks credit for the request. The response does not say which applies.
+
+- `linked_billing_required` (HTTP status 403)
+
+  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `user_profile_billing_not_authorized` (HTTP status 403)
 
@@ -8666,7 +8775,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `storage_not_ready` (HTTP status 503)
 
-  This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
+  This workspace's storage isn't ready. Try again in a minute. If it still isn't ready after 10 minutes, check its status under Storage destinations in the Claude Console, then contact your Anthropic account team.
 
 - `compaction_unavailable` (HTTP status 529)
 
@@ -8704,8 +8813,14 @@ curl https://api.anthropic.com/v1/messages \
               "input_schema": {
                 "type": "object",
                 "properties": {
-                  "location": "bar",
-                  "unit": "bar"
+                  "location": {
+                    "description": "The city and state, e.g. San Francisco, CA",
+                    "type": "string"
+                  },
+                  "unit": {
+                    "description": "Unit for the output - one of (celsius, fahrenheit)",
+                    "type": "string"
+                  }
                 },
                 "required": [
                   "location"
@@ -8803,4 +8918,57 @@ curl https://api.anthropic.com/v1/messages \
     }
   ]
 }
+```
+
+## Example (Amazon Bedrock)
+
+```bash
+curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:bedrock-mantle" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    --max-time 600 \
+    -d '{
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Hello, world",
+              "role": "user"
+            }
+          ],
+          "model": "anthropic.claude-opus-5-5",
+          "stream": false,
+          "system": [
+            {
+              "text": "Today'\''s date is 2024-06-01.",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "adaptive"
+          },
+          "tools": [
+            {
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "location": {
+                    "description": "The city and state, e.g. San Francisco, CA",
+                    "type": "string"
+                  },
+                  "unit": {
+                    "description": "Unit for the output - one of (celsius, fahrenheit)",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "location"
+                ]
+              },
+              "name": "name"
+            }
+          ]
+        }'
 ```

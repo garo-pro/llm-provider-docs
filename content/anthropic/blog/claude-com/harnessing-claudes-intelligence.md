@@ -15,7 +15,7 @@ An agent harness is the software scaffolding around a model: the loop, tools, [c
 
 In this article, we share three patterns that teams should use when building applications that keep pace with Claude’s evolving intelligence while balancing latency and cost: use what it already knows, ask what you can stop doing, and carefully set boundaries with the agent harness.
 
-### **1. Lean on the model, not the harness: use what Claude knows**
+## **1. Lean on the model, not the harness: use what Claude knows**
 
 We suggest building applications using tools that Claude understands well.
 
@@ -27,7 +27,7 @@ We've seen Claude compose these general tools into patterns that solve different
 
 ![](https://assets.claude.com/4f2f17a50558ff747a3cc161f845023ab21a9f21.png)
 
-### **2. Strip your agent harness down: ask what you can stop doing**
+## **2. Strip your agent harness down: ask what you can stop doing**
 
 [Agent harnesses encode assumptions](https://www.anthropic.com/engineering/harness-design-long-running-apps) about what Claude can’t do on its own. As Claude gets more capable, those assumptions should be tested.
 
@@ -89,7 +89,7 @@ Later models wrote tactical notes. Opus 4.6, at the same step count, had 10 file
   destinations. Try ALL entries and chain through multiple pockets.
 - B1F y=16 wall CONFIRMED SOLID at ALL x=9-28 (step 14557)
 ```
-### **3. Set boundaries carefully in your harness design**
+## **3. Set boundaries carefully in your harness design**
 
 Agent harnesses provide structure around Claude to enforce UX, cost, or security.
 
@@ -123,7 +123,7 @@ Finally, tools are useful for observability. When the action is a typed tool, th
 
 The decision to promote actions to tools should be continually re-evaluated. For example, Claude Code's [auto-mode](https://www.anthropic.com/engineering/claude-code-auto-mode) (in research mode at the time of publication) provides a security boundary around the bash tool: it has a second Claude read the command string and judge whether it's safe. This pattern can *limit* the need for dedicated tools, and should only be used for tasks where users trust the general direction. Dedicated tools can still earn their place for certain high-stakes actions.
 
-### The future of agent harness design
+## The future of agent harness design
 
 The frontier of Claude’s intelligence is always changing. Assumptions about what Claude can’t do need to be re-tested with each step change in its capability.
 
@@ -133,6 +133,6 @@ Removing this dead weight is important [because it can bottleneck](http://www.in
 
 *To use all tools and patterns discussed here, check out [our claude-api skill](https://github.com/anthropics/skills/tree/main/skills/claude-api).*
 
-### Acknowledgements
+## Acknowledgements
 
 Written by Lance Martin, member of technical staff on the Claude Platform team. Special thanks to Thariq Shihipar, Barry Zhang, Mike Lambert, David Hershey, and Daliang Li for helpful discussion on the topics covered. Thanks to Lydia Hallie, Lexi Ross, Katelyn Lesse, Andy Schumeister, Rebecca Hiscott, Jake Eaton, Pedram Navid, and Molly Vorwerck for their editorial review and feedback.

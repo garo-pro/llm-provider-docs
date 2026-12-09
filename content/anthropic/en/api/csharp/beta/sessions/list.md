@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/csharp/beta/sessions/list
 
 # List Sessions
 
+See the [Amazon Bedrock version](/docs/en/api/csharp/beta/bedrock/sessions/list.md) of this page.
+
 `SessionListPage Beta.Sessions.List(parameters, cancellationToken = default)`
 
 **GET** `/v1/sessions`
@@ -195,7 +197,11 @@ List Sessions
 
     - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
 
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
     - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
 
     - `Efs2026_10_01("efs-2026-10-01")`
 

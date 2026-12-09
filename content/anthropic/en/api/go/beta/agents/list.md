@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/go/beta/agents/list
 
 # List Agents
 
+See the [Amazon Bedrock version](/docs/en/api/go/beta/bedrock/agents/list.md) of this page.
+
 `client.Beta.Agents.List(ctx, params) (*PageCursor[BetaManagedAgentsAgent], error)`
 
 **GET** `/v1/agents`
@@ -137,7 +139,11 @@ List Agents
 
     - `const AnthropicBetaExperimentalClaudeTag2026_10_21 AnthropicBeta = "experimental-claude-tag-2026-10-21"`
 
+    - `const AnthropicBetaAdminIPAllowlist2026_10_22 AnthropicBeta = "admin-ip-allowlist-2026-10-22"`
+
     - `const AnthropicBetaCEClaudeCodeManagedSettings2026_10_06 AnthropicBeta = "ce-claude-code-managed-settings-2026-10-06"`
+
+    - `const AnthropicBetaCEConnectors2026_09_16 AnthropicBeta = "ce-connectors-2026-09-16"`
 
     - `const AnthropicBetaEfs2026_10_01 AnthropicBeta = "efs-2026-10-01"`
 
@@ -964,6 +970,22 @@ List Agents
         - `Required []string Optional`
 
       - `Name string`
+
+      - `PermissionPolicy BetaManagedAgentsCustomToolPermissionPolicyUnion Optional`
+
+        Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+        - `type BetaManagedAgentsAlwaysAllowPolicy`
+
+          Tool calls are automatically approved without user confirmation.
+
+        - `type BetaManagedAgentsAlwaysAskPolicy`
+
+          Tool calls require user confirmation before execution.
+
+        - `type BetaManagedAgentsAutoPolicy`
+
+          The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
 
   - `UpdatedAt Time`
 

@@ -129,7 +129,11 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -3258,6 +3262,39 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
                               - `description: optional string or null`
 
                                 The tool's description as the MCP server lists it.
+
+                          - `BetaWaitTool20261101 object`
+
+                            The tool that the model calls when it has nothing to do until a running
+                            tool call has a result.
+
+                            Declare it from the first request of a conversation, so that `tools` does not
+                            change midway. A request must declare it once `messages` holds a `tool_result`
+                            whose `status` is `running`, or a later result for the same call.
+
+                            The API does not wait. After a `wait` call, send your next request when a
+                            result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                            your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                            with a `tool_result` of its own, and send each ready result as a `tool_result`
+                            with the `tool_use_id` of the call that it belongs to.
+
+                            - `type: "wait_20261101"`
+
+                            - `name: "wait"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `max_wait_seconds: optional number`
+
+                              The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                              minimum: 1, maximum: 86400
 
                   - `BetaResponseToolRemovalBlock object`
 
@@ -7377,6 +7414,39 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                         The tool's description as the MCP server lists it.
 
+                  - `BetaWaitTool20261101 object`
+
+                    The tool that the model calls when it has nothing to do until a running
+                    tool call has a result.
+
+                    Declare it from the first request of a conversation, so that `tools` does not
+                    change midway. A request must declare it once `messages` holds a `tool_result`
+                    whose `status` is `running`, or a later result for the same call.
+
+                    The API does not wait. After a `wait` call, send your next request when a
+                    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                    with a `tool_result` of its own, and send each ready result as a `tool_result`
+                    with the `tool_use_id` of the call that it belongs to.
+
+                    - `type: "wait_20261101"`
+
+                    - `name: "wait"`
+
+                      Name of the tool.
+
+                      This is how the tool will be called by the model and in `tool_use` blocks.
+
+                    - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                      Create a cache control breakpoint at this content block.
+
+                    - `max_wait_seconds: optional number`
+
+                      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                      minimum: 1, maximum: 86400
+
           - `BetaResponseToolRemovalBlock object`
 
             An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -11323,6 +11393,39 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                                 The tool's description as the MCP server lists it.
 
+                          - `BetaWaitTool20261101 object`
+
+                            The tool that the model calls when it has nothing to do until a running
+                            tool call has a result.
+
+                            Declare it from the first request of a conversation, so that `tools` does not
+                            change midway. A request must declare it once `messages` holds a `tool_result`
+                            whose `status` is `running`, or a later result for the same call.
+
+                            The API does not wait. After a `wait` call, send your next request when a
+                            result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                            your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                            with a `tool_result` of its own, and send each ready result as a `tool_result`
+                            with the `tool_use_id` of the call that it belongs to.
+
+                            - `type: "wait_20261101"`
+
+                            - `name: "wait"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `max_wait_seconds: optional number`
+
+                              The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                              minimum: 1, maximum: 86400
+
                   - `BetaResponseToolRemovalBlock object`
 
                     An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -15249,6 +15352,39 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                               The tool's description as the MCP server lists it.
 
+                        - `BetaWaitTool20261101 object`
+
+                          The tool that the model calls when it has nothing to do until a running
+                          tool call has a result.
+
+                          Declare it from the first request of a conversation, so that `tools` does not
+                          change midway. A request must declare it once `messages` holds a `tool_result`
+                          whose `status` is `running`, or a later result for the same call.
+
+                          The API does not wait. After a `wait` call, send your next request when a
+                          result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                          your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                          with a `tool_result` of its own, and send each ready result as a `tool_result`
+                          with the `tool_use_id` of the call that it belongs to.
+
+                          - `type: "wait_20261101"`
+
+                          - `name: "wait"`
+
+                            Name of the tool.
+
+                            This is how the tool will be called by the model and in `tool_use` blocks.
+
+                          - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                            Create a cache control breakpoint at this content block.
+
+                          - `max_wait_seconds: optional number`
+
+                            The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                            minimum: 1, maximum: 86400
+
                 - `BetaResponseToolRemovalBlock object`
 
                   An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -19143,6 +19279,39 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                           The tool's description as the MCP server lists it.
 
+                    - `BetaWaitTool20261101 object`
+
+                      The tool that the model calls when it has nothing to do until a running
+                      tool call has a result.
+
+                      Declare it from the first request of a conversation, so that `tools` does not
+                      change midway. A request must declare it once `messages` holds a `tool_result`
+                      whose `status` is `running`, or a later result for the same call.
+
+                      The API does not wait. After a `wait` call, send your next request when a
+                      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                      with a `tool_result` of its own, and send each ready result as a `tool_result`
+                      with the `tool_use_id` of the call that it belongs to.
+
+                      - `type: "wait_20261101"`
+
+                      - `name: "wait"`
+
+                        Name of the tool.
+
+                        This is how the tool will be called by the model and in `tool_use` blocks.
+
+                      - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                        Create a cache control breakpoint at this content block.
+
+                      - `max_wait_seconds: optional number`
+
+                        The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                        minimum: 1, maximum: 86400
+
             - `BetaResponseToolRemovalBlock object`
 
               An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -23022,6 +23191,39 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
                           - `description: optional string or null`
 
                             The tool's description as the MCP server lists it.
+
+                      - `BetaWaitTool20261101 object`
+
+                        The tool that the model calls when it has nothing to do until a running
+                        tool call has a result.
+
+                        Declare it from the first request of a conversation, so that `tools` does not
+                        change midway. A request must declare it once `messages` holds a `tool_result`
+                        whose `status` is `running`, or a later result for the same call.
+
+                        The API does not wait. After a `wait` call, send your next request when a
+                        result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                        your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                        with a `tool_result` of its own, and send each ready result as a `tool_result`
+                        with the `tool_use_id` of the call that it belongs to.
+
+                        - `type: "wait_20261101"`
+
+                        - `name: "wait"`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `max_wait_seconds: optional number`
+
+                          The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                          minimum: 1, maximum: 86400
 
               - `BetaResponseToolRemovalBlock object`
 

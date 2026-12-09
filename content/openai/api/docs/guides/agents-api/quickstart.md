@@ -198,7 +198,7 @@ Add the OpenAI SDK to your Maven project's `pom.xml`:
 <dependency>
   <groupId>com.openai</groupId>
   <artifactId>openai-java</artifactId>
-  <version>5.0.0</version>
+  <version>5.0.1</version>
 </dependency>
 ```
 

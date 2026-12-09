@@ -279,6 +279,10 @@ Token usage varies depending on the cache hit rate, as shown below:
 
 > [card] [Zread](https://docs.z.ai/devpack/mcp/zread-mcp-server.md)
 
+#### Credits Pack
+
+Credits Pack is an add-on product that provides extra usage for individual GLM Coding Plan subscriptions. When your plan's 5-hour or weekly credits run out but you don't need to upgrade your plan just yet, you can purchase a Credits Pack in the [Console](https://z.ai/manage-apikey/coding-plan/personal/usage) to get additional credits and cover temporary usage needs at a lower cost. [Learn More](https://docs.z.ai/devpack/credits-pack).
+
 ## Next Steps
 
 > [card] [Quick Start](https://docs.z.ai/devpack/quick-start.md)

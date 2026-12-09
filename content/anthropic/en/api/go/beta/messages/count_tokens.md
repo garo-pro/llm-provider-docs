@@ -628,6 +628,16 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
             - `IsError bool Optional`
 
+            - `Status BetaToolResultBlockParamStatus Optional`
+
+              The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+              - `const BetaToolResultBlockParamStatusRunning BetaToolResultBlockParamStatus = "running"`
+
+              - `const BetaToolResultBlockParamStatusCompleted BetaToolResultBlockParamStatus = "completed"`
+
+              - `const BetaToolResultBlockParamStatusFailed BetaToolResultBlockParamStatus = "failed"`
+
             - `ToolsetName string Optional`
 
               For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -3225,6 +3235,39 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                             The tool's description as the MCP server lists it.
 
+                      - `type BetaWaitTool20261101`
+
+                        The tool that the model calls when it has nothing to do until a running
+                        tool call has a result.
+
+                        Declare it from the first request of a conversation, so that `tools` does not
+                        change midway. A request must declare it once `messages` holds a `tool_result`
+                        whose `status` is `running`, or a later result for the same call.
+
+                        The API does not wait. After a `wait` call, send your next request when a
+                        result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                        your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                        with a `tool_result` of its own, and send each ready result as a `tool_result`
+                        with the `tool_use_id` of the call that it belongs to.
+
+                        - `Type Wait20261101`
+
+                        - `Name Wait`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `CacheControl BetaCacheControlEphemeral Optional`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `MaxWaitSeconds int64 Optional`
+
+                          The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                          minimum: 1, maximum: 86400
+
                 - `CacheControl BetaCacheControlEphemeralParam Optional`
 
                   Create a cache control breakpoint at this content block.
@@ -3670,6 +3713,21 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
       Allows configuring enabled status and defer_loading for all tools
       from an MCP server, with optional per-tool overrides.
 
+    - `type BetaWaitTool20261101`
+
+      The tool that the model calls when it has nothing to do until a running
+      tool call has a result.
+
+      Declare it from the first request of a conversation, so that `tools` does not
+      change midway. A request must declare it once `messages` holds a `tool_result`
+      whose `status` is `running`, or a later result for the same call.
+
+      The API does not wait. After a `wait` call, send your next request when a
+      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+      with a `tool_result` of its own, and send each ready result as a `tool_result`
+      with the `tool_use_id` of the call that it belongs to.
+
   - `Betas []AnthropicBeta Optional` (header parameter)
 
     Optional header to specify the beta version(s) you want to use.
@@ -3766,7 +3824,11 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
     - `const AnthropicBetaExperimentalClaudeTag2026_10_21 AnthropicBeta = "experimental-claude-tag-2026-10-21"`
 
+    - `const AnthropicBetaAdminIPAllowlist2026_10_22 AnthropicBeta = "admin-ip-allowlist-2026-10-22"`
+
     - `const AnthropicBetaCEClaudeCodeManagedSettings2026_10_06 AnthropicBeta = "ce-claude-code-managed-settings-2026-10-06"`
+
+    - `const AnthropicBetaCEConnectors2026_09_16 AnthropicBeta = "ce-connectors-2026-09-16"`
 
     - `const AnthropicBetaEfs2026_10_01 AnthropicBeta = "efs-2026-10-01"`
 
@@ -3828,11 +3890,9 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `OutputFormat BetaJSONOutputFormatParam Optional`
 
-    **Deprecated**
+    **Deprecated**: Use `output_config.format` instead. This parameter will be removed in a future release.
 
-    Deprecated: Use `output_config.format` instead. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=go)
-
-    A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+    A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=go)
 
 ## Returns
 
@@ -3886,6 +3946,14 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `ErrorCodeDocumentTextLimitExceeded` (HTTP status 400, error code `document_text_limit_exceeded`)
+
+  The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+- `ErrorCodeMediaProcessingFailed` (HTTP status 400, error code `media_processing_failed`)
+
+  The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
 - `ErrorCodeOrganizationOnHold` (HTTP status 400, error code `organization_on_hold`)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
@@ -3901,6 +3969,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `ErrorCodeRequestBodyEncodingUnsupported` (HTTP status 400, error code `request_body_encoding_unsupported`)
 
   The request's `Content-Encoding` is not supported.
+
+- `ErrorCodeRequestJSONValuesLimitExceeded` (HTTP status 400, error code `request_json_values_limit_exceeded`)
+
+  The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 - `ErrorCodeToolNameConflict` (HTTP status 400, error code `tool_name_conflict`)
 
@@ -3966,5 +4038,42 @@ func main() {
     "original_input_tokens": 0
   },
   "input_tokens": 2095
+}
+```
+
+## Example (Amazon Bedrock)
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/anthropics/anthropic-sdk-go/v2"
+	"github.com/anthropics/anthropic-sdk-go/v2/bedrock"
+)
+
+func main() {
+	client, err := bedrock.NewMantleClient(context.TODO(), bedrock.MantleClientConfig{})
+	if err != nil {
+		panic(err.Error())
+	}
+	betaMessageTokensCount, err := client.Beta.Messages.CountTokens(context.TODO(), anthropic.BetaMessageCountTokensParams{
+		Messages: []anthropic.BetaMessageParam{{
+			OfUser: &anthropic.BetaUserMessageParam{
+				Content: []anthropic.BetaContentBlockParamUnion{{
+					OfText: &anthropic.BetaTextBlockParam{
+						Text: "x",
+					},
+				}},
+			},
+		}},
+		Model: anthropic.Model("anthropic.claude-opus-5-5"),
+	})
+	if err != nil {
+		panic(err.Error())
+	}
+	fmt.Printf("%+v\n", betaMessageTokensCount.ContextManagement)
 }
 ```

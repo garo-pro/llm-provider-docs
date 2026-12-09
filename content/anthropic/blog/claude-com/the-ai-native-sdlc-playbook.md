@@ -115,7 +115,7 @@ Once approved by the product owner, Claude takes the accepted `intent.md` and pr
 
 The product owner reviews that spec, but doesn't write it. The goal of this process is to create a spec the engineering team can plan against, with flagged areas of concern.
 
-Front-end work is the clearest example. Once the `intent.md` is accepted, the product owner mocks the design up in [Claude Design](https://claude.com/product/design) (beta) from the `intent.md`, iterates on the mock, and then exports it to Claude Code to build.
+Front-end work is the clearest example. Once the `intent.md` is accepted, the product owner mocks the design up in [Claude Design](https://claude.com/product/design) from the `intent.md`, iterates on the mock, and then exports it to Claude Code to build.
 
 #### How to execute it
 

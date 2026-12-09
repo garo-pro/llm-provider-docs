@@ -991,7 +991,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
             model will not generate JSON without a system or user message instructing it
             to do so.
 
-      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 13 more`
+      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
 
         An array of tools the model may call while generating a response. You
         can specify which tool to use by setting the `tool_choice` parameter.
@@ -1811,16 +1811,6 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
                 - `"xhigh"`
 
                 - `"max"`
-
-        - `LocalShell object { type }`
-
-          A tool that allows the model to execute shell commands in a local environment.
-
-          - `type: "local_shell" (default: "local_shell")`
-
-            The type of the local shell tool. Always `local_shell`.
-
-            - `"local_shell"`
 
         - `Shell object { type, allowed_callers, environment }`
 
@@ -3507,7 +3497,7 @@ Content type: `application/json`
             model will not generate JSON without a system or user message instructing it
             to do so.
 
-      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 13 more`
+      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
 
         An array of tools the model may call while generating a response. You
         can specify which tool to use by setting the `tool_choice` parameter.
@@ -4327,16 +4317,6 @@ Content type: `application/json`
                 - `"xhigh"`
 
                 - `"max"`
-
-        - `LocalShell object { type }`
-
-          A tool that allows the model to execute shell commands in a local environment.
-
-          - `type: "local_shell" (default: "local_shell")`
-
-            The type of the local shell tool. Always `local_shell`.
-
-            - `"local_shell"`
 
         - `Shell object { type, allowed_callers, environment }`
 
@@ -5759,7 +5739,7 @@ Content type: `application/json`
             model will not generate JSON without a system or user message instructing it
             to do so.
 
-      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 13 more`
+      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
 
         An array of tools the model may call while generating a response. You
         can specify which tool to use by setting the `tool_choice` parameter.
@@ -6579,16 +6559,6 @@ Content type: `application/json`
                 - `"xhigh"`
 
                 - `"max"`
-
-        - `LocalShell object { type }`
-
-          A tool that allows the model to execute shell commands in a local environment.
-
-          - `type: "local_shell" (default: "local_shell")`
-
-            The type of the local shell tool. Always `local_shell`.
-
-            - `"local_shell"`
 
         - `Shell object { type, allowed_callers, environment }`
 
@@ -8282,7 +8252,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
               model will not generate JSON without a system or user message instructing it
               to do so.
 
-        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 13 more`
+        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
 
           An array of tools the model may call while generating a response. You
           can specify which tool to use by setting the `tool_choice` parameter.
@@ -9102,16 +9072,6 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
                   - `"xhigh"`
 
                   - `"max"`
-
-          - `LocalShell object { type }`
-
-            A tool that allows the model to execute shell commands in a local environment.
-
-            - `type: "local_shell" (default: "local_shell")`
-
-              The type of the local shell tool. Always `local_shell`.
-
-              - `"local_shell"`
 
           - `Shell object { type, allowed_callers, environment }`
 
@@ -10762,7 +10722,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
             model will not generate JSON without a system or user message instructing it
             to do so.
 
-      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 13 more`
+      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
 
         An array of tools the model may call while generating a response. You
         can specify which tool to use by setting the `tool_choice` parameter.
@@ -11582,16 +11542,6 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
                 - `"xhigh"`
 
                 - `"max"`
-
-        - `LocalShell object { type }`
-
-          A tool that allows the model to execute shell commands in a local environment.
-
-          - `type: "local_shell" (default: "local_shell")`
-
-            The type of the local shell tool. Always `local_shell`.
-
-            - `"local_shell"`
 
         - `Shell object { type, allowed_callers, environment }`
 
@@ -13929,7 +13879,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               model will not generate JSON without a system or user message instructing it
               to do so.
 
-        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 13 more`
+        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
 
           An array of tools the model may call while generating a response. You
           can specify which tool to use by setting the `tool_choice` parameter.
@@ -14749,16 +14699,6 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
                   - `"xhigh"`
 
                   - `"max"`
-
-          - `LocalShell object { type }`
-
-            A tool that allows the model to execute shell commands in a local environment.
-
-            - `type: "local_shell" (default: "local_shell")`
-
-              The type of the local shell tool. Always `local_shell`.
-
-              - `"local_shell"`
 
           - `Shell object { type, allowed_callers, environment }`
 
@@ -16285,7 +16225,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               model will not generate JSON without a system or user message instructing it
               to do so.
 
-        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 13 more`
+        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
 
           An array of tools the model may call while generating a response. You
           can specify which tool to use by setting the `tool_choice` parameter.
@@ -17105,16 +17045,6 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
                   - `"xhigh"`
 
                   - `"max"`
-
-          - `LocalShell object { type }`
-
-            A tool that allows the model to execute shell commands in a local environment.
-
-            - `type: "local_shell" (default: "local_shell")`
-
-              The type of the local shell tool. Always `local_shell`.
-
-              - `"local_shell"`
 
           - `Shell object { type, allowed_callers, environment }`
 
@@ -18651,7 +18581,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               model will not generate JSON without a system or user message instructing it
               to do so.
 
-        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 13 more`
+        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
 
           An array of tools the model may call while generating a response. You
           can specify which tool to use by setting the `tool_choice` parameter.
@@ -19471,16 +19401,6 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
                   - `"xhigh"`
 
                   - `"max"`
-
-          - `LocalShell object { type }`
-
-            A tool that allows the model to execute shell commands in a local environment.
-
-            - `type: "local_shell" (default: "local_shell")`
-
-              The type of the local shell tool. Always `local_shell`.
-
-              - `"local_shell"`
 
           - `Shell object { type, allowed_callers, environment }`
 
@@ -21007,7 +20927,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               model will not generate JSON without a system or user message instructing it
               to do so.
 
-        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 13 more`
+        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
 
           An array of tools the model may call while generating a response. You
           can specify which tool to use by setting the `tool_choice` parameter.
@@ -21827,16 +21747,6 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
                   - `"xhigh"`
 
                   - `"max"`
-
-          - `LocalShell object { type }`
-
-            A tool that allows the model to execute shell commands in a local environment.
-
-            - `type: "local_shell" (default: "local_shell")`
-
-              The type of the local shell tool. Always `local_shell`.
-
-              - `"local_shell"`
 
           - `Shell object { type, allowed_callers, environment }`
 

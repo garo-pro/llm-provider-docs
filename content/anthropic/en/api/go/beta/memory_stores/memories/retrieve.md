@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/go/beta/memory_stores/memories/retr
 
 # Retrieve a Memory
 
+See the [Amazon Bedrock version](/docs/en/api/go/beta/bedrock/memory_stores/memories/retrieve.md) of this page.
+
 `client.Beta.MemoryStores.Memories.Get(ctx, memoryID, params) (*BetaManagedAgentsMemory, error)`
 
 **GET** `/v1/memory_stores/{memory_store_id}/memories/{memory_id}`
@@ -125,7 +127,11 @@ Retrieve a Memory
 
     - `const AnthropicBetaExperimentalClaudeTag2026_10_21 AnthropicBeta = "experimental-claude-tag-2026-10-21"`
 
+    - `const AnthropicBetaAdminIPAllowlist2026_10_22 AnthropicBeta = "admin-ip-allowlist-2026-10-22"`
+
     - `const AnthropicBetaCEClaudeCodeManagedSettings2026_10_06 AnthropicBeta = "ce-claude-code-managed-settings-2026-10-06"`
+
+    - `const AnthropicBetaCEConnectors2026_09_16 AnthropicBeta = "ce-connectors-2026-09-16"`
 
     - `const AnthropicBetaEfs2026_10_01 AnthropicBeta = "efs-2026-10-01"`
 
