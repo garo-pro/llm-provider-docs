@@ -8939,7 +8939,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               - `type: "refusal"`
 
-              - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+              - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
                 The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -8962,6 +8962,10 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 - `"general_harms"`
 
                   The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+                - `"cryptanalysis"`
+
+                  The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `beta_mcp_tool_listing_block: object`
 
@@ -9124,7 +9128,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
           - `type: "refusal"`
 
-          - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+          - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
             The policy category that triggered the refusal.
 
@@ -9149,6 +9153,10 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
             - `"general_harms"`
 
               The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+            - `"cryptanalysis"`
+
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `explanation: string`
 
@@ -13063,7 +13071,7 @@ ant beta:messages:batches results \
 
               - `type: "refusal"`
 
-              - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+              - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
                 The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -13086,6 +13094,10 @@ ant beta:messages:batches results \
                 - `"general_harms"`
 
                   The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+                - `"cryptanalysis"`
+
+                  The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `beta_mcp_tool_listing_block: object`
 
@@ -13248,7 +13260,7 @@ ant beta:messages:batches results \
 
           - `type: "refusal"`
 
-          - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+          - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
             The policy category that triggered the refusal.
 
@@ -13273,6 +13285,10 @@ ant beta:messages:batches results \
             - `"general_harms"`
 
               The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+            - `"cryptanalysis"`
+
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `explanation: string`
 
@@ -16954,7 +16970,7 @@ ant beta:messages:batches results \
 
             - `type: "refusal"`
 
-            - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+            - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
               The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -16977,6 +16993,10 @@ ant beta:messages:batches results \
               - `"general_harms"`
 
                 The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+              - `"cryptanalysis"`
+
+                The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
         - `beta_mcp_tool_listing_block: object`
 
@@ -17139,7 +17159,7 @@ ant beta:messages:batches results \
 
         - `type: "refusal"`
 
-        - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+        - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
           The policy category that triggered the refusal.
 
@@ -17164,6 +17184,10 @@ ant beta:messages:batches results \
           - `"general_harms"`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `"cryptanalysis"`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
         - `explanation: string`
 
@@ -20807,7 +20831,7 @@ ant beta:messages:batches results \
 
           - `type: "refusal"`
 
-          - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+          - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
             The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -20830,6 +20854,10 @@ ant beta:messages:batches results \
             - `"general_harms"`
 
               The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+            - `"cryptanalysis"`
+
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `beta_mcp_tool_listing_block: object`
 
@@ -20992,7 +21020,7 @@ ant beta:messages:batches results \
 
       - `type: "refusal"`
 
-      - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+      - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
         The policy category that triggered the refusal.
 
@@ -21017,6 +21045,10 @@ ant beta:messages:batches results \
         - `"general_harms"`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `"cryptanalysis"`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `explanation: string`
 

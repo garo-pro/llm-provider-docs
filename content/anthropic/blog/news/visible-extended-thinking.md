@@ -19,7 +19,7 @@ As well as giving Claude the ability to think for longer and thus answer tougher
 - **Alignment.** In some of our previous[Alignment Science research](https://www.anthropic.com/research/alignment-faking) , we’ve used contradictions between what the model inwardly thinks and what it outwardly says to identify when it might be engaging in concerning behaviors like deception.
 - **Interest.** It’s often fascinating to watch Claude think. Some of our researchers with math and physics backgrounds have noted how eerily similar Claude’s thought process is to their own way of reasoning through difficult problems: exploring many different angles and branches of reasoning, and double- and triple-checking answers.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2Ft3nnDXa81Hs%2Fmaxresdefault.jpg&w=2560&q=75)
+![Video thumbnail](https://i.ytimg.com/vi/t3nnDXa81Hs/maxresdefault.jpg)
 
 But a visible thought process also has several downsides. First, users might notice that the revealed thinking is more detached and less personal-sounding than Claude’s default outputs. That’s because we didn’t perform our standard [character](https://www.anthropic.com/research/claude-character) training on the model’s thought process. We wanted to give Claude maximum leeway in thinking whatever thoughts were necessary to get to the answer—and as with human thinking, Claude sometimes finds itself thinking some incorrect, misleading, or half-baked thoughts along the way. Many users will find this useful; others might find it (and the less characterful content in the thought process) frustrating.
 

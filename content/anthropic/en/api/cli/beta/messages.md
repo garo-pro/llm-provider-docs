@@ -7365,7 +7365,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
         - `type: "refusal"`
 
-        - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+        - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
           The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -7388,6 +7388,10 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
           - `"general_harms"`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `"cryptanalysis"`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `beta_mcp_tool_listing_block: object`
 
@@ -7550,7 +7554,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
     - `type: "refusal"`
 
-    - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+    - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
       The policy category that triggered the refusal.
 
@@ -7575,6 +7579,10 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
       - `"general_harms"`
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+      - `"cryptanalysis"`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `explanation: string`
 
@@ -33759,7 +33767,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
       - `type: "refusal"`
 
-      - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+      - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
         The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -33782,6 +33790,10 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
         - `"general_harms"`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `"cryptanalysis"`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
   - `beta_mcp_tool_listing_block: object`
 
@@ -38000,7 +38012,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
     - `type: "refusal"`
 
-    - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+    - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
       The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -38023,6 +38035,10 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
       - `"general_harms"`
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+      - `"cryptanalysis"`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
 ### Beta Fallback Block Param
 
@@ -38861,7 +38877,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
   - `type: "refusal"`
 
-  - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+  - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
     The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -38884,6 +38900,10 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
     - `"general_harms"`
 
       The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+    - `"cryptanalysis"`
+
+      The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
 ### Beta Fallbacks Param
 
@@ -43229,7 +43249,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
         - `type: "refusal"`
 
-        - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+        - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
           The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -43252,6 +43272,10 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
           - `"general_harms"`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `"cryptanalysis"`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `beta_mcp_tool_listing_block: object`
 
@@ -43414,7 +43438,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
     - `type: "refusal"`
 
-    - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+    - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
       The policy category that triggered the refusal.
 
@@ -43439,6 +43463,10 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
       - `"general_harms"`
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+      - `"cryptanalysis"`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `explanation: string`
 
@@ -51296,7 +51324,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
         - `type: "refusal"`
 
-        - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+        - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
           The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -51319,6 +51347,10 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
           - `"general_harms"`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `"cryptanalysis"`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `beta_mcp_tool_listing_block: object`
 
@@ -51449,7 +51481,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
       - `type: "refusal"`
 
-      - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+      - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
         The policy category that triggered the refusal.
 
@@ -51474,6 +51506,10 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
         - `"general_harms"`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `"cryptanalysis"`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `explanation: string`
 
@@ -55037,7 +55073,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
           - `type: "refusal"`
 
-          - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+          - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
             The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -55060,6 +55096,10 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
             - `"general_harms"`
 
               The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+            - `"cryptanalysis"`
+
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `beta_mcp_tool_listing_block: object`
 
@@ -55222,7 +55262,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
       - `type: "refusal"`
 
-      - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+      - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
         The policy category that triggered the refusal.
 
@@ -55247,6 +55287,10 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
         - `"general_harms"`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `"cryptanalysis"`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `explanation: string`
 
@@ -58788,7 +58832,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
             - `type: "refusal"`
 
-            - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+            - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
               The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -58811,6 +58855,10 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
               - `"general_harms"`
 
                 The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+              - `"cryptanalysis"`
+
+                The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
         - `beta_mcp_tool_listing_block: object`
 
@@ -58973,7 +59021,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
         - `type: "refusal"`
 
-        - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+        - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
           The policy category that triggered the refusal.
 
@@ -58998,6 +59046,10 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
           - `"general_harms"`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `"cryptanalysis"`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
         - `explanation: string`
 
@@ -59844,7 +59896,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
   - `type: "refusal"`
 
-  - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+  - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
     The policy category that triggered the refusal.
 
@@ -59869,6 +59921,10 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
     - `"general_harms"`
 
       The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+    - `"cryptanalysis"`
+
+      The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
   - `explanation: string`
 
@@ -95341,7 +95397,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               - `type: "refusal"`
 
-              - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+              - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
                 The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -95364,6 +95420,10 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 - `"general_harms"`
 
                   The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+                - `"cryptanalysis"`
+
+                  The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `beta_mcp_tool_listing_block: object`
 
@@ -95526,7 +95586,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
           - `type: "refusal"`
 
-          - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+          - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
             The policy category that triggered the refusal.
 
@@ -95551,6 +95611,10 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
             - `"general_harms"`
 
               The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+            - `"cryptanalysis"`
+
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `explanation: string`
 

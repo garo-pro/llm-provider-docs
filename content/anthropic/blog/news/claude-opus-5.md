@@ -33,7 +33,7 @@ Opus 5 is a meaningful improvement over Opus 4.8 for scientific research. It sho
 
 Finally, Opus 5 is capable of producing much stronger visual outputs:
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2F4WQd-8d5j4k%2Fmaxresdefault.jpg&w=2560&q=75)
+![Video thumbnail](https://i.ytimg.com/vi/4WQd-8d5j4k/maxresdefault.jpg)
 
 [here](https://assets.claude.ai/brand/artifacts/blog/opus/5-aeolus-demo.html).
 

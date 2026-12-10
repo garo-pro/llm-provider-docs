@@ -61,7 +61,7 @@ Developers get a standardized way to build integrations once and have them work 
 
 Developers can follow a single standard to connect external products to your AI applications and agents. This simplifies the process of building integrations, grows the number of available products to connect to, and improves the overall quality and security of connectivity in the ecosystem.
 
-Building an agent that will connect to many applications? Building an application that will connect to many agents? MCP provides you with access to an ecosystem of compatible tools with streamlined integration.
+[Building an agent that will connect to many applications](https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp)? Building an application that will connect to many agents? MCP provides you with access to an ecosystem of compatible tools with streamlined integration.
 
 ### For enterprises: secure, scalable AI connectivity across your organization
 

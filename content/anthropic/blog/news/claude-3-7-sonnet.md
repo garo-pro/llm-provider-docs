@@ -39,7 +39,7 @@ Since June 2024, Sonnet has been the preferred model for developers worldwide. T
 
 Claude Code is an active collaborator that can search and read code, edit files, write and run tests, commit and push code to GitHub, and use command line tools—keeping you in the loop at every step.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FAJpK3YTTKZ4%2Fmaxresdefault.jpg&w=2560&q=75)
+![Video thumbnail](https://i.ytimg.com/vi/AJpK3YTTKZ4/maxresdefault.jpg)
 
 Claude Code is an early product but has already become indispensable for our team, especially for test-driven development, debugging complex issues, and large-scale refactoring. In early testing, Claude Code completed tasks in a single pass that would normally take 45+ minutes of manual work, reducing development time and overhead.
 

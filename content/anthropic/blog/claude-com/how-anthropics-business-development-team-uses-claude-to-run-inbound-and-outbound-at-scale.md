@@ -9,7 +9,7 @@ John Albert, a business development rep at Anthropic, shares how his team uses C
 
 Early in my career in business development, account executives would hand me lists with hundreds of accounts and I’d have to investigate each company, find the right contacts, hunt down emails, and draft outreach. The inbound side had similarly manual and time-consuming workflows.
 
-When I joined Anthropic last summer, I took over the responsibility of managing our sales inbox. I would spend around 5 hours per day manually responding to inbound interest from prospects, often answering the same or similar questions about our products, on top of managing my own book of business.
+When I joined Anthropic last summer, I took over the responsibility of [managing our sales inbox (opens in new tab)](https://claude.com/resources/articles/how-anthropics-sales-team-rebuilt-inbound-with-claude-managed-agents). I would spend around 5 hours per day manually responding to inbound interest from prospects, often answering the same or similar questions about our products, on top of managing my own book of business.
 
 A lot of that work is now set up as skills and scheduled tasks in [Claude. (opens in new tab)](https://claude.com/product/overview) Personalized customer emails are prepared as drafts that I need to review and customize before sending. My outbound work begins with detailed research that I didn’t need to spend hours compiling.
 
@@ -53,7 +53,7 @@ Discovery calls are another part of our outbound motion we are working to improv
 
 ## **Streamlining one-off requests**
 
-Often, requests come to the BDR team in an ad-hoc manner and Claude makes it possible for us to partner with our AEs in a more strategic way. If an AE is curious about usage trends for a top account, we are a prompt away from providing a legible and descriptive dashboard that highlights the relevant trends.
+Often, requests come to the BDR team in an ad-hoc manner and Claude makes it possible for us to [partner with our AEs in a more strategic way (opens in new tab)](https://claude.com/resources/articles/how-an-anthropic-sales-leader-uses-claude-cowork-to-run-a-4-000-account-book). If an AE is curious about usage trends for a top account, we are a prompt away from providing a legible and descriptive dashboard that highlights the relevant trends.
 
 ![a screenshot of a dashboard](https://assets.claude.com/7319087ead08eda021ed8d1b911e880a15531cb2.png)
 

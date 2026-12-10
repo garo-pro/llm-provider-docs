@@ -3,7 +3,7 @@ Title: Detecting and countering misuse of AI: August 2025
 URL Source: https://www.anthropic.com/news/detecting-countering-misuse-aug-2025
 
 Markdown Content:
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FEsCNkDrIGCw%2Fmaxresdefault.jpg&w=2560&q=75)
+![Video thumbnail](https://i.ytimg.com/vi/EsCNkDrIGCw/maxresdefault.jpg)
 
 We’ve [developed](https://www.anthropic.com/news/building-safeguards-for-claude) sophisticated safety and security measures to prevent the misuse of our AI models. But cybercriminals and other malicious actors are actively attempting to find ways around them. Today, we’re releasing a report that details how.
 

@@ -2828,7 +2828,7 @@ interface BetaManagedAgentsAgentAutoEvaluatedPermissionDeny {
 interface BetaManagedAgentsSessionRefusalStopDetails {
   type: "refusal";
   /** The policy category that triggered the refusal, or `null` when there is no named category. New values can be added over time. */
-  category: "cyber" | "bio" | "frontier_llm" | "reasoning_extraction" | "general_harms" | null;
+  category: "cyber" | "bio" | "frontier_llm" | "reasoning_extraction" | "general_harms" | "cryptanalysis" | null;
   /** Human-readable explanation of the refusal, or `null` when none is available. The wording can change, so do not parse it. */
   explanation: string | null;
 }
@@ -3199,7 +3199,7 @@ interface BetaManagedAgentsRetryStatusRetrying {
   type: "retrying";
 }
 
-/** This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client. */
+/** This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client. */
 interface BetaManagedAgentsRetryStatusExhausted {
   type: "exhausted";
 }

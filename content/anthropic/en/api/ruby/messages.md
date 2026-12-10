@@ -3979,7 +3979,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
     - `type: :refusal`
 
-    - `category: :cyber | :bio | :frontier_llm | 2 more | nil`
+    - `category: :cyber | :bio | :frontier_llm | 3 more | nil`
 
       The policy category that triggered the refusal.
 
@@ -4004,6 +4004,10 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
       - `:general_harms`
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+      - `:cryptanalysis`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `explanation: String | nil`
 
@@ -25123,7 +25127,7 @@ puts(result)
 
     - `type: :refusal`
 
-    - `category: :cyber | :bio | :frontier_llm | 2 more | nil`
+    - `category: :cyber | :bio | :frontier_llm | 3 more | nil`
 
       The policy category that triggered the refusal.
 
@@ -25148,6 +25152,10 @@ puts(result)
       - `:general_harms`
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+      - `:cryptanalysis`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `explanation: String | nil`
 
@@ -30199,7 +30207,7 @@ puts(result)
 
       - `type: :refusal`
 
-      - `category: :cyber | :bio | :frontier_llm | 2 more | nil`
+      - `category: :cyber | :bio | :frontier_llm | 3 more | nil`
 
         The policy category that triggered the refusal.
 
@@ -30224,6 +30232,10 @@ puts(result)
         - `:general_harms`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `:cryptanalysis`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `explanation: String | nil`
 
@@ -31189,7 +31201,7 @@ puts(result)
 
       - `type: :refusal`
 
-      - `category: :cyber | :bio | :frontier_llm | 2 more | nil`
+      - `category: :cyber | :bio | :frontier_llm | 3 more | nil`
 
         The policy category that triggered the refusal.
 
@@ -31214,6 +31226,10 @@ puts(result)
         - `:general_harms`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `:cryptanalysis`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `explanation: String | nil`
 
@@ -32245,7 +32261,7 @@ puts(result)
 
         - `type: :refusal`
 
-        - `category: :cyber | :bio | :frontier_llm | 2 more | nil`
+        - `category: :cyber | :bio | :frontier_llm | 3 more | nil`
 
           The policy category that triggered the refusal.
 
@@ -32270,6 +32286,10 @@ puts(result)
           - `:general_harms`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `:cryptanalysis`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
         - `explanation: String | nil`
 
@@ -32621,7 +32641,7 @@ puts(result)
 
   - `type: :refusal`
 
-  - `category: :cyber | :bio | :frontier_llm | 2 more | nil`
+  - `category: :cyber | :bio | :frontier_llm | 3 more | nil`
 
     The policy category that triggered the refusal.
 
@@ -32646,6 +32666,10 @@ puts(result)
     - `:general_harms`
 
       The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+    - `:cryptanalysis`
+
+      The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
   - `explanation: String | nil`
 
@@ -47443,7 +47467,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
           - `type: :refusal`
 
-          - `category: :cyber | :bio | :frontier_llm | 2 more | nil`
+          - `category: :cyber | :bio | :frontier_llm | 3 more | nil`
 
             The policy category that triggered the refusal.
 
@@ -47468,6 +47492,10 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
             - `:general_harms`
 
               The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+            - `:cryptanalysis`
+
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `explanation: String | nil`
 

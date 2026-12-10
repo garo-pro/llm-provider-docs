@@ -937,7 +937,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
               - `type: "exhausted"`
 
@@ -967,7 +967,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -993,7 +993,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1019,7 +1019,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1049,7 +1049,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1079,7 +1079,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1105,7 +1105,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1135,7 +1135,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1165,7 +1165,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1191,7 +1191,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1221,7 +1221,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1251,7 +1251,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1281,7 +1281,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1311,7 +1311,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1341,7 +1341,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1377,7 +1377,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1413,7 +1413,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1449,7 +1449,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1485,7 +1485,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1521,7 +1521,7 @@ List Session Thread Events
 
             - `beta_managed_agents_retry_status_exhausted: object`
 
-              This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
+              This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client.
 
             - `beta_managed_agents_retry_status_terminal: object`
 
@@ -1587,7 +1587,7 @@ List Session Thread Events
 
         - `type: "refusal"`
 
-        - `category: "cyber" or "bio" or "frontier_llm" or 2 more`
+        - `category: "cyber" or "bio" or "frontier_llm" or 3 more`
 
           The policy category that triggered the refusal, or `null` when there is no named category. New values can be added over time.
 
@@ -1600,6 +1600,8 @@ List Session Thread Events
           - `"reasoning_extraction"`
 
           - `"general_harms"`
+
+          - `"cryptanalysis"`
 
         - `explanation: string`
 

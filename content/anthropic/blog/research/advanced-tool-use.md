@@ -21,7 +21,7 @@ In internal testing, we’ve found these features have helped us build things th
 
 Based on our experience, we believe these features open up new possibilities for what you can build with Claude.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2F2MJDdzSXL74%2Fmaxresdefault.jpg&w=2560&q=75)
+![Video thumbnail](https://i.ytimg.com/vi/2MJDdzSXL74/maxresdefault.jpg)
 
 ## Tool Search Tool
 

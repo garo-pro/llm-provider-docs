@@ -3857,6 +3857,10 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
+      - `const RefusalStopDetailsCategoryCryptanalysis RefusalStopDetailsCategory = "cryptanalysis"`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+
     - `Explanation string`
 
       Human-readable explanation of the refusal.
@@ -22090,6 +22094,10 @@ func main() {
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
+      - `const RefusalStopDetailsCategoryCryptanalysis RefusalStopDetailsCategory = "cryptanalysis"`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+
     - `Explanation string`
 
       Human-readable explanation of the refusal.
@@ -27288,6 +27296,10 @@ func main() {
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
+        - `const RefusalStopDetailsCategoryCryptanalysis RefusalStopDetailsCategory = "cryptanalysis"`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+
       - `Explanation string`
 
         Human-readable explanation of the refusal.
@@ -28379,6 +28391,10 @@ func main() {
         - `const RefusalStopDetailsCategoryGeneralHarms RefusalStopDetailsCategory = "general_harms"`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `const RefusalStopDetailsCategoryCryptanalysis RefusalStopDetailsCategory = "cryptanalysis"`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `Explanation string`
 
@@ -29540,6 +29556,10 @@ func main() {
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
+          - `const RefusalStopDetailsCategoryCryptanalysis RefusalStopDetailsCategory = "cryptanalysis"`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+
         - `Explanation string`
 
           Human-readable explanation of the refusal.
@@ -29939,6 +29959,10 @@ func main() {
     - `const RefusalStopDetailsCategoryGeneralHarms RefusalStopDetailsCategory = "general_harms"`
 
       The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+    - `const RefusalStopDetailsCategoryCryptanalysis RefusalStopDetailsCategory = "cryptanalysis"`
+
+      The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
   - `Explanation string`
 
@@ -45044,6 +45068,10 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
             - `const RefusalStopDetailsCategoryGeneralHarms RefusalStopDetailsCategory = "general_harms"`
 
               The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+            - `const RefusalStopDetailsCategoryCryptanalysis RefusalStopDetailsCategory = "cryptanalysis"`
+
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `Explanation string`
 

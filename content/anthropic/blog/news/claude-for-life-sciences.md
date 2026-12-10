@@ -48,7 +48,7 @@ Claude can be used for life sciences tasks like the following:
 
 - **Research, like literature reviews and developing hypotheses:** Claude can cite and summarize biomedical literature and generate testable ideas based on what it finds.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FkSl2mxseXkM%2Fmaxresdefault.jpg&w=2560&q=75)
+![Video thumbnail](https://i.ytimg.com/vi/kSl2mxseXkM/maxresdefault.jpg)
 
 - **Generating protocols** : With the Benchling connector, Claude can draft study protocols, standard operating procedures and consent documents.
 - **Bioinformatics and data analysis** : Process and analyze genomic data with Claude Code. Claude can present its results in[slides, docs](https://www.anthropic.com/news/create-files) , or code notebook format.
@@ -72,7 +72,7 @@ Our partnerships with these labs helps us identify new applications for Claude, 
 
 Jonah Cool and Eric Kauderer-Abrams, who lead partnerships and R&D for Life Sciences at Anthropic, respectively, discuss this and other recent work below.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FsHImlfVM9r4%2Fmaxresdefault.jpg&w=2560&q=75)
+![Video thumbnail](https://i.ytimg.com/vi/sHImlfVM9r4/maxresdefault.jpg)
 
 ## Getting started
 

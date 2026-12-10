@@ -3,7 +3,7 @@ Title: Constitutional Classifiers: Defending against universal jailbreaks
 URL Source: https://www.anthropic.com/research/constitutional-classifiers
 
 Markdown Content:
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FBaNXYqcfDyo%2Fmaxresdefault.jpg&w=2560&q=75)
+![Video thumbnail](https://i.ytimg.com/vi/BaNXYqcfDyo/maxresdefault.jpg)
 
 Large language models have extensive safety training to prevent harmful outputs. For example, we train Claude to refuse to respond to user queries involving the production of biological or chemical weapons.
 

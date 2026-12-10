@@ -12,39 +12,41 @@ ChatGPT Wallet works out of the box with existing checkout pages and payment for
 
 Risk systems are often tuned to detect bots and rely on observed signals like IP addresses or details about the connected browser. ChatGPT’s cloud browser can set off these systems by accident and cause purchases to fail.
 
-That’s why OpenAI is rolling out support for relaying user signals through the Forwarded HTTP header. If you use a third party risk provider, contact them to ensure your configuration properly ingests these new signals. If you have your own risk systems, start observing the Forwarded header. The signals you receive may vary as we roll out support for every site.
+That’s why OpenAI is rolling out support for relaying user signals through the `User-Signals` HTTP header with the user’s consent. If you use a third-party risk provider, contact them to ensure your configuration properly ingests these new signals. If you have your own risk systems, check for the `User-Signals` header. The signals you receive may vary as we roll out support.
 
-Below are the parameters that may be included in the header:
+The [IETF Internet-Draft for User-Signals](https://datatracker.ietf.org/doc/html/draft-panero-httpbis-user-signals-00) defines `asn`, `ip-country`, `ip-prefix`, and `user-agent`. The table also includes three proposed extensions: `ip`, `locale`, and `tz`. All fields are optional.
 
 | Parameter Name | Description                                                                                 | Example Values                               |
 | -------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | `asn`          | Origin autonomous system (AS) number for the route to the IP address observed for the user. | 64496<br />64497                             |
-| `for`          | IP address observed for the ChatGPT user.                                                   | 198.51.100.23<br />"[2001:db8::23]"          |
-| `ip-country`   | Two-letter country code estimated from the IP address observed for the user.                | CA<br />US                                   |
+| `ip`           | IP address observed for the ChatGPT user.                                                   | "198.51.100.23"<br />"2001:db8::23"          |
+| `ip-country`   | Two-letter country code estimated from the IP address observed for the user.                | "CA"<br />"US"                               |
 | `ip-prefix`    | Masked network prefix of the IP address observed for the user, in CIDR notation.            | "192.0.2.0/24"<br />"2001:db8:1234::/48"     |
 | `locale`       | The user’s configured locale, expressed as a language tag.                                  | en-GB<br />en-US                             |
 | `tz`           | The user’s configured time zone, expressed as an IANA time zone identifier.                 | "Europe/London"<br />"America/Los_Angeles"   |
 | `user-agent`   | Name of the user’s browser or app, with optional version and operating system details.      | "ExampleBrowser/130"<br />"ExampleApp (iOS)" |
 
-### Example Forwarded headers
+### Example User-Signals headers
 
 #### Geographic eligibility
 
 ```text
-Forwarded: ip-country=CA
+User-Signals: ip-country="CA"
 ```
 
 #### Local formatting and scheduling
 
 ```text
-Forwarded: locale=en-GB;tz="Europe/London"
+User-Signals: locale=en-GB, tz="Europe/London"
 ```
 
 #### Fraud risk assessment
 
 ```text
-Forwarded: asn=64496;ip-prefix="192.0.2.0/24";user-agent="Example/130"
+User-Signals: asn=64496, ip-prefix="192.0.2.0/24", user-agent="Example/130"
 ```
+
+Before using these signals, authenticate the agent and verify the integrity of the header. For [signed requests](https://developers.openai.com/commerce/agent-access#message-signatures), check that the signature covers `user-signals`.
 
 ## Common questions
 

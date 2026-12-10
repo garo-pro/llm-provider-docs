@@ -7507,7 +7507,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
           default: refusal
 
-        - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+        - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
           The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -7530,6 +7530,10 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
           - `"general_harms"`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `"cryptanalysis"`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `BetaMCPToolListingBlock object`
 
@@ -7714,7 +7718,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       default: refusal
 
-    - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+    - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
       The policy category that triggered the refusal.
 
@@ -7739,6 +7743,10 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
       - `"general_harms"`
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+      - `"cryptanalysis"`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `explanation: string or null`
 

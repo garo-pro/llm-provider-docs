@@ -44,7 +44,7 @@ Earlier this month, we introduced [Agent Skills](https://www.anthropic.com/news/
 - **Earnings analyses** , which research quarterly transcripts and financials to extract important metrics, guidance changes, and management commentary;
 - **Initiating coverage reports** with industry analysis, company deep-dives, and valuation frameworks.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FNcBnxbEC0Ng%2Fmaxresdefault.jpg&w=2560&q=75)
+![Video thumbnail](https://i.ytimg.com/vi/NcBnxbEC0Ng/maxresdefault.jpg)
 
 As with Claude for Excel, these new skills are being rolled out in preview for Max, Enterprise, and Teams users. You can sign up on behalf of your team or organization [here](https://docs.google.com/forms/d/e/1FAIpQLSdXOB2bR7r_YhwENL1VplbgWvQ96YhInhHj5Fr9_V_MAOCiNQ/viewform).
 
@@ -54,7 +54,7 @@ Claude is already widely used by leading banking, asset management, insurance, a
 
 Below, Alexander Bricken, Applied AI Lead for Financial Services, and Nicholas Lin, Head of Product for Financial Services, discuss Anthropic’s research and product strategy within financial services, as well as customer examples.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2Fa8PmR-fNQ_0%2Fmaxresdefault.jpg&w=2560&q=75)
+![Video thumbnail](https://i.ytimg.com/vi/a8PmR-fNQ_0/maxresdefault.jpg)
 
 ## Getting started
 

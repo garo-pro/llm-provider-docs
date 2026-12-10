@@ -105,4 +105,4 @@ We're continuing to develop and improve Clio, and we hope that others will build
 
 **Edit 14 January 2025:** Links to the Clio paper in this post have been updated to point to the *arXiv* version.
 
-![Video thumbnail](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fimg.youtube.com%2Fvi%2FVSmobknYl0E%2Fmaxresdefault.jpg&w=2560&q=75)
+![Video thumbnail](https://i.ytimg.com/vi/VSmobknYl0E/maxresdefault.jpg)

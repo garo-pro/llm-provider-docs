@@ -3763,6 +3763,10 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
+      - `Cryptanalysis("cryptanalysis")`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+
     - `required string? Explanation`
 
       Human-readable explanation of the refusal.
@@ -21432,6 +21436,10 @@ Console.WriteLine(messageTokensCount);
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
+      - `Cryptanalysis("cryptanalysis")`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+
     - `required string? Explanation`
 
       Human-readable explanation of the refusal.
@@ -26422,6 +26430,10 @@ Console.WriteLine(messageTokensCount);
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
+        - `Cryptanalysis("cryptanalysis")`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+
       - `required string? Explanation`
 
         Human-readable explanation of the refusal.
@@ -27409,6 +27421,10 @@ Console.WriteLine(messageTokensCount);
         - `GeneralHarms("general_harms")`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `Cryptanalysis("cryptanalysis")`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `required string? Explanation`
 
@@ -28464,6 +28480,10 @@ Console.WriteLine(messageTokensCount);
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
+          - `Cryptanalysis("cryptanalysis")`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+
         - `required string? Explanation`
 
           Human-readable explanation of the refusal.
@@ -28839,6 +28859,10 @@ Console.WriteLine(messageTokensCount);
     - `GeneralHarms("general_harms")`
 
       The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+    - `Cryptanalysis("cryptanalysis")`
+
+      The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
   - `required string? Explanation`
 
@@ -43810,6 +43834,10 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
             - `GeneralHarms("general_harms")`
 
               The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+            - `Cryptanalysis("cryptanalysis")`
+
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `required string? Explanation`
 
