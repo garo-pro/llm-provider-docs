@@ -109,7 +109,7 @@ The [GPT-Live evaluation cookbook](https://developers.openai.com/cookbook/exampl
 
 #### Crawl
 
-Let’s start with Crawl. We can use [text-to-speech models](https://developers.openai.com/api/docs/guides/text-to-speech#text-to-speech-models) to make a clean recording of a request, then replay the same audio as we make changes to the application.
+Let’s start with Crawl. We can use [text-to-speech models](https://developers.openai.com/api/docs/guides/text-to-speech.md#text-to-speech-models) to make a clean recording of a request, then replay the same audio as we make changes to the application.
 
 A written request such as “What delivery window did you say?” is converted into synthetic caller audio and played to GPT-Live.
 

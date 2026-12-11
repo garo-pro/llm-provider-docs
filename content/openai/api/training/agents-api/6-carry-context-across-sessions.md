@@ -6,7 +6,7 @@
 
 
 
-Suppose a customer explains a design decision today. How will the agent know about it when the customer returns next month? The answer depends on whether you continue the same [session](https://developers.openai.com/api/docs/guides/agents-api/sessions#sessions-and-turns) or start a new one.
+Suppose a customer explains a design decision today. How will the agent know about it when the customer returns next month? The answer depends on whether you continue the same [session](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#sessions-and-turns) or start a new one.
 
 A session keeps its own conversation history. A new session can copy the same [saved agent configuration](https://developers.openai.com/api/training/agents-api/1-create-a-shared-agent-configuration.md), but it starts a separate conversation. To give the agent **memory across sessions**, your app stores information from one conversation and supplies it as context for another.
 
@@ -30,7 +30,7 @@ A session keeps its own conversation history. A new session can copy the same [s
 
    **HTTP response**: `HTTP 202 Accepted` `No response body.`
 
-   Learn more: [Follow session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#consume-a-stream)
+   Learn more: [Follow session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#consume-a-stream)
 
 3. **Read the request to save a note** (OpenAI Agents API → Your app, Streamed event)
 
@@ -40,7 +40,7 @@ A session keeps its own conversation history. A new session can copy the same [s
 
    **Event JSON**: `{"type":"agent.session.requires_action","session":{"id":"sess_a","status":"requires_action","required_actions":[{"type":"function_call","turn_id":"turn_note","call_id":"call_save","name":"save_integration_context","arguments":{"note":"Keep the nightly export columns named payment_id and amount. Finance reports look them up by name."}}]}}`
 
-   Learn more: [Read pending function calls](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#handle-required-actions)
+   Learn more: [Read pending function calls](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#handle-required-actions)
 
 4. **Save the note with its source** (Your app → application records, Application operation)
 
@@ -70,7 +70,7 @@ A session keeps its own conversation history. A new session can copy the same [s
 
    **Retrieved application record**: `{"id":"note_export_columns","customer_id":"customer_a","source_session_id":"sess_a","note":"Keep the nightly export columns named payment_id and amount. Finance reports look them up by name."}`
 
-   Learn more: [Search a vector store](https://developers.openai.com/api/docs/guides/retrieval#semantic-search)
+   Learn more: [Search a vector store](https://developers.openai.com/api/docs/guides/retrieval.md#semantic-search)
 
 8. **Create a session with saved context** (Your app → OpenAI Agents API, `POST /v1/agents/sessions`)
 
@@ -90,7 +90,7 @@ A session keeps its own conversation history. A new session can copy the same [s
 
    **Response JSON**: `{"id":"sess_a_next","environment":{"id":"env_a_next","type":"openai_hosted"},"vault_ids":["vault_a"]}`
 
-   Learn more: [Check hosted setup](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#check-that-setup-succeeded)
+   Learn more: [Check hosted setup](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#check-that-setup-succeeded)
 
 10. **Update the saved instructions** (Your app → OpenAI Agents API, `POST /v1/agents/agent_abc123`)
 
@@ -116,9 +116,9 @@ A session keeps its own conversation history. A new session can copy the same [s
 
 | When the detail matters                       | What your app does                                                                                                                                                                                                                                                             |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| During the current conversation               | [Send a follow-up to the same session](https://developers.openai.com/api/docs/guides/agents-api/sessions#continue-or-steer-the-work). If the session is idle, the message starts another round of work, or turn, with the existing history.                                                                 |
-| Across sessions for the same user or customer | Store the detail with its owner’s records. Check access before you include it in a [new session’s initial `input`](https://developers.openai.com/api/docs/guides/agents-api/sessions#start-work) or let the agent [call a function in your app](https://developers.openai.com/api/docs/guides/agents-api/tools/functions) to look it up. |
-| As a rule for everyone who uses the agent     | [Update the saved agent’s `instructions`](https://developers.openai.com/api/docs/guides/agents-api/configuration#update-a-saved-agent) with the full revised text. New sessions copy that text. Existing sessions keep their original instructions.                                                         |
+| During the current conversation               | [Send a follow-up to the same session](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work). If the session is idle, the message starts another round of work, or turn, with the existing history.                                                                 |
+| Across sessions for the same user or customer | Store the detail with its owner’s records. Check access before you include it in a [new session’s initial `input`](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#start-work) or let the agent [call a function in your app](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md) to look it up. |
+| As a rule for everyone who uses the agent     | [Update the saved agent’s `instructions`](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#update-a-saved-agent) with the full revised text. New sessions copy that text. Existing sessions keep their original instructions.                                                         |
 
 ### Example: Remember a customer's export requirements
 
@@ -137,7 +137,7 @@ Customer A, a startup, exports payments from Herringbone’s API every night.
 Herringbone defines two function tools for saving and reading integration notes. Its backend [handles the function calls](https://developers.openai.com/api/training/agents-api/3-send-tasks-and-handle-tool-calls.md) and uses the session ID to look up which customer and integration the agent is working on.
 
 1. **Capture the decision.** In session `sess_a`, the agent requests a call to `save_integration_context`. It passes one required string, `note`, with the text “Keep the nightly export columns named `payment_id` and `amount`. Finance reports look them up by name.”
-2. **Store the note.** Herringbone checks the user’s write access and saves the note and source session ID with Customer A’s integration records. It then [returns the note ID as the function result](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#return-the-result).
+2. **Store the note.** Herringbone checks the user’s write access and saves the note and source session ID with Customer A’s integration records. It then [returns the note ID as the function result](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#return-the-result).
 3. **Use the note in a new review.** Later, Herringbone reduces the number of payments per page and starts another review. It checks read access and includes the note with the task in a new session, `sess_a_next`. The agent can now check that the export still fetches every page and preserves both column names. If it needs more context, it can request a call to `get_integration_context`.
 
 This Python example defines just the `save_integration_context` tool. Herringbone reads the note directly from its database and sends it with the next review request. That’s how the second session gets the column names.
@@ -184,7 +184,7 @@ Keep both column names, payment_id and amount. Finance looks them up by name."""
   
 
 
-The finance team requests another review. Herringbone selects Customer A’s export, checks read access, and retrieves its latest note from the database. Passing that note in [`input`](https://developers.openai.com/api/docs/guides/agents-api/sessions#start-work) makes it available to the agent on the first turn. The shared instructions stay unchanged.
+The finance team requests another review. Herringbone selects Customer A’s export, checks read access, and retrieves its latest note from the database. Passing that note in [`input`](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#start-work) makes it available to the agent on the first turn. The shared instructions stay unchanged.
 
     Include the note in the new session’s first message
 
@@ -217,11 +217,11 @@ Saved customer note: {row[0]}""",
   
 
 
-Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites) and copy the program into `carry-context-across-sessions.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python carry-context-across-sessions.py`.
+Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites) and copy the program into `carry-context-across-sessions.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python carry-context-across-sessions.py`.
 
 The program prints the second session’s reply. Look for a recommendation to fetch every page and keep both column names. It then deletes the two sessions, the saved agent, and the temporary SQLite database.
 
-The sample grants the user read and write access only to Customer A’s export. In your app, check the user’s current permissions. To [retry a call without saving the note twice](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#recover-after-a-disconnect), store the note and the function result together in a persistent database, keyed by session, turn, and call ID.
+The sample grants the user read and write access only to Customer A’s export. In your app, check the user’s current permissions. To [retry a call without saving the note twice](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#recover-after-a-disconnect), store the note and the function result together in a persistent database, keyed by session, turn, and call ID.
 
     carry-context-across-sessions.py
 
@@ -349,7 +349,7 @@ if __name__ == "__main__":
 
 
 
-Herringbone can keep a short set of notes for each integration in a database or a [Markdown file](https://developers.openai.com/cookbook/examples/agents_api/apps/data_analyst/readme#6-save-an-explicit-correction). For a larger collection, a [vector store](https://developers.openai.com/api/docs/guides/retrieval#vector-stores) indexes files so the backend can search them by meaning. A query about renaming fields could find the note about column names. The backend limits the search to the customer’s store or [filters files by the authorized customer’s ID](https://developers.openai.com/api/docs/guides/retrieval#attribute-filtering).
+Herringbone can keep a short set of notes for each integration in a database or a [Markdown file](https://developers.openai.com/cookbook/examples/agents_api/apps/data_analyst/readme#6-save-an-explicit-correction). For a larger collection, a [vector store](https://developers.openai.com/api/docs/guides/retrieval.md#vector-stores) indexes files so the backend can search them by meaning. A query about renaming fields could find the note about column names. The backend limits the search to the customer’s store or [filters files by the authorized customer’s ID](https://developers.openai.com/api/docs/guides/retrieval.md#attribute-filtering).
 
 The column names matter only to Customer A. A rule like “Include the name and result of each test you ran” applies to every integration review, so Herringbone adds it to the shared agent instructions.
 

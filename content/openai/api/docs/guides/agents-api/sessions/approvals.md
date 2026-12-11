@@ -126,7 +126,7 @@ Tokens used for review are billed in addition to your agent’s model usage.
 Your application still handles browser origin-access and sign-in requests. MCP
 forms that require input and requests that direct the user to a URL follow their
 existing flows. Automatic review does not require new approval event handlers.
-See [Events and items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events) to follow the
+See [Events and items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md) to follow the
 agent's progress and check the turn's outcome.
 
 ## Choose a review mode
@@ -151,7 +151,7 @@ Automatic review is not supported when reusing an existing hosted environment
 through `environment_id`.
 
 For self-hosted execution, follow the
-[self-hosted environment setup](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#prepare-your-environment)
+[self-hosted environment setup](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#prepare-your-environment)
 and the [sandbox prerequisites for your operating system](https://learn.chatgpt.com/docs/sandboxing?surface=app#app-prerequisites)
 before enabling automatic review. Setting `review` alone does not configure
 sandboxing in your environment.
@@ -161,7 +161,7 @@ sandboxing in your environment.
 
 Automatic review does not change the environment's network restrictions.
 Configure outbound access through the environment's
-[network settings](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#control-network-access).
+[network settings](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#control-network-access).
 Browser origin approval does not override those restrictions.
 
 
@@ -172,7 +172,7 @@ Browser origin approval does not override those restrictions.
 Set `review` to `"auto_review"` when you create a session. This example asks the
 agent to run `npm install` in `/workspace`.
 
-With your [API key and SDK configured](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites),
+With your [API key and SDK configured](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites),
 use an existing agent and an environment template that provides Node.js and a
 project containing `/workspace/package.json`. Replace the example agent and
 template IDs with your own.
@@ -382,6 +382,6 @@ active.
 
 
 
-[Retrieve](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-a-session) or
-[list sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#list-sessions) to inspect
+[Retrieve](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#inspect-a-session) or
+[list sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#list-sessions) to inspect
 the saved `review` value. If the response omits the field, treat it as `"none"`.

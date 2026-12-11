@@ -502,13 +502,13 @@ matches OpenAI direct pricing for equivalent services. Note that using a
 region-specific service in Bedrock will be priced at the same rate as Regional
 processing in the OpenAI API. Amazon commercial terms apply to Bedrock usage.
 
-See [API pricing](https://developers.openai.com/api/docs/pricing) for direct OpenAI API pricing. For Bedrock
+See [API pricing](https://developers.openai.com/api/docs/pricing.md) for direct OpenAI API pricing. For Bedrock
 rates, supported service tiers, and billing options, use [Amazon Bedrock pricing](https://aws.amazon.com/bedrock/pricing/) and the applicable model card.
 
 ## Bedrock Managed Agents
 
 For managed agent sessions on AWS, see
-[Bedrock Managed Agents](https://developers.openai.com/api/docs/guides/agents-api/bedrock-managed-agents).
+[Bedrock Managed Agents](https://developers.openai.com/api/docs/guides/agents-api/bedrock-managed-agents.md).
 
 ## Next steps
 

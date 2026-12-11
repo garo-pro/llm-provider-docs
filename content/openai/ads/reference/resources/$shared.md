@@ -2876,6 +2876,46 @@
 
   - `"attributed_events"`
 
+### Conversion Source Body
+
+- `ConversionSourceBody object { id, client_type, name, 2 more }`
+
+  - `id: string`
+
+  - `client_type: string`
+
+  - `name: string`
+
+  - `pixel_id: string`
+
+  - `automatic_advanced_matching_enabled: optional boolean`
+
+    Saved automatic advanced matching setting. Only returned for web pixels.
+
+### Conversion Source Mutation Resource
+
+- `ConversionSourceMutationResource object { id, client_type, name, 3 more }`
+
+  - `id: string`
+
+  - `client_type: string`
+
+  - `name: string`
+
+  - `pixel_id: string`
+
+  - `automatic_advanced_matching_enabled: optional boolean`
+
+    Saved automatic advanced matching setting. Only returned for web pixels.
+
+  - `pixel_config_publication: optional "published" or "pending"`
+
+    Result of this request's web Pixel configuration publication. A pending result means the setting was saved but publication needs a retry. Retry this update with the same setting. Published does not mean every browser has refreshed its configuration. Only returned for web pixels.
+
+    - `"published"`
+
+    - `"pending"`
+
 ### Conversion Summary Row Body
 
 - `ConversionSummaryRowBody object { conversions, entity_id, attributed_events, 7 more }`
@@ -5842,28 +5882,6 @@
 
   - `object: string`
 
-### List Client Data Source Items Resource
-
-- `ListClientDataSourceItemsResource object { data, first_id, has_more, 2 more }`
-
-  - `data: array of ClientDataSourceItemResource`
-
-    - `id: string`
-
-    - `client_type: string`
-
-    - `name: string`
-
-    - `pixel_id: string`
-
-  - `first_id: string or null`
-
-  - `has_more: boolean`
-
-  - `last_id: string or null`
-
-  - `object: string`
-
 ### List Conversion Event Settings Resource
 
 - `ListConversionEventSettingsResource object { data, first_id, has_more, 2 more }`
@@ -5899,6 +5917,32 @@
       - `name: string or null`
 
     - `version: integer`
+
+  - `first_id: string or null`
+
+  - `has_more: boolean`
+
+  - `last_id: string or null`
+
+  - `object: string`
+
+### List Conversion Sources Resource
+
+- `ListConversionSourcesResource object { data, first_id, has_more, 2 more }`
+
+  - `data: array of ConversionSourceBody`
+
+    - `id: string`
+
+    - `client_type: string`
+
+    - `name: string`
+
+    - `pixel_id: string`
+
+    - `automatic_advanced_matching_enabled: optional boolean`
+
+      Saved automatic advanced matching setting. Only returned for web pixels.
 
   - `first_id: string or null`
 
@@ -7919,6 +7963,14 @@
         - `"ios_web"`
 
         - `"android_web"`
+
+### Update Conversion Source Body
+
+- `UpdateConversionSourceBody object { automatic_advanced_matching_enabled }`
+
+  - `automatic_advanced_matching_enabled: boolean`
+
+    Whether automatic advanced matching is enabled for this web Pixel. Requires the account's automatic advanced matching controls to be enabled. Applies to the source and all of its Pixel IDs; it does not change defaults for future sources.
 
 ### Upload Blob Body
 

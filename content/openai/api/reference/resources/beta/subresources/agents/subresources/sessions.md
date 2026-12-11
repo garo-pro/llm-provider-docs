@@ -812,7 +812,23 @@ Content type: `application/json`
 
   `minLength: 0`, `maxLength: 64`
 
-- `input: optional string or array of AgentSessionInputMessageParam or null`
+- `expires_after: optional object { anchor, minutes }  or null`
+
+  Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field. Even null is rejected.
+
+  - `anchor: "last_active_at" (default: "last_active_at")`
+
+    Session timestamp from which to measure inactivity.
+
+    - `"last_active_at"`
+
+  - `minutes: integer`
+
+    Minutes of inactivity before the session expires.
+
+    `format: int64`, `minimum: 1`, `maximum: 43200`
+
+- `input: optional string or array of SessionMessageParamUser { content, role, type }  or SessionMessageParamDeveloper { content, role, type }  or SessionMessageParamAssistant { content, role, phase, type }  or 2 more or null`
 
   Initial input to submit when the session is created. A string is shorthand for a single user message. Required when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`; optional for self-hosted and non-streaming execution environments.
 
@@ -820,59 +836,203 @@ Content type: `application/json`
 
     `minLength: 1`, `maxLength: 1048576`
 
-  - `array of AgentSessionInputMessageParam`
+  - `array of SessionMessageParamUser { content, role, type }  or SessionMessageParamDeveloper { content, role, type }  or SessionMessageParamAssistant { content, role, phase, type }  or 2 more`
 
     `minItems: 0`, `maxItems: 16384`
 
-    - `content: array of InputContentParam`
+    - `SessionMessageParamUser object { content, role, type }`
 
-      The content of the message.
+      A user message with text or structured content.
 
-      `minItems: 0`, `maxItems: 16384`
+      - `content: string or array of InputContentParam`
 
-      - `InputText object { text, type }`
+        The content of the message.
 
-        Text input to the model.
+        - `string`
 
-        - `text: string`
+          `minLength: 1`, `maxLength: 1048576`
 
-          The text sent to the model.
+        - `UserContentParts = array of InputContentParam`
 
-          `minLength: 0`, `maxLength: 1048576`
+          The content of the message.
 
-        - `type: "input_text" (default: "input_text")`
+          `minItems: 0`, `maxItems: 16384`
 
-          The type of the object. Always `input_text`.
+          - `InputText object { text, type }`
 
-          - `"input_text"`
+            Text input to the model.
 
-      - `InputImage object { image_url, type }`
+            - `text: string`
 
-        Image input to the model.
+              The text sent to the model.
 
-        - `image_url: string`
+              `minLength: 0`, `maxLength: 1048576`
 
-          The URL of the image sent to the model.
+            - `type: "input_text" (default: "input_text")`
 
-          `minLength: 0`, `maxLength: 1048576`
+              The type of the object. Always `input_text`.
 
-        - `type: "input_image" (default: "input_image")`
+              - `"input_text"`
 
-          The type of the object. Always `input_image`.
+          - `InputImage object { image_url, type }`
 
-          - `"input_image"`
+            Image input to the model.
 
-    - `role: "user" (default: "user")`
+            - `image_url: string`
 
-      The role of the message author. Always `user`.
+              The URL of the image sent to the model.
 
-      - `"user"`
+              `minLength: 0`, `maxLength: 1048576`
 
-    - `type: optional "message" (default: "message")`
+            - `type: "input_image" (default: "input_image")`
 
-      The type of the input item. Always `message`.
+              The type of the object. Always `input_image`.
 
-      - `"message"`
+              - `"input_image"`
+
+      - `role: "user" (default: "user")`
+
+        The type of the object. Always `user`.
+
+        - `"user"`
+
+      - `type: optional "message" (default: "message")`
+
+        The type of a message item.
+
+        - `"message"`
+
+    - `SessionMessageParamDeveloper object { content, role, type }`
+
+      - `content: string or array of object { text, type }`
+
+        - `string`
+
+          `minLength: 1`, `maxLength: 1048576`
+
+        - `InputTextParts = array of object { text, type }`
+
+          `minItems: 1`, `maxItems: 16384`
+
+          - `text: string`
+
+            `minLength: 1`, `maxLength: 1048576`
+
+          - `type: "input_text" (default: "input_text")`
+
+            The type of the object. Always `input_text`.
+
+            - `"input_text"`
+
+      - `role: "developer" (default: "developer")`
+
+        The type of the object. Always `developer`.
+
+        - `"developer"`
+
+      - `type: optional "message" (default: "message")`
+
+        The type of a message item.
+
+        - `"message"`
+
+    - `SessionMessageParamAssistant object { content, role, phase, type }`
+
+      - `content: string or array of object { text, type }  or array of object { text, type }`
+
+        - `string`
+
+          `minLength: 1`, `maxLength: 1048576`
+
+        - `InputTextParts = array of object { text, type }`
+
+          `minItems: 1`, `maxItems: 16384`
+
+          - `text: string`
+
+            `minLength: 1`, `maxLength: 1048576`
+
+          - `type: "input_text" (default: "input_text")`
+
+            The type of the object. Always `input_text`.
+
+            - `"input_text"`
+
+        - `OutputTextParts = array of object { text, type }`
+
+          `minItems: 1`, `maxItems: 16384`
+
+          - `text: string`
+
+            `minLength: 1`, `maxLength: 1048576`
+
+          - `type: "output_text" (default: "output_text")`
+
+            The type of the object. Always `output_text`.
+
+            - `"output_text"`
+
+      - `role: "assistant" (default: "assistant")`
+
+        The type of the object. Always `assistant`.
+
+        - `"assistant"`
+
+      - `phase: optional "commentary" or "final_answer" or null`
+
+        The phase of an assistant message.
+
+        - `"commentary"`
+
+          Commentary produced while the agent works.
+
+        - `"final_answer"`
+
+          The agent's final answer.
+
+      - `type: optional "message" (default: "message")`
+
+        The type of a message item.
+
+        - `"message"`
+
+    - `FunctionCall object { arguments, call_id, name, type }`
+
+      A historical call. If a result is supplied, it must follow the call and use its ID.
+
+      - `arguments: string`
+
+        `minLength: 0`, `maxLength: 1048576`
+
+      - `call_id: string`
+
+        `minLength: 1`, `maxLength: 1048576`
+
+      - `name: string`
+
+        `minLength: 1`, `maxLength: 1048576`
+
+      - `type: "function_call" (default: "function_call")`
+
+        The type of the object. Always `function_call`.
+
+        - `"function_call"`
+
+    - `FunctionCallOutput object { call_id, output, type }`
+
+      - `call_id: string`
+
+        `minLength: 1`, `maxLength: 1048576`
+
+      - `output: string`
+
+        `minLength: 0`, `maxLength: 1048576`
+
+      - `type: "function_call_output" (default: "function_call_output")`
+
+        The type of the object. Always `function_call_output`.
+
+        - `"function_call_output"`
 
 - `metadata: optional map[string] or null`
 
@@ -932,7 +1092,7 @@ Content type: `application/json`
 
 ### Returns
 
-- `AgentSession object { id, agent, created_at, 13 more }`
+- `AgentSession object { id, agent, created_at, 14 more }`
 
   A Managed Agents session.
 
@@ -2024,6 +2184,22 @@ Content type: `application/json`
 
       - `"daybreak_red"`
 
+  - `expires_after: optional object { anchor, minutes }  or null`
+
+    Inactivity timeout, or null if the session does not expire.
+
+    - `anchor: "last_active_at" (default: "last_active_at")`
+
+      Session timestamp from which to measure inactivity.
+
+      - `"last_active_at"`
+
+    - `minutes: integer`
+
+      Minutes of inactivity before the session expires.
+
+      `format: int64`, `minimum: 1`, `maximum: 43200`
+
   - `prompt_cache_options: optional object { ttl }  or null`
 
     Default prompt cache lifetime for turns in this session, when configured.
@@ -2145,6 +2321,10 @@ curl https://api.openai.com/v1/agents/sessions \
   ],
   "access_programs": {
     "cyber": "standard"
+  },
+  "expires_after": {
+    "anchor": "last_active_at",
+    "minutes": 1
   },
   "prompt_cache_options": {
     "ttl": "30m"
@@ -3346,6 +3526,22 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
       - `"daybreak_red"`
 
+  - `expires_after: optional object { anchor, minutes }  or null`
+
+    Inactivity timeout, or null if the session does not expire.
+
+    - `anchor: "last_active_at" (default: "last_active_at")`
+
+      Session timestamp from which to measure inactivity.
+
+      - `"last_active_at"`
+
+    - `minutes: integer`
+
+      Minutes of inactivity before the session expires.
+
+      `format: int64`, `minimum: 1`, `maximum: 43200`
+
   - `prompt_cache_options: optional object { ttl }  or null`
 
     Default prompt cache lifetime for turns in this session, when configured.
@@ -3486,6 +3682,10 @@ curl https://api.openai.com/v1/agents/sessions \
       "access_programs": {
         "cyber": "standard"
       },
+      "expires_after": {
+        "anchor": "last_active_at",
+        "minutes": 1
+      },
       "prompt_cache_options": {
         "ttl": "30m"
       },
@@ -3515,7 +3715,7 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
 ### Returns
 
-- `AgentSession object { id, agent, created_at, 13 more }`
+- `AgentSession object { id, agent, created_at, 14 more }`
 
   A Managed Agents session.
 
@@ -4607,6 +4807,22 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
       - `"daybreak_red"`
 
+  - `expires_after: optional object { anchor, minutes }  or null`
+
+    Inactivity timeout, or null if the session does not expire.
+
+    - `anchor: "last_active_at" (default: "last_active_at")`
+
+      Session timestamp from which to measure inactivity.
+
+      - `"last_active_at"`
+
+    - `minutes: integer`
+
+      Minutes of inactivity before the session expires.
+
+      `format: int64`, `minimum: 1`, `maximum: 43200`
+
   - `prompt_cache_options: optional object { ttl }  or null`
 
     Default prompt cache lifetime for turns in this session, when configured.
@@ -4722,6 +4938,10 @@ curl https://api.openai.com/v1/agents/sessions/$SESSION_ID \
   ],
   "access_programs": {
     "cyber": "standard"
+  },
+  "expires_after": {
+    "anchor": "last_active_at",
+    "minutes": 1
   },
   "prompt_cache_options": {
     "ttl": "30m"
@@ -5134,6 +5354,22 @@ Content type: `application/json`
 
         `minLength: 0`, `maxLength: 1048576`
 
+- `expires_after: optional object { anchor, minutes }  or null`
+
+  Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field. Even null is rejected.
+
+  - `anchor: "last_active_at" (default: "last_active_at")`
+
+    Session timestamp from which to measure inactivity.
+
+    - `"last_active_at"`
+
+  - `minutes: integer`
+
+    Minutes of inactivity before the session expires.
+
+    `format: int64`, `minimum: 1`, `maximum: 43200`
+
 - `metadata: optional map[string] or null`
 
   Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.
@@ -5180,7 +5416,7 @@ Content type: `application/json`
 
 ### Returns
 
-- `AgentSession object { id, agent, created_at, 13 more }`
+- `AgentSession object { id, agent, created_at, 14 more }`
 
   A Managed Agents session.
 
@@ -6272,6 +6508,22 @@ Content type: `application/json`
 
       - `"daybreak_red"`
 
+  - `expires_after: optional object { anchor, minutes }  or null`
+
+    Inactivity timeout, or null if the session does not expire.
+
+    - `anchor: "last_active_at" (default: "last_active_at")`
+
+      Session timestamp from which to measure inactivity.
+
+      - `"last_active_at"`
+
+    - `minutes: integer`
+
+      Minutes of inactivity before the session expires.
+
+      `format: int64`, `minimum: 1`, `maximum: 43200`
+
   - `prompt_cache_options: optional object { ttl }  or null`
 
     Default prompt cache lifetime for turns in this session, when configured.
@@ -6388,6 +6640,10 @@ curl https://api.openai.com/v1/agents/sessions/$SESSION_ID \
   ],
   "access_programs": {
     "cyber": "standard"
+  },
+  "expires_after": {
+    "anchor": "last_active_at",
+    "minutes": 1
   },
   "prompt_cache_options": {
     "ttl": "30m"
@@ -7148,7 +7404,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
 ### Returns
 
-- `AgentSessionEvent = AgentSessionErrorEvent or AgentSessionEnvironmentReadyEvent or AgentSessionEnvironmentSuspendedEvent or 31 more`
+- `AgentSessionEvent = AgentSessionErrorEvent or AgentSessionEnvironmentReadyEvent or AgentSessionEnvironmentSuspendedEvent or 32 more`
 
   An event emitted by a Managed Agents session.
 
@@ -8587,6 +8843,22 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
           - `"daybreak_blue"`
 
           - `"daybreak_red"`
+
+      - `expires_after: optional object { anchor, minutes }  or null`
+
+        Inactivity timeout, or null if the session does not expire.
+
+        - `anchor: "last_active_at" (default: "last_active_at")`
+
+          Session timestamp from which to measure inactivity.
+
+          - `"last_active_at"`
+
+        - `minutes: integer`
+
+          Minutes of inactivity before the session expires.
+
+          `format: int64`, `minimum: 1`, `maximum: 43200`
 
       - `prompt_cache_options: optional object { ttl }  or null`
 
@@ -10103,6 +10375,32 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
       The type of the object. Always `agent.session.turn.item.added`.
 
       - `"agent.session.turn.item.added"`
+
+    - `obfuscation: optional string`
+
+      Random alphanumeric padding. Present when stream obfuscation is enabled.
+
+      `minLength: 0`
+
+  - `AgentSessionExpired object { event_id, session, type, obfuscation }`
+
+    Emitted before the stream closes when the session expires.
+
+    - `event_id: string`
+
+      The unique ID of the event.
+
+      `minLength: 0`
+
+    - `session: AgentSession`
+
+      The final session snapshot.
+
+    - `type: "agent.session.expired" (default: "agent.session.expired")`
+
+      The type of the object. Always `agent.session.expired`.
+
+      - `"agent.session.expired"`
 
     - `obfuscation: optional string`
 

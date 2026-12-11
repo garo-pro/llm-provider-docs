@@ -56,7 +56,7 @@ Let's look at the same exchange with a Realtime model.
 
 As you can see, the responses felt faster since it’s a single model that is processing and generating audio.
 
-The limitation is that it still operates through discrete turns, using [voice activity detection](https://developers.openai.com/api/docs/guides/realtime-vad) to decide when you've finished speaking so the model can respond.
+The limitation is that it still operates through discrete turns, using [voice activity detection](https://developers.openai.com/api/docs/guides/realtime-vad.md) to decide when you've finished speaking so the model can respond.
 
 Getting that timing right can be difficult: a pause while you're thinking might trigger a response too early, or an acknowledgment might stop the agent when you were just following along.
 

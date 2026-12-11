@@ -5,11 +5,13 @@ URL Source: https://claude.com/resources/articles/claude-duet
 Markdown Content:
 # Introducing Claude Duet
 
-A research preview is available by waitlist today, starting with US Pro, Max, and Ultra subscribers.
+Claude Duet is now available on Pro, Max, Ultra, and Team plans in supported countries, with no waitlist.
+
+**Update, December 10, 2026:** Claude Duet is now out of research preview. It’s included in Pro, Max, Ultra, and Team plans in supported countries, with no waitlist. [Learn more](https://claude.com/product/claude-duet).
 
 Today, we’re opening a research preview of Claude Duet, a new app where Claude works as a proactive agent. It comes to you with what needs your attention, completes tasks you ask of it, keeps working even when you step away, and checks with you before it acts on your behalf. We built Claude Duet for professionals and [small business owners](https://claude.com/resources/articles/claude-for-small-business-launches-new-workflows-integrations-and-training-programs) with more on their plates than they can track.
 
-It’s available as a standalone app on iOS and Android, and on claude.ai. For this research preview, Claude Duet is included in Pro, Max, and Ultra plans and uses the same usage limits as the rest of Claude. To get access, [join the waitlist (opens in new tab)](https://claude.com/product/claude-duet).
+It’s available as a standalone app on iOS and Android, and on claude.ai. Claude Duet is included in Pro, Max, Ultra, and Team plans and uses the same usage limits as the rest of Claude. [Get started (opens in new tab)](https://claude.com/product/claude-duet) with Claude Duet.
 
 ## Put your attention where it matters most
 
@@ -62,7 +64,7 @@ Mya had a call coming up with a potential client. Claude Duet saw it on her cale
 
 **Receive a message when something needs you.** Claude Duet checks your connected accounts every few hours, because checking nonstop would use up your plan’s limits much faster. We’re continuing to test its judgment about when to message you, and we’ll keep tuning it based on what testers tell us. You can also tell it what you want to hear about and how often.
 
-**Important decisions stay with you.** Claude Duet reads, drafts, and prepares work on its own. But before it sends a message, makes a payment, signs a document, or deletes anything, it shows you exactly what it’s about to do and waits for your approval. A few things are off-limits even with your approval, like trading securities or moving money between accounts. You’re also able to disconnect any app Claude Duet has access to.
+**Important decisions stay with you.** Claude Duet reads, drafts, and prepares work on its own. It’s built to check with you before important actions, like sending an email or making a purchase, but it won’t always ask first, for example when it runs a task you’ve scheduled. A few things are off-limits even with your approval, like trading securities or moving money between accounts. You’re also able to disconnect any app Claude Duet has access to.
 
 **Connect with the tools your business runs on.** Claude Duet can use the over 6,000 connectors and plugins in the [Claude Marketplace (opens in new tab)](https://claude.com/marketplace/connectors-plugins) to:
 
@@ -75,14 +77,14 @@ Mya had a call coming up with a potential client. Claude Duet saw it on her cale
 - Turn your product launch into a social campaign in Canva.
 - Set up, design, and manage your Shopify store. Coming soon, a richer visual editor will let you design your storefront and preview it before anything goes live.
 
-You can also use Claude Duet to purchase things for your business using Link, Stripe’s digital wallet. Claude Duet confirms the item with you, and Link asks you to approve the spend. It then pays with a virtual card, so your real card number isn’t shared. It can also use Shop Pay from Shopify to check out at online stores. Coming soon, with your permission, it will be able to sign in to sites with logins you’ve saved in 1Password.
+In the US, you can also use Claude Duet to purchase things for your business using Link, Stripe’s digital wallet. Claude Duet confirms the item with you, and Link asks you to approve the spend. It then pays with a virtual card, so your real card number isn’t shared. In the US, it can also use Shop Pay from Shopify to check out at online stores. Coming soon, with your permission, it will be able to sign in to sites with logins you’ve saved in 1Password.
 
 ![Logos of apps that work with Claude Duet](https://assets.claude.com/c3618d5ce675bcaa9716a06d180879c2b94161c3.png)
 
-## Join the research preview
+## Get started with Claude Duet
 
-This is an early version of Claude Duet, and it still might misread a thread or miscalibrate what’s urgent. We built its core functionality around work, so personal errands, such as booking tickets, aren’t quite as strong, and it can’t yet show you its browser. For now, Claude Duet lives in its own app, separate from the main Claude app. What we learn from early users will shape how the two work together.
+Claude Duet still might misread a thread or miscalibrate what’s urgent. We built its core functionality around work, so personal errands, such as booking tickets, aren’t quite as strong. You can watch its browser as it works and take over at any time. Claude Duet lives in its own app, separate from the main Claude app, and what we learn from users will shape how the two work together.
 
-During the research preview, Claude Duet shares your plan’s usage limits with the rest of Claude, and it uses them differently than a typical conversation does. Its background checks count toward those limits, and larger tasks, like building a financial model or a deck, require more model turns and background work.
+Claude Duet shares your plan’s usage limits with the rest of Claude, and it uses them differently than a typical conversation does. Its background checks count toward those limits, and larger tasks, like building a financial model or a deck, require more model turns and background work.
 
-We’re starting today with Pro, Max, and Ultra users in the US. Join the [waitlist (opens in new tab)](https://claude.com/product/claude-duet) and we’ll email as soon as Claude Duet’s ready for you.
+Claude Duet is now available to Pro, Max, Ultra, and Team subscribers, except in the EEA, the UK, and Switzerland. [Get started (opens in new tab)](https://claude.com/product/claude-duet) by downloading the app.

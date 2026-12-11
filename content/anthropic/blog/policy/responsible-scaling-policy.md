@@ -39,6 +39,14 @@ In September 2023, we released the first version of our Responsible Scaling Poli
 - [Redacted Risk Report August 2026](https://anthropic.com/aug-2026-risk-report)
 - [Redacted Risk Report February 2026](https://anthropic.com/feb-2026-risk-report)
 
+### December 10, 2026
+
+We published two updates to our [August 2026 Risk Report](https://www.anthropic.com/aug-2026-risk-report).
+
+**Alignment.** We believe catastrophic risk from misalignment has increased since August, and we are less confident in our assessment, though we still rate it “low.” Absent measures that might slow the acceleration in AI R&D, we may soon reach a point where our arguments would not support even a “low” rating. Read the Alignment Risk Update [here](https://www.anthropic.com/dec-2026-alignment-risk-update).
+
+**AI R&D.** In August, we assessed catastrophic risk from automated AI R&D as “low.” We now assess it as “uncertain,” though we believe “high” or even “medium” would be an overstatement. A central reason for the new rating is security, since the consequences of theft grow as our models become more capable. We have completed four of the five Frontier Safety Roadmap goals for our RSP’s automated R&D threshold, but have not completed the alignment subgoal, and we do not yet meet our recommendations for industry-wide safety. Read the AI R&D Risk Update [here](https://www.anthropic.com/dec-2026-aird-risk-update).
+
 ### December 2, 2026
 
 We’ve published excerpts from our Alignment Stress-Testing Team’s (AST) adversarial review of the [August 2026 Risk Report](https://www.anthropic.com/aug-2026-risk-report), along with notes on the review process. The comments reflect the authors’ views. The reviews conducted by AST have usually only been shared internally, but we’ve published these excerpts to provide an example of how an internal adversarial review process works at Anthropic and hope they’re helpful for other safety teams and external reviewers when conducting similar reviews of safety assessments. Internal reviews like this supplement other reviews being conducted by external evaluators. Regular feedback, both internal and external, to our safety, security, and research teams informs and strengthens our safety work over time.

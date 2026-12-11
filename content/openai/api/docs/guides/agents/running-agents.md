@@ -229,16 +229,16 @@ Once the runtime loop is clear, move to the guide that matches the next workflow
 
 
 
-  [Results and state](https://developers.openai.com/api/docs/guides/agents/results)
+  [Results and state](https://developers.openai.com/api/docs/guides/agents/results.md)
 
 Learn which result surfaces your application should carry into the next turn.
 
 
-  [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration)
+  [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration.md)
 
 Decide how multiple specialists behave inside the same runtime loop.
 
 
-  [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)
+  [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md)
 
 Add validation and approval pauses without breaking turn continuity.

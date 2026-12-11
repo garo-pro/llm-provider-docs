@@ -7,7 +7,7 @@ Learn how to build agents that use tools, work with files in isolated sessions, 
 ## What you'll need
 
 - Basic familiarity with HTTP APIs.
-- An OpenAI API platform account. To set it up, read the [API quickstart](https://developers.openai.com/api/docs/quickstart).
+- An OpenAI API platform account. To set it up, read the [API quickstart](https://developers.openai.com/api/docs/quickstart.md).
 
 ## What you'll learn
 
@@ -31,11 +31,11 @@ Learn how to build agents that use tools, work with files in isolated sessions, 
 
 Building agents that work in production is hard. Before even considering what the agent does, you need to solve several thorny infrastructure challenges:
 
-- **Isolate data and execution.** Run agent-generated code in a [separate workspace](https://developers.openai.com/api/docs/guides/agents-api/architecture#add-an-openai-hosted-environment) with access only to the appropriate files and credentials.
-- **Manage execution capacity.** Make workspaces available when many agents need to run code at once and [release resources when work ends](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#sandbox-expiry).
-- **Recover from failures.** After a disconnect, [recover the conversation and pending work](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#how-to-recover-a-disconnected-stream) without repeating an action that already succeeded.
+- **Isolate data and execution.** Run agent-generated code in a [separate workspace](https://developers.openai.com/api/docs/guides/agents-api/architecture.md#add-an-openai-hosted-environment) with access only to the appropriate files and credentials.
+- **Manage execution capacity.** Make workspaces available when many agents need to run code at once and [release resources when work ends](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#sandbox-expiry).
+- **Recover from failures.** After a disconnect, [recover the conversation and pending work](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#how-to-recover-a-disconnected-stream) without repeating an action that already succeeded.
 
-The [Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) solves these infrastructure challenges for you, enabling you to deploy an entire fleet of agents with different access and capabilities at scale.
+The [Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview.md) solves these infrastructure challenges for you, enabling you to deploy an entire fleet of agents with different access and capabilities at scale.
 
 In this training, you will learn the techniques and concepts necessary to use the Agents API to deploy customized agents with shared configuration and tools. To help illustrate how it's done, we'll trace the deployment of a fleet of agents to scale customer support and sales engineering.
 
@@ -91,7 +91,7 @@ Let's step through how we'd accomplish this using the Agents API.
 
 
 
-Any implementation of the Agents API starts with a [saved agent](https://developers.openai.com/api/docs/guides/agents-api/configuration#reuse-an-agent-across-sessions). It specifies which model does the work, which instructions it follows, and which **tools** it can use to take actions or get information. After it's created, you can use the agent in [future sessions](#2-create-isolated-sessions) using a unique `id`.
+Any implementation of the Agents API starts with a [saved agent](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#reuse-an-agent-across-sessions). It specifies which model does the work, which instructions it follows, and which **tools** it can use to take actions or get information. After it's created, you can use the agent in [future sessions](#2-create-isolated-sessions) using a unique `id`.
 
 
 
@@ -123,13 +123,13 @@ Any implementation of the Agents API starts with a [saved agent](https://develop
 
 ### Key components of the agent configuration
 
-These are the key properties of an agent configuration. To change a setting for a single session, [override it when you create the session](https://developers.openai.com/api/docs/guides/agents-api/configuration#override-settings-for-one-session). [Update the saved agent](https://developers.openai.com/api/docs/guides/agents-api/configuration#update-a-saved-agent) to change the defaults for future sessions. Changes to the agent configuration aren't updated for sessions that have already started.
+These are the key properties of an agent configuration. To change a setting for a single session, [override it when you create the session](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#override-settings-for-one-session). [Update the saved agent](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#update-a-saved-agent) to change the defaults for future sessions. Changes to the agent configuration aren't updated for sessions that have already started.
 
 | Input          | Explanation                                                                                                                                                                                                                                                                                                                                                                              |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `model`        | The [model ID](https://developers.openai.com/api/docs/models) selects the model that processes input, requests tool calls, and generates replies.                                                                                                                                                                                                                                                                     |
-| `instructions` | The API appends this text to the agent’s base instructions. Describe the agent’s role, the rules it should follow, and when to use each tool. Send the task itself as [session input](https://developers.openai.com/api/docs/guides/agents-api/sessions#start-work).                                                                                                                                                  |
-| `tools`        | List the tools the model can request, such as [web search](https://developers.openai.com/api/docs/guides/agents-api/tools/web-search) or [computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use). For a [custom function](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#define-a-function), supply its name, description, and a JSON Schema that defines which arguments it accepts. Your app runs the function. |
+| `instructions` | The API appends this text to the agent’s base instructions. Describe the agent’s role, the rules it should follow, and when to use each tool. Send the task itself as [session input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#start-work).                                                                                                                                                  |
+| `tools`        | List the tools the model can request, such as [web search](https://developers.openai.com/api/docs/guides/agents-api/tools/web-search.md) or [computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use.md). For a [custom function](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#define-a-function), supply its name, description, and a JSON Schema that defines which arguments it accepts. Your app runs the function. |
 
 
 
@@ -155,7 +155,7 @@ Herringbone’s shared instructions tell the agent to inspect the customer’s c
 
 When Herringbone [handles either call](#3-send-tasks-and-handle-tool-calls), its backend uses the session ID to look up the customer and check access. The agent never chooses whose records to read or write.
 
-To run the example, [create an API key](https://platform.openai.com/api-keys?refer=developers-training-agents-api), then [set up the key and your client library (SDK)](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites). Copy the instructions from **Full prompt** into a file named `herringbone-fde.md` in the directory where you run the code. The cURL example uses `jq`, a command-line tool for building and reading JSON.
+To run the example, [create an API key](https://platform.openai.com/api-keys?refer=developers-training-agents-api), then [set up the key and your client library (SDK)](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites). Copy the instructions from **Full prompt** into a file named `herringbone-fde.md` in the directory where you run the code. The cURL example uses `jq`, a command-line tool for building and reading JSON.
 
 
 
@@ -498,9 +498,9 @@ Read this lesson for context: https://developers.openai.com/api/training/agents-
 
 
 
-A common agent configuration allows you to encode the behavior and functionality all instances of the agent will share. Customer- and task-specific data lives at the [session](https://developers.openai.com/api/docs/guides/agents-api/sessions#sessions-and-turns) level. Two sessions can use the [same saved agent](#1-create-a-shared-agent-configuration) and still have separate messages, tool results, files, and credentials.
+A common agent configuration allows you to encode the behavior and functionality all instances of the agent will share. Customer- and task-specific data lives at the [session](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#sessions-and-turns) level. Two sessions can use the [same saved agent](#1-create-a-shared-agent-configuration) and still have separate messages, tool results, files, and credentials.
 
-To run code, the agent needs an [environment](https://developers.openai.com/api/docs/guides/agents-api/configuration#environment-settings). An OpenAI-hosted environment provides an isolated workspace, or **sandbox**, for files and commands. To let the agent access systems that require authentication, attach a [**vault**](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults) that holds credentials such as API tokens. Your app decides which resources to attach and which application users can interact with a session.
+To run code, the agent needs an [environment](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#environment-settings). An OpenAI-hosted environment provides an isolated workspace, or **sandbox**, for files and commands. To let the agent access systems that require authentication, attach a [**vault**](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md) that holds credentials such as API tokens. Your app decides which resources to attach and which application users can interact with a session.
 
 
 
@@ -532,7 +532,7 @@ To run code, the agent needs an [environment](https://developers.openai.com/api/
 
    **Request JSON**: `{"name":"Read Customer A’s repository","auth":{"type":"environment_variable","secret_name":"GITHUB_TOKEN","networking":{"type":"limited","allowed_hosts":["api.github.com"]},"secret_value":"example-token-for-training-only"}}`
 
-   Learn more: [Use a vault secret from a sandbox](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults#use-vault-secrets-for-api-requests-from-a-sandbox)
+   Learn more: [Use a vault secret from a sandbox](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md#use-vault-secrets-for-api-requests-from-a-sandbox)
 
 4. **Read the credential settings** (OpenAI Agents API → Your app, HTTP response)
 
@@ -542,7 +542,7 @@ To run code, the agent needs an [environment](https://developers.openai.com/api/
 
    **Response JSON**: `{"id":"cred_repo_a","object":"vault.credential","vault_id":"vault_a","name":"Read Customer A’s repository","auth":{"type":"environment_variable","secret_name":"GITHUB_TOKEN","networking":{"type":"limited","allowed_hosts":["api.github.com"]}},"metadata":{},"created_at":1789380030,"updated_at":1789380030}`
 
-   Learn more: [Attach a vault to a hosted session](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults#attach-the-vault-to-a-hosted-session)
+   Learn more: [Attach a vault to a hosted session](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md#attach-the-vault-to-a-hosted-session)
 
 5. **Create a hosted session** (Your app → OpenAI Agents API, `POST /v1/agents/sessions`)
 
@@ -566,7 +566,7 @@ To run code, the agent needs an [environment](https://developers.openai.com/api/
 
    **Application record**: `{"customer_id":"customer_a","session_id":"sess_a","environment_id":"env_a","vault_id":"vault_a"}`
 
-   Learn more: [Application responsibilities](https://developers.openai.com/api/docs/guides/agents-api/architecture#the-pieces)
+   Learn more: [Application responsibilities](https://developers.openai.com/api/docs/guides/agents-api/architecture.md#the-pieces)
 
 8. **Check access to the session** (application records → Your app, Application operation)
 
@@ -574,7 +574,7 @@ To run code, the agent needs an [environment](https://developers.openai.com/api/
 
    **Application lookup result**: `{"customer_id":"customer_a","session_id":"sess_a","environment_id":"env_a","vault_id":"vault_a"}`
 
-   Learn more: [Inspect a session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-a-session)
+   Learn more: [Inspect a session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#inspect-a-session)
 
 9. **Check whether the workspace is ready** (Your app → OpenAI Agents API, `GET /v1/agents/environments/env_a`)
 
@@ -603,10 +603,10 @@ Here are the key components of a session you can specify [when you create it](ht
 | Field         | What it selects                                                                                                                                                                                                                                 |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `agent_id`    | The saved agent whose model, instructions, and tools the session copies.                                                                                                                                                                        |
-| `environment` | Set `type` to `openai_hosted` for a new workspace. Choose its [initial files](https://developers.openai.com/api/docs/guides/agents-api/environments/files#upload-files) and [network access](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#control-network-access). |
-| `vault_ids`   | The [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults) that supply credentials. Attach only the vaults this session needs.                                                                                                                      |
+| `environment` | Set `type` to `openai_hosted` for a new workspace. Choose its [initial files](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#upload-files) and [network access](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#control-network-access). |
+| `vault_ids`   | The [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md) that supply credentials. Attach only the vaults this session needs.                                                                                                                      |
 
-In your app, associate the returned session `id` and `environment.id` with the user or customer who owns the session. Use the session ID to [send a task](#3-send-tasks-and-handle-tool-calls). Use the environment ID to [work with files](#4-use-environments-and-artifacts) once the workspace [reports `connected`](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#check-that-setup-succeeded).
+In your app, associate the returned session `id` and `environment.id` with the user or customer who owns the session. Use the session ID to [send a task](#3-send-tasks-and-handle-tool-calls). Use the environment ID to [work with files](#4-use-environments-and-artifacts) once the workspace [reports `connected`](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#check-that-setup-succeeded).
 
 ### Example: Isolate each customer's integration review
 
@@ -637,11 +637,11 @@ Herringbone, a fictional payments API provider, now returns payments one
 
 
 
-Each customer has already authorized these reviews and supplied a GitHub token with read-only access to its own repository. Herringbone [stores each token in a dedicated vault](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults#store-the-api-token).
+Each customer has already authorized these reviews and supplied a GitHub token with read-only access to its own repository. Herringbone [stores each token in a dedicated vault](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md#store-the-api-token).
 
 When the API changes, Herringbone creates both sessions using the same shared agent configuration. Each call to `agents.sessions.create` attaches the customer’s vault and copies its test data into a new workspace. The examples omit `input`, so both sessions start `idle`, with no work in progress.
 
-To start each review, Herringbone’s app [sends a message to the session](#3-send-tasks-and-handle-tool-calls) describing the change and asking the agent to propose any necessary updates. It could also [include that task at creation](https://developers.openai.com/api/docs/guides/agents-api/sessions#start-work).
+To start each review, Herringbone’s app [sends a message to the session](#3-send-tasks-and-handle-tool-calls) describing the change and asking the agent to propose any necessary updates. It could also [include that task at creation](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#start-work).
 
 In the Python examples, `agents` is `OpenAI().beta.agents` and `db` is a SQLite database. The customer tabs show which vault and test data Herringbone selects for each session. **Shared backend** shows the access checks. **Full program** sets up both reviews and tests those checks.
 
@@ -733,7 +733,7 @@ proxy_review = inspect_customer_session(
       The environment’s `allowed_domains` permits that connection.
       Inside the workspace, `GITHUB_TOKEN` contains a placeholder.
       On HTTPS requests to a host in the credential’s `allowed_hosts`,
-      OpenAI’s network proxy [replaces the placeholder with the token](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults#call-the-api-from-the-sandbox).
+      OpenAI’s network proxy [replaces the placeholder with the token](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md#call-the-api-from-the-sandbox).
       GitHub enforces the token’s repository permissions.
     
 
@@ -810,7 +810,7 @@ def inspect_customer_session(agents, db, signed_in_user, customer, integration):
   
 
 
-Copy the program into `isolate-customer-sessions.py`. Set `shared_agent_id` to the ID of a [saved agent in your project](https://developers.openai.com/api/docs/guides/agents-api/configuration#reuse-an-agent-across-sessions). Set `OPENAI_API_KEY` to a project key with [vault permissions](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults#permissions). Set `CUSTOMER_A_GITHUB_TOKEN` and `CUSTOMER_B_GITHUB_TOKEN` to read-only tokens for two repositories you control.
+Copy the program into `isolate-customer-sessions.py`. Set `shared_agent_id` to the ID of a [saved agent in your project](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#reuse-an-agent-across-sessions). Set `OPENAI_API_KEY` to a project key with [vault permissions](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md#permissions). Set `CUSTOMER_A_GITHUB_TOKEN` and `CUSTOMER_B_GITHUB_TOKEN` to read-only tokens for two repositories you control.
 
 With `uv`, a Python package manager, run `uv run --with openai==3.42.0 python isolate-customer-sessions.py`. Expect `Cross-customer access denied` when the finance user tries to open the proxy review, then the IDs and files for each authorized review. The program tests Herringbone’s access checks without sending a task or calling GitHub. It deletes the sessions and vaults it created when it exits.
 
@@ -1040,9 +1040,9 @@ Read this lesson for context: https://developers.openai.com/api/training/agents-
 
 
 
-To give an agent a task, send a message to a [session](#2-create-isolated-sessions). If the session is idle, the message starts a [turn](https://developers.openai.com/api/docs/guides/agents-api/sessions#sessions-and-turns), one round of work. If a turn is already running, the agent uses the new message to adjust the work in progress.
+To give an agent a task, send a message to a [session](#2-create-isolated-sessions). If the session is idle, the message starts a [turn](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#sessions-and-turns), one round of work. If a turn is already running, the agent uses the new message to adjust the work in progress.
 
-The turn runs in the background. Your app can open an [event stream](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#consume-a-stream), a connection over which the API sends updates as work happens. One of those updates can be a request to run a [function tool](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#define-a-function), a function in your app that the agent can call.
+The turn runs in the background. Your app can open an [event stream](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#consume-a-stream), a connection over which the API sends updates as work happens. One of those updates can be a request to run a [function tool](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#define-a-function), a function in your app that the agent can call.
 
 
 
@@ -1150,11 +1150,11 @@ The turn runs in the background. Your app can open an [event stream](https://dev
 
 Your app uses `/v1/agents/sessions/{session_id}/events` in both directions. A `GET` opens the stream. Separate `POST` requests [send messages and tool results](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/events/methods/create).
 
-- **A message.** Open the stream before posting `agent.session.input.message` so you receive the first updates. An [idempotency key](https://developers.openai.com/api/docs/guides/agents-api/sessions#continue-or-steer-the-work) is a unique ID that lets the API recognize a retry. Save it with the message and send it in the `Idempotency-Key` header. If you miss the HTTP response, resend the same message and key to the same session.
-- **A request for action.** The event `agent.session.requires_action` tells you the agent needs something from your app. For a function call, [`session.required_actions`](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#handle-required-actions) lists the function name and arguments. Your app checks permissions and arguments before running the function.
-- **A function result.** [Send the output or error](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#return-the-result) as `agent.session.input.tool_result`. The `turn_id` and `call_id` tell the API which pending call the result answers. Once all required results arrive, the turn can continue.
+- **A message.** Open the stream before posting `agent.session.input.message` so you receive the first updates. An [idempotency key](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work) is a unique ID that lets the API recognize a retry. Save it with the message and send it in the `Idempotency-Key` header. If you miss the HTTP response, resend the same message and key to the same session.
+- **A request for action.** The event `agent.session.requires_action` tells you the agent needs something from your app. For a function call, [`session.required_actions`](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#handle-required-actions) lists the function name and arguments. Your app checks permissions and arguments before running the function.
+- **A function result.** [Send the output or error](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#return-the-result) as `agent.session.input.tool_result`. The `turn_id` and `call_id` tell the API which pending call the result answers. Once all required results arrive, the turn can continue.
 
-HTTP `202` confirms that the API accepted your input. The [turn events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#handle-updates) report the outcome later. The turn’s final status can be `completed`, `failed`, or `cancelled`. If the stream disconnects, [retrieve the saved work and pending actions](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#how-to-recover-a-disconnected-stream). The stream doesn’t replay missed events.
+HTTP `202` confirms that the API accepted your input. The [turn events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#handle-updates) report the outcome later. The turn’s final status can be `completed`, `failed`, or `cancelled`. If the stream disconnects, [retrieve the saved work and pending actions](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#how-to-recover-a-disconnected-stream). The stream doesn’t replay missed events.
 
 ### Example: Find the request behind a finance report
 
@@ -1175,7 +1175,7 @@ The lookup finds the request to Herringbone’s payments API, `GET /v1/payments?
 
 The integration notes show that the job makes just one request each night. In its [reply](#5-inspect-session-results-and-artifacts), the agent recommends reading `next_cursor` after processing each page. If it has a value, the job should send it back as the `cursor` parameter on the next request. It should repeat until there’s no next cursor.
 
-Saving the function result lets Herringbone [resend it after a disconnect](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#recover-after-a-disconnect) if the call is still pending. This matters especially for functions that write data. If a write may have succeeded but there’s no saved result, check what changed before running it again.
+Saving the function result lets Herringbone [resend it after a disconnect](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#recover-after-a-disconnect) if the call is still pending. This matters especially for functions that write data. If a write may have succeeded but there’s no saved result, check what changed before running it again.
 
 These Python excerpts follow one turn of the review. **Full program** combines them in one runnable file.
 
@@ -1254,9 +1254,9 @@ def answer_call(sessions, session_id, call, authorized_exports, results):
   
 
 
-Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites) and copy the program into `review-payment-export.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python review-payment-export.py`.
+Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites) and copy the program into `review-payment-export.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python review-payment-export.py`.
 
-The program creates a temporary session with an [OpenAI-hosted workspace](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted) and disables network access from the workspace. Your Python process handles the lookup using sample records, so you don’t need GitHub credentials. The program prints the agent’s recommendation for `exports/nightly.http` and deletes the session.
+The program creates a temporary session with an [OpenAI-hosted workspace](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md) and disables network access from the workspace. Your Python process handles the lookup using sample records, so you don’t need GitHub credentials. The program prints the agent’s recommendation for `exports/nightly.http` and deletes the session.
 
 The example keeps the message, key, and function results in memory. To recover after a restart, store them in your app’s database and keep the session.
 
@@ -1396,9 +1396,9 @@ Read this lesson for context: https://developers.openai.com/api/training/agents-
 
 
 
-To give an agent a file to work on, [create a session](#2-create-isolated-sessions) with an [OpenAI-hosted environment](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#configure-the-sandbox). The environment gives the agent a workspace where it can read and edit files and run commands.
+To give an agent a file to work on, [create a session](#2-create-isolated-sessions) with an [OpenAI-hosted environment](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#configure-the-sandbox). The environment gives the agent a workspace where it can read and edit files and run commands.
 
-To get a file back, ask the agent to write it under `/workspace/outputs`. When the [turn](https://developers.openai.com/api/docs/guides/agents-api/sessions#sessions-and-turns) (one round of work) completes, OpenAI publishes a downloadable copy called an [artifact](https://developers.openai.com/api/docs/guides/agents-api/environments/files#files-and-published-artifacts). That copy stays the same even if the agent edits the working file later.
+To get a file back, ask the agent to write it under `/workspace/outputs`. When the [turn](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#sessions-and-turns) (one round of work) completes, OpenAI publishes a downloadable copy called an [artifact](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#files-and-published-artifacts). That copy stays the same even if the agent edits the working file later.
 
 
 
@@ -1436,7 +1436,7 @@ To get a file back, ask the agent to write it under `/workspace/outputs`. When t
 
    **HTTP response**: `HTTP 202 Accepted` `No response body.`
 
-   Learn more: [Session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events)
+   Learn more: [Session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md)
 
 5. **Read and write workspace files** (OpenAI Agents API → hosted workspace, Hosted execution)
 
@@ -1446,7 +1446,7 @@ To get a file back, ask the agent to write it under `/workspace/outputs`. When t
 
    **File operations**: `Read /workspace/test-results.txt` `Write /workspace/outputs/result.json`
 
-   Learn more: [Run commands in a hosted environment](https://developers.openai.com/api/docs/guides/agents-api/architecture#add-an-openai-hosted-environment)
+   Learn more: [Run commands in a hosted environment](https://developers.openai.com/api/docs/guides/agents-api/architecture.md#add-an-openai-hosted-environment)
 
 6. **Read the completed turn ID** (OpenAI Agents API → Your app, Streamed event)
 
@@ -1456,7 +1456,7 @@ To get a file back, ask the agent to write it under `/workspace/outputs`. When t
 
    **Event JSON**: `{"type":"agent.session.turn.completed","session_id":"sess_a","turn_id":"turn_export","turn":{"id":"turn_export","status":"completed"}}`
 
-   Learn more: [Handle updates](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#handle-updates)
+   Learn more: [Handle updates](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#handle-updates)
 
 7. **List session artifacts** (Your app → OpenAI Agents API, `GET /v1/agents/sessions/sess_a/artifacts`)
 
@@ -1494,15 +1494,15 @@ To get a file back, ask the agent to write it under `/workspace/outputs`. When t
 
     **Artifact content**: `{"summary":"All three payments appeared once in the export."}`
 
-    Learn more: [Artifact lifetime](https://developers.openai.com/api/docs/guides/agents-api/environments/files#file-lifetime)
+    Learn more: [Artifact lifetime](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#file-lifetime)
 
 
 
 ### Workspace files and published copies
 
-Use the **environment ID** for files in the live workspace. You can [supply initial files](https://developers.openai.com/api/docs/guides/agents-api/environments/files#upload-files) in `environment.files` when you create the session. To [upload a file later](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/environments/subresources/files/methods/create), wait until the environment [reports `connected`](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#check-that-setup-succeeded). If the supplied files are all the agent needs, you can [disable network access](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#control-network-access).
+Use the **environment ID** for files in the live workspace. You can [supply initial files](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#upload-files) in `environment.files` when you create the session. To [upload a file later](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/environments/subresources/files/methods/create), wait until the environment [reports `connected`](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#check-that-setup-succeeded). If the supplied files are all the agent needs, you can [disable network access](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#control-network-access).
 
-Use the **session ID** to [tell the agent what to do with the files](#3-send-tasks-and-handle-tool-calls) and to [find the artifacts it publishes](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts). A later turn can overwrite a workspace file. Each published copy has its own artifact ID and identifies the turn that produced it.
+Use the **session ID** to [tell the agent what to do with the files](#3-send-tasks-and-handle-tool-calls) and to [find the artifacts it publishes](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#openai-hosted-artifacts). A later turn can overwrite a workspace file. Each published copy has its own artifact ID and identifies the turn that produced it.
 
 ### Example: Report whether a payment export passed its test
 
@@ -1561,7 +1561,7 @@ def upload_log(environments, environment_id, log):
   
 
 
-Here, `sessions` is `OpenAI().beta.agents.sessions`. Herringbone sends the uploaded file’s path and the destination for the report in a [session message](https://developers.openai.com/api/docs/guides/agents-api/sessions#continue-or-steer-the-work). The completion event supplies the turn ID for retrieving the published copy.
+Here, `sessions` is `OpenAI().beta.agents.sessions`. Herringbone sends the uploaded file’s path and the destination for the report in a [session message](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work). The completion event supplies the turn ID for retrieving the published copy.
 
     Ask the agent to write the report
 
@@ -1598,7 +1598,7 @@ missing or duplicated. Include the full report path in your reply."""
   
 
 
-Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites) and copy the program into `publish-and-retrieve-report.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python publish-and-retrieve-report.py`.
+Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites) and copy the program into `publish-and-retrieve-report.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python publish-and-retrieve-report.py`.
 
 The program creates a temporary session with an OpenAI-hosted workspace and uploads a sample test log. It prints the assistant’s reply and the report’s summary, then deletes the session and its artifacts.
 
@@ -1745,9 +1745,9 @@ Read this lesson for context: https://developers.openai.com/api/training/agents-
 
 
 
-If a user leaves while an agent is working, your app can show them the results when they return, even if it [missed the live events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#how-to-recover-a-disconnected-stream). The session ID identifies the conversation. The turn ID identifies [one round of work](https://developers.openai.com/api/docs/guides/agents-api/sessions#sessions-and-turns) in that conversation.
+If a user leaves while an agent is working, your app can show them the results when they return, even if it [missed the live events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#how-to-recover-a-disconnected-stream). The session ID identifies the conversation. The turn ID identifies [one round of work](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#sessions-and-turns) in that conversation.
 
-The Agents API saves messages and tool calls as [items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#fetch-items-and-turns). If the agent writes a file under `/workspace/outputs` in an [OpenAI-hosted environment](#4-use-environments-and-artifacts), OpenAI publishes a copy called an **artifact** when the turn completes. The turn ID lets you match the agent’s reply to the right copy, even if a later turn writes to the same path.
+The Agents API saves messages and tool calls as [items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#fetch-items-and-turns). If the agent writes a file under `/workspace/outputs` in an [OpenAI-hosted environment](#4-use-environments-and-artifacts), OpenAI publishes a copy called an **artifact** when the turn completes. The turn ID lets you match the agent’s reply to the right copy, even if a later turn writes to the same path.
 
 
 
@@ -1785,7 +1785,7 @@ The Agents API saves messages and tool calls as [items](https://developers.opena
 
    **Response JSON**: `{"object":"list","first_id":"msg_report","data":[{"id":"msg_report","turn_id":"turn_export","type":"message","role":"assistant","status":"completed","phase":"final_answer","content":[{"type":"output_text","text":"I summarized the nightly export test in /workspace/outputs/result.json."}]}],"has_more":false,"last_id":"msg_report"}`
 
-   Learn more: [Read saved work](https://developers.openai.com/api/docs/guides/agents-api/sessions#retrieve-saved-work)
+   Learn more: [Read saved work](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#retrieve-saved-work)
 
 5. **List the session’s artifacts** (Your app → OpenAI Agents API, `GET /v1/agents/sessions/sess_a/artifacts`)
 
@@ -1803,7 +1803,7 @@ The Agents API saves messages and tool calls as [items](https://developers.opena
 
    **Response JSON**: `{"object":"list","data":[{"id":"artifact_export","object":"agent.session.artifact","session_id":"sess_a","environment_id":"env_a","turn_id":"turn_export","path":"/workspace/outputs/result.json","size_bytes":66,"created_at":1789380318}],"first_id":"artifact_export","last_id":"artifact_export","has_more":false}`
 
-   Learn more: [Retrieve hosted files](https://developers.openai.com/api/docs/guides/agents-api/environments/files#from-an-openai-hosted-environment)
+   Learn more: [Retrieve hosted files](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#from-an-openai-hosted-environment)
 
 7. **Download the artifact** (Your app → OpenAI Agents API, `GET /v1/agents/sessions/sess_a/artifacts/artifact_export/content`)
 
@@ -1825,14 +1825,14 @@ The Agents API saves messages and tool calls as [items](https://developers.opena
 
 ### Retrieve a reply and its files
 
-If you have only the session ID, [list its turns](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/turns/methods/list) and use their timestamps to find the one you need. [Retrieve the turn](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/turns/methods/retrieve) to check its `status`. If the status is `failed`, [inspect the error](https://developers.openai.com/api/docs/guides/agents-api/errors#inspect-an-error). For a completed turn, the reply and files come from different API resources.
+If you have only the session ID, [list its turns](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/turns/methods/list) and use their timestamps to find the one you need. [Retrieve the turn](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/turns/methods/retrieve) to check its `status`. If the status is `failed`, [inspect the error](https://developers.openai.com/api/docs/guides/agents-api/errors.md#inspect-an-error). For a completed turn, the reply and files come from different API resources.
 
 | Result        | Where to find it                                                                                                                                                                                                                                                                                                                       |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Agent’s reply | [List the turn’s items](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/turns/subresources/items/methods/list) for the main agent. Look for a `message` with `role: "assistant"`. When present, `phase: "final_answer"` marks the final reply. Read the text of its `output_text` parts.          |
 | Output file   | [List the session’s artifacts](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/artifacts/methods/list). Match both `turn_id` and `path`, then [download the file](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/artifacts/methods/content) by artifact ID. |
 
-You can [download artifacts after the environment expires](https://developers.openai.com/api/docs/guides/agents-api/environments/files#file-lifetime). Save any files you need to keep before deleting the session.
+You can [download artifacts after the environment expires](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#file-lifetime). Save any files you need to keep before deleting the session.
 
 ### Example: Show a customer the results of its pagination test
 
@@ -1848,7 +1848,7 @@ Herringbone’s payments API now returns payments one page at a time.
 
 
 
-Herringbone uses a [separate session for each customer](#2-create-isolated-sessions). In both sessions, the agent writes to `/workspace/outputs/result.json`. Each time a report is ready, Herringbone saves the `session_id` and `turn_id` from the [completion event](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#handle-updates) with the customer’s test run.
+Herringbone uses a [separate session for each customer](#2-create-isolated-sessions). In both sessions, the agent writes to `/workspace/outputs/result.json`. Each time a report is ready, Herringbone saves the `session_id` and `turn_id` from the [completion event](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#handle-updates) with the customer’s test run.
 
 For Customer A, Herringbone’s app looks up the session (`sess_a`) and turn (`turn_export`). The saved reply names the report’s path. The app matches that path and turn ID to the artifact `artifact_export`, downloads it, and reads its `summary` field.
 
@@ -1881,7 +1881,7 @@ def read_reply(sessions, session_id, turn_id):
   
 
 
-Herringbone sets `report_path` to `/workspace/outputs/result.json`, the path it asked the agent to use. The SDK fetches more pages of [session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts) as needed. Herringbone downloads the copy from the matching turn.
+Herringbone sets `report_path` to `/workspace/outputs/result.json`, the path it asked the agent to use. The SDK fetches more pages of [session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#openai-hosted-artifacts) as needed. Herringbone downloads the copy from the matching turn.
 
     Read the summary from the matching artifact
 
@@ -1900,7 +1900,7 @@ def read_report(sessions, session_id, turn_id, report_path):
   
 
 
-Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites) and copy the program into `publish-and-retrieve-report.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python publish-and-retrieve-report.py`.
+Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites) and copy the program into `publish-and-retrieve-report.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python publish-and-retrieve-report.py`.
 
 The program creates a temporary session with an OpenAI-hosted workspace and uploads a sample test log. It prints the assistant’s reply and the report’s summary, then deletes the session and its artifacts.
 
@@ -2050,7 +2050,7 @@ Read this lesson for context: https://developers.openai.com/api/training/agents-
 
 
 
-Suppose a customer explains a design decision today. How will the agent know about it when the customer returns next month? The answer depends on whether you continue the same [session](https://developers.openai.com/api/docs/guides/agents-api/sessions#sessions-and-turns) or start a new one.
+Suppose a customer explains a design decision today. How will the agent know about it when the customer returns next month? The answer depends on whether you continue the same [session](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#sessions-and-turns) or start a new one.
 
 A session keeps its own conversation history. A new session can copy the same [saved agent configuration](#1-create-a-shared-agent-configuration), but it starts a separate conversation. To give the agent **memory across sessions**, your app stores information from one conversation and supplies it as context for another.
 
@@ -2074,7 +2074,7 @@ A session keeps its own conversation history. A new session can copy the same [s
 
    **HTTP response**: `HTTP 202 Accepted` `No response body.`
 
-   Learn more: [Follow session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#consume-a-stream)
+   Learn more: [Follow session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#consume-a-stream)
 
 3. **Read the request to save a note** (OpenAI Agents API → Your app, Streamed event)
 
@@ -2084,7 +2084,7 @@ A session keeps its own conversation history. A new session can copy the same [s
 
    **Event JSON**: `{"type":"agent.session.requires_action","session":{"id":"sess_a","status":"requires_action","required_actions":[{"type":"function_call","turn_id":"turn_note","call_id":"call_save","name":"save_integration_context","arguments":{"note":"Keep the nightly export columns named payment_id and amount. Finance reports look them up by name."}}]}}`
 
-   Learn more: [Read pending function calls](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#handle-required-actions)
+   Learn more: [Read pending function calls](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#handle-required-actions)
 
 4. **Save the note with its source** (Your app → application records, Application operation)
 
@@ -2114,7 +2114,7 @@ A session keeps its own conversation history. A new session can copy the same [s
 
    **Retrieved application record**: `{"id":"note_export_columns","customer_id":"customer_a","source_session_id":"sess_a","note":"Keep the nightly export columns named payment_id and amount. Finance reports look them up by name."}`
 
-   Learn more: [Search a vector store](https://developers.openai.com/api/docs/guides/retrieval#semantic-search)
+   Learn more: [Search a vector store](https://developers.openai.com/api/docs/guides/retrieval.md#semantic-search)
 
 8. **Create a session with saved context** (Your app → OpenAI Agents API, `POST /v1/agents/sessions`)
 
@@ -2134,7 +2134,7 @@ A session keeps its own conversation history. A new session can copy the same [s
 
    **Response JSON**: `{"id":"sess_a_next","environment":{"id":"env_a_next","type":"openai_hosted"},"vault_ids":["vault_a"]}`
 
-   Learn more: [Check hosted setup](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#check-that-setup-succeeded)
+   Learn more: [Check hosted setup](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#check-that-setup-succeeded)
 
 10. **Update the saved instructions** (Your app → OpenAI Agents API, `POST /v1/agents/agent_abc123`)
 
@@ -2160,9 +2160,9 @@ A session keeps its own conversation history. A new session can copy the same [s
 
 | When the detail matters                       | What your app does                                                                                                                                                                                                                                                             |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| During the current conversation               | [Send a follow-up to the same session](https://developers.openai.com/api/docs/guides/agents-api/sessions#continue-or-steer-the-work). If the session is idle, the message starts another round of work, or turn, with the existing history.                                                                 |
-| Across sessions for the same user or customer | Store the detail with its owner’s records. Check access before you include it in a [new session’s initial `input`](https://developers.openai.com/api/docs/guides/agents-api/sessions#start-work) or let the agent [call a function in your app](https://developers.openai.com/api/docs/guides/agents-api/tools/functions) to look it up. |
-| As a rule for everyone who uses the agent     | [Update the saved agent’s `instructions`](https://developers.openai.com/api/docs/guides/agents-api/configuration#update-a-saved-agent) with the full revised text. New sessions copy that text. Existing sessions keep their original instructions.                                                         |
+| During the current conversation               | [Send a follow-up to the same session](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work). If the session is idle, the message starts another round of work, or turn, with the existing history.                                                                 |
+| Across sessions for the same user or customer | Store the detail with its owner’s records. Check access before you include it in a [new session’s initial `input`](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#start-work) or let the agent [call a function in your app](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md) to look it up. |
+| As a rule for everyone who uses the agent     | [Update the saved agent’s `instructions`](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#update-a-saved-agent) with the full revised text. New sessions copy that text. Existing sessions keep their original instructions.                                                         |
 
 ### Example: Remember a customer's export requirements
 
@@ -2181,7 +2181,7 @@ Customer A, a startup, exports payments from Herringbone’s API every night.
 Herringbone defines two function tools for saving and reading integration notes. Its backend [handles the function calls](#3-send-tasks-and-handle-tool-calls) and uses the session ID to look up which customer and integration the agent is working on.
 
 1. **Capture the decision.** In session `sess_a`, the agent requests a call to `save_integration_context`. It passes one required string, `note`, with the text “Keep the nightly export columns named `payment_id` and `amount`. Finance reports look them up by name.”
-2. **Store the note.** Herringbone checks the user’s write access and saves the note and source session ID with Customer A’s integration records. It then [returns the note ID as the function result](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#return-the-result).
+2. **Store the note.** Herringbone checks the user’s write access and saves the note and source session ID with Customer A’s integration records. It then [returns the note ID as the function result](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#return-the-result).
 3. **Use the note in a new review.** Later, Herringbone reduces the number of payments per page and starts another review. It checks read access and includes the note with the task in a new session, `sess_a_next`. The agent can now check that the export still fetches every page and preserves both column names. If it needs more context, it can request a call to `get_integration_context`.
 
 This Python example defines just the `save_integration_context` tool. Herringbone reads the note directly from its database and sends it with the next review request. That’s how the second session gets the column names.
@@ -2228,7 +2228,7 @@ Keep both column names, payment_id and amount. Finance looks them up by name."""
   
 
 
-The finance team requests another review. Herringbone selects Customer A’s export, checks read access, and retrieves its latest note from the database. Passing that note in [`input`](https://developers.openai.com/api/docs/guides/agents-api/sessions#start-work) makes it available to the agent on the first turn. The shared instructions stay unchanged.
+The finance team requests another review. Herringbone selects Customer A’s export, checks read access, and retrieves its latest note from the database. Passing that note in [`input`](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#start-work) makes it available to the agent on the first turn. The shared instructions stay unchanged.
 
     Include the note in the new session’s first message
 
@@ -2261,11 +2261,11 @@ Saved customer note: {row[0]}""",
   
 
 
-Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites) and copy the program into `carry-context-across-sessions.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python carry-context-across-sessions.py`.
+Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites) and copy the program into `carry-context-across-sessions.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python carry-context-across-sessions.py`.
 
 The program prints the second session’s reply. Look for a recommendation to fetch every page and keep both column names. It then deletes the two sessions, the saved agent, and the temporary SQLite database.
 
-The sample grants the user read and write access only to Customer A’s export. In your app, check the user’s current permissions. To [retry a call without saving the note twice](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#recover-after-a-disconnect), store the note and the function result together in a persistent database, keyed by session, turn, and call ID.
+The sample grants the user read and write access only to Customer A’s export. In your app, check the user’s current permissions. To [retry a call without saving the note twice](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#recover-after-a-disconnect), store the note and the function result together in a persistent database, keyed by session, turn, and call ID.
 
     carry-context-across-sessions.py
 
@@ -2393,7 +2393,7 @@ if __name__ == "__main__":
 
 
 
-Herringbone can keep a short set of notes for each integration in a database or a [Markdown file](https://developers.openai.com/cookbook/examples/agents_api/apps/data_analyst/readme#6-save-an-explicit-correction). For a larger collection, a [vector store](https://developers.openai.com/api/docs/guides/retrieval#vector-stores) indexes files so the backend can search them by meaning. A query about renaming fields could find the note about column names. The backend limits the search to the customer’s store or [filters files by the authorized customer’s ID](https://developers.openai.com/api/docs/guides/retrieval#attribute-filtering).
+Herringbone can keep a short set of notes for each integration in a database or a [Markdown file](https://developers.openai.com/cookbook/examples/agents_api/apps/data_analyst/readme#6-save-an-explicit-correction). For a larger collection, a [vector store](https://developers.openai.com/api/docs/guides/retrieval.md#vector-stores) indexes files so the backend can search them by meaning. A query about renaming fields could find the note about column names. The backend limits the search to the customer’s store or [filters files by the authorized customer’s ID](https://developers.openai.com/api/docs/guides/retrieval.md#attribute-filtering).
 
 The column names matter only to Customer A. A rule like “Include the name and result of each test you ran” applies to every integration review, so Herringbone adds it to the shared agent instructions.
 
@@ -2413,9 +2413,9 @@ Read this lesson for context: https://developers.openai.com/api/training/agents-
 
 
 
-When an agent gives an unexpected answer, check what information reached the model. A [trace](https://developers.openai.com/api/docs/guides/agents-api/tracing#read-a-trace) records model responses and tool calls during a **turn**, one round of work in a session. Each recorded step is a **span**. A [generation span](https://developers.openai.com/api/docs/guides/agents-api/tracing#generation) shows the recorded input and output for one model response.
+When an agent gives an unexpected answer, check what information reached the model. A [trace](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#read-a-trace) records model responses and tool calls during a **turn**, one round of work in a session. Each recorded step is a **span**. A [generation span](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#generation) shows the recorded input and output for one model response.
 
-In the [OpenAI Platform dashboard](https://platform.openai.com/logs?api=agents&refer=developers-training-agents-api), find the session by ID in the project where it ran. [Identify the turn that produced the result](#5-inspect-session-results-and-artifacts) and open its trace. For your own tracing tool, you can [export the session’s traces](https://developers.openai.com/api/docs/guides/agents-api/tracing#export-session-traces) as shown in the diagram.
+In the [OpenAI Platform dashboard](https://platform.openai.com/logs?api=agents&refer=developers-training-agents-api), find the session by ID in the project where it ran. [Identify the turn that produced the result](#5-inspect-session-results-and-artifacts) and open its trace. For your own tracing tool, you can [export the session’s traces](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#export-session-traces) as shown in the diagram.
 
 
 
@@ -2447,17 +2447,17 @@ In the [OpenAI Platform dashboard](https://platform.openai.com/logs?api=agents&r
 
 ### Read the spans for a turn
 
-The Agents API traces new sessions by default. A [trace can take time to appear](https://developers.openai.com/api/docs/guides/agents-api/tracing#when-traces-are-ready) after the turn ends. While the turn runs, [follow live session events](https://developers.openai.com/api/docs/guides/agents-api/observability#follow-events-and-inspect-session-history). To export traces, your organization must enable trace export and your project key must have `api.traces.read` or `api.agents.read` permission.
+The Agents API traces new sessions by default. A [trace can take time to appear](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#when-traces-are-ready) after the turn ends. While the turn runs, [follow live session events](https://developers.openai.com/api/docs/guides/agents-api/observability.md#follow-events-and-inspect-session-history). To export traces, your organization must enable trace export and your project key must have `api.traces.read` or `api.agents.read` permission.
 
 One response can request a tool call, and the next response can use the tool’s result. To find where a detail went missing, compare the spans for those steps.
 
 | Span                                               | What to look for                                                                                                                   |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| [Agent](https://developers.openai.com/api/docs/guides/agents-api/tracing#agent) | Which agent did the work? The span groups that agent’s model responses and tool calls and shows its instructions when recorded.    |
-| [Tool](https://developers.openai.com/api/docs/guides/agents-api/tracing#tool)   | Check the tool name, arguments, and any recorded result or error. Did the call return the information you expected?                |
+| [Agent](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#agent) | Which agent did the work? The span groups that agent’s model responses and tool calls and shows its instructions when recorded.    |
+| [Tool](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#tool)   | Check the tool name, arguments, and any recorded result or error. Did the call return the information you expected?                |
 | Generation  | Inspect the recorded input and output of one model response. Did the model receive the tool result? Did its answer account for it? |
 
-If the trace lacks a recorded input or result, check the [saved conversation items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#fetch-items-and-turns) and your application logs before concluding that the data was missing.
+If the trace lacks a recorded input or result, check the [saved conversation items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#fetch-items-and-turns) and your application logs before concluding that the data was missing.
 
 
 
@@ -2485,11 +2485,11 @@ When Herringbone starts returning payments one page at a time, it asks
 
 #### Find the turn that produced the proposal
 
-Herringbone saves the session ID and turn ID with each proposal. Even if the agent has since revised its answer, Herringbone can [open the original turn in the dashboard](https://developers.openai.com/api/docs/guides/agents-api/tracing#open-a-trace) using those IDs.
+Herringbone saves the session ID and turn ID with each proposal. Even if the agent has since revised its answer, Herringbone can [open the original turn in the dashboard](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#open-a-trace) using those IDs.
 
 To see which steps the API recorded, Herringbone lists the session’s traces. Each trace’s `id` is the main agent’s turn ID. This Python program finds the matching trace and prints the span names without logging customer code or tool results.
 
-Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites) for a project with trace export access. Copy the program into `find-proposal-trace.py` and replace `sess_b` and `turn_proxy_patch` with the session and turn IDs of a completed turn in that project. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python find-proposal-trace.py`.
+Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites) for a project with trace export access. Copy the program into `find-proposal-trace.py` and replace `sess_b` and `turn_proxy_patch` with the session and turn IDs of a completed turn in that project. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python find-proposal-trace.py`.
 
 find-proposal-trace.py
 
@@ -2521,15 +2521,15 @@ In the example trace for Customer B, `execute_tool get_integration_context` tell
 1. **Tool.** The agent requested `get_integration_context`, a [function Herringbone runs](#3-send-tasks-and-handle-tool-calls) to look up a customer’s integration records. The result contains the app’s request from `src/payments.ts`. It omits the proxy’s forwarding rules.
 2. **Generation.** The next model input contains that same request. The model recommends changing how `src/payments.ts` sends the cursor.
 
-The first gap is in Herringbone’s lookup. Herringbone includes the proxy rules in Customer B’s lookup result and [sends a follow-up](https://developers.openai.com/api/docs/guides/agents-api/sessions#continue-or-steer-the-work) asking the agent to run the lookup again and revise its proposal.
+The first gap is in Herringbone’s lookup. Herringbone includes the proxy rules in Customer B’s lookup result and [sends a follow-up](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work) asking the agent to run the lookup again and revise its proposal.
 
 Herringbone tests the revised proxy rule with two pages of sample payments. This time, the cursor reaches the API and the app displays page two. Through Herringbone’s app, the FDE alerts Customer B to the pagination change and recommends updating the proxy to forward the `cursor` parameter. The app already sends it.
 
 Other findings would point to different fixes.
 
-- **No lookup call.** Check the session’s [tool definition](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#define-a-function) and instructions for when to call the function.
-- **Rules in the lookup result but missing from the model input.** Check that the backend [returned the full result with the matching turn and call IDs](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#return-the-result).
-- **Rules in the model input but overlooked in the proposal.** Review the instructions the session used. If you [revise the saved agent’s instructions](https://developers.openai.com/api/docs/guides/agents-api/configuration#update-a-saved-agent), test them in a new session.
+- **No lookup call.** Check the session’s [tool definition](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#define-a-function) and instructions for when to call the function.
+- **Rules in the lookup result but missing from the model input.** Check that the backend [returned the full result with the matching turn and call IDs](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#return-the-result).
+- **Rules in the model input but overlooked in the proposal.** Review the instructions the session used. If you [revise the saved agent’s instructions](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#update-a-saved-agent), test them in a new session.
 
 
 
@@ -2543,4 +2543,4 @@ Read this lesson for context: https://developers.openai.com/api/training/agents-
 
 That’s a wrap on the Agents API training! You saw how Herringbone used one agent to help three customers through the same API change. Each customer had their own session, with the tools and files the agent needed to review their integration and write up a fix. When a customer came back, the agent could pick up where it left off. And when a recommendation looked wrong, you could open the trace to see how the agent got there.
 
-Now you can apply this training to a real use case. [Explore the Agents API docs](https://developers.openai.com/api/docs/guides/agents-api/overview) and put an agent to work in your own app!
+Now you can apply this training to a real use case. [Explore the Agents API docs](https://developers.openai.com/api/docs/guides/agents-api/overview.md) and put an agent to work in your own app!

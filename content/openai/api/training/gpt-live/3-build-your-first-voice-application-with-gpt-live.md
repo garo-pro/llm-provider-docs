@@ -38,7 +38,7 @@ WebRTC, on the other hand, was built for live audio and video. It handles much o
 
 That’s why we recommend WebRTC for GPT-Live audio connections in browser, mobile, and server applications. It’s what we’ll use throughout this training.
 
-If you’re building an agent that people call over the phone, you can also connect through a phone provider using **SIP**, a standard used to set up internet phone calls. Although we won’t cover SIP in this training, you can find more details in the [SIP guide](https://developers.openai.com/api/docs/guides/voice-sip?api=live).
+If you’re building an agent that people call over the phone, you can also connect through a phone provider using **SIP**, a standard used to set up internet phone calls. Although we won’t cover SIP in this training, you can find more details in the [SIP guide](https://developers.openai.com/api/docs/guides/voice-sip.md?api=live).
 
 ### WebRTC walkthrough
 
@@ -178,7 +178,7 @@ As GPT-Live speaks, OpenAI sends transcript updates over the data channel. Your 
 
 #### Context compaction
 
-GPT-Live automatically [**compacts the conversation history**](https://developers.openai.com/api/docs/guides/live-conversations#manage-longer-conversations) when the context window is over 90% full. The session continues with your instructions, recent messages, and any available summary. Store any key details you’ll need later in your application because the summary could omit them.
+GPT-Live automatically [**compacts the conversation history**](https://developers.openai.com/api/docs/guides/live-conversations.md#manage-longer-conversations) when the context window is over 90% full. The session continues with your instructions, recent messages, and any available summary. Store any key details you’ll need later in your application because the summary could omit them.
 
 
 

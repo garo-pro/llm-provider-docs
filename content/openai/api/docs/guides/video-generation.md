@@ -5,7 +5,7 @@
 The Sora 2 models and Videos API were shut down on September 24, 2026 and are
   no longer available. No one-to-one replacement API is available. This guide is
   retained for historical reference. See the [deprecation
-  notice](https://developers.openai.com/api/docs/deprecations#2026-03-24-sora-2-video-generation-models-and-videos-api)
+  notice](https://developers.openai.com/api/docs/deprecations.md#2026-03-24-sora-2-video-generation-models-and-videos-api)
   for the affected models and snapshots.
 
 The cURL requests below document the former HTTP API and no longer work against the retired service.
@@ -24,7 +24,7 @@ You can use it to:
 - Continue a completed clip with video extensions.
 - Edit an existing video with targeted changes.
 - Download finished videos and supporting assets.
-- Submit large offline render queues through the [Batch API](https://developers.openai.com/api/docs/guides/batch).
+- Submit large offline render queues through the [Batch API](https://developers.openai.com/api/docs/guides/batch.md).
 
 ## Models
 
@@ -148,7 +148,7 @@ Response example:
 
 #### Use webhooks for notifications
 
-Instead of polling job status repeatedly with `GET`, register a [webhook](https://developers.openai.com/api/docs/guides/webhooks) to be notified automatically when a video generation completes or fails.
+Instead of polling job status repeatedly with `GET`, register a [webhook](https://developers.openai.com/api/docs/guides/webhooks.md) to be notified automatically when a video generation completes or fails.
 
 Webhooks can be configured in your [webhook settings page](https://platform.openai.com/settings/project/webhooks). When a job finishes, the API emits one of two event types: `video.completed` and `video.failed`. Each event includes the ID of the job that triggered it.
 
@@ -225,7 +225,7 @@ curl -X POST "https://api.openai.com/v1/videos" \
 ```
 
 
-|                          Input image generated with [OpenAI GPT Image](https://developers.openai.com/api/docs/guides/image-generation)                           |                                 Generated video using Sora 2 (converted to GIF)                                  |
+|                          Input image generated with [OpenAI GPT Image](https://developers.openai.com/api/docs/guides/image-generation.md)                           |                                 Generated video using Sora 2 (converted to GIF)                                  |
 | :---------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------: |
 | ![][sora_woman_skyline_original][Download this image](https://cdn.openai.com/API/docs/images/sora/woman_skyline_original_720p.jpeg) |    ![][sora_woman_skyline_video] Prompt: _“She turns around and smiles, then slowly walks out of the frame.”_    |
 |    ![][sora_monster_original_jpeg][Download this image](https://cdn.openai.com/API/docs/images/sora/monster_original_720p.jpeg)     | ![][sora_monster_original_gif] Prompt: _“The fridge door opens. A cute, chubby purple monster comes out of it.”_ |
@@ -356,7 +356,7 @@ Editing is especially valuable for iteration because it lets you refine without 
 
 ## Run video jobs through the Batch API
 
-Use the [Batch API](https://developers.openai.com/api/docs/guides/batch) when you need to queue many video renders for offline processing, review pipelines, or studio workflows. Each line in the batch input file uses the same JSON request body you would send to `POST /v1/videos`, which makes it a good fit for shot lists and scheduled render queues.
+Use the [Batch API](https://developers.openai.com/api/docs/guides/batch.md) when you need to queue many video renders for offline processing, review pipelines, or studio workflows. Each line in the batch input file uses the same JSON request body you would send to `POST /v1/videos`, which makes it a good fit for shot lists and scheduled render queues.
 
 For video generation in Batch:
 

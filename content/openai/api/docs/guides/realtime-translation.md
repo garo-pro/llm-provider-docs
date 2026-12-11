@@ -826,24 +826,24 @@ If your use case depends on exact names or domain terms, build a golden set befo
 
 ## Related guides
 
-[Realtime and audio overview](https://developers.openai.com/api/docs/guides/realtime)
+[Realtime and audio overview](https://developers.openai.com/api/docs/guides/realtime.md)
 
 Compare voice-agent, translation, and transcription sessions.
 
 
 
-[WebRTC connection](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime)
+[WebRTC connection](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime)
 
 Connect browser media to a realtime session.
 
 
 
-[WebSocket connection](https://developers.openai.com/api/docs/guides/voice-websockets?api=realtime)
+[WebSocket connection](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=realtime)
 
 Stream raw audio through a server-side media pipeline.
 
 
 
-[Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription)
+[Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription.md)
 
 Stream transcript deltas from live audio.

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -14,6 +22,10 @@ When Claude Science doesn't work, find the problem you have and try its fixes.
 >
 > * **You use the Claude Science desktop app**: see its [troubleshooting page](https://claude.com/docs/claude-science/troubleshooting.md)
 > * **You're moving from the Claude Science desktop app**: see the [Claude Science migration FAQ](https://claude.com/docs/claude-science/migration-faq.md) for dates and how to add your app work to Claude
+
+## When your projects from the Claude Science desktop app are missing
+
+Projects from the Claude Science desktop app stay on the computer or server where you used the app, and appear in Claude only after you [add them](https://claude.ai/move-claude-science). See [Get your work after app access ends](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
 
 ## When you can't find the Claude Science plugin
 
@@ -91,6 +103,8 @@ If Claude switches models or pauses during a conversation, these Help Center art
 * [Why Claude switched models in your conversation with Opus 5 or Opus 5.5](https://support.claude.com/en/articles/16049681)
 * [Why Claude switched models in your conversation with Sonnet 5.5](https://support.claude.com/en/articles/17161993)
 * [Why Claude switched models in your conversation with Fable models](https://support.claude.com/en/articles/15363606)
+
+If your organization is in the [Life Sciences Verification Program](https://support.claude.com/en/articles/16975617) (beta) and your admin has assigned more than one use case for you, check that the use case selected matches your work. See [how to check or switch your use case](https://support.claude.com/en/articles/16975617).
 
 ## Get help
 

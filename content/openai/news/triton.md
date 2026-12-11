@@ -43,6 +43,8 @@ Note that the Triton JIT treats X and Y as *pointers* rather than tensors; we 
 
 Importantly, this particular implementation of softmax keeps the rows of *X* in SRAM throughout the entire normalization process, which maximizes data reuse when applicable (~<32K columns). This differs from PyTorch’s internal CUDA code, whose use of temporary memory makes it more general but significantly slower (below). The bottom line here is not that Triton is inherently better, but that it simplifies the development of specialized kernels that can be much faster than those found in general-purpose libraries.
 
+A100 performance of fused softmax for M=4096.
+
 The lower performance of the Torch (v1.9) JIT highlights the difficulty of automatic CUDA code generation from sequences of high-level tensor operations.
 
 Being able to write fused kernels for element-wise operations and reductions is important, but not sufficient given the prominence of matrix multiplication tasks in neural networks. As it turns out, Triton also works very well for those, achieving peak performance with just ~25 lines of Python code. On the other hand, implementing something similar in CUDA would take [a lot more effort(opens in a new window)](https://github.com/openai/blocksparse/blob/master/src/matmul_op_gpu.cu) and would even be likely to achieve lower performance.

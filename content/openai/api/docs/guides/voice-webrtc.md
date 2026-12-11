@@ -22,7 +22,7 @@ You need:
 - A server runtime for your chosen SDK example. The Node.js example requires Node.js 22.6 or later.
 - A browser with microphone permission, running on HTTPS or localhost.
 
-The example uses Responses delegation with `gpt-5.6-terra` and hosted web search. For backend instructions and application tools, see [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation). For voice and backend usage, see [Cost optimization](https://developers.openai.com/api/docs/guides/voice-latency-cost?api=live).
+The example uses Responses delegation with `gpt-5.6-terra` and hosted web search. For backend instructions and application tools, see [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md). For voice and backend usage, see [Cost optimization](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=live).
 
 ### Understand the connection sequence
 
@@ -32,9 +32,9 @@ The example uses Responses delegation with `gpt-5.6-terra` and hosted web search
 4. Have your server post JSON containing `session` and `transport: { type: "webrtc", sdp: ... }` to OpenAI.
 5. Apply the returned SDP answer as the remote description. Wait for `session.started` on the data channel before sending application commands.
 
-The HTTP request starts the session. **Do not send `session.start` on the data channel.** The `oai-events` string in the example is the data-channel label. To wait for speech before starting inference, [configure standby](https://developers.openai.com/api/docs/guides/live-conversations#configure-standby).
+The HTTP request starts the session. **Do not send `session.start` on the data channel.** The `oai-events` string in the example is the data-channel label. To wait for speech before starting inference, [configure standby](https://developers.openai.com/api/docs/guides/live-conversations.md#configure-standby).
 
-With the default startup behavior, creating a WebRTC session with `POST /v1/live/sessions` bills 15 seconds of voice duration during initialization. That amount is credited against duration charges once the session starts running; it is not an extra 15 seconds added to the running session. See [WebRTC initialization charges](https://developers.openai.com/api/docs/guides/voice-latency-cost?api=live#webrtc-initialization-charges) for cost accounting.
+With the default startup behavior, creating a WebRTC session with `POST /v1/live/sessions` bills 15 seconds of voice duration during initialization. That amount is credited against duration charges once the session starts running; it is not an extra 15 seconds added to the running session. See [WebRTC initialization charges](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=live#webrtc-initialization-charges) for cost accounting.
 
 ### Create the application server
 
@@ -652,15 +652,15 @@ A successful request returns HTTP 201 with JSON containing the session ID and SD
 
 Read `result.session.id` and pass `result.transport.sdp` to `setRemoteDescription`. Treat the session ID as opaque and preserve it unchanged, including its prefix.
 
-To reduce connection startup latency, see [WebRTC with WARP](https://developers.openai.com/api/docs/guides/realtime-webrtc-warp).
+To reduce connection startup latency, see [WebRTC with WARP](https://developers.openai.com/api/docs/guides/realtime-webrtc-warp.md).
 
 ### Handle media and events
 
 Send microphone audio and receive generated speech through the media tracks. WebRTC negotiates the audio format through SDP, so omit `audio.format` from session configuration. Do not send `session.input_audio.append` or expect `session.output_audio.delta` on the data channel.
 
-Use the data channel for transcript deltas, session commands, and nested `response.event` messages. See [Managing sessions](https://developers.openai.com/api/docs/guides/live-conversations) for transcript handling and lifecycle events, and [Server-side controls](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live) if your server needs its own event connection.
+Use the data channel for transcript deltas, session commands, and nested `response.event` messages. See [Managing sessions](https://developers.openai.com/api/docs/guides/live-conversations.md) for transcript handling and lifecycle events, and [Server-side controls](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live) if your server needs its own event connection.
 
-To end the conversation, send `session.close` and keep receiving until `session.closed` before closing the peer connection and microphone tracks. The example registers the final-event listener before sending the command. If the connection fails or times out first, final usage is unconfirmed. See [Usage and graceful close](https://developers.openai.com/api/docs/guides/live-conversations#usage-and-graceful-close) for final usage handling.
+To end the conversation, send `session.close` and keep receiving until `session.closed` before closing the peer connection and microphone tracks. The example registers the final-event listener before sending the command. If the connection fails or times out first, final usage is unconfirmed. See [Usage and graceful close](https://developers.openai.com/api/docs/guides/live-conversations.md#usage-and-graceful-close) for final usage handling.
 
   
 
@@ -669,7 +669,7 @@ To end the conversation, send `session.close` and keep receiving until `session.
 
 [WebRTC](https://webrtc.org/) is a powerful set of standard interfaces for building real-time applications. The OpenAI Realtime API supports connecting to realtime models through a WebRTC peer connection.
 
-For browser-based speech-to-speech voice applications, we recommend starting with [Voice agents](https://developers.openai.com/api/docs/guides/voice-agents), which covers the Agents SDK's higher-level helpers and APIs for managing Realtime sessions. The WebRTC interface is powerful and flexible, but lower level than the Agents SDK.
+For browser-based speech-to-speech voice applications, we recommend starting with [Voice agents](https://developers.openai.com/api/docs/guides/voice-agents.md), which covers the Agents SDK's higher-level helpers and APIs for managing Realtime sessions. The WebRTC interface is powerful and flexible, but lower level than the Agents SDK.
 
 When connecting to a Realtime model from the client (like a web browser or
   mobile device), we recommend using WebRTC rather than WebSockets for more
@@ -1063,7 +1063,7 @@ server.start
 ```
 
 
-If your application assigns a [safety identifier](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers)
+If your application assigns a [safety identifier](https://developers.openai.com/api/docs/guides/safety-best-practices.md#implement-safety-identifiers)
 for each end user, include it as the `OpenAI-Safety-Identifier` header in this
 server-side request. Use a stable, privacy-preserving value, such as a hashed
 internal user ID. Keep the identifier to 128 characters or fewer. The header
@@ -1629,13 +1629,13 @@ await pc.setRemoteDescription(answer);
 
 WebRTC Abridged Roundtrip Protocol (WARP) reduces the time it takes to start a Realtime API voice session. You can enable its optimizations individually or combine them for the full WARP handshake.
 
-See [WebRTC with WARP](https://developers.openai.com/api/docs/guides/realtime-webrtc-warp) for native client setup, browser support, origin-trial instructions, and the unified connection flow.
+See [WebRTC with WARP](https://developers.openai.com/api/docs/guides/realtime-webrtc-warp.md) for native client setup, browser support, origin-trial instructions, and the unified connection flow.
 
 ## Sending and receiving events
 
 Realtime API sessions are managed using a combination of [client-sent events](https://developers.openai.com/api/reference/resources/realtime/client-events#session.update) emitted by you as the developer, and [server-sent events](https://developers.openai.com/api/reference/resources/realtime/server-events#error) created by the Realtime API to indicate session lifecycle events.
 
-When connecting to a Realtime model via WebRTC, you don't have to handle audio events from the model in the same granular way you must with [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets?api=realtime). The WebRTC peer connection object, if configured as above, will do all that work for you.
+When connecting to a Realtime model via WebRTC, you don't have to handle audio events from the model in the same granular way you must with [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=realtime). The WebRTC peer connection object, if configured as above, will do all that work for you.
 
 To send and receive other client and server events, you can use the WebRTC peer connection's [data channel](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Using_data_channels).
 
@@ -1673,7 +1673,7 @@ if (dc.readyState === "open") {
 ```
 
 
-To learn more about managing Realtime conversations, refer to the [Realtime conversations guide](https://developers.openai.com/api/docs/guides/realtime-conversations).
+To learn more about managing Realtime conversations, refer to the [Realtime conversations guide](https://developers.openai.com/api/docs/guides/realtime-conversations.md).
 
 [Realtime Console](https://github.com/openai/openai-realtime-console/)
 

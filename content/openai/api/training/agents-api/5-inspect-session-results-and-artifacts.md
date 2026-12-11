@@ -11,9 +11,9 @@
 
 
 
-If a user leaves while an agent is working, your app can show them the results when they return, even if it [missed the live events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#how-to-recover-a-disconnected-stream). The session ID identifies the conversation. The turn ID identifies [one round of work](https://developers.openai.com/api/docs/guides/agents-api/sessions#sessions-and-turns) in that conversation.
+If a user leaves while an agent is working, your app can show them the results when they return, even if it [missed the live events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#how-to-recover-a-disconnected-stream). The session ID identifies the conversation. The turn ID identifies [one round of work](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#sessions-and-turns) in that conversation.
 
-The Agents API saves messages and tool calls as [items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#fetch-items-and-turns). If the agent writes a file under `/workspace/outputs` in an [OpenAI-hosted environment](https://developers.openai.com/api/training/agents-api/4-use-environments-and-artifacts.md), OpenAI publishes a copy called an **artifact** when the turn completes. The turn ID lets you match the agent’s reply to the right copy, even if a later turn writes to the same path.
+The Agents API saves messages and tool calls as [items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#fetch-items-and-turns). If the agent writes a file under `/workspace/outputs` in an [OpenAI-hosted environment](https://developers.openai.com/api/training/agents-api/4-use-environments-and-artifacts.md), OpenAI publishes a copy called an **artifact** when the turn completes. The turn ID lets you match the agent’s reply to the right copy, even if a later turn writes to the same path.
 
 
 
@@ -51,7 +51,7 @@ The Agents API saves messages and tool calls as [items](https://developers.opena
 
    **Response JSON**: `{"object":"list","first_id":"msg_report","data":[{"id":"msg_report","turn_id":"turn_export","type":"message","role":"assistant","status":"completed","phase":"final_answer","content":[{"type":"output_text","text":"I summarized the nightly export test in /workspace/outputs/result.json."}]}],"has_more":false,"last_id":"msg_report"}`
 
-   Learn more: [Read saved work](https://developers.openai.com/api/docs/guides/agents-api/sessions#retrieve-saved-work)
+   Learn more: [Read saved work](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#retrieve-saved-work)
 
 5. **List the session’s artifacts** (Your app → OpenAI Agents API, `GET /v1/agents/sessions/sess_a/artifacts`)
 
@@ -69,7 +69,7 @@ The Agents API saves messages and tool calls as [items](https://developers.opena
 
    **Response JSON**: `{"object":"list","data":[{"id":"artifact_export","object":"agent.session.artifact","session_id":"sess_a","environment_id":"env_a","turn_id":"turn_export","path":"/workspace/outputs/result.json","size_bytes":66,"created_at":1789380318}],"first_id":"artifact_export","last_id":"artifact_export","has_more":false}`
 
-   Learn more: [Retrieve hosted files](https://developers.openai.com/api/docs/guides/agents-api/environments/files#from-an-openai-hosted-environment)
+   Learn more: [Retrieve hosted files](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#from-an-openai-hosted-environment)
 
 7. **Download the artifact** (Your app → OpenAI Agents API, `GET /v1/agents/sessions/sess_a/artifacts/artifact_export/content`)
 
@@ -91,14 +91,14 @@ The Agents API saves messages and tool calls as [items](https://developers.opena
 
 ### Retrieve a reply and its files
 
-If you have only the session ID, [list its turns](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/turns/methods/list) and use their timestamps to find the one you need. [Retrieve the turn](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/turns/methods/retrieve) to check its `status`. If the status is `failed`, [inspect the error](https://developers.openai.com/api/docs/guides/agents-api/errors#inspect-an-error). For a completed turn, the reply and files come from different API resources.
+If you have only the session ID, [list its turns](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/turns/methods/list) and use their timestamps to find the one you need. [Retrieve the turn](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/turns/methods/retrieve) to check its `status`. If the status is `failed`, [inspect the error](https://developers.openai.com/api/docs/guides/agents-api/errors.md#inspect-an-error). For a completed turn, the reply and files come from different API resources.
 
 | Result        | Where to find it                                                                                                                                                                                                                                                                                                                       |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Agent’s reply | [List the turn’s items](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/turns/subresources/items/methods/list) for the main agent. Look for a `message` with `role: "assistant"`. When present, `phase: "final_answer"` marks the final reply. Read the text of its `output_text` parts.          |
 | Output file   | [List the session’s artifacts](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/artifacts/methods/list). Match both `turn_id` and `path`, then [download the file](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/artifacts/methods/content) by artifact ID. |
 
-You can [download artifacts after the environment expires](https://developers.openai.com/api/docs/guides/agents-api/environments/files#file-lifetime). Save any files you need to keep before deleting the session.
+You can [download artifacts after the environment expires](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#file-lifetime). Save any files you need to keep before deleting the session.
 
 ### Example: Show a customer the results of its pagination test
 
@@ -114,7 +114,7 @@ Herringbone’s payments API now returns payments one page at a time.
 
 
 
-Herringbone uses a [separate session for each customer](https://developers.openai.com/api/training/agents-api/2-create-isolated-sessions.md). In both sessions, the agent writes to `/workspace/outputs/result.json`. Each time a report is ready, Herringbone saves the `session_id` and `turn_id` from the [completion event](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#handle-updates) with the customer’s test run.
+Herringbone uses a [separate session for each customer](https://developers.openai.com/api/training/agents-api/2-create-isolated-sessions.md). In both sessions, the agent writes to `/workspace/outputs/result.json`. Each time a report is ready, Herringbone saves the `session_id` and `turn_id` from the [completion event](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#handle-updates) with the customer’s test run.
 
 For Customer A, Herringbone’s app looks up the session (`sess_a`) and turn (`turn_export`). The saved reply names the report’s path. The app matches that path and turn ID to the artifact `artifact_export`, downloads it, and reads its `summary` field.
 
@@ -147,7 +147,7 @@ def read_reply(sessions, session_id, turn_id):
   
 
 
-Herringbone sets `report_path` to `/workspace/outputs/result.json`, the path it asked the agent to use. The SDK fetches more pages of [session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts) as needed. Herringbone downloads the copy from the matching turn.
+Herringbone sets `report_path` to `/workspace/outputs/result.json`, the path it asked the agent to use. The SDK fetches more pages of [session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#openai-hosted-artifacts) as needed. Herringbone downloads the copy from the matching turn.
 
     Read the summary from the matching artifact
 
@@ -166,7 +166,7 @@ def read_report(sessions, session_id, turn_id, report_path):
   
 
 
-Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites) and copy the program into `publish-and-retrieve-report.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python publish-and-retrieve-report.py`.
+Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites) and copy the program into `publish-and-retrieve-report.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python publish-and-retrieve-report.py`.
 
 The program creates a temporary session with an OpenAI-hosted workspace and uploads a sample test log. It prints the assistant’s reply and the report’s summary, then deletes the session and its artifacts.
 

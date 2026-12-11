@@ -1054,7 +1054,7 @@ Schema name: `BetaResponsesClientEventResponseCreate`
 
         - `"incomplete"`
 
-    - `WebSearchCall object { id, status, type, 2 more }`
+    - `WebSearchCall object { id, status, type, 3 more }`
 
       The results of a web search tool call. See the
       [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -1165,6 +1165,74 @@ Schema name: `BetaResponsesClientEventResponseCreate`
         - `agent_name: string`
 
           The canonical name of the agent that produced this item.
+
+      - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+        - `TextResult object { type, snippet, title, url }`
+
+          - `type: "text_result" (default: "text_result")`
+
+            - `"text_result"`
+
+          - `snippet: optional string`
+
+            The snippet of the webpage result.
+
+          - `title: optional string`
+
+            The title of the webpage result.
+
+          - `url: optional string`
+
+            The URL of the webpage result.
+
+            `format: uri`
+
+        - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+          - `caption: string or null`
+
+            An optional caption describing the image result.
+
+          - `image_url: string`
+
+            The canonical image URL for the result.
+
+            `format: uri`
+
+          - `source_website_url: string`
+
+            The source website that published the image.
+
+            `format: uri`
+
+          - `thumbnail_url: string or null`
+
+            An optional thumbnail URL for the image result.
+
+            `format: uri`
+
+          - `type: "image_result" (default: "image_result")`
+
+            The result type. Always `image_result`.
+
+            - `"image_result"`
+
+          - `image_height: optional integer`
+
+            Indexed original image height in pixels, when available. May differ from the current asset.
+
+          - `image_width: optional integer`
+
+            Indexed original image width in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_height: optional integer`
+
+            Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_width: optional integer`
+
+            Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
     - `FunctionCall object { arguments, call_id, name, 7 more }`
 
@@ -1961,7 +2029,7 @@ Schema name: `BetaResponsesClientEventResponseCreate`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -1988,6 +2056,30 @@ Schema name: `BetaResponsesClientEventResponseCreate`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -2962,6 +3054,8 @@ Schema name: `BetaResponsesClientEventResponseCreate`
 
           - `search_content_types: optional array of "text" or "image"`
 
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
+
             - `"text"`
 
             - `"image"`
@@ -3269,7 +3363,7 @@ Schema name: `BetaResponsesClientEventResponseCreate`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -3296,6 +3390,30 @@ Schema name: `BetaResponsesClientEventResponseCreate`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -4097,6 +4215,8 @@ Schema name: `BetaResponsesClientEventResponseCreate`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -6532,7 +6652,7 @@ Schema name: `BetaResponsesClientEventResponseCreate`
 
       - `"computer_use_preview"`
 
-  - `WebSearch object { type, external_web_access, filters, 2 more }`
+  - `WebSearch object { type, external_web_access, filters, 4 more }`
 
     Search the Internet for sources related to the prompt. Learn more about the
     [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -6559,6 +6679,30 @@ Schema name: `BetaResponsesClientEventResponseCreate`
         Subdomains of the provided domains are allowed as well.
 
         Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+    - `image_settings: optional object { caption, max_results }`
+
+      Image settings applied to web search.
+
+      - `caption: optional boolean or null`
+
+        Whether to include captions for image results.
+
+      - `max_results: optional integer or null`
+
+        The maximum number of image results to return.
+
+        `minimum: 1`
+
+    - `search_content_types: optional array of "text" or "image"`
+
+      The content types to include in web search results.
+
+      `minItems: 1`
+
+      - `"text"`
+
+      - `"image"`
 
     - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -7360,6 +7504,8 @@ Schema name: `BetaResponsesClientEventResponseCreate`
       - `"web_search_preview_2025_03_11"`
 
     - `search_content_types: optional array of "text" or "image"`
+
+      Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
       - `"text"`
 
@@ -8747,7 +8893,7 @@ Schema name: `BetaResponseInjectEvent`
 
       - `"incomplete"`
 
-  - `WebSearchCall object { id, status, type, 2 more }`
+  - `WebSearchCall object { id, status, type, 3 more }`
 
     The results of a web search tool call. See the
     [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -8858,6 +9004,74 @@ Schema name: `BetaResponseInjectEvent`
       - `agent_name: string`
 
         The canonical name of the agent that produced this item.
+
+    - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+      - `TextResult object { type, snippet, title, url }`
+
+        - `type: "text_result" (default: "text_result")`
+
+          - `"text_result"`
+
+        - `snippet: optional string`
+
+          The snippet of the webpage result.
+
+        - `title: optional string`
+
+          The title of the webpage result.
+
+        - `url: optional string`
+
+          The URL of the webpage result.
+
+          `format: uri`
+
+      - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+        - `caption: string or null`
+
+          An optional caption describing the image result.
+
+        - `image_url: string`
+
+          The canonical image URL for the result.
+
+          `format: uri`
+
+        - `source_website_url: string`
+
+          The source website that published the image.
+
+          `format: uri`
+
+        - `thumbnail_url: string or null`
+
+          An optional thumbnail URL for the image result.
+
+          `format: uri`
+
+        - `type: "image_result" (default: "image_result")`
+
+          The result type. Always `image_result`.
+
+          - `"image_result"`
+
+        - `image_height: optional integer`
+
+          Indexed original image height in pixels, when available. May differ from the current asset.
+
+        - `image_width: optional integer`
+
+          Indexed original image width in pixels, when available. May differ from the current asset.
+
+        - `thumbnail_height: optional integer`
+
+          Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+        - `thumbnail_width: optional integer`
+
+          Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
   - `FunctionCall object { arguments, call_id, name, 7 more }`
 
@@ -9654,7 +9868,7 @@ Schema name: `BetaResponseInjectEvent`
 
           - `"computer_use_preview"`
 
-      - `WebSearch object { type, external_web_access, filters, 2 more }`
+      - `WebSearch object { type, external_web_access, filters, 4 more }`
 
         Search the Internet for sources related to the prompt. Learn more about the
         [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -9681,6 +9895,30 @@ Schema name: `BetaResponseInjectEvent`
             Subdomains of the provided domains are allowed as well.
 
             Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+        - `image_settings: optional object { caption, max_results }`
+
+          Image settings applied to web search.
+
+          - `caption: optional boolean or null`
+
+            Whether to include captions for image results.
+
+          - `max_results: optional integer or null`
+
+            The maximum number of image results to return.
+
+            `minimum: 1`
+
+        - `search_content_types: optional array of "text" or "image"`
+
+          The content types to include in web search results.
+
+          `minItems: 1`
+
+          - `"text"`
+
+          - `"image"`
 
         - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -10655,6 +10893,8 @@ Schema name: `BetaResponseInjectEvent`
 
         - `search_content_types: optional array of "text" or "image"`
 
+          Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
+
           - `"text"`
 
           - `"image"`
@@ -10962,7 +11202,7 @@ Schema name: `BetaResponseInjectEvent`
 
           - `"computer_use_preview"`
 
-      - `WebSearch object { type, external_web_access, filters, 2 more }`
+      - `WebSearch object { type, external_web_access, filters, 4 more }`
 
         Search the Internet for sources related to the prompt. Learn more about the
         [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -10989,6 +11229,30 @@ Schema name: `BetaResponseInjectEvent`
             Subdomains of the provided domains are allowed as well.
 
             Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+        - `image_settings: optional object { caption, max_results }`
+
+          Image settings applied to web search.
+
+          - `caption: optional boolean or null`
+
+            Whether to include captions for image results.
+
+          - `max_results: optional integer or null`
+
+            The maximum number of image results to return.
+
+            `minimum: 1`
+
+        - `search_content_types: optional array of "text" or "image"`
+
+          The content types to include in web search results.
+
+          `minItems: 1`
+
+          - `"text"`
+
+          - `"image"`
 
         - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -11790,6 +12054,8 @@ Schema name: `BetaResponseInjectEvent`
           - `"web_search_preview_2025_03_11"`
 
         - `search_content_types: optional array of "text" or "image"`
+
+          Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
           - `"text"`
 
@@ -14949,7 +15215,7 @@ Schema name: `BetaResponseInjectFailedEvent`
 
       - `"incomplete"`
 
-  - `WebSearchCall object { id, status, type, 2 more }`
+  - `WebSearchCall object { id, status, type, 3 more }`
 
     The results of a web search tool call. See the
     [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -15060,6 +15326,74 @@ Schema name: `BetaResponseInjectFailedEvent`
       - `agent_name: string`
 
         The canonical name of the agent that produced this item.
+
+    - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+      - `TextResult object { type, snippet, title, url }`
+
+        - `type: "text_result" (default: "text_result")`
+
+          - `"text_result"`
+
+        - `snippet: optional string`
+
+          The snippet of the webpage result.
+
+        - `title: optional string`
+
+          The title of the webpage result.
+
+        - `url: optional string`
+
+          The URL of the webpage result.
+
+          `format: uri`
+
+      - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+        - `caption: string or null`
+
+          An optional caption describing the image result.
+
+        - `image_url: string`
+
+          The canonical image URL for the result.
+
+          `format: uri`
+
+        - `source_website_url: string`
+
+          The source website that published the image.
+
+          `format: uri`
+
+        - `thumbnail_url: string or null`
+
+          An optional thumbnail URL for the image result.
+
+          `format: uri`
+
+        - `type: "image_result" (default: "image_result")`
+
+          The result type. Always `image_result`.
+
+          - `"image_result"`
+
+        - `image_height: optional integer`
+
+          Indexed original image height in pixels, when available. May differ from the current asset.
+
+        - `image_width: optional integer`
+
+          Indexed original image width in pixels, when available. May differ from the current asset.
+
+        - `thumbnail_height: optional integer`
+
+          Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+        - `thumbnail_width: optional integer`
+
+          Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
   - `FunctionCall object { arguments, call_id, name, 7 more }`
 
@@ -15856,7 +16190,7 @@ Schema name: `BetaResponseInjectFailedEvent`
 
           - `"computer_use_preview"`
 
-      - `WebSearch object { type, external_web_access, filters, 2 more }`
+      - `WebSearch object { type, external_web_access, filters, 4 more }`
 
         Search the Internet for sources related to the prompt. Learn more about the
         [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -15883,6 +16217,30 @@ Schema name: `BetaResponseInjectFailedEvent`
             Subdomains of the provided domains are allowed as well.
 
             Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+        - `image_settings: optional object { caption, max_results }`
+
+          Image settings applied to web search.
+
+          - `caption: optional boolean or null`
+
+            Whether to include captions for image results.
+
+          - `max_results: optional integer or null`
+
+            The maximum number of image results to return.
+
+            `minimum: 1`
+
+        - `search_content_types: optional array of "text" or "image"`
+
+          The content types to include in web search results.
+
+          `minItems: 1`
+
+          - `"text"`
+
+          - `"image"`
 
         - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -16857,6 +17215,8 @@ Schema name: `BetaResponseInjectFailedEvent`
 
         - `search_content_types: optional array of "text" or "image"`
 
+          Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
+
           - `"text"`
 
           - `"image"`
@@ -17164,7 +17524,7 @@ Schema name: `BetaResponseInjectFailedEvent`
 
           - `"computer_use_preview"`
 
-      - `WebSearch object { type, external_web_access, filters, 2 more }`
+      - `WebSearch object { type, external_web_access, filters, 4 more }`
 
         Search the Internet for sources related to the prompt. Learn more about the
         [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -17191,6 +17551,30 @@ Schema name: `BetaResponseInjectFailedEvent`
             Subdomains of the provided domains are allowed as well.
 
             Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+        - `image_settings: optional object { caption, max_results }`
+
+          Image settings applied to web search.
+
+          - `caption: optional boolean or null`
+
+            Whether to include captions for image results.
+
+          - `max_results: optional integer or null`
+
+            The maximum number of image results to return.
+
+            `minimum: 1`
+
+        - `search_content_types: optional array of "text" or "image"`
+
+          The content types to include in web search results.
+
+          `minItems: 1`
+
+          - `"text"`
+
+          - `"image"`
 
         - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -17992,6 +18376,8 @@ Schema name: `BetaResponseInjectFailedEvent`
           - `"web_search_preview_2025_03_11"`
 
         - `search_content_types: optional array of "text" or "image"`
+
+          Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
           - `"text"`
 
@@ -20473,7 +20859,7 @@ Schema name: `BetaResponseCreatedEvent`
 
           - `"incomplete"`
 
-      - `WebSearchCall object { id, status, type, 2 more }`
+      - `WebSearchCall object { id, status, type, 3 more }`
 
         The results of a web search tool call. See the
         [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -20584,6 +20970,74 @@ Schema name: `BetaResponseCreatedEvent`
           - `agent_name: string`
 
             The canonical name of the agent that produced this item.
+
+        - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+          - `TextResult object { type, snippet, title, url }`
+
+            - `type: "text_result" (default: "text_result")`
+
+              - `"text_result"`
+
+            - `snippet: optional string`
+
+              The snippet of the webpage result.
+
+            - `title: optional string`
+
+              The title of the webpage result.
+
+            - `url: optional string`
+
+              The URL of the webpage result.
+
+              `format: uri`
+
+          - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+            - `caption: string or null`
+
+              An optional caption describing the image result.
+
+            - `image_url: string`
+
+              The canonical image URL for the result.
+
+              `format: uri`
+
+            - `source_website_url: string`
+
+              The source website that published the image.
+
+              `format: uri`
+
+            - `thumbnail_url: string or null`
+
+              An optional thumbnail URL for the image result.
+
+              `format: uri`
+
+            - `type: "image_result" (default: "image_result")`
+
+              The result type. Always `image_result`.
+
+              - `"image_result"`
+
+            - `image_height: optional integer`
+
+              Indexed original image height in pixels, when available. May differ from the current asset.
+
+            - `image_width: optional integer`
+
+              Indexed original image width in pixels, when available. May differ from the current asset.
+
+            - `thumbnail_height: optional integer`
+
+              Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+            - `thumbnail_width: optional integer`
+
+              Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
       - `FunctionCall object { arguments, call_id, name, 7 more }`
 
@@ -21380,7 +21834,7 @@ Schema name: `BetaResponseCreatedEvent`
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -21407,6 +21861,30 @@ Schema name: `BetaResponseCreatedEvent`
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -22381,6 +22859,8 @@ Schema name: `BetaResponseCreatedEvent`
 
             - `search_content_types: optional array of "text" or "image"`
 
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
+
               - `"text"`
 
               - `"image"`
@@ -22688,7 +23168,7 @@ Schema name: `BetaResponseCreatedEvent`
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -22715,6 +23195,30 @@ Schema name: `BetaResponseCreatedEvent`
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -23516,6 +24020,8 @@ Schema name: `BetaResponseCreatedEvent`
               - `"web_search_preview_2025_03_11"`
 
             - `search_content_types: optional array of "text" or "image"`
+
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
               - `"text"`
 
@@ -25680,7 +26186,7 @@ Schema name: `BetaResponseCreatedEvent`
 
           The canonical name of the agent that produced this item.
 
-    - `WebSearchCall object { id, status, type, 2 more }`
+    - `WebSearchCall object { id, status, type, 3 more }`
 
       The results of a web search tool call. See the
       [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -25791,6 +26297,74 @@ Schema name: `BetaResponseCreatedEvent`
         - `agent_name: string`
 
           The canonical name of the agent that produced this item.
+
+      - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+        - `TextResult object { type, snippet, title, url }`
+
+          - `type: "text_result" (default: "text_result")`
+
+            - `"text_result"`
+
+          - `snippet: optional string`
+
+            The snippet of the webpage result.
+
+          - `title: optional string`
+
+            The title of the webpage result.
+
+          - `url: optional string`
+
+            The URL of the webpage result.
+
+            `format: uri`
+
+        - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+          - `caption: string or null`
+
+            An optional caption describing the image result.
+
+          - `image_url: string`
+
+            The canonical image URL for the result.
+
+            `format: uri`
+
+          - `source_website_url: string`
+
+            The source website that published the image.
+
+            `format: uri`
+
+          - `thumbnail_url: string or null`
+
+            An optional thumbnail URL for the image result.
+
+            `format: uri`
+
+          - `type: "image_result" (default: "image_result")`
+
+            The result type. Always `image_result`.
+
+            - `"image_result"`
+
+          - `image_height: optional integer`
+
+            Indexed original image height in pixels, when available. May differ from the current asset.
+
+          - `image_width: optional integer`
+
+            Indexed original image width in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_height: optional integer`
+
+            Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_width: optional integer`
+
+            Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
     - `ComputerCall object { id, call_id, pending_safety_checks, 5 more }`
 
@@ -26336,7 +26910,7 @@ Schema name: `BetaResponseCreatedEvent`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -26363,6 +26937,30 @@ Schema name: `BetaResponseCreatedEvent`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -27164,6 +27762,8 @@ Schema name: `BetaResponseCreatedEvent`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -27466,7 +28066,7 @@ Schema name: `BetaResponseCreatedEvent`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -27493,6 +28093,30 @@ Schema name: `BetaResponseCreatedEvent`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -28294,6 +28918,8 @@ Schema name: `BetaResponseCreatedEvent`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -29743,7 +30369,7 @@ Schema name: `BetaResponseCreatedEvent`
 
         - `"computer_use_preview"`
 
-    - `WebSearch object { type, external_web_access, filters, 2 more }`
+    - `WebSearch object { type, external_web_access, filters, 4 more }`
 
       Search the Internet for sources related to the prompt. Learn more about the
       [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -29770,6 +30396,30 @@ Schema name: `BetaResponseCreatedEvent`
           Subdomains of the provided domains are allowed as well.
 
           Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+      - `image_settings: optional object { caption, max_results }`
+
+        Image settings applied to web search.
+
+        - `caption: optional boolean or null`
+
+          Whether to include captions for image results.
+
+        - `max_results: optional integer or null`
+
+          The maximum number of image results to return.
+
+          `minimum: 1`
+
+      - `search_content_types: optional array of "text" or "image"`
+
+        The content types to include in web search results.
+
+        `minItems: 1`
+
+        - `"text"`
+
+        - `"image"`
 
       - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -30571,6 +31221,8 @@ Schema name: `BetaResponseCreatedEvent`
         - `"web_search_preview_2025_03_11"`
 
       - `search_content_types: optional array of "text" or "image"`
+
+        Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
         - `"text"`
 
@@ -32454,7 +33106,7 @@ Schema name: `BetaResponseInProgressEvent`
 
           - `"incomplete"`
 
-      - `WebSearchCall object { id, status, type, 2 more }`
+      - `WebSearchCall object { id, status, type, 3 more }`
 
         The results of a web search tool call. See the
         [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -32565,6 +33217,74 @@ Schema name: `BetaResponseInProgressEvent`
           - `agent_name: string`
 
             The canonical name of the agent that produced this item.
+
+        - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+          - `TextResult object { type, snippet, title, url }`
+
+            - `type: "text_result" (default: "text_result")`
+
+              - `"text_result"`
+
+            - `snippet: optional string`
+
+              The snippet of the webpage result.
+
+            - `title: optional string`
+
+              The title of the webpage result.
+
+            - `url: optional string`
+
+              The URL of the webpage result.
+
+              `format: uri`
+
+          - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+            - `caption: string or null`
+
+              An optional caption describing the image result.
+
+            - `image_url: string`
+
+              The canonical image URL for the result.
+
+              `format: uri`
+
+            - `source_website_url: string`
+
+              The source website that published the image.
+
+              `format: uri`
+
+            - `thumbnail_url: string or null`
+
+              An optional thumbnail URL for the image result.
+
+              `format: uri`
+
+            - `type: "image_result" (default: "image_result")`
+
+              The result type. Always `image_result`.
+
+              - `"image_result"`
+
+            - `image_height: optional integer`
+
+              Indexed original image height in pixels, when available. May differ from the current asset.
+
+            - `image_width: optional integer`
+
+              Indexed original image width in pixels, when available. May differ from the current asset.
+
+            - `thumbnail_height: optional integer`
+
+              Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+            - `thumbnail_width: optional integer`
+
+              Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
       - `FunctionCall object { arguments, call_id, name, 7 more }`
 
@@ -33361,7 +34081,7 @@ Schema name: `BetaResponseInProgressEvent`
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -33388,6 +34108,30 @@ Schema name: `BetaResponseInProgressEvent`
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -34362,6 +35106,8 @@ Schema name: `BetaResponseInProgressEvent`
 
             - `search_content_types: optional array of "text" or "image"`
 
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
+
               - `"text"`
 
               - `"image"`
@@ -34669,7 +35415,7 @@ Schema name: `BetaResponseInProgressEvent`
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -34696,6 +35442,30 @@ Schema name: `BetaResponseInProgressEvent`
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -35497,6 +36267,8 @@ Schema name: `BetaResponseInProgressEvent`
               - `"web_search_preview_2025_03_11"`
 
             - `search_content_types: optional array of "text" or "image"`
+
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
               - `"text"`
 
@@ -37661,7 +38433,7 @@ Schema name: `BetaResponseInProgressEvent`
 
           The canonical name of the agent that produced this item.
 
-    - `WebSearchCall object { id, status, type, 2 more }`
+    - `WebSearchCall object { id, status, type, 3 more }`
 
       The results of a web search tool call. See the
       [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -37772,6 +38544,74 @@ Schema name: `BetaResponseInProgressEvent`
         - `agent_name: string`
 
           The canonical name of the agent that produced this item.
+
+      - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+        - `TextResult object { type, snippet, title, url }`
+
+          - `type: "text_result" (default: "text_result")`
+
+            - `"text_result"`
+
+          - `snippet: optional string`
+
+            The snippet of the webpage result.
+
+          - `title: optional string`
+
+            The title of the webpage result.
+
+          - `url: optional string`
+
+            The URL of the webpage result.
+
+            `format: uri`
+
+        - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+          - `caption: string or null`
+
+            An optional caption describing the image result.
+
+          - `image_url: string`
+
+            The canonical image URL for the result.
+
+            `format: uri`
+
+          - `source_website_url: string`
+
+            The source website that published the image.
+
+            `format: uri`
+
+          - `thumbnail_url: string or null`
+
+            An optional thumbnail URL for the image result.
+
+            `format: uri`
+
+          - `type: "image_result" (default: "image_result")`
+
+            The result type. Always `image_result`.
+
+            - `"image_result"`
+
+          - `image_height: optional integer`
+
+            Indexed original image height in pixels, when available. May differ from the current asset.
+
+          - `image_width: optional integer`
+
+            Indexed original image width in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_height: optional integer`
+
+            Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_width: optional integer`
+
+            Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
     - `ComputerCall object { id, call_id, pending_safety_checks, 5 more }`
 
@@ -38317,7 +39157,7 @@ Schema name: `BetaResponseInProgressEvent`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -38344,6 +39184,30 @@ Schema name: `BetaResponseInProgressEvent`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -39145,6 +40009,8 @@ Schema name: `BetaResponseInProgressEvent`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -39447,7 +40313,7 @@ Schema name: `BetaResponseInProgressEvent`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -39474,6 +40340,30 @@ Schema name: `BetaResponseInProgressEvent`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -40275,6 +41165,8 @@ Schema name: `BetaResponseInProgressEvent`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -41724,7 +42616,7 @@ Schema name: `BetaResponseInProgressEvent`
 
         - `"computer_use_preview"`
 
-    - `WebSearch object { type, external_web_access, filters, 2 more }`
+    - `WebSearch object { type, external_web_access, filters, 4 more }`
 
       Search the Internet for sources related to the prompt. Learn more about the
       [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -41751,6 +42643,30 @@ Schema name: `BetaResponseInProgressEvent`
           Subdomains of the provided domains are allowed as well.
 
           Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+      - `image_settings: optional object { caption, max_results }`
+
+        Image settings applied to web search.
+
+        - `caption: optional boolean or null`
+
+          Whether to include captions for image results.
+
+        - `max_results: optional integer or null`
+
+          The maximum number of image results to return.
+
+          `minimum: 1`
+
+      - `search_content_types: optional array of "text" or "image"`
+
+        The content types to include in web search results.
+
+        `minItems: 1`
+
+        - `"text"`
+
+        - `"image"`
 
       - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -42552,6 +43468,8 @@ Schema name: `BetaResponseInProgressEvent`
         - `"web_search_preview_2025_03_11"`
 
       - `search_content_types: optional array of "text" or "image"`
+
+        Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
         - `"text"`
 
@@ -44435,7 +45353,7 @@ Schema name: `BetaResponseCompletedEvent`
 
           - `"incomplete"`
 
-      - `WebSearchCall object { id, status, type, 2 more }`
+      - `WebSearchCall object { id, status, type, 3 more }`
 
         The results of a web search tool call. See the
         [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -44546,6 +45464,74 @@ Schema name: `BetaResponseCompletedEvent`
           - `agent_name: string`
 
             The canonical name of the agent that produced this item.
+
+        - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+          - `TextResult object { type, snippet, title, url }`
+
+            - `type: "text_result" (default: "text_result")`
+
+              - `"text_result"`
+
+            - `snippet: optional string`
+
+              The snippet of the webpage result.
+
+            - `title: optional string`
+
+              The title of the webpage result.
+
+            - `url: optional string`
+
+              The URL of the webpage result.
+
+              `format: uri`
+
+          - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+            - `caption: string or null`
+
+              An optional caption describing the image result.
+
+            - `image_url: string`
+
+              The canonical image URL for the result.
+
+              `format: uri`
+
+            - `source_website_url: string`
+
+              The source website that published the image.
+
+              `format: uri`
+
+            - `thumbnail_url: string or null`
+
+              An optional thumbnail URL for the image result.
+
+              `format: uri`
+
+            - `type: "image_result" (default: "image_result")`
+
+              The result type. Always `image_result`.
+
+              - `"image_result"`
+
+            - `image_height: optional integer`
+
+              Indexed original image height in pixels, when available. May differ from the current asset.
+
+            - `image_width: optional integer`
+
+              Indexed original image width in pixels, when available. May differ from the current asset.
+
+            - `thumbnail_height: optional integer`
+
+              Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+            - `thumbnail_width: optional integer`
+
+              Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
       - `FunctionCall object { arguments, call_id, name, 7 more }`
 
@@ -45342,7 +46328,7 @@ Schema name: `BetaResponseCompletedEvent`
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -45369,6 +46355,30 @@ Schema name: `BetaResponseCompletedEvent`
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -46343,6 +47353,8 @@ Schema name: `BetaResponseCompletedEvent`
 
             - `search_content_types: optional array of "text" or "image"`
 
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
+
               - `"text"`
 
               - `"image"`
@@ -46650,7 +47662,7 @@ Schema name: `BetaResponseCompletedEvent`
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -46677,6 +47689,30 @@ Schema name: `BetaResponseCompletedEvent`
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -47478,6 +48514,8 @@ Schema name: `BetaResponseCompletedEvent`
               - `"web_search_preview_2025_03_11"`
 
             - `search_content_types: optional array of "text" or "image"`
+
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
               - `"text"`
 
@@ -49642,7 +50680,7 @@ Schema name: `BetaResponseCompletedEvent`
 
           The canonical name of the agent that produced this item.
 
-    - `WebSearchCall object { id, status, type, 2 more }`
+    - `WebSearchCall object { id, status, type, 3 more }`
 
       The results of a web search tool call. See the
       [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -49753,6 +50791,74 @@ Schema name: `BetaResponseCompletedEvent`
         - `agent_name: string`
 
           The canonical name of the agent that produced this item.
+
+      - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+        - `TextResult object { type, snippet, title, url }`
+
+          - `type: "text_result" (default: "text_result")`
+
+            - `"text_result"`
+
+          - `snippet: optional string`
+
+            The snippet of the webpage result.
+
+          - `title: optional string`
+
+            The title of the webpage result.
+
+          - `url: optional string`
+
+            The URL of the webpage result.
+
+            `format: uri`
+
+        - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+          - `caption: string or null`
+
+            An optional caption describing the image result.
+
+          - `image_url: string`
+
+            The canonical image URL for the result.
+
+            `format: uri`
+
+          - `source_website_url: string`
+
+            The source website that published the image.
+
+            `format: uri`
+
+          - `thumbnail_url: string or null`
+
+            An optional thumbnail URL for the image result.
+
+            `format: uri`
+
+          - `type: "image_result" (default: "image_result")`
+
+            The result type. Always `image_result`.
+
+            - `"image_result"`
+
+          - `image_height: optional integer`
+
+            Indexed original image height in pixels, when available. May differ from the current asset.
+
+          - `image_width: optional integer`
+
+            Indexed original image width in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_height: optional integer`
+
+            Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_width: optional integer`
+
+            Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
     - `ComputerCall object { id, call_id, pending_safety_checks, 5 more }`
 
@@ -50298,7 +51404,7 @@ Schema name: `BetaResponseCompletedEvent`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -50325,6 +51431,30 @@ Schema name: `BetaResponseCompletedEvent`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -51126,6 +52256,8 @@ Schema name: `BetaResponseCompletedEvent`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -51428,7 +52560,7 @@ Schema name: `BetaResponseCompletedEvent`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -51455,6 +52587,30 @@ Schema name: `BetaResponseCompletedEvent`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -52256,6 +53412,8 @@ Schema name: `BetaResponseCompletedEvent`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -53705,7 +54863,7 @@ Schema name: `BetaResponseCompletedEvent`
 
         - `"computer_use_preview"`
 
-    - `WebSearch object { type, external_web_access, filters, 2 more }`
+    - `WebSearch object { type, external_web_access, filters, 4 more }`
 
       Search the Internet for sources related to the prompt. Learn more about the
       [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -53732,6 +54890,30 @@ Schema name: `BetaResponseCompletedEvent`
           Subdomains of the provided domains are allowed as well.
 
           Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+      - `image_settings: optional object { caption, max_results }`
+
+        Image settings applied to web search.
+
+        - `caption: optional boolean or null`
+
+          Whether to include captions for image results.
+
+        - `max_results: optional integer or null`
+
+          The maximum number of image results to return.
+
+          `minimum: 1`
+
+      - `search_content_types: optional array of "text" or "image"`
+
+        The content types to include in web search results.
+
+        `minItems: 1`
+
+        - `"text"`
+
+        - `"image"`
 
       - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -54533,6 +55715,8 @@ Schema name: `BetaResponseCompletedEvent`
         - `"web_search_preview_2025_03_11"`
 
       - `search_content_types: optional array of "text" or "image"`
+
+        Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
         - `"text"`
 
@@ -56440,7 +57624,7 @@ Schema name: `BetaResponseFailedEvent`
 
           - `"incomplete"`
 
-      - `WebSearchCall object { id, status, type, 2 more }`
+      - `WebSearchCall object { id, status, type, 3 more }`
 
         The results of a web search tool call. See the
         [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -56551,6 +57735,74 @@ Schema name: `BetaResponseFailedEvent`
           - `agent_name: string`
 
             The canonical name of the agent that produced this item.
+
+        - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+          - `TextResult object { type, snippet, title, url }`
+
+            - `type: "text_result" (default: "text_result")`
+
+              - `"text_result"`
+
+            - `snippet: optional string`
+
+              The snippet of the webpage result.
+
+            - `title: optional string`
+
+              The title of the webpage result.
+
+            - `url: optional string`
+
+              The URL of the webpage result.
+
+              `format: uri`
+
+          - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+            - `caption: string or null`
+
+              An optional caption describing the image result.
+
+            - `image_url: string`
+
+              The canonical image URL for the result.
+
+              `format: uri`
+
+            - `source_website_url: string`
+
+              The source website that published the image.
+
+              `format: uri`
+
+            - `thumbnail_url: string or null`
+
+              An optional thumbnail URL for the image result.
+
+              `format: uri`
+
+            - `type: "image_result" (default: "image_result")`
+
+              The result type. Always `image_result`.
+
+              - `"image_result"`
+
+            - `image_height: optional integer`
+
+              Indexed original image height in pixels, when available. May differ from the current asset.
+
+            - `image_width: optional integer`
+
+              Indexed original image width in pixels, when available. May differ from the current asset.
+
+            - `thumbnail_height: optional integer`
+
+              Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+            - `thumbnail_width: optional integer`
+
+              Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
       - `FunctionCall object { arguments, call_id, name, 7 more }`
 
@@ -57347,7 +58599,7 @@ Schema name: `BetaResponseFailedEvent`
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -57374,6 +58626,30 @@ Schema name: `BetaResponseFailedEvent`
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -58348,6 +59624,8 @@ Schema name: `BetaResponseFailedEvent`
 
             - `search_content_types: optional array of "text" or "image"`
 
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
+
               - `"text"`
 
               - `"image"`
@@ -58655,7 +59933,7 @@ Schema name: `BetaResponseFailedEvent`
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -58682,6 +59960,30 @@ Schema name: `BetaResponseFailedEvent`
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -59483,6 +60785,8 @@ Schema name: `BetaResponseFailedEvent`
               - `"web_search_preview_2025_03_11"`
 
             - `search_content_types: optional array of "text" or "image"`
+
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
               - `"text"`
 
@@ -61647,7 +62951,7 @@ Schema name: `BetaResponseFailedEvent`
 
           The canonical name of the agent that produced this item.
 
-    - `WebSearchCall object { id, status, type, 2 more }`
+    - `WebSearchCall object { id, status, type, 3 more }`
 
       The results of a web search tool call. See the
       [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -61758,6 +63062,74 @@ Schema name: `BetaResponseFailedEvent`
         - `agent_name: string`
 
           The canonical name of the agent that produced this item.
+
+      - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+        - `TextResult object { type, snippet, title, url }`
+
+          - `type: "text_result" (default: "text_result")`
+
+            - `"text_result"`
+
+          - `snippet: optional string`
+
+            The snippet of the webpage result.
+
+          - `title: optional string`
+
+            The title of the webpage result.
+
+          - `url: optional string`
+
+            The URL of the webpage result.
+
+            `format: uri`
+
+        - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+          - `caption: string or null`
+
+            An optional caption describing the image result.
+
+          - `image_url: string`
+
+            The canonical image URL for the result.
+
+            `format: uri`
+
+          - `source_website_url: string`
+
+            The source website that published the image.
+
+            `format: uri`
+
+          - `thumbnail_url: string or null`
+
+            An optional thumbnail URL for the image result.
+
+            `format: uri`
+
+          - `type: "image_result" (default: "image_result")`
+
+            The result type. Always `image_result`.
+
+            - `"image_result"`
+
+          - `image_height: optional integer`
+
+            Indexed original image height in pixels, when available. May differ from the current asset.
+
+          - `image_width: optional integer`
+
+            Indexed original image width in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_height: optional integer`
+
+            Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_width: optional integer`
+
+            Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
     - `ComputerCall object { id, call_id, pending_safety_checks, 5 more }`
 
@@ -62303,7 +63675,7 @@ Schema name: `BetaResponseFailedEvent`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -62330,6 +63702,30 @@ Schema name: `BetaResponseFailedEvent`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -63131,6 +64527,8 @@ Schema name: `BetaResponseFailedEvent`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -63433,7 +64831,7 @@ Schema name: `BetaResponseFailedEvent`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -63460,6 +64858,30 @@ Schema name: `BetaResponseFailedEvent`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -64261,6 +65683,8 @@ Schema name: `BetaResponseFailedEvent`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -65710,7 +67134,7 @@ Schema name: `BetaResponseFailedEvent`
 
         - `"computer_use_preview"`
 
-    - `WebSearch object { type, external_web_access, filters, 2 more }`
+    - `WebSearch object { type, external_web_access, filters, 4 more }`
 
       Search the Internet for sources related to the prompt. Learn more about the
       [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -65737,6 +67161,30 @@ Schema name: `BetaResponseFailedEvent`
           Subdomains of the provided domains are allowed as well.
 
           Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+      - `image_settings: optional object { caption, max_results }`
+
+        Image settings applied to web search.
+
+        - `caption: optional boolean or null`
+
+          Whether to include captions for image results.
+
+        - `max_results: optional integer or null`
+
+          The maximum number of image results to return.
+
+          `minimum: 1`
+
+      - `search_content_types: optional array of "text" or "image"`
+
+        The content types to include in web search results.
+
+        `minItems: 1`
+
+        - `"text"`
+
+        - `"image"`
 
       - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -66538,6 +67986,8 @@ Schema name: `BetaResponseFailedEvent`
         - `"web_search_preview_2025_03_11"`
 
       - `search_content_types: optional array of "text" or "image"`
+
+        Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
         - `"text"`
 
@@ -68425,7 +69875,7 @@ Schema name: `BetaResponseIncompleteEvent`
 
           - `"incomplete"`
 
-      - `WebSearchCall object { id, status, type, 2 more }`
+      - `WebSearchCall object { id, status, type, 3 more }`
 
         The results of a web search tool call. See the
         [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -68536,6 +69986,74 @@ Schema name: `BetaResponseIncompleteEvent`
           - `agent_name: string`
 
             The canonical name of the agent that produced this item.
+
+        - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+          - `TextResult object { type, snippet, title, url }`
+
+            - `type: "text_result" (default: "text_result")`
+
+              - `"text_result"`
+
+            - `snippet: optional string`
+
+              The snippet of the webpage result.
+
+            - `title: optional string`
+
+              The title of the webpage result.
+
+            - `url: optional string`
+
+              The URL of the webpage result.
+
+              `format: uri`
+
+          - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+            - `caption: string or null`
+
+              An optional caption describing the image result.
+
+            - `image_url: string`
+
+              The canonical image URL for the result.
+
+              `format: uri`
+
+            - `source_website_url: string`
+
+              The source website that published the image.
+
+              `format: uri`
+
+            - `thumbnail_url: string or null`
+
+              An optional thumbnail URL for the image result.
+
+              `format: uri`
+
+            - `type: "image_result" (default: "image_result")`
+
+              The result type. Always `image_result`.
+
+              - `"image_result"`
+
+            - `image_height: optional integer`
+
+              Indexed original image height in pixels, when available. May differ from the current asset.
+
+            - `image_width: optional integer`
+
+              Indexed original image width in pixels, when available. May differ from the current asset.
+
+            - `thumbnail_height: optional integer`
+
+              Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+            - `thumbnail_width: optional integer`
+
+              Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
       - `FunctionCall object { arguments, call_id, name, 7 more }`
 
@@ -69332,7 +70850,7 @@ Schema name: `BetaResponseIncompleteEvent`
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -69359,6 +70877,30 @@ Schema name: `BetaResponseIncompleteEvent`
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -70333,6 +71875,8 @@ Schema name: `BetaResponseIncompleteEvent`
 
             - `search_content_types: optional array of "text" or "image"`
 
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
+
               - `"text"`
 
               - `"image"`
@@ -70640,7 +72184,7 @@ Schema name: `BetaResponseIncompleteEvent`
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -70667,6 +72211,30 @@ Schema name: `BetaResponseIncompleteEvent`
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -71468,6 +73036,8 @@ Schema name: `BetaResponseIncompleteEvent`
               - `"web_search_preview_2025_03_11"`
 
             - `search_content_types: optional array of "text" or "image"`
+
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
               - `"text"`
 
@@ -73632,7 +75202,7 @@ Schema name: `BetaResponseIncompleteEvent`
 
           The canonical name of the agent that produced this item.
 
-    - `WebSearchCall object { id, status, type, 2 more }`
+    - `WebSearchCall object { id, status, type, 3 more }`
 
       The results of a web search tool call. See the
       [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -73743,6 +75313,74 @@ Schema name: `BetaResponseIncompleteEvent`
         - `agent_name: string`
 
           The canonical name of the agent that produced this item.
+
+      - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+        - `TextResult object { type, snippet, title, url }`
+
+          - `type: "text_result" (default: "text_result")`
+
+            - `"text_result"`
+
+          - `snippet: optional string`
+
+            The snippet of the webpage result.
+
+          - `title: optional string`
+
+            The title of the webpage result.
+
+          - `url: optional string`
+
+            The URL of the webpage result.
+
+            `format: uri`
+
+        - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+          - `caption: string or null`
+
+            An optional caption describing the image result.
+
+          - `image_url: string`
+
+            The canonical image URL for the result.
+
+            `format: uri`
+
+          - `source_website_url: string`
+
+            The source website that published the image.
+
+            `format: uri`
+
+          - `thumbnail_url: string or null`
+
+            An optional thumbnail URL for the image result.
+
+            `format: uri`
+
+          - `type: "image_result" (default: "image_result")`
+
+            The result type. Always `image_result`.
+
+            - `"image_result"`
+
+          - `image_height: optional integer`
+
+            Indexed original image height in pixels, when available. May differ from the current asset.
+
+          - `image_width: optional integer`
+
+            Indexed original image width in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_height: optional integer`
+
+            Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_width: optional integer`
+
+            Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
     - `ComputerCall object { id, call_id, pending_safety_checks, 5 more }`
 
@@ -74288,7 +75926,7 @@ Schema name: `BetaResponseIncompleteEvent`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -74315,6 +75953,30 @@ Schema name: `BetaResponseIncompleteEvent`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -75116,6 +76778,8 @@ Schema name: `BetaResponseIncompleteEvent`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -75418,7 +77082,7 @@ Schema name: `BetaResponseIncompleteEvent`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -75445,6 +77109,30 @@ Schema name: `BetaResponseIncompleteEvent`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -76246,6 +77934,8 @@ Schema name: `BetaResponseIncompleteEvent`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -77695,7 +79385,7 @@ Schema name: `BetaResponseIncompleteEvent`
 
         - `"computer_use_preview"`
 
-    - `WebSearch object { type, external_web_access, filters, 2 more }`
+    - `WebSearch object { type, external_web_access, filters, 4 more }`
 
       Search the Internet for sources related to the prompt. Learn more about the
       [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -77722,6 +79412,30 @@ Schema name: `BetaResponseIncompleteEvent`
           Subdomains of the provided domains are allowed as well.
 
           Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+      - `image_settings: optional object { caption, max_results }`
+
+        Image settings applied to web search.
+
+        - `caption: optional boolean or null`
+
+          Whether to include captions for image results.
+
+        - `max_results: optional integer or null`
+
+          The maximum number of image results to return.
+
+          `minimum: 1`
+
+      - `search_content_types: optional array of "text" or "image"`
+
+        The content types to include in web search results.
+
+        `minItems: 1`
+
+        - `"text"`
+
+        - `"image"`
 
       - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -78523,6 +80237,8 @@ Schema name: `BetaResponseIncompleteEvent`
         - `"web_search_preview_2025_03_11"`
 
       - `search_content_types: optional array of "text" or "image"`
+
+        Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
         - `"text"`
 
@@ -80195,7 +81911,7 @@ Schema name: `BetaResponseOutputItemAddedEvent`
 
         The canonical name of the agent that produced this item.
 
-  - `WebSearchCall object { id, status, type, 2 more }`
+  - `WebSearchCall object { id, status, type, 3 more }`
 
     The results of a web search tool call. See the
     [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -80306,6 +82022,74 @@ Schema name: `BetaResponseOutputItemAddedEvent`
       - `agent_name: string`
 
         The canonical name of the agent that produced this item.
+
+    - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+      - `TextResult object { type, snippet, title, url }`
+
+        - `type: "text_result" (default: "text_result")`
+
+          - `"text_result"`
+
+        - `snippet: optional string`
+
+          The snippet of the webpage result.
+
+        - `title: optional string`
+
+          The title of the webpage result.
+
+        - `url: optional string`
+
+          The URL of the webpage result.
+
+          `format: uri`
+
+      - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+        - `caption: string or null`
+
+          An optional caption describing the image result.
+
+        - `image_url: string`
+
+          The canonical image URL for the result.
+
+          `format: uri`
+
+        - `source_website_url: string`
+
+          The source website that published the image.
+
+          `format: uri`
+
+        - `thumbnail_url: string or null`
+
+          An optional thumbnail URL for the image result.
+
+          `format: uri`
+
+        - `type: "image_result" (default: "image_result")`
+
+          The result type. Always `image_result`.
+
+          - `"image_result"`
+
+        - `image_height: optional integer`
+
+          Indexed original image height in pixels, when available. May differ from the current asset.
+
+        - `image_width: optional integer`
+
+          Indexed original image width in pixels, when available. May differ from the current asset.
+
+        - `thumbnail_height: optional integer`
+
+          Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+        - `thumbnail_width: optional integer`
+
+          Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
   - `ComputerCall object { id, call_id, pending_safety_checks, 5 more }`
 
@@ -81095,7 +82879,7 @@ Schema name: `BetaResponseOutputItemAddedEvent`
 
           - `"computer_use_preview"`
 
-      - `WebSearch object { type, external_web_access, filters, 2 more }`
+      - `WebSearch object { type, external_web_access, filters, 4 more }`
 
         Search the Internet for sources related to the prompt. Learn more about the
         [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -81122,6 +82906,30 @@ Schema name: `BetaResponseOutputItemAddedEvent`
             Subdomains of the provided domains are allowed as well.
 
             Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+        - `image_settings: optional object { caption, max_results }`
+
+          Image settings applied to web search.
+
+          - `caption: optional boolean or null`
+
+            Whether to include captions for image results.
+
+          - `max_results: optional integer or null`
+
+            The maximum number of image results to return.
+
+            `minimum: 1`
+
+        - `search_content_types: optional array of "text" or "image"`
+
+          The content types to include in web search results.
+
+          `minItems: 1`
+
+          - `"text"`
+
+          - `"image"`
 
         - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -82094,6 +83902,8 @@ Schema name: `BetaResponseOutputItemAddedEvent`
 
         - `search_content_types: optional array of "text" or "image"`
 
+          Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
+
           - `"text"`
 
           - `"image"`
@@ -82395,7 +84205,7 @@ Schema name: `BetaResponseOutputItemAddedEvent`
 
           - `"computer_use_preview"`
 
-      - `WebSearch object { type, external_web_access, filters, 2 more }`
+      - `WebSearch object { type, external_web_access, filters, 4 more }`
 
         Search the Internet for sources related to the prompt. Learn more about the
         [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -82422,6 +84232,30 @@ Schema name: `BetaResponseOutputItemAddedEvent`
             Subdomains of the provided domains are allowed as well.
 
             Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+        - `image_settings: optional object { caption, max_results }`
+
+          Image settings applied to web search.
+
+          - `caption: optional boolean or null`
+
+            Whether to include captions for image results.
+
+          - `max_results: optional integer or null`
+
+            The maximum number of image results to return.
+
+            `minimum: 1`
+
+        - `search_content_types: optional array of "text" or "image"`
+
+          The content types to include in web search results.
+
+          `minItems: 1`
+
+          - `"text"`
+
+          - `"image"`
 
         - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -83223,6 +85057,8 @@ Schema name: `BetaResponseOutputItemAddedEvent`
           - `"web_search_preview_2025_03_11"`
 
         - `search_content_types: optional array of "text" or "image"`
+
+          Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
           - `"text"`
 
@@ -85190,7 +87026,7 @@ Schema name: `BetaResponseOutputItemDoneEvent`
 
         The canonical name of the agent that produced this item.
 
-  - `WebSearchCall object { id, status, type, 2 more }`
+  - `WebSearchCall object { id, status, type, 3 more }`
 
     The results of a web search tool call. See the
     [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -85301,6 +87137,74 @@ Schema name: `BetaResponseOutputItemDoneEvent`
       - `agent_name: string`
 
         The canonical name of the agent that produced this item.
+
+    - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+      - `TextResult object { type, snippet, title, url }`
+
+        - `type: "text_result" (default: "text_result")`
+
+          - `"text_result"`
+
+        - `snippet: optional string`
+
+          The snippet of the webpage result.
+
+        - `title: optional string`
+
+          The title of the webpage result.
+
+        - `url: optional string`
+
+          The URL of the webpage result.
+
+          `format: uri`
+
+      - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+        - `caption: string or null`
+
+          An optional caption describing the image result.
+
+        - `image_url: string`
+
+          The canonical image URL for the result.
+
+          `format: uri`
+
+        - `source_website_url: string`
+
+          The source website that published the image.
+
+          `format: uri`
+
+        - `thumbnail_url: string or null`
+
+          An optional thumbnail URL for the image result.
+
+          `format: uri`
+
+        - `type: "image_result" (default: "image_result")`
+
+          The result type. Always `image_result`.
+
+          - `"image_result"`
+
+        - `image_height: optional integer`
+
+          Indexed original image height in pixels, when available. May differ from the current asset.
+
+        - `image_width: optional integer`
+
+          Indexed original image width in pixels, when available. May differ from the current asset.
+
+        - `thumbnail_height: optional integer`
+
+          Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+        - `thumbnail_width: optional integer`
+
+          Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
   - `ComputerCall object { id, call_id, pending_safety_checks, 5 more }`
 
@@ -86090,7 +87994,7 @@ Schema name: `BetaResponseOutputItemDoneEvent`
 
           - `"computer_use_preview"`
 
-      - `WebSearch object { type, external_web_access, filters, 2 more }`
+      - `WebSearch object { type, external_web_access, filters, 4 more }`
 
         Search the Internet for sources related to the prompt. Learn more about the
         [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -86117,6 +88021,30 @@ Schema name: `BetaResponseOutputItemDoneEvent`
             Subdomains of the provided domains are allowed as well.
 
             Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+        - `image_settings: optional object { caption, max_results }`
+
+          Image settings applied to web search.
+
+          - `caption: optional boolean or null`
+
+            Whether to include captions for image results.
+
+          - `max_results: optional integer or null`
+
+            The maximum number of image results to return.
+
+            `minimum: 1`
+
+        - `search_content_types: optional array of "text" or "image"`
+
+          The content types to include in web search results.
+
+          `minItems: 1`
+
+          - `"text"`
+
+          - `"image"`
 
         - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -87089,6 +89017,8 @@ Schema name: `BetaResponseOutputItemDoneEvent`
 
         - `search_content_types: optional array of "text" or "image"`
 
+          Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
+
           - `"text"`
 
           - `"image"`
@@ -87390,7 +89320,7 @@ Schema name: `BetaResponseOutputItemDoneEvent`
 
           - `"computer_use_preview"`
 
-      - `WebSearch object { type, external_web_access, filters, 2 more }`
+      - `WebSearch object { type, external_web_access, filters, 4 more }`
 
         Search the Internet for sources related to the prompt. Learn more about the
         [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -87417,6 +89347,30 @@ Schema name: `BetaResponseOutputItemDoneEvent`
             Subdomains of the provided domains are allowed as well.
 
             Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+        - `image_settings: optional object { caption, max_results }`
+
+          Image settings applied to web search.
+
+          - `caption: optional boolean or null`
+
+            Whether to include captions for image results.
+
+          - `max_results: optional integer or null`
+
+            The maximum number of image results to return.
+
+            `minimum: 1`
+
+        - `search_content_types: optional array of "text" or "image"`
+
+          The content types to include in web search results.
+
+          `minItems: 1`
+
+          - `"text"`
+
+          - `"image"`
 
         - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -88218,6 +90172,8 @@ Schema name: `BetaResponseOutputItemDoneEvent`
           - `"web_search_preview_2025_03_11"`
 
         - `search_content_types: optional array of "text" or "image"`
+
+          Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
           - `"text"`
 
@@ -93124,7 +95080,7 @@ Schema name: `BetaResponseQueuedEvent`
 
           - `"incomplete"`
 
-      - `WebSearchCall object { id, status, type, 2 more }`
+      - `WebSearchCall object { id, status, type, 3 more }`
 
         The results of a web search tool call. See the
         [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -93235,6 +95191,74 @@ Schema name: `BetaResponseQueuedEvent`
           - `agent_name: string`
 
             The canonical name of the agent that produced this item.
+
+        - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+          - `TextResult object { type, snippet, title, url }`
+
+            - `type: "text_result" (default: "text_result")`
+
+              - `"text_result"`
+
+            - `snippet: optional string`
+
+              The snippet of the webpage result.
+
+            - `title: optional string`
+
+              The title of the webpage result.
+
+            - `url: optional string`
+
+              The URL of the webpage result.
+
+              `format: uri`
+
+          - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+            - `caption: string or null`
+
+              An optional caption describing the image result.
+
+            - `image_url: string`
+
+              The canonical image URL for the result.
+
+              `format: uri`
+
+            - `source_website_url: string`
+
+              The source website that published the image.
+
+              `format: uri`
+
+            - `thumbnail_url: string or null`
+
+              An optional thumbnail URL for the image result.
+
+              `format: uri`
+
+            - `type: "image_result" (default: "image_result")`
+
+              The result type. Always `image_result`.
+
+              - `"image_result"`
+
+            - `image_height: optional integer`
+
+              Indexed original image height in pixels, when available. May differ from the current asset.
+
+            - `image_width: optional integer`
+
+              Indexed original image width in pixels, when available. May differ from the current asset.
+
+            - `thumbnail_height: optional integer`
+
+              Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+            - `thumbnail_width: optional integer`
+
+              Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
       - `FunctionCall object { arguments, call_id, name, 7 more }`
 
@@ -94031,7 +96055,7 @@ Schema name: `BetaResponseQueuedEvent`
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -94058,6 +96082,30 @@ Schema name: `BetaResponseQueuedEvent`
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -95032,6 +97080,8 @@ Schema name: `BetaResponseQueuedEvent`
 
             - `search_content_types: optional array of "text" or "image"`
 
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
+
               - `"text"`
 
               - `"image"`
@@ -95339,7 +97389,7 @@ Schema name: `BetaResponseQueuedEvent`
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -95366,6 +97416,30 @@ Schema name: `BetaResponseQueuedEvent`
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -96167,6 +98241,8 @@ Schema name: `BetaResponseQueuedEvent`
               - `"web_search_preview_2025_03_11"`
 
             - `search_content_types: optional array of "text" or "image"`
+
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
               - `"text"`
 
@@ -98331,7 +100407,7 @@ Schema name: `BetaResponseQueuedEvent`
 
           The canonical name of the agent that produced this item.
 
-    - `WebSearchCall object { id, status, type, 2 more }`
+    - `WebSearchCall object { id, status, type, 3 more }`
 
       The results of a web search tool call. See the
       [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search) for more information.
@@ -98442,6 +100518,74 @@ Schema name: `BetaResponseQueuedEvent`
         - `agent_name: string`
 
           The canonical name of the agent that produced this item.
+
+      - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+        - `TextResult object { type, snippet, title, url }`
+
+          - `type: "text_result" (default: "text_result")`
+
+            - `"text_result"`
+
+          - `snippet: optional string`
+
+            The snippet of the webpage result.
+
+          - `title: optional string`
+
+            The title of the webpage result.
+
+          - `url: optional string`
+
+            The URL of the webpage result.
+
+            `format: uri`
+
+        - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+          - `caption: string or null`
+
+            An optional caption describing the image result.
+
+          - `image_url: string`
+
+            The canonical image URL for the result.
+
+            `format: uri`
+
+          - `source_website_url: string`
+
+            The source website that published the image.
+
+            `format: uri`
+
+          - `thumbnail_url: string or null`
+
+            An optional thumbnail URL for the image result.
+
+            `format: uri`
+
+          - `type: "image_result" (default: "image_result")`
+
+            The result type. Always `image_result`.
+
+            - `"image_result"`
+
+          - `image_height: optional integer`
+
+            Indexed original image height in pixels, when available. May differ from the current asset.
+
+          - `image_width: optional integer`
+
+            Indexed original image width in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_height: optional integer`
+
+            Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_width: optional integer`
+
+            Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
     - `ComputerCall object { id, call_id, pending_safety_checks, 5 more }`
 
@@ -98987,7 +101131,7 @@ Schema name: `BetaResponseQueuedEvent`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -99014,6 +101158,30 @@ Schema name: `BetaResponseQueuedEvent`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -99815,6 +101983,8 @@ Schema name: `BetaResponseQueuedEvent`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -100117,7 +102287,7 @@ Schema name: `BetaResponseQueuedEvent`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -100144,6 +102314,30 @@ Schema name: `BetaResponseQueuedEvent`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -100945,6 +103139,8 @@ Schema name: `BetaResponseQueuedEvent`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -102394,7 +104590,7 @@ Schema name: `BetaResponseQueuedEvent`
 
         - `"computer_use_preview"`
 
-    - `WebSearch object { type, external_web_access, filters, 2 more }`
+    - `WebSearch object { type, external_web_access, filters, 4 more }`
 
       Search the Internet for sources related to the prompt. Learn more about the
       [web search tool](https://developers.openai.com/api/docs/guides/tools-web-search).
@@ -102421,6 +104617,30 @@ Schema name: `BetaResponseQueuedEvent`
           Subdomains of the provided domains are allowed as well.
 
           Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+      - `image_settings: optional object { caption, max_results }`
+
+        Image settings applied to web search.
+
+        - `caption: optional boolean or null`
+
+          Whether to include captions for image results.
+
+        - `max_results: optional integer or null`
+
+          The maximum number of image results to return.
+
+          `minimum: 1`
+
+      - `search_content_types: optional array of "text" or "image"`
+
+        The content types to include in web search results.
+
+        `minItems: 1`
+
+        - `"text"`
+
+        - `"image"`
 
       - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -103222,6 +105442,8 @@ Schema name: `BetaResponseQueuedEvent`
         - `"web_search_preview_2025_03_11"`
 
       - `search_content_types: optional array of "text" or "image"`
+
+        Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
         - `"text"`
 

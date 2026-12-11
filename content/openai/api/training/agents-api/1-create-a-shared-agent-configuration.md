@@ -6,7 +6,7 @@
 
 
 
-Any implementation of the Agents API starts with a [saved agent](https://developers.openai.com/api/docs/guides/agents-api/configuration#reuse-an-agent-across-sessions). It specifies which model does the work, which instructions it follows, and which **tools** it can use to take actions or get information. After it's created, you can use the agent in [future sessions](https://developers.openai.com/api/training/agents-api/2-create-isolated-sessions.md) using a unique `id`.
+Any implementation of the Agents API starts with a [saved agent](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#reuse-an-agent-across-sessions). It specifies which model does the work, which instructions it follows, and which **tools** it can use to take actions or get information. After it's created, you can use the agent in [future sessions](https://developers.openai.com/api/training/agents-api/2-create-isolated-sessions.md) using a unique `id`.
 
 
 
@@ -38,13 +38,13 @@ Any implementation of the Agents API starts with a [saved agent](https://develop
 
 ### Key components of the agent configuration
 
-These are the key properties of an agent configuration. To change a setting for a single session, [override it when you create the session](https://developers.openai.com/api/docs/guides/agents-api/configuration#override-settings-for-one-session). [Update the saved agent](https://developers.openai.com/api/docs/guides/agents-api/configuration#update-a-saved-agent) to change the defaults for future sessions. Changes to the agent configuration aren't updated for sessions that have already started.
+These are the key properties of an agent configuration. To change a setting for a single session, [override it when you create the session](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#override-settings-for-one-session). [Update the saved agent](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#update-a-saved-agent) to change the defaults for future sessions. Changes to the agent configuration aren't updated for sessions that have already started.
 
 | Input          | Explanation                                                                                                                                                                                                                                                                                                                                                                              |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `model`        | The [model ID](https://developers.openai.com/api/docs/models) selects the model that processes input, requests tool calls, and generates replies.                                                                                                                                                                                                                                                                     |
-| `instructions` | The API appends this text to the agent’s base instructions. Describe the agent’s role, the rules it should follow, and when to use each tool. Send the task itself as [session input](https://developers.openai.com/api/docs/guides/agents-api/sessions#start-work).                                                                                                                                                  |
-| `tools`        | List the tools the model can request, such as [web search](https://developers.openai.com/api/docs/guides/agents-api/tools/web-search) or [computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use). For a [custom function](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#define-a-function), supply its name, description, and a JSON Schema that defines which arguments it accepts. Your app runs the function. |
+| `instructions` | The API appends this text to the agent’s base instructions. Describe the agent’s role, the rules it should follow, and when to use each tool. Send the task itself as [session input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#start-work).                                                                                                                                                  |
+| `tools`        | List the tools the model can request, such as [web search](https://developers.openai.com/api/docs/guides/agents-api/tools/web-search.md) or [computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use.md). For a [custom function](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#define-a-function), supply its name, description, and a JSON Schema that defines which arguments it accepts. Your app runs the function. |
 
 
 
@@ -70,7 +70,7 @@ Herringbone’s shared instructions tell the agent to inspect the customer’s c
 
 When Herringbone [handles either call](https://developers.openai.com/api/training/agents-api/3-send-tasks-and-handle-tool-calls.md), its backend uses the session ID to look up the customer and check access. The agent never chooses whose records to read or write.
 
-To run the example, [create an API key](https://platform.openai.com/api-keys?refer=developers-training-agents-api), then [set up the key and your client library (SDK)](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites). Copy the instructions from **Full prompt** into a file named `herringbone-fde.md` in the directory where you run the code. The cURL example uses `jq`, a command-line tool for building and reading JSON.
+To run the example, [create an API key](https://platform.openai.com/api-keys?refer=developers-training-agents-api), then [set up the key and your client library (SDK)](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites). Copy the instructions from **Full prompt** into a file named `herringbone-fde.md` in the directory where you run the code. The cURL example uses `jq`, a command-line tool for building and reading JSON.
 
 
 

@@ -28,3 +28,19 @@ Learn how to build real-time voice interactions, connect backend tools, and hand
 - [6. Built-in delegation with Decisions](https://developers.openai.com/api/training/gpt-live/6-built-in-delegation-with-decisions.md)
 - [7. Client delegation](https://developers.openai.com/api/training/gpt-live/7-client-delegation.md)
 - [8. Evaluating GPT-Live](https://developers.openai.com/api/training/gpt-live/8-evaluating-gpt-live.md)
+
+## [Decisions API](https://developers.openai.com/api/training/decisions-api.md)
+
+Learn how to use the Decisions API to classify information, check whether it meets your criteria, and score it on a scale you define.
+
+- [1. Introduction to the Decisions API](https://developers.openai.com/api/training/decisions-api/1-introduction-to-the-decisions-api.md)
+- [2. Predicate, Choice, and Score](https://developers.openai.com/api/training/decisions-api/2-predicate-choice-and-score.md)
+- [3. Evaluating your results](https://developers.openai.com/api/training/decisions-api/3-evaluating-your-results.md)
+
+## [Security and Guardrails](https://developers.openai.com/api/training/security-and-guardrails.md)
+
+Learn how to moderate messages, check replies against your app’s rules, and control which tools an assistant can use.
+
+- [1. Model protections & moderation](https://developers.openai.com/api/training/security-and-guardrails/1-model-protections--moderation.md)
+- [2. Application rules](https://developers.openai.com/api/training/security-and-guardrails/2-application-rules.md)
+- [3. Tool permissions](https://developers.openai.com/api/training/security-and-guardrails/3-tool-permissions.md)

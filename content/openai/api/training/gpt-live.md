@@ -196,7 +196,7 @@ Let's look at the same exchange with a Realtime model.
 
 As you can see, the responses felt faster since it’s a single model that is processing and generating audio.
 
-The limitation is that it still operates through discrete turns, using [voice activity detection](https://developers.openai.com/api/docs/guides/realtime-vad) to decide when you've finished speaking so the model can respond.
+The limitation is that it still operates through discrete turns, using [voice activity detection](https://developers.openai.com/api/docs/guides/realtime-vad.md) to decide when you've finished speaking so the model can respond.
 
 Getting that timing right can be difficult: a pause while you're thinking might trigger a response too early, or an acknowledgment might stop the agent when you were just following along.
 
@@ -279,7 +279,7 @@ WebRTC, on the other hand, was built for live audio and video. It handles much o
 
 That’s why we recommend WebRTC for GPT-Live audio connections in browser, mobile, and server applications. It’s what we’ll use throughout this training.
 
-If you’re building an agent that people call over the phone, you can also connect through a phone provider using **SIP**, a standard used to set up internet phone calls. Although we won’t cover SIP in this training, you can find more details in the [SIP guide](https://developers.openai.com/api/docs/guides/voice-sip?api=live).
+If you’re building an agent that people call over the phone, you can also connect through a phone provider using **SIP**, a standard used to set up internet phone calls. Although we won’t cover SIP in this training, you can find more details in the [SIP guide](https://developers.openai.com/api/docs/guides/voice-sip.md?api=live).
 
 ### WebRTC walkthrough
 
@@ -419,7 +419,7 @@ As GPT-Live speaks, OpenAI sends transcript updates over the data channel. Your 
 
 #### Context compaction
 
-GPT-Live automatically [**compacts the conversation history**](https://developers.openai.com/api/docs/guides/live-conversations#manage-longer-conversations) when the context window is over 90% full. The session continues with your instructions, recent messages, and any available summary. Store any key details you’ll need later in your application because the summary could omit them.
+GPT-Live automatically [**compacts the conversation history**](https://developers.openai.com/api/docs/guides/live-conversations.md#manage-longer-conversations) when the context window is over 90% full. The session continues with your instructions, recent messages, and any available summary. Store any key details you’ll need later in your application because the summary could omit them.
 
 
 
@@ -706,7 +706,7 @@ In this lesson, we’ll customize our voice agent. We’ll choose its voice, set
 
 ### Choosing a voice
 
-GPT-Live offers a range of voices across languages and accents. You can explore the [full list of built-in voices](https://developers.openai.com/api/docs/guides/live-conversations#voice-options) to find one that fits your application.
+GPT-Live offers a range of voices across languages and accents. You can explore the [full list of built-in voices](https://developers.openai.com/api/docs/guides/live-conversations.md#voice-options) to find one that fits your application.
 
 To use a voice, include its name in the request your server sends to start the session. Listen to a few examples below and see how each voice is set in the request.
 
@@ -1285,7 +1285,7 @@ stop.addEventListener("click", () => {
 
 
 
-To create a voice from a recording, we’ll need two recordings from the same speaker. In one, they read a [consent phrase](https://developers.openai.com/api/docs/guides/custom-voices#prepare-and-upload-the-recordings) giving us permission to recreate their voice. The other is a short sample of them speaking.
+To create a voice from a recording, we’ll need two recordings from the same speaker. In one, they read a [consent phrase](https://developers.openai.com/api/docs/guides/custom-voices.md#prepare-and-upload-the-recordings) giving us permission to recreate their voice. The other is a short sample of them speaking.
 
 
 
@@ -2238,7 +2238,7 @@ The interruption policy tells GPT-Live how to respond when the caller starts tal
 
 Here we tell GPT-Live what the backend can do, when to ask it for help, and when to answer on its own. If the answer depends on a lookup, we ask GPT-Live to wait for the result. We can keep the voice prompt short by leaving the detailed procedures and tool parameters on the backend.
 
-For the latest guidance on writing and refining your prompt, see the [GPT-Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting).
+For the latest guidance on writing and refining your prompt, see the [GPT-Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting.md).
 
 <h3 id="try-customizing-gpt-live">Try it yourself</h3>
 
@@ -2753,7 +2753,7 @@ Lesson 5: https://developers.openai.com/api/training/gpt-live/5-built-in-delegat
 
 
 
-In this lesson, we’ll look at another built-in integration with the [Decisions API](https://developers.openai.com/api/docs/guides/decisions).
+In this lesson, we’ll look at another built-in integration with the [Decisions API](https://developers.openai.com/api/docs/guides/decisions.md).
 
 Decisions gives you real-time results for questions with predefined answers. It accepts three types of input:
 
@@ -2835,7 +2835,7 @@ GPT-Live can then confirm the update aloud. This can continue as the renter chan
 
 
 
-As we discussed earlier, you can also attach a [sideband WebSocket](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#attach-to-the-existing-session) if you want your server to receive the session events.
+As we discussed earlier, you can also attach a [sideband WebSocket](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#attach-to-the-existing-session) if you want your server to receive the session events.
 
 ### Decisions triggers
 
@@ -2879,7 +2879,7 @@ Decisions continues monitoring throughout the conversation, so the expression ca
 
 Suppose GPT-Live tells a caller, “Your order has been canceled.” A Decisions trigger can watch the output transcript and flag a claim that a cancellation succeeded. Your server receives the result over its sideband connection and checks the order record. If the order has already shipped, the server can send `session.instructions.append` to ask GPT-Live to correct its reply.
 
-For applications that need to review speech before the caller hears it, see [Check speech before playback](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#check-speech-before-playback).
+For applications that need to review speech before the caller hears it, see [Check speech before playback](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#check-speech-before-playback).
 
 #### Using a trigger to start a delegation
 
@@ -3092,7 +3092,7 @@ The [GPT-Live evaluation cookbook](https://developers.openai.com/cookbook/exampl
 
 #### Crawl
 
-Let’s start with Crawl. We can use [text-to-speech models](https://developers.openai.com/api/docs/guides/text-to-speech#text-to-speech-models) to make a clean recording of a request, then replay the same audio as we make changes to the application.
+Let’s start with Crawl. We can use [text-to-speech models](https://developers.openai.com/api/docs/guides/text-to-speech.md#text-to-speech-models) to make a clean recording of a request, then replay the same audio as we make changes to the application.
 
 A written request such as “What delivery window did you say?” is converted into synthetic caller audio and played to GPT-Live.
 

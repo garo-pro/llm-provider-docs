@@ -1219,7 +1219,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](/api/docs/guides/tools-web-search).
@@ -1246,6 +1246,30 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -2185,6 +2209,8 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -3725,7 +3751,7 @@ Content type: `application/json`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](/api/docs/guides/tools-web-search).
@@ -3752,6 +3778,30 @@ Content type: `application/json`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -4691,6 +4741,8 @@ Content type: `application/json`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -5967,7 +6019,7 @@ Content type: `application/json`
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](/api/docs/guides/tools-web-search).
@@ -5994,6 +6046,30 @@ Content type: `application/json`
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -6933,6 +7009,8 @@ Content type: `application/json`
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -8480,7 +8558,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](/api/docs/guides/tools-web-search).
@@ -8507,6 +8585,30 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -9446,6 +9548,8 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
               - `"web_search_preview_2025_03_11"`
 
             - `search_content_types: optional array of "text" or "image"`
+
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
               - `"text"`
 
@@ -10950,7 +11054,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](/api/docs/guides/tools-web-search).
@@ -10977,6 +11081,30 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -11916,6 +12044,8 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -14107,7 +14237,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](/api/docs/guides/tools-web-search).
@@ -14134,6 +14264,30 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -15073,6 +15227,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `"web_search_preview_2025_03_11"`
 
             - `search_content_types: optional array of "text" or "image"`
+
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
               - `"text"`
 
@@ -16453,7 +16609,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](/api/docs/guides/tools-web-search).
@@ -16480,6 +16636,30 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -17419,6 +17599,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `"web_search_preview_2025_03_11"`
 
             - `search_content_types: optional array of "text" or "image"`
+
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
               - `"text"`
 
@@ -18809,7 +18991,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](/api/docs/guides/tools-web-search).
@@ -18836,6 +19018,30 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -19775,6 +19981,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `"web_search_preview_2025_03_11"`
 
             - `search_content_types: optional array of "text" or "image"`
+
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
               - `"text"`
 
@@ -21155,7 +21363,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
               - `"computer_use_preview"`
 
-          - `WebSearch object { type, external_web_access, filters, 2 more }`
+          - `WebSearch object { type, external_web_access, filters, 4 more }`
 
             Search the Internet for sources related to the prompt. Learn more about the
             [web search tool](/api/docs/guides/tools-web-search).
@@ -21182,6 +21390,30 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
                 Subdomains of the provided domains are allowed as well.
 
                 Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+            - `image_settings: optional object { caption, max_results }`
+
+              Image settings applied to web search.
+
+              - `caption: optional boolean or null`
+
+                Whether to include captions for image results.
+
+              - `max_results: optional integer or null`
+
+                The maximum number of image results to return.
+
+                `minimum: 1`
+
+            - `search_content_types: optional array of "text" or "image"`
+
+              The content types to include in web search results.
+
+              `minItems: 1`
+
+              - `"text"`
+
+              - `"image"`
 
             - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -22121,6 +22353,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `"web_search_preview_2025_03_11"`
 
             - `search_content_types: optional array of "text" or "image"`
+
+              Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
               - `"text"`
 

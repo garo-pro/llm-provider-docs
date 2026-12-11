@@ -6,9 +6,9 @@
 
 
 
-To give an agent a task, send a message to a [session](https://developers.openai.com/api/training/agents-api/2-create-isolated-sessions.md). If the session is idle, the message starts a [turn](https://developers.openai.com/api/docs/guides/agents-api/sessions#sessions-and-turns), one round of work. If a turn is already running, the agent uses the new message to adjust the work in progress.
+To give an agent a task, send a message to a [session](https://developers.openai.com/api/training/agents-api/2-create-isolated-sessions.md). If the session is idle, the message starts a [turn](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#sessions-and-turns), one round of work. If a turn is already running, the agent uses the new message to adjust the work in progress.
 
-The turn runs in the background. Your app can open an [event stream](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#consume-a-stream), a connection over which the API sends updates as work happens. One of those updates can be a request to run a [function tool](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#define-a-function), a function in your app that the agent can call.
+The turn runs in the background. Your app can open an [event stream](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#consume-a-stream), a connection over which the API sends updates as work happens. One of those updates can be a request to run a [function tool](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#define-a-function), a function in your app that the agent can call.
 
 
 
@@ -116,11 +116,11 @@ The turn runs in the background. Your app can open an [event stream](https://dev
 
 Your app uses `/v1/agents/sessions/{session_id}/events` in both directions. A `GET` opens the stream. Separate `POST` requests [send messages and tool results](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/events/methods/create).
 
-- **A message.** Open the stream before posting `agent.session.input.message` so you receive the first updates. An [idempotency key](https://developers.openai.com/api/docs/guides/agents-api/sessions#continue-or-steer-the-work) is a unique ID that lets the API recognize a retry. Save it with the message and send it in the `Idempotency-Key` header. If you miss the HTTP response, resend the same message and key to the same session.
-- **A request for action.** The event `agent.session.requires_action` tells you the agent needs something from your app. For a function call, [`session.required_actions`](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#handle-required-actions) lists the function name and arguments. Your app checks permissions and arguments before running the function.
-- **A function result.** [Send the output or error](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#return-the-result) as `agent.session.input.tool_result`. The `turn_id` and `call_id` tell the API which pending call the result answers. Once all required results arrive, the turn can continue.
+- **A message.** Open the stream before posting `agent.session.input.message` so you receive the first updates. An [idempotency key](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work) is a unique ID that lets the API recognize a retry. Save it with the message and send it in the `Idempotency-Key` header. If you miss the HTTP response, resend the same message and key to the same session.
+- **A request for action.** The event `agent.session.requires_action` tells you the agent needs something from your app. For a function call, [`session.required_actions`](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#handle-required-actions) lists the function name and arguments. Your app checks permissions and arguments before running the function.
+- **A function result.** [Send the output or error](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#return-the-result) as `agent.session.input.tool_result`. The `turn_id` and `call_id` tell the API which pending call the result answers. Once all required results arrive, the turn can continue.
 
-HTTP `202` confirms that the API accepted your input. The [turn events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#handle-updates) report the outcome later. The turn’s final status can be `completed`, `failed`, or `cancelled`. If the stream disconnects, [retrieve the saved work and pending actions](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#how-to-recover-a-disconnected-stream). The stream doesn’t replay missed events.
+HTTP `202` confirms that the API accepted your input. The [turn events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#handle-updates) report the outcome later. The turn’s final status can be `completed`, `failed`, or `cancelled`. If the stream disconnects, [retrieve the saved work and pending actions](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#how-to-recover-a-disconnected-stream). The stream doesn’t replay missed events.
 
 ### Example: Find the request behind a finance report
 
@@ -141,7 +141,7 @@ The lookup finds the request to Herringbone’s payments API, `GET /v1/payments?
 
 The integration notes show that the job makes just one request each night. In its [reply](https://developers.openai.com/api/training/agents-api/5-inspect-session-results-and-artifacts.md), the agent recommends reading `next_cursor` after processing each page. If it has a value, the job should send it back as the `cursor` parameter on the next request. It should repeat until there’s no next cursor.
 
-Saving the function result lets Herringbone [resend it after a disconnect](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#recover-after-a-disconnect) if the call is still pending. This matters especially for functions that write data. If a write may have succeeded but there’s no saved result, check what changed before running it again.
+Saving the function result lets Herringbone [resend it after a disconnect](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#recover-after-a-disconnect) if the call is still pending. This matters especially for functions that write data. If a write may have succeeded but there’s no saved result, check what changed before running it again.
 
 These Python excerpts follow one turn of the review. **Full program** combines them in one runnable file.
 
@@ -220,9 +220,9 @@ def answer_call(sessions, session_id, call, authorized_exports, results):
   
 
 
-Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites) and copy the program into `review-payment-export.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python review-payment-export.py`.
+Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites) and copy the program into `review-payment-export.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python review-payment-export.py`.
 
-The program creates a temporary session with an [OpenAI-hosted workspace](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted) and disables network access from the workspace. Your Python process handles the lookup using sample records, so you don’t need GitHub credentials. The program prints the agent’s recommendation for `exports/nightly.http` and deletes the session.
+The program creates a temporary session with an [OpenAI-hosted workspace](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md) and disables network access from the workspace. Your Python process handles the lookup using sample records, so you don’t need GitHub credentials. The program prints the agent’s recommendation for `exports/nightly.http` and deletes the session.
 
 The example keeps the message, key, and function results in memory. To recover after a restart, store them in your app’s database and keep the session.
 

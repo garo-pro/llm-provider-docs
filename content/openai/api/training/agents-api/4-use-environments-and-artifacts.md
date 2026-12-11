@@ -6,9 +6,9 @@
 
 
 
-To give an agent a file to work on, [create a session](https://developers.openai.com/api/training/agents-api/2-create-isolated-sessions.md) with an [OpenAI-hosted environment](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#configure-the-sandbox). The environment gives the agent a workspace where it can read and edit files and run commands.
+To give an agent a file to work on, [create a session](https://developers.openai.com/api/training/agents-api/2-create-isolated-sessions.md) with an [OpenAI-hosted environment](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#configure-the-sandbox). The environment gives the agent a workspace where it can read and edit files and run commands.
 
-To get a file back, ask the agent to write it under `/workspace/outputs`. When the [turn](https://developers.openai.com/api/docs/guides/agents-api/sessions#sessions-and-turns) (one round of work) completes, OpenAI publishes a downloadable copy called an [artifact](https://developers.openai.com/api/docs/guides/agents-api/environments/files#files-and-published-artifacts). That copy stays the same even if the agent edits the working file later.
+To get a file back, ask the agent to write it under `/workspace/outputs`. When the [turn](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#sessions-and-turns) (one round of work) completes, OpenAI publishes a downloadable copy called an [artifact](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#files-and-published-artifacts). That copy stays the same even if the agent edits the working file later.
 
 
 
@@ -46,7 +46,7 @@ To get a file back, ask the agent to write it under `/workspace/outputs`. When t
 
    **HTTP response**: `HTTP 202 Accepted` `No response body.`
 
-   Learn more: [Session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events)
+   Learn more: [Session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md)
 
 5. **Read and write workspace files** (OpenAI Agents API → hosted workspace, Hosted execution)
 
@@ -56,7 +56,7 @@ To get a file back, ask the agent to write it under `/workspace/outputs`. When t
 
    **File operations**: `Read /workspace/test-results.txt` `Write /workspace/outputs/result.json`
 
-   Learn more: [Run commands in a hosted environment](https://developers.openai.com/api/docs/guides/agents-api/architecture#add-an-openai-hosted-environment)
+   Learn more: [Run commands in a hosted environment](https://developers.openai.com/api/docs/guides/agents-api/architecture.md#add-an-openai-hosted-environment)
 
 6. **Read the completed turn ID** (OpenAI Agents API → Your app, Streamed event)
 
@@ -66,7 +66,7 @@ To get a file back, ask the agent to write it under `/workspace/outputs`. When t
 
    **Event JSON**: `{"type":"agent.session.turn.completed","session_id":"sess_a","turn_id":"turn_export","turn":{"id":"turn_export","status":"completed"}}`
 
-   Learn more: [Handle updates](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#handle-updates)
+   Learn more: [Handle updates](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#handle-updates)
 
 7. **List session artifacts** (Your app → OpenAI Agents API, `GET /v1/agents/sessions/sess_a/artifacts`)
 
@@ -104,15 +104,15 @@ To get a file back, ask the agent to write it under `/workspace/outputs`. When t
 
     **Artifact content**: `{"summary":"All three payments appeared once in the export."}`
 
-    Learn more: [Artifact lifetime](https://developers.openai.com/api/docs/guides/agents-api/environments/files#file-lifetime)
+    Learn more: [Artifact lifetime](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#file-lifetime)
 
 
 
 ### Workspace files and published copies
 
-Use the **environment ID** for files in the live workspace. You can [supply initial files](https://developers.openai.com/api/docs/guides/agents-api/environments/files#upload-files) in `environment.files` when you create the session. To [upload a file later](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/environments/subresources/files/methods/create), wait until the environment [reports `connected`](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#check-that-setup-succeeded). If the supplied files are all the agent needs, you can [disable network access](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#control-network-access).
+Use the **environment ID** for files in the live workspace. You can [supply initial files](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#upload-files) in `environment.files` when you create the session. To [upload a file later](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/environments/subresources/files/methods/create), wait until the environment [reports `connected`](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#check-that-setup-succeeded). If the supplied files are all the agent needs, you can [disable network access](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#control-network-access).
 
-Use the **session ID** to [tell the agent what to do with the files](https://developers.openai.com/api/training/agents-api/3-send-tasks-and-handle-tool-calls.md) and to [find the artifacts it publishes](https://developers.openai.com/api/docs/guides/agents-api/environments/files#openai-hosted-artifacts). A later turn can overwrite a workspace file. Each published copy has its own artifact ID and identifies the turn that produced it.
+Use the **session ID** to [tell the agent what to do with the files](https://developers.openai.com/api/training/agents-api/3-send-tasks-and-handle-tool-calls.md) and to [find the artifacts it publishes](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#openai-hosted-artifacts). A later turn can overwrite a workspace file. Each published copy has its own artifact ID and identifies the turn that produced it.
 
 ### Example: Report whether a payment export passed its test
 
@@ -171,7 +171,7 @@ def upload_log(environments, environment_id, log):
   
 
 
-Here, `sessions` is `OpenAI().beta.agents.sessions`. Herringbone sends the uploaded file’s path and the destination for the report in a [session message](https://developers.openai.com/api/docs/guides/agents-api/sessions#continue-or-steer-the-work). The completion event supplies the turn ID for retrieving the published copy.
+Here, `sessions` is `OpenAI().beta.agents.sessions`. Herringbone sends the uploaded file’s path and the destination for the report in a [session message](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work). The completion event supplies the turn ID for retrieving the published copy.
 
     Ask the agent to write the report
 
@@ -208,7 +208,7 @@ missing or duplicated. Include the full report path in your reply."""
   
 
 
-Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites) and copy the program into `publish-and-retrieve-report.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python publish-and-retrieve-report.py`.
+Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites) and copy the program into `publish-and-retrieve-report.py`. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python publish-and-retrieve-report.py`.
 
 The program creates a temporary session with an OpenAI-hosted workspace and uploads a sample test log. It prints the assistant’s reply and the report’s summary, then deletes the session and its artifacts.
 

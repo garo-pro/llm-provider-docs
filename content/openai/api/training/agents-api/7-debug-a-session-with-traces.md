@@ -6,9 +6,9 @@
 
 
 
-When an agent gives an unexpected answer, check what information reached the model. A [trace](https://developers.openai.com/api/docs/guides/agents-api/tracing#read-a-trace) records model responses and tool calls during a **turn**, one round of work in a session. Each recorded step is a **span**. A [generation span](https://developers.openai.com/api/docs/guides/agents-api/tracing#generation) shows the recorded input and output for one model response.
+When an agent gives an unexpected answer, check what information reached the model. A [trace](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#read-a-trace) records model responses and tool calls during a **turn**, one round of work in a session. Each recorded step is a **span**. A [generation span](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#generation) shows the recorded input and output for one model response.
 
-In the [OpenAI Platform dashboard](https://platform.openai.com/logs?api=agents&refer=developers-training-agents-api), find the session by ID in the project where it ran. [Identify the turn that produced the result](https://developers.openai.com/api/training/agents-api/5-inspect-session-results-and-artifacts.md) and open its trace. For your own tracing tool, you can [export the session’s traces](https://developers.openai.com/api/docs/guides/agents-api/tracing#export-session-traces) as shown in the diagram.
+In the [OpenAI Platform dashboard](https://platform.openai.com/logs?api=agents&refer=developers-training-agents-api), find the session by ID in the project where it ran. [Identify the turn that produced the result](https://developers.openai.com/api/training/agents-api/5-inspect-session-results-and-artifacts.md) and open its trace. For your own tracing tool, you can [export the session’s traces](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#export-session-traces) as shown in the diagram.
 
 
 
@@ -40,17 +40,17 @@ In the [OpenAI Platform dashboard](https://platform.openai.com/logs?api=agents&r
 
 ### Read the spans for a turn
 
-The Agents API traces new sessions by default. A [trace can take time to appear](https://developers.openai.com/api/docs/guides/agents-api/tracing#when-traces-are-ready) after the turn ends. While the turn runs, [follow live session events](https://developers.openai.com/api/docs/guides/agents-api/observability#follow-events-and-inspect-session-history). To export traces, your organization must enable trace export and your project key must have `api.traces.read` or `api.agents.read` permission.
+The Agents API traces new sessions by default. A [trace can take time to appear](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#when-traces-are-ready) after the turn ends. While the turn runs, [follow live session events](https://developers.openai.com/api/docs/guides/agents-api/observability.md#follow-events-and-inspect-session-history). To export traces, your organization must enable trace export and your project key must have `api.traces.read` or `api.agents.read` permission.
 
 One response can request a tool call, and the next response can use the tool’s result. To find where a detail went missing, compare the spans for those steps.
 
 | Span                                               | What to look for                                                                                                                   |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| [Agent](https://developers.openai.com/api/docs/guides/agents-api/tracing#agent) | Which agent did the work? The span groups that agent’s model responses and tool calls and shows its instructions when recorded.    |
-| [Tool](https://developers.openai.com/api/docs/guides/agents-api/tracing#tool)   | Check the tool name, arguments, and any recorded result or error. Did the call return the information you expected?                |
+| [Agent](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#agent) | Which agent did the work? The span groups that agent’s model responses and tool calls and shows its instructions when recorded.    |
+| [Tool](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#tool)   | Check the tool name, arguments, and any recorded result or error. Did the call return the information you expected?                |
 | Generation  | Inspect the recorded input and output of one model response. Did the model receive the tool result? Did its answer account for it? |
 
-If the trace lacks a recorded input or result, check the [saved conversation items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#fetch-items-and-turns) and your application logs before concluding that the data was missing.
+If the trace lacks a recorded input or result, check the [saved conversation items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#fetch-items-and-turns) and your application logs before concluding that the data was missing.
 
 
 
@@ -78,11 +78,11 @@ When Herringbone starts returning payments one page at a time, it asks
 
 #### Find the turn that produced the proposal
 
-Herringbone saves the session ID and turn ID with each proposal. Even if the agent has since revised its answer, Herringbone can [open the original turn in the dashboard](https://developers.openai.com/api/docs/guides/agents-api/tracing#open-a-trace) using those IDs.
+Herringbone saves the session ID and turn ID with each proposal. Even if the agent has since revised its answer, Herringbone can [open the original turn in the dashboard](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#open-a-trace) using those IDs.
 
 To see which steps the API recorded, Herringbone lists the session’s traces. Each trace’s `id` is the main agent’s turn ID. This Python program finds the matching trace and prints the span names without logging customer code or tool results.
 
-Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites) for a project with trace export access. Copy the program into `find-proposal-trace.py` and replace `sess_b` and `turn_proxy_patch` with the session and turn IDs of a completed turn in that project. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python find-proposal-trace.py`.
+Set [`OPENAI_API_KEY`](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites) for a project with trace export access. Copy the program into `find-proposal-trace.py` and replace `sess_b` and `turn_proxy_patch` with the session and turn IDs of a completed turn in that project. With the Python package manager `uv`, run `uv run --with openai==3.57.0 python find-proposal-trace.py`.
 
 find-proposal-trace.py
 
@@ -114,15 +114,15 @@ In the example trace for Customer B, `execute_tool get_integration_context` tell
 1. **Tool.** The agent requested `get_integration_context`, a [function Herringbone runs](https://developers.openai.com/api/training/agents-api/3-send-tasks-and-handle-tool-calls.md) to look up a customer’s integration records. The result contains the app’s request from `src/payments.ts`. It omits the proxy’s forwarding rules.
 2. **Generation.** The next model input contains that same request. The model recommends changing how `src/payments.ts` sends the cursor.
 
-The first gap is in Herringbone’s lookup. Herringbone includes the proxy rules in Customer B’s lookup result and [sends a follow-up](https://developers.openai.com/api/docs/guides/agents-api/sessions#continue-or-steer-the-work) asking the agent to run the lookup again and revise its proposal.
+The first gap is in Herringbone’s lookup. Herringbone includes the proxy rules in Customer B’s lookup result and [sends a follow-up](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work) asking the agent to run the lookup again and revise its proposal.
 
 Herringbone tests the revised proxy rule with two pages of sample payments. This time, the cursor reaches the API and the app displays page two. Through Herringbone’s app, the FDE alerts Customer B to the pagination change and recommends updating the proxy to forward the `cursor` parameter. The app already sends it.
 
 Other findings would point to different fixes.
 
-- **No lookup call.** Check the session’s [tool definition](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#define-a-function) and instructions for when to call the function.
-- **Rules in the lookup result but missing from the model input.** Check that the backend [returned the full result with the matching turn and call IDs](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#return-the-result).
-- **Rules in the model input but overlooked in the proposal.** Review the instructions the session used. If you [revise the saved agent’s instructions](https://developers.openai.com/api/docs/guides/agents-api/configuration#update-a-saved-agent), test them in a new session.
+- **No lookup call.** Check the session’s [tool definition](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#define-a-function) and instructions for when to call the function.
+- **Rules in the lookup result but missing from the model input.** Check that the backend [returned the full result with the matching turn and call IDs](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#return-the-result).
+- **Rules in the model input but overlooked in the proposal.** Review the instructions the session used. If you [revise the saved agent’s instructions](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#update-a-saved-agent), test them in a new session.
 
 
 
@@ -136,4 +136,4 @@ Read this lesson for context: https://developers.openai.com/api/training/agents-
 
 That’s a wrap on the Agents API training! You saw how Herringbone used one agent to help three customers through the same API change. Each customer had their own session, with the tools and files the agent needed to review their integration and write up a fix. When a customer came back, the agent could pick up where it left off. And when a recommendation looked wrong, you could open the trace to see how the agent got there.
 
-Now you can apply this training to a real use case. [Explore the Agents API docs](https://developers.openai.com/api/docs/guides/agents-api/overview) and put an agent to work in your own app!
+Now you can apply this training to a real use case. [Explore the Agents API docs](https://developers.openai.com/api/docs/guides/agents-api/overview.md) and put an agent to work in your own app!

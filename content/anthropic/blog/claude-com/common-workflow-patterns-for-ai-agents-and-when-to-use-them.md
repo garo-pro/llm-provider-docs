@@ -1,35 +1,27 @@
-Title: Common workflow patterns for AI agents—and when to use them
+Title: Common agentic design patterns for AI agent workflows—and when to use them
 
 URL Source: https://claude.com/resources/articles/common-workflow-patterns-for-ai-agents-and-when-to-use-them
 
 Markdown Content:
-# Common workflow patterns for AI agents—and when to use them
+# Common agentic design patterns for AI agent workflows—and when to use them
 
-*Practical guidance on how to structure agent tasks using three common workflow patterns, with tradeoffs and benefits for each.*
+*Practical guidance on agentic design patterns: when to use sequential, parallel, and evaluator-optimizer workflows, plus routing and orchestrator-workers.*
 
-[AI agents](https://www.anthropic.com/research/building-effective-agents) make decisions autonomously, and workflows are how you bring structure to that autonomy. They establish execution patterns that channel agent capabilities toward complex problems requiring coordinated steps, predictable outcomes, and orchestrated timing.
+Agentic design patterns are reusable ways to structure how large language models (LLMs), tools, and agents work together on a task, from fixed workflows that follow predefined steps to agents that direct their own process. [AI agents](https://www.anthropic.com/research/building-effective-agents) make decisions autonomously, and workflows are how you bring structure to that autonomy. They establish execution patterns that channel agent capabilities toward complex problems requiring coordinated steps, predictable outcomes, and orchestrated timing.
 
 When you need multiple agents working together, the real decision is [which pattern fits your problem](https://claude.com/resources/articles/multi-agent-coordination-patterns).
 
-We've worked with dozens of teams building AI agents, and in production, three patterns cover the vast majority of use cases: sequential, parallel, and evaluator-optimizer.
+We've worked with dozens of teams building AI agents, and in production, three workflow patterns come up often: sequential, parallel, and evaluator-optimizer.
 
-Each solves different problems, and picking the wrong one costs you in latency, tokens, or reliability. This piece breaks down all three, with guidance on when each fits and how to combine them.
+Each solves different problems, and picking the wrong one costs you in latency, tokens, or reliability. This piece breaks down all three, with guidance on when each fits and how to combine them, then covers two more patterns worth knowing: routing and orchestrator-workers.
 
-## **How workflows and agents work together**
+## **What is the difference between an AI workflow and an agent?**
 
-If you've managed a team, you already understand workflows.
+An AI workflow orchestrates LLMs and tools through predefined code paths, while an agent dynamically directs its own process and tool use. Most production systems use workflows to give agent autonomy a predictable structure.
 
-Think of a manufacturing assembly line: each station has a skilled worker making decisions about their specific tasks, but the overall flow is designed ahead of time—even when individual steps involve dynamic decisions like routing or retries.
+If you've managed a team, you already understand workflows. Think of a manufacturing assembly line: each station has a skilled worker making decisions about their specific tasks, but the overall flow is designed ahead of time—even when individual steps involve dynamic decisions like routing or retries. Agent workflows operate the same way.
 
-Agent workflows operate the same way.
-
-### **Understanding workflows vs. autonomous agents**
-
-Workflows don't replace agent autonomy; they shape where and how agents apply it.
-
-**A fully autonomous agent decides everything**: which tools to use, what order to execute tasks, and when to stop.
-
-**A workflow provides structure**: it establishes the overall flow, defines checkpoints, and sets boundaries for how agents operate at each step, while still allowing dynamic behavior within those boundaries.
+Workflows don't replace agent autonomy; they shape where and how agents apply it. **A fully autonomous agent decides everything**: which tools to use, what order to execute tasks, and when to stop. **A workflow provides structure**: it establishes the overall flow, defines checkpoints, and sets boundaries for how agents operate at each step, while still allowing dynamic behavior within those boundaries.
 
 Each step in a workflow can still leverage an agent's reasoning and tool use, but the overall orchestration follows a defined path. A workflow pattern gives you agent intelligence within each step, and a predictable process flows across the entire task.
 
@@ -46,15 +38,14 @@ Each workflow type solves specific problems and comes with clear tradeoffs aroun
 |  | Problem it solves | When to use | Tradeoff | Benefit | 
 |---|---|---|---|---|
 | **Sequential** | Tasks have dependencies: step B needs step A's output | Multi-stage processes, data pipelines, draft-review-polish cycles | Adds latency (each step waits for the previous one) | Can improve accuracy by letting each agent focus on one thing | 
-| **Parallel** | Tasks are independent but doing them one at a time is slow | Evaluations across multiple dimensions, code review, document analysis | Costs more (multiple concurrent API calls) and requires an aggregation strategy | Can lead to faster completion and separation of concerns across engineering teams | 
+| **Parallel** | Tasks are independent but doing them one at a time is slow | Evaluations across multiple dimensions, code review, document analysis | Costs more (multiple concurrent API calls) and requires an aggregation strategy | Can lead to faster completion | 
 | **Evaluator-optimizer** | First-draft quality isn't good enough | Technical documentation, customer communications, code generation against specific standards | Multiplies token usage and adds iteration time | Can generate better outputs through structured feedback loops | 
-
 
 Start with the simplest pattern that solves your problem. Default to sequential. Move to parallel when latency is the bottleneck and tasks are independent and add evaluator-optimizer loops only when you can measure the quality improvement.
 
-### **Sequential workflows**
+### **Sequential workflows (prompt chaining)**
 
-Sequential workflows execute tasks in a predetermined order.
+Sequential workflows, closely related to prompt chaining, execute tasks in a predetermined order.
 
 Agents at each stage process inputs, make decisions, make tool calls as needed, then pass results to the next stage. The result is a clear chain of operations where outputs flow linearly through the system.
 
@@ -90,7 +81,7 @@ Agents don't hand off work to each other—they operate autonomously and produce
 
 ![](https://assets.claude.com/3c4721f857b04a10946625c9f43254700751e78c.png)
 
-**When to use:** Parallelization makes sense when you can divide work into independent subtasks that benefit from simultaneous processing, or when you need multiple perspectives on the same problem. It also enables separation of concerns: different engineers can own and optimize individual agents independently without their work interfering with each other. For complex tasks, handling each consideration with a separate AI call often outperforms trying to juggle everything in one call.
+**When to use:** Parallelization makes sense when you can divide work into independent subtasks that benefit from simultaneous processing, or when you need multiple perspectives on the same problem. For complex tasks, handling each consideration with a separate AI call often outperforms trying to juggle everything in one call.
 
 Consider parallel workflows for:
 
@@ -133,9 +124,32 @@ Consider evaluator-optimizer workflows for:
 
 **Pro tip:** Set clear stopping criteria before you start iterating. Define maximum iteration counts and specific quality thresholds. Without these guardrails, you can end up in expensive loops where the evaluator keeps finding minor issues and the generator keeps tweaking, but quality plateaus well before you stop iterating. Know when good enough is good enough.
 
-## **Choosing the right workflow pattern**
+## **Other agentic design patterns to know: routing and orchestration**
 
-The right workflow pattern depends on your task structure, quality requirements, and resource constraints.
+Beyond the three core workflows, two more agentic design patterns come up often.
+
+### **Routing**
+
+Routing classifies an input and sends it to a specialized follow-up task. Use it when inputs fall into distinct categories that can be classified accurately, such as customer service queries split by type, or easy questions sent to smaller models and hard ones to more capable models. Newer models can often make this call inside a single agent loop, so add a router only when it measurably helps; see [Building agents: When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop).
+
+### **Orchestrator-workers**
+
+In the orchestrator-workers pattern, a central LLM breaks the task down, delegates to workers, and synthesizes the results. Use it when the subtasks can't be predicted in advance. Unlike parallel workflows, the orchestrator decides the subtasks at run time.
+
+Once you've decided you need multiple agents, these are the coordination options to weigh. For the full comparison, see [Multi-agent coordination patterns: Five approaches and when to use them](https://claude.com/resources/articles/multi-agent-coordination-patterns).
+
+| Coordination option | Tradeoff | 
+|---|---|
+| **Orchestrator-subagent** | Fits bounded subtasks, but the orchestrator becomes an information bottleneck. | 
+| **Agent teams** | Fit long-running independent work, but teammates can't easily share findings. | 
+| **Message bus** | Fits event-driven pipelines, but tracing is harder. | 
+| **Shared state** | Fits collaborative research, but needs explicit termination to avoid reactive loops. | 
+
+A single agent loop is often the right starting point: add workflow structure only where it measurably improves results.
+
+## **How do you choose the right agentic design pattern?**
+
+The right agentic design pattern depends on your task structure, quality requirements, and resource constraints.
 
 Before choosing a pattern, try the task as a single agent call first. If that meets your quality bar, you're done. If not, identify where it falls short—that tells you which pattern to reach for.
 
@@ -145,6 +159,8 @@ Here are a few questions to help you decide:
 - Does the task have clear sequential dependencies? Use sequential workflows.
 - Can subtasks be processed independently and simultaneously, and would faster completion help? Consider parallel workflows.
 - Does quality improve meaningfully with iterative refinement? Consider evaluator-optimizer patterns.
+- Do inputs fall into distinct categories that are better handled separately? Consider routing.
+- Are the subtasks impossible to predict in advance? Consider orchestrator-workers.
 
 Once you've selected a pattern, consider:
 
@@ -165,7 +181,6 @@ Our best advice: start with the simplest pattern that works. If a sequential wor
 
 These three patterns give you clear upgrade paths as requirements change. A sequential workflow can incorporate parallel processing at bottleneck stages. An agentic approach can add evaluation when quality standards tighten, and because these patterns are modular, you won't need complete rewrites.
 
-For implementation guidance, detailed examples, and advanced patterns including hybrid approaches, check out our full white paper:[*Building effective AI agents: architecture patterns and implementation frameworks*](https://resources.anthropic.com/ty-building-effective-ai-agents).
+For implementation guidance, detailed examples, and advanced patterns including hybrid approaches, check out our full white paper: [*Building effective AI agents: architecture patterns and implementation frameworks*](https://resources.anthropic.com/ty-building-effective-ai-agents).
 
-
-*Build on the [Claude Developer Platform](https://claude.com/platform/api) today.*
+*Build on the [Claude Platform](https://claude.com/platform/api) today.*

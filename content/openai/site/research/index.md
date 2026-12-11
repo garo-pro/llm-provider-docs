@@ -3,6 +3,8 @@ Title: OpenAI Research
 URL Source: https://openai.com/research/index
 
 Markdown Content:
+OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures.
+
 GPT-6 models design protein structures and sequences using reasoning and code. Lab tests found evidence of binding across five targets.
 
 MedChemBench evaluates how well AI models interpret molecular structures, reason from experimental evidence, and select compounds in early drug discovery.
@@ -18,5 +20,3 @@ We are releasing GPT-6.2 Astra and GPT-6.2 Sol, the most capable models we have 
 We’re expanding our ChatGPT for Academic Researchers program to offer 200,000 researchers worldwide free access to our frontier models.
 
 OpenAI introduces BioBasicsBench, a 100-task benchmark measuring how well AI agents interpret raw experimental data and handle everyday wet-lab science.
-
-OpenAI built an autonomous pipeline that found, validated, and generated patches for 948 local privilege-escalation vulnerabilities in the Linux kernel.

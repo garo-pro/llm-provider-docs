@@ -6,7 +6,7 @@
 
 
 
-In this lesson, we’ll look at another built-in integration with the [Decisions API](https://developers.openai.com/api/docs/guides/decisions).
+In this lesson, we’ll look at another built-in integration with the [Decisions API](https://developers.openai.com/api/docs/guides/decisions.md).
 
 Decisions gives you real-time results for questions with predefined answers. It accepts three types of input:
 
@@ -88,7 +88,7 @@ GPT-Live can then confirm the update aloud. This can continue as the renter chan
 
 
 
-As we discussed earlier, you can also attach a [sideband WebSocket](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#attach-to-the-existing-session) if you want your server to receive the session events.
+As we discussed earlier, you can also attach a [sideband WebSocket](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#attach-to-the-existing-session) if you want your server to receive the session events.
 
 ### Decisions triggers
 
@@ -132,7 +132,7 @@ Decisions continues monitoring throughout the conversation, so the expression ca
 
 Suppose GPT-Live tells a caller, “Your order has been canceled.” A Decisions trigger can watch the output transcript and flag a claim that a cancellation succeeded. Your server receives the result over its sideband connection and checks the order record. If the order has already shipped, the server can send `session.instructions.append` to ask GPT-Live to correct its reply.
 
-For applications that need to review speech before the caller hears it, see [Check speech before playback](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#check-speech-before-playback).
+For applications that need to review speech before the caller hears it, see [Check speech before playback](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#check-speech-before-playback).
 
 #### Using a trigger to start a delegation
 

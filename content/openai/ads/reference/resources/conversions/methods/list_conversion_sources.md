@@ -2,7 +2,7 @@
 
 **get** `/conversions/pixels`
 
-List conversion pixels and connected pixel ids for the acting ad account.
+List conversion pixels, connected Pixel IDs, and saved settings for the acting ad account.
 
 ### Query Parameters
 
@@ -22,9 +22,9 @@ List conversion pixels and connected pixel ids for the acting ad account.
 
 ### Returns
 
-- `ListClientDataSourceItemsResource object { data, first_id, has_more, 2 more }`
+- `ListConversionSourcesResource object { data, first_id, has_more, 2 more }`
 
-  - `data: array of ClientDataSourceItemResource`
+  - `data: array of ConversionSourceBody`
 
     - `id: string`
 
@@ -33,6 +33,10 @@ List conversion pixels and connected pixel ids for the acting ad account.
     - `name: string`
 
     - `pixel_id: string`
+
+    - `automatic_advanced_matching_enabled: optional boolean`
+
+      Saved automatic advanced matching setting. Only returned for web pixels.
 
   - `first_id: string or null`
 
@@ -58,7 +62,8 @@ curl https://api.ads.openai.com/v1/conversions/pixels \
       "id": "id",
       "client_type": "client_type",
       "name": "name",
-      "pixel_id": "pixel_id"
+      "pixel_id": "pixel_id",
+      "automatic_advanced_matching_enabled": true
     }
   ],
   "first_id": "first_id",

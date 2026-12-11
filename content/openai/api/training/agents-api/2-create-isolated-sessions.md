@@ -6,9 +6,9 @@
 
 
 
-A common agent configuration allows you to encode the behavior and functionality all instances of the agent will share. Customer- and task-specific data lives at the [session](https://developers.openai.com/api/docs/guides/agents-api/sessions#sessions-and-turns) level. Two sessions can use the [same saved agent](https://developers.openai.com/api/training/agents-api/1-create-a-shared-agent-configuration.md) and still have separate messages, tool results, files, and credentials.
+A common agent configuration allows you to encode the behavior and functionality all instances of the agent will share. Customer- and task-specific data lives at the [session](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#sessions-and-turns) level. Two sessions can use the [same saved agent](https://developers.openai.com/api/training/agents-api/1-create-a-shared-agent-configuration.md) and still have separate messages, tool results, files, and credentials.
 
-To run code, the agent needs an [environment](https://developers.openai.com/api/docs/guides/agents-api/configuration#environment-settings). An OpenAI-hosted environment provides an isolated workspace, or **sandbox**, for files and commands. To let the agent access systems that require authentication, attach a [**vault**](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults) that holds credentials such as API tokens. Your app decides which resources to attach and which application users can interact with a session.
+To run code, the agent needs an [environment](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#environment-settings). An OpenAI-hosted environment provides an isolated workspace, or **sandbox**, for files and commands. To let the agent access systems that require authentication, attach a [**vault**](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md) that holds credentials such as API tokens. Your app decides which resources to attach and which application users can interact with a session.
 
 
 
@@ -40,7 +40,7 @@ To run code, the agent needs an [environment](https://developers.openai.com/api/
 
    **Request JSON**: `{"name":"Read Customer A’s repository","auth":{"type":"environment_variable","secret_name":"GITHUB_TOKEN","networking":{"type":"limited","allowed_hosts":["api.github.com"]},"secret_value":"example-token-for-training-only"}}`
 
-   Learn more: [Use a vault secret from a sandbox](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults#use-vault-secrets-for-api-requests-from-a-sandbox)
+   Learn more: [Use a vault secret from a sandbox](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md#use-vault-secrets-for-api-requests-from-a-sandbox)
 
 4. **Read the credential settings** (OpenAI Agents API → Your app, HTTP response)
 
@@ -50,7 +50,7 @@ To run code, the agent needs an [environment](https://developers.openai.com/api/
 
    **Response JSON**: `{"id":"cred_repo_a","object":"vault.credential","vault_id":"vault_a","name":"Read Customer A’s repository","auth":{"type":"environment_variable","secret_name":"GITHUB_TOKEN","networking":{"type":"limited","allowed_hosts":["api.github.com"]}},"metadata":{},"created_at":1789380030,"updated_at":1789380030}`
 
-   Learn more: [Attach a vault to a hosted session](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults#attach-the-vault-to-a-hosted-session)
+   Learn more: [Attach a vault to a hosted session](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md#attach-the-vault-to-a-hosted-session)
 
 5. **Create a hosted session** (Your app → OpenAI Agents API, `POST /v1/agents/sessions`)
 
@@ -74,7 +74,7 @@ To run code, the agent needs an [environment](https://developers.openai.com/api/
 
    **Application record**: `{"customer_id":"customer_a","session_id":"sess_a","environment_id":"env_a","vault_id":"vault_a"}`
 
-   Learn more: [Application responsibilities](https://developers.openai.com/api/docs/guides/agents-api/architecture#the-pieces)
+   Learn more: [Application responsibilities](https://developers.openai.com/api/docs/guides/agents-api/architecture.md#the-pieces)
 
 8. **Check access to the session** (application records → Your app, Application operation)
 
@@ -82,7 +82,7 @@ To run code, the agent needs an [environment](https://developers.openai.com/api/
 
    **Application lookup result**: `{"customer_id":"customer_a","session_id":"sess_a","environment_id":"env_a","vault_id":"vault_a"}`
 
-   Learn more: [Inspect a session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-a-session)
+   Learn more: [Inspect a session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#inspect-a-session)
 
 9. **Check whether the workspace is ready** (Your app → OpenAI Agents API, `GET /v1/agents/environments/env_a`)
 
@@ -111,10 +111,10 @@ Here are the key components of a session you can specify [when you create it](ht
 | Field         | What it selects                                                                                                                                                                                                                                 |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `agent_id`    | The saved agent whose model, instructions, and tools the session copies.                                                                                                                                                                        |
-| `environment` | Set `type` to `openai_hosted` for a new workspace. Choose its [initial files](https://developers.openai.com/api/docs/guides/agents-api/environments/files#upload-files) and [network access](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#control-network-access). |
-| `vault_ids`   | The [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults) that supply credentials. Attach only the vaults this session needs.                                                                                                                      |
+| `environment` | Set `type` to `openai_hosted` for a new workspace. Choose its [initial files](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#upload-files) and [network access](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#control-network-access). |
+| `vault_ids`   | The [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md) that supply credentials. Attach only the vaults this session needs.                                                                                                                      |
 
-In your app, associate the returned session `id` and `environment.id` with the user or customer who owns the session. Use the session ID to [send a task](https://developers.openai.com/api/training/agents-api/3-send-tasks-and-handle-tool-calls.md). Use the environment ID to [work with files](https://developers.openai.com/api/training/agents-api/4-use-environments-and-artifacts.md) once the workspace [reports `connected`](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#check-that-setup-succeeded).
+In your app, associate the returned session `id` and `environment.id` with the user or customer who owns the session. Use the session ID to [send a task](https://developers.openai.com/api/training/agents-api/3-send-tasks-and-handle-tool-calls.md). Use the environment ID to [work with files](https://developers.openai.com/api/training/agents-api/4-use-environments-and-artifacts.md) once the workspace [reports `connected`](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#check-that-setup-succeeded).
 
 ### Example: Isolate each customer's integration review
 
@@ -145,11 +145,11 @@ Herringbone, a fictional payments API provider, now returns payments one
 
 
 
-Each customer has already authorized these reviews and supplied a GitHub token with read-only access to its own repository. Herringbone [stores each token in a dedicated vault](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults#store-the-api-token).
+Each customer has already authorized these reviews and supplied a GitHub token with read-only access to its own repository. Herringbone [stores each token in a dedicated vault](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md#store-the-api-token).
 
 When the API changes, Herringbone creates both sessions using the same shared agent configuration. Each call to `agents.sessions.create` attaches the customer’s vault and copies its test data into a new workspace. The examples omit `input`, so both sessions start `idle`, with no work in progress.
 
-To start each review, Herringbone’s app [sends a message to the session](https://developers.openai.com/api/training/agents-api/3-send-tasks-and-handle-tool-calls.md) describing the change and asking the agent to propose any necessary updates. It could also [include that task at creation](https://developers.openai.com/api/docs/guides/agents-api/sessions#start-work).
+To start each review, Herringbone’s app [sends a message to the session](https://developers.openai.com/api/training/agents-api/3-send-tasks-and-handle-tool-calls.md) describing the change and asking the agent to propose any necessary updates. It could also [include that task at creation](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#start-work).
 
 In the Python examples, `agents` is `OpenAI().beta.agents` and `db` is a SQLite database. The customer tabs show which vault and test data Herringbone selects for each session. **Shared backend** shows the access checks. **Full program** sets up both reviews and tests those checks.
 
@@ -241,7 +241,7 @@ proxy_review = inspect_customer_session(
       The environment’s `allowed_domains` permits that connection.
       Inside the workspace, `GITHUB_TOKEN` contains a placeholder.
       On HTTPS requests to a host in the credential’s `allowed_hosts`,
-      OpenAI’s network proxy [replaces the placeholder with the token](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults#call-the-api-from-the-sandbox).
+      OpenAI’s network proxy [replaces the placeholder with the token](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md#call-the-api-from-the-sandbox).
       GitHub enforces the token’s repository permissions.
     
 
@@ -318,7 +318,7 @@ def inspect_customer_session(agents, db, signed_in_user, customer, integration):
   
 
 
-Copy the program into `isolate-customer-sessions.py`. Set `shared_agent_id` to the ID of a [saved agent in your project](https://developers.openai.com/api/docs/guides/agents-api/configuration#reuse-an-agent-across-sessions). Set `OPENAI_API_KEY` to a project key with [vault permissions](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults#permissions). Set `CUSTOMER_A_GITHUB_TOKEN` and `CUSTOMER_B_GITHUB_TOKEN` to read-only tokens for two repositories you control.
+Copy the program into `isolate-customer-sessions.py`. Set `shared_agent_id` to the ID of a [saved agent in your project](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#reuse-an-agent-across-sessions). Set `OPENAI_API_KEY` to a project key with [vault permissions](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md#permissions). Set `CUSTOMER_A_GITHUB_TOKEN` and `CUSTOMER_B_GITHUB_TOKEN` to read-only tokens for two repositories you control.
 
 With `uv`, a Python package manager, run `uv run --with openai==3.42.0 python isolate-customer-sessions.py`. Expect `Cross-customer access denied` when the finance user tries to open the proxy review, then the IDs and files for each authorized review. The program tests Herringbone’s access checks without sending a task or calling GitHub. It deletes the sessions and vaults it created when it exits.
 
