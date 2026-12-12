@@ -1357,10 +1357,7 @@ Archive Session
 using System;
 using Anthropic.Models.Beta.Sessions;
 
-SessionArchiveParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+SessionArchiveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsSession = await client.Beta.Sessions.Archive(parameters);
 

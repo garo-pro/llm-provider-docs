@@ -315,6 +315,12 @@ url: https://platform.claude.com/docs/en/api/csharp/beta
 
   - `JsonElement ErrorCode = "ip_not_in_allowed_range"`
 
+### Beta MCP Server Name Invalid Error Details
+
+- `class BetaMcpServerNameInvalidErrorDetails`
+
+  - `JsonElement ErrorCode = "mcp_server_name_invalid"`
+
 ### Beta Monetary Amount
 
 - `class BetaMonetaryAmount`
@@ -506,6 +512,20 @@ HTTP status 400, error code `gcp_project_not_verified`
   - `BetaGcpProjectNotVerifiedErrorDetails Details`
 
     - `JsonElement ErrorCode = "gcp_project_not_verified"`
+
+### AnthropicBetaMcpServerNameInvalidException
+
+HTTP status 400, error code `mcp_server_name_invalid`
+
+- `class AnthropicBetaMcpServerNameInvalidException : AnthropicBadRequestException`
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
+  - `string ErrorCode = "mcp_server_name_invalid"`
+
+  - `BetaMcpServerNameInvalidErrorDetails Details`
+
+    - `JsonElement ErrorCode = "mcp_server_name_invalid"`
 
 ### AnthropicBetaOrganizationNotEnrolledInBetaException
 
@@ -9863,6 +9883,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
 
+- `AnthropicBetaMcpServerNameInvalidException` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
 - `AnthropicMediaDownloadFailedException` (HTTP status 400, error code `media_download_failed`)
 
   One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
@@ -9985,10 +10009,7 @@ using Messages = Anthropic.Models.Messages;
 MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
-    Messages =
-    [
-        new BetaUserMessageParam("Hello, world")
-    ],
+    Messages = [new BetaUserMessageParam("Hello, world")],
     Model = Messages::Model.ClaudeOpus5_5,
 };
 
@@ -10092,10 +10113,7 @@ var client = new AnthropicBedrockMantleClient();
 MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
-    Messages =
-    [
-        new BetaUserMessageParam("Hello, world")
-    ],
+    Messages = [new BetaUserMessageParam("Hello, world")],
     Model = "anthropic.claude-opus-5-5",
 };
 
@@ -14059,6 +14077,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
 
+- `AnthropicBetaMcpServerNameInvalidException` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
 - `AnthropicMediaProcessingFailedException` (HTTP status 400, error code `media_processing_failed`)
 
   The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
@@ -14112,10 +14134,7 @@ using Messages = Anthropic.Models.Messages;
 
 MessageCountTokensParams parameters = new()
 {
-    Messages =
-    [
-        new BetaUserMessageParam("Hello, world")
-    ],
+    Messages = [new BetaUserMessageParam("Hello, world")],
     Model = Messages::Model.ClaudeOpus5_5,
 };
 
@@ -14147,10 +14166,7 @@ var client = new AnthropicBedrockMantleClient();
 
 MessageCountTokensParams parameters = new()
 {
-    Messages =
-    [
-        new BetaUserMessageParam("Hello, world")
-    ],
+    Messages = [new BetaUserMessageParam("Hello, world")],
     Model = "anthropic.claude-opus-5-5",
 };
 
@@ -18717,8 +18733,8 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
-using Messages = Anthropic.Models.Beta.Messages;
 using Anthropic.Models.Beta.Messages.Batches;
+using Messages = Anthropic.Models.Beta.Messages;
 using ModelsMessages = Anthropic.Models.Messages;
 
 BatchCreateParams parameters = new()
@@ -18731,10 +18747,7 @@ BatchCreateParams parameters = new()
             Params = new()
             {
                 MaxTokens = 1024,
-                Messages =
-                [
-                    new Messages::BetaUserMessageParam("Hello, world")
-                ],
+                Messages = [new Messages::BetaUserMessageParam("Hello, world")],
                 Model = ModelsMessages::Model.ClaudeOpus5_5,
                 BillingPolicy = new() { BillTo = Messages::BetaBillTo.Self },
                 CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
@@ -18760,19 +18773,13 @@ BatchCreateParams parameters = new()
                         {
                             ClearAtLeast = new(0),
                             ClearToolInputs = true,
-                            ExcludeTools =
-                            [
-                                "string"
-                            ],
+                            ExcludeTools = ["string"],
                             Keep = new(0),
                             Trigger = new Messages::BetaInputTokensTrigger(1),
                         },
                     ],
                 },
-                Diagnostics = new()
-                {
-                    PreviousMessageID = "previous_message_id"
-                },
+                Diagnostics = new() { PreviousMessageID = "previous_message_id" },
                 FallbackCreditToken = "x",
                 Fallbacks = new Messages::Default(),
                 InferenceGeo = "inference_geo",
@@ -18783,20 +18790,10 @@ BatchCreateParams parameters = new()
                         Name = "name",
                         Url = "url",
                         AuthorizationToken = "authorization_token",
-                        ToolConfiguration = new()
-                        {
-                            AllowedTools =
-                            [
-                                "string"
-                            ],
-                            Enabled = true,
-                        },
+                        ToolConfiguration = new() { AllowedTools = ["string"], Enabled = true },
                     },
                 ],
-                Metadata = new()
-                {
-                    UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b"
-                },
+                Metadata = new() { UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b" },
                 OutputConfig = new()
                 {
                     Effort = Messages::Effort.Low,
@@ -18804,31 +18801,23 @@ BatchCreateParams parameters = new()
                     {
                         Schema = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                     },
-                    TaskBudget = new()
-                    {
-                        Total = 1024,
-                        Remaining = 0,
-                    },
+                    TaskBudget = new() { Total = 1024, Remaining = 0 },
                 },
                 OutputFormat = new()
                 {
                     Schema = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") }
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                 },
                 ServiceTier = ServiceTier.Auto,
                 Speed = Speed.Standard,
-                StopSequences =
-                [
-                    "string"
-                ],
+                StopSequences = ["string"],
                 Stream = false,
                 System = new(
-
                     [
                         new Messages::BetaTextBlockParam()
                         {
@@ -18857,10 +18846,7 @@ BatchCreateParams parameters = new()
                     Display = Messages::Display.Summarized,
                 },
                 Thread = new Messages::BetaThreadCreateParams(),
-                ToolChoice = new Messages::BetaToolChoiceAuto()
-                {
-                    DisableParallelToolUse = true
-                },
+                ToolChoice = new Messages::BetaToolChoiceAuto() { DisableParallelToolUse = true },
                 Tools =
                 [
                     new Messages::BetaTool()
@@ -18869,33 +18855,33 @@ BatchCreateParams parameters = new()
                         {
                             Properties = new Dictionary<string, JsonElement>()
                             {
-                                { "location", JsonSerializer.Deserialize<JsonElement>(
-                                    """
-                                    {
-                                      "description": "The city and state, e.g. San Francisco, CA",
-                                      "type": "string"
-                                    }
-                                    """
-                                ) },
-                                { "unit", JsonSerializer.Deserialize<JsonElement>(
-                                    """
-                                    {
-                                      "description": "Unit for the output - one of (celsius, fahrenheit)",
-                                      "type": "string"
-                                    }
-                                    """
-                                ) },
+                                {
+                                    "location",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "The city and state, e.g. San Francisco, CA",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                                {
+                                    "unit",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
                             },
-                            Required =
-                            [
-                                "location"
-                            ],
+                            Required = ["location"],
                         },
                         Name = "name",
-                        AllowedCallers =
-                        [
-                            Messages::BetaToolAllowedCaller.Direct
-                        ],
+                        AllowedCallers = [Messages::BetaToolAllowedCaller.Direct],
                         CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
                         DeferLoading = true,
                         Description = "Get the current weather in a given location",
@@ -24238,7 +24224,11 @@ using Anthropic.Models.Beta.Messages.Batches;
 
 BatchResultsParams parameters = new() { MessageBatchID = "message_batch_id" };
 
-await foreach (var betaMessageBatchIndividualResponse in client.Beta.Messages.Batches.ResultsStreaming(parameters))
+await foreach (
+    var betaMessageBatchIndividualResponse in client.Beta.Messages.Batches.ResultsStreaming(
+        parameters
+    )
+)
 {
     Console.WriteLine(betaMessageBatchIndividualResponse);
 }
@@ -28215,10 +28205,7 @@ Get Agent
 using System;
 using Anthropic.Models.Beta.Agents;
 
-AgentRetrieveParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+AgentRetrieveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var betaManagedAgentsAgent = await client.Beta.Agents.Retrieve(parameters);
 
@@ -30123,10 +30110,7 @@ Update Agent
 using System;
 using Anthropic.Models.Beta.Agents;
 
-AgentUpdateParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+AgentUpdateParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var betaManagedAgentsAgent = await client.Beta.Agents.Update(parameters);
 
@@ -31175,10 +31159,7 @@ Archive Agent
 using System;
 using Anthropic.Models.Beta.Agents;
 
-AgentArchiveParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+AgentArchiveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var betaManagedAgentsAgent = await client.Beta.Agents.Archive(parameters);
 
@@ -32239,10 +32220,7 @@ List Agent Versions
 using System;
 using Anthropic.Models.Beta.Agents.Versions;
 
-VersionListParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+VersionListParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var page = await client.Beta.Agents.Versions.List(parameters);
 await foreach (var item in page.Paginate())
@@ -33507,10 +33485,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Environments;
 
-EnvironmentRetrieveParams parameters = new()
-{
-    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW"
-};
+EnvironmentRetrieveParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
 
 var betaEnvironment = await client.Beta.Environments.Retrieve(parameters);
 
@@ -34002,10 +33977,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Environments;
 
-EnvironmentUpdateParams parameters = new()
-{
-    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW"
-};
+EnvironmentUpdateParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
 
 var betaEnvironment = await client.Beta.Environments.Update(parameters);
 
@@ -34255,10 +34227,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Environments;
 
-EnvironmentDeleteParams parameters = new()
-{
-    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW"
-};
+EnvironmentDeleteParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
 
 var betaEnvironmentDeleteResponse = await client.Beta.Environments.Delete(parameters);
 
@@ -34594,10 +34563,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Environments;
 
-EnvironmentArchiveParams parameters = new()
-{
-    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW"
-};
+EnvironmentArchiveParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
 
 var betaEnvironment = await client.Beta.Environments.Archive(parameters);
 
@@ -35225,10 +35191,7 @@ Long poll for work items in the queue.
 using System;
 using Anthropic.Models.Beta.Environments.Work;
 
-WorkPollParams parameters = new()
-{
-    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW"
-};
+WorkPollParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
 
 var betaSelfHostedWork = await client.Beta.Environments.Work.Poll(parameters);
 
@@ -36379,10 +36342,7 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 using System;
 using Anthropic.Models.Beta.Environments.Work;
 
-WorkListParams parameters = new()
-{
-    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW"
-};
+WorkListParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
 
 var page = await client.Beta.Environments.Work.List(parameters);
 await foreach (var item in page.Paginate())
@@ -36957,10 +36917,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Environments.Work;
 
-WorkStatsParams parameters = new()
-{
-    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW"
-};
+WorkStatsParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
 
 var betaSelfHostedWorkQueueStats = await client.Beta.Environments.Work.Stats(parameters);
 
@@ -42597,10 +42554,7 @@ Get Session
 using System;
 using Anthropic.Models.Beta.Sessions;
 
-SessionRetrieveParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+SessionRetrieveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsSession = await client.Beta.Sessions.Retrieve(parameters);
 
@@ -44111,10 +44065,7 @@ Update Session
 using System;
 using Anthropic.Models.Beta.Sessions;
 
-SessionUpdateParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+SessionUpdateParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsSession = await client.Beta.Sessions.Update(parameters);
 
@@ -44439,10 +44390,7 @@ Delete Session
 using System;
 using Anthropic.Models.Beta.Sessions;
 
-SessionDeleteParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+SessionDeleteParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsDeletedSession = await client.Beta.Sessions.Delete(parameters);
 
@@ -45810,10 +45758,7 @@ Archive Session
 using System;
 using Anthropic.Models.Beta.Sessions;
 
-SessionArchiveParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+SessionArchiveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsSession = await client.Beta.Sessions.Archive(parameters);
 
@@ -49438,10 +49383,7 @@ List Events
 using System;
 using Anthropic.Models.Beta.Sessions.Events;
 
-EventListParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+EventListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var page = await client.Beta.Sessions.Events.List(parameters);
 await foreach (var item in page.Paginate())
@@ -50474,10 +50416,7 @@ EventSendParams parameters = new()
     Events =
     [
         new BetaManagedAgentsUserMessageEventParams(
-
-            [
-                new BetaManagedAgentsTextBlock("Where is my order #1234?")
-            ]
+            [new BetaManagedAgentsTextBlock("Where is my order #1234?")]
         ),
     ],
 };
@@ -53925,12 +53864,13 @@ Stream Events
 using System;
 using Anthropic.Models.Beta.Sessions.Events;
 
-EventStreamParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+EventStreamParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
-await foreach (var betaManagedAgentsStreamSessionEvents in client.Beta.Sessions.Events.StreamStreaming(parameters))
+await foreach (
+    var betaManagedAgentsStreamSessionEvents in client.Beta.Sessions.Events.StreamStreaming(
+        parameters
+    )
+)
 {
     Console.WriteLine(betaManagedAgentsStreamSessionEvents);
 }
@@ -54492,10 +54432,7 @@ List Session Resources
 using System;
 using Anthropic.Models.Beta.Sessions.Resources;
 
-ResourceListParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+ResourceListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var page = await client.Beta.Sessions.Resources.List(parameters);
 await foreach (var item in page.Paginate())
@@ -55373,7 +55310,9 @@ ResourceDeleteParams parameters = new()
     ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
 };
 
-var betaManagedAgentsDeleteSessionResource = await client.Beta.Sessions.Resources.Delete(parameters);
+var betaManagedAgentsDeleteSessionResource = await client.Beta.Sessions.Resources.Delete(
+    parameters
+);
 
 Console.WriteLine(betaManagedAgentsDeleteSessionResource);
 ```
@@ -56443,10 +56382,7 @@ List Session Threads
 using System;
 using Anthropic.Models.Beta.Sessions.Threads;
 
-ThreadListParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+ThreadListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var page = await client.Beta.Sessions.Threads.List(parameters);
 await foreach (var item in page.Paginate())
@@ -65603,7 +65539,11 @@ EventStreamParams parameters = new()
     ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
 };
 
-await foreach (var betaManagedAgentsStreamSessionThreadEvents in client.Beta.Sessions.Threads.Events.StreamStreaming(parameters))
+await foreach (
+    var betaManagedAgentsStreamSessionThreadEvents in client.Beta.Sessions.Threads.Events.StreamStreaming(
+        parameters
+    )
+)
 {
     Console.WriteLine(betaManagedAgentsStreamSessionThreadEvents);
 }
@@ -66732,12 +66672,7 @@ DeploymentCreateParams parameters = new()
     InitialEvents =
     [
         new BetaManagedAgentsUserMessageEventParams(
-
-            [
-                new BetaManagedAgentsTextBlock(
-                    "Compile yesterday's orders into report.md."
-                ),
-            ]
+            [new BetaManagedAgentsTextBlock("Compile yesterday's orders into report.md.")]
         ),
     ],
     Name = "Daily order report",
@@ -68344,10 +68279,7 @@ Get Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentRetrieveParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentRetrieveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Retrieve(parameters);
 
@@ -69508,10 +69440,7 @@ Update Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentUpdateParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentUpdateParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Update(parameters);
 
@@ -70294,10 +70223,7 @@ Archive Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentArchiveParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentArchiveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Archive(parameters);
 
@@ -70766,10 +70692,7 @@ Run Deployment Now
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentRunParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentRunParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeploymentRun = await client.Beta.Deployments.Run(parameters);
 
@@ -71519,10 +71442,7 @@ Pause Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentPauseParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentPauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Pause(parameters);
 
@@ -72305,10 +72225,7 @@ Unpause Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentUnpauseParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentUnpauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Unpause(parameters);
 
@@ -73264,10 +73181,7 @@ Get Deployment Run
 using System;
 using Anthropic.Models.Beta.DeploymentRuns;
 
-DeploymentRunRetrieveParams parameters = new()
-{
-    DeploymentRunID = "deployment_run_id"
-};
+DeploymentRunRetrieveParams parameters = new() { DeploymentRunID = "deployment_run_id" };
 
 var betaManagedAgentsDeploymentRun = await client.Beta.DeploymentRuns.Retrieve(parameters);
 
@@ -74024,10 +73938,7 @@ Retrieve a Vault
 using System;
 using Anthropic.Models.Beta.Vaults;
 
-VaultRetrieveParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+VaultRetrieveParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var betaManagedAgentsVault = await client.Beta.Vaults.Retrieve(parameters);
 
@@ -74278,10 +74189,7 @@ Update a Vault
 using System;
 using Anthropic.Models.Beta.Vaults;
 
-VaultUpdateParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+VaultUpdateParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var betaManagedAgentsVault = await client.Beta.Vaults.Update(parameters);
 
@@ -74496,10 +74404,7 @@ Delete a Vault
 using System;
 using Anthropic.Models.Beta.Vaults;
 
-VaultDeleteParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+VaultDeleteParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var betaManagedAgentsDeletedVault = await client.Beta.Vaults.Delete(parameters);
 
@@ -74733,10 +74638,7 @@ Archive a Vault
 using System;
 using Anthropic.Models.Beta.Vaults;
 
-VaultArchiveParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+VaultArchiveParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var betaManagedAgentsVault = await client.Beta.Vaults.Archive(parameters);
 
@@ -75659,10 +75561,7 @@ List Credentials
 using System;
 using Anthropic.Models.Beta.Vaults.Credentials;
 
-CredentialListParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+CredentialListParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var page = await client.Beta.Vaults.Credentials.List(parameters);
 await foreach (var item in page.Paginate())
@@ -77459,7 +77358,9 @@ CredentialMcpOAuthValidateParams parameters = new()
     CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
 };
 
-var betaManagedAgentsCredentialValidation = await client.Beta.Vaults.Credentials.McpOAuthValidate(parameters);
+var betaManagedAgentsCredentialValidation = await client.Beta.Vaults.Credentials.McpOAuthValidate(
+    parameters
+);
 
 Console.WriteLine(betaManagedAgentsCredentialValidation);
 ```
@@ -78264,10 +78165,7 @@ Retrieve a Memory Store
 using System;
 using Anthropic.Models.Beta.MemoryStores;
 
-MemoryStoreRetrieveParams parameters = new()
-{
-    MemoryStoreID = "memory_store_id"
-};
+MemoryStoreRetrieveParams parameters = new() { MemoryStoreID = "memory_store_id" };
 
 var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Retrieve(parameters);
 
@@ -78543,10 +78441,7 @@ Update a Memory Store
 using System;
 using Anthropic.Models.Beta.MemoryStores;
 
-MemoryStoreUpdateParams parameters = new()
-{
-    MemoryStoreID = "memory_store_id"
-};
+MemoryStoreUpdateParams parameters = new() { MemoryStoreID = "memory_store_id" };
 
 var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Update(parameters);
 
@@ -78764,10 +78659,7 @@ Delete a Memory Store
 using System;
 using Anthropic.Models.Beta.MemoryStores;
 
-MemoryStoreDeleteParams parameters = new()
-{
-    MemoryStoreID = "memory_store_id"
-};
+MemoryStoreDeleteParams parameters = new() { MemoryStoreID = "memory_store_id" };
 
 var betaManagedAgentsDeletedMemoryStore = await client.Beta.MemoryStores.Delete(parameters);
 
@@ -79015,10 +78907,7 @@ Archive a Memory Store
 using System;
 using Anthropic.Models.Beta.MemoryStores;
 
-MemoryStoreArchiveParams parameters = new()
-{
-    MemoryStoreID = "memory_store_id"
-};
+MemoryStoreArchiveParams parameters = new() { MemoryStoreID = "memory_store_id" };
 
 var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Archive(parameters);
 
@@ -80214,11 +80103,7 @@ Update a Memory
 using System;
 using Anthropic.Models.Beta.MemoryStores.Memories;
 
-MemoryUpdateParams parameters = new()
-{
-    MemoryStoreID = "memory_store_id",
-    MemoryID = "memory_id",
-};
+MemoryUpdateParams parameters = new() { MemoryStoreID = "memory_store_id", MemoryID = "memory_id" };
 
 var betaManagedAgentsMemory = await client.Beta.MemoryStores.Memories.Update(parameters);
 
@@ -80448,11 +80333,7 @@ Delete a Memory
 using System;
 using Anthropic.Models.Beta.MemoryStores.Memories;
 
-MemoryDeleteParams parameters = new()
-{
-    MemoryStoreID = "memory_store_id",
-    MemoryID = "memory_id",
-};
+MemoryDeleteParams parameters = new() { MemoryStoreID = "memory_store_id", MemoryID = "memory_id" };
 
 var betaManagedAgentsDeletedMemory = await client.Beta.MemoryStores.Memories.Delete(parameters);
 
@@ -80840,10 +80721,7 @@ List Memory Versions
 using System;
 using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
 
-MemoryVersionListParams parameters = new()
-{
-    MemoryStoreID = "memory_store_id"
-};
+MemoryVersionListParams parameters = new() { MemoryStoreID = "memory_store_id" };
 
 var page = await client.Beta.MemoryStores.MemoryVersions.List(parameters);
 await foreach (var item in page.Paginate())
@@ -81217,7 +81095,9 @@ MemoryVersionRetrieveParams parameters = new()
     MemoryVersionID = "memory_version_id",
 };
 
-var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Retrieve(parameters);
+var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Retrieve(
+    parameters
+);
 
 Console.WriteLine(betaManagedAgentsMemoryVersion);
 ```
@@ -81576,7 +81456,9 @@ MemoryVersionRedactParams parameters = new()
     MemoryVersionID = "memory_version_id",
 };
 
-var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Redact(parameters);
+var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Redact(
+    parameters
+);
 
 Console.WriteLine(betaManagedAgentsMemoryVersion);
 ```
@@ -81884,10 +81766,7 @@ using System;
 using System.Text;
 using Anthropic.Models.Beta.Files;
 
-FileUploadParams parameters = new()
-{
-    File = Encoding.UTF8.GetBytes("Example data")
-};
+FileUploadParams parameters = new() { File = Encoding.UTF8.GetBytes("Example data") };
 
 var betaFileMetadata = await client.Beta.Files.Upload(parameters);
 
@@ -83229,6 +83108,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `AnthropicStorageQuotaExceededException` (HTTP status 400, error code `storage_quota_exceeded`)
+
+  The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
+
 - `AnthropicCmekContextUnavailableException` (HTTP status 503, error code `cmek_context_unavailable`)
 
   The workspace's encryption settings could not be read, so the request was refused. Retry in a few minutes.
@@ -83240,13 +83123,7 @@ using System;
 using System.Text;
 using Anthropic.Models.Beta.Skills;
 
-SkillCreateParams parameters = new()
-{
-    Files =
-    [
-        Encoding.UTF8.GetBytes("Example data")
-    ],
-};
+SkillCreateParams parameters = new() { Files = [Encoding.UTF8.GetBytes("Example data")] };
 
 var betaSkill = await client.Beta.Skills.Create(parameters);
 
@@ -84333,6 +84210,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `AnthropicStorageQuotaExceededException` (HTTP status 400, error code `storage_quota_exceeded`)
+
+  The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
+
 - `AnthropicCmekContextUnavailableException` (HTTP status 503, error code `cmek_context_unavailable`)
 
   The workspace's encryption settings could not be read, so the request was refused. Retry in a few minutes.
@@ -84347,10 +84228,7 @@ using Anthropic.Models.Beta.Skills.Versions;
 VersionCreateParams parameters = new()
 {
     SkillID = "skill_id",
-    Files =
-    [
-        Encoding.UTF8.GetBytes("Example data")
-    ],
+    Files = [Encoding.UTF8.GetBytes("Example data")],
 };
 
 var betaSkillVersion = await client.Beta.Skills.Versions.Create(parameters);
@@ -84832,11 +84710,7 @@ Download a skill version's content as a zip archive.
 using System;
 using Anthropic.Models.Beta.Skills.Versions;
 
-VersionDownloadParams parameters = new()
-{
-    SkillID = "skill_id",
-    Version = "version",
-};
+VersionDownloadParams parameters = new() { SkillID = "skill_id", Version = "version" };
 
 var response = await client.Beta.Skills.Versions.Download(parameters);
 
@@ -85083,11 +84957,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Skills.Versions;
 
-VersionRetrieveParams parameters = new()
-{
-    SkillID = "skill_id",
-    Version = "version",
-};
+VersionRetrieveParams parameters = new() { SkillID = "skill_id", Version = "version" };
 
 var betaSkillVersion = await client.Beta.Skills.Versions.Retrieve(parameters);
 
@@ -85322,11 +85192,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Skills.Versions;
 
-VersionDeleteParams parameters = new()
-{
-    SkillID = "skill_id",
-    Version = "version",
-};
+VersionDeleteParams parameters = new() { SkillID = "skill_id", Version = "version" };
 
 var betaDeletedSkillVersion = await client.Beta.Skills.Versions.Delete(parameters);
 
@@ -86929,10 +86795,7 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 using System;
 using Anthropic.Models.Beta.UserProfiles;
 
-UserProfileRetrieveParams parameters = new()
-{
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
-};
+UserProfileRetrieveParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
 
 var betaUserProfile = await client.Beta.UserProfiles.Retrieve(parameters);
 
@@ -87495,10 +87358,7 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 using System;
 using Anthropic.Models.Beta.UserProfiles;
 
-UserProfileUpdateParams parameters = new()
-{
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
-};
+UserProfileUpdateParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
 
 var betaUserProfile = await client.Beta.UserProfiles.Update(parameters);
 
@@ -87743,10 +87603,7 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 using System;
 using Anthropic.Models.Beta.UserProfiles;
 
-UserProfileDeleteParams parameters = new()
-{
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
-};
+UserProfileDeleteParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
 
 var betaDeletedUserProfile = await client.Beta.UserProfiles.Delete(parameters);
 
@@ -87966,7 +87823,7 @@ using Anthropic.Models.Beta.UserProfiles;
 
 UserProfileCreateEnrollmentUrlParams parameters = new()
 {
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
 };
 
 var betaUserProfileEnrollmentUrl = await client.Beta.UserProfiles.CreateEnrollmentUrl(parameters);
@@ -88714,7 +88571,7 @@ using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
 
 EligibilityListRetrieveParams parameters = new()
 {
-    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2"
+    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
 };
 
 var betaEligibilityList = await client.Beta.UserProfiles.EligibilityLists.Retrieve(parameters);
@@ -88935,7 +88792,7 @@ using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
 
 EligibilityListDownloadParams parameters = new()
 {
-    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2"
+    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
 };
 
 var response = await client.Beta.UserProfiles.EligibilityLists.Download(parameters);
@@ -89515,12 +89372,10 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
 using System;
 using Anthropic.Models.Beta.UserProfiles.Providers.Google.DataControls;
 
-DataControlRetrieveParams parameters = new()
-{
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
-};
+DataControlRetrieveParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
 
-var betaGoogleManagedDataControls = await client.Beta.UserProfiles.Providers.Google.DataControls.Retrieve(parameters);
+var betaGoogleManagedDataControls =
+    await client.Beta.UserProfiles.Providers.Google.DataControls.Retrieve(parameters);
 
 Console.WriteLine(betaGoogleManagedDataControls);
 ```
@@ -90128,12 +89983,10 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
 using System;
 using Anthropic.Models.Beta.UserProfiles.Providers.Google.DataControls;
 
-DataControlUpdateParams parameters = new()
-{
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
-};
+DataControlUpdateParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
 
-var betaGoogleManagedDataControls = await client.Beta.UserProfiles.Providers.Google.DataControls.Update(parameters);
+var betaGoogleManagedDataControls =
+    await client.Beta.UserProfiles.Providers.Google.DataControls.Update(parameters);
 
 Console.WriteLine(betaGoogleManagedDataControls);
 ```
@@ -90647,10 +90500,7 @@ using Anthropic.Models.Beta.Dreams;
 
 DreamCreateParams parameters = new()
 {
-    Inputs =
-    [
-        new BetaDreamMemoryStoreInput("x")
-    ],
+    Inputs = [new BetaDreamMemoryStoreInput("x")],
     Model = "string",
 };
 
@@ -101854,10 +101704,7 @@ Retrieve a single external key config in the caller's organization by ID.
 using System;
 using Anthropic.Models.Beta.Organization.ExternalKeys;
 
-ExternalKeyRetrieveParams parameters = new()
-{
-    ExternalKeyID = "external_key_id"
-};
+ExternalKeyRetrieveParams parameters = new() { ExternalKeyID = "external_key_id" };
 
 var betaExternalKey = await client.Beta.Organization.ExternalKeys.Retrieve(parameters);
 
@@ -102093,10 +101940,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ExternalKeys;
 
-ExternalKeyUpdateParams parameters = new()
-{
-    ExternalKeyID = "external_key_id"
-};
+ExternalKeyUpdateParams parameters = new() { ExternalKeyID = "external_key_id" };
 
 var betaExternalKey = await client.Beta.Organization.ExternalKeys.Update(parameters);
 
@@ -102174,10 +102018,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ExternalKeys;
 
-ExternalKeyDeleteParams parameters = new()
-{
-    ExternalKeyID = "external_key_id"
-};
+ExternalKeyDeleteParams parameters = new() { ExternalKeyID = "external_key_id" };
 
 var externalKey = await client.Beta.Organization.ExternalKeys.Delete(parameters);
 
@@ -102253,10 +102094,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ExternalKeys;
 
-ExternalKeyValidateParams parameters = new()
-{
-    ExternalKeyID = "external_key_id"
-};
+ExternalKeyValidateParams parameters = new() { ExternalKeyID = "external_key_id" };
 
 var response = await client.Beta.Organization.ExternalKeys.Validate(parameters);
 
@@ -103397,10 +103235,7 @@ Retrieve a federation issuer by its ID (`fdis_...`).
 using System;
 using Anthropic.Models.Beta.Organization.Federation.Issuers;
 
-IssuerRetrieveParams parameters = new()
-{
-    FederationIssuerID = "federation_issuer_id"
-};
+IssuerRetrieveParams parameters = new() { FederationIssuerID = "federation_issuer_id" };
 
 var betaFederationIssuer = await client.Beta.Organization.Federation.Issuers.Retrieve(parameters);
 
@@ -103841,10 +103676,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.Federation.Issuers;
 
-IssuerUpdateParams parameters = new()
-{
-    FederationIssuerID = "federation_issuer_id"
-};
+IssuerUpdateParams parameters = new() { FederationIssuerID = "federation_issuer_id" };
 
 var betaFederationIssuer = await client.Beta.Organization.Federation.Issuers.Update(parameters);
 
@@ -104207,10 +104039,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.Federation.Issuers;
 
-IssuerArchiveParams parameters = new()
-{
-    FederationIssuerID = "federation_issuer_id"
-};
+IssuerArchiveParams parameters = new() { FederationIssuerID = "federation_issuer_id" };
 
 var betaFederationIssuer = await client.Beta.Organization.Federation.Issuers.Archive(parameters);
 
@@ -105382,10 +105211,7 @@ Retrieve a federation rule by its ID (`fdrl_...`).
 using System;
 using Anthropic.Models.Beta.Organization.Federation.Rules;
 
-RuleRetrieveParams parameters = new()
-{
-    FederationRuleID = "federation_rule_id"
-};
+RuleRetrieveParams parameters = new() { FederationRuleID = "federation_rule_id" };
 
 var betaFederationRule = await client.Beta.Organization.Federation.Rules.Retrieve(parameters);
 
@@ -106181,10 +106007,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.Federation.Rules;
 
-RuleArchiveParams parameters = new()
-{
-    FederationRuleID = "federation_rule_id"
-};
+RuleArchiveParams parameters = new() { FederationRuleID = "federation_rule_id" };
 
 var betaFederationRule = await client.Beta.Organization.Federation.Rules.Archive(parameters);
 
@@ -106466,7 +106289,9 @@ WorkspaceAddParams parameters = new()
     WorkspaceID = "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
 };
 
-var betaFederationRuleWorkspace = await client.Beta.Organization.Federation.Rules.Workspaces.Add(parameters);
+var betaFederationRuleWorkspace = await client.Beta.Organization.Federation.Rules.Workspaces.Add(
+    parameters
+);
 
 Console.WriteLine(betaFederationRuleWorkspace);
 ```
@@ -106704,10 +106529,7 @@ rules with `applies_to_all_workspaces` or a legacy single
 using System;
 using Anthropic.Models.Beta.Organization.Federation.Rules.Workspaces;
 
-WorkspaceListParams parameters = new()
-{
-    FederationRuleID = "federation_rule_id"
-};
+WorkspaceListParams parameters = new() { FederationRuleID = "federation_rule_id" };
 
 var page = await client.Beta.Organization.Federation.Rules.Workspaces.List(parameters);
 await foreach (var item in page.Paginate())
@@ -107122,11 +106944,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.Invites;
 
-InviteCreateParams parameters = new()
-{
-    Email = "user@example.com",
-    Role = Role.User,
-};
+InviteCreateParams parameters = new() { Email = "user@example.com", Role = Role.User };
 
 var betaOrganizationInvite = await client.Beta.Organization.Invites.Create(parameters);
 
@@ -108311,10 +108129,7 @@ Retrieve a service account by its ID (`svac_...`).
 using System;
 using Anthropic.Models.Beta.Organization.ServiceAccounts;
 
-ServiceAccountRetrieveParams parameters = new()
-{
-    ServiceAccountID = "service_account_id"
-};
+ServiceAccountRetrieveParams parameters = new() { ServiceAccountID = "service_account_id" };
 
 var betaServiceAccount = await client.Beta.Organization.ServiceAccounts.Retrieve(parameters);
 
@@ -108603,10 +108418,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ServiceAccounts;
 
-ServiceAccountUpdateParams parameters = new()
-{
-    ServiceAccountID = "service_account_id"
-};
+ServiceAccountUpdateParams parameters = new() { ServiceAccountID = "service_account_id" };
 
 var betaServiceAccount = await client.Beta.Organization.ServiceAccounts.Update(parameters);
 
@@ -108885,10 +108697,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ServiceAccounts;
 
-ServiceAccountArchiveParams parameters = new()
-{
-    ServiceAccountID = "service_account_id"
-};
+ServiceAccountArchiveParams parameters = new() { ServiceAccountID = "service_account_id" };
 
 var betaServiceAccount = await client.Beta.Organization.ServiceAccounts.Archive(parameters);
 
@@ -109158,7 +108967,8 @@ WorkspaceAddParams parameters = new()
     WorkspaceRole = BetaNoBillingWorkspaceRole.WorkspaceAdmin,
 };
 
-var betaServiceAccountWorkspaceMember = await client.Beta.Organization.ServiceAccounts.Workspaces.Add(parameters);
+var betaServiceAccountWorkspaceMember =
+    await client.Beta.Organization.ServiceAccounts.Workspaces.Add(parameters);
 
 Console.WriteLine(betaServiceAccountWorkspaceMember);
 ```
@@ -109412,10 +109222,7 @@ page to recover.
 using System;
 using Anthropic.Models.Beta.Organization.ServiceAccounts.Workspaces;
 
-WorkspaceListParams parameters = new()
-{
-    ServiceAccountID = "service_account_id"
-};
+WorkspaceListParams parameters = new() { ServiceAccountID = "service_account_id" };
 
 var page = await client.Beta.Organization.ServiceAccounts.Workspaces.List(parameters);
 await foreach (var item in page.Paginate())
@@ -110772,10 +110579,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ExternalStorage;
 
-ExternalStorageRetrieveParams parameters = new()
-{
-    ExternalStorageID = "external_storage_id"
-};
+ExternalStorageRetrieveParams parameters = new() { ExternalStorageID = "external_storage_id" };
 
 var betaExternalStorage = await client.Beta.Organization.ExternalStorage.Retrieve(parameters);
 
@@ -111372,10 +111176,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ExternalStorage;
 
-ExternalStorageDeleteParams parameters = new()
-{
-    ExternalStorageID = "external_storage_id"
-};
+ExternalStorageDeleteParams parameters = new() { ExternalStorageID = "external_storage_id" };
 
 var betaDeletedExternalStorage = await client.Beta.Organization.ExternalStorage.Delete(parameters);
 
@@ -111736,10 +111537,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ExternalStorage;
 
-ExternalStorageActivateParams parameters = new()
-{
-    ExternalStorageID = "external_storage_id"
-};
+ExternalStorageActivateParams parameters = new() { ExternalStorageID = "external_storage_id" };
 
 var betaExternalStorage = await client.Beta.Organization.ExternalStorage.Activate(parameters);
 
@@ -112335,7 +112133,8 @@ using Anthropic.Models.Beta.Organization.Providers.Google.Projects.DataControls;
 
 DataControlRetrieveParams parameters = new() { ProjectNumber = "123456789012" };
 
-var betaGoogleManagedProjectDataControls = await client.Beta.Organization.Providers.Google.Projects.DataControls.Retrieve(parameters);
+var betaGoogleManagedProjectDataControls =
+    await client.Beta.Organization.Providers.Google.Projects.DataControls.Retrieve(parameters);
 
 Console.WriteLine(betaGoogleManagedProjectDataControls);
 ```
@@ -112997,7 +112796,8 @@ using Anthropic.Models.Beta.Organization.Providers.Google.Projects.DataControls;
 
 DataControlUpdateParams parameters = new() { ProjectNumber = "123456789012" };
 
-var betaGoogleManagedProjectDataControls = await client.Beta.Organization.Providers.Google.Projects.DataControls.Update(parameters);
+var betaGoogleManagedProjectDataControls =
+    await client.Beta.Organization.Providers.Google.Projects.DataControls.Update(parameters);
 
 Console.WriteLine(betaGoogleManagedProjectDataControls);
 ```
@@ -113348,11 +113148,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.Users;
 
-UserUpdateParams parameters = new()
-{
-    UserID = "user_id",
-    Role = Role.User,
-};
+UserUpdateParams parameters = new() { UserID = "user_id", Role = Role.User };
 
 var betaOrganizationUser = await client.Beta.Organization.Users.Update(parameters);
 
@@ -116265,17 +116061,12 @@ RateLimitUpdateParams parameters = new()
 {
     WorkspaceID = "workspace_id",
     RateLimitID = "rate_limit_id",
-    Limits =
-    [
-        new()
-        {
-            Type = BetaWorkspaceRateLimitType.FastItpmca,
-            Value = 0,
-        },
-    ],
+    Limits = [new() { Type = BetaWorkspaceRateLimitType.FastItpmca, Value = 0 }],
 };
 
-var betaWorkspaceRateLimit = await client.Beta.Organization.Workspaces.RateLimits.Update(parameters);
+var betaWorkspaceRateLimit = await client.Beta.Organization.Workspaces.RateLimits.Update(
+    parameters
+);
 
 Console.WriteLine(betaWorkspaceRateLimit);
 ```
@@ -116563,11 +116354,7 @@ Get Workspace Member
 using System;
 using Anthropic.Models.Beta.Organization.Workspaces.Members;
 
-MemberRetrieveParams parameters = new()
-{
-    WorkspaceID = "workspace_id",
-    UserID = "user_id",
-};
+MemberRetrieveParams parameters = new() { WorkspaceID = "workspace_id", UserID = "user_id" };
 
 var betaWorkspaceMember = await client.Beta.Organization.Workspaces.Members.Retrieve(parameters);
 
@@ -116735,11 +116522,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.Workspaces.Members;
 
-MemberRemoveParams parameters = new()
-{
-    WorkspaceID = "workspace_id",
-    UserID = "user_id",
-};
+MemberRemoveParams parameters = new() { WorkspaceID = "workspace_id", UserID = "user_id" };
 
 var member = await client.Beta.Organization.Workspaces.Members.Remove(parameters);
 
@@ -117259,7 +117042,8 @@ ServiceAccountAddParams parameters = new()
     WorkspaceRole = BetaNoBillingWorkspaceRole.WorkspaceAdmin,
 };
 
-var betaServiceAccountWorkspaceMember = await client.Beta.Organization.Workspaces.ServiceAccounts.Add(parameters);
+var betaServiceAccountWorkspaceMember =
+    await client.Beta.Organization.Workspaces.ServiceAccounts.Add(parameters);
 
 Console.WriteLine(betaServiceAccountWorkspaceMember);
 ```
@@ -117506,7 +117290,8 @@ ServiceAccountRetrieveParams parameters = new()
     ServiceAccountID = "service_account_id",
 };
 
-var betaServiceAccountWorkspaceMember = await client.Beta.Organization.Workspaces.ServiceAccounts.Retrieve(parameters);
+var betaServiceAccountWorkspaceMember =
+    await client.Beta.Organization.Workspaces.ServiceAccounts.Retrieve(parameters);
 
 Console.WriteLine(betaServiceAccountWorkspaceMember);
 ```
@@ -117767,7 +117552,8 @@ ServiceAccountUpdateParams parameters = new()
     WorkspaceRole = BetaNoBillingWorkspaceRole.WorkspaceAdmin,
 };
 
-var betaServiceAccountWorkspaceMember = await client.Beta.Organization.Workspaces.ServiceAccounts.Update(parameters);
+var betaServiceAccountWorkspaceMember =
+    await client.Beta.Organization.Workspaces.ServiceAccounts.Update(parameters);
 
 Console.WriteLine(betaServiceAccountWorkspaceMember);
 ```
@@ -118664,7 +118450,7 @@ using Anthropic.Models.Beta.Organization.ComplianceSettings;
 
 ComplianceSettingUpdateParams parameters = new()
 {
-    State = new BetaComplianceSettingsStateEnabledParam()
+    State = new BetaComplianceSettingsStateEnabledParam(),
 };
 
 var betaComplianceSettings = await client.Beta.Organization.ComplianceSettings.Update(parameters);
@@ -119250,10 +119036,7 @@ using Anthropic.Models.Beta.Organization.IPAllowlist;
 
 IPAllowlistUpdateParams parameters = new()
 {
-    IPRanges =
-    [
-        "192.0.2.0/24", "2001:db8::/48"
-    ],
+    IPRanges = ["192.0.2.0/24", "2001:db8::/48"],
     IPRangesVersion = "308c1d686d21b8f5ba8ad995ce27a5c68ffb2278b0979e6446406b4fdb02a5ae",
 };
 
@@ -119612,7 +119395,7 @@ the `read:analytics` scope.
 
   - `string? startingDate` (query parameter)
 
-    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
     format: date
 
@@ -119636,15 +119419,15 @@ the `read:analytics` scope.
 
     - `required long? DistinctConnectorsUsedCount`
 
-      Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required long? DistinctConversationCount`
 
-      Number of distinct conversations the user participated in. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct conversations the user participated in. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required long? DistinctFilesUploadedCount`
 
-      Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required long DistinctProjectsCreatedCount`
 
@@ -119652,15 +119435,15 @@ the `read:analytics` scope.
 
     - `required long? DistinctProjectsUsedCount`
 
-      Number of distinct projects used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct projects used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required long? DistinctSharedArtifactsViewedCount`
 
-      Number of distinct shared artifacts the user viewed. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct shared artifacts the user viewed. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required long? DistinctSkillsUsedCount`
 
-      Number of distinct skills used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct skills used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required long MessageCount`
 
@@ -119760,19 +119543,19 @@ the `read:analytics` scope.
 
     - `required long? DistinctConnectorsUsedCount`
 
-      Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct connectors used in Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required long? DistinctPluginsUsedCount`
 
-      Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required long? DistinctSessionCount`
 
-      Number of distinct Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required long? DistinctSkillsUsedCount`
 
-      Number of distinct skills used in Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct skills used in Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required long? EditToolCount`
 
@@ -119800,7 +119583,7 @@ the `read:analytics` scope.
 
     - `required long? SessionsWithFileEditsCount`
 
-      Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required long SkillsUsedCount`
 
@@ -119820,11 +119603,11 @@ the `read:analytics` scope.
 
     - `required long? DistinctProjectsUsedCount`
 
-      Number of distinct Claude Design projects the user worked in. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Claude Design projects the user worked in. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required long? DistinctSessionCount`
 
-      Number of distinct Claude Design sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Claude Design sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required long MessageCount`
 
@@ -119848,15 +119631,15 @@ the `read:analytics` scope.
 
       - `required long? DistinctConnectorsUsedCount`
 
-        Number of distinct MCP connectors used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct MCP connectors used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `required long? DistinctSessionCount`
 
-        Number of distinct Office Agent sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct Office Agent sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `required long? DistinctSkillsUsedCount`
 
-        Number of distinct skills used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct skills used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `required long MessageCount`
 
@@ -119888,7 +119671,7 @@ the `read:analytics` scope.
 
     - `required long? DistinctSessionCount`
 
-      Number of distinct Claude Science sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Claude Science sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required long MessageCount`
 
@@ -119941,15 +119724,15 @@ the `read:analytics` scope.
 
       - `required long? DistinctConnectorsUsedCount`
 
-        Same measure as `chat_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `chat_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `required long? DistinctConversationCount`
 
-        Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `required long? DistinctFilesUploadedCount`
 
-        Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `required long DistinctProjectsCreatedCount`
 
@@ -119957,7 +119740,7 @@ the `read:analytics` scope.
 
       - `required long? DistinctProjectsUsedCount`
 
-        Same measure as `chat_metrics.distinct_projects_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `chat_metrics.distinct_projects_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `required long? DistinctSharedArtifactsViewedCount`
 
@@ -119965,7 +119748,7 @@ the `read:analytics` scope.
 
       - `required long? DistinctSkillsUsedCount`
 
-        Same measure as `chat_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `chat_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `required long MessageCount`
 
@@ -120008,19 +119791,19 @@ the `read:analytics` scope.
 
       - `required long? DistinctConnectorsUsedCount`
 
-        Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `required long? DistinctPluginsUsedCount`
 
-        Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `required long? DistinctSessionCount`
 
-        Same measure as `cowork_metrics.distinct_session_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `cowork_metrics.distinct_session_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `required long? DistinctSkillsUsedCount`
 
-        Same measure as `cowork_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `cowork_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `required long? EditToolCount`
 
@@ -120048,7 +119831,7 @@ the `read:analytics` scope.
 
       - `required long? SessionsWithFileEditsCount`
 
-        Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `required long SkillsUsedCount`
 
@@ -120338,7 +120121,7 @@ plan. Requires an API key with the `read:analytics` scope.
 
   - `string? startingDate` (query parameter)
 
-    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
     format: date
 
@@ -120376,7 +120159,7 @@ plan. Requires an API key with the `read:analytics` scope.
 
   - `required long DistinctUserCount`
 
-    Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+    Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
 
   - `required long MessageCount`
 
@@ -120513,7 +120296,7 @@ scope.
 
   - `string? startingDate` (query parameter)
 
-    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
     format: date
 
@@ -120560,7 +120343,7 @@ scope.
 
   - `required long DistinctUserCount`
 
-    Number of distinct users with activity in the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A user has activity if they sent a message, or if a session or routine they started made a request to Claude. A failed or cancelled request counts only if its list price is above zero.
+    Number of distinct users with activity in the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. A user has activity if they sent a message, or if a session or routine they started made a request to Claude. A failed or cancelled request counts only if its list price is above zero.
 
   - `required string? EstimatedOverageSpend`
 
@@ -120721,7 +120504,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
   - `string? startingDate` (query parameter)
 
-    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
     format: date
 
@@ -120737,7 +120520,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
     - `required long? DistinctConversationConnectorUsedCount`
 
-      Number of distinct conversations in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct conversations in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `required BetaAnalyticsConnectorClaudeCodeMetrics ClaudeCodeMetrics`
 
@@ -120745,7 +120528,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
     - `required long? DistinctSessionConnectorUsedCount`
 
-      Number of distinct Claude Code sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Claude Code sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `required string? ConnectorDisplayName`
 
@@ -120761,11 +120544,11 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
     - `required long? DistinctSessionConnectorUsedCount`
 
-      Number of distinct Cowork sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Cowork sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `required long DistinctUserCount`
 
-    Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+    Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
 
   - `required long? IndividualAuthDistinctUserCount`
 
@@ -120785,7 +120568,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
       - `required long? DistinctSessionConnectorUsedCount`
 
-        Number of distinct Office Agent sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct Office Agent sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required BetaAnalyticsConnectorOfficeProductMetrics Outlook`
 
@@ -120822,7 +120605,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
       - `required long? DistinctConversationConnectorUsedCount`
 
-        Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required BetaAnalyticsConnectorChatCoworkUnifiedSessionsMetrics Sessions`
 
@@ -120831,7 +120614,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
       - `required long? DistinctSessionConnectorUsedCount`
 
-        Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `string? Product`
 
@@ -121010,7 +120793,7 @@ range-rollup mode like `/skills`.
 
   - `string? startingDate` (query parameter)
 
-    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
     format: date
 
@@ -121044,11 +120827,11 @@ range-rollup mode like `/skills`.
 
   - `required long DistinctUserCount`
 
-    Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+    Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
 
   - `required long? InstallCount`
 
-    Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+    Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
 
   - `required long InvocationCount`
 
@@ -121202,7 +120985,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
   - `string? startingDate` (query parameter)
 
-    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
     format: date
 
@@ -121222,7 +121005,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
     - `required long? DistinctConversationSkillUsedCount`
 
-      Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `required BetaAnalyticsSkillClaudeCodeMetrics ClaudeCodeMetrics`
 
@@ -121230,7 +121013,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
     - `required long? DistinctSessionSkillUsedCount`
 
-      Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `required BetaAnalyticsSkillCoworkMetrics CoworkMetrics`
 
@@ -121238,7 +121021,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
     - `required long? DistinctSessionSkillUsedCount`
 
-      Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `required string? Currency`
 
@@ -121246,7 +121029,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
   - `required long DistinctUserCount`
 
-    Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted.
+    Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted.
 
   - `required long? EnableCount`
 
@@ -121270,7 +121053,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
       - `required long? DistinctSessionSkillUsedCount`
 
-        Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required BetaAnalyticsSkillOfficeProductMetrics Outlook`
 
@@ -121317,7 +121100,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
       - `required long? DistinctConversationSkillUsedCount`
 
-        Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `required BetaAnalyticsSkillChatCoworkUnifiedSessionsMetrics Sessions`
 
@@ -121326,7 +121109,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
       - `required long? DistinctSessionSkillUsedCount`
 
-        Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `string? Product`
 
@@ -121587,7 +121370,7 @@ returns a 400 error.
 
   - `required DateTimeOffset startingAt` (query parameter)
 
-    Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+    Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
     format: date-time
 
@@ -121620,6 +121403,12 @@ returns a 400 error.
   - `IReadOnlyList<string>? apiKeyIds` (query parameter)
 
     Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`.
+
+    maxItems: 100
+
+  - `IReadOnlyList<string>? claudeProjectIds` (query parameter)
+
+    Filter to usage in specific claude.ai Projects, by Project ID (for example `claude_proj_...` or `chan_...`), matched exactly. Usage outside a Project never matches. Use `group_by[]=claude_project_id` to break out per-Project values.
 
     maxItems: 100
 
@@ -121663,7 +121452,7 @@ returns a 400 error.
 
   - `DateTimeOffset? endingAt` (query parameter)
 
-    End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+    End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a Project tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field.
 
     format: date-time
 
@@ -121679,7 +121468,7 @@ returns a 400 error.
 
   - `IReadOnlyList<BetaAnalyticsUsageGroupBy>? groupBy` (query parameter)
 
-    Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range.
+    Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range. Also takes up to 5 claude.ai Project tags, as `tags.claude_project[<key>]`, such as `tags.claude_project[cost_code]`; these don't count toward the 5 dimensions. With `time_bucket_width` "1h" or "1m" it takes only 1 tag. Grouping by a tag has the date-range limits given on the `claude_project_id` row field, and cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. For a parent organization's API key, or where the organization can't use Project tags, a request that groups by one gets a 400.
 
     maxItems: 100
 
@@ -121690,6 +121479,8 @@ returns a 400 error.
     - `AgentID("agent_id")`
 
     - `ApiKeyID("api_key_id")`
+
+    - `ClaudeProjectID("claude_project_id")`
 
     - `ClaudeTagCategory("claude_tag_category")`
 
@@ -121841,9 +121632,15 @@ returns a 400 error.
 
     - `Standard("standard")`
 
+  - `Tags tags` (query parameter)
+
+    Filters by the tags of the claude.ai Project the usage ran in, such as `tags[claude_project][cost_code][]=CC4410`. Values for one key combine with OR, and different keys combine with AND. An empty value matches usage with no value for that key. A request may hold at most 20 values across all keys. A filter's keys and values are part of the URL, so they can appear in request logs. For a parent organization's API key, or where the organization can't use Project tags, a request with this filter gets a 400.
+
+    - `IReadOnlyDictionary<string, IReadOnlyList<string>> ClaudeProject`
+
   - `BetaAnalyticsTimeBucketWidth? timeBucketWidth` (query parameter)
 
-    Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
+    Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours, or 6 hours when `group_by[]` has `claude_project_id` or a Project tag. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
   - `IReadOnlyList<string>? userProfileIds` (query parameter)
 
@@ -122133,6 +121930,10 @@ returns a 400 error.
 
       API key that authenticated the requests, as a tagged API key ID, whichever identity `actor` resolves to. Populated only when `api_key_id` is in `group_by[]`; null for usage not authenticated by an API key.
 
+    - `required string? ClaudeProjectID`
+
+      claude.ai Project the usage ran in, as its Project ID (for example `claude_proj_...` or `chan_...`), never the Project name. Claude Enterprise organizations only: where the organization can't use this dimension, a request that groups or filters by it gets a 400. Null unless `claude_project_id` is in `group_by[]`; also null for usage outside a Project, for products that do not record a Project, for most usage from before Project IDs were captured, and for some usage that had no Project assigned when it ran. Grouping by it cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. Grouped only by it, by Project tags, or by both (on `/cost`, `cost_type` and `token_type` don't count as other dimensions), the date range may span at most 3 days with `time_bucket_width` "1h" and at most 6 hours with "1m"; a parent organization's API key can group by it only with daily buckets or none, and can't group by a Project tag. Grouping by it or a Project tag with any other dimension needs daily buckets or none, an `ending_at`, and a date range of at most 3 days; a parent organization's API key can't group that way.
+
     - `required BetaAnalyticsClaudeTagCategory? ClaudeTagCategory`
 
       Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed Claude in a channel or thread), `proactive` (Claude responded without being addressed), `scheduled` (a scheduled routine ran), `monitoring` (Claude watching a channel it was asked to monitor), or `dm` (direct messages with Claude). Populated only when `claude_tag_category` is in `group_by[]`; null for usage that is not Claude Tag. New categories may be added over time.
@@ -122223,6 +122024,10 @@ returns a 400 error.
 
       - `Standard("standard")`
 
+    - `required IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? Tags`
+
+      The row's value for each tag in `group_by[]`, under its namespace, as in `{"claude_project": {"cost_code": "CC4410"}}`. A value is null for usage with no value for that key. Project tag keys match ignoring case, so a row's key can differ in case from the key you sent. Null unless a tag is in `group_by[]`.
+
     - `required string? UserProfileID`
 
       User profile the usage was attributed to, as a tagged `uprof_` ID. Populated only when `user_profile_id` is in `group_by[]`; null for usage that named no profile.
@@ -122291,10 +122096,7 @@ returns a 400 error.
 using System;
 using Anthropic.Models.Beta.Organization.Analytics.Usage;
 
-UsageListParams parameters = new()
-{
-    StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z")
-};
+UsageListParams parameters = new() { StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z") };
 
 var page = await client.Beta.Organization.Analytics.Usage.List(parameters);
 await foreach (var item in page.Paginate())
@@ -122321,6 +122123,7 @@ await foreach (var item in page.Paginate())
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
         "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+        "claude_project_id": "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -122335,6 +122138,11 @@ await foreach (var item in page.Paginate())
         "session_id": "sesn_0187kPDyNCwibNNvfaPEApCJ",
         "slack_channel_id": "C0123ABCDEF",
         "speed": "fast",
+        "tags": {
+          "foo": {
+            "foo": "string"
+          }
+        },
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
         "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
@@ -122391,7 +122199,7 @@ returns a 400 error.
 
   - `required DateTimeOffset startingAt` (query parameter)
 
-    Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+    Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
     format: date-time
 
@@ -122424,6 +122232,12 @@ returns a 400 error.
   - `IReadOnlyList<string>? apiKeyIds` (query parameter)
 
     Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`.
+
+    maxItems: 100
+
+  - `IReadOnlyList<string>? claudeProjectIds` (query parameter)
+
+    Filter to usage in specific claude.ai Projects, by Project ID (for example `claude_proj_...` or `chan_...`), matched exactly. Usage outside a Project never matches. Use `group_by[]=claude_project_id` to break out per-Project values.
 
     maxItems: 100
 
@@ -122467,7 +122281,7 @@ returns a 400 error.
 
   - `DateTimeOffset? endingAt` (query parameter)
 
-    End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+    End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a Project tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field.
 
     format: date-time
 
@@ -122483,7 +122297,7 @@ returns a 400 error.
 
   - `IReadOnlyList<BetaAnalyticsCostGroupBy>? groupBy` (query parameter)
 
-    Dimensions to break cost out by (at most 5, not counting `cost_type` and `token_type`): one row per combination of their values with cost in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. `cost_type` and `token_type` do not count toward `limit`: `cost_type` returns one row per cost component (tokens, web search, code execution, and `session_usage`, Claude Managed Agents session time); `token_type` returns one row per token type, each with `cost_type: "tokens"`; combining both returns the per-token-type rows plus the web-search, code-execution and session-usage rows. When omitted, a single row aggregates the whole range.
+    Dimensions to break cost out by (at most 5, not counting `cost_type` and `token_type`): one row per combination of their values with cost in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. `cost_type` and `token_type` do not count toward `limit`: `cost_type` returns one row per cost component (tokens, web search, code execution, and `session_usage`, Claude Managed Agents session time); `token_type` returns one row per token type, each with `cost_type: "tokens"`; combining both returns the per-token-type rows plus the web-search, code-execution and session-usage rows. When omitted, a single row aggregates the whole range. Also takes up to 5 claude.ai Project tags, as `tags.claude_project[<key>]`, such as `tags.claude_project[cost_code]`; these don't count toward the 5 dimensions. With `time_bucket_width` "1h" or "1m" it takes only 1 tag. Grouping by a tag has the date-range limits given on the `claude_project_id` row field, and cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. For a parent organization's API key, or where the organization can't use Project tags, a request that groups by one gets a 400.
 
     maxItems: 100
 
@@ -122494,6 +122308,8 @@ returns a 400 error.
     - `AgentID("agent_id")`
 
     - `ApiKeyID("api_key_id")`
+
+    - `ClaudeProjectID("claude_project_id")`
 
     - `ClaudeTagCategory("claude_tag_category")`
 
@@ -122649,9 +122465,15 @@ returns a 400 error.
 
     - `Standard("standard")`
 
+  - `Tags tags` (query parameter)
+
+    Filters by the tags of the claude.ai Project the usage ran in, such as `tags[claude_project][cost_code][]=CC4410`. Values for one key combine with OR, and different keys combine with AND. An empty value matches usage with no value for that key. A request may hold at most 20 values across all keys. A filter's keys and values are part of the URL, so they can appear in request logs. For a parent organization's API key, or where the organization can't use Project tags, a request with this filter gets a 400.
+
+    - `IReadOnlyDictionary<string, IReadOnlyList<string>> ClaudeProject`
+
   - `BetaAnalyticsTimeBucketWidth? timeBucketWidth` (query parameter)
 
-    Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
+    Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours, or 6 hours when `group_by[]` has `claude_project_id` or a Project tag. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
   - `IReadOnlyList<string>? userProfileIds` (query parameter)
 
@@ -122961,6 +122783,10 @@ returns a 400 error.
 
       API key that authenticated the requests, as a tagged API key ID, whichever identity `actor` resolves to. Populated only when `api_key_id` is in `group_by[]`; null for usage not authenticated by an API key.
 
+    - `required string? ClaudeProjectID`
+
+      claude.ai Project the usage ran in, as its Project ID (for example `claude_proj_...` or `chan_...`), never the Project name. Claude Enterprise organizations only: where the organization can't use this dimension, a request that groups or filters by it gets a 400. Null unless `claude_project_id` is in `group_by[]`; also null for usage outside a Project, for products that do not record a Project, for most usage from before Project IDs were captured, and for some usage that had no Project assigned when it ran. Grouping by it cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. Grouped only by it, by Project tags, or by both (on `/cost`, `cost_type` and `token_type` don't count as other dimensions), the date range may span at most 3 days with `time_bucket_width` "1h" and at most 6 hours with "1m"; a parent organization's API key can group by it only with daily buckets or none, and can't group by a Project tag. Grouping by it or a Project tag with any other dimension needs daily buckets or none, an `ending_at`, and a date range of at most 3 days; a parent organization's API key can't group that way.
+
     - `required BetaAnalyticsClaudeTagCategory? ClaudeTagCategory`
 
       Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed Claude in a channel or thread), `proactive` (Claude responded without being addressed), `scheduled` (a scheduled routine ran), `monitoring` (Claude watching a channel it was asked to monitor), or `dm` (direct messages with Claude). Populated only when `claude_tag_category` is in `group_by[]`; null for usage that is not Claude Tag. New categories may be added over time.
@@ -123063,6 +122889,10 @@ returns a 400 error.
 
       - `Standard("standard")`
 
+    - `required IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>>? Tags`
+
+      The row's value for each tag in `group_by[]`, under its namespace, as in `{"claude_project": {"cost_code": "CC4410"}}`. A value is null for usage with no value for that key. Project tag keys match ignoring case, so a row's key can differ in case from the key you sent. Null unless a tag is in `group_by[]`.
+
     - `required BetaAnalyticsTokenType? TokenType`
 
       Token type when `cost_type` is `tokens`; null otherwise.
@@ -123097,10 +122927,7 @@ returns a 400 error.
 using System;
 using Anthropic.Models.Beta.Organization.Analytics.Cost;
 
-CostListParams parameters = new()
-{
-    StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z")
-};
+CostListParams parameters = new() { StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z") };
 
 var page = await client.Beta.Organization.Analytics.Cost.List(parameters);
 await foreach (var item in page.Paginate())
@@ -123133,6 +122960,7 @@ await foreach (var item in page.Paginate())
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
         "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+        "claude_project_id": "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -123148,6 +122976,11 @@ await foreach (var item in page.Paginate())
         "session_id": "sesn_0187kPDyNCwibNNvfaPEApCJ",
         "slack_channel_id": "C0123ABCDEF",
         "speed": "fast",
+        "tags": {
+          "foo": {
+            "foo": "string"
+          }
+        },
         "token_type": "cache_creation.ephemeral_1h_input_tokens",
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
         "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
@@ -123181,7 +123014,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `required DateTimeOffset startingAt` (query parameter)
 
-    Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+    Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
     format: date-time
 
@@ -123461,7 +123294,7 @@ using Anthropic.Models.Beta.Organization.Analytics.UsageReport;
 
 UsageReportListParams parameters = new()
 {
-    StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z")
+    StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
 };
 
 var page = await client.Beta.Organization.Analytics.UsageReport.List(parameters);
@@ -123532,7 +123365,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `required DateTimeOffset startingAt` (query parameter)
 
-    Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+    Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
     format: date-time
 
@@ -123862,7 +123695,7 @@ using Anthropic.Models.Beta.Organization.Analytics.UserUsageReport;
 
 UserUsageReportListParams parameters = new()
 {
-    StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z")
+    StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
 };
 
 var page = await client.Beta.Organization.Analytics.UserUsageReport.List(parameters);
@@ -123937,7 +123770,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `required DateTimeOffset startingAt` (query parameter)
 
-    Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+    Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
     format: date-time
 
@@ -124221,7 +124054,7 @@ using Anthropic.Models.Beta.Organization.Analytics.CostReport;
 
 CostReportListParams parameters = new()
 {
-    StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z")
+    StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
 };
 
 var page = await client.Beta.Organization.Analytics.CostReport.List(parameters);
@@ -124287,7 +124120,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `required DateTimeOffset startingAt` (query parameter)
 
-    Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+    Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
     format: date-time
 
@@ -124613,7 +124446,7 @@ using Anthropic.Models.Beta.Organization.Analytics.UserCostReport;
 
 UserCostReportListParams parameters = new()
 {
-    StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z")
+    StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z"),
 };
 
 var page = await client.Beta.Organization.Analytics.UserCostReport.List(parameters);
@@ -124892,6 +124725,46 @@ Anthropic account team.
 
     Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit applies.
 
+  - `required BetaSpendLimitAutoRaise? AutoRaise`
+
+    Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+
+    - `required DateTimeOffset ExpiresAt`
+
+      RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+      format: date-time
+
+    - `required BetaSpendLimitAutoRaiseRevertsTo RevertsTo`
+
+      What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+      - `class BetaSpendLimitAutoRaiseRevertsToAmount`
+
+        The member had a per-user limit before the raise. The revert restores
+        this amount.
+
+        - `JsonElement Type = "amount"`
+
+          Always `amount` for this variant.
+
+        - `required string Amount`
+
+          The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+      - `class BetaSpendLimitAutoRaiseRevertsToInherited`
+
+        The member had no per-user limit for this period before the raise. The
+        revert removes this limit, and any inherited limit applies again.
+
+        - `JsonElement Type = "inherited"`
+
+          Always `inherited` for this variant.
+
+    - `required string SpendLimitIncreaseRequestID`
+
+      Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+
   - `required DateTimeOffset CreatedAt`
 
     RFC 3339 datetime at which the spend limit was created.
@@ -125019,6 +124892,14 @@ Console.WriteLine(betaSpendLimit);
 {
   "id": "id",
   "amount": "50000",
+  "auto_raise": {
+    "expires_at": "2019-12-27T18:11:19.117Z",
+    "reverts_to": {
+      "amount": "50000",
+      "type": "amount"
+    },
+    "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+  },
   "created_at": "2019-12-27T18:11:19.117Z",
   "currency": "USD",
   "is_enabled": true,
@@ -125065,6 +124946,46 @@ Retrieve a spend limit by ID.
   - `required string? Amount`
 
     Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit applies.
+
+  - `required BetaSpendLimitAutoRaise? AutoRaise`
+
+    Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+
+    - `required DateTimeOffset ExpiresAt`
+
+      RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+      format: date-time
+
+    - `required BetaSpendLimitAutoRaiseRevertsTo RevertsTo`
+
+      What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+      - `class BetaSpendLimitAutoRaiseRevertsToAmount`
+
+        The member had a per-user limit before the raise. The revert restores
+        this amount.
+
+        - `JsonElement Type = "amount"`
+
+          Always `amount` for this variant.
+
+        - `required string Amount`
+
+          The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+      - `class BetaSpendLimitAutoRaiseRevertsToInherited`
+
+        The member had no per-user limit for this period before the raise. The
+        revert removes this limit, and any inherited limit applies again.
+
+        - `JsonElement Type = "inherited"`
+
+          Always `inherited` for this variant.
+
+    - `required string SpendLimitIncreaseRequestID`
+
+      Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
   - `required DateTimeOffset CreatedAt`
 
@@ -125185,6 +125106,14 @@ Console.WriteLine(betaSpendLimit);
 {
   "id": "id",
   "amount": "50000",
+  "auto_raise": {
+    "expires_at": "2019-12-27T18:11:19.117Z",
+    "reverts_to": {
+      "amount": "50000",
+      "type": "amount"
+    },
+    "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+  },
   "created_at": "2019-12-27T18:11:19.117Z",
   "currency": "USD",
   "is_enabled": true,
@@ -125486,6 +125415,46 @@ come in a fixed order that is not creation order.
 
     Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit applies.
 
+  - `required BetaSpendLimitAutoRaise? AutoRaise`
+
+    Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+
+    - `required DateTimeOffset ExpiresAt`
+
+      RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+      format: date-time
+
+    - `required BetaSpendLimitAutoRaiseRevertsTo RevertsTo`
+
+      What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+      - `class BetaSpendLimitAutoRaiseRevertsToAmount`
+
+        The member had a per-user limit before the raise. The revert restores
+        this amount.
+
+        - `JsonElement Type = "amount"`
+
+          Always `amount` for this variant.
+
+        - `required string Amount`
+
+          The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+      - `class BetaSpendLimitAutoRaiseRevertsToInherited`
+
+        The member had no per-user limit for this period before the raise. The
+        revert removes this limit, and any inherited limit applies again.
+
+        - `JsonElement Type = "inherited"`
+
+          Always `inherited` for this variant.
+
+    - `required string SpendLimitIncreaseRequestID`
+
+      Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+
   - `required DateTimeOffset CreatedAt`
 
     RFC 3339 datetime at which the spend limit was created.
@@ -125609,6 +125578,14 @@ await foreach (var item in page.Paginate())
     {
       "id": "id",
       "amount": "50000",
+      "auto_raise": {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "reverts_to": {
+          "amount": "50000",
+          "type": "amount"
+        },
+        "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+      },
       "created_at": "2019-12-27T18:11:19.117Z",
       "currency": "USD",
       "is_enabled": true,
@@ -125718,6 +125695,46 @@ organizations.
   - `required string? Amount`
 
     Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+  - `required BetaSpendLimitAutoRaise? AutoRaise`
+
+    The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+
+    - `required DateTimeOffset ExpiresAt`
+
+      RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+      format: date-time
+
+    - `required BetaSpendLimitAutoRaiseRevertsTo RevertsTo`
+
+      What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+      - `class BetaSpendLimitAutoRaiseRevertsToAmount`
+
+        The member had a per-user limit before the raise. The revert restores
+        this amount.
+
+        - `JsonElement Type = "amount"`
+
+          Always `amount` for this variant.
+
+        - `required string Amount`
+
+          The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+      - `class BetaSpendLimitAutoRaiseRevertsToInherited`
+
+        The member had no per-user limit for this period before the raise. The
+        revert removes this limit, and any inherited limit applies again.
+
+        - `JsonElement Type = "inherited"`
+
+          Always `inherited` for this variant.
+
+    - `required string SpendLimitIncreaseRequestID`
+
+      Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
   - `required string Currency`
 
@@ -125862,6 +125879,14 @@ await foreach (var item in page.Paginate())
         "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
       },
       "amount": "50000",
+      "auto_raise": {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "reverts_to": {
+          "amount": "50000",
+          "type": "amount"
+        },
+        "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+      },
       "currency": "USD",
       "period": "daily",
       "period_to_date_spend": "12050.5",
@@ -125977,6 +126002,44 @@ Requests whose requester is no longer a member are excluded.
 
     - `Weekly("weekly")`
 
+  - `required BetaSpendLimitIncreaseRequestResolution? Resolution`
+
+    How the request was resolved, or `null` while it is pending.
+
+    - `class BetaSpendLimitIncreaseRequestDecisionResolution`
+
+      The request was resolved in some way other than automatic approval: an
+      approve or deny call to this API, an admin's action in claude.ai, or an
+      action by Anthropic.
+
+      - `JsonElement Type = "decision"`
+
+        Always `decision` for this variant.
+
+    - `class BetaSpendLimitIncreaseRequestAutoApprovalResolution`
+
+      The request was approved automatically under the organization's
+      auto-approval setting. The member's per-user limit for the request's
+      `period` was raised by a fixed amount for the rest of that period. While
+      the raise is in place, that limit's `auto_raise` field says when it
+      expires.
+
+      - `JsonElement Type = "auto_approval"`
+
+        Always `auto_approval` for this variant.
+
+      - `required string Amount`
+
+        The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+      - `required string Currency`
+
+        ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+      - `required string IncreaseAmount`
+
+        What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
   - `required DateTimeOffset? ResolvedAt`
 
     format: date-time
@@ -126014,6 +126077,46 @@ Requests whose requester is no longer a member are excluded.
     - `required string? Amount`
 
       Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+    - `required BetaSpendLimitAutoRaise? AutoRaise`
+
+      The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+
+      - `required DateTimeOffset ExpiresAt`
+
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+        format: date-time
+
+      - `required BetaSpendLimitAutoRaiseRevertsTo RevertsTo`
+
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+        - `class BetaSpendLimitAutoRaiseRevertsToAmount`
+
+          The member had a per-user limit before the raise. The revert restores
+          this amount.
+
+          - `JsonElement Type = "amount"`
+
+            Always `amount` for this variant.
+
+          - `required string Amount`
+
+            The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+        - `class BetaSpendLimitAutoRaiseRevertsToInherited`
+
+          The member had no per-user limit for this period before the raise. The
+          revert removes this limit, and any inherited limit applies again.
+
+          - `JsonElement Type = "inherited"`
+
+            Always `inherited` for this variant.
+
+      - `required string SpendLimitIncreaseRequestID`
+
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
     - `required string Currency`
 
@@ -126154,6 +126257,9 @@ await foreach (var item in page.Paginate())
       },
       "created_at": "2019-12-27T18:11:19.117Z",
       "period": "daily",
+      "resolution": {
+        "type": "decision"
+      },
       "resolved_at": "2019-12-27T18:11:19.117Z",
       "resolved_by": {
         "deleted": true,
@@ -126171,6 +126277,14 @@ await foreach (var item in page.Paginate())
           "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
         },
         "amount": "50000",
+        "auto_raise": {
+          "expires_at": "2019-12-27T18:11:19.117Z",
+          "reverts_to": {
+            "amount": "50000",
+            "type": "amount"
+          },
+          "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+        },
         "currency": "USD",
         "period": "daily",
         "period_to_date_spend": "12050.5",
@@ -126269,6 +126383,44 @@ requester at the request's period.
 
     - `Weekly("weekly")`
 
+  - `required BetaSpendLimitIncreaseRequestResolution? Resolution`
+
+    How the request was resolved, or `null` while it is pending.
+
+    - `class BetaSpendLimitIncreaseRequestDecisionResolution`
+
+      The request was resolved in some way other than automatic approval: an
+      approve or deny call to this API, an admin's action in claude.ai, or an
+      action by Anthropic.
+
+      - `JsonElement Type = "decision"`
+
+        Always `decision` for this variant.
+
+    - `class BetaSpendLimitIncreaseRequestAutoApprovalResolution`
+
+      The request was approved automatically under the organization's
+      auto-approval setting. The member's per-user limit for the request's
+      `period` was raised by a fixed amount for the rest of that period. While
+      the raise is in place, that limit's `auto_raise` field says when it
+      expires.
+
+      - `JsonElement Type = "auto_approval"`
+
+        Always `auto_approval` for this variant.
+
+      - `required string Amount`
+
+        The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+      - `required string Currency`
+
+        ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+      - `required string IncreaseAmount`
+
+        What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
   - `required DateTimeOffset? ResolvedAt`
 
     format: date-time
@@ -126306,6 +126458,46 @@ requester at the request's period.
     - `required string? Amount`
 
       Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+    - `required BetaSpendLimitAutoRaise? AutoRaise`
+
+      The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+
+      - `required DateTimeOffset ExpiresAt`
+
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+        format: date-time
+
+      - `required BetaSpendLimitAutoRaiseRevertsTo RevertsTo`
+
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+        - `class BetaSpendLimitAutoRaiseRevertsToAmount`
+
+          The member had a per-user limit before the raise. The revert restores
+          this amount.
+
+          - `JsonElement Type = "amount"`
+
+            Always `amount` for this variant.
+
+          - `required string Amount`
+
+            The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+        - `class BetaSpendLimitAutoRaiseRevertsToInherited`
+
+          The member had no per-user limit for this period before the raise. The
+          revert removes this limit, and any inherited limit applies again.
+
+          - `JsonElement Type = "inherited"`
+
+            Always `inherited` for this variant.
+
+      - `required string SpendLimitIncreaseRequestID`
+
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
     - `required string Currency`
 
@@ -126423,10 +126615,11 @@ using Anthropic.Models.Beta.Organization.SpendLimits.IncreaseRequests;
 
 IncreaseRequestRetrieveParams parameters = new()
 {
-    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id"
+    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
 };
 
-var betaSpendLimitIncreaseRequest = await client.Beta.Organization.SpendLimits.IncreaseRequests.Retrieve(parameters);
+var betaSpendLimitIncreaseRequest =
+    await client.Beta.Organization.SpendLimits.IncreaseRequests.Retrieve(parameters);
 
 Console.WriteLine(betaSpendLimitIncreaseRequest);
 ```
@@ -126445,6 +126638,9 @@ Console.WriteLine(betaSpendLimitIncreaseRequest);
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -126462,6 +126658,14 @@ Console.WriteLine(betaSpendLimitIncreaseRequest);
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -126567,6 +126771,44 @@ the member was blocked on. Anthropic emails the requester unless
 
     - `Weekly("weekly")`
 
+  - `required BetaSpendLimitIncreaseRequestResolution? Resolution`
+
+    How the request was resolved, or `null` while it is pending.
+
+    - `class BetaSpendLimitIncreaseRequestDecisionResolution`
+
+      The request was resolved in some way other than automatic approval: an
+      approve or deny call to this API, an admin's action in claude.ai, or an
+      action by Anthropic.
+
+      - `JsonElement Type = "decision"`
+
+        Always `decision` for this variant.
+
+    - `class BetaSpendLimitIncreaseRequestAutoApprovalResolution`
+
+      The request was approved automatically under the organization's
+      auto-approval setting. The member's per-user limit for the request's
+      `period` was raised by a fixed amount for the rest of that period. While
+      the raise is in place, that limit's `auto_raise` field says when it
+      expires.
+
+      - `JsonElement Type = "auto_approval"`
+
+        Always `auto_approval` for this variant.
+
+      - `required string Amount`
+
+        The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+      - `required string Currency`
+
+        ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+      - `required string IncreaseAmount`
+
+        What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
   - `required DateTimeOffset? ResolvedAt`
 
     format: date-time
@@ -126600,6 +126842,46 @@ the member was blocked on. Anthropic emails the requester unless
     - `required string? Amount`
 
       Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit applies.
+
+    - `required BetaSpendLimitAutoRaise? AutoRaise`
+
+      Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+
+      - `required DateTimeOffset ExpiresAt`
+
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+        format: date-time
+
+      - `required BetaSpendLimitAutoRaiseRevertsTo RevertsTo`
+
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+        - `class BetaSpendLimitAutoRaiseRevertsToAmount`
+
+          The member had a per-user limit before the raise. The revert restores
+          this amount.
+
+          - `JsonElement Type = "amount"`
+
+            Always `amount` for this variant.
+
+          - `required string Amount`
+
+            The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+        - `class BetaSpendLimitAutoRaiseRevertsToInherited`
+
+          The member had no per-user limit for this period before the raise. The
+          revert removes this limit, and any inherited limit applies again.
+
+          - `JsonElement Type = "inherited"`
+
+            Always `inherited` for this variant.
+
+      - `required string SpendLimitIncreaseRequestID`
+
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
     - `required DateTimeOffset CreatedAt`
 
@@ -126706,6 +126988,10 @@ the member was blocked on. Anthropic emails the requester unless
     - `required string? Amount`
 
       Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+    - `required BetaSpendLimitAutoRaise? AutoRaise`
+
+      The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
 
     - `required string Currency`
 
@@ -126820,6 +127106,9 @@ Console.WriteLine(response);
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -126831,6 +127120,14 @@ Console.WriteLine(response);
   "spend_limit": {
     "id": "id",
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "created_at": "2019-12-27T18:11:19.117Z",
     "currency": "USD",
     "is_enabled": true,
@@ -126851,6 +127148,14 @@ Console.WriteLine(response);
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -126948,6 +127253,44 @@ Idempotent on `denied`; denying an already-`approved` request returns
 
     - `Weekly("weekly")`
 
+  - `required BetaSpendLimitIncreaseRequestResolution? Resolution`
+
+    How the request was resolved, or `null` while it is pending.
+
+    - `class BetaSpendLimitIncreaseRequestDecisionResolution`
+
+      The request was resolved in some way other than automatic approval: an
+      approve or deny call to this API, an admin's action in claude.ai, or an
+      action by Anthropic.
+
+      - `JsonElement Type = "decision"`
+
+        Always `decision` for this variant.
+
+    - `class BetaSpendLimitIncreaseRequestAutoApprovalResolution`
+
+      The request was approved automatically under the organization's
+      auto-approval setting. The member's per-user limit for the request's
+      `period` was raised by a fixed amount for the rest of that period. While
+      the raise is in place, that limit's `auto_raise` field says when it
+      expires.
+
+      - `JsonElement Type = "auto_approval"`
+
+        Always `auto_approval` for this variant.
+
+      - `required string Amount`
+
+        The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+      - `required string Currency`
+
+        ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+      - `required string IncreaseAmount`
+
+        What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
   - `required DateTimeOffset? ResolvedAt`
 
     format: date-time
@@ -126985,6 +127328,46 @@ Idempotent on `denied`; denying an already-`approved` request returns
     - `required string? Amount`
 
       Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+    - `required BetaSpendLimitAutoRaise? AutoRaise`
+
+      The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+
+      - `required DateTimeOffset ExpiresAt`
+
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+        format: date-time
+
+      - `required BetaSpendLimitAutoRaiseRevertsTo RevertsTo`
+
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+        - `class BetaSpendLimitAutoRaiseRevertsToAmount`
+
+          The member had a per-user limit before the raise. The revert restores
+          this amount.
+
+          - `JsonElement Type = "amount"`
+
+            Always `amount` for this variant.
+
+          - `required string Amount`
+
+            The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+        - `class BetaSpendLimitAutoRaiseRevertsToInherited`
+
+          The member had no per-user limit for this period before the raise. The
+          revert removes this limit, and any inherited limit applies again.
+
+          - `JsonElement Type = "inherited"`
+
+            Always `inherited` for this variant.
+
+      - `required string SpendLimitIncreaseRequestID`
+
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
     - `required string Currency`
 
@@ -127110,10 +127493,11 @@ using Anthropic.Models.Beta.Organization.SpendLimits.IncreaseRequests;
 
 IncreaseRequestDenyParams parameters = new()
 {
-    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id"
+    SpendLimitIncreaseRequestID = "spend_limit_increase_request_id",
 };
 
-var betaSpendLimitIncreaseRequest = await client.Beta.Organization.SpendLimits.IncreaseRequests.Deny(parameters);
+var betaSpendLimitIncreaseRequest =
+    await client.Beta.Organization.SpendLimits.IncreaseRequests.Deny(parameters);
 
 Console.WriteLine(betaSpendLimitIncreaseRequest);
 ```
@@ -127132,6 +127516,9 @@ Console.WriteLine(betaSpendLimitIncreaseRequest);
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -127149,6 +127536,14 @@ Console.WriteLine(betaSpendLimitIncreaseRequest);
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -127883,13 +128278,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.RbacGroups.Members;
 
-MemberRemoveParams parameters = new()
-{
-    RbacGroupID = "rbac_group_id",
-    UserID = "user_id",
-};
+MemberRemoveParams parameters = new() { RbacGroupID = "rbac_group_id", UserID = "user_id" };
 
-var betaDeletedRbacGroupMember = await client.Beta.Organization.RbacGroups.Members.Remove(parameters);
+var betaDeletedRbacGroupMember = await client.Beta.Organization.RbacGroups.Members.Remove(
+    parameters
+);
 
 Console.WriteLine(betaDeletedRbacGroupMember);
 ```
@@ -128695,9 +129088,9 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     How far the served version reaches, or `null` if it is not classified.
 
-    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is `contained`.
+    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). It is also `privileged` if it is not `remote` and the text of any of its skills or commands contains a shell command marked with `!`, because Claude Code can run such a command when it loads that text. The same is true of text that could become such a command when an argument or a plugin option is filled in. Text in other Markdown files can count too, for example in any file named `SKILL.md`, or in every Markdown file if the server cannot tell which ones Claude Code would load. Otherwise it is `contained`.
 
-    If the frontmatter of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `remote`.
+    If the frontmatter or text of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `contained` or `remote`.
 
     - `Contained("contained")`
 
@@ -128758,13 +129151,7 @@ using System;
 using System.Text;
 using Anthropic.Models.Beta.Organization.Plugins;
 
-PluginCreateParams parameters = new()
-{
-    Files =
-    [
-        Encoding.UTF8.GetBytes("Example data")
-    ],
-};
+PluginCreateParams parameters = new() { Files = [Encoding.UTF8.GetBytes("Example data")] };
 
 var betaPlugin = await client.Beta.Organization.Plugins.Create(parameters);
 
@@ -129157,9 +129544,9 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     How far the served version reaches, or `null` if it is not classified.
 
-    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is `contained`.
+    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). It is also `privileged` if it is not `remote` and the text of any of its skills or commands contains a shell command marked with `!`, because Claude Code can run such a command when it loads that text. The same is true of text that could become such a command when an argument or a plugin option is filled in. Text in other Markdown files can count too, for example in any file named `SKILL.md`, or in every Markdown file if the server cannot tell which ones Claude Code would load. Otherwise it is `contained`.
 
-    If the frontmatter of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `remote`.
+    If the frontmatter or text of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `contained` or `remote`.
 
     - `Contained("contained")`
 
@@ -129605,9 +129992,9 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     How far the served version reaches, or `null` if it is not classified.
 
-    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is `contained`.
+    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). It is also `privileged` if it is not `remote` and the text of any of its skills or commands contains a shell command marked with `!`, because Claude Code can run such a command when it loads that text. The same is true of text that could become such a command when an argument or a plugin option is filled in. Text in other Markdown files can count too, for example in any file named `SKILL.md`, or in every Markdown file if the server cannot tell which ones Claude Code would load. Otherwise it is `contained`.
 
-    If the frontmatter of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `remote`.
+    If the frontmatter or text of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `contained` or `remote`.
 
     - `Contained("contained")`
 
@@ -130117,9 +130504,9 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     How far the served version reaches, or `null` if it is not classified.
 
-    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is `contained`.
+    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). It is also `privileged` if it is not `remote` and the text of any of its skills or commands contains a shell command marked with `!`, because Claude Code can run such a command when it loads that text. The same is true of text that could become such a command when an argument or a plugin option is filled in. Text in other Markdown files can count too, for example in any file named `SKILL.md`, or in every Markdown file if the server cannot tell which ones Claude Code would load. Otherwise it is `contained`.
 
-    If the frontmatter of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `remote`.
+    If the frontmatter or text of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `contained` or `remote`.
 
     - `Contained("contained")`
 
@@ -130808,10 +131195,7 @@ using Anthropic.Models.Beta.Organization.Plugins.Versions;
 VersionCreateParams parameters = new()
 {
     PluginID = "plugin_id",
-    Files =
-    [
-        Encoding.UTF8.GetBytes("Example data")
-    ],
+    Files = [Encoding.UTF8.GetBytes("Example data")],
 };
 
 var betaPluginVersion = await client.Beta.Organization.Plugins.Versions.Create(parameters);
@@ -131552,11 +131936,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 using System;
 using Anthropic.Models.Beta.Organization.Plugins.Versions;
 
-VersionRetrieveParams parameters = new()
-{
-    PluginID = "plugin_id",
-    Version = "version",
-};
+VersionRetrieveParams parameters = new() { PluginID = "plugin_id", Version = "version" };
 
 var betaPluginVersion = await client.Beta.Organization.Plugins.Versions.Retrieve(parameters);
 
@@ -131816,11 +132196,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.Plugins.Versions;
 
-VersionDownloadParams parameters = new()
-{
-    PluginID = "plugin_id",
-    Version = "version",
-};
+VersionDownloadParams parameters = new() { PluginID = "plugin_id", Version = "version" };
 
 var response = await client.Beta.Organization.Plugins.Versions.Download(parameters);
 
@@ -132428,7 +132804,9 @@ InstallationSettingSetParams parameters = new()
     InstallationPreference = InstallationPreference.Required,
 };
 
-var betaPluginInstallationSetting = await client.Beta.Organization.Plugins.InstallationSettings.Set(parameters);
+var betaPluginInstallationSetting = await client.Beta.Organization.Plugins.InstallationSettings.Set(
+    parameters
+);
 
 Console.WriteLine(betaPluginInstallationSetting);
 ```
@@ -132699,13 +133077,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
 
-InstallationSettingRemoveParams parameters = new()
-{
-    PluginID = "plugin_id",
-    Target = "target",
-};
+InstallationSettingRemoveParams parameters = new() { PluginID = "plugin_id", Target = "target" };
 
-var betaDeletedPluginInstallationSetting = await client.Beta.Organization.Plugins.InstallationSettings.Remove(parameters);
+var betaDeletedPluginInstallationSetting =
+    await client.Beta.Organization.Plugins.InstallationSettings.Remove(parameters);
 
 Console.WriteLine(betaDeletedPluginInstallationSetting);
 ```
@@ -133640,10 +134015,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 using System;
 using Anthropic.Models.Beta.Organization.PluginMarketplaces;
 
-PluginMarketplaceRetrieveParams parameters = new()
-{
-    MarketplaceID = "marketplace_id"
-};
+PluginMarketplaceRetrieveParams parameters = new() { MarketplaceID = "marketplace_id" };
 
 var betaPluginMarketplace = await client.Beta.Organization.PluginMarketplaces.Retrieve(parameters);
 
@@ -134008,8 +134380,8 @@ synchronize into claude.ai, without connecting or storing it.
 To check a `.zip` of the marketplace directory instead, use Validate Plugin Marketplace Archive.
 
 The report says whether `marketplace.json` is well-formed, which plugins a
-synchronization would skip and why, and which plugins would synchronize only in
-part, with some files left out. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace
+synchronization would skip and why, and which plugins have warnings. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`.
+Plugin sources outside the marketplace
 are fetched anonymously from GitHub, so a private one is reported as not found or as
 needing a GitHub sign-in; a source on any other host is not fetched here, and the
 report notes that it will be checked when the marketplace actually synchronizes.
@@ -134232,7 +134604,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `required IReadOnlyList<BetaPluginMarketplaceValidationPluginWarnings> PluginWarnings`
 
-    One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json.
+    One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json.
 
     - `required string Name`
 
@@ -134240,7 +134612,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `required IReadOnlyList<BetaPluginMarketplaceValidationPluginWarning> Warnings`
 
-      The parts of the plugin a synchronization would leave out.
+      The plugin's warnings.
 
       - `required string ErrorCode`
 
@@ -134248,7 +134620,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
       - `required string Message`
 
-        What would be left out, and why.
+        What the warning is about, such as what would be left out and why.
 
   - `required string? Ref`
 
@@ -134278,10 +134650,11 @@ using Anthropic.Models.Beta.Organization.PluginMarketplaces;
 
 PluginMarketplaceValidateRepositoryParams parameters = new()
 {
-    RepositoryUrl = "https://github.com/example-org/example-marketplace"
+    RepositoryUrl = "https://github.com/example-org/example-marketplace",
 };
 
-var betaPluginMarketplaceValidationReport = await client.Beta.Organization.PluginMarketplaces.ValidateRepository(parameters);
+var betaPluginMarketplaceValidationReport =
+    await client.Beta.Organization.PluginMarketplaces.ValidateRepository(parameters);
 
 Console.WriteLine(betaPluginMarketplaceValidationReport);
 ```
@@ -134330,8 +134703,8 @@ directory, would synchronize into claude.ai, without connecting or storing it.
 To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.
 
 The report says whether `marketplace.json` is well-formed, which plugins a
-synchronization would skip and why, and which plugins would synchronize only in
-part, with some files left out. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace
+synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.
+Plugin sources outside the marketplace
 are fetched anonymously from GitHub, so a private one is reported as not found or as
 needing a GitHub sign-in; a source on any other host is not fetched here, and the
 report notes that it will be checked when the marketplace actually synchronizes.
@@ -134548,7 +134921,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `required IReadOnlyList<BetaPluginMarketplaceValidationPluginWarnings> PluginWarnings`
 
-    One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json.
+    One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json.
 
     - `required string Name`
 
@@ -134556,7 +134929,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `required IReadOnlyList<BetaPluginMarketplaceValidationPluginWarning> Warnings`
 
-      The parts of the plugin a synchronization would leave out.
+      The plugin's warnings.
 
       - `required string ErrorCode`
 
@@ -134564,7 +134937,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
       - `required string Message`
 
-        What would be left out, and why.
+        What the warning is about, such as what would be left out and why.
 
   - `required string? Ref`
 
@@ -134599,10 +134972,11 @@ using Anthropic.Models.Beta.Organization.PluginMarketplaces;
 
 PluginMarketplaceValidateArchiveParams parameters = new()
 {
-    Archive = Encoding.UTF8.GetBytes("Example data")
+    Archive = Encoding.UTF8.GetBytes("Example data"),
 };
 
-var betaPluginMarketplaceValidationReport = await client.Beta.Organization.PluginMarketplaces.ValidateArchive(parameters);
+var betaPluginMarketplaceValidationReport =
+    await client.Beta.Organization.PluginMarketplaces.ValidateArchive(parameters);
 
 Console.WriteLine(betaPluginMarketplaceValidationReport);
 ```
@@ -136473,7 +136847,7 @@ using Anthropic.Models.Beta.Organization.ConnectorRequests;
 
 ConnectorRequestRetrieveParams parameters = new()
 {
-    DirectoryConnectorID = "directory_connector_id"
+    DirectoryConnectorID = "directory_connector_id",
 };
 
 var betaConnectorRequest = await client.Beta.Organization.ConnectorRequests.Retrieve(parameters);
@@ -136881,7 +137255,7 @@ using Anthropic.Models.Beta.Organization.ConnectorRequests;
 
 ConnectorRequestApproveParams parameters = new()
 {
-    DirectoryConnectorID = "directory_connector_id"
+    DirectoryConnectorID = "directory_connector_id",
 };
 
 var betaConnectorRequest = await client.Beta.Organization.ConnectorRequests.Approve(parameters);
@@ -137251,10 +137625,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ConnectorRequests;
 
-ConnectorRequestDenyParams parameters = new()
-{
-    DirectoryConnectorID = "directory_connector_id"
-};
+ConnectorRequestDenyParams parameters = new() { DirectoryConnectorID = "directory_connector_id" };
 
 var betaConnectorRequest = await client.Beta.Organization.ConnectorRequests.Deny(parameters);
 
@@ -137608,10 +137979,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ConnectorRequests.Requesters;
 
-RequesterListParams parameters = new()
-{
-    DirectoryConnectorID = "directory_connector_id"
-};
+RequesterListParams parameters = new() { DirectoryConnectorID = "directory_connector_id" };
 
 var page = await client.Beta.Organization.ConnectorRequests.Requesters.List(parameters);
 await foreach (var item in page.Paginate())
@@ -138156,10 +138524,12 @@ using Anthropic.Models.Beta.Organization.ConnectorRequestBlocks;
 
 ConnectorRequestBlockRetrieveParams parameters = new()
 {
-    DirectoryConnectorID = "directory_connector_id"
+    DirectoryConnectorID = "directory_connector_id",
 };
 
-var betaConnectorRequestBlock = await client.Beta.Organization.ConnectorRequestBlocks.Retrieve(parameters);
+var betaConnectorRequestBlock = await client.Beta.Organization.ConnectorRequestBlocks.Retrieve(
+    parameters
+);
 
 Console.WriteLine(betaConnectorRequestBlock);
 ```
@@ -138435,10 +138805,12 @@ using Anthropic.Models.Beta.Organization.ConnectorRequestBlocks;
 
 ConnectorRequestBlockSetParams parameters = new()
 {
-    DirectoryConnectorID = "directory_connector_id"
+    DirectoryConnectorID = "directory_connector_id",
 };
 
-var betaConnectorRequestBlock = await client.Beta.Organization.ConnectorRequestBlocks.Set(parameters);
+var betaConnectorRequestBlock = await client.Beta.Organization.ConnectorRequestBlocks.Set(
+    parameters
+);
 
 Console.WriteLine(betaConnectorRequestBlock);
 ```
@@ -138665,10 +139037,12 @@ using Anthropic.Models.Beta.Organization.ConnectorRequestBlocks;
 
 ConnectorRequestBlockDeleteParams parameters = new()
 {
-    DirectoryConnectorID = "directory_connector_id"
+    DirectoryConnectorID = "directory_connector_id",
 };
 
-var betaDeletedConnectorRequestBlock = await client.Beta.Organization.ConnectorRequestBlocks.Delete(parameters);
+var betaDeletedConnectorRequestBlock = await client.Beta.Organization.ConnectorRequestBlocks.Delete(
+    parameters
+);
 
 Console.WriteLine(betaDeletedConnectorRequestBlock);
 ```
@@ -138906,7 +139280,35 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     The most recent delivery results for this destination.
 
+    - `required BetaTelemetryDestinationSignalDeliveryHealth Traces`
+
+      The most recent results of the deliveries of spans to this destination.
+
+      - `required string? LastError`
+
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+        Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+        `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+        See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=csharp#delivery-errors) to learn the likely cause of each error.
+
+      - `required DateTimeOffset? LastErrorAt`
+
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+        format: date-time
+
+      - `required DateTimeOffset? LastSuccessAt`
+
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+        format: date-time
+
     - `required string? LastError`
+
+      **Deprecated**: Read `delivery_health.traces.last_error` instead.
 
       A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
@@ -138918,11 +139320,15 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `required DateTimeOffset? LastErrorAt`
 
+      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
+
       Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 
       format: date-time
 
     - `required DateTimeOffset? LastSuccessAt`
+
+      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
 
       Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
@@ -139066,7 +139472,9 @@ TelemetryDestinationCreateParams parameters = new()
     Workspaces = new BetaTelemetryDestinationWorkspacesAllParams(),
 };
 
-var betaTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Create(parameters);
+var betaTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Create(
+    parameters
+);
 
 Console.WriteLine(betaTelemetryDestination);
 ```
@@ -139080,7 +139488,12 @@ Console.WriteLine(betaTelemetryDestination);
   "delivery_health": {
     "last_error": "last_error",
     "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "last_success_at": "2019-12-27T18:11:19.117Z",
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -139308,7 +139721,35 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     The most recent delivery results for this destination.
 
+    - `required BetaTelemetryDestinationSignalDeliveryHealth Traces`
+
+      The most recent results of the deliveries of spans to this destination.
+
+      - `required string? LastError`
+
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+        Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+        `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+        See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=csharp#delivery-errors) to learn the likely cause of each error.
+
+      - `required DateTimeOffset? LastErrorAt`
+
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+        format: date-time
+
+      - `required DateTimeOffset? LastSuccessAt`
+
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+        format: date-time
+
     - `required string? LastError`
+
+      **Deprecated**: Read `delivery_health.traces.last_error` instead.
 
       A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
@@ -139320,11 +139761,15 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `required DateTimeOffset? LastErrorAt`
 
+      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
+
       Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 
       format: date-time
 
     - `required DateTimeOffset? LastSuccessAt`
+
+      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
 
       Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
@@ -139482,7 +139927,12 @@ await foreach (var item in page.Paginate())
       "delivery_health": {
         "last_error": "last_error",
         "last_error_at": "2019-12-27T18:11:19.117Z",
-        "last_success_at": "2019-12-27T18:11:19.117Z"
+        "last_success_at": "2019-12-27T18:11:19.117Z",
+        "traces": {
+          "last_error": "last_error",
+          "last_error_at": "2019-12-27T18:11:19.117Z",
+          "last_success_at": "2019-12-27T18:11:19.117Z"
+        }
       },
       "display_name": "display_name",
       "endpoint_url": "endpoint_url",
@@ -139701,7 +140151,35 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     The most recent delivery results for this destination.
 
+    - `required BetaTelemetryDestinationSignalDeliveryHealth Traces`
+
+      The most recent results of the deliveries of spans to this destination.
+
+      - `required string? LastError`
+
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+        Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+        `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+        See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=csharp#delivery-errors) to learn the likely cause of each error.
+
+      - `required DateTimeOffset? LastErrorAt`
+
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+        format: date-time
+
+      - `required DateTimeOffset? LastSuccessAt`
+
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+        format: date-time
+
     - `required string? LastError`
+
+      **Deprecated**: Read `delivery_health.traces.last_error` instead.
 
       A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
@@ -139713,11 +140191,15 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `required DateTimeOffset? LastErrorAt`
 
+      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
+
       Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 
       format: date-time
 
     - `required DateTimeOffset? LastSuccessAt`
+
+      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
 
       Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
@@ -139855,12 +140337,11 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 using System;
 using Anthropic.Models.Beta.Organization.TelemetryDestinations;
 
-TelemetryDestinationRetrieveParams parameters = new()
-{
-    DestinationID = "destination_id"
-};
+TelemetryDestinationRetrieveParams parameters = new() { DestinationID = "destination_id" };
 
-var betaTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Retrieve(parameters);
+var betaTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Retrieve(
+    parameters
+);
 
 Console.WriteLine(betaTelemetryDestination);
 ```
@@ -139874,7 +140355,12 @@ Console.WriteLine(betaTelemetryDestination);
   "delivery_health": {
     "last_error": "last_error",
     "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "last_success_at": "2019-12-27T18:11:19.117Z",
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -140132,7 +140618,35 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     The most recent delivery results for this destination.
 
+    - `required BetaTelemetryDestinationSignalDeliveryHealth Traces`
+
+      The most recent results of the deliveries of spans to this destination.
+
+      - `required string? LastError`
+
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+        Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+        `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+        See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=csharp#delivery-errors) to learn the likely cause of each error.
+
+      - `required DateTimeOffset? LastErrorAt`
+
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+        format: date-time
+
+      - `required DateTimeOffset? LastSuccessAt`
+
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+        format: date-time
+
     - `required string? LastError`
+
+      **Deprecated**: Read `delivery_health.traces.last_error` instead.
 
       A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
@@ -140144,11 +140658,15 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `required DateTimeOffset? LastErrorAt`
 
+      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
+
       Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 
       format: date-time
 
     - `required DateTimeOffset? LastSuccessAt`
+
+      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
 
       Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
@@ -140286,12 +140804,11 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 using System;
 using Anthropic.Models.Beta.Organization.TelemetryDestinations;
 
-TelemetryDestinationUpdateParams parameters = new()
-{
-    DestinationID = "destination_id"
-};
+TelemetryDestinationUpdateParams parameters = new() { DestinationID = "destination_id" };
 
-var betaTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Update(parameters);
+var betaTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Update(
+    parameters
+);
 
 Console.WriteLine(betaTelemetryDestination);
 ```
@@ -140305,7 +140822,12 @@ Console.WriteLine(betaTelemetryDestination);
   "delivery_health": {
     "last_error": "last_error",
     "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "last_success_at": "2019-12-27T18:11:19.117Z",
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -140509,7 +141031,13 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `JsonElement Type = "telemetry_destination_deleted"`
 
+  - `required string TelemetryDestinationID`
+
+    ID of the deleted destination (`tdst_...`).
+
   - `required string ID`
+
+    **Deprecated**: Use `telemetry_destination_id` instead; `id` always has the same value.
 
     ID of the deleted destination (`tdst_...`).
 
@@ -140519,12 +141047,11 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 using System;
 using Anthropic.Models.Beta.Organization.TelemetryDestinations;
 
-TelemetryDestinationDeleteParams parameters = new()
-{
-    DestinationID = "destination_id"
-};
+TelemetryDestinationDeleteParams parameters = new() { DestinationID = "destination_id" };
 
-var betaDeletedTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Delete(parameters);
+var betaDeletedTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Delete(
+    parameters
+);
 
 Console.WriteLine(betaDeletedTelemetryDestination);
 ```
@@ -140534,6 +141061,7 @@ Console.WriteLine(betaDeletedTelemetryDestination);
 ```json
 {
   "id": "id",
+  "telemetry_destination_id": "telemetry_destination_id",
   "type": "telemetry_destination_deleted"
 }
 ```
@@ -140740,12 +141268,10 @@ Send one test span, named `anthropic.test`, to the destination with its register
 using System;
 using Anthropic.Models.Beta.Organization.TelemetryDestinations;
 
-TelemetryDestinationTestParams parameters = new()
-{
-    DestinationID = "destination_id"
-};
+TelemetryDestinationTestParams parameters = new() { DestinationID = "destination_id" };
 
-var betaTelemetryDestinationTestResponse = await client.Beta.Organization.TelemetryDestinations.Test(parameters);
+var betaTelemetryDestinationTestResponse =
+    await client.Beta.Organization.TelemetryDestinations.Test(parameters);
 
 Console.WriteLine(betaTelemetryDestinationTestResponse);
 ```
@@ -141214,7 +141740,8 @@ WorkspaceAddParams parameters = new()
     WorkspaceID = "workspace_id",
 };
 
-var betaTelemetryDestinationWorkspace = await client.Beta.Organization.TelemetryDestinations.Workspaces.Add(parameters);
+var betaTelemetryDestinationWorkspace =
+    await client.Beta.Organization.TelemetryDestinations.Workspaces.Add(parameters);
 
 Console.WriteLine(betaTelemetryDestinationWorkspace);
 ```
@@ -141436,7 +141963,8 @@ WorkspaceRemoveParams parameters = new()
     WorkspaceID = "workspace_id",
 };
 
-var betaDeletedTelemetryDestinationWorkspace = await client.Beta.Organization.TelemetryDestinations.Workspaces.Remove(parameters);
+var betaDeletedTelemetryDestinationWorkspace =
+    await client.Beta.Organization.TelemetryDestinations.Workspaces.Remove(parameters);
 
 Console.WriteLine(betaDeletedTelemetryDestinationWorkspace);
 ```
@@ -142304,10 +142832,7 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 using System;
 using Anthropic.Models.Beta.Organization.Webhooks;
 
-WebhookRetrieveParams parameters = new()
-{
-    WebhookEndpointID = "webhook_endpoint_id"
-};
+WebhookRetrieveParams parameters = new() { WebhookEndpointID = "webhook_endpoint_id" };
 
 var betaOrganizationWebhookEndpoint = await client.Beta.Organization.Webhooks.Retrieve(parameters);
 
@@ -142615,10 +143140,7 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 using System;
 using Anthropic.Models.Beta.Organization.Webhooks;
 
-WebhookUpdateParams parameters = new()
-{
-    WebhookEndpointID = "webhook_endpoint_id"
-};
+WebhookUpdateParams parameters = new() { WebhookEndpointID = "webhook_endpoint_id" };
 
 var betaOrganizationWebhookEndpoint = await client.Beta.Organization.Webhooks.Update(parameters);
 
@@ -142843,12 +143365,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.Webhooks;
 
-WebhookDeleteParams parameters = new()
-{
-    WebhookEndpointID = "webhook_endpoint_id"
-};
+WebhookDeleteParams parameters = new() { WebhookEndpointID = "webhook_endpoint_id" };
 
-var betaDeletedOrganizationWebhookEndpoint = await client.Beta.Organization.Webhooks.Delete(parameters);
+var betaDeletedOrganizationWebhookEndpoint = await client.Beta.Organization.Webhooks.Delete(
+    parameters
+);
 
 Console.WriteLine(betaDeletedOrganizationWebhookEndpoint);
 ```
@@ -143061,10 +143582,11 @@ using Anthropic.Models.Beta.Organization.Webhooks;
 
 WebhookRegenerateSigningSecretParams parameters = new()
 {
-    WebhookEndpointID = "webhook_endpoint_id"
+    WebhookEndpointID = "webhook_endpoint_id",
 };
 
-var betaOrganizationWebhookEndpointSigningSecret = await client.Beta.Organization.Webhooks.RegenerateSigningSecret(parameters);
+var betaOrganizationWebhookEndpointSigningSecret =
+    await client.Beta.Organization.Webhooks.RegenerateSigningSecret(parameters);
 
 Console.WriteLine(betaOrganizationWebhookEndpointSigningSecret);
 ```
@@ -143560,10 +144082,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.Apps.ProjectTagKeys;
 
-ProjectTagKeyRetrieveParams parameters = new()
-{
-    ProjectTagKeyID = "project_tag_key_id"
-};
+ProjectTagKeyRetrieveParams parameters = new() { ProjectTagKeyID = "project_tag_key_id" };
 
 var betaProjectTagKey = await client.Beta.Organization.Apps.ProjectTagKeys.Retrieve(parameters);
 
@@ -144099,13 +144618,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.Apps.ProjectTagKeys.Values;
 
-ValueCreateParams parameters = new()
-{
-    ProjectTagKeyID = "project_tag_key_id",
-    Value = "x",
-};
+ValueCreateParams parameters = new() { ProjectTagKeyID = "project_tag_key_id", Value = "x" };
 
-var betaProjectTagValue = await client.Beta.Organization.Apps.ProjectTagKeys.Values.Create(parameters);
+var betaProjectTagValue = await client.Beta.Organization.Apps.ProjectTagKeys.Values.Create(
+    parameters
+);
 
 Console.WriteLine(betaProjectTagValue);
 ```
@@ -144829,7 +145346,8 @@ using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.Configuratio
 
 ConfigurationRetrieveParams parameters = new();
 
-var betaClaudeCodeManagedSettingsConfiguration = await client.Beta.Organization.ClaudeCode.ManagedSettings.Configuration.Retrieve(parameters);
+var betaClaudeCodeManagedSettingsConfiguration =
+    await client.Beta.Organization.ClaudeCode.ManagedSettings.Configuration.Retrieve(parameters);
 
 Console.WriteLine(betaClaudeCodeManagedSettingsConfiguration);
 ```
@@ -145108,7 +145626,8 @@ using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.Configuratio
 
 ConfigurationUpdateParams parameters = new();
 
-var betaClaudeCodeManagedSettingsConfiguration = await client.Beta.Organization.ClaudeCode.ManagedSettings.Configuration.Update(parameters);
+var betaClaudeCodeManagedSettingsConfiguration =
+    await client.Beta.Organization.ClaudeCode.ManagedSettings.Configuration.Update(parameters);
 
 Console.WriteLine(betaClaudeCodeManagedSettingsConfiguration);
 ```
@@ -145639,7 +146158,8 @@ using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroups;
 
 RbacGroupRetrieveParams parameters = new() { RbacGroupID = "rbac_group_id" };
 
-var betaClaudeCodeRbacGroupManagedSettings = await client.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroups.Retrieve(parameters);
+var betaClaudeCodeRbacGroupManagedSettings =
+    await client.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroups.Retrieve(parameters);
 
 Console.WriteLine(betaClaudeCodeRbacGroupManagedSettings);
 ```
@@ -145942,11 +146462,12 @@ RbacGroupSetParams parameters = new()
     RbacGroupID = "rbac_group_id",
     Settings = new Dictionary<string, JsonElement>()
     {
-        { "foo", JsonSerializer.SerializeToElement("bar") }
+        { "foo", JsonSerializer.SerializeToElement("bar") },
     },
 };
 
-var betaClaudeCodeRbacGroupManagedSettings = await client.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroups.Set(parameters);
+var betaClaudeCodeRbacGroupManagedSettings =
+    await client.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroups.Set(parameters);
 
 Console.WriteLine(betaClaudeCodeRbacGroupManagedSettings);
 ```
@@ -146184,7 +146705,8 @@ using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroups;
 
 RbacGroupDeleteParams parameters = new() { RbacGroupID = "rbac_group_id" };
 
-var betaDeletedClaudeCodeRbacGroupManagedSettings = await client.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroups.Delete(parameters);
+var betaDeletedClaudeCodeRbacGroupManagedSettings =
+    await client.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroups.Delete(parameters);
 
 Console.WriteLine(betaDeletedClaudeCodeRbacGroupManagedSettings);
 ```
@@ -146406,7 +146928,8 @@ using Anthropic.Models.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroupDef
 
 RbacGroupDefaultRetrieveParams parameters = new();
 
-var betaClaudeCodeRbacGroupDefaultManagedSettings = await client.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroupDefault.Retrieve(parameters);
+var betaClaudeCodeRbacGroupDefaultManagedSettings =
+    await client.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroupDefault.Retrieve(parameters);
 
 Console.WriteLine(betaClaudeCodeRbacGroupDefaultManagedSettings);
 ```
@@ -146655,11 +147178,12 @@ RbacGroupDefaultUpdateParams parameters = new()
 {
     Settings = new Dictionary<string, JsonElement>()
     {
-        { "foo", JsonSerializer.SerializeToElement("bar") }
+        { "foo", JsonSerializer.SerializeToElement("bar") },
     },
 };
 
-var betaClaudeCodeRbacGroupDefaultManagedSettings = await client.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroupDefault.Update(parameters);
+var betaClaudeCodeRbacGroupDefaultManagedSettings =
+    await client.Beta.Organization.ClaudeCode.ManagedSettings.RbacGroupDefault.Update(parameters);
 
 Console.WriteLine(betaClaudeCodeRbacGroupDefaultManagedSettings);
 ```
@@ -147108,14 +147632,12 @@ using Anthropic.Models.Beta.Organization.ClaudeTag.SlackChannels;
 
 SlackChannelCreateParams parameters = new()
 {
-    Slack = new()
-    {
-        ChannelID = "C0456EFGH",
-        WorkspaceID = "T0123ABCD",
-    },
+    Slack = new() { ChannelID = "C0456EFGH", WorkspaceID = "T0123ABCD" },
 };
 
-var betaClaudeTagSlackChannel = await client.Beta.Organization.ClaudeTag.SlackChannels.Create(parameters);
+var betaClaudeTagSlackChannel = await client.Beta.Organization.ClaudeTag.SlackChannels.Create(
+    parameters
+);
 
 Console.WriteLine(betaClaudeTagSlackChannel);
 ```
@@ -147601,10 +148123,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ClaudeTag.SlackChannels;
 
-SlackChannelListParams parameters = new()
-{
-    SlackWorkspaceID = "slack_workspace_id"
-};
+SlackChannelListParams parameters = new() { SlackWorkspaceID = "slack_workspace_id" };
 
 var page = await client.Beta.Organization.ClaudeTag.SlackChannels.List(parameters);
 await foreach (var item in page.Paginate())
@@ -148085,12 +148604,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ClaudeTag.SlackChannels;
 
-SlackChannelRetrieveParams parameters = new()
-{
-    ID = "slch_01SvpyRQK3nN6eH9uhRA7n1q"
-};
+SlackChannelRetrieveParams parameters = new() { ID = "slch_01SvpyRQK3nN6eH9uhRA7n1q" };
 
-var betaClaudeTagSlackChannel = await client.Beta.Organization.ClaudeTag.SlackChannels.Retrieve(parameters);
+var betaClaudeTagSlackChannel = await client.Beta.Organization.ClaudeTag.SlackChannels.Retrieve(
+    parameters
+);
 
 Console.WriteLine(betaClaudeTagSlackChannel);
 ```
@@ -148589,7 +149107,9 @@ SlackChannelUpdateParams parameters = new()
     },
 };
 
-var betaClaudeTagSlackChannel = await client.Beta.Organization.ClaudeTag.SlackChannels.Update(parameters);
+var betaClaudeTagSlackChannel = await client.Beta.Organization.ClaudeTag.SlackChannels.Update(
+    parameters
+);
 
 Console.WriteLine(betaClaudeTagSlackChannel);
 ```
@@ -148859,12 +149379,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ClaudeTag.SlackChannels;
 
-SlackChannelDeleteParams parameters = new()
-{
-    ID = "slch_01SvpyRQK3nN6eH9uhRA7n1q"
-};
+SlackChannelDeleteParams parameters = new() { ID = "slch_01SvpyRQK3nN6eH9uhRA7n1q" };
 
-var betaClaudeTagDeletedSlackChannel = await client.Beta.Organization.ClaudeTag.SlackChannels.Delete(parameters);
+var betaClaudeTagDeletedSlackChannel =
+    await client.Beta.Organization.ClaudeTag.SlackChannels.Delete(parameters);
 
 Console.WriteLine(betaClaudeTagDeletedSlackChannel);
 ```
@@ -149790,12 +150308,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ClaudeTag.SlackWorkspaces;
 
-SlackWorkspaceRetrieveParams parameters = new()
-{
-    ID = "slws_01Hq8TzW5mKc2YbX7vNd4RfJ"
-};
+SlackWorkspaceRetrieveParams parameters = new() { ID = "slws_01Hq8TzW5mKc2YbX7vNd4RfJ" };
 
-var betaClaudeTagSlackWorkspace = await client.Beta.Organization.ClaudeTag.SlackWorkspaces.Retrieve(parameters);
+var betaClaudeTagSlackWorkspace = await client.Beta.Organization.ClaudeTag.SlackWorkspaces.Retrieve(
+    parameters
+);
 
 Console.WriteLine(betaClaudeTagSlackWorkspace);
 ```
@@ -150297,7 +150814,9 @@ SlackWorkspaceUpdateParams parameters = new()
     },
 };
 
-var betaClaudeTagSlackWorkspace = await client.Beta.Organization.ClaudeTag.SlackWorkspaces.Update(parameters);
+var betaClaudeTagSlackWorkspace = await client.Beta.Organization.ClaudeTag.SlackWorkspaces.Update(
+    parameters
+);
 
 Console.WriteLine(betaClaudeTagSlackWorkspace);
 ```
@@ -150852,10 +151371,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles;
 
-BundleRetrieveParams parameters = new()
-{
-    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq"
-};
+BundleRetrieveParams parameters = new() { BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq" };
 
 var betaClaudeTagBundle = await client.Beta.Organization.ClaudeTag.Bundles.Retrieve(parameters);
 
@@ -151122,10 +151638,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles;
 
-BundleUpdateParams parameters = new()
-{
-    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq"
-};
+BundleUpdateParams parameters = new() { BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq" };
 
 var betaClaudeTagBundle = await client.Beta.Organization.ClaudeTag.Bundles.Update(parameters);
 
@@ -151358,12 +151871,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Plugins;
 
-PluginRetrieveParams parameters = new()
-{
-    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq"
-};
+PluginRetrieveParams parameters = new() { BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq" };
 
-var betaClaudeTagBundlePlugins = await client.Beta.Organization.ClaudeTag.Bundles.Plugins.Retrieve(parameters);
+var betaClaudeTagBundlePlugins = await client.Beta.Organization.ClaudeTag.Bundles.Plugins.Retrieve(
+    parameters
+);
 
 Console.WriteLine(betaClaudeTagBundlePlugins);
 ```
@@ -151626,12 +152138,11 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Plugins;
 
-PluginUpdateParams parameters = new()
-{
-    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq"
-};
+PluginUpdateParams parameters = new() { BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq" };
 
-var betaClaudeTagBundlePlugins = await client.Beta.Organization.ClaudeTag.Bundles.Plugins.Update(parameters);
+var betaClaudeTagBundlePlugins = await client.Beta.Organization.ClaudeTag.Bundles.Plugins.Update(
+    parameters
+);
 
 Console.WriteLine(betaClaudeTagBundlePlugins);
 ```
@@ -151860,12 +152371,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Repositories;
 
-RepositoryRetrieveParams parameters = new()
-{
-    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq"
-};
+RepositoryRetrieveParams parameters = new() { BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq" };
 
-var betaClaudeTagBundleRepositories = await client.Beta.Organization.ClaudeTag.Bundles.Repositories.Retrieve(parameters);
+var betaClaudeTagBundleRepositories =
+    await client.Beta.Organization.ClaudeTag.Bundles.Repositories.Retrieve(parameters);
 
 Console.WriteLine(betaClaudeTagBundleRepositories);
 ```
@@ -152137,12 +152646,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Repositories;
 
-RepositoryUpdateParams parameters = new()
-{
-    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq"
-};
+RepositoryUpdateParams parameters = new() { BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq" };
 
-var betaClaudeTagBundleRepositories = await client.Beta.Organization.ClaudeTag.Bundles.Repositories.Update(parameters);
+var betaClaudeTagBundleRepositories =
+    await client.Beta.Organization.ClaudeTag.Bundles.Repositories.Update(parameters);
 
 Console.WriteLine(betaClaudeTagBundleRepositories);
 ```
@@ -152412,10 +152919,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Targets;
 
-TargetListParams parameters = new()
-{
-    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq"
-};
+TargetListParams parameters = new() { BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq" };
 
 var page = await client.Beta.Organization.ClaudeTag.Bundles.Targets.List(parameters);
 await foreach (var item in page.Paginate())
@@ -152685,12 +153189,12 @@ using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Targets;
 TargetCreateParams parameters = new()
 {
     BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
-    Target = new BetaClaudeTagSlackChannelBundleTargetCreate(
-        "slch_01SvpyRQK3nN6eH9uhRA7n1q"
-    ),
+    Target = new BetaClaudeTagSlackChannelBundleTargetCreate("slch_01SvpyRQK3nN6eH9uhRA7n1q"),
 };
 
-var betaClaudeTagBundleTarget = await client.Beta.Organization.ClaudeTag.Bundles.Targets.Create(parameters);
+var betaClaudeTagBundleTarget = await client.Beta.Organization.ClaudeTag.Bundles.Targets.Create(
+    parameters
+);
 
 Console.WriteLine(betaClaudeTagBundleTarget);
 ```
@@ -152956,7 +153460,9 @@ TargetRetrieveParams parameters = new()
     TargetID = "btgt_01SvpyRQK3nN6eH9uhRA7n1qHq8TzW5mKc2YbX7vNd4RfJ",
 };
 
-var betaClaudeTagBundleTarget = await client.Beta.Organization.ClaudeTag.Bundles.Targets.Retrieve(parameters);
+var betaClaudeTagBundleTarget = await client.Beta.Organization.ClaudeTag.Bundles.Targets.Retrieve(
+    parameters
+);
 
 Console.WriteLine(betaClaudeTagBundleTarget);
 ```
@@ -153188,7 +153694,8 @@ TargetDeleteParams parameters = new()
     TargetID = "btgt_01SvpyRQK3nN6eH9uhRA7n1qHq8TzW5mKc2YbX7vNd4RfJ",
 };
 
-var betaClaudeTagDeletedBundleTarget = await client.Beta.Organization.ClaudeTag.Bundles.Targets.Delete(parameters);
+var betaClaudeTagDeletedBundleTarget =
+    await client.Beta.Organization.ClaudeTag.Bundles.Targets.Delete(parameters);
 
 Console.WriteLine(betaClaudeTagDeletedBundleTarget);
 ```
@@ -156412,10 +156919,7 @@ var client = new AnthropicBedrockClient(
         ?? throw new InvalidOperationException("Set AWS credentials and a region.")
 );
 
-BedrockAgentRetrieveParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+BedrockAgentRetrieveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var betaManagedAgentsBedrockAgent = await client.Beta.Agents.Retrieve(parameters);
 
@@ -158260,10 +158764,7 @@ var client = new AnthropicBedrockClient(
         ?? throw new InvalidOperationException("Set AWS credentials and a region.")
 );
 
-BedrockAgentUpdateParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+BedrockAgentUpdateParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var betaManagedAgentsBedrockAgent = await client.Beta.Agents.Update(parameters);
 
@@ -159342,10 +159843,7 @@ var client = new AnthropicBedrockClient(
         ?? throw new InvalidOperationException("Set AWS credentials and a region.")
 );
 
-BedrockAgentArchiveParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+BedrockAgentArchiveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var betaManagedAgentsBedrockAgent = await client.Beta.Agents.Archive(parameters);
 
@@ -159742,10 +160240,7 @@ var client = new AnthropicBedrockClient(
         ?? throw new InvalidOperationException("Set AWS credentials and a region.")
 );
 
-BedrockVersionListParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+BedrockVersionListParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var page = await client.Beta.Agents.Versions.List(parameters);
 await foreach (var item in page.Paginate())
@@ -162282,7 +162777,8 @@ var client = new AnthropicBedrockClient(
 BedrockSessionCreateParams parameters = new()
 {
     Agent = "agent_011CZkYpogX7uDKUyvBTophP",
-    EnvironmentID = "arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/example-sandbox-a1b2c3d4e5",
+    EnvironmentID =
+        "arn:aws:bedrock-agentcore:us-east-1:111122223333:runtime/example-sandbox-a1b2c3d4e5",
 };
 
 var betaManagedAgentsBedrockSession = await client.Beta.Sessions.Create(parameters);
@@ -164240,10 +164736,7 @@ var client = new AnthropicBedrockClient(
         ?? throw new InvalidOperationException("Set AWS credentials and a region.")
 );
 
-BedrockSessionRetrieveParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+BedrockSessionRetrieveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsBedrockSession = await client.Beta.Sessions.Retrieve(parameters);
 
@@ -165794,10 +166287,7 @@ var client = new AnthropicBedrockClient(
         ?? throw new InvalidOperationException("Set AWS credentials and a region.")
 );
 
-BedrockSessionUpdateParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+BedrockSessionUpdateParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsBedrockSession = await client.Beta.Sessions.Update(parameters);
 
@@ -166100,10 +166590,7 @@ var client = new AnthropicBedrockClient(
         ?? throw new InvalidOperationException("Set AWS credentials and a region.")
 );
 
-BedrockSessionDeleteParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+BedrockSessionDeleteParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsDeletedSession = await client.Beta.Sessions.Delete(parameters);
 
@@ -167541,10 +168028,7 @@ var client = new AnthropicBedrockClient(
         ?? throw new InvalidOperationException("Set AWS credentials and a region.")
 );
 
-BedrockSessionArchiveParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+BedrockSessionArchiveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsBedrockSession = await client.Beta.Sessions.Archive(parameters);
 
@@ -170809,10 +171293,7 @@ var client = new AnthropicBedrockClient(
         ?? throw new InvalidOperationException("Set AWS credentials and a region.")
 );
 
-BedrockEventListParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+BedrockEventListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var page = await client.Beta.Sessions.Events.List(parameters);
 await foreach (var item in page.Paginate())
@@ -171858,10 +172339,7 @@ BedrockEventSendParams parameters = new()
     Events =
     [
         new BetaManagedAgentsBedrockUserMessageEventParams(
-
-            [
-                new BetaManagedAgentsTextBlock("Summarize claim 2291.")
-            ]
+            [new BetaManagedAgentsTextBlock("Summarize claim 2291.")]
         ),
     ],
 };
@@ -174988,12 +175466,13 @@ var client = new AnthropicBedrockClient(
         ?? throw new InvalidOperationException("Set AWS credentials and a region.")
 );
 
-BedrockEventStreamParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+BedrockEventStreamParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
-await foreach (var betaManagedAgentsStreamBedrockSessionEvents in client.Beta.Sessions.Events.StreamStreaming(parameters))
+await foreach (
+    var betaManagedAgentsStreamBedrockSessionEvents in client.Beta.Sessions.Events.StreamStreaming(
+        parameters
+    )
+)
 {
     Console.WriteLine(betaManagedAgentsStreamBedrockSessionEvents);
 }
@@ -176072,10 +176551,7 @@ var client = new AnthropicBedrockClient(
         ?? throw new InvalidOperationException("Set AWS credentials and a region.")
 );
 
-BedrockThreadListParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+BedrockThreadListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var page = await client.Beta.Sessions.Threads.List(parameters);
 await foreach (var item in page.Paginate())
@@ -184594,7 +185070,11 @@ BedrockEventStreamParams parameters = new()
     ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
 };
 
-await foreach (var betaManagedAgentsStreamBedrockSessionThreadEvents in client.Beta.Sessions.Threads.Events.StreamStreaming(parameters))
+await foreach (
+    var betaManagedAgentsStreamBedrockSessionThreadEvents in client.Beta.Sessions.Threads.Events.StreamStreaming(
+        parameters
+    )
+)
 {
     Console.WriteLine(betaManagedAgentsStreamBedrockSessionThreadEvents);
 }
@@ -185521,7 +186001,7 @@ var client = new AnthropicBedrockClient(
 
 BedrockMemoryStoreRetrieveParams parameters = new()
 {
-    MemoryStoreID = "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd"
+    MemoryStoreID = "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
 };
 
 var betaManagedAgentsBedrockMemoryStore = await client.Beta.MemoryStores.Retrieve(parameters);
@@ -185857,7 +186337,7 @@ var client = new AnthropicBedrockClient(
 
 BedrockMemoryStoreUpdateParams parameters = new()
 {
-    MemoryStoreID = "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd"
+    MemoryStoreID = "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
 };
 
 var betaManagedAgentsBedrockMemoryStore = await client.Beta.MemoryStores.Update(parameters);
@@ -186085,7 +186565,7 @@ var client = new AnthropicBedrockClient(
 
 BedrockMemoryStoreDeleteParams parameters = new()
 {
-    MemoryStoreID = "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd"
+    MemoryStoreID = "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
 };
 
 var betaManagedAgentsDeletedMemoryStore = await client.Beta.MemoryStores.Delete(parameters);
@@ -186386,7 +186866,7 @@ var client = new AnthropicBedrockClient(
 
 BedrockMemoryStoreArchiveParams parameters = new()
 {
-    MemoryStoreID = "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd"
+    MemoryStoreID = "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
 };
 
 var betaManagedAgentsBedrockMemoryStore = await client.Beta.MemoryStores.Archive(parameters);
@@ -187009,10 +187489,7 @@ var client = new AnthropicBedrockClient(
         ?? throw new InvalidOperationException("Set AWS credentials and a region.")
 );
 
-BedrockMemoryListParams parameters = new()
-{
-    MemoryStoreID = "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd"
-};
+BedrockMemoryListParams parameters = new() { MemoryStoreID = "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd" };
 
 var page = await client.Beta.MemoryStores.Memories.List(parameters);
 await foreach (var item in page.Paginate())
@@ -188241,7 +188718,7 @@ var client = new AnthropicBedrockClient(
 
 BedrockMemoryVersionListParams parameters = new()
 {
-    MemoryStoreID = "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd"
+    MemoryStoreID = "memstore_01Wf3kQ8tZxB2mVr7HcJ4aNd",
 };
 
 var page = await client.Beta.MemoryStores.MemoryVersions.List(parameters);
@@ -188627,7 +189104,9 @@ BedrockMemoryVersionRetrieveParams parameters = new()
     MemoryVersionID = "memver_011CZkZBJq5dWxk9fVLNcPht",
 };
 
-var betaManagedAgentsBedrockMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Retrieve(parameters);
+var betaManagedAgentsBedrockMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Retrieve(
+    parameters
+);
 
 Console.WriteLine(betaManagedAgentsBedrockMemoryVersion);
 ```
@@ -188997,7 +189476,9 @@ BedrockMemoryVersionRedactParams parameters = new()
     MemoryVersionID = "memver_011CZkZBJq5dWxk9fVLNcPht",
 };
 
-var betaManagedAgentsBedrockMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Redact(parameters);
+var betaManagedAgentsBedrockMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Redact(
+    parameters
+);
 
 Console.WriteLine(betaManagedAgentsBedrockMemoryVersion);
 ```

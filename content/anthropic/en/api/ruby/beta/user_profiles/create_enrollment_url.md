@@ -206,7 +206,9 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_user_profile_enrollment_url = anthropic.beta.user_profiles.create_enrollment_url("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+beta_user_profile_enrollment_url = anthropic.beta.user_profiles.create_enrollment_url(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+)
 
 puts(beta_user_profile_enrollment_url)
 ```

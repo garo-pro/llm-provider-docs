@@ -291,17 +291,17 @@ Don't do per-request replay detection at a gateway. Rely on the signature, audie
 
 **What you see**
 
-One of two things. The connection check passed, but Claude's requests from a channel get 403 from your gateway. Or a gateway mapping, AWS trust policy condition, or Google Cloud IAM binding that matched a full subject ending in `/agent/cagt_...` stopped matching after the Slack channel was deleted and recreated.
+One of two things. The connection check passed, but Claude's requests from a channel get 403 from your gateway. Or a gateway mapping, AWS trust policy condition, or Google Cloud IAM binding that matched a full subject ending in `/agent/cagt_...` stopped matching. That can happen after the Slack channel is deleted and recreated, or after it's shared with another workspace in your Enterprise Grid or stops being shared.
 
 **What it means**
 
-Your rule accepts only specific agents. The connection check's **Control subject** is a reserved agent, so a rule listing it passes the check while rejecting real agents. And each channel's agent has its own ID: deleting and recreating a channel creates a new agent, so a pinned subject no longer appears in any token. By default the sample gateway accepts only the subjects listed in its configuration, and it logs the verified subject of each agent it rejects.
+Your rule accepts only specific agents. The connection check's **Control subject** is a reserved agent, so a rule listing it passes the check while rejecting real agents. And an agent ID can change: deleting and recreating a channel creates a new agent, so a pinned subject no longer matches that channel's tokens. A channel's agent ID can also change when it's [shared with another workspace in your Enterprise Grid](https://claude.com/docs/claude-tag/admins/federated-access/token-reference.md#subject) or stops being shared. A pinned subject can then stop matching that channel's tokens. By default the sample gateway accepts only the subjects listed in its configuration, and it logs the verified subject of each agent it rejects.
 
 **How to resolve**
 
 If you pin exact subjects, keep the list current. The console doesn't display agent IDs, so your own logs are where you learn them. Log the verified subject of each rejected request. Before you add a new agent's full subject to your rule, check that it starts with your **Subject prefix**, `wimse://identity.anthropic.com/org/<your organization ID>/agent/`. Don't add a subject that fails this check, and remove any listed subject that fails it.
 
-For a gateway, also add the **Control subject** with no access. Update the rule whenever a channel is deleted and recreated. If keeping the list current isn't practical, accept every subject that starts with your **Subject prefix** instead, which is the minimum form of the subject check. In the sample gateway, that is an `organization_principals` entry in `config.yaml`.
+For a gateway, also add the **Control subject** with no access. Update the rule whenever a channel's agent ID changes, for example when the channel is deleted and recreated or its sharing changes. If keeping the list current isn't practical, accept every subject that starts with your **Subject prefix** instead, which is the minimum form of the subject check. In the sample gateway, that is an `organization_principals` entry in `config.yaml`.
 
 ### AWS refuses AssumeRoleWithWebIdentity
 

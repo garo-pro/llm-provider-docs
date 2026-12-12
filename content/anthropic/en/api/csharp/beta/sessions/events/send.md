@@ -997,10 +997,7 @@ EventSendParams parameters = new()
     Events =
     [
         new BetaManagedAgentsUserMessageEventParams(
-
-            [
-                new BetaManagedAgentsTextBlock("Where is my order #1234?")
-            ]
+            [new BetaManagedAgentsTextBlock("Where is my order #1234?")]
         ),
     ],
 };

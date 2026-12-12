@@ -23,6 +23,7 @@ Each post has a Markdown twin at `/blog/<slug>.md`.
 - [Designing delightful frontends with GPT-5.4](https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4.md): Practical techniques for steering GPT-5.4 toward polished, production-ready frontend designs.
 - [Designing failover across OpenAI model providers](https://developers.openai.com/blog/designing-failover-across-openai-model-providers.md): Why direct OpenAI access matters for previews and critical workloads.
 - [Developer notes on the Realtime API](https://developers.openai.com/blog/realtime-api.md): Details worth noticing in recent realtime speech-to-speech updates
+- [Evaluating and tuning GPT-Live conversations with Audio Understanding](https://developers.openai.com/blog/evaluating-gpt-live-with-audio-understanding.md): How we used Audio Understanding to evaluate pronunciation, regional accents, and dialect consistency while refining custom voices for multilingual agents.
 - [From prompts to products: One year of Responses](https://developers.openai.com/blog/one-year-of-responses.md): Five stories from developers building agentic products with the Responses API in its first year.
 - [Hello, world!](https://developers.openai.com/blog/intro.md): Introducing our developer blog
 - [How Codex ran OpenAI DevDay 2025](https://developers.openai.com/blog/codex-at-devday.md): Learn how Codex helped us build experiences, demos, products, and more

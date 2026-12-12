@@ -1357,10 +1357,7 @@ Get Session
 using System;
 using Anthropic.Models.Beta.Sessions;
 
-SessionRetrieveParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+SessionRetrieveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsSession = await client.Beta.Sessions.Retrieve(parameters);
 

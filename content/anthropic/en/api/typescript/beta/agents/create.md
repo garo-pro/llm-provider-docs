@@ -258,7 +258,7 @@ interface BetaManagedAgentsCustomToolParams {
   /** Description of what the tool does, shown to the agent to help it decide when to use the tool. */
   description: string; // minLength: 1
   /** JSON Schema defining the expected input parameters for the tool. */
-  input_schema: BetaManagedAgentsCustomToolInputSchema;
+  input_schema: BetaManagedAgentsCustomToolInputSchema | Record<string, unknown>;
   /** Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens. */
   name: string; // minLength: 1, maxLength: 128, pattern: ^[a-zA-Z0-9_-]{1,128}$
   /** Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow. */
@@ -791,6 +791,7 @@ interface BetaManagedAgentsMCPToolsetDefaultConfigParams {
   permission_policy?: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy | null;
 }
 
+/** JSON Schema for custom tool input parameters. */
 interface BetaManagedAgentsCustomToolInputSchema {
   type: "object";
   properties?: Record<string, unknown> | null;

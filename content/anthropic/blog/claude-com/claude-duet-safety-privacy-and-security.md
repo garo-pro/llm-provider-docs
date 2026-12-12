@@ -31,6 +31,8 @@ We spent a lot of time calibrating how often Claude Duet asks for approval. Appr
 
 For purchases, Claude Duet pays with a one-time card from a wallet like Link from Stripe, limited to that merchant and amount. You see the item and the total, and you approve the purchase in your Link app. When you pay this way, your real card number isn't shared.
 
+![a graphic showing the approval flow for Claude Duet](https://assets.claude.com/45eff23b993c919b077fb5c7f366c78bcfb7c06d.png)
+
 ## Your information is handled with discretion
 
 An agent that reads your email and sends messages for you is constantly deciding where different types of information should go. If you ask Claude Duet to send your team a weekly recap, it should include only things everyone on the team already has access to and never private details, like your performance review conversations.
@@ -46,13 +48,13 @@ If Claude Duet is blocked for either reason, it can decide to rewrite the messag
 
 These safeguards will occasionally miss something or flag a harmless message. That’s why they work alongside the approval mechanisms above, which are designed to keep you in control of what Claude Duet sends on your behalf. We expect to continue iterating on our classifier as we learn more about how people use Claude Duet.
 
-## You have visibility into tasks and connected apps
+## You have visibility into tasks and connectors
 
 You can see what Claude Duet has done and is doing in its task list, where each task has its own page, and steer it mid-task. Claude Duet keeps your conversation history and its memory so it can carry context between tasks, until you delete your Claude Duet data. Disconnecting an app stops new access from that moment and deletes Claude’s copy of its sign-in token. To cancel that access at the source as well, remove Claude in the service’s own settings for connected apps.
 
 ![A screengrab of what a Claude Duet task list looks like](https://assets.claude.com/2ea9a7ae6dfe5a96c7e3e0fb759df5a0703704b1.png)
 
-The apps you have connected to Claude carry over to Claude Duet, and switching an app off in one place switches it off in both. What Claude Duet already learned from a disconnected app stays until you reset its memory, which you can do anytime from the app’s settings. Claude Duet also uses the memory from your Claude account, so details Claude remembered from your earlier chats are visible.
+The apps you have connected to Claude carry over to Claude Duet, and switching an app off in one place switches it off in both. Disconnecting an app stops new access from that moment, but what Claude Duet already learned from it stays until you delete your Claude Duet data, which you can do anytime from the app’s settings. Claude Duet also uses the memory from your Claude account, so details Claude remembered from your earlier chats are visible.
 
 ## Credentials and the browser are isolated from the model
 

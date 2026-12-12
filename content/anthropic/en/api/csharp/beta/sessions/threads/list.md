@@ -1059,10 +1059,7 @@ List Session Threads
 using System;
 using Anthropic.Models.Beta.Sessions.Threads;
 
-ThreadListParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+ThreadListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var page = await client.Beta.Sessions.Threads.List(parameters);
 await foreach (var item in page.Paginate())

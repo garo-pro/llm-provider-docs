@@ -407,10 +407,7 @@ Get Deployment Run
 using System;
 using Anthropic.Models.Beta.DeploymentRuns;
 
-DeploymentRunRetrieveParams parameters = new()
-{
-    DeploymentRunID = "deployment_run_id"
-};
+DeploymentRunRetrieveParams parameters = new() { DeploymentRunID = "deployment_run_id" };
 
 var betaManagedAgentsDeploymentRun = await client.Beta.DeploymentRuns.Retrieve(parameters);
 

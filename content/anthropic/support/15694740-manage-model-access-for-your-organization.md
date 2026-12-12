@@ -18,6 +18,8 @@ Model access and effort limits are determined at two levels:
 
 The organization setting is the ceiling. A role can't grant access to a model that's disabled for the organization, and a role can't allow an effort level higher than the organization's cap. When the feature first becomes available, every model is enabled and set to its highest effort level at both levels, so nothing changes for your members until you adjust these settings.
 
+The automated safety check that reviews Claude's actions before they run can use a model that Anthropic chooses, even if that model is disabled for your organization or a member's role. This doesn't make the model available to members. Claude Tag is an exception in some cases: if a model its safety check uses is disabled for your organization or a member's role, some tasks may not run.
+
 **Note:** Haiku models are always available to every member and can’t be disabled. This guarantees members always have at least one model to fall back to.
 
 ## Who each level affects

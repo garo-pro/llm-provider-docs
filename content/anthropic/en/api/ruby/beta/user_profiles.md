@@ -2726,7 +2726,9 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_user_profile_enrollment_url = anthropic.beta.user_profiles.create_enrollment_url("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+beta_user_profile_enrollment_url = anthropic.beta.user_profiles.create_enrollment_url(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+)
 
 puts(beta_user_profile_enrollment_url)
 ```
@@ -4395,7 +4397,9 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_eligibility_list = anthropic.beta.user_profiles.eligibility_lists.retrieve("elst_011CZkZEw1jJdr7oATSiWoB2")
+beta_eligibility_list = anthropic.beta.user_profiles.eligibility_lists.retrieve(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+)
 
 puts(beta_eligibility_list)
 ```
@@ -5194,7 +5198,9 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_google_managed_data_controls = anthropic.beta.user_profiles.providers.google.data_controls.retrieve("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+beta_google_managed_data_controls = anthropic.beta.user_profiles.providers.google.data_controls.retrieve(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+)
 
 puts(beta_google_managed_data_controls)
 ```
@@ -5843,7 +5849,9 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_google_managed_data_controls = anthropic.beta.user_profiles.providers.google.data_controls.update("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+beta_google_managed_data_controls = anthropic.beta.user_profiles.providers.google.data_controls.update(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+)
 
 puts(beta_google_managed_data_controls)
 ```

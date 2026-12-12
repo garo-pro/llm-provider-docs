@@ -3958,6 +3958,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
 
+- `BetaMcpServerNameInvalidException` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
 - `MediaProcessingFailedException` (HTTP status 400, error code `media_processing_failed`)
 
   The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.

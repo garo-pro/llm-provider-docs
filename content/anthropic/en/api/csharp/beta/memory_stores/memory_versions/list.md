@@ -375,10 +375,7 @@ List Memory Versions
 using System;
 using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
 
-MemoryVersionListParams parameters = new()
-{
-    MemoryStoreID = "memory_store_id"
-};
+MemoryVersionListParams parameters = new() { MemoryStoreID = "memory_store_id" };
 
 var page = await client.Beta.MemoryStores.MemoryVersions.List(parameters);
 await foreach (var item in page.Paginate())

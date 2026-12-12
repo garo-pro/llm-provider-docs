@@ -1108,12 +1108,7 @@ DeploymentCreateParams parameters = new()
     InitialEvents =
     [
         new BetaManagedAgentsUserMessageEventParams(
-
-            [
-                new BetaManagedAgentsTextBlock(
-                    "Compile yesterday's orders into report.md."
-                ),
-            ]
+            [new BetaManagedAgentsTextBlock("Compile yesterday's orders into report.md.")]
         ),
     ],
     Name = "Daily order report",

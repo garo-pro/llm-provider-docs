@@ -1118,7 +1118,7 @@ async function main() {
     const response = await new ResponsesToolRunner({ browser: tools }).run(
       client,
       {
-        model: "gpt-6.2-astra",
+        model: "gpt-6.3-astra",
         store: false,
         input: "Create a visitor badge for Mira.",
       },
@@ -1214,7 +1214,7 @@ async def main():
             response = await AsyncResponsesToolRunner(browser=tools).run(
                 client,
                 {
-                    "model": "gpt-6.2-astra",
+                    "model": "gpt-6.3-astra",
                     "store": False,
                     "input": "Create a visitor badge for Mira.",
                 },

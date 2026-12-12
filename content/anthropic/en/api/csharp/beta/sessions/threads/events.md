@@ -6846,7 +6846,11 @@ EventStreamParams parameters = new()
     ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
 };
 
-await foreach (var betaManagedAgentsStreamSessionThreadEvents in client.Beta.Sessions.Threads.Events.StreamStreaming(parameters))
+await foreach (
+    var betaManagedAgentsStreamSessionThreadEvents in client.Beta.Sessions.Threads.Events.StreamStreaming(
+        parameters
+    )
+)
 {
     Console.WriteLine(betaManagedAgentsStreamSessionThreadEvents);
 }

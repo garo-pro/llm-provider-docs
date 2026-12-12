@@ -14,6 +14,27 @@ agent:
 
 > Release notes for Claude Desktop
 
+**v19.9903.1**
+
+2026-12-10
+
+Bundled Claude Code version: 2.1.345.
+
+For administrators of SSH hosts: SSH helper version b64ef881a84fdc08c3d2de36e2d39269e388a0bd. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+**General**
+
+* Fixed plugins staying on an old version on Windows when one of their programs was running during an update.
+
+**Code**
+
+* Changed what SSH hosts need: Claude Code 2.1.345. If you install it on SSH hosts yourself, serve it from your own mirror, or start your own copy through a launcher, add it before computers update, or they might not reach SSH sessions there.
+* Changed Stop in Code sessions to also end background agents' use of your apps, and added a Stop button that shows while they use them.
+* Fixed older Code conversations being deleted on Macs because of `cleanupPeriodDays` under `Settings` in a `com.anthropic.claudecode` profile. Claude Code ignores it there again.
+* Fixed the app freezing each time a session started on Windows, after one slow start.
+* Fixed commands being refused in SSH and WSL worktree sessions opened on a subfolder, when the repository has a hook with a relative path.
+* Fixed new worktrees starting from old commits in Bitbucket repositories that use SSH.
+
 **v19.9903.0**
 
 2026-12-10

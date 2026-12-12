@@ -1,0 +1,45 @@
+> For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
+
+## Update organization text watermarking settings
+
+**post** `/organization/text_watermarking`
+
+Replace the organization's default text watermarking model selection. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+
+### Body Parameters
+
+Content type: `application/json`
+
+- `enabled_model_ids: optional array of string`
+
+  Replace the selected model IDs. An empty list disables watermarking. Accepts at most 100 distinct model IDs; duplicates are ignored.
+
+### Returns
+
+- `OrganizationTextWatermarking object { enabled_model_ids, object }`
+
+  - `enabled_model_ids: array of string`
+
+  - `object: "organization.text_watermarking" (default: "organization.text_watermarking")`
+
+    - `"organization.text_watermarking"`
+
+### Example
+
+```http
+curl https://api.openai.com/v1/organization/text_watermarking \
+    -H 'Content-Type: application/json' \
+    -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+    -d '{}'
+```
+
+#### 200 — Example
+
+```json
+{
+  "enabled_model_ids": [
+    "string"
+  ],
+  "object": "organization.text_watermarking"
+}
+```

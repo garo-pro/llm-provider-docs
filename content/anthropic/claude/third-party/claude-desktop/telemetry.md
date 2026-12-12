@@ -115,7 +115,7 @@ To send a credential to your collector, use one of these keys:
 * **[`otlpHeadersHelper`](https://claude.com/docs/third-party/claude-desktop/configuration#otlpheadershelper)**: set it to the full path of a script on the device that prints the headers as a JSON object, for example `{"Authorization":"Bearer <token>"}`
 * **[`otlpAuthMode`](https://claude.com/docs/third-party/claude-desktop/configuration#otlpauthmode)**: set it to `inference-credential` to send the user's own inference bearer token, which suits only a collector you operate
 
-If you set a credential in `otlpHeaders` from an MDM profile, the local configuration file, or your own [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md), the app sends it to the collector. The app treats the value of `otlpHeaders` as routing settings, not a credential, and doesn't encrypt that value on the device. The [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md#what-you-can-configure) refuses to save a credential in `otlpHeaders`.
+If you set a credential in `otlpHeaders` from an MDM profile, the local configuration file, or your own [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md), the app sends it to the collector. The app treats the value of `otlpHeaders` as routing settings, not a credential, and doesn't encrypt that value on the device. The [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md#what-you-can-configure) refuses to save a credential that it recognizes in `otlpHeaders`, such as an `Authorization` header.
 
 ### User attribution
 
@@ -174,7 +174,7 @@ To include content in the export, set `otlpContentCapture` to an array of catego
 | `userPrompts` | User message text and conversation titles |
 | `assistantResponses` | Model response text, up to the [content length limit](#content-length-limit) |
 | `toolDetails` | Tool input arguments (for example, the web-search query string) |
-| `toolContent` | Tool output content, up to the [content length limit](#content-length-limit) |
+| `toolContent` | Tool output content, up to the [content length limit](#content-length-limit). Requires [traces](#traces-beta). |
 | `rawApiBodies` | Inference request and response bodies, up to the [content length limit](#content-length-limit) |
 
 Your collector doesn't get a [`user_prompt`](https://claude.com/docs/cowork/monitoring#user-prompt-event) event for some messages that people send. On Claude Desktop 5.11492.5 and later, your collector gets the event for more of these messages. Don't rely on content capture alone to keep what people type.

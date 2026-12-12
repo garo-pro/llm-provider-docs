@@ -3493,10 +3493,7 @@ List Events
 using System;
 using Anthropic.Models.Beta.Sessions.Events;
 
-EventListParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+EventListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var page = await client.Beta.Sessions.Events.List(parameters);
 await foreach (var item in page.Paginate())
@@ -4529,10 +4526,7 @@ EventSendParams parameters = new()
     Events =
     [
         new BetaManagedAgentsUserMessageEventParams(
-
-            [
-                new BetaManagedAgentsTextBlock("Where is my order #1234?")
-            ]
+            [new BetaManagedAgentsTextBlock("Where is my order #1234?")]
         ),
     ],
 };
@@ -7980,12 +7974,13 @@ Stream Events
 using System;
 using Anthropic.Models.Beta.Sessions.Events;
 
-EventStreamParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+EventStreamParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
-await foreach (var betaManagedAgentsStreamSessionEvents in client.Beta.Sessions.Events.StreamStreaming(parameters))
+await foreach (
+    var betaManagedAgentsStreamSessionEvents in client.Beta.Sessions.Events.StreamStreaming(
+        parameters
+    )
+)
 {
     Console.WriteLine(betaManagedAgentsStreamSessionEvents);
 }

@@ -5,6 +5,8 @@ URL Source: https://openai.com/index/introducing-gpt-5-5
 Markdown Content:
 ## This post introduced GPT-5.5.
 
+Learn about OpenAI’s latest model:
+
 *Update on April 24, 2026: GPT‑5.5 and GPT‑5.5 Pro are now available in the API.* *The system card* *has also been updated to describe the additional safeguards that apply.*
 
 We’re releasing GPT‑5.5, our smartest and most intuitive to use model yet, and the next step toward a new way of getting work done on a computer.

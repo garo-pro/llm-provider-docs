@@ -991,10 +991,7 @@ Get Agent
 using System;
 using Anthropic.Models.Beta.Agents;
 
-AgentRetrieveParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+AgentRetrieveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var betaManagedAgentsAgent = await client.Beta.Agents.Retrieve(parameters);
 

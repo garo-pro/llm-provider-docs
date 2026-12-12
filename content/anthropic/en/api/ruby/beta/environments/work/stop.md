@@ -280,7 +280,10 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_self_hosted_work = anthropic.beta.environments.work.stop("work_id", environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW")
+beta_self_hosted_work = anthropic.beta.environments.work.stop(
+  "work_id",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)
 
 puts(beta_self_hosted_work)
 ```

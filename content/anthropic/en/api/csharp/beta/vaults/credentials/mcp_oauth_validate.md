@@ -293,7 +293,9 @@ CredentialMcpOAuthValidateParams parameters = new()
     CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
 };
 
-var betaManagedAgentsCredentialValidation = await client.Beta.Vaults.Credentials.McpOAuthValidate(parameters);
+var betaManagedAgentsCredentialValidation = await client.Beta.Vaults.Credentials.McpOAuthValidate(
+    parameters
+);
 
 Console.WriteLine(betaManagedAgentsCredentialValidation);
 ```

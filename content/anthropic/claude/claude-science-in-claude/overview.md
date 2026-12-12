@@ -56,6 +56,8 @@ Claude Science is not HIPAA eligible and isn't covered under your Business Assoc
 
 Where it's available, an Owner can still choose to turn on Claude Science, at your organization's own risk, by accepting this notice during setup.
 
+The Reviewer and [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) aren't available in HIPAA organizations.
+
 ## Compliance API coverage
 
 On Enterprise plans with the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) turned on, your organization can retrieve members' Claude Science chats through the same [chat endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-chats-and-messages) as other chats in Claude. If your export pulls only sessions from the standalone Claude Science desktop app, add the chat endpoints so it also includes Claude Science chats from Claude.

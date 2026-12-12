@@ -302,7 +302,7 @@ def main():
         )
         agent = agents.create(
             name="Herringbone integration engineer",
-            model="gpt-6.2-astra",
+            model="gpt-6.3-astra",
             instructions="""Help customers maintain their Herringbone integrations.
 When explicitly asked to remember something, call save_integration_context once.
 Preserve exact names and the reason for the decision. Never store credentials.

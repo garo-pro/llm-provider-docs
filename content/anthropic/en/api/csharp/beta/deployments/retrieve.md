@@ -721,10 +721,7 @@ Get Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentRetrieveParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentRetrieveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Retrieve(parameters);
 

@@ -85,6 +85,8 @@ Archiving removes the project from your list and deletes its metadata (name, ins
 
 To archive, open the project's menu in the sidebar and choose **Archive**.
 
+If your organization deploys Claude Desktop with its own model provider, archiving keeps the project's name, instructions, links, and memory. To bring the project back, open the **Archived** tab on the Projects page and choose **Unarchive**.
+
 ## Related
 
 * [Run tasks in the background with Dispatch](https://claude.com/docs/cowork/guide/dispatch.md) to run work inside a project without watching each step

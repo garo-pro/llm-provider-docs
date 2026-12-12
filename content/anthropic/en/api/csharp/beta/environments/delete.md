@@ -207,10 +207,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Environments;
 
-EnvironmentDeleteParams parameters = new()
-{
-    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW"
-};
+EnvironmentDeleteParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
 
 var betaEnvironmentDeleteResponse = await client.Beta.Environments.Delete(parameters);
 

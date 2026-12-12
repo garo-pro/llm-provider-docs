@@ -205,7 +205,7 @@ curl https://api.openai.com/v1/models/gpt-4o-2024-05-13 \
 ### Retrieve a model
 
 ```http
-curl https://api.openai.com/v1/models/gpt-6.2-astra \
+curl https://api.openai.com/v1/models/gpt-6.3-astra \
   -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
 
@@ -213,7 +213,7 @@ curl https://api.openai.com/v1/models/gpt-6.2-astra \
 
 ```json
 {
-  "id": "gpt-6.2-astra",
+  "id": "gpt-6.3-astra",
   "object": "model",
   "created": 1686935002,
   "owned_by": "openai",

@@ -9533,7 +9533,7 @@ public final class Main {
 
   - `JsonValue toolsetName = "browser"`
 
-### Browser Javascript Exec Config
+### Browser JavaScript Exec Config
 
 - `class BrowserJavascriptExecConfig`
 
@@ -9547,7 +9547,7 @@ public final class Main {
 
     Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-### Browser Javascript Exec Input
+### Browser JavaScript Exec Input
 
 - `class BrowserJavascriptExecInput`
 
@@ -9563,7 +9563,7 @@ public final class Main {
 
     Tab to act on. Defaults to the active tab when omitted.
 
-### Browser Javascript Exec Tool Use Block
+### Browser JavaScript Exec Tool Use Block
 
 - `class BrowserJavascriptExecToolUseBlock`
 
@@ -31364,7 +31364,7 @@ public final class Main {
 
     minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]+$
 
-### Tool Search Tool Bm25 20251119
+### Tool Search Tool BM25 20251119
 
 - `class ToolSearchToolBm25_20251119`
 

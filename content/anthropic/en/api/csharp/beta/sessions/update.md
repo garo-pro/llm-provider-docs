@@ -1379,10 +1379,7 @@ Update Session
 using System;
 using Anthropic.Models.Beta.Sessions;
 
-SessionUpdateParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+SessionUpdateParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsSession = await client.Beta.Sessions.Update(parameters);
 

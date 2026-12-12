@@ -221,10 +221,7 @@ Archive a Vault
 using System;
 using Anthropic.Models.Beta.Vaults;
 
-VaultArchiveParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+VaultArchiveParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var betaManagedAgentsVault = await client.Beta.Vaults.Archive(parameters);
 

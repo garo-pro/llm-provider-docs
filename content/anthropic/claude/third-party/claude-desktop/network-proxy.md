@@ -79,6 +79,7 @@ In a macOS configuration profile the same key is a `<key>egressProxyUrl</key><st
 
 Plan for these behaviors:
 
+* Start the address in `egressProxyUrl` with `http://` or `https://`, and leave out any user name and password. Otherwise, the app ignores the key and follows the OS proxy settings.
 * If the proxy in `egressProxyUrl` is unreachable, requests fail. The app does not fall back to a direct connection.
 * If a pinned PAC script cannot be downloaded, the app connects directly and the agent gets no proxy. Cowork's sandboxed shell gets its own copy of the script through a separate download when the sandbox starts. If that download fails or returns something other than a PAC script, such as a sign-in page, the shell connects directly. The download isn't tried again until the sandbox next starts, so quit and reopen Claude Desktop on the affected device once the script is reachable. Combine the key with network-layer egress rules if a silent fallback to direct is not acceptable (see the warning below).
 * Inside Cowork's sandboxed shell, a pinned PAC script's `myIpAddress()` returns the sandbox's internal address rather than the device's, so a script that chooses a proxy by client subnet can give the shell a different answer than it gives the device.

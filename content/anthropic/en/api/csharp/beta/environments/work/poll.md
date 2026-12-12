@@ -273,10 +273,7 @@ Long poll for work items in the queue.
 using System;
 using Anthropic.Models.Beta.Environments.Work;
 
-WorkPollParams parameters = new()
-{
-    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW"
-};
+WorkPollParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
 
 var betaSelfHostedWork = await client.Beta.Environments.Work.Poll(parameters);
 

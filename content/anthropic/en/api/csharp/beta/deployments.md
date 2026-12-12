@@ -1110,12 +1110,7 @@ DeploymentCreateParams parameters = new()
     InitialEvents =
     [
         new BetaManagedAgentsUserMessageEventParams(
-
-            [
-                new BetaManagedAgentsTextBlock(
-                    "Compile yesterday's orders into report.md."
-                ),
-            ]
+            [new BetaManagedAgentsTextBlock("Compile yesterday's orders into report.md.")]
         ),
     ],
     Name = "Daily order report",
@@ -2722,10 +2717,7 @@ Get Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentRetrieveParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentRetrieveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Retrieve(parameters);
 
@@ -3886,10 +3878,7 @@ Update Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentUpdateParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentUpdateParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Update(parameters);
 
@@ -4672,10 +4661,7 @@ Archive Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentArchiveParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentArchiveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Archive(parameters);
 
@@ -5144,10 +5130,7 @@ Run Deployment Now
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentRunParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentRunParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeploymentRun = await client.Beta.Deployments.Run(parameters);
 
@@ -5897,10 +5880,7 @@ Pause Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentPauseParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentPauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Pause(parameters);
 
@@ -6683,10 +6663,7 @@ Unpause Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentUnpauseParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentUnpauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Unpause(parameters);
 

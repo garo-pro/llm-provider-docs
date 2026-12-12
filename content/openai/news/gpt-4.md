@@ -7,6 +7,8 @@ Markdown Content:
 
 ## This post introduced GPT-4 in 2023.
 
+Learn about OpenAI’s latest model:
+
 Following the research path from GPT, GPT‑2, and GPT‑3, our deep learning approach leverages more data and more computation to create increasingly sophisticated and capable language models.
 
 We spent 6 months making GPT‑4 safer and more aligned. GPT‑4 is 82% less likely to respond to requests for disallowed content and 40% more likely to produce factual responses than GPT‑3.5 on our internal evaluations.

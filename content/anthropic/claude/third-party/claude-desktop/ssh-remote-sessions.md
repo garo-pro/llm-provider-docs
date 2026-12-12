@@ -563,6 +563,15 @@ A plugin's hooks aren't guaranteed to run on a host: some sessions start without
 * **Files in the `hooks` directory**: files that a hook wrote there on the device, such as logs or state, are copied with it, and whoever administers the host can read them. The copy stays on the host for at least 30 days after its last use, or permanently if no session starts there again. Of the settings in this section's table, count on the device's settings alone to stop the copying. Have hooks write outside the plugin's directory, for example in [`${CLAUDE_PLUGIN_DATA}`](https://code.claude.com/docs/en/plugins/components#path-variables-and-persistent-data).
 * **A plugin that is turned off or removed on the device**: new sessions start without it. Remote sessions that are already running can keep its hooks. To be sure that the hooks have stopped, [end the sessions' engines on the host](#how-a-remote-session-works).
 
+### Hooks in the header of a skill, command, or sub-agent
+
+With Claude Desktop 19.9903.1 or later, in **Auto mode**, a hook in the header of a skill, slash command, or sub-agent (the `hooks` key of the file's frontmatter) doesn't approve a tool call. Such a hook can still deny or ask. To keep an approval that you rely on, move the hook to its plugin's `hooks` directory, within the limits under [Plugin hooks on the remote host](#plugin-hooks-on-the-remote-host), or to a [settings file on the host](#alert-the-user-with-hooks-on-the-host):
+
+* **Take the hook out of the header**: once the skill has started, a copy that stays in the header runs in place of the plugin's copy, and its approval doesn't count
+* **Move only a hook that approves**: this change doesn't affect a hook that denies or asks, and in [some sessions](#plugin-hooks-on-the-remote-host) a plugin runs without its `hooks` directory. Split a hook that does both
+* **Check what the hook approves**: the moved hook runs in every session that loads it, not only after the skill or sub-agent starts
+* **Managed settings on the host**: in a host's first Claude Code managed settings, also set `parentSettingsBehavior` to `"merge"`, or they replace the [policy that Claude Desktop supplies](#managed-configuration-on-the-remote-host)
+
 ### Symbolic links in allowed workspace folders on the remote host
 
 If users reach a folder on the host through a symbolic link, check where the link leads before you list either one in [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders). Claude Desktop leaves out some listed links, such as a link inside another listed folder, and refuses to start a session in a folder that only such a link allows.
@@ -673,7 +682,7 @@ Where Claude Code's managed settings replace your policy, set `parentSettingsBeh
 
 The rest is Claude Code's own policy, which applies to every Claude Code that reads it, including Claude Code in a terminal. To require a sandbox in that policy, which is the only way for a session through a launcher that locates Claude Code, follow [Enforce sandboxing with managed settings](https://code.claude.com/docs/en/sandboxing#enforce-sandboxing-with-managed-settings) and [How Claude Code combines managed sources](https://code.claude.com/docs/en/managed-settings#how-claude-code-combines-managed-sources) in the Claude Code documentation. Settings that you create for this replace your policy too, unless they set `"merge"`.
 
-Where a sandbox starts that didn't run before, a `true` for [`sandbox.autoAllowBashIfSandboxed`](https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed) in a user's, a project's, or a local settings file on the host takes effect: sandboxed Bash commands then run without a prompt, even past an ask rule for all of Bash.
+Where a sandbox starts that didn't run before, a `true` for [`sandbox.autoAllowBashIfSandboxed`](https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed) in a user's, a project's, or a local settings file on the host takes effect: outside Auto mode, sandboxed Bash commands then run without a prompt, even past an ask rule for all of Bash.
 
 To find sessions that started under `refuse` and run without a confirmed sandbox, look for `refuse_set` on the [`desktop_ssh_sandbox_check_failed`](#sandbox-status-on-the-remote-host) event. The attribute is absent for a session through a launcher that locates Claude Code, and for a process that started before you set the key. A sandbox that fails later and a refused start send no such event, so a missing event is no proof that the sandbox runs.
 

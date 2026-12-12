@@ -1645,7 +1645,7 @@ Schema name: `SessionEventAgentSessionCreated`
 
       - `"daybreak_red"`
 
-  - `expires_after: optional object { anchor, minutes }  or null`
+  - `expires_after: optional AgentSessionExpiration or null`
 
     Inactivity timeout, or null if the session does not expire.
 
@@ -5720,7 +5720,7 @@ Schema name: `SessionEventAgentSessionExpired`
 
       - `"daybreak_red"`
 
-  - `expires_after: optional object { anchor, minutes }  or null`
+  - `expires_after: optional AgentSessionExpiration or null`
 
     Inactivity timeout, or null if the session does not expire.
 
@@ -5770,7 +5770,105 @@ Schema name: `SessionEventAgentSessionExpired`
 
 ```json
 {
-  "type": "agent.session.expired"
+  "type": "agent.session.expired",
+  "event_id": "event_id",
+  "session": {
+    "access_programs": {
+      "cyber": "standard"
+    },
+    "prompt_cache_options": {
+      "ttl": "30m"
+    },
+    "review": "none",
+    "spend_control": {
+      "limit": 1,
+      "consumed": 0
+    },
+    "metadata": {
+      "foo": "string"
+    },
+    "id": "id",
+    "object": "agent.session",
+    "created_at": 0,
+    "last_active_at": 0,
+    "expires_after": {
+      "anchor": "last_active_at",
+      "minutes": 1
+    },
+    "status": "idle",
+    "required_actions": [
+      {
+        "type": "mcp_approval_request",
+        "turn_id": "turn_id",
+        "request_id": "request_id",
+        "request": {
+          "type": "mcp_tool_call",
+          "server_label": "server_label",
+          "name": "name",
+          "arguments": {},
+          "message": "message"
+        }
+      }
+    ],
+    "error": "error",
+    "agent": {
+      "id": "id",
+      "name": "name",
+      "model": "model",
+      "reasoning": {
+        "effort": "none",
+        "summary": "concise"
+      },
+      "text": {
+        "format": {
+          "type": "text"
+        },
+        "verbosity": "low"
+      },
+      "service_tier": "auto",
+      "instructions": "instructions",
+      "tools": [
+        {
+          "type": "function",
+          "name": "name",
+          "description": "description",
+          "parameters": {
+            "foo": "bar"
+          },
+          "defer_loading": true,
+          "async": true
+        }
+      ],
+      "multi_agent": {
+        "enabled": true,
+        "max_concurrent_subagents": 1
+      },
+      "compaction": {
+        "async": true
+      },
+      "experimental": {
+        "time_awareness": true
+      }
+    },
+    "environment": {
+      "type": "none"
+    },
+    "vault_ids": [
+      "string"
+    ],
+    "usage": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 0
+    }
+  },
+  "obfuscation": "obfuscation"
 }
 ```
 
@@ -6882,7 +6980,7 @@ Schema name: `SessionEventAgentSessionIdle`
 
       - `"daybreak_red"`
 
-  - `expires_after: optional object { anchor, minutes }  or null`
+  - `expires_after: optional AgentSessionExpiration or null`
 
     Inactivity timeout, or null if the session does not expire.
 
@@ -8142,7 +8240,7 @@ Schema name: `SessionEventAgentSessionBudgetReached`
 
       - `"daybreak_red"`
 
-  - `expires_after: optional object { anchor, minutes }  or null`
+  - `expires_after: optional AgentSessionExpiration or null`
 
     Inactivity timeout, or null if the session does not expire.
 
@@ -9402,7 +9500,7 @@ Schema name: `SessionEventAgentSessionInProgress`
 
       - `"daybreak_red"`
 
-  - `expires_after: optional object { anchor, minutes }  or null`
+  - `expires_after: optional AgentSessionExpiration or null`
 
     Inactivity timeout, or null if the session does not expire.
 
@@ -10662,7 +10760,7 @@ Schema name: `SessionEventAgentSessionRequiresAction`
 
       - `"daybreak_red"`
 
-  - `expires_after: optional object { anchor, minutes }  or null`
+  - `expires_after: optional AgentSessionExpiration or null`
 
     Inactivity timeout, or null if the session does not expire.
 
@@ -11922,7 +12020,7 @@ Schema name: `SessionEventAgentSessionFailed`
 
       - `"daybreak_red"`
 
-  - `expires_after: optional object { anchor, minutes }  or null`
+  - `expires_after: optional AgentSessionExpiration or null`
 
     Inactivity timeout, or null if the session does not expire.
 

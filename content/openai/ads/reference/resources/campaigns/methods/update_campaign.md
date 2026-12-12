@@ -4,25 +4,36 @@
 
 Update a campaign.
 
-All fields are optional on update. If you include `budget`, send the full
-budget object. Set `description`, `start_time`, or `end_time` to `null` to
-clear that field. For non-Hotel campaigns, setting `targeting` to `null` resets targeting; these
-campaigns can receive the account's default country. For Hotel campaigns, `targeting: null` resets only included locations; excluded locations, custom-audience inclusion/exclusion criteria, and platform targeting are preserved. Inspect the saved targeting
-before activating delivery. `status` accepts `active`, `paused`, or
-`archived`. You cannot update `bidding_type`. For a published conversion-optimized
-campaign, you also cannot update `conversion_event_setting_ids`. Qualified-lead and Conversations campaigns have fixed conversion goals even in drafts. Other draft campaigns can change their conversion event selection before publication.
+All fields are optional. If you send `budget`, include the full object.
+Set `description` or `end_time` to `null` to clear it. A null
+`start_time` keeps the saved start or, if absent, defaults to creation
+time bounded by the effective end. If you include either date, a resulting
+start at or after the end returns HTTP `400`.
 
-Hotel campaigns reject platform selections that create a restriction; selecting all platforms or clearing the restriction with `targeting.platforms: null` is allowed. Omitting `targeting.platforms` preserves the existing platform selection.
-For non-Hotel campaigns, provide `targeting.platforms.included` to replace it, or set
-`targeting.platforms` to `null` to clear only the platform restriction. Empty
-platform objects and empty `included` arrays return HTTP `400`. See
-[Update or clear platform targeting](https://developers.openai.com/ads/platform-targeting#update-or-clear-platform-targeting)
-for an example.
+For non-Hotel campaigns, `targeting: null` resets targeting and may apply
+the account's default country. For Hotel campaigns, it resets included
+locations only, preserving excluded locations, custom audience inclusion
+and exclusion, and platform targeting. Review saved targeting before
+activating delivery.
 
-Audience eligibility is validated again when you save targeting. A concurrent
-membership update can return `409 custom_audience_mutation_conflict` without
-applying the campaign edit. Wait for the audience operation to finish, retrieve
-the current settings, and retry the intended edit if it is still appropriate.
+`status` accepts `active`, `paused`, or `archived`. You cannot update
+`bidding_type`. Published conversion-optimized campaigns cannot change
+`conversion_event_setting_ids`. Qualified-lead and Conversations campaigns
+have fixed conversion goals, including in drafts. Other drafts can change
+their goals before publication.
+
+Hotel campaigns reject restricted platform selections. Select all
+platforms or clear the restriction with `targeting.platforms: null`.
+Omitting `targeting.platforms` keeps the saved selection. For non-Hotel
+campaigns, set `targeting.platforms.included` to replace the selection or
+`targeting.platforms: null` to clear only the platform restriction.
+Empty platform objects and empty `included` arrays return HTTP `400`.
+See [Update or clear platform targeting](https://developers.openai.com/ads/platform-targeting#update-or-clear-platform-targeting).
+
+Saving targeting revalidates audience eligibility. A concurrent membership
+update can return `409 custom_audience_mutation_conflict` without applying
+the edit. Wait for the audience operation to finish, refresh the settings,
+and retry if the edit is still appropriate.
 
 ### Path Parameters
 

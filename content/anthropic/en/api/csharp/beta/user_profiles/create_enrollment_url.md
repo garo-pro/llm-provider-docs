@@ -207,7 +207,7 @@ using Anthropic.Models.Beta.UserProfiles;
 
 UserProfileCreateEnrollmentUrlParams parameters = new()
 {
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
 };
 
 var betaUserProfileEnrollmentUrl = await client.Beta.UserProfiles.CreateEnrollmentUrl(parameters);

@@ -231,10 +231,7 @@ Update a Vault
 using System;
 using Anthropic.Models.Beta.Vaults;
 
-VaultUpdateParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+VaultUpdateParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var betaManagedAgentsVault = await client.Beta.Vaults.Update(parameters);
 

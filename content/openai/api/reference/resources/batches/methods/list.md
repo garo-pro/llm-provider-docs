@@ -153,7 +153,7 @@ List your organization's batches.
 
   - `model: optional string`
 
-    Model ID used to process the batch, like `gpt-6.2-astra`. OpenAI
+    Model ID used to process the batch, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
     characteristics, and price points. Refer to the [model
     guide](/api/docs/models) to browse and compare available models.

@@ -2409,7 +2409,7 @@ Get costs details for the organization.
 
 - `line_items: optional array of string`
 
-  Return only costs for these exact line item names. Each value must match the complete `line_item` value, for example `gpt-6.2-astra, input_tokens`.
+  Return only costs for these exact line item names. Each value must match the complete `line_item` value, for example `gpt-6.3-astra, input_tokens`.
 
 - `page: optional string`
 
@@ -2568,8 +2568,8 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1796256000&end_tim
                         "value": 0.06,
                         "currency": "usd"
                     },
-                    "line_item": "gpt-6.2-astra, input_tokens",
-                    "model": "gpt-6.2-astra",
+                    "line_item": "gpt-6.3-astra, input_tokens",
+                    "model": "gpt-6.3-astra",
                     "token_type": "input",
                     "completion_window": "2h",
                     "project_id": null,

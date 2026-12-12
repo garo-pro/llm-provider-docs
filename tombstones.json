@@ -1,7 +1,7 @@
 {
   "version": 1,
   "note": "URLs confirmed gone upstream. Kept so a page that died once does not report as a fresh failure on every later run, which would bury the failure that is actually new. An entry clears itself if the URL answers again -- but only while something still probes it. Entries whose local file was removed are no longer fetched, so they stay as a record of the restructure rather than a live check.",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "urls": {
     "https://alignment.openai.com/about": {
       "since": "2026-11-21",
@@ -394,6 +394,18 @@
     "https://claude.com/docs/connectors/custom/remote-mcp": {
       "since": "2026-09-25",
       "reason": "moved -> https://claude.com/docs/connectors/custom/add-unlisted"
+    },
+    "https://claude.com/docs/connectors/mcp-tunnels/oauth": {
+      "since": "2026-12-12",
+      "reason": "moved -> https://claude.com/docs/connectors/mcp-tunnels/overview"
+    },
+    "https://claude.com/docs/connectors/mcp-tunnels/setup": {
+      "since": "2026-12-12",
+      "reason": "moved -> https://claude.com/docs/connectors/mcp-tunnels/overview"
+    },
+    "https://claude.com/docs/connectors/mcp-tunnels/troubleshooting": {
+      "since": "2026-12-12",
+      "reason": "moved -> https://claude.com/docs/connectors/mcp-tunnels/overview"
     },
     "https://claude.com/docs/connectors/overview": {
       "since": "2026-09-25",
@@ -947,8 +959,16 @@
       "since": "2026-09-17",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/showcase/abyss": {
+      "since": "2026-12-12",
+      "reason": "HTTP 404"
+    },
     "https://developers.openai.com/showcase/abyssal-bioluminescent-ecosystem": {
       "since": "2026-09-17",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/after-the-rain": {
+      "since": "2026-12-12",
       "reason": "HTTP 404"
     },
     "https://developers.openai.com/showcase/afterimage": {
@@ -983,6 +1003,10 @@
       "since": "2026-09-17",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/showcase/bay": {
+      "since": "2026-12-12",
+      "reason": "HTTP 404"
+    },
     "https://developers.openai.com/showcase/below-the-surface": {
       "since": "2026-09-17",
       "reason": "HTTP 404"
@@ -1013,6 +1037,10 @@
     },
     "https://developers.openai.com/showcase/coffee-house-landing-page": {
       "since": "2026-09-17",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/coffee-sheep": {
+      "since": "2026-12-12",
       "reason": "HTTP 404"
     },
     "https://developers.openai.com/showcase/courtyard-house": {
@@ -1075,6 +1103,10 @@
       "since": "2026-09-17",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/showcase/glass-armonica": {
+      "since": "2026-12-12",
+      "reason": "HTTP 404"
+    },
     "https://developers.openai.com/showcase/glass-towers": {
       "since": "2026-09-17",
       "reason": "HTTP 404"
@@ -1115,6 +1147,10 @@
       "since": "2026-09-17",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/showcase/lido-luna": {
+      "since": "2026-12-12",
+      "reason": "HTTP 404"
+    },
     "https://developers.openai.com/showcase/light-and-matter": {
       "since": "2026-11-17",
       "reason": "HTTP 404"
@@ -1139,6 +1175,10 @@
       "since": "2026-10-20",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/showcase/lupo-loco": {
+      "since": "2026-12-12",
+      "reason": "HTTP 404"
+    },
     "https://developers.openai.com/showcase/margin-editor": {
       "since": "2026-09-17",
       "reason": "HTTP 404"
@@ -1147,8 +1187,20 @@
       "since": "2026-09-17",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/showcase/metro-paris": {
+      "since": "2026-12-12",
+      "reason": "HTTP 404"
+    },
     "https://developers.openai.com/showcase/minitown": {
       "since": "2026-09-17",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/moon-garden": {
+      "since": "2026-12-12",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/mouthful": {
+      "since": "2026-12-12",
       "reason": "HTTP 404"
     },
     "https://developers.openai.com/showcase/nightjar-listening-room": {
@@ -1191,12 +1243,20 @@
       "since": "2026-09-17",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/showcase/petal-to-the-metal": {
+      "since": "2026-12-12",
+      "reason": "HTTP 404"
+    },
     "https://developers.openai.com/showcase/phantasy-codex-adventure": {
       "since": "2026-09-17",
       "reason": "HTTP 404"
     },
     "https://developers.openai.com/showcase/physics-museum": {
       "since": "2026-09-17",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/pli-pli": {
+      "since": "2026-12-12",
       "reason": "HTTP 404"
     },
     "https://developers.openai.com/showcase/pocket-stop-motion": {
@@ -1255,6 +1315,10 @@
       "since": "2026-11-17",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/showcase/strata": {
+      "since": "2026-12-12",
+      "reason": "HTTP 404"
+    },
     "https://developers.openai.com/showcase/sunday-table": {
       "since": "2026-09-17",
       "reason": "HTTP 404"
@@ -1281,6 +1345,18 @@
     },
     "https://developers.openai.com/showcase/terrarium-glasshouse-studio": {
       "since": "2026-11-17",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/the-bell-pond": {
+      "since": "2026-12-12",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/the-little-door": {
+      "since": "2026-12-12",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/the-plot-thickens": {
+      "since": "2026-12-12",
       "reason": "HTTP 404"
     },
     "https://developers.openai.com/showcase/theme-park-builder": {
@@ -1315,6 +1391,10 @@
       "since": "2026-09-17",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/showcase/two-taps": {
+      "since": "2026-12-12",
+      "reason": "HTTP 404"
+    },
     "https://developers.openai.com/showcase/type-field": {
       "since": "2026-09-17",
       "reason": "HTTP 404"
@@ -1333,6 +1413,14 @@
     },
     "https://developers.openai.com/showcase/verdant-market": {
       "since": "2026-09-17",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/vesper-house": {
+      "since": "2026-12-12",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/videos": {
+      "since": "2026-12-12",
       "reason": "HTTP 404"
     },
     "https://developers.openai.com/showcase/void-explorer": {
@@ -1357,6 +1445,10 @@
     },
     "https://developers.openai.com/showcase/websites": {
       "since": "2026-09-17",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/zupp": {
+      "since": "2026-12-12",
       "reason": "HTTP 404"
     },
     "https://developers.openai.com/training": {
@@ -2822,6 +2914,10 @@
     "https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it": {
       "since": "2026-12-09",
       "reason": "moved -> https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-how-do-i-report-it"
+    },
+    "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features": {
+      "since": "2026-12-12",
+      "reason": "moved -> https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features"
     },
     "https://support.claude.com/en/articles/10366473-where-can-i-find-full-receipts-and-invoices-for-my-claude-api-and-console-payments": {
       "since": "2026-08-25",

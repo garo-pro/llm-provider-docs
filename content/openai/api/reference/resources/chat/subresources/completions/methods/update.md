@@ -548,7 +548,7 @@ curl -X POST https://api.openai.com/v1/chat/completions/chat_abc123 \
 {
   "object": "chat.completion",
   "id": "chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2",
-  "model": "gpt-6.2-astra",
+  "model": "gpt-6.3-astra",
   "created": 1738960610,
   "request_id": "req_ded8ab984ec4bf840f37566c1011c417",
   "tool_choice": null,

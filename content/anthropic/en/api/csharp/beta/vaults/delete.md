@@ -195,10 +195,7 @@ Delete a Vault
 using System;
 using Anthropic.Models.Beta.Vaults;
 
-VaultDeleteParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+VaultDeleteParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var betaManagedAgentsDeletedVault = await client.Beta.Vaults.Delete(parameters);
 

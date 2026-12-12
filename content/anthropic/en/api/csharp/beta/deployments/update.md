@@ -1099,10 +1099,7 @@ Update Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentUpdateParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentUpdateParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Update(parameters);
 

@@ -50,7 +50,7 @@ Managed Agents solves these problems by [decoupling the brain from the hands](ht
 
 ## **When and why to use Claude Managed Agents**
 
-When building with Managed Agents, users define the task, the tools, and the guardrails, and Anthropic runs the agent on our infrastructure and handles the agentic loop underneath: how to give an agent an execution environment to call tools, how to recover when something fails, multi-agent orchestration, and more.
+When building with Managed Agents, users define the task, the tools, and the guardrails, and Anthropic runs the agent on our infrastructure and handles the agentic loop underneath: how to give an agent an execution environment to call tools, how to recover when something fails, [multi-agent orchestration](https://claude.com/resources/articles/multi-agent-coordination-patterns), and more.
 
 When the harness doesn’t evolve alongside model intelligence, [the agent breaks down](https://www.anthropic.com/engineering/harness-design-long-running-apps). On Claude Sonnet 4.5, an agent would rush to finish as it neared the end of its context, cutting work short rather than using the room it had left—a pattern called "context anxiety." Our fix was to add context resets to the harness, baking in an assumption that Claude needed help staying coherent near the limit. That assumption didn't survive the next model. On Claude Opus 4.5, the behavior was gone, and the resets we'd added were just overhead.
 
@@ -62,7 +62,7 @@ To enable developers to configure the context and tools necessary to build effec
 
 ## **Building for production and scale on Managed Agents**
 
-Within Applied AI, we see agents go from prototype to production both inside Anthropic and across our customers’ systems, across coding, finance, support, legal, and a dozen other domains. This gives us a clear view of what separates a demo from a production-ready agent and where teams often get stuck.
+Within Applied AI, we see agents go from prototype to production both inside Anthropic and across our customers’ systems, across coding, finance, support, legal, and a dozen other domains. This gives us a clear view of [what separates a demo from a production-ready agent](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) and where teams often get stuck.
 
 Below, we share the most common reasons to build on a managed service like Claude Managed Agents:
 

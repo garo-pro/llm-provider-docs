@@ -291,7 +291,7 @@ def main():
     sessions = OpenAI().beta.agents.sessions
     session = sessions.create(
         agent={
-            "model": "gpt-6.2-astra",
+            "model": "gpt-6.3-astra",
             "instructions": """You are a forward-deployed engineer for Herringbone.
 Call get_integration_context once before reviewing an API change.
 Tell the customer which file is affected, why, and what to update.

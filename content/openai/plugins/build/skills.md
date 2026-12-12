@@ -72,7 +72,7 @@ success criteria.
 
 ### Review instruction following
 
-When writing or importing skills for GPT-6 Astra, review the [instruction-following guidance](https://developers.openai.com/api/docs/guides/latest-model#gpt-6-astra-instruction-following).
+When writing or importing skills for GPT-6 Astra, review the [instruction-following guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-6-astra-instruction-following).
 Audit skills and supporting files for unclear or conflicting instructions, and
 make the priority of explicit user instructions over skill guidelines clear.
 

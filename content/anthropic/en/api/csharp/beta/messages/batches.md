@@ -4561,8 +4561,8 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
-using Messages = Anthropic.Models.Beta.Messages;
 using Anthropic.Models.Beta.Messages.Batches;
+using Messages = Anthropic.Models.Beta.Messages;
 using ModelsMessages = Anthropic.Models.Messages;
 
 BatchCreateParams parameters = new()
@@ -4575,10 +4575,7 @@ BatchCreateParams parameters = new()
             Params = new()
             {
                 MaxTokens = 1024,
-                Messages =
-                [
-                    new Messages::BetaUserMessageParam("Hello, world")
-                ],
+                Messages = [new Messages::BetaUserMessageParam("Hello, world")],
                 Model = ModelsMessages::Model.ClaudeOpus5_5,
                 BillingPolicy = new() { BillTo = Messages::BetaBillTo.Self },
                 CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
@@ -4604,19 +4601,13 @@ BatchCreateParams parameters = new()
                         {
                             ClearAtLeast = new(0),
                             ClearToolInputs = true,
-                            ExcludeTools =
-                            [
-                                "string"
-                            ],
+                            ExcludeTools = ["string"],
                             Keep = new(0),
                             Trigger = new Messages::BetaInputTokensTrigger(1),
                         },
                     ],
                 },
-                Diagnostics = new()
-                {
-                    PreviousMessageID = "previous_message_id"
-                },
+                Diagnostics = new() { PreviousMessageID = "previous_message_id" },
                 FallbackCreditToken = "x",
                 Fallbacks = new Messages::Default(),
                 InferenceGeo = "inference_geo",
@@ -4627,20 +4618,10 @@ BatchCreateParams parameters = new()
                         Name = "name",
                         Url = "url",
                         AuthorizationToken = "authorization_token",
-                        ToolConfiguration = new()
-                        {
-                            AllowedTools =
-                            [
-                                "string"
-                            ],
-                            Enabled = true,
-                        },
+                        ToolConfiguration = new() { AllowedTools = ["string"], Enabled = true },
                     },
                 ],
-                Metadata = new()
-                {
-                    UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b"
-                },
+                Metadata = new() { UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b" },
                 OutputConfig = new()
                 {
                     Effort = Messages::Effort.Low,
@@ -4648,31 +4629,23 @@ BatchCreateParams parameters = new()
                     {
                         Schema = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                     },
-                    TaskBudget = new()
-                    {
-                        Total = 1024,
-                        Remaining = 0,
-                    },
+                    TaskBudget = new() { Total = 1024, Remaining = 0 },
                 },
                 OutputFormat = new()
                 {
                     Schema = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") }
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                 },
                 ServiceTier = ServiceTier.Auto,
                 Speed = Speed.Standard,
-                StopSequences =
-                [
-                    "string"
-                ],
+                StopSequences = ["string"],
                 Stream = false,
                 System = new(
-
                     [
                         new Messages::BetaTextBlockParam()
                         {
@@ -4701,10 +4674,7 @@ BatchCreateParams parameters = new()
                     Display = Messages::Display.Summarized,
                 },
                 Thread = new Messages::BetaThreadCreateParams(),
-                ToolChoice = new Messages::BetaToolChoiceAuto()
-                {
-                    DisableParallelToolUse = true
-                },
+                ToolChoice = new Messages::BetaToolChoiceAuto() { DisableParallelToolUse = true },
                 Tools =
                 [
                     new Messages::BetaTool()
@@ -4713,33 +4683,33 @@ BatchCreateParams parameters = new()
                         {
                             Properties = new Dictionary<string, JsonElement>()
                             {
-                                { "location", JsonSerializer.Deserialize<JsonElement>(
-                                    """
-                                    {
-                                      "description": "The city and state, e.g. San Francisco, CA",
-                                      "type": "string"
-                                    }
-                                    """
-                                ) },
-                                { "unit", JsonSerializer.Deserialize<JsonElement>(
-                                    """
-                                    {
-                                      "description": "Unit for the output - one of (celsius, fahrenheit)",
-                                      "type": "string"
-                                    }
-                                    """
-                                ) },
+                                {
+                                    "location",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "The city and state, e.g. San Francisco, CA",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                                {
+                                    "unit",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
                             },
-                            Required =
-                            [
-                                "location"
-                            ],
+                            Required = ["location"],
                         },
                         Name = "name",
-                        AllowedCallers =
-                        [
-                            Messages::BetaToolAllowedCaller.Direct
-                        ],
+                        AllowedCallers = [Messages::BetaToolAllowedCaller.Direct],
                         CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
                         DeferLoading = true,
                         Description = "Get the current weather in a given location",
@@ -10082,7 +10052,11 @@ using Anthropic.Models.Beta.Messages.Batches;
 
 BatchResultsParams parameters = new() { MessageBatchID = "message_batch_id" };
 
-await foreach (var betaMessageBatchIndividualResponse in client.Beta.Messages.Batches.ResultsStreaming(parameters))
+await foreach (
+    var betaMessageBatchIndividualResponse in client.Beta.Messages.Batches.ResultsStreaming(
+        parameters
+    )
+)
 {
     Console.WriteLine(betaMessageBatchIndividualResponse);
 }

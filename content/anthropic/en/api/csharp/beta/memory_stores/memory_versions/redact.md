@@ -333,7 +333,9 @@ MemoryVersionRedactParams parameters = new()
     MemoryVersionID = "memory_version_id",
 };
 
-var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Redact(parameters);
+var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Redact(
+    parameters
+);
 
 Console.WriteLine(betaManagedAgentsMemoryVersion);
 ```

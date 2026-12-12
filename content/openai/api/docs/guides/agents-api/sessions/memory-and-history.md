@@ -54,7 +54,7 @@ curl -fsS https://api.openai.com/v1/agents \
   -H 'OpenAI-Beta: agents=v1' \
   --json @- <<JSON
 {
-  "model": "gpt-6.2-astra",
+  "model": "gpt-6.3-astra",
   "tools": [
     { "type": "history", "store_id": "$history_store_id" },
     { "type": "memory", "store_id": "$memory_store_id" }
@@ -80,7 +80,7 @@ curl -sS --fail-with-body --no-buffer https://api.openai.com/v1/agents/sessions 
   --data-binary @- <<JSON
 {
   "agent": {
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6.3-astra",
     "tools": [
       { "type": "history", "store_id": "$history_store_id" },
       { "type": "programmatic_tool_calling", "enabled": false }
@@ -114,7 +114,7 @@ curl -sS --fail-with-body --no-buffer https://api.openai.com/v1/agents/sessions 
   --data-binary @- <<JSON
 {
   "agent": {
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6.3-astra",
     "tools": [
       { "type": "memory", "store_id": "$memory_store_id" },
       { "type": "history" },
@@ -298,7 +298,7 @@ curl -sS --fail-with-body --no-buffer https://api.openai.com/v1/agents/sessions 
   --data-binary @- <<JSON
 {
   "agent": {
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6.3-astra",
     "tools": [
       {
         "type": "memory",

@@ -27,7 +27,7 @@ Artifacts are the figures, tables, and other files that Claude makes from your a
 
 ## Question or refine a result with Claude
 
-Open a figure or table and click the part you want to ask about or change, or drag across an area of a figure. Then write a comment. Select **Send** to send it to Claude now, or **Queue** to collect several comments and send them together.
+Open a figure, table, or notebook file and click the part you want to ask about or change, or drag across an area of a figure. Then write a comment. Select **Send** to send it to Claude now, or **Queue** to collect several comments and send them together.
 
 ## Get a report or export an analysis
 
@@ -39,7 +39,7 @@ Open a `.tex` file that Claude sent you to see its **Source**, and its **PDF** i
 
 ## See how a result was made
 
-Open a figure, table, or other scientific result and select **Details** to see its version, when it was made, the code behind it, and the packages that code used.
+Open a figure, table, or other scientific result and select **Details** to see its version, when it was made, the code behind it, and the packages that code used. Figures, tables, and protein structures made in the cloud also list the data files behind them.
 
 After Claude has run code with Claude Science, select **Notebook** (the book icon) at the top of the chat to see that code step by step, with its results and figures. You can't edit or run code there, but you can download it as a Jupyter notebook.
 

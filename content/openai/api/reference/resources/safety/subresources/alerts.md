@@ -74,7 +74,7 @@ curl https://api.openai.com/v1/safety/alerts/alert_0123456789abcdef0123456789abc
   "created_at": 1787659200,
   "request_id": "req_123",
   "response_id": "resp_123",
-  "model": "gpt-6.2-astra",
+  "model": "gpt-6.3-astra",
   "request_paused": true,
   "error_type": "potentially_unintended_data_access",
   "reason": "Potentially unintended data access."

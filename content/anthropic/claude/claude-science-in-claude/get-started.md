@@ -54,7 +54,7 @@ After you add the plugins, Claude Science works in chats on your phone, too. To 
 
 ## Run your first analysis
 
-To run an analysis, you need the **Claude Science: Research and analysis** set.
+To run an analysis, you need the **Claude Science: Research and analysis** set. To start without your own data, open an example session at [claude.ai/science](https://claude.ai/science) and send a message at the end to continue it in your own chat.
 
 **1. Attach a file**
 

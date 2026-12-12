@@ -193,10 +193,7 @@ Delete Session
 using System;
 using Anthropic.Models.Beta.Sessions;
 
-SessionDeleteParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+SessionDeleteParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var betaManagedAgentsDeletedSession = await client.Beta.Sessions.Delete(parameters);
 

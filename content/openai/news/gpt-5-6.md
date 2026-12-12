@@ -5,6 +5,8 @@ URL Source: https://openai.com/index/gpt-5-6
 Markdown Content:
 ## This post introduced GPT-5.6 in 2026.
 
+Learn about OpenAI’s latest model:
+
 *Update on August 21, 2026:* *OpenAI dropped the API and credit pricing of GPT‑5.6 Sol by over 20% for the next 3 months.*
 
 *Update on July 30, 2026:* *OpenAI reduced the price of GPT‑5.6 Luna by 80% and GPT‑5.6 Terra by 20%.* *Learn more here**.*

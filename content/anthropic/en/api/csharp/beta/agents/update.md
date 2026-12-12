@@ -1841,10 +1841,7 @@ Update Agent
 using System;
 using Anthropic.Models.Beta.Agents;
 
-AgentUpdateParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+AgentUpdateParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var betaManagedAgentsAgent = await client.Beta.Agents.Update(parameters);
 

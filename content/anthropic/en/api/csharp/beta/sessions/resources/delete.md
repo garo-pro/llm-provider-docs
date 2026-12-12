@@ -199,7 +199,9 @@ ResourceDeleteParams parameters = new()
     ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
 };
 
-var betaManagedAgentsDeleteSessionResource = await client.Beta.Sessions.Resources.Delete(parameters);
+var betaManagedAgentsDeleteSessionResource = await client.Beta.Sessions.Resources.Delete(
+    parameters
+);
 
 Console.WriteLine(betaManagedAgentsDeleteSessionResource);
 ```

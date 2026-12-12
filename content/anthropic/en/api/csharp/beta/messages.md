@@ -8154,6 +8154,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
 
+- `AnthropicBetaMcpServerNameInvalidException` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
 - `AnthropicMediaDownloadFailedException` (HTTP status 400, error code `media_download_failed`)
 
   One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
@@ -8276,10 +8280,7 @@ using Messages = Anthropic.Models.Messages;
 MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
-    Messages =
-    [
-        new BetaUserMessageParam("Hello, world")
-    ],
+    Messages = [new BetaUserMessageParam("Hello, world")],
     Model = Messages::Model.ClaudeOpus5_5,
 };
 
@@ -8383,10 +8384,7 @@ var client = new AnthropicBedrockMantleClient();
 MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
-    Messages =
-    [
-        new BetaUserMessageParam("Hello, world")
-    ],
+    Messages = [new BetaUserMessageParam("Hello, world")],
     Model = "anthropic.claude-opus-5-5",
 };
 
@@ -12350,6 +12348,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
 
+- `AnthropicBetaMcpServerNameInvalidException` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
 - `AnthropicMediaProcessingFailedException` (HTTP status 400, error code `media_processing_failed`)
 
   The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
@@ -12403,10 +12405,7 @@ using Messages = Anthropic.Models.Messages;
 
 MessageCountTokensParams parameters = new()
 {
-    Messages =
-    [
-        new BetaUserMessageParam("Hello, world")
-    ],
+    Messages = [new BetaUserMessageParam("Hello, world")],
     Model = Messages::Model.ClaudeOpus5_5,
 };
 
@@ -12438,10 +12437,7 @@ var client = new AnthropicBedrockMantleClient();
 
 MessageCountTokensParams parameters = new()
 {
-    Messages =
-    [
-        new BetaUserMessageParam("Hello, world")
-    ],
+    Messages = [new BetaUserMessageParam("Hello, world")],
     Model = "anthropic.claude-opus-5-5",
 };
 
@@ -17487,7 +17483,7 @@ Console.WriteLine(betaMessageTokensCount);
 
         pattern: ^srvtoolu_[a-zA-Z0-9_]+$
 
-### Beta Browser Javascript Exec Config
+### Beta Browser JavaScript Exec Config
 
 - `class BetaBrowserJavascriptExecConfig`
 
@@ -17501,7 +17497,7 @@ Console.WriteLine(betaMessageTokensCount);
 
     Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-### Beta Browser Javascript Exec Input
+### Beta Browser JavaScript Exec Input
 
 - `class BetaBrowserJavascriptExecInput`
 
@@ -17517,7 +17513,7 @@ Console.WriteLine(betaMessageTokensCount);
 
     Tab to act on. Defaults to the active tab when omitted.
 
-### Beta Browser Javascript Exec Tool Use Block
+### Beta Browser JavaScript Exec Tool Use Block
 
 - `class BetaBrowserJavascriptExecToolUseBlock`
 
@@ -78654,7 +78650,7 @@ Console.WriteLine(betaMessageTokensCount);
 
     minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]+$
 
-### Beta Tool Search Tool Bm25 20251119
+### Beta Tool Search Tool BM25 20251119
 
 - `class BetaToolSearchToolBm25_20251119`
 
@@ -93632,8 +93628,8 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
-using Messages = Anthropic.Models.Beta.Messages;
 using Anthropic.Models.Beta.Messages.Batches;
+using Messages = Anthropic.Models.Beta.Messages;
 using ModelsMessages = Anthropic.Models.Messages;
 
 BatchCreateParams parameters = new()
@@ -93646,10 +93642,7 @@ BatchCreateParams parameters = new()
             Params = new()
             {
                 MaxTokens = 1024,
-                Messages =
-                [
-                    new Messages::BetaUserMessageParam("Hello, world")
-                ],
+                Messages = [new Messages::BetaUserMessageParam("Hello, world")],
                 Model = ModelsMessages::Model.ClaudeOpus5_5,
                 BillingPolicy = new() { BillTo = Messages::BetaBillTo.Self },
                 CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
@@ -93675,19 +93668,13 @@ BatchCreateParams parameters = new()
                         {
                             ClearAtLeast = new(0),
                             ClearToolInputs = true,
-                            ExcludeTools =
-                            [
-                                "string"
-                            ],
+                            ExcludeTools = ["string"],
                             Keep = new(0),
                             Trigger = new Messages::BetaInputTokensTrigger(1),
                         },
                     ],
                 },
-                Diagnostics = new()
-                {
-                    PreviousMessageID = "previous_message_id"
-                },
+                Diagnostics = new() { PreviousMessageID = "previous_message_id" },
                 FallbackCreditToken = "x",
                 Fallbacks = new Messages::Default(),
                 InferenceGeo = "inference_geo",
@@ -93698,20 +93685,10 @@ BatchCreateParams parameters = new()
                         Name = "name",
                         Url = "url",
                         AuthorizationToken = "authorization_token",
-                        ToolConfiguration = new()
-                        {
-                            AllowedTools =
-                            [
-                                "string"
-                            ],
-                            Enabled = true,
-                        },
+                        ToolConfiguration = new() { AllowedTools = ["string"], Enabled = true },
                     },
                 ],
-                Metadata = new()
-                {
-                    UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b"
-                },
+                Metadata = new() { UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b" },
                 OutputConfig = new()
                 {
                     Effort = Messages::Effort.Low,
@@ -93719,31 +93696,23 @@ BatchCreateParams parameters = new()
                     {
                         Schema = new Dictionary<string, JsonElement>()
                         {
-                            { "foo", JsonSerializer.SerializeToElement("bar") }
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
                         },
                     },
-                    TaskBudget = new()
-                    {
-                        Total = 1024,
-                        Remaining = 0,
-                    },
+                    TaskBudget = new() { Total = 1024, Remaining = 0 },
                 },
                 OutputFormat = new()
                 {
                     Schema = new Dictionary<string, JsonElement>()
                     {
-                        { "foo", JsonSerializer.SerializeToElement("bar") }
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
                     },
                 },
                 ServiceTier = ServiceTier.Auto,
                 Speed = Speed.Standard,
-                StopSequences =
-                [
-                    "string"
-                ],
+                StopSequences = ["string"],
                 Stream = false,
                 System = new(
-
                     [
                         new Messages::BetaTextBlockParam()
                         {
@@ -93772,10 +93741,7 @@ BatchCreateParams parameters = new()
                     Display = Messages::Display.Summarized,
                 },
                 Thread = new Messages::BetaThreadCreateParams(),
-                ToolChoice = new Messages::BetaToolChoiceAuto()
-                {
-                    DisableParallelToolUse = true
-                },
+                ToolChoice = new Messages::BetaToolChoiceAuto() { DisableParallelToolUse = true },
                 Tools =
                 [
                     new Messages::BetaTool()
@@ -93784,33 +93750,33 @@ BatchCreateParams parameters = new()
                         {
                             Properties = new Dictionary<string, JsonElement>()
                             {
-                                { "location", JsonSerializer.Deserialize<JsonElement>(
-                                    """
-                                    {
-                                      "description": "The city and state, e.g. San Francisco, CA",
-                                      "type": "string"
-                                    }
-                                    """
-                                ) },
-                                { "unit", JsonSerializer.Deserialize<JsonElement>(
-                                    """
-                                    {
-                                      "description": "Unit for the output - one of (celsius, fahrenheit)",
-                                      "type": "string"
-                                    }
-                                    """
-                                ) },
+                                {
+                                    "location",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "The city and state, e.g. San Francisco, CA",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                                {
+                                    "unit",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
                             },
-                            Required =
-                            [
-                                "location"
-                            ],
+                            Required = ["location"],
                         },
                         Name = "name",
-                        AllowedCallers =
-                        [
-                            Messages::BetaToolAllowedCaller.Direct
-                        ],
+                        AllowedCallers = [Messages::BetaToolAllowedCaller.Direct],
                         CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
                         DeferLoading = true,
                         Description = "Get the current weather in a given location",
@@ -99153,7 +99119,11 @@ using Anthropic.Models.Beta.Messages.Batches;
 
 BatchResultsParams parameters = new() { MessageBatchID = "message_batch_id" };
 
-await foreach (var betaMessageBatchIndividualResponse in client.Beta.Messages.Batches.ResultsStreaming(parameters))
+await foreach (
+    var betaMessageBatchIndividualResponse in client.Beta.Messages.Batches.ResultsStreaming(
+        parameters
+    )
+)
 {
     Console.WriteLine(betaMessageBatchIndividualResponse);
 }

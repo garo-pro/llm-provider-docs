@@ -5078,12 +5078,11 @@ For searching over many vectors quickly, we recommend using a vector database. Y
 
 ### Which distance function should I use?
 
-We recommend [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity). The choice of distance function typically doesn't matter much.
+We recommend [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity). OpenAI embeddings have unit length, so you can compute cosine similarity with a dot product.
 
-OpenAI embeddings are normalized to length 1, which means that:
+Cosine similarity and Euclidean distance rank matches in the same order if you sort similarity from highest to lowest and distance from lowest to highest. For example, a cosine similarity of `0.8` corresponds to a **squared** Euclidean distance of `0.4`.
 
-- Cosine similarity can be computed slightly faster using just a dot product
-- Cosine similarity and Euclidean distance will result in the identical rankings
+Neither score tells you the probability that a result is relevant. Choose a cutoff using labeled queries from your application, including queries with no relevant results.
 
 ### Can I share my embeddings online?
 

@@ -302,7 +302,7 @@ def main():
     agents = OpenAI().beta.agents
     session = agents.sessions.create(
         agent={
-            "model": "gpt-6.2-astra",
+            "model": "gpt-6.3-astra",
             "instructions": """You are a forward-deployed engineer for Herringbone.
 Base each finding on the customer's test log. Never claim a fix is live
 on the strength of a test alone.""",

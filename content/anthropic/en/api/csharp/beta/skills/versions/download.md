@@ -191,11 +191,7 @@ Download a skill version's content as a zip archive.
 using System;
 using Anthropic.Models.Beta.Skills.Versions;
 
-VersionDownloadParams parameters = new()
-{
-    SkillID = "skill_id",
-    Version = "version",
-};
+VersionDownloadParams parameters = new() { SkillID = "skill_id", Version = "version" };
 
 var response = await client.Beta.Skills.Versions.Download(parameters);
 

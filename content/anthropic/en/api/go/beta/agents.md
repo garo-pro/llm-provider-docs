@@ -9876,7 +9876,7 @@ func main() {
 
   - `Type Medium`
 
-### Beta Managed Agents Effort Xhigh
+### Beta Managed Agents Effort XHigh
 
 - `type BetaManagedAgentsEffortXhigh`
 

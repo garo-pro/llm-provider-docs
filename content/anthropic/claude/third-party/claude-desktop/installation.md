@@ -381,7 +381,7 @@ The host still has to reach your inference endpoint and, if configured, your OTL
 
 By default, on macOS and Windows, Claude Desktop downloads updates from Anthropic's update server automatically. It then restarts itself to install the update after 10 minutes with no Claude window in use and no task running. It also waits while an export or import that someone started is still running. On macOS it reopens by itself; on Windows, it may stay closed until someone opens it. On Linux, new versions arrive [through apt](https://claude.com/docs/third-party/claude-desktop/telemetry.md#auto-updates), whatever the value of `disableAutoUpdates`.
 
-If the update still isn't installed 72 hours after the download, the app restarts itself, waiting for 10 minutes of user inactivity before doing so. This enforcement is always on and offers no in-app prompt to defer the restart; the `autoUpdaterEnforcementHours` key tunes the 72-hour window rather than enabling it. The hours count only while the app is open and the computer is awake. With or without the key, the restart waits while Claude is working on a task or the update server gives no answer.
+If the update still isn't installed 72 hours after the download, the app restarts itself, waiting for 10 minutes of user inactivity before doing so. A notification appears one minute before that restart. This enforcement is always on. The `autoUpdaterEnforcementHours` key changes the 72-hour window. The hours count only while the app is open and the computer is awake. With or without the key, the restart waits while Claude is working on a task or the update server gives no answer.
 
 In 3P deployments you can:
 

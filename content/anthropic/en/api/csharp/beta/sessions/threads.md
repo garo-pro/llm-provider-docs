@@ -1061,10 +1061,7 @@ List Session Threads
 using System;
 using Anthropic.Models.Beta.Sessions.Threads;
 
-ThreadListParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+ThreadListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var page = await client.Beta.Sessions.Threads.List(parameters);
 await foreach (var item in page.Paginate())
@@ -15055,7 +15052,11 @@ EventStreamParams parameters = new()
     ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
 };
 
-await foreach (var betaManagedAgentsStreamSessionThreadEvents in client.Beta.Sessions.Threads.Events.StreamStreaming(parameters))
+await foreach (
+    var betaManagedAgentsStreamSessionThreadEvents in client.Beta.Sessions.Threads.Events.StreamStreaming(
+        parameters
+    )
+)
 {
     Console.WriteLine(betaManagedAgentsStreamSessionThreadEvents);
 }

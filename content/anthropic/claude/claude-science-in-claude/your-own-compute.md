@@ -19,23 +19,25 @@ Claude can run code in three places:
 | | Anthropic's cloud (default) | Your own computer | Server, lab machine, or cluster |
 | - | - | - | - |
 | **Best for** | Quick analyses and small datasets | Keeping data loaded longer | Large or long-running jobs |
-| **What you need** | Nothing to set up | Apple silicon Mac, or Windows PC with an Intel or AMD processor | Linux machine or Apple silicon Mac |
+| **What you need** | Nothing to set up | Mac, or Windows PC with an Intel or AMD processor. Intel Macs need desktop app version 19.9903 or later. | Linux machine or Apple silicon Mac |
 | **Files Claude can use** | Files you attach to the chat | Files you attach to the chat, and folders you add | Files you attach to the chat, and files in folders you name |
-| **GPUs** | No | Only on a Mac you connect as a lab machine | NVIDIA and Apple silicon GPUs |
+| **GPUs** | No | Only on an Apple silicon Mac, [outside the virtual machine](#on-your-own-computer) | NVIDIA and Apple silicon GPUs |
 
 ## On your own computer
 
 In the [Claude desktop app](https://claude.com/download), go to **Settings > Capabilities** and turn on **Let Claude Science run code on this computer**. If you don't see it, update the app. If it still isn't there, ask for an analysis in a Claude Science chat, then pick your computer from the menu at the top that shows **Cloud computer** or your computer's name.
 
-To help protect your computer, code runs in a virtual machine, separate from your other software and from files you haven't added. By default, it can use up to 4 processor cores and 4 GB of memory, or up to 8 GB if your computer has more than 16 GB.
+To help protect your computer, code runs by default in a virtual machine, separate from your other software and from files you haven't added. Unless you raise its limits, it can use up to 4 processor cores and 4 GB of memory, or up to 8 GB if your computer has more than 16 GB.
 
 To raise these limits, open a chat that uses your computer in the desktop app. Select the computer icon (**Compute**) at the top, then select your computer. Choose a **Memory limit** and **Processor limit**, then restart the app. If you need more, connect [a server, lab machine, or cluster](#on-a-server-lab-machine-or-cluster), or tell us what you need at [claude-science-feedback@anthropic.com](mailto:claude-science-feedback@anthropic.com).
 
 Select **+** in the message box, then **Add folder**, to let code in the virtual machine read a folder. This needs desktop app version 18.57950 or later.
 
+On Pro, Max, and Ultra plans, you can run code directly on an Apple silicon Mac, in a sandbox. Code can use your GPU and installed software, but your files are less protected than in the virtual machine. In a chat that uses your Mac, select **Compute**, select your Mac, then turn on **Run directly on this Mac**. This applies to all your Claude Science chats on that Mac, and needs desktop app version 19.9903 or later.
+
 To use all of your computer's cores and memory, use its GPU, or read large files from your folders, connect your Apple silicon Mac or Linux computer with [remote control](#connect-with-remote-control), and on Linux, answer yes when setup asks about an NVIDIA GPU. Code then runs in a sandbox instead of a virtual machine. The sandbox helps keep your computer and data safe by limiting which files and sites the code can reach.
 
-On Windows, [connect to WSL over SSH](#connect-to-wsl-on-windows) for large files and jobs. For GPUs, connect a separate Linux machine.
+On Windows, [connect to WSL over SSH](#connect-to-wsl-on-windows) for large files, large jobs, or your NVIDIA GPU.
 
 ## On a server, lab machine, or cluster
 
@@ -65,12 +67,16 @@ You can connect to Linux machines and Apple silicon Macs over SSH.
 >
 > Over SSH, Claude can run shell commands as you, with no sandbox. It can do anything you can on that machine, including changing and deleting files. In **Auto** mode, Claude doesn't ask before each command, but an automated safety check reviews it first.
 
-1. In the [Claude desktop app](https://claude.com/download), go to **Science** in the sidebar, select **Add compute** under **Remote compute**, then select **Connect over SSH instead**. This needs version 18.57950 or later.
+1. In the [Claude desktop app](https://claude.com/download), go to **Science** in the sidebar, select **Add compute** under **Remote compute**, then select **Connect over SSH instead** if you see it. This needs version 18.57950 or later.
 2. Pick your machine, or select **Add SSH connection** to add it.
 3. Select **Connect** (or **Start new chat**, then send the message). When Claude asks, select **Allow**. Claude can then use the machine in your other chats in the app too.
 4. To run Claude Science code on the machine, also turn on [**Let Claude Science run code on this computer**](#on-your-own-computer). The code still runs on the machine you connected.
 
-Keep your computer awake and the app open while Claude works. For GPU work, ask Claude to run it as a plain SSH command. Exporting an analysis isn't available for work done over SSH.
+Keep your computer awake and the app open while Claude works.
+
+With desktop app version 19.9903 or later, Claude Science code can use a Linux machine's NVIDIA GPUs. On a cluster, or if the code can't reach the GPU, ask Claude to use plain SSH commands for GPU work.
+
+Claude can export an analysis, and copy files between the machine and the chat. It can also copy large files from the machine to a folder you've added from your computer. These need version 19.9903 or later.
 
 ### Connect to WSL on Windows
 
@@ -108,6 +114,8 @@ If you're an Owner, turn these on in [**Organization settings > Claude Science**
 
 * Your own computer: **Members' computers** (on by default for Team)
 * Server, lab machine, or cluster: **Remote compute** (not available to every organization yet)
+
+When **Remote compute** is off, members may see **Request access** at [claude.ai/science](https://claude.ai/science). Owners can review these requests on the [**Requests** tab](https://claude.ai/admin-settings/notifications?tab=requests) in **Organization settings**.
 
 [Over SSH](#connect-over-ssh), Claude Science code needs **Members' computers** on. Members can run shell commands over SSH even with both settings above off. To block SSH, turn off **SSH** on the same page. This needs desktop app version 18.57950.2 or later. To allow only some hosts, [restrict which hosts members can connect to](https://code.claude.com/docs/en/desktop#restrict-which-ssh-hosts-users-can-connect-to).
 

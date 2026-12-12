@@ -7,6 +7,8 @@ Markdown Content:
 
 More ways to bring frontier intelligence into the work you do every day.
 
+**Update on December 11, 2026:** Learn about [GPT‑6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/).
+
 **Update on November 17, 2026***: Learn about OpenAI's newest models for professional work:* *GPT‑6.2 Astra and Sol***.Update on September 29, 2026:** 
 
 *Learn about OpenAI's latest model:*

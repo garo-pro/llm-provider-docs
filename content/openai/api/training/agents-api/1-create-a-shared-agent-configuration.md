@@ -18,7 +18,7 @@ Any implementation of the Agents API starts with a [saved agent](https://develop
 
    **OpenAI Agents API**: Saves the settings for reuse across sessions.
 
-   **Request JSON**: `{"model":"gpt-6.2-astra","instructions":"You are a forward-deployed engineer for Herringbone, a payments API provider.\n…","tools":[{"type":"function","name":"get_integration_context"},{"type":"function","name":"save_integration_context"}]}`
+   **Request JSON**: `{"model":"gpt-6.3-astra","instructions":"You are a forward-deployed engineer for Herringbone, a payments API provider.\n…","tools":[{"type":"function","name":"get_integration_context"},{"type":"function","name":"save_integration_context"}]}`
 
 2. **Read the agent ID** (OpenAI Agents API → Your app, HTTP response)
 
@@ -87,7 +87,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 const agent = await client.beta.agents.create({
   name: "Herringbone forward-deployed engineer",
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   instructions: await readFile("herringbone-fde.md", "utf8"),
   tools: [
     {
@@ -126,7 +126,7 @@ from openai import OpenAI
 client = OpenAI()
 agent = client.beta.agents.create(
     name="Herringbone forward-deployed engineer",
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     instructions=Path("herringbone-fde.md").read_text(encoding="utf-8"),
     tools=[
         {
@@ -173,7 +173,7 @@ if err != nil {
 client := openai.NewClient()
 agent, err := client.Beta.Agents.New(context.Background(), openai.BetaAgentNewParams{
 	Name:         openai.String("Herringbone forward-deployed engineer"),
-	Model:        "gpt-6.2-astra",
+	Model:        "gpt-6.3-astra",
 	Instructions: openai.String(string(instructions)),
 	Tools: []openai.PersistedAgentToolParamUnion{
 		{
@@ -227,7 +227,7 @@ var agent =
         .create(
             AgentCreateParams.builder()
                 .name("Herringbone forward-deployed engineer")
-                .model("gpt-6.2-astra")
+                .model("gpt-6.3-astra")
                 .instructions(Files.readString(Path.of("herringbone-fde.md")))
                 .addTool(
                     PersistedAgentToolParam.Function.builder()
@@ -269,7 +269,7 @@ require "openai"
 client = OpenAI::Client.new
 agent = client.beta.agents.create(
   name: "Herringbone forward-deployed engineer",
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   instructions: File.read("herringbone-fde.md", encoding: "UTF-8"),
   tools: [
     {
@@ -304,7 +304,7 @@ set -eu
 
 payload=$(jq -n --rawfile instructions herringbone-fde.md '{
   name: "Herringbone forward-deployed engineer",
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   instructions: $instructions,
   tools: [
     {

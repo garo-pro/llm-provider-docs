@@ -11,7 +11,7 @@ While single-agent systems handle most enterprise workflows effectively, multi-a
 
 A multi-agent system is an architecture where multiple LLM instances run with separate conversation contexts, coordinated through code. Each agent handles a distinct slice of a task — a subagent researches while an orchestrator plans, for example — which protects context, enables parallel work, and allows specialization a single agent can't sustain.
 
-Multiple coordination patterns exist (agent swarms, capability-based systems, and message bus architectures), but this article focuses on the orchestrator-subagent pattern: a hierarchical model where a lead agent spawns and manages specialized subagents for specific subtasks. This pattern offers a straightforward coordination model and is a good starting point for teams new to multi-agent systems. We'll explore other patterns in detail in our next article.
+Multiple coordination patterns exist (agent swarms, capability-based systems, and message bus architectures), but this article focuses on the orchestrator-subagent pattern: a hierarchical model where a lead agent spawns and manages specialized subagents for specific subtasks. This pattern offers a straightforward coordination model and is a good starting point for teams new to multi-agent systems. We cover all five patterns in [Multi-agent coordination patterns: Five approaches and when to use them](https://claude.com/resources/articles/multi-agent-coordination-patterns), and summarize them below.
 
 Today, multi-agent systems are often applied in situations where a single agent would perform better, though this calculus continues to evolve as models improve. At Anthropic, we’ve seen teams invest months building elaborate multi-agent architectures only to discover that improved prompting on a single agent achieved equivalent results.
 
@@ -21,15 +21,15 @@ In this article, we share how to recognize single-agent limits, identify the thr
 
 ## The case for starting with a single agent
 
-A well-designed single agent with appropriate tools can accomplish far more than many developers expect.
+A single-agent system runs one LLM in one context window with all the tools; a multi-agent system splits the work across several agents with separate contexts, which adds capacity but costs more tokens and coordination. A well-designed single agent with appropriate tools can accomplish far more than many developers expect.
 
 Multi-agent systems introduce overhead. Every additional agent represents another potential point of failure, another set of prompts to maintain, and another source of unexpected behavior.
 
 We've observed teams build elaborate multi-agent systems with separate agents for planning, execution, review, and iteration, only to discover that they suffered from lost context at each handoff and spent more tokens coordinating than executing. In our testing, multi-agent implementations typically use 3-10x more tokens than single-agent approaches for equivalent tasks. This overhead stems from duplicating context across agents, coordination messages between agents, and summarizing results for handoffs.
 
-## A decision framework for multi-agent systems
+## When should you use a multi-agent system?
 
-Multi-agent architectures provide value when they address specific constraints that a single agent cannot overcome. This means multi-agent architectures should be reserved for cases where they provide clear benefits that justify the additional cost. Managed infrastructure can also handle this for you (see [multiagent orchestration in Claude Managed Agents)](https://claude.com/resources/articles/new-in-claude-managed-agents).
+Use a multi-agent system when one of three constraints holds: context from one subtask pollutes another, independent subtasks can run in parallel, or specialized tools and prompts would conflict inside one agent. This means multi-agent architectures should be reserved for cases where they provide clear benefits that justify the additional cost. Managed infrastructure can also handle this for you (see [multiagent orchestration in Claude Managed Agents)](https://claude.com/resources/articles/new-in-claude-managed-agents).
 
 The patterns below represent cases where we consistently observe positive returns on this investment.
 
@@ -68,7 +68,7 @@ class OrderLookupAgent:
             {"role": "user", "content": f"Get essential details for order {order_id}"}
         ]
         response = client.messages.create(
-            model="claude-sonnet-4-5",
+            model="claude-sonnet-5-5",
             max_tokens=1024,
             messages=messages,
             tools=[get_order_details_tool]
@@ -89,7 +89,7 @@ class SupportAgent:
             {"role": "user", "content": f"{context}\n\nUser issue: {user_message}"}
         ]
         response = client.messages.create(
-            model="claude-sonnet-4-5",
+            model="claude-sonnet-5-5",
             max_tokens=2048,
             messages=messages
         )
@@ -103,7 +103,7 @@ Context isolation is most effective when subtasks generate high context volume (
 
 Running multiple agents in parallel allows you to explore a larger search space than a single agent can cover. This pattern has proven particularly valuable for search and research tasks.
 
-Anthropic's research team documented this in [how we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system). A lead agent analyzes a query and spawns multiple subagents to investigate different facets in parallel. Each subagent searches independently, then returns distilled findings. Multi-agent search has shown substantial accuracy improvements over single-agent approaches by allowing exploration across larger information spaces.
+Anthropic's research team documented this in [how we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system). A lead agent analyzes a query and spawns multiple subagents to investigate different facets in parallel. Each subagent searches independently, then returns distilled findings. Multi-agent search has shown substantial accuracy improvements over single-agent approaches by allowing exploration across larger information spaces.
 
 The core implementation decomposes a question into independent facets, runs subagents concurrently, then synthesizes the results.
 
@@ -130,7 +130,7 @@ async def research_subagent(facet: str) -> dict:
         {"role": "user", "content": f"Research: {facet}"}
     ]
     response = await client.messages.create(
-        model="claude-sonnet-4-5",
+        model="claude-sonnet-5-5",
         max_tokens=4096,
         messages=messages,
         tools=[web_search, read_document]
@@ -193,7 +193,7 @@ class OrchestratorAgent:
     """Routes requests to specialized agents"""
     def execute(self, user_request: str):
         response = client.messages.create(
-            model="claude-sonnet-4-5",
+            model="claude-sonnet-5-5",
             max_tokens=1024,
             system="""You coordinate platform integrations. Route requests to the appropriate specialist:
 - CRM: Contact records, opportunities, accounts, sales pipeline
@@ -210,11 +210,11 @@ This pattern mirrors effective professional collaboration, where specialists wit
 
 ## Outgrowing single-agent architectures
 
-Beyond the general framework, certain concrete signals suggest that single-agent patterns have been outgrown:
+Three signals show a single agent has been outgrown: it approaches its context limits, it manages too many tools, or its work splits into parallelizable subtasks.
 
-**Approaching context limits.**If an agent routinely uses large amounts of context and performance is degrading, context pressure may be the bottleneck. Note that recent advances in context management ([such as compaction](https://platform.claude.com/cookbook/tool-use-automatic-context-compaction)) are reducing this limitation, allowing single agents to maintain effective memory across much longer horizons.
+**Approaching context limits.** If an agent routinely uses large amounts of context and performance is degrading, context pressure may be the bottleneck. Note that recent advances in context management ([such as compaction](https://platform.claude.com/cookbook/tool-use-automatic-context-compaction)) are reducing this limitation, allowing single agents to maintain effective memory across much longer horizons.
 
-**Managing many tools.** When an agent has 15-20+ tools, the model spends significant context and attention understanding its options. Before adopting a multi-agent architecture, consider using the [Tool Search Tool](https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/tool-search-tool), which lets Claude dynamically discover tools on-demand rather than loading all definitions upfront. This can [reduce token usage by up to 85%](https://www.anthropic.com/engineering/advanced-tool-use) while improving tool selection accuracy.
+**Managing many tools.** When an agent has 15-20+ tools, the model spends significant context and attention understanding its options. Before adopting a multi-agent architecture, consider using the [Tool Search Tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool), which lets Claude dynamically discover tools on-demand rather than loading all definitions upfront. This can [reduce token usage by up to 85%](https://www.anthropic.com/research/advanced-tool-use) while improving tool selection accuracy.
 
 **Parallelizable subtasks.** When tasks naturally decompose into independent pieces (research across multiple sources, tests for multiple components), parallel subagents can provide substantial speedups.
 
@@ -222,7 +222,7 @@ These thresholds will shift as models improve. Current limits represent practica
 
 ## Context-centric decomposition
 
-When adopting a multi-agent architecture, the most important design decision is how to divide work between agents. We've observed that teams frequently make this choice incorrectly, leading to coordination overhead that negates the benefits of multi-agent design.
+Context-centric decomposition means dividing work between agents by the context each piece needs, not by the type of work. When adopting a multi-agent architecture, the most important design decision is how to divide work between agents. We've observed that teams frequently make this choice incorrectly, leading to coordination overhead that negates the benefits of multi-agent design.
 
 The key insight is to adopt a **context-centric view** rather than a problem-centric view when decomposing work.
 
@@ -244,6 +244,18 @@ This principle emerges from observing failure modes in multi-agent systems. When
 - **Tightly coupled components.** Components requiring constant back-and-forth belong in the same agent.
 - **Work requiring shared state.** Agents that would need to frequently synchronize understanding should remain together.
 
+## What are the main multi-agent architecture patterns?
+
+Most multi-agent architectures follow one of [five coordination patterns](https://claude.com/resources/articles/multi-agent-coordination-patterns): generator-verifier, orchestrator-subagent, agent teams, message bus, and shared state.
+
+| Pattern | How it coordinates | Use when | 
+|---|---|---|
+| **Generator-verifier** | A generator and a verifier loop until the output is accepted. | Quality-critical output with explicit evaluation criteria. | 
+| **Orchestrator-subagent** | A lead agent plans and delegates, and each subagent ends after one bounded task. | The task breaks down clearly. | 
+| **Agent teams** | A coordinator assigns work to teammates that persist across assignments. | Parallel, independent, long-running subtasks. | 
+| **Message bus** | Agents publish and subscribe through a router. | Event-driven pipelines with a growing set of agents. | 
+| **Shared state** | Agents read and write a shared store directly, with no central coordinator. | Collaborative work where agents build on each other's findings. | 
+
 ## The verification subagent pattern
 
 One multi-agent pattern that consistently works well across domains is the **verification subagent**. This is a dedicated agent whose sole responsibility is testing or validating the main agent's work.
@@ -252,7 +264,7 @@ It's worth noting that more capable orchestrator models (like Claude Opus 4.5) a
 
 Verification subagents succeed because they sidestep the telephone game problem. Verification requires minimal context transfer by nature, so a verifier can blackbox-test a system without needing the full history of how it was built.
 
-### Implementing a multi-agent system
+### Implementing a verification subagent
 
 The main agent completes a unit of work. Before proceeding, it spawns a verification subagent with the artifact to verify, clear success criteria, and tools to perform verification.
 
@@ -268,7 +280,7 @@ class CodingAgent:
             {"role": "user", "content": f"Implement: {requirements}"}
         ]
         response = client.messages.create(
-            model="claude-sonnet-4-5",
+            model="claude-sonnet-5-5",
             max_tokens=4096,
             messages=messages,
             tools=[read_file, write_file, list_directory]
@@ -295,7 +307,7 @@ Only mark as PASSED if ALL tests pass with no failures.
 """}
         ]
         response = client.messages.create(
-            model="claude-sonnet-4-5",
+            model="claude-sonnet-5-5",
             max_tokens=4096,
             messages=messages,
             tools=[run_tests, execute_code, read_file]
@@ -319,7 +331,7 @@ def implement_with_verification(requirements: str, max_attempts: int = 3):
     
     raise Exception(f"Failed verification after {max_attempts} attempts")
 ```
-### Multi-agent system applications
+### Where verification subagents work
 
 Verification subagents are effective for:
 
@@ -349,7 +361,7 @@ Multi-agent systems are powerful, but not universally appropriate. Before adding
 
 Our advice? Start with the simplest approach that works, and add complexity only when evidence supports it.
 
-*This is the first in a series of posts on multi-agent systems. For more on single-agent patterns, see [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). For context management strategies, see [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). For a deep dive into how we built our multi-agent research system, see [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system).*
+*This is the first in a series of posts on multi-agent systems. For more on single-agent patterns, see [Building effective agents](https://www.anthropic.com/research/building-effective-agents). For context management strategies, see [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents). For a deep dive into how we built our multi-agent research system, see [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system).*
 
 ## Acknowledgements
 

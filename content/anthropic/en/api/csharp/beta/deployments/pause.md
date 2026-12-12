@@ -721,10 +721,7 @@ Pause Deployment
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentPauseParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentPauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeployment = await client.Beta.Deployments.Pause(parameters);
 

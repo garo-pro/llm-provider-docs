@@ -218,11 +218,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 using System;
 using Anthropic.Models.Beta.Skills.Versions;
 
-VersionDeleteParams parameters = new()
-{
-    SkillID = "skill_id",
-    Version = "version",
-};
+VersionDeleteParams parameters = new() { SkillID = "skill_id", Version = "version" };
 
 var betaDeletedSkillVersion = await client.Beta.Skills.Versions.Delete(parameters);
 

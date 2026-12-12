@@ -12,20 +12,15 @@ agent:
 
 # Claude Science migration FAQ
 
-> Get your Claude Science desktop app work after access ends. It isn't deleted. See the dates, and add your work to Claude.
+> Claude Science is moving from the standalone app [into Claude](https://claude.ai/science), and you can bring your work with you.
 
 > [!WARNING]
 >
-> Access to Claude Science is moving from the standalone Claude Science desktop app into Claude. The app works until December 16, 2026 (January 8, 2027 for Enterprise). **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science).
+> Access to the standalone Claude Science app ends on December 16, 2026 (January 8, 2027 for Enterprise). **Your saved work won't be deleted, but it won't move automatically.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science).
 
-Claude Science (beta) isn't going away. In Claude, you can still analyze data, connect to remote compute, search scientific databases, review the literature, and create reproducible figures. Your work stays on your computer or server, and you can bring it into Claude even after access to the standalone app ends. On Team and Enterprise, your admin may need to allow it first. If it isn't available to you yet, see [What if I can't use Claude Science in Claude, or add my work, yet?](#what-if-i-cant-use-claude-science-in-claude-or-add-my-work-yet)
+Claude Science isn't going away. Once you turn on Claude Science (beta) in Claude, you can still analyze data, connect to remote compute, search scientific databases, review the literature, and create reproducible figures. Your work stays on your computer or server, and you can bring it into Claude even after access to the standalone app ends. On Team and Enterprise, your admin may need to allow it first. If it isn't available to you yet, see [What if I can't use Claude Science in Claude, or add my work, yet?](#what-if-i-cant-use-claude-science-in-claude-or-add-my-work-yet)
 
-You can use the app where it's already installed until:
-
-* **Pro, Max, Ultra, and Team:** December 16, 2026
-* **Enterprise:** January 8, 2027
-
-These dates apply even if Claude Science in Claude isn't available to you by then. Older versions of the app may need an [update](https://claude.com/docs/claude-science/update-claude-science.md) to keep working. If you can't update, you don't need the app to [add your work to Claude](#how-do-i-move-my-app-work-to-claude). The app is no longer available to download, including to reinstall it or use it on another computer. People who haven't used the app before may not be able to sign in to it.
+The app's end dates apply even if Claude Science in Claude isn't available to you by then. Older versions of the Claude Science app may need an [update](https://claude.com/docs/claude-science/update-claude-science.md) to keep working up to the date your app access ends. If you can't update the Claude Science app, you don't need the app to [add your work to Claude](#how-do-i-move-my-app-work-to-claude). The app is no longer available to download, including to reinstall it or use it on another computer. People who haven't used the app before may not be able to sign in to it.
 
 ## Get your work after app access ends
 
@@ -133,7 +128,7 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 > You'll use Claude Science in a chat in Claude instead of in a separate app. On Team and Enterprise, some features, like searching scientific databases and connecting to remote compute, may not be available for your organization.
 >
 > * **Where code runs:** In the cloud by default, where data loaded in memory may be cleared sooner when a chat is idle. This doesn't delete your files, but Claude may need to rerun code to load your data again.
-> * **Your own compute:** You can [connect remote compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md), like your HPC cluster, for GPU and other large jobs. For smaller jobs, you can run code on your own computer through the Claude desktop app (on Enterprise, once your admin turns it on), which keeps data loaded longer. To help protect your computer, code runs there in a virtual machine, separate from your other software and from files you haven't added.
+> * **Your own compute:** You can [connect remote compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md), like your HPC cluster, for GPU and other large jobs. For smaller jobs, you can run code on your own computer through the Claude desktop app (on Enterprise, once your admin turns it on), which keeps data loaded longer. To help protect your computer, code there runs by default in a virtual machine, separate from your other software and from files you haven't added.
 > * **Websites:** In the cloud, code can reach the sites your plugins and settings allow. To add one, go to Settings > Capabilities (on Team and Enterprise, ask your admin), wait a few minutes, then start a new chat.
 > * **Side chats, including `/btw`:** Not available yet. We're exploring ways to let you break in without stopping Claude's work.
 > * **Molecule sketcher:** Not available yet. You can view molecules, but not draw them.
@@ -141,7 +136,7 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 
 > [accordion] Can Claude Science run code on my own computer?
 >
-> Yes, [through the Claude desktop app](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer) on an Apple silicon Mac, or a Windows PC with an Intel or AMD processor. On Enterprise, your admin needs to turn it on first. To help protect your computer, code runs in a virtual machine, separate from your other software and from files you haven't added. Claude can read folders you add to the chat. For large files, large jobs, or GPUs, [connect a server or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster) instead. When you connect your own Mac or Linux computer the same way, Claude works with large files where they are and uses the computer's GPU. The connection command doesn't work in Windows Subsystem for Linux (WSL) yet. Instead, [connect to WSL over SSH](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-to-wsl-on-windows), where shell commands run without a sandbox.
+> Yes, [through the Claude desktop app](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer) on a Mac, or a Windows PC with an Intel or AMD processor. Intel Macs need desktop app version 19.9903 or later. On Enterprise, your admin needs to turn it on first. To help protect your computer, code runs by default in a virtual machine, separate from your other software and from files you haven't added. Claude can read folders you add to the chat. On Pro, Max, and Ultra, you can run code directly on an Apple silicon Mac to use its GPU and installed software, but your files are less protected than in the virtual machine. Otherwise, for large files, large jobs, or GPUs, [connect a server or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster) instead. When you connect your own Apple silicon Mac or Linux computer the same way, Claude works with large files where they are and uses the computer's GPU. The connection command doesn't work in Windows Subsystem for Linux (WSL) yet. Instead, [connect to WSL over SSH](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-to-wsl-on-windows), where shell commands run without a sandbox.
 
 > [accordion] Can I connect my lab's server or cluster?
 >

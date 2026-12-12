@@ -221,10 +221,7 @@ Retrieve a Vault
 using System;
 using Anthropic.Models.Beta.Vaults;
 
-VaultRetrieveParams parameters = new()
-{
-    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv"
-};
+VaultRetrieveParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
 
 var betaManagedAgentsVault = await client.Beta.Vaults.Retrieve(parameters);
 

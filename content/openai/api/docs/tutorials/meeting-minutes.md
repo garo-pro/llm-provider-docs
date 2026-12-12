@@ -208,7 +208,7 @@ The helper accepts a local audio path, opens the file with the language's standa
 
 ## Summarizing and analyzing the transcript with a GPT model
 
-Pass the transcript to a GPT model through the [Chat Completions API](https://developers.openai.com/api/reference/resources/chat). This tutorial demonstrates the still-supported Chat Completions path for existing integrations. For new projects, use the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses.md) and start with [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra). The snippets below use a tested model to generate a summary, extract key points and action items, and analyze sentiment.
+Pass the transcript to a GPT model through the [Chat Completions API](https://developers.openai.com/api/reference/resources/chat). This tutorial demonstrates the still-supported Chat Completions path for existing integrations. For new projects, use the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses.md) and start with [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra). The snippets below use a tested model to generate a summary, extract key points and action items, and analyze sentiment.
 
 This tutorial uses a separate model call for each task. You can combine the instructions into one request to reduce calls, but separate prompts make each result easier to tune.
 

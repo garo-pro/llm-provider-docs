@@ -1590,10 +1590,7 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 using System;
 using Anthropic.Models.Beta.UserProfiles;
 
-UserProfileRetrieveParams parameters = new()
-{
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
-};
+UserProfileRetrieveParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
 
 var betaUserProfile = await client.Beta.UserProfiles.Retrieve(parameters);
 
@@ -2156,10 +2153,7 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 using System;
 using Anthropic.Models.Beta.UserProfiles;
 
-UserProfileUpdateParams parameters = new()
-{
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
-};
+UserProfileUpdateParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
 
 var betaUserProfile = await client.Beta.UserProfiles.Update(parameters);
 
@@ -2404,10 +2398,7 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 using System;
 using Anthropic.Models.Beta.UserProfiles;
 
-UserProfileDeleteParams parameters = new()
-{
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
-};
+UserProfileDeleteParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
 
 var betaDeletedUserProfile = await client.Beta.UserProfiles.Delete(parameters);
 
@@ -2627,7 +2618,7 @@ using Anthropic.Models.Beta.UserProfiles;
 
 UserProfileCreateEnrollmentUrlParams parameters = new()
 {
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
 };
 
 var betaUserProfileEnrollmentUrl = await client.Beta.UserProfiles.CreateEnrollmentUrl(parameters);
@@ -4305,7 +4296,7 @@ using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
 
 EligibilityListRetrieveParams parameters = new()
 {
-    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2"
+    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
 };
 
 var betaEligibilityList = await client.Beta.UserProfiles.EligibilityLists.Retrieve(parameters);
@@ -4526,7 +4517,7 @@ using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
 
 EligibilityListDownloadParams parameters = new()
 {
-    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2"
+    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
 };
 
 var response = await client.Beta.UserProfiles.EligibilityLists.Download(parameters);
@@ -5106,12 +5097,10 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
 using System;
 using Anthropic.Models.Beta.UserProfiles.Providers.Google.DataControls;
 
-DataControlRetrieveParams parameters = new()
-{
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
-};
+DataControlRetrieveParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
 
-var betaGoogleManagedDataControls = await client.Beta.UserProfiles.Providers.Google.DataControls.Retrieve(parameters);
+var betaGoogleManagedDataControls =
+    await client.Beta.UserProfiles.Providers.Google.DataControls.Retrieve(parameters);
 
 Console.WriteLine(betaGoogleManagedDataControls);
 ```
@@ -5719,12 +5708,10 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
 using System;
 using Anthropic.Models.Beta.UserProfiles.Providers.Google.DataControls;
 
-DataControlUpdateParams parameters = new()
-{
-    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9"
-};
+DataControlUpdateParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
 
-var betaGoogleManagedDataControls = await client.Beta.UserProfiles.Providers.Google.DataControls.Update(parameters);
+var betaGoogleManagedDataControls =
+    await client.Beta.UserProfiles.Providers.Google.DataControls.Update(parameters);
 
 Console.WriteLine(betaGoogleManagedDataControls);
 ```

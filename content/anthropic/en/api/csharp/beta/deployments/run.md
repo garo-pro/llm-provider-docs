@@ -407,10 +407,7 @@ Run Deployment Now
 using System;
 using Anthropic.Models.Beta.Deployments;
 
-DeploymentRunParams parameters = new()
-{
-    DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai"
-};
+DeploymentRunParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
 
 var betaManagedAgentsDeploymentRun = await client.Beta.Deployments.Run(parameters);
 

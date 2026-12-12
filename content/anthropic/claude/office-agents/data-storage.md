@@ -77,7 +77,7 @@ holds and what it is scoped to.
 | `claude-chat-history` | Conversation transcripts with their titles and timestamps, and some files in full. A transcript includes the document, email, and calendar content that Claude read. The add-in keeps images, PDFs, `.pptx` files, and `.potx` files that a user attaches, and every file that a user attaches to the chat in Outlook, in a third-party platform deployment, or while code execution is off. It also keeps any other file that Claude downloads to the device to work with, the files of skills a conversation used, and files returned by connectors, as well as data that Claude saves while it works. These files and data can include document content and, in Outlook, email and calendar data from Microsoft Graph. Each saved conversation also keeps the name, type, and size of every attached file and, in Excel, Word, and PowerPoint, the document's file path or URL | One user, one organization, one Office app |
 | `claude-chat-history-second` | The same as `claude-chat-history`. The add-in uses it on a device where the browser couldn't create that database. Both can then hold conversations | One user, one organization, one Office app |
 | `claude-local-skills` | Skills the user uploaded, including any templates bundled with them | The device profile, not the individual user |
-| `claude-mcp-gateways` | Client registrations, and access and refresh tokens, for connectors the user has authorized. An entry made while signed in to an organization that [manages the add-in from the Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md) also holds the IDs of that organization and of the user's account. Any other entry made in a task pane that [keeps its sign-in apart in Office on the web](#sign-in-and-credentials) also holds the web addresses of the pages that host the task pane, where the browser reports them, and the backend and source of settings that the manifest names | The connector's address, not the individual user. An entry that holds organization and account IDs is also scoped to that organization and account. Any other entry made in a task pane that [keeps its sign-in apart in Office on the web](#sign-in-and-credentials) is kept apart in the same way |
+| `claude-mcp-gateways` | Client registrations, and access and refresh tokens, for connectors the user has authorized. An entry made while signed in to an organization that [manages the add-in from the Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md) also holds the IDs of that organization and of the user's account | The connector's address, not the individual user. An entry that holds organization and account IDs is also scoped to that organization and account |
 | `claude-mail-style` | Claude for Outlook only: learned writing style, draft preferences, and scratchpad | One user |
 | `claude-memory` | Only with a Claude account sign-in, and only when memory is on: notes that Claude saves so it can use them in later conversations, such as the user's role, their feedback on Claude's work, and details of their projects. A note can include content from a document Claude read. Each note holds its file name, its text, the user's ID, and the time it was last changed | One user |
 | `claude-office-inflight` | Crash-detection records. There is one record for each add-in pane that is running a tool call. It holds a random ID for the pane, the conversation's ID, the Office app and its version, the start time, the tool's name, the identifier of the add-in build that started the call, whether an extra protection for the scripts Claude runs was turned on for the pane, and, in Excel, Word, and PowerPoint, the document's file path or URL if it had one when the add-in opened. In place of the name of a connector's tool, or of a tool that the add-in does not have, it holds a fixed label, and it notes that the name was checked. [What the add-in reports when a tool call never finishes](#what-the-add-in-reports-when-a-tool-call-never-finishes) gives what the add-in sends from a record that it finds later. [Data retention](#data-retention) gives when each record is deleted | The device profile, not the individual user |
@@ -88,16 +88,10 @@ Conversations, memory notes, and the Outlook writing style guide are scoped to
 the individual user. Uploaded skills, connector registrations, crash-detection
 records, and conversation parts that earlier versions of the add-in moved out
 of Claude's working context are scoped to the storage location instead, so
-anyone who reaches the same store shares them. There are two exceptions. The
-add-in uses a connector registration that holds organization and account IDs
-only while that account is signed in to that organization. It uses any other
-connector registration made in a task pane that
-[keeps its sign-in apart in Office on the web](#sign-in-and-credentials) only
-in task panes that share what that task pane keeps. Where a connector's server
-refuses a new registration, the add-in can copy the client ID alone from
-another entry. It copies no token, and the user authorizes the connector again.
-The Windows and macOS sections below describe what splits a store on each
-platform.
+anyone who reaches the same store shares them. The exception is a connector
+registration that holds organization and account IDs: the add-in uses it only
+while that account is signed in to that organization. The Windows and macOS sections below describe what splits a store
+on each platform.
 
 This only applies where people share a single operating system account. That
 arrangement already shares the browser profile, saved sessions, and local files
@@ -245,39 +239,11 @@ add-in from the Enterprise Admin Console. The add-in keeps that sign-in only in
 local storage, so members can be asked to log in again in another Office app.
 Signing out deletes both copies of the sign-in, and the connector tokens, from
 the storage that the add-in is using. Other Claude task panes that share that
-storage sign out too. In Office on the web, a task pane installed from a
-third-party manifest can keep its sign-in apart. On macOS each Office app has
-its own storage, and on Windows two Office apps can have separate storage. An
-Office app with its own storage keeps its sign-in and connector tokens until
-the user signs out there too. Signing out does not delete the tokens that
-Microsoft's sign-in library keeps.
-
-In Office on the web, a task pane installed from a third-party manifest, one
-for a gateway or a cloud provider, keeps its sign-in and connector tokens apart
-from other task panes', where a page other than the Office app's own hosts it,
-such as SharePoint, OneDrive, or Microsoft Teams. It keeps them for that page's
-web address and for each backend or source of settings that the manifest names.
-Task panes under the same web address, with the same backend and source of
-settings, share what they keep, so signing out in one signs out the others. All
-the sites at one SharePoint address, and its OneDrive, count as one web address.
-
-A connector entry that holds organization and account IDs is not kept apart and
-follows that account. A sign-in, or any other connector token, saved by an
-earlier version of the add-in is not carried over to a task pane that keeps its
-sign-in apart, so the user may have to connect again.
-
-Where the browser does not tell the add-in which pages are around the task
-pane, every task pane in Office on the web installed from a third-party
-manifest keeps its sign-in and connector tokens apart, Outlook on the web
-included. It keeps them only by the backend and source of settings that the
-manifest names, whatever page hosts it.
-
-Signing out in a task pane that keeps its sign-in apart deletes what it keeps,
-along with connector tokens that aren't kept apart and any older copy of the
-same gateway or cloud provider sign-in. An older Claude account sign-in stays.
-What a task pane keeps apart stays in place when the user signs out in a task
-pane that does not share it, including one that does not keep its sign-in
-apart.
+storage sign out too. On macOS each Office app has its own storage, and on
+Windows two Office apps can have separate storage. An Office app with its own
+storage keeps its sign-in and connector tokens until the user signs out there
+too. Signing out does not delete the tokens that Microsoft's sign-in library
+keeps.
 
 Signing out also asks Anthropic to revoke the Claude account sign-in that the
 task pane holds, including a sign-in to an organization that
@@ -312,7 +278,8 @@ A sign-in with a claude.ai account, including one to an organization that
 [manages the add-in from the Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md),
 expires 27 to 30 days after the user signed in, however often they use the
 add-in. Users then sign in again. A sign-in can end sooner, for example when it
-is revoked, or when the user signs out in a task pane that shares its sign-in.
+is revoked, or when the user signs out in a task pane that shares the same
+storage.
 
 If the add-in asks users to sign in with their Claude account each time they
 open it or their browser, the browser or device is probably not keeping the
@@ -548,7 +515,7 @@ review to the paths that carry content off the endpoint.
 | Which limit a draft that didn't open is over, on a metric | Sent to Anthropic with the add-in's other metrics. In Outlook, when the user presses Open on an email draft that Claude wrote and Outlook doesn't open it, the metric that counts the press can say, from a fixed set of values, which of these the add-in counts as over Outlook's limits: the subject, the number of recipients, one recipient's name or address, or the draft's HTML. Usage events and traces don't include this label |
 | Whether a saved draft that didn't open still exists, on a metric | Sent to Anthropic with the add-in's other metrics. In Outlook, when the user presses Open on a draft that Claude saved in the mailbox and Outlook refuses to open it, the add-in asks Microsoft Graph whether the draft still exists. If Graph doesn't say that the draft is gone, the metric that counts the press says whether Graph said that it still exists or the add-in couldn't find out. Usage events and traces don't include this label. If Graph says that the draft is gone, the metric and usage events say so |
 | Details of Claude's scripts and failed tool calls, on diagnostic traces | For Office.js scripts that Claude asks to run in the Excel add-in's chat, including some that the user then declines, whether the script's text contains `.charts`. For a failed tool call in any add-in, where the error reports them, the Office API's error code, from a fixed list or `other`, and whether the error came from a chart object. These fields hold only those fixed values, never the script or the error's text. They go wherever the add-in sends its other traces. A collector named in an administrator-managed settings document also gets them on log records, even with traces off. The `agent.tool_execution` table in [Configure a custom OpenTelemetry collector](https://claude.com/docs/office-agents/opentelemetry.md) lists them |
-| The pane's height on a metric | The add-in sends these values to Anthropic with its other metrics. The metric that counts permission prompts shown in the conversation says how tall the add-in's pane and the conversation in it are, each as one of a few ranges of pixels, and how much of the prompt's heading and buttons is in view. It also says how the prompt's buttons are laid out and whether the prompt is of a more sensitive kind: one that shows a tool's input, carries a security warning, or lists a destructive or security-flagged operation or a search of the mailbox. The metric that counts answered prompts says whether the answer came from a mouse, finger, or pen, from a key pressed on one of the prompt's buttons, or from a key pressed elsewhere in the pane. These are fixed values, never the prompt's text. No other metric carries the heights or how a prompt was answered, and neither do usage events |
+| The pane's height on a metric | The add-in sends these values to Anthropic with its other metrics. The metric that counts permission prompts shown in the conversation says how tall the add-in's pane and the conversation in it are, each as one of a few ranges of pixels, and how much of the prompt's heading and buttons is in view. It also says how the prompt's buttons are laid out and whether the prompt is of a more sensitive kind: one that shows a tool's input, carries a security warning, or lists a destructive or security-flagged operation or a search of the mailbox. The metric that counts answered prompts says whether the answer came from a mouse, finger, or pen, from a key pressed on one of the prompt's buttons, or from a key pressed elsewhere in the pane. It also says whether the Enter key was pressed while the prompt was open and no control in the pane had the keyboard's focus. These are fixed values, never the prompt's text. No other metric carries the heights, how a prompt was answered, or whether Enter was pressed, and neither do usage events |
 | Browser, memory, and storage details on metrics | Sent to Anthropic with the add-in's other metrics. Metrics for a database that is created, opens slowly, opens without its tables, or refuses to open, for a page that stops using one until the page reloads, and for a failed operation on saved chat history, carry the browser's family. For a database that refuses to open, and for a page that stops using one, they also carry the browser's major version. The metric for a conversation that the browser could not copy into storage carries the device's RAM as the browser rounds it, and the memory limit for the add-in's scripts in 1 GB bands. When the browser refuses to save a chat for lack of room, a metric carries how much the add-in has stored in the browser, in broad ranges, not exact figures. No metric carries the storage byte counts |
 
 When you

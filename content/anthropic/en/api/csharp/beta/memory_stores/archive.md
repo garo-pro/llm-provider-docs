@@ -237,10 +237,7 @@ Archive a Memory Store
 using System;
 using Anthropic.Models.Beta.MemoryStores;
 
-MemoryStoreArchiveParams parameters = new()
-{
-    MemoryStoreID = "memory_store_id"
-};
+MemoryStoreArchiveParams parameters = new() { MemoryStoreID = "memory_store_id" };
 
 var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Archive(parameters);
 

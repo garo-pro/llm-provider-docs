@@ -106,7 +106,7 @@ ant messages create \
 }
 ```
 
-The response is the full API object, pretty-printed because stdout is a terminal.
+The response is the full API object.
 
 ## Shell completion
 
@@ -134,9 +134,9 @@ The CLI ships completion scripts for bash, zsh, fish, and PowerShell. Generate a
 
   <Tab title="PowerShell">
     ```powershell
-    ant @completion powershell | Out-String | Invoke-Expression
+    ant '@completion' pwsh | Out-String | Invoke-Expression
     # To persist across sessions:
-    # ant @completion powershell >> $PROFILE
+    # ant '@completion' pwsh >> $PROFILE
     ```
   </Tab>
 </Tabs>

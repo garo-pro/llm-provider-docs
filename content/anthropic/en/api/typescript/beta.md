@@ -91,6 +91,20 @@ HTTP status 400, error code `gcp_project_not_verified`
 
     - `error_code: "gcp_project_not_verified"`
 
+### BetaMCPServerNameInvalidError
+
+HTTP status 400, error code `mcp_server_name_invalid`
+
+- `class BetaMCPServerNameInvalidError extends BadRequestError`
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
+  - `errorCode: "mcp_server_name_invalid"`
+
+  - `details: BetaMCPServerNameInvalidErrorDetails`
+
+    - `error_code: "mcp_server_name_invalid"`
+
 ### BetaOrganizationNotEnrolledInBetaError
 
 HTTP status 400, error code `organization_not_enrolled_in_beta`
@@ -1206,6 +1220,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `InferenceGeoRequiredError` (HTTP status 400, error code `inference_geo_required`)
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+
+- `BetaMCPServerNameInvalidError` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
 
 - `MediaDownloadFailedError` (HTTP status 400, error code `media_download_failed`)
 
@@ -4514,6 +4532,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
 
+- `BetaMCPServerNameInvalidError` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
 - `MediaProcessingFailedError` (HTTP status 400, error code `media_processing_failed`)
 
   The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
@@ -5607,7 +5629,7 @@ interface BetaManagedAgentsCustomToolParams {
   /** Description of what the tool does, shown to the agent to help it decide when to use the tool. */
   description: string; // minLength: 1
   /** JSON Schema defining the expected input parameters for the tool. */
-  input_schema: BetaManagedAgentsCustomToolInputSchema;
+  input_schema: BetaManagedAgentsCustomToolInputSchema | Record<string, unknown>;
   /** Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens. */
   name: string; // minLength: 1, maxLength: 128, pattern: ^[a-zA-Z0-9_-]{1,128}$
   /** Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow. */
@@ -6063,6 +6085,7 @@ interface BetaManagedAgentsMCPToolsetDefaultConfigParams {
   permission_policy?: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy | null;
 }
 
+/** JSON Schema for custom tool input parameters. */
 interface BetaManagedAgentsCustomToolInputSchema {
   type: "object";
   properties?: Record<string, unknown> | null;
@@ -15712,6 +15735,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `StorageQuotaExceededError` (HTTP status 400, error code `storage_quota_exceeded`)
+
+  The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
+
 - `CMEKContextUnavailableError` (HTTP status 503, error code `cmek_context_unavailable`)
 
   The workspace's encryption settings could not be read, so the request was refused. Retry in a few minutes.
@@ -16029,6 +16056,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `StorageQuotaExceededError` (HTTP status 400, error code `storage_quota_exceeded`)
+
+  The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
+
 - `CMEKContextUnavailableError` (HTTP status 503, error code `cmek_context_unavailable`)
 
   The workspace's encryption settings could not be read, so the request was refused. Retry in a few minutes.
@@ -16340,421 +16371,676 @@ type BetaWebhookEventData = BetaWebhookSessionCreatedEventData | BetaWebhookSess
 
 interface BetaWebhookSessionCreatedEventData {
   type: "session.created";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionPendingEventData {
   type: "session.pending";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionRunningEventData {
   type: "session.running";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionIdledEventData {
   type: "session.idled";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionRequiresActionEventData {
   type: "session.requires_action";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionArchivedEventData {
   type: "session.archived";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionDeletedEventData {
   type: "session.deleted";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionStatusRescheduledEventData {
   type: "session.status_rescheduled";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionStatusRunStartedEventData {
   type: "session.status_run_started";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionStatusIdledEventData {
   type: "session.status_idled";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionStatusTerminatedEventData {
   type: "session.status_terminated";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionThreadCreatedEventData {
   type: "session.thread_created";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   /** ID of the session thread this event refers to. */
   session_thread_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionThreadIdledEventData {
   type: "session.thread_idled";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   /** ID of the session thread this event refers to. */
   session_thread_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionThreadTerminatedEventData {
   type: "session.thread_terminated";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   /** ID of the session thread this event refers to. */
   session_thread_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionOutcomeEvaluationEndedEventData {
   type: "session.outcome_evaluation_ended";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookVaultCreatedEventData {
   type: "vault.created";
-  /** ID of the vault that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the vault that triggered the event. */
+  vault_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookVaultArchivedEventData {
   type: "vault.archived";
-  /** ID of the vault that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the vault that triggered the event. */
+  vault_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookVaultDeletedEventData {
   type: "vault.deleted";
-  /** ID of the vault that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the vault that triggered the event. */
+  vault_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookVaultCredentialCreatedEventData {
   type: "vault_credential.created";
-  /** ID of the vault credential that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the vault credential that triggered the event. */
+  vault_credential_id: string;
   /** ID of the vault that owns this credential. */
   vault_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookVaultCredentialArchivedEventData {
   type: "vault_credential.archived";
-  /** ID of the vault credential that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the vault credential that triggered the event. */
+  vault_credential_id: string;
   /** ID of the vault that owns this credential. */
   vault_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookVaultCredentialDeletedEventData {
   type: "vault_credential.deleted";
-  /** ID of the vault credential that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the vault credential that triggered the event. */
+  vault_credential_id: string;
   /** ID of the vault that owns this credential. */
   vault_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookVaultCredentialRefreshFailedEventData {
   type: "vault_credential.refresh_failed";
-  /** ID of the vault credential that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the vault credential that triggered the event. */
+  vault_credential_id: string;
   /** ID of the vault that owns this credential. */
   vault_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionUpdatedEventData {
   type: "session.updated";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookAgentCreatedEventData {
   type: "agent.created";
   /** ID of the agent that triggered the event. */
-  id: string;
+  agent_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookAgentArchivedEventData {
   type: "agent.archived";
   /** ID of the agent that triggered the event. */
-  id: string;
+  agent_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookAgentDeletedEventData {
   type: "agent.deleted";
   /** ID of the agent that triggered the event. */
-  id: string;
+  agent_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentPausedEventData {
   type: "deployment.paused";
   /** ID of the deployment that triggered the event. */
-  id: string;
+  deployment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentRunFailedEventData {
   type: "deployment_run.failed";
   /** ID of the deployment run that triggered the event. */
-  id: string;
+  deployment_run_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentCreatedEventData {
   type: "deployment.created";
   /** ID of the deployment that triggered the event. */
-  id: string;
+  deployment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentUpdatedEventData {
   type: "deployment.updated";
   /** ID of the deployment that triggered the event. */
-  id: string;
+  deployment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentUnpausedEventData {
   type: "deployment.unpaused";
   /** ID of the deployment that triggered the event. */
-  id: string;
+  deployment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookAgentUpdatedEventData {
   type: "agent.updated";
   /** ID of the agent that triggered the event. */
-  id: string;
+  agent_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentArchivedEventData {
   type: "deployment.archived";
   /** ID of the deployment that triggered the event. */
-  id: string;
+  deployment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentRunStartedEventData {
   type: "deployment_run.started";
   /** ID of the deployment run that triggered the event. */
-  id: string;
+  deployment_run_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentDeletedEventData {
   type: "deployment.deleted";
   /** ID of the deployment that triggered the event. */
-  id: string;
+  deployment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookDeploymentRunSucceededEventData {
   type: "deployment_run.succeeded";
   /** ID of the deployment run that triggered the event. */
-  id: string;
+  deployment_run_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookEnvironmentCreatedEventData {
   type: "environment.created";
   /** ID of the environment that triggered the event. */
-  id: string;
+  environment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookEnvironmentUpdatedEventData {
   type: "environment.updated";
   /** ID of the environment that triggered the event. */
-  id: string;
+  environment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookEnvironmentArchivedEventData {
   type: "environment.archived";
   /** ID of the environment that triggered the event. */
-  id: string;
+  environment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookEnvironmentDeletedEventData {
   type: "environment.deleted";
   /** ID of the environment that triggered the event. */
-  id: string;
+  environment_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookMemoryStoreCreatedEventData {
   type: "memory_store.created";
   /** ID of the memory store that triggered the event. */
-  id: string;
+  memory_store_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookMemoryStoreArchivedEventData {
   type: "memory_store.archived";
   /** ID of the memory store that triggered the event. */
-  id: string;
+  memory_store_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookMemoryStoreDeletedEventData {
   type: "memory_store.deleted";
   /** ID of the memory store that triggered the event. */
-  id: string;
+  memory_store_id: string;
   organization_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookSessionBudgetReachedEventData {
   type: "session.budget_reached";
-  /** ID of the session that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the session that triggered the event. */
+  session_id: string;
   workspace_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookUserProfileEnforcementActionOpenedEventData {
   type: "user_profile.enforcement_action_opened";
-  /** ID of the user profile the enforcement action is on. */
-  id: string;
   /** ID (`enac_...`) of the enforcement action that was opened or resolved. */
   enforcement_action_id: string;
   organization_id: string;
+  /** ID of the user profile the enforcement action is on. */
+  user_profile_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookUserProfileEnforcementActionResolvedEventData {
   type: "user_profile.enforcement_action_resolved";
-  /** ID of the user profile the enforcement action is on. */
-  id: string;
   /** ID (`enac_...`) of the enforcement action that was opened or resolved. */
   enforcement_action_id: string;
   organization_id: string;
+  /** ID of the user profile the enforcement action is on. */
+  user_profile_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookUserProfileProgramStatusUpdatedEventData {
   type: "user_profile.program_status_updated";
-  /** ID of the user profile that triggered the event. */
-  id: string;
   organization_id: string;
+  /** ID of the user profile that triggered the event. */
+  user_profile_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookExternalKeyFailedEventData {
   type: "external_key.failed";
   /** ID (`ekey_...`) of the external key that stopped working or works again. */
-  id: string;
+  external_key_id: string;
   organization_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookExternalKeyRecoveredEventData {
   type: "external_key.recovered";
   /** ID (`ekey_...`) of the external key that stopped working or works again. */
-  id: string;
+  external_key_id: string;
   organization_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookExternalStorageFailedEventData {
   type: "external_storage.failed";
   /** ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again. */
-  id: string;
+  external_storage_id: string;
   organization_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 
 interface BetaWebhookExternalStorageRecoveredEventData {
   type: "external_storage.recovered";
   /** ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again. */
-  id: string;
+  external_storage_id: string;
   organization_id: string;
+  /**
+   * ID of the resource named by the prefix of `type`.
+   * @deprecated Use the field named for the event's resource instead, such as `session_id` on a session event.
+   */
+  id: string;
 }
 ```
 
@@ -26951,7 +27237,7 @@ interface UserListParams {
   order_by?: string | null; // query parameter
   /** Opaque cursor from a previous response's `next_page` field. */
   page?: string | null; // query parameter
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | null; // query parameter, format: date
 }
 ```
@@ -27004,19 +27290,19 @@ interface BetaAnalyticsChatMetrics {
   connectors_used_count: number;
   /** Number of distinct artifacts created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_artifacts_created_count: number;
-  /** Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Number of distinct conversations the user participated in. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct conversations the user participated in. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_count: number | null;
-  /** Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_files_uploaded_count: number | null;
   /** Number of distinct projects created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_projects_created_count: number;
-  /** Number of distinct projects used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct projects used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_projects_used_count: number | null;
-  /** Number of distinct shared artifacts the user viewed. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct shared artifacts the user viewed. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_shared_artifacts_viewed_count: number | null;
-  /** Number of distinct skills used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct skills used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
   /** Number of messages sent */
   message_count: number;
@@ -27042,13 +27328,13 @@ interface BetaAnalyticsCoworkMetrics {
   connectors_used_count: number;
   /** Number of Dispatch (background agent) turns completed */
   dispatch_turn_count: number;
-  /** Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct connectors used in Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_plugins_used_count: number | null;
-  /** Number of distinct Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
-  /** Number of distinct skills used in Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct skills used in Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
   /** Number of successful Edit tool calls in Cowork sessions. Null while the file-edit metrics are not enabled for this organization. */
   edit_tool_count: number | null;
@@ -27062,7 +27348,7 @@ interface BetaAnalyticsCoworkMetrics {
   notebook_edit_tool_count: number | null;
   /** Total number of plugin invocations in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. */
   plugins_used_count: number | null;
-  /** Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   sessions_with_file_edits_count: number | null;
   /** Total number of skill invocations in Cowork sessions */
   skills_used_count: number;
@@ -27073,9 +27359,9 @@ interface BetaAnalyticsCoworkMetrics {
 interface BetaAnalyticsDesignMetrics {
   /** Number of distinct Claude Design projects created. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_projects_created_count: number;
-  /** Number of distinct Claude Design projects the user worked in. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Design projects the user worked in. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_projects_used_count: number | null;
-  /** Number of distinct Claude Design sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Design sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
   /** Number of messages sent in Claude Design sessions */
   message_count: number;
@@ -27095,7 +27381,7 @@ interface BetaAnalyticsOfficeMetrics {
 interface BetaAnalyticsScienceMetrics {
   /** Number of delegations (handoffs to a specialized agent) in Claude Science sessions */
   delegation_count: number;
-  /** Number of distinct Claude Science sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Science sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
   /** Number of messages sent in Claude Science sessions */
   message_count: number;
@@ -27169,11 +27455,11 @@ interface BetaAnalyticsLinesOfCode {
 interface BetaAnalyticsOfficeProductMetrics {
   /** Number of MCP connector invocations */
   connectors_used_count: number;
-  /** Number of distinct MCP connectors used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct MCP connectors used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Number of distinct Office Agent sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Office Agent sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
-  /** Number of distinct skills used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct skills used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
   /** Number of messages sent */
   message_count: number;
@@ -27186,19 +27472,19 @@ interface BetaAnalyticsChatCoworkUnifiedChatMetrics {
   connectors_used_count: number;
   /** Same measure as `chat_metrics.distinct_artifacts_created_count`, for activity recorded while members had Chat and Cowork unified turned on. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_artifacts_created_count: number;
-  /** Same measure as `chat_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_count: number | null;
-  /** Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_files_uploaded_count: number | null;
   /** Same measure as `chat_metrics.distinct_projects_created_count`, for activity recorded while members had Chat and Cowork unified turned on. Exact in date-range mode: a creation belongs to exactly one day, so the per-day counts never overlap and their sum over the window is the exact count of distinct creations in it. */
   distinct_projects_created_count: number;
-  /** Same measure as `chat_metrics.distinct_projects_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_projects_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_projects_used_count: number | null;
   /** Always null: shared-artifact views are not currently measured. */
   distinct_shared_artifacts_viewed_count: number | null;
-  /** Same measure as `chat_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
   /** Number of chat messages sent while members had Chat and Cowork unified turned on. A chat can start counting as a Cowork session, for example when Claude runs code or edits a file in it. Later messages in that chat can then count in `sessions.message_count` instead of here. So don't compare this count directly with `chat_metrics.message_count`. */
   message_count: number;
@@ -27217,13 +27503,13 @@ interface BetaAnalyticsChatCoworkUnifiedSessionsMetrics {
   connectors_used_count: number;
   /** Same measure as `cowork_metrics.dispatch_turn_count`, for activity recorded while members had Chat and Cowork unified turned on. */
   dispatch_turn_count: number;
-  /** Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_connectors_used_count: number | null;
-  /** Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_plugins_used_count: number | null;
-  /** Same measure as `cowork_metrics.distinct_session_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_session_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
-  /** Same measure as `cowork_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_skills_used_count: number | null;
   /** Same measure as `cowork_metrics.edit_tool_count`, for activity recorded while members had Chat and Cowork unified turned on. */
   edit_tool_count: number | null;
@@ -27237,7 +27523,7 @@ interface BetaAnalyticsChatCoworkUnifiedSessionsMetrics {
   notebook_edit_tool_count: number | null;
   /** Same measure as `cowork_metrics.plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. */
   plugins_used_count: number | null;
-  /** Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   sessions_with_file_edits_count: number | null;
   /** Same measure as `cowork_metrics.skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. */
   skills_used_count: number;
@@ -27322,7 +27608,7 @@ interface ProjectListParams {
   order_by?: string | null; // query parameter
   /** Opaque cursor from a previous response's `next_page` field. */
   page?: string | null; // query parameter
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | null; // query parameter, format: date
 }
 ```
@@ -27338,7 +27624,7 @@ interface BetaAnalyticsProjectActivity {
   created_by: BetaAnalyticsUser | null;
   /** Number of distinct conversations in the project. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_count: number | null;
-  /** Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. */
+  /** Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. */
   distinct_user_count: number;
   /** Number of messages sent in the project on the requested day */
   message_count: number;
@@ -27444,7 +27730,7 @@ interface ProjectListParams {
   order_by?: string | null; // query parameter
   /** Opaque cursor from a previous response's `next_page` field. */
   page?: string | null; // query parameter
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | null; // query parameter, format: date
 }
 ```
@@ -27464,7 +27750,7 @@ interface BetaAnalyticsSessionProjectActivity {
   currency: string | null;
   /** Number of sessions (the project chat or a thread) that made at least one request to Claude. A failed or cancelled request counts only if its list price is above zero. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_count: number | null;
-  /** Number of distinct users with activity in the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A user has activity if they sent a message, or if a session or routine they started made a request to Claude. A failed or cancelled request counts only if its list price is above zero. */
+  /** Number of distinct users with activity in the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. A user has activity if they sent a message, or if a session or routine they started made a request to Claude. A failed or cancelled request counts only if its list price is above zero. */
   distinct_user_count: number;
   /** Estimated overage spend attributed to this project, as a decimal string in the minor unit of `currency` (cents for USD): an allocation of each member's daily post-discount, pre-credit metered overage spend on each product these sessions billed under, across that member's projects, in proportion to the list price of the requests their sessions made in each. Usage outside a project is not represented. An estimate, not a billing number. Null when spend reporting is not enabled for this organization or spend data is temporarily unavailable. Date-range rollup mode returns the window's sum. */
   estimated_overage_spend: string | null;
@@ -27612,7 +27898,7 @@ interface ConnectorListParams {
   order_by?: string | null; // query parameter
   /** Opaque cursor from a previous response's `next_page` field. */
   page?: string | null; // query parameter
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | null; // query parameter, format: date
 }
 ```
@@ -27632,7 +27918,7 @@ interface BetaAnalyticsConnectorActivity {
   connector_name: string;
   /** Cowork activity metrics for a single connector on a given day. */
   cowork_metrics: BetaAnalyticsConnectorCoworkMetrics;
-  /** Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. */
+  /** Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. */
   distinct_user_count: number;
   /** Number of distinct users whose use of this connector on the requested day ran on their own individual credential, connected through their own consent flow. Companion bucket to `managed_auth_distinct_user_count`, which carries the measurement, attribution, and null rules. Users whose requests used no stored credential count in neither bucket. */
   individual_auth_distinct_user_count: number | null;
@@ -27665,17 +27951,17 @@ interface BetaAnalyticsConnectorActivity {
 type BetaAnalyticsConnectorGroupBy = "product" | "rbac_group_id" | "user_id";
 
 interface BetaAnalyticsConnectorChatMetrics {
-  /** Number of distinct conversations in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct conversations in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_connector_used_count: number | null;
 }
 
 interface BetaAnalyticsConnectorClaudeCodeMetrics {
-  /** Number of distinct Claude Code sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Code sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_connector_used_count: number | null;
 }
 
 interface BetaAnalyticsConnectorCoworkMetrics {
-  /** Number of distinct Cowork sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Cowork sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_connector_used_count: number | null;
 }
 
@@ -27698,17 +27984,17 @@ interface BetaAnalyticsConnectorChatCoworkUnifiedMetrics {
 }
 
 interface BetaAnalyticsConnectorOfficeProductMetrics {
-  /** Number of distinct Office Agent sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Office Agent sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_connector_used_count: number | null;
 }
 
 interface BetaAnalyticsConnectorChatCoworkUnifiedChatMetrics {
-  /** Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_connector_used_count: number | null;
 }
 
 interface BetaAnalyticsConnectorChatCoworkUnifiedSessionsMetrics {
-  /** Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_connector_used_count: number | null;
 }
 ```
@@ -27814,7 +28100,7 @@ interface PluginListParams {
   order_by?: string | null; // query parameter
   /** Opaque cursor from a previous response's `next_page` field. */
   page?: string | null; // query parameter
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | null; // query parameter, format: date
 }
 ```
@@ -27828,9 +28114,9 @@ interface BetaAnalyticsPluginActivity {
   claude_code_metrics: BetaAnalyticsPluginClaudeCodeMetrics;
   /** Cowork activity metrics for a single plugin on a given day. */
   cowork_metrics: BetaAnalyticsPluginCoworkMetrics;
-  /** Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. */
+  /** Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. */
   distinct_user_count: number;
-  /** Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. */
+  /** Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. */
   install_count: number | null;
   /** Number of plugin invocations on the requested day */
   invocation_count: number;
@@ -27980,7 +28266,7 @@ interface SkillListParams {
   order_by?: string | null; // query parameter
   /** Opaque cursor from a previous response's `next_page` field. */
   page?: string | null; // query parameter
-  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
+  /** UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01. */
   starting_date?: string | null; // query parameter, format: date
 }
 ```
@@ -28000,7 +28286,7 @@ interface BetaAnalyticsSkillActivity {
   cowork_metrics: BetaAnalyticsSkillCoworkMetrics;
   /** Currency for this row's monetary fields (`estimated_overage_spend` and `attributed_list_price`), as an uppercase ISO-4217 code. Always "USD" when either amount is populated; null whenever both amounts are null. */
   currency: string | null;
-  /** Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. */
+  /** Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. */
   distinct_user_count: number;
   /** Distinct accounts that enabled this skill on the requested day (claude.ai only — the skill analog of plugin `install_count`). The count is org-wide: null when enable reporting is not enabled for this organization, or when the request scopes to `user_id` / `rbac_group_id` / `product` via `group_by[]` or `filter[]` (an org-wide count would be misleading on per-cut rows). A distinct count, not an event count: summing across days double-counts members who enable the skill on more than one day, so it is also null in date-range rollup mode (`starting_date`/`ending_date`). */
   enable_count: number | null;
@@ -28037,17 +28323,17 @@ interface BetaAnalyticsSkillActivity {
 type BetaAnalyticsSkillGroupBy = "product" | "rbac_group_id" | "user_id";
 
 interface BetaAnalyticsSkillChatMetrics {
-  /** Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_skill_used_count: number | null;
 }
 
 interface BetaAnalyticsSkillClaudeCodeMetrics {
-  /** Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_skill_used_count: number | null;
 }
 
 interface BetaAnalyticsSkillCoworkMetrics {
-  /** Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_skill_used_count: number | null;
 }
 
@@ -28070,17 +28356,17 @@ interface BetaAnalyticsSkillChatCoworkUnifiedMetrics {
 }
 
 interface BetaAnalyticsSkillOfficeProductMetrics {
-  /** Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_skill_used_count: number | null;
 }
 
 interface BetaAnalyticsSkillChatCoworkUnifiedChatMetrics {
-  /** Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_conversation_skill_used_count: number | null;
 }
 
 interface BetaAnalyticsSkillChatCoworkUnifiedSessionsMetrics {
-  /** Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
+  /** Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed. */
   distinct_session_skill_used_count: number | null;
 }
 ```
@@ -28246,6 +28532,7 @@ for await (const betaAnalyticsUsageItem of client.beta.organization.analytics.us
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
         "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+        "claude_project_id": "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -28260,6 +28547,11 @@ for await (const betaAnalyticsUsageItem of client.beta.organization.analytics.us
         "session_id": "sesn_0187kPDyNCwibNNvfaPEApCJ",
         "slack_channel_id": "C0123ABCDEF",
         "speed": "fast",
+        "tags": {
+          "foo": {
+            "foo": "string"
+          }
+        },
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
         "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
@@ -28290,7 +28582,7 @@ for await (const betaAnalyticsUsageItem of client.beta.organization.analytics.us
 
 ```ts
 interface UsageListParams {
-  /** Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z. */
+  /** Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day. */
   starting_at: string; // query parameter, format: date-time
   /** Filter to usage attributed to specific identities, by tagged ID: a `user_...`, `svac_...` (service account), or `apikey_...` ID. An `apikey_` entry matches only usage attributed to the key itself, not usage on that key attributed to a user or service account (use `api_key_ids[]` for every request a key authenticated). Federated identities have no tagged ID; select them with `actor_types[]`. Use `group_by[]=actor` to break out per-identity values. */
   actor_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
@@ -28300,6 +28592,8 @@ interface UsageListParams {
   agent_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
   /** Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`. */
   api_key_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
+  /** Filter to usage in specific claude.ai Projects, by Project ID (for example `claude_proj_...` or `chan_...`), matched exactly. Usage outside a Project never matches. Use `group_by[]=claude_project_id` to break out per-Project values. */
+  claude_project_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
   /** Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values. */
   claude_tag_categories?: Array<BetaAnalyticsClaudeTagCategory> | null; // query parameter, maxItems: 100
   /** Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users, by Slack user ID (for example `U0123ABCDEF`), not claude.ai user ID. Usage that is not Claude Tag, and Claude Tag usage not attributed to a single user, never matches. Use `group_by[]=claude_tag_user_id` to break out per-user values. */
@@ -28308,14 +28602,14 @@ interface UsageListParams {
   context_windows?: Array<BetaAnalyticsContextWindow> | null; // query parameter, maxItems: 100
   /** Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values. */
   deployment_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
-  /** End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. */
+  /** End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a Project tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field. */
   ending_at?: string | null; // query parameter, format: date-time
   /** Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values. */
   environment_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
   /** If true, omit rows whose `actor` is a `user_actor` with `deleted: true`. Requires `group_by[]=actor`. Rows for other actor types, and rows whose `actor` is null, are always kept. A page may contain fewer than `limit` rows; use `has_more` and `next_page` to paginate as usual. */
   exclude_deleted_users?: boolean; // query parameter
-  /** Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range. */
-  group_by?: Array<BetaAnalyticsUsageGroupBy> | null; // query parameter, maxItems: 100
+  /** Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range. Also takes up to 5 claude.ai Project tags, as `tags.claude_project[<key>]`, such as `tags.claude_project[cost_code]`; these don't count toward the 5 dimensions. With `time_bucket_width` "1h" or "1m" it takes only 1 tag. Grouping by a tag has the date-range limits given on the `claude_project_id` row field, and cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. For a parent organization's API key, or where the organization can't use Project tags, a request that groups by one gets a 400. */
+  group_by?: Array<BetaAnalyticsUsageGroupBy | (string & {})> | null; // query parameter, maxItems: 100
   /** Filter to specific inference regions. `not_available` matches rows where the region is unset. Use `group_by[]=inference_geo` to break out per-region values. */
   inference_geos?: Array<BetaAnalyticsInferenceGeoFilter> | null; // query parameter, maxItems: 100
   /** Number of rows per page (1-1000, default 20). `cost_type`/`token_type` fan-out rows (cost endpoint only) do not count toward this limit, so `data` can exceed it. */
@@ -28342,7 +28636,9 @@ interface UsageListParams {
   slack_channel_ids?: Array<string> | null; // query parameter, maxItems: 100
   /** Filter to fast or standard inference mode. Use `group_by[]=speed` to break out per-mode values. */
   speeds?: Array<BetaAnalyticsSpeed> | null; // query parameter, maxItems: 100
-  /** Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour. */
+  /** Filters by the tags of the claude.ai Project the usage ran in, such as `tags[claude_project][cost_code][]=CC4410`. Values for one key combine with OR, and different keys combine with AND. An empty value matches usage with no value for that key. A request may hold at most 20 values across all keys. A filter's keys and values are part of the URL, so they can appear in request logs. For a parent organization's API key, or where the organization can't use Project tags, a request with this filter gets a 400. */
+  tags?: Tags; // query parameter
+  /** Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours, or 6 hours when `group_by[]` has `claude_project_id` or a Project tag. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour. */
   time_bucket_width?: BetaAnalyticsTimeBucketWidth | null; // query parameter
   /** Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values. */
   user_profile_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
@@ -28377,7 +28673,7 @@ type BetaAnalyticsClaudeTagCategory = "dm" | "engaged" | "monitoring" | "proacti
 
 type BetaAnalyticsContextWindow = "0-200k" | "200k-1M";
 
-type BetaAnalyticsUsageGroupBy = "actor" | "actor_type" | "agent_id" | "api_key_id" | "claude_tag_category" | "claude_tag_user_id" | "context_window" | "deployment_id" | "environment_id" | "inference_geo" | "model" | "organization_id" | "product" | "rbac_group_id" | "service_tier" | "session_id" | "slack_channel_id" | "speed" | "user_profile_id" | "workspace_id";
+type BetaAnalyticsUsageGroupBy = "actor" | "actor_type" | "agent_id" | "api_key_id" | "claude_project_id" | "claude_tag_category" | "claude_tag_user_id" | "context_window" | "deployment_id" | "environment_id" | "inference_geo" | "model" | "organization_id" | "product" | "rbac_group_id" | "service_tier" | "session_id" | "slack_channel_id" | "speed" | "user_profile_id" | "workspace_id";
 
 type BetaAnalyticsInferenceGeoFilter = "global" | "not_available" | "us";
 
@@ -28391,6 +28687,10 @@ type BetaAnalyticsServiceTier = "batch" | "flex" | "flex_discount" | "priority" 
 
 type BetaAnalyticsSpeed = "fast" | "standard";
 
+interface Tags {
+  claude_project?: Record<string, Array<string>>;
+}
+
 type BetaAnalyticsTimeBucketWidth = "1d" | "1h" | "1m";
 
 interface BetaAnalyticsUsageGroup {
@@ -28402,6 +28702,8 @@ interface BetaAnalyticsUsageGroup {
   agent_id: string | null; // beta header: analytics-usage-cost-2026-08-24
   /** API key that authenticated the requests, as a tagged API key ID, whichever identity `actor` resolves to. Populated only when `api_key_id` is in `group_by[]`; null for usage not authenticated by an API key. */
   api_key_id: string | null; // beta header: analytics-usage-cost-2026-08-24
+  /** claude.ai Project the usage ran in, as its Project ID (for example `claude_proj_...` or `chan_...`), never the Project name. Claude Enterprise organizations only: where the organization can't use this dimension, a request that groups or filters by it gets a 400. Null unless `claude_project_id` is in `group_by[]`; also null for usage outside a Project, for products that do not record a Project, for most usage from before Project IDs were captured, and for some usage that had no Project assigned when it ran. Grouping by it cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. Grouped only by it, by Project tags, or by both (on `/cost`, `cost_type` and `token_type` don't count as other dimensions), the date range may span at most 3 days with `time_bucket_width` "1h" and at most 6 hours with "1m"; a parent organization's API key can group by it only with daily buckets or none, and can't group by a Project tag. Grouping by it or a Project tag with any other dimension needs daily buckets or none, an `ending_at`, and a date range of at most 3 days; a parent organization's API key can't group that way. */
+  claude_project_id: string | null; // beta header: analytics-usage-cost-2026-08-24
   /** Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed Claude in a channel or thread), `proactive` (Claude responded without being addressed), `scheduled` (a scheduled routine ran), `monitoring` (Claude watching a channel it was asked to monitor), or `dm` (direct messages with Claude). Populated only when `claude_tag_category` is in `group_by[]`; null for usage that is not Claude Tag. New categories may be added over time. */
   claude_tag_category: BetaAnalyticsClaudeTagCategory | null;
   /** Slack user ID (for example `U0123ABCDEF`) of the member the Claude Tag (Claude in Slack) usage is attributed to, not a claude.ai user ID. Populated only when `claude_tag_user_id` is in `group_by[]`; null for usage that is not Claude Tag and for Claude Tag usage that is not attributed to a single user (for example `monitoring`, and `proactive` usage Claude initiated), so per-user rows can sum to less than the Claude Tag total. Cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. */
@@ -28430,6 +28732,8 @@ interface BetaAnalyticsUsageGroup {
   slack_channel_id: string | null;
   /** Inference speed mode of the usage or cost: `fast` or `standard`. Null unless `speed` is in `group_by[]`. */
   speed: BetaAnalyticsSpeed | null;
+  /** The row's value for each tag in `group_by[]`, under its namespace, as in `{"claude_project": {"cost_code": "CC4410"}}`. A value is null for usage with no value for that key. Project tag keys match ignoring case, so a row's key can differ in case from the key you sent. Null unless a tag is in `group_by[]`. */
+  tags: Record<string, Record<string, string | null>> | null; // beta header: analytics-usage-cost-2026-08-24
   /** User profile the usage was attributed to, as a tagged `uprof_` ID. Populated only when `user_profile_id` is in `group_by[]`; null for usage that named no profile. */
   user_profile_id: string | null; // beta header: analytics-usage-cost-2026-08-24
   /** Workspace the usage occurred in, as a tagged workspace ID, including a Claude Platform organization's default workspace. Populated only when `workspace_id` is in `group_by[]`; null for usage in a Claude Enterprise organization's default workspace, which is its only workspace. */
@@ -28589,6 +28893,7 @@ for await (const betaAnalyticsCostItem of client.beta.organization.analytics.cos
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
         "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+        "claude_project_id": "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -28604,6 +28909,11 @@ for await (const betaAnalyticsCostItem of client.beta.organization.analytics.cos
         "session_id": "sesn_0187kPDyNCwibNNvfaPEApCJ",
         "slack_channel_id": "C0123ABCDEF",
         "speed": "fast",
+        "tags": {
+          "foo": {
+            "foo": "string"
+          }
+        },
         "token_type": "cache_creation.ephemeral_1h_input_tokens",
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
         "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
@@ -28621,7 +28931,7 @@ for await (const betaAnalyticsCostItem of client.beta.organization.analytics.cos
 
 ```ts
 interface CostListParams {
-  /** Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z. */
+  /** Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day. */
   starting_at: string; // query parameter, format: date-time
   /** Filter to usage attributed to specific identities, by tagged ID: a `user_...`, `svac_...` (service account), or `apikey_...` ID. An `apikey_` entry matches only usage attributed to the key itself, not usage on that key attributed to a user or service account (use `api_key_ids[]` for every request a key authenticated). Federated identities have no tagged ID; select them with `actor_types[]`. Use `group_by[]=actor` to break out per-identity values. */
   actor_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
@@ -28631,6 +28941,8 @@ interface CostListParams {
   agent_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
   /** Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`. */
   api_key_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
+  /** Filter to usage in specific claude.ai Projects, by Project ID (for example `claude_proj_...` or `chan_...`), matched exactly. Usage outside a Project never matches. Use `group_by[]=claude_project_id` to break out per-Project values. */
+  claude_project_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
   /** Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values. */
   claude_tag_categories?: Array<BetaAnalyticsClaudeTagCategory> | null; // query parameter, maxItems: 100
   /** Filter to Claude Tag (Claude in Slack) usage attributed to specific Slack users, by Slack user ID (for example `U0123ABCDEF`), not claude.ai user ID. Usage that is not Claude Tag, and Claude Tag usage not attributed to a single user, never matches. Use `group_by[]=claude_tag_user_id` to break out per-user values. */
@@ -28639,14 +28951,14 @@ interface CostListParams {
   context_windows?: Array<BetaAnalyticsContextWindow> | null; // query parameter, maxItems: 100
   /** Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values. */
   deployment_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
-  /** End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. */
+  /** End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a Project tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field. */
   ending_at?: string | null; // query parameter, format: date-time
   /** Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values. */
   environment_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
   /** If true, omit rows whose `actor` is a `user_actor` with `deleted: true`. Requires `group_by[]=actor`. Rows for other actor types, and rows whose `actor` is null, are always kept. A page may contain fewer than `limit` rows; use `has_more` and `next_page` to paginate as usual. */
   exclude_deleted_users?: boolean; // query parameter
-  /** Dimensions to break cost out by (at most 5, not counting `cost_type` and `token_type`): one row per combination of their values with cost in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. `cost_type` and `token_type` do not count toward `limit`: `cost_type` returns one row per cost component (tokens, web search, code execution, and `session_usage`, Claude Managed Agents session time); `token_type` returns one row per token type, each with `cost_type: "tokens"`; combining both returns the per-token-type rows plus the web-search, code-execution and session-usage rows. When omitted, a single row aggregates the whole range. */
-  group_by?: Array<BetaAnalyticsCostGroupBy> | null; // query parameter, maxItems: 100
+  /** Dimensions to break cost out by (at most 5, not counting `cost_type` and `token_type`): one row per combination of their values with cost in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. `cost_type` and `token_type` do not count toward `limit`: `cost_type` returns one row per cost component (tokens, web search, code execution, and `session_usage`, Claude Managed Agents session time); `token_type` returns one row per token type, each with `cost_type: "tokens"`; combining both returns the per-token-type rows plus the web-search, code-execution and session-usage rows. When omitted, a single row aggregates the whole range. Also takes up to 5 claude.ai Project tags, as `tags.claude_project[<key>]`, such as `tags.claude_project[cost_code]`; these don't count toward the 5 dimensions. With `time_bucket_width` "1h" or "1m" it takes only 1 tag. Grouping by a tag has the date-range limits given on the `claude_project_id` row field, and cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. For a parent organization's API key, or where the organization can't use Project tags, a request that groups by one gets a 400. */
+  group_by?: Array<BetaAnalyticsCostGroupBy | (string & {})> | null; // query parameter, maxItems: 100
   /** Filter to specific inference regions. `not_available` matches rows where the region is unset. Use `group_by[]=inference_geo` to break out per-region values. */
   inference_geos?: Array<BetaAnalyticsInferenceGeoFilter> | null; // query parameter, maxItems: 100
   /** Number of rows per page (1-1000, default 20). `cost_type`/`token_type` fan-out rows (cost endpoint only) do not count toward this limit, so `data` can exceed it. */
@@ -28673,7 +28985,9 @@ interface CostListParams {
   slack_channel_ids?: Array<string> | null; // query parameter, maxItems: 100
   /** Filter to fast or standard inference mode. Use `group_by[]=speed` to break out per-mode values. */
   speeds?: Array<BetaAnalyticsSpeed> | null; // query parameter, maxItems: 100
-  /** Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour. */
+  /** Filters by the tags of the claude.ai Project the usage ran in, such as `tags[claude_project][cost_code][]=CC4410`. Values for one key combine with OR, and different keys combine with AND. An empty value matches usage with no value for that key. A request may hold at most 20 values across all keys. A filter's keys and values are part of the URL, so they can appear in request logs. For a parent organization's API key, or where the organization can't use Project tags, a request with this filter gets a 400. */
+  tags?: Tags; // query parameter
+  /** Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours, or 6 hours when `group_by[]` has `claude_project_id` or a Project tag. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour. */
   time_bucket_width?: BetaAnalyticsTimeBucketWidth | null; // query parameter
   /** Filter to usage attributed to specific user profiles, by tagged user profile ID (`uprof_...`). Use `group_by[]=user_profile_id` to break out per-profile values. */
   user_profile_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
@@ -28702,9 +29016,13 @@ interface BetaAnalyticsCostItem {
 #### Types
 
 ```ts
-type BetaAnalyticsCostGroupBy = "actor" | "actor_type" | "agent_id" | "api_key_id" | "claude_tag_category" | "claude_tag_user_id" | "context_window" | "cost_type" | "deployment_id" | "environment_id" | "inference_geo" | "model" | "organization_id" | "product" | "rbac_group_id" | "service_tier" | "session_id" | "slack_channel_id" | "speed" | "token_type" | "user_profile_id" | "workspace_id";
+type BetaAnalyticsCostGroupBy = "actor" | "actor_type" | "agent_id" | "api_key_id" | "claude_project_id" | "claude_tag_category" | "claude_tag_user_id" | "context_window" | "cost_type" | "deployment_id" | "environment_id" | "inference_geo" | "model" | "organization_id" | "product" | "rbac_group_id" | "service_tier" | "session_id" | "slack_channel_id" | "speed" | "token_type" | "user_profile_id" | "workspace_id";
 
 type BetaAnalyticsCostOrderBy = "amount" | "list_amount" | "time";
+
+interface Tags {
+  claude_project?: Record<string, Array<string>>;
+}
 
 interface BetaAnalyticsCostMetrics {
   /** Amount (post-discount, pre-credit) in fractional cents (minor units). */
@@ -28726,6 +29044,8 @@ interface BetaAnalyticsCostGroup {
   agent_id: string | null; // beta header: analytics-usage-cost-2026-08-24
   /** API key that authenticated the requests, as a tagged API key ID, whichever identity `actor` resolves to. Populated only when `api_key_id` is in `group_by[]`; null for usage not authenticated by an API key. */
   api_key_id: string | null; // beta header: analytics-usage-cost-2026-08-24
+  /** claude.ai Project the usage ran in, as its Project ID (for example `claude_proj_...` or `chan_...`), never the Project name. Claude Enterprise organizations only: where the organization can't use this dimension, a request that groups or filters by it gets a 400. Null unless `claude_project_id` is in `group_by[]`; also null for usage outside a Project, for products that do not record a Project, for most usage from before Project IDs were captured, and for some usage that had no Project assigned when it ran. Grouping by it cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. Grouped only by it, by Project tags, or by both (on `/cost`, `cost_type` and `token_type` don't count as other dimensions), the date range may span at most 3 days with `time_bucket_width` "1h" and at most 6 hours with "1m"; a parent organization's API key can group by it only with daily buckets or none, and can't group by a Project tag. Grouping by it or a Project tag with any other dimension needs daily buckets or none, an `ending_at`, and a date range of at most 3 days; a parent organization's API key can't group that way. */
+  claude_project_id: string | null; // beta header: analytics-usage-cost-2026-08-24
   /** Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed Claude in a channel or thread), `proactive` (Claude responded without being addressed), `scheduled` (a scheduled routine ran), `monitoring` (Claude watching a channel it was asked to monitor), or `dm` (direct messages with Claude). Populated only when `claude_tag_category` is in `group_by[]`; null for usage that is not Claude Tag. New categories may be added over time. */
   claude_tag_category: BetaAnalyticsClaudeTagCategory | null;
   /** Slack user ID (for example `U0123ABCDEF`) of the member the Claude Tag (Claude in Slack) usage is attributed to, not a claude.ai user ID. Populated only when `claude_tag_user_id` is in `group_by[]`; null for usage that is not Claude Tag and for Claude Tag usage that is not attributed to a single user (for example `monitoring`, and `proactive` usage Claude initiated), so per-user rows can sum to less than the Claude Tag total. Cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. */
@@ -28756,6 +29076,8 @@ interface BetaAnalyticsCostGroup {
   slack_channel_id: string | null;
   /** Inference speed mode of the usage or cost: `fast` or `standard`. Null unless `speed` is in `group_by[]`. */
   speed: BetaAnalyticsSpeed | null;
+  /** The row's value for each tag in `group_by[]`, under its namespace, as in `{"claude_project": {"cost_code": "CC4410"}}`. A value is null for usage with no value for that key. Project tag keys match ignoring case, so a row's key can differ in case from the key you sent. Null unless a tag is in `group_by[]`. */
+  tags: Record<string, Record<string, string | null>> | null; // beta header: analytics-usage-cost-2026-08-24
   /** Token type when `cost_type` is `tokens`; null otherwise. */
   token_type: BetaAnalyticsTokenType | null;
   /** User profile the usage was attributed to, as a tagged `uprof_` ID. Populated only when `user_profile_id` is in `group_by[]`; null for usage that named no profile. */
@@ -28844,7 +29166,7 @@ for await (const betaAnalyticsUsageReportTimeBucket of client.beta.organization.
 
 ```ts
 interface UsageReportListParams {
-  /** Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z. */
+  /** Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day. */
   starting_at: string; // query parameter, format: date-time
   /** Time bucket granularity. */
   bucket_width?: "1d" | "1h" | "1m"; // query parameter
@@ -29010,7 +29332,7 @@ for await (const betaAnalyticsUsageUsersItem of client.beta.organization.analyti
 
 ```ts
 interface UserUsageReportListParams {
-  /** Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z. */
+  /** Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day. */
   starting_at: string; // query parameter, format: date-time
   /** Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the full `[starting_at, ending_at)` range. */
   bucket_width?: "1d" | "1h" | "1m" | null; // query parameter
@@ -29183,7 +29505,7 @@ for await (const betaAnalyticsCostReportTimeBucket of client.beta.organization.a
 
 ```ts
 interface CostReportListParams {
-  /** Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z. */
+  /** Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day. */
   starting_at: string; // query parameter, format: date-time
   /** Time bucket granularity. */
   bucket_width?: "1d" | "1h" | "1m"; // query parameter
@@ -29343,7 +29665,7 @@ for await (const betaAnalyticsCostUsersItem of client.beta.organization.analytic
 
 ```ts
 interface UserCostReportListParams {
-  /** Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z. */
+  /** Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day. */
   starting_at: string; // query parameter, format: date-time
   /** Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the full `[starting_at, ending_at)` range. */
   bucket_width?: "1d" | "1h" | "1m" | null; // query parameter
@@ -29467,6 +29789,14 @@ console.log(betaSpendLimit.id);
 {
   "id": "id",
   "amount": "50000",
+  "auto_raise": {
+    "expires_at": "2019-12-27T18:11:19.117Z",
+    "reverts_to": {
+      "amount": "50000",
+      "type": "amount"
+    },
+    "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+  },
   "created_at": "2019-12-27T18:11:19.117Z",
   "currency": "USD",
   "is_enabled": true,
@@ -29505,6 +29835,8 @@ interface BetaSpendLimit {
   id: string;
   /** Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit applies. */
   amount: string | null;
+  /** Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit. */
+  auto_raise: BetaSpendLimitAutoRaise | null;
   /** RFC 3339 datetime at which the spend limit was created. */
   created_at: string; // format: date-time
   /** ISO 4217 code of the organization's billing currency; the unit for `amount`. */
@@ -29557,6 +29889,15 @@ interface BetaSpendLimitWorkspaceScope {
 
 type BetaSpendLimitPeriod = "daily" | "monthly" | "weekly";
 
+interface BetaSpendLimitAutoRaise {
+  /** RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past. */
+  expires_at: string; // format: date-time
+  /** What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again. */
+  reverts_to: BetaSpendLimitAutoRaiseRevertsTo;
+  /** Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit. */
+  spend_limit_increase_request_id: string;
+}
+
 interface BetaSpendLimitSeatTierScope {
   type: "seat_tier";
   seat_tier: string;
@@ -29576,6 +29917,22 @@ interface BetaSpendLimitOrganizationServiceScope {
 interface BetaSpendLimitUsageTierScope {
   /** Scope type. Always `usage_tier` for this scope. */
   type: "usage_tier";
+}
+
+type BetaSpendLimitAutoRaiseRevertsTo = BetaSpendLimitAutoRaiseRevertsToAmount | BetaSpendLimitAutoRaiseRevertsToInherited;
+
+/** The member had a per-user limit before the raise. The revert restores this amount. */
+interface BetaSpendLimitAutoRaiseRevertsToAmount {
+  /** Always `amount` for this variant. */
+  type: "amount";
+  /** The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`. */
+  amount: string;
+}
+
+/** The member had no per-user limit for this period before the raise. The revert removes this limit, and any inherited limit applies again. */
+interface BetaSpendLimitAutoRaiseRevertsToInherited {
+  /** Always `inherited` for this variant. */
+  type: "inherited";
 }
 ```
 
@@ -29606,6 +29963,14 @@ console.log(betaSpendLimit.id);
 {
   "id": "id",
   "amount": "50000",
+  "auto_raise": {
+    "expires_at": "2019-12-27T18:11:19.117Z",
+    "reverts_to": {
+      "amount": "50000",
+      "type": "amount"
+    },
+    "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+  },
   "created_at": "2019-12-27T18:11:19.117Z",
   "currency": "USD",
   "is_enabled": true,
@@ -29737,6 +30102,14 @@ for await (const betaSpendLimit of client.beta.organization.spendLimits.list()) 
     {
       "id": "id",
       "amount": "50000",
+      "auto_raise": {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "reverts_to": {
+          "amount": "50000",
+          "type": "amount"
+        },
+        "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+      },
       "created_at": "2019-12-27T18:11:19.117Z",
       "currency": "USD",
       "is_enabled": true,
@@ -29822,6 +30195,14 @@ for await (const betaSpendSummary of client.beta.organization.spendLimits.effect
         "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
       },
       "amount": "50000",
+      "auto_raise": {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "reverts_to": {
+          "amount": "50000",
+          "type": "amount"
+        },
+        "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+      },
       "currency": "USD",
       "period": "daily",
       "period_to_date_spend": "12050.5",
@@ -29863,6 +30244,8 @@ interface BetaSpendSummary {
   actor: BetaSpendLimitUserActor | BetaSpendLimitScopedAPIKeyActor;
   /** Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member. */
   amount: string | null;
+  /** The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise. */
+  auto_raise: BetaSpendLimitAutoRaise | null;
   /** ISO 4217 code of the organization's billing currency; the unit for `amount` and `period_to_date_spend`. */
   currency: string;
   /** Period this row's effective limit and spend are reported for. */
@@ -29950,6 +30333,9 @@ for await (const betaSpendLimitIncreaseRequest of client.beta.organization.spend
       },
       "created_at": "2019-12-27T18:11:19.117Z",
       "period": "daily",
+      "resolution": {
+        "type": "decision"
+      },
       "resolved_at": "2019-12-27T18:11:19.117Z",
       "resolved_by": {
         "deleted": true,
@@ -29967,6 +30353,14 @@ for await (const betaSpendLimitIncreaseRequest of client.beta.organization.spend
           "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
         },
         "amount": "50000",
+        "auto_raise": {
+          "expires_at": "2019-12-27T18:11:19.117Z",
+          "reverts_to": {
+            "amount": "50000",
+            "type": "amount"
+          },
+          "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+        },
         "currency": "USD",
         "period": "daily",
         "period_to_date_spend": "12050.5",
@@ -30012,6 +30406,8 @@ interface BetaSpendLimitIncreaseRequest {
   actor: BetaSpendLimitIncreaseRequestActor;
   created_at: string; // format: date-time
   period: BetaSpendLimitPeriod;
+  /** How the request was resolved, or `null` while it is pending. */
+  resolution: BetaSpendLimitIncreaseRequestResolution | null;
   resolved_at: string | null; // format: date-time
   /** Who approved or denied the increase request. */
   resolved_by: BetaSpendLimitIncreaseRequestResolvedBy | null;
@@ -30028,7 +30424,27 @@ type BetaSpendLimitIncreaseRequestStatus = "approved" | "denied" | "pending";
 
 type BetaSpendLimitIncreaseRequestActor = BetaSpendLimitUserActor | BetaSpendLimitScopedAPIKeyActor;
 
+type BetaSpendLimitIncreaseRequestResolution = BetaSpendLimitIncreaseRequestDecisionResolution | BetaSpendLimitIncreaseRequestAutoApprovalResolution;
+
 type BetaSpendLimitIncreaseRequestResolvedBy = BetaSpendLimitUserActor | BetaSpendLimitScopedAPIKeyActor;
+
+/** The request was resolved in some way other than automatic approval: an approve or deny call to this API, an admin's action in claude.ai, or an action by Anthropic. */
+interface BetaSpendLimitIncreaseRequestDecisionResolution {
+  /** Always `decision` for this variant. */
+  type: "decision";
+}
+
+/** The request was approved automatically under the organization's auto-approval setting. The member's per-user limit for the request's `period` was raised by a fixed amount for the rest of that period. While the raise is in place, that limit's `auto_raise` field says when it expires. */
+interface BetaSpendLimitIncreaseRequestAutoApprovalResolution {
+  /** Always `auto_approval` for this variant. */
+  type: "auto_approval";
+  /** The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`. */
+  amount: string;
+  /** ISO 4217 code of the currency of `amount` and `increase_amount`. */
+  currency: string;
+  /** What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`. */
+  increase_amount: string;
+}
 ```
 
 ### Get Spend Limit Increase Request
@@ -30072,6 +30488,9 @@ console.log(betaSpendLimitIncreaseRequest.id);
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -30089,6 +30508,14 @@ console.log(betaSpendLimitIncreaseRequest.id);
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -30157,6 +30584,9 @@ console.log(response.id);
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -30168,6 +30598,14 @@ console.log(response.id);
   "spend_limit": {
     "id": "id",
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "created_at": "2019-12-27T18:11:19.117Z",
     "currency": "USD",
     "is_enabled": true,
@@ -30188,6 +30626,14 @@ console.log(response.id);
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -30230,6 +30676,8 @@ interface IncreaseRequestApproveResponse {
   actor: BetaSpendLimitIncreaseRequestActor;
   created_at: string; // format: date-time
   period: BetaSpendLimitPeriod;
+  /** How the request was resolved, or `null` while it is pending. */
+  resolution: BetaSpendLimitIncreaseRequestResolution | null;
   resolved_at: string | null; // format: date-time
   /** Who approved or denied the increase request. */
   resolved_by: BetaSpendLimitIncreaseRequestResolvedBy | null;
@@ -30291,6 +30739,9 @@ console.log(betaSpendLimitIncreaseRequest.id);
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -30308,6 +30759,14 @@ console.log(betaSpendLimitIncreaseRequest.id);
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -31318,7 +31777,7 @@ interface BetaPlugin {
   organization_installation_preference_inherited: boolean | null;
   /** Who owns the Plugin: the organization, or the member whose personal plugin marketplace it lives in. */
   owner: BetaPluginOwnerOrganization | BetaPluginOwnerUser;
-  /** How far the served version reaches, or `null` if it is not classified. `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is `contained`. If the frontmatter of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `remote`. */
+  /** How far the served version reaches, or `null` if it is not classified. `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). It is also `privileged` if it is not `remote` and the text of any of its skills or commands contains a shell command marked with `!`, because Claude Code can run such a command when it loads that text. The same is true of text that could become such a command when an argument or a plugin option is filled in. Text in other Markdown files can count too, for example in any file named `SKILL.md`, or in every Markdown file if the server cannot tell which ones Claude Code would load. Otherwise it is `contained`. If the frontmatter or text of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `contained` or `remote`. */
   reach: "contained" | "privileged" | "remote" | null;
   /** The version claude.ai serves to members. */
   served_version_id: string;
@@ -32863,8 +33322,8 @@ synchronize into claude.ai, without connecting or storing it.
 To check a `.zip` of the marketplace directory instead, use Validate Plugin Marketplace Archive.
 
 The report says whether `marketplace.json` is well-formed, which plugins a
-synchronization would skip and why, and which plugins would synchronize only in
-part, with some files left out. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace
+synchronization would skip and why, and which plugins have warnings. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`.
+Plugin sources outside the marketplace
 are fetched anonymously from GitHub, so a private one is reported as not found or as
 needing a GitHub sign-in; a source on any other host is not fetched here, and the
 report notes that it will be checked when the marketplace actually synchronizes.
@@ -32955,7 +33414,7 @@ interface BetaPluginMarketplaceValidationReport {
   manifest_error_code: string | null;
   /** One entry per plugin a synchronization would skip entirely, keyed by the plugin's name in marketplace.json. */
   plugin_errors: Array<BetaPluginMarketplaceValidationPluginErrorObject>;
-  /** One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json. */
+  /** One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json. */
   plugin_warnings: Array<BetaPluginMarketplaceValidationPluginWarnings>;
   /** For a repository, the branch that was read by name: the one requested, or else the branch a synchronization of this repository is set to read. Null when no branch is named or set and the repository's default branch was read, for a request by commit SHA, and for an uploaded archive. */
   ref: string | null;
@@ -32989,14 +33448,14 @@ interface BetaPluginMarketplaceValidationPluginErrorObject {
 interface BetaPluginMarketplaceValidationPluginWarnings {
   /** The plugin's name, as its entry in marketplace.json declares it. */
   name: string;
-  /** The parts of the plugin a synchronization would leave out. */
+  /** The plugin's warnings. */
   warnings: Array<BetaPluginMarketplaceValidationPluginWarning>;
 }
 
 interface BetaPluginMarketplaceValidationPluginWarning {
   /** A stable identifier for the kind of warning. */
   error_code: string;
-  /** What would be left out, and why. */
+  /** What the warning is about, such as what would be left out and why. */
   message: string;
 }
 ```
@@ -33013,8 +33472,8 @@ directory, would synchronize into claude.ai, without connecting or storing it.
 To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.
 
 The report says whether `marketplace.json` is well-formed, which plugins a
-synchronization would skip and why, and which plugins would synchronize only in
-part, with some files left out. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace
+synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.
+Plugin sources outside the marketplace
 are fetched anonymously from GitHub, so a private one is reported as not found or as
 needing a GitHub sign-in; a source on any other host is not fetched here, and the
 report notes that it will be checked when the marketplace actually synchronizes.
@@ -34435,7 +34894,12 @@ console.log(betaTelemetryDestination.id);
   "delivery_health": {
     "last_error": "last_error",
     "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "last_success_at": "2019-12-27T18:11:19.117Z",
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -34524,12 +34988,23 @@ interface BetaTelemetryDestinationTracesParams {
 }
 
 interface BetaTelemetryDestinationDeliveryHealth {
-  /** A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet. Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details. `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#delivery-errors) to learn the likely cause of each error. */
-  last_error: string | null;
-  /** Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails. */
-  last_error_at: string | null; // format: date-time
-  /** Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet. */
-  last_success_at: string | null; // format: date-time
+  /** The most recent results of the deliveries of spans to this destination. */
+  traces: BetaTelemetryDestinationSignalDeliveryHealth; // beta header: telemetry-destinations-2026-08-11
+  /**
+   * A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet. Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details. `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#delivery-errors) to learn the likely cause of each error.
+   * @deprecated Read `delivery_health.traces.last_error` instead.
+   */
+  last_error: string | null; // beta header: telemetry-destinations-2026-08-11
+  /**
+   * Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+   * @deprecated Read `delivery_health.traces.last_error_at` instead.
+   */
+  last_error_at: string | null; // format: date-time, beta header: telemetry-destinations-2026-08-11
+  /**
+   * Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+   * @deprecated Read `delivery_health.traces.last_success_at` instead.
+   */
+  last_success_at: string | null; // format: date-time, beta header: telemetry-destinations-2026-08-11
 }
 
 type BetaTelemetryDestinationState = BetaTelemetryDestinationStateEnabled | BetaTelemetryDestinationStateDisabled;
@@ -34571,6 +35046,15 @@ type BetaTelemetryDestinationContentMode =
   | "metadata_only"
   /** The spans contain the same metadata as `metadata_only`, plus message and tool content. An organization with a data-handling restriction, such as under HIPAA, can't choose this mode. The API exports only metadata for such an organization, even to a destination that already has `content`. */
   | "content";
+
+interface BetaTelemetryDestinationSignalDeliveryHealth {
+  /** A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet. Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details. `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure. See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=typescript#delivery-errors) to learn the likely cause of each error. */
+  last_error: string | null;
+  /** Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails. */
+  last_error_at: string | null; // format: date-time
+  /** Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet. */
+  last_success_at: string | null; // format: date-time
+}
 
 /** The destination covers every workspace of the organization, including the default workspace, archived workspaces, and workspaces created later. It doesn't have a list. */
 interface BetaTelemetryDestinationWorkspacesAll {
@@ -34658,7 +35142,12 @@ for await (const betaTelemetryDestination of client.beta.organization.telemetryD
       "delivery_health": {
         "last_error": "last_error",
         "last_error_at": "2019-12-27T18:11:19.117Z",
-        "last_success_at": "2019-12-27T18:11:19.117Z"
+        "last_success_at": "2019-12-27T18:11:19.117Z",
+        "traces": {
+          "last_error": "last_error",
+          "last_error_at": "2019-12-27T18:11:19.117Z",
+          "last_success_at": "2019-12-27T18:11:19.117Z"
+        }
       },
       "display_name": "display_name",
       "endpoint_url": "endpoint_url",
@@ -34735,7 +35224,12 @@ console.log(betaTelemetryDestination.id);
   "delivery_health": {
     "last_error": "last_error",
     "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "last_success_at": "2019-12-27T18:11:19.117Z",
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -34811,7 +35305,12 @@ console.log(betaTelemetryDestination.id);
   "delivery_health": {
     "last_error": "last_error",
     "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "last_success_at": "2019-12-27T18:11:19.117Z",
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -34907,6 +35406,7 @@ console.log(betaDeletedTelemetryDestination.id);
 ```json
 {
   "id": "id",
+  "telemetry_destination_id": "telemetry_destination_id",
   "type": "telemetry_destination_deleted"
 }
 ```
@@ -34930,7 +35430,12 @@ interface TelemetryDestinationDeleteParams {
 interface BetaDeletedTelemetryDestination {
   type: "telemetry_destination_deleted";
   /** ID of the deleted destination (`tdst_...`). */
-  id: string;
+  telemetry_destination_id: string;
+  /**
+   * ID of the deleted destination (`tdst_...`).
+   * @deprecated Use `telemetry_destination_id` instead; `id` always has the same value.
+   */
+  id: string; // beta header: telemetry-destinations-2026-08-11
 }
 ```
 
@@ -42942,6 +43447,11 @@ interface BetaGCPProjectNotVerifiedErrorDetails {
 /** The organization's IP allowlist is enforced, and the request came from an address outside it or from an unknown address. */
 interface BetaIPNotInAllowedRangeErrorDetails {
   error_code: "ip_not_in_allowed_range";
+}
+
+/** The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry. */
+interface BetaMCPServerNameInvalidErrorDetails {
+  error_code: "mcp_server_name_invalid";
 }
 
 /** The beta that the endpoint requires is not enabled for the organization. The message names the beta value. */

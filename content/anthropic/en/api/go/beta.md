@@ -563,6 +563,12 @@ url: https://platform.claude.com/docs/en/api/go/beta
 
   - `ErrorCode BetaIPNotInAllowedRangeErrorCode`
 
+### Beta MCP Server Name Invalid Error Details
+
+- `type BetaMCPServerNameInvalidErrorDetails`
+
+  - `ErrorCode BetaMCPServerNameInvalidErrorCode`
+
 ### Beta Monetary Amount
 
 - `type BetaMonetaryAmount`
@@ -734,6 +740,14 @@ HTTP status 400, error code `gcp_project_not_verified`
 - `const ErrorCodeBetaGCPProjectNotVerified ErrorCode = "gcp_project_not_verified"`
 
   The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field.
+
+### ErrorCodeBetaMCPServerNameInvalid
+
+HTTP status 400, error code `mcp_server_name_invalid`
+
+- `const ErrorCodeBetaMCPServerNameInvalid ErrorCode = "mcp_server_name_invalid"`
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
 
 ### ErrorCodeBetaOrganizationNotEnrolledInBeta
 
@@ -10214,6 +10228,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
 
+- `ErrorCodeBetaMCPServerNameInvalid` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
 - `ErrorCodeMediaDownloadFailed` (HTTP status 400, error code `media_download_failed`)
 
   One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
@@ -14431,6 +14449,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `ErrorCodeDocumentTextLimitExceeded` (HTTP status 400, error code `document_text_limit_exceeded`)
 
   The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+- `ErrorCodeBetaMCPServerNameInvalid` (HTTP status 400, error code `mcp_server_name_invalid`)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
 
 - `ErrorCodeMediaProcessingFailed` (HTTP status 400, error code `media_processing_failed`)
 
@@ -84677,6 +84699,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `ErrorCodeStorageQuotaExceeded` (HTTP status 400, error code `storage_quota_exceeded`)
+
+  The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
+
 - `ErrorCodeCMEKContextUnavailable` (HTTP status 503, error code `cmek_context_unavailable`)
 
   The workspace's encryption settings could not be read, so the request was refused. Retry in a few minutes.
@@ -85840,6 +85866,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
+- `ErrorCodeStorageQuotaExceeded` (HTTP status 400, error code `storage_quota_exceeded`)
+
+  The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
+
 - `ErrorCodeCMEKContextUnavailable` (HTTP status 503, error code `cmek_context_unavailable`)
 
   The workspace's encryption settings could not be read, so the request was refused. Retry in a few minutes.
@@ -86971,175 +87001,253 @@ signature is missing or invalid.
 
       - `Type SessionCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionPendingEventData`
 
       - `Type SessionPending`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionRunningEventData`
 
       - `Type SessionRunning`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionIdledEventData`
 
       - `Type SessionIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionRequiresActionEventData`
 
       - `Type SessionRequiresAction`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionArchivedEventData`
 
       - `Type SessionArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionDeletedEventData`
 
       - `Type SessionDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusRescheduledEventData`
 
       - `Type SessionStatusRescheduled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusRunStartedEventData`
 
       - `Type SessionStatusRunStarted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusIdledEventData`
 
       - `Type SessionStatusIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusTerminatedEventData`
 
       - `Type SessionStatusTerminated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadCreatedEventData`
 
       - `Type SessionThreadCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
         ID of the session thread this event refers to.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadIdledEventData`
 
       - `Type SessionThreadIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
         ID of the session thread this event refers to.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadTerminatedEventData`
 
       - `Type SessionThreadTerminated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
@@ -87147,111 +87255,159 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionOutcomeEvaluationEndedEventData`
 
       - `Type SessionOutcomeEvaluationEnded`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCreatedEventData`
 
       - `Type VaultCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultArchivedEventData`
 
       - `Type VaultArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultDeletedEventData`
 
       - `Type VaultDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialCreatedEventData`
 
       - `Type VaultCredentialCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialArchivedEventData`
 
       - `Type VaultCredentialArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialDeletedEventData`
 
       - `Type VaultCredentialDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialRefreshFailedEventData`
 
       - `Type VaultCredentialRefreshFailed`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
@@ -87259,59 +87415,89 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionUpdatedEventData`
 
       - `Type SessionUpdated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentCreatedEventData`
 
       - `Type AgentCreated`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentArchivedEventData`
 
       - `Type AgentArchived`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentDeletedEventData`
 
       - `Type AgentDeleted`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentPausedEventData`
 
       - `Type DeploymentPaused`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -87319,11 +87505,17 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentRunFailedEventData`
 
       - `Type DeploymentRunFailed`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -87331,35 +87523,53 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentCreatedEventData`
 
       - `Type DeploymentCreated`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentUpdatedEventData`
 
       - `Type DeploymentUpdated`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentUnpausedEventData`
 
       - `Type DeploymentUnpaused`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -87367,11 +87577,17 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookAgentUpdatedEventData`
 
       - `Type AgentUpdated`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
@@ -87379,23 +87595,35 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentArchivedEventData`
 
       - `Type DeploymentArchived`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentRunStartedEventData`
 
       - `Type DeploymentRunStarted`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -87403,11 +87631,17 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentDeletedEventData`
 
       - `Type DeploymentDeleted`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -87415,11 +87649,17 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentRunSucceededEventData`
 
       - `Type DeploymentRunSucceeded`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -87427,47 +87667,71 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookEnvironmentCreatedEventData`
 
       - `Type EnvironmentCreated`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentUpdatedEventData`
 
       - `Type EnvironmentUpdated`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentArchivedEventData`
 
       - `Type EnvironmentArchived`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentDeletedEventData`
 
       - `Type EnvironmentDeleted`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
@@ -87475,35 +87739,53 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookMemoryStoreCreatedEventData`
 
       - `Type MemoryStoreCreated`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookMemoryStoreArchivedEventData`
 
       - `Type MemoryStoreArchived`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookMemoryStoreDeletedEventData`
 
       - `Type MemoryStoreDeleted`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
@@ -87511,95 +87793,149 @@ signature is missing or invalid.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionBudgetReachedEventData`
 
       - `Type SessionBudgetReached`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookUserProfileEnforcementActionOpenedEventData`
 
       - `Type UserProfileEnforcementActionOpened`
 
-      - `ID string`
-
-        ID of the user profile the enforcement action is on.
-
       - `EnforcementActionID string`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `OrganizationID string`
+
+      - `UserProfileID string`
+
+        ID of the user profile the enforcement action is on.
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookUserProfileEnforcementActionResolvedEventData`
 
       - `Type UserProfileEnforcementActionResolved`
 
-      - `ID string`
-
-        ID of the user profile the enforcement action is on.
-
       - `EnforcementActionID string`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `OrganizationID string`
 
+      - `UserProfileID string`
+
+        ID of the user profile the enforcement action is on.
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookUserProfileProgramStatusUpdatedEventData`
 
       - `Type UserProfileProgramStatusUpdated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `UserProfileID string`
 
         ID of the user profile that triggered the event.
 
-      - `OrganizationID string`
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalKeyFailedEventData`
 
       - `Type ExternalKeyFailed`
 
-      - `ID string`
+      - `ExternalKeyID string`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalKeyRecoveredEventData`
 
       - `Type ExternalKeyRecovered`
 
-      - `ID string`
+      - `ExternalKeyID string`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `OrganizationID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookExternalStorageFailedEventData`
 
       - `Type ExternalStorageFailed`
 
-      - `ID string`
+      - `ExternalStorageID string`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalStorageRecoveredEventData`
 
       - `Type ExternalStorageRecovered`
 
-      - `ID string`
+      - `ExternalStorageID string`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
 #### Example
 
@@ -87669,175 +88005,253 @@ you have already verified the signature yourself.
 
       - `Type SessionCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionPendingEventData`
 
       - `Type SessionPending`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionRunningEventData`
 
       - `Type SessionRunning`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionIdledEventData`
 
       - `Type SessionIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionRequiresActionEventData`
 
       - `Type SessionRequiresAction`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionArchivedEventData`
 
       - `Type SessionArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionDeletedEventData`
 
       - `Type SessionDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusRescheduledEventData`
 
       - `Type SessionStatusRescheduled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusRunStartedEventData`
 
       - `Type SessionStatusRunStarted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusIdledEventData`
 
       - `Type SessionStatusIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionStatusTerminatedEventData`
 
       - `Type SessionStatusTerminated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadCreatedEventData`
 
       - `Type SessionThreadCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
         ID of the session thread this event refers to.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadIdledEventData`
 
       - `Type SessionThreadIdled`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
         ID of the session thread this event refers to.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookSessionThreadTerminatedEventData`
 
       - `Type SessionThreadTerminated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
-
-      - `OrganizationID string`
 
       - `SessionThreadID string`
 
@@ -87845,111 +88259,159 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionOutcomeEvaluationEndedEventData`
 
       - `Type SessionOutcomeEvaluationEnded`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCreatedEventData`
 
       - `Type VaultCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultArchivedEventData`
 
       - `Type VaultArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultDeletedEventData`
 
       - `Type VaultDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultID string`
 
         ID of the vault that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialCreatedEventData`
 
       - `Type VaultCredentialCreated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialArchivedEventData`
 
       - `Type VaultCredentialArchived`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialDeletedEventData`
 
       - `Type VaultCredentialDeleted`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
         ID of the vault that owns this credential.
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookVaultCredentialRefreshFailedEventData`
 
       - `Type VaultCredentialRefreshFailed`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `VaultCredentialID string`
 
         ID of the vault credential that triggered the event.
-
-      - `OrganizationID string`
 
       - `VaultID string`
 
@@ -87957,59 +88419,89 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionUpdatedEventData`
 
       - `Type SessionUpdated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentCreatedEventData`
 
       - `Type AgentCreated`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentArchivedEventData`
 
       - `Type AgentArchived`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookAgentDeletedEventData`
 
       - `Type AgentDeleted`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentPausedEventData`
 
       - `Type DeploymentPaused`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -88017,11 +88509,17 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentRunFailedEventData`
 
       - `Type DeploymentRunFailed`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -88029,35 +88527,53 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentCreatedEventData`
 
       - `Type DeploymentCreated`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentUpdatedEventData`
 
       - `Type DeploymentUpdated`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentUnpausedEventData`
 
       - `Type DeploymentUnpaused`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -88065,11 +88581,17 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookAgentUpdatedEventData`
 
       - `Type AgentUpdated`
 
-      - `ID string`
+      - `AgentID string`
 
         ID of the agent that triggered the event.
 
@@ -88077,23 +88599,35 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentArchivedEventData`
 
       - `Type DeploymentArchived`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookDeploymentRunStartedEventData`
 
       - `Type DeploymentRunStarted`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -88101,11 +88635,17 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentDeletedEventData`
 
       - `Type DeploymentDeleted`
 
-      - `ID string`
+      - `DeploymentID string`
 
         ID of the deployment that triggered the event.
 
@@ -88113,11 +88653,17 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookDeploymentRunSucceededEventData`
 
       - `Type DeploymentRunSucceeded`
 
-      - `ID string`
+      - `DeploymentRunID string`
 
         ID of the deployment run that triggered the event.
 
@@ -88125,47 +88671,71 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookEnvironmentCreatedEventData`
 
       - `Type EnvironmentCreated`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentUpdatedEventData`
 
       - `Type EnvironmentUpdated`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentArchivedEventData`
 
       - `Type EnvironmentArchived`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookEnvironmentDeletedEventData`
 
       - `Type EnvironmentDeleted`
 
-      - `ID string`
+      - `EnvironmentID string`
 
         ID of the environment that triggered the event.
 
@@ -88173,35 +88743,53 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookMemoryStoreCreatedEventData`
 
       - `Type MemoryStoreCreated`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookMemoryStoreArchivedEventData`
 
       - `Type MemoryStoreArchived`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
       - `OrganizationID string`
 
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookMemoryStoreDeletedEventData`
 
       - `Type MemoryStoreDeleted`
 
-      - `ID string`
+      - `MemoryStoreID string`
 
         ID of the memory store that triggered the event.
 
@@ -88209,95 +88797,149 @@ you have already verified the signature yourself.
 
       - `WorkspaceID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookSessionBudgetReachedEventData`
 
       - `Type SessionBudgetReached`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `SessionID string`
 
         ID of the session that triggered the event.
 
-      - `OrganizationID string`
-
       - `WorkspaceID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookUserProfileEnforcementActionOpenedEventData`
 
       - `Type UserProfileEnforcementActionOpened`
 
-      - `ID string`
-
-        ID of the user profile the enforcement action is on.
-
       - `EnforcementActionID string`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `OrganizationID string`
+
+      - `UserProfileID string`
+
+        ID of the user profile the enforcement action is on.
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookUserProfileEnforcementActionResolvedEventData`
 
       - `Type UserProfileEnforcementActionResolved`
 
-      - `ID string`
-
-        ID of the user profile the enforcement action is on.
-
       - `EnforcementActionID string`
 
         ID (`enac_...`) of the enforcement action that was opened or resolved.
 
       - `OrganizationID string`
 
+      - `UserProfileID string`
+
+        ID of the user profile the enforcement action is on.
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookUserProfileProgramStatusUpdatedEventData`
 
       - `Type UserProfileProgramStatusUpdated`
 
-      - `ID string`
+      - `OrganizationID string`
+
+      - `UserProfileID string`
 
         ID of the user profile that triggered the event.
 
-      - `OrganizationID string`
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalKeyFailedEventData`
 
       - `Type ExternalKeyFailed`
 
-      - `ID string`
+      - `ExternalKeyID string`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalKeyRecoveredEventData`
 
       - `Type ExternalKeyRecovered`
 
-      - `ID string`
+      - `ExternalKeyID string`
 
         ID (`ekey_...`) of the external key that stopped working or works again.
 
       - `OrganizationID string`
 
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
+
     - `type BetaWebhookExternalStorageFailedEventData`
 
       - `Type ExternalStorageFailed`
 
-      - `ID string`
+      - `ExternalStorageID string`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
     - `type BetaWebhookExternalStorageRecoveredEventData`
 
       - `Type ExternalStorageRecovered`
 
-      - `ID string`
+      - `ExternalStorageID string`
 
         ID (`estrg_...`) of the External Storage whose bucket failed Anthropic's check or passes it again.
 
       - `OrganizationID string`
+
+      - `ID string`
+
+        **Deprecated**: Use the field named for the event's resource instead, such as `session_id` on a session event.
+
+        ID of the resource named by the prefix of `type`.
 
 #### Example
 
@@ -124433,7 +125075,7 @@ the `read:analytics` scope.
 
   - `StartingDate param.Opt[Time] Optional` (query parameter)
 
-    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
     format: date
 
@@ -124457,15 +125099,15 @@ the `read:analytics` scope.
 
     - `DistinctConnectorsUsedCount int64`
 
-      Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Distinct claude.ai connectors this user used. Excludes calls whose connector could not be identified and all calls from organizations with zero data retention. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `DistinctConversationCount int64`
 
-      Number of distinct conversations the user participated in. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct conversations the user participated in. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `DistinctFilesUploadedCount int64`
 
-      Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct files linked to the user. This includes files they upload and images Claude's tools return while it works, but usually not files Claude delivers to them in Chat. An image or PDF uploaded to a chat while code execution and file creation is on often counts as two files. Long text pasted into Chat usually counts as one file. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `DistinctProjectsCreatedCount int64`
 
@@ -124473,15 +125115,15 @@ the `read:analytics` scope.
 
     - `DistinctProjectsUsedCount int64`
 
-      Number of distinct projects used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct projects used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `DistinctSharedArtifactsViewedCount int64`
 
-      Number of distinct shared artifacts the user viewed. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct shared artifacts the user viewed. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `DistinctSkillsUsedCount int64`
 
-      Number of distinct skills used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct skills used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `MessageCount int64`
 
@@ -124581,19 +125223,19 @@ the `read:analytics` scope.
 
     - `DistinctConnectorsUsedCount int64`
 
-      Number of distinct connectors used in Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct connectors used in Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `DistinctPluginsUsedCount int64`
 
-      Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct plugins used in Cowork sessions. Null while Cowork plugin-use metrics are not enabled for this organization. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `DistinctSessionCount int64`
 
-      Number of distinct Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `DistinctSkillsUsedCount int64`
 
-      Number of distinct skills used in Cowork sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct skills used in Cowork sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `EditToolCount int64`
 
@@ -124621,7 +125263,7 @@ the `read:analytics` scope.
 
     - `SessionsWithFileEditsCount int64`
 
-      Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Cowork sessions with at least one successful file-edit tool call. Null while the file-edit metrics are not enabled for this organization. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `SkillsUsedCount int64`
 
@@ -124641,11 +125283,11 @@ the `read:analytics` scope.
 
     - `DistinctProjectsUsedCount int64`
 
-      Number of distinct Claude Design projects the user worked in. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Claude Design projects the user worked in. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `DistinctSessionCount int64`
 
-      Number of distinct Claude Design sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Claude Design sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `MessageCount int64`
 
@@ -124669,15 +125311,15 @@ the `read:analytics` scope.
 
       - `DistinctConnectorsUsedCount int64`
 
-        Number of distinct MCP connectors used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct MCP connectors used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `DistinctSessionCount int64`
 
-        Number of distinct Office Agent sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct Office Agent sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `DistinctSkillsUsedCount int64`
 
-        Number of distinct skills used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct skills used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `MessageCount int64`
 
@@ -124709,7 +125351,7 @@ the `read:analytics` scope.
 
     - `DistinctSessionCount int64`
 
-      Number of distinct Claude Science sessions. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Claude Science sessions. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `MessageCount int64`
 
@@ -124764,15 +125406,15 @@ the `read:analytics` scope.
 
       - `DistinctConnectorsUsedCount int64`
 
-        Same measure as `chat_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `chat_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `DistinctConversationCount int64`
 
-        Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `DistinctFilesUploadedCount int64`
 
-        Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct files linked to the user while they had Chat and Cowork unified turned on, such as files they upload and images Claude's tools return while it works. Unlike `chat_metrics.distinct_files_uploaded_count`, it often includes files Claude delivers to them in Chat. Long text pasted into Chat usually counts as one file. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `DistinctProjectsCreatedCount int64`
 
@@ -124780,7 +125422,7 @@ the `read:analytics` scope.
 
       - `DistinctProjectsUsedCount int64`
 
-        Same measure as `chat_metrics.distinct_projects_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `chat_metrics.distinct_projects_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `DistinctSharedArtifactsViewedCount int64`
 
@@ -124788,7 +125430,7 @@ the `read:analytics` scope.
 
       - `DistinctSkillsUsedCount int64`
 
-        Same measure as `chat_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `chat_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `MessageCount int64`
 
@@ -124831,19 +125473,19 @@ the `read:analytics` scope.
 
       - `DistinctConnectorsUsedCount int64`
 
-        Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `cowork_metrics.distinct_connectors_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `DistinctPluginsUsedCount int64`
 
-        Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `cowork_metrics.distinct_plugins_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `DistinctSessionCount int64`
 
-        Same measure as `cowork_metrics.distinct_session_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `cowork_metrics.distinct_session_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `DistinctSkillsUsedCount int64`
 
-        Same measure as `cowork_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `cowork_metrics.distinct_skills_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `EditToolCount int64`
 
@@ -124871,7 +125513,7 @@ the `read:analytics` scope.
 
       - `SessionsWithFileEditsCount int64`
 
-        Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `cowork_metrics.sessions_with_file_edits_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `SkillsUsedCount int64`
 
@@ -125171,7 +125813,7 @@ plan. Requires an API key with the `read:analytics` scope.
 
   - `StartingDate param.Opt[Time] Optional` (query parameter)
 
-    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
     format: date
 
@@ -125211,7 +125853,7 @@ plan. Requires an API key with the `read:analytics` scope.
 
   - `DistinctUserCount int64`
 
-    Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+    Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
 
   - `MessageCount int64`
 
@@ -125358,7 +126000,7 @@ scope.
 
   - `StartingDate param.Opt[Time] Optional` (query parameter)
 
-    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
     format: date
 
@@ -125407,7 +126049,7 @@ scope.
 
   - `DistinctUserCount int64`
 
-    Number of distinct users with activity in the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A user has activity if they sent a message, or if a session or routine they started made a request to Claude. A failed or cancelled request counts only if its list price is above zero.
+    Number of distinct users with activity in the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. A user has activity if they sent a message, or if a session or routine they started made a request to Claude. A failed or cancelled request counts only if its list price is above zero.
 
   - `EstimatedOverageSpend string`
 
@@ -125578,7 +126220,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
   - `StartingDate param.Opt[Time] Optional` (query parameter)
 
-    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
     format: date
 
@@ -125594,7 +126236,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
     - `DistinctConversationConnectorUsedCount int64`
 
-      Number of distinct conversations in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct conversations in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `ClaudeCodeMetrics BetaAnalyticsConnectorClaudeCodeMetrics`
 
@@ -125602,7 +126244,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
     - `DistinctSessionConnectorUsedCount int64`
 
-      Number of distinct Claude Code sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Claude Code sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `ConnectorDisplayName string`
 
@@ -125618,11 +126260,11 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
     - `DistinctSessionConnectorUsedCount int64`
 
-      Number of distinct Cowork sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Cowork sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `DistinctUserCount int64`
 
-    Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+    Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
 
   - `IndividualAuthDistinctUserCount int64`
 
@@ -125642,7 +126284,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
       - `DistinctSessionConnectorUsedCount int64`
 
-        Number of distinct Office Agent sessions in which the connector was used. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct Office Agent sessions in which the connector was used. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `Outlook BetaAnalyticsConnectorOfficeProductMetrics`
 
@@ -125679,7 +126321,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
       - `DistinctConversationConnectorUsedCount int64`
 
-        Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `Sessions BetaAnalyticsConnectorChatCoworkUnifiedSessionsMetrics`
 
@@ -125688,7 +126330,7 @@ organizations on a Claude Enterprise plan. Requires an API key with the
 
       - `DistinctSessionConnectorUsedCount int64`
 
-        Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `Product string Optional`
 
@@ -125877,7 +126519,7 @@ range-rollup mode like `/skills`.
 
   - `StartingDate param.Opt[Time] Optional` (query parameter)
 
-    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
     format: date
 
@@ -125911,11 +126553,11 @@ range-rollup mode like `/skills`.
 
   - `DistinctUserCount int64`
 
-    Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+    Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
 
   - `InstallCount int64`
 
-    Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+    Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
 
   - `InvocationCount int64`
 
@@ -126079,7 +126721,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
   - `StartingDate param.Opt[Time] Optional` (query parameter)
 
-    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+    UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
     format: date
 
@@ -126099,7 +126741,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
     - `DistinctConversationSkillUsedCount int64`
 
-      Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `ClaudeCodeMetrics BetaAnalyticsSkillClaudeCodeMetrics`
 
@@ -126107,7 +126749,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
     - `DistinctSessionSkillUsedCount int64`
 
-      Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `CoworkMetrics BetaAnalyticsSkillCoworkMetrics`
 
@@ -126115,7 +126757,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
     - `DistinctSessionSkillUsedCount int64`
 
-      Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `Currency string`
 
@@ -126123,7 +126765,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
   - `DistinctUserCount int64`
 
-    Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted.
+    Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted.
 
   - `EnableCount int64`
 
@@ -126147,7 +126789,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
       - `DistinctSessionSkillUsedCount int64`
 
-        Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `Outlook BetaAnalyticsSkillOfficeProductMetrics`
 
@@ -126194,7 +126836,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
       - `DistinctConversationSkillUsedCount int64`
 
-        Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `Sessions BetaAnalyticsSkillChatCoworkUnifiedSessionsMetrics`
 
@@ -126203,7 +126845,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
       - `DistinctSessionSkillUsedCount int64`
 
-        Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `Product string Optional`
 
@@ -126487,7 +127129,7 @@ returns a 400 error.
 
   - `StartingAt Time` (query parameter)
 
-    Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+    Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
     format: date-time
 
@@ -126520,6 +127162,12 @@ returns a 400 error.
   - `APIKeyIDs []string Optional` (query parameter)
 
     Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`.
+
+    maxItems: 100
+
+  - `ClaudeProjectIDs []string Optional` (query parameter)
+
+    Filter to usage in specific claude.ai Projects, by Project ID (for example `claude_proj_...` or `chan_...`), matched exactly. Usage outside a Project never matches. Use `group_by[]=claude_project_id` to break out per-Project values.
 
     maxItems: 100
 
@@ -126563,7 +127211,7 @@ returns a 400 error.
 
   - `EndingAt param.Opt[Time] Optional` (query parameter)
 
-    End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+    End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a Project tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field.
 
     format: date-time
 
@@ -126579,49 +127227,55 @@ returns a 400 error.
 
   - `GroupBy []BetaAnalyticsUsageGroupBy Optional` (query parameter)
 
-    Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range.
+    Dimensions to break usage out by (at most 5): one row per combination of their values with usage in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. When omitted, a single row aggregates the whole range. Also takes up to 5 claude.ai Project tags, as `tags.claude_project[<key>]`, such as `tags.claude_project[cost_code]`; these don't count toward the 5 dimensions. With `time_bucket_width` "1h" or "1m" it takes only 1 tag. Grouping by a tag has the date-range limits given on the `claude_project_id` row field, and cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. For a parent organization's API key, or where the organization can't use Project tags, a request that groups by one gets a 400.
 
     maxItems: 100
 
-    - `const BetaAnalyticsUsageGroupByActor BetaAnalyticsUsageGroupBy = "actor"`
+    - `type BetaAnalyticsUsageGroupBy string`
 
-    - `const BetaAnalyticsUsageGroupByActorType BetaAnalyticsUsageGroupBy = "actor_type"`
+      - `const BetaAnalyticsUsageGroupByActor BetaAnalyticsUsageGroupBy = "actor"`
 
-    - `const BetaAnalyticsUsageGroupByAgentID BetaAnalyticsUsageGroupBy = "agent_id"`
+      - `const BetaAnalyticsUsageGroupByActorType BetaAnalyticsUsageGroupBy = "actor_type"`
 
-    - `const BetaAnalyticsUsageGroupByAPIKeyID BetaAnalyticsUsageGroupBy = "api_key_id"`
+      - `const BetaAnalyticsUsageGroupByAgentID BetaAnalyticsUsageGroupBy = "agent_id"`
 
-    - `const BetaAnalyticsUsageGroupByClaudeTagCategory BetaAnalyticsUsageGroupBy = "claude_tag_category"`
+      - `const BetaAnalyticsUsageGroupByAPIKeyID BetaAnalyticsUsageGroupBy = "api_key_id"`
 
-    - `const BetaAnalyticsUsageGroupByClaudeTagUserID BetaAnalyticsUsageGroupBy = "claude_tag_user_id"`
+      - `const BetaAnalyticsUsageGroupByClaudeProjectID BetaAnalyticsUsageGroupBy = "claude_project_id"`
 
-    - `const BetaAnalyticsUsageGroupByContextWindow BetaAnalyticsUsageGroupBy = "context_window"`
+      - `const BetaAnalyticsUsageGroupByClaudeTagCategory BetaAnalyticsUsageGroupBy = "claude_tag_category"`
 
-    - `const BetaAnalyticsUsageGroupByDeploymentID BetaAnalyticsUsageGroupBy = "deployment_id"`
+      - `const BetaAnalyticsUsageGroupByClaudeTagUserID BetaAnalyticsUsageGroupBy = "claude_tag_user_id"`
 
-    - `const BetaAnalyticsUsageGroupByEnvironmentID BetaAnalyticsUsageGroupBy = "environment_id"`
+      - `const BetaAnalyticsUsageGroupByContextWindow BetaAnalyticsUsageGroupBy = "context_window"`
 
-    - `const BetaAnalyticsUsageGroupByInferenceGeo BetaAnalyticsUsageGroupBy = "inference_geo"`
+      - `const BetaAnalyticsUsageGroupByDeploymentID BetaAnalyticsUsageGroupBy = "deployment_id"`
 
-    - `const BetaAnalyticsUsageGroupByModel BetaAnalyticsUsageGroupBy = "model"`
+      - `const BetaAnalyticsUsageGroupByEnvironmentID BetaAnalyticsUsageGroupBy = "environment_id"`
 
-    - `const BetaAnalyticsUsageGroupByOrganizationID BetaAnalyticsUsageGroupBy = "organization_id"`
+      - `const BetaAnalyticsUsageGroupByInferenceGeo BetaAnalyticsUsageGroupBy = "inference_geo"`
 
-    - `const BetaAnalyticsUsageGroupByProduct BetaAnalyticsUsageGroupBy = "product"`
+      - `const BetaAnalyticsUsageGroupByModel BetaAnalyticsUsageGroupBy = "model"`
 
-    - `const BetaAnalyticsUsageGroupByRBACGroupID BetaAnalyticsUsageGroupBy = "rbac_group_id"`
+      - `const BetaAnalyticsUsageGroupByOrganizationID BetaAnalyticsUsageGroupBy = "organization_id"`
 
-    - `const BetaAnalyticsUsageGroupByServiceTier BetaAnalyticsUsageGroupBy = "service_tier"`
+      - `const BetaAnalyticsUsageGroupByProduct BetaAnalyticsUsageGroupBy = "product"`
 
-    - `const BetaAnalyticsUsageGroupBySessionID BetaAnalyticsUsageGroupBy = "session_id"`
+      - `const BetaAnalyticsUsageGroupByRBACGroupID BetaAnalyticsUsageGroupBy = "rbac_group_id"`
 
-    - `const BetaAnalyticsUsageGroupBySlackChannelID BetaAnalyticsUsageGroupBy = "slack_channel_id"`
+      - `const BetaAnalyticsUsageGroupByServiceTier BetaAnalyticsUsageGroupBy = "service_tier"`
 
-    - `const BetaAnalyticsUsageGroupBySpeed BetaAnalyticsUsageGroupBy = "speed"`
+      - `const BetaAnalyticsUsageGroupBySessionID BetaAnalyticsUsageGroupBy = "session_id"`
 
-    - `const BetaAnalyticsUsageGroupByUserProfileID BetaAnalyticsUsageGroupBy = "user_profile_id"`
+      - `const BetaAnalyticsUsageGroupBySlackChannelID BetaAnalyticsUsageGroupBy = "slack_channel_id"`
 
-    - `const BetaAnalyticsUsageGroupByWorkspaceID BetaAnalyticsUsageGroupBy = "workspace_id"`
+      - `const BetaAnalyticsUsageGroupBySpeed BetaAnalyticsUsageGroupBy = "speed"`
+
+      - `const BetaAnalyticsUsageGroupByUserProfileID BetaAnalyticsUsageGroupBy = "user_profile_id"`
+
+      - `const BetaAnalyticsUsageGroupByWorkspaceID BetaAnalyticsUsageGroupBy = "workspace_id"`
+
+    - `string`
 
   - `InferenceGeos []BetaAnalyticsInferenceGeoFilter Optional` (query parameter)
 
@@ -126741,9 +127395,15 @@ returns a 400 error.
 
     - `const BetaAnalyticsSpeedStandard BetaAnalyticsSpeed = "standard"`
 
+  - `Tags BetaOrganizationAnalyticsUsageListParamsTags Optional` (query parameter)
+
+    Filters by the tags of the claude.ai Project the usage ran in, such as `tags[claude_project][cost_code][]=CC4410`. Values for one key combine with OR, and different keys combine with AND. An empty value matches usage with no value for that key. A request may hold at most 20 values across all keys. A filter's keys and values are part of the URL, so they can appear in request logs. For a parent organization's API key, or where the organization can't use Project tags, a request with this filter gets a 400.
+
+    - `ClaudeProject map[string][]string Optional`
+
   - `TimeBucketWidth BetaAnalyticsTimeBucketWidth Optional` (query parameter)
 
-    Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
+    Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours, or 6 hours when `group_by[]` has `claude_project_id` or a Project tag. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
   - `UserProfileIDs []string Optional` (query parameter)
 
@@ -127033,6 +127693,10 @@ returns a 400 error.
 
       API key that authenticated the requests, as a tagged API key ID, whichever identity `actor` resolves to. Populated only when `api_key_id` is in `group_by[]`; null for usage not authenticated by an API key.
 
+    - `ClaudeProjectID string`
+
+      claude.ai Project the usage ran in, as its Project ID (for example `claude_proj_...` or `chan_...`), never the Project name. Claude Enterprise organizations only: where the organization can't use this dimension, a request that groups or filters by it gets a 400. Null unless `claude_project_id` is in `group_by[]`; also null for usage outside a Project, for products that do not record a Project, for most usage from before Project IDs were captured, and for some usage that had no Project assigned when it ran. Grouping by it cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. Grouped only by it, by Project tags, or by both (on `/cost`, `cost_type` and `token_type` don't count as other dimensions), the date range may span at most 3 days with `time_bucket_width` "1h" and at most 6 hours with "1m"; a parent organization's API key can group by it only with daily buckets or none, and can't group by a Project tag. Grouping by it or a Project tag with any other dimension needs daily buckets or none, an `ending_at`, and a date range of at most 3 days; a parent organization's API key can't group that way.
+
     - `ClaudeTagCategory BetaAnalyticsClaudeTagCategory`
 
       Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed Claude in a channel or thread), `proactive` (Claude responded without being addressed), `scheduled` (a scheduled routine ran), `monitoring` (Claude watching a channel it was asked to monitor), or `dm` (direct messages with Claude). Populated only when `claude_tag_category` is in `group_by[]`; null for usage that is not Claude Tag. New categories may be added over time.
@@ -127122,6 +127786,10 @@ returns a 400 error.
       - `const BetaAnalyticsSpeedFast BetaAnalyticsSpeed = "fast"`
 
       - `const BetaAnalyticsSpeedStandard BetaAnalyticsSpeed = "standard"`
+
+    - `Tags map[string]map[string]string`
+
+      The row's value for each tag in `group_by[]`, under its namespace, as in `{"claude_project": {"cost_code": "CC4410"}}`. A value is null for usage with no value for that key. Project tag keys match ignoring case, so a row's key can differ in case from the key you sent. Null unless a tag is in `group_by[]`.
 
     - `UserProfileID string`
 
@@ -127231,6 +127899,7 @@ func main() {
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
         "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+        "claude_project_id": "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -127245,6 +127914,11 @@ func main() {
         "session_id": "sesn_0187kPDyNCwibNNvfaPEApCJ",
         "slack_channel_id": "C0123ABCDEF",
         "speed": "fast",
+        "tags": {
+          "foo": {
+            "foo": "string"
+          }
+        },
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
         "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
       },
@@ -127301,7 +127975,7 @@ returns a 400 error.
 
   - `StartingAt Time` (query parameter)
 
-    Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+    Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
     format: date-time
 
@@ -127334,6 +128008,12 @@ returns a 400 error.
   - `APIKeyIDs []string Optional` (query parameter)
 
     Filter to usage authenticated by specific API keys, by tagged API key ID (`apikey_...`), whichever identity the usage is attributed to. Include an empty entry (`api_key_ids[]=`) to also match usage that no API key authenticated. Use `group_by[]=api_key_id` to break out per-key values; usage without a key has a null `api_key_id`.
+
+    maxItems: 100
+
+  - `ClaudeProjectIDs []string Optional` (query parameter)
+
+    Filter to usage in specific claude.ai Projects, by Project ID (for example `claude_proj_...` or `chan_...`), matched exactly. Usage outside a Project never matches. Use `group_by[]=claude_project_id` to break out per-Project values.
 
     maxItems: 100
 
@@ -127377,7 +128057,7 @@ returns a 400 error.
 
   - `EndingAt param.Opt[Time] Optional` (query parameter)
 
-    End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+    End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a Project tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field.
 
     format: date-time
 
@@ -127393,53 +128073,59 @@ returns a 400 error.
 
   - `GroupBy []BetaAnalyticsCostGroupBy Optional` (query parameter)
 
-    Dimensions to break cost out by (at most 5, not counting `cost_type` and `token_type`): one row per combination of their values with cost in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. `cost_type` and `token_type` do not count toward `limit`: `cost_type` returns one row per cost component (tokens, web search, code execution, and `session_usage`, Claude Managed Agents session time); `token_type` returns one row per token type, each with `cost_type: "tokens"`; combining both returns the per-token-type rows plus the web-search, code-execution and session-usage rows. When omitted, a single row aggregates the whole range.
+    Dimensions to break cost out by (at most 5, not counting `cost_type` and `token_type`): one row per combination of their values with cost in the range (and per time bucket, when `time_bucket_width` is set), every combination returned across pages rather than a capped top set. `cost_type` and `token_type` do not count toward `limit`: `cost_type` returns one row per cost component (tokens, web search, code execution, and `session_usage`, Claude Managed Agents session time); `token_type` returns one row per token type, each with `cost_type: "tokens"`; combining both returns the per-token-type rows plus the web-search, code-execution and session-usage rows. When omitted, a single row aggregates the whole range. Also takes up to 5 claude.ai Project tags, as `tags.claude_project[<key>]`, such as `tags.claude_project[cost_code]`; these don't count toward the 5 dimensions. With `time_bucket_width` "1h" or "1m" it takes only 1 tag. Grouping by a tag has the date-range limits given on the `claude_project_id` row field, and cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. For a parent organization's API key, or where the organization can't use Project tags, a request that groups by one gets a 400.
 
     maxItems: 100
 
-    - `const BetaAnalyticsCostGroupByActor BetaAnalyticsCostGroupBy = "actor"`
+    - `type BetaAnalyticsCostGroupBy string`
 
-    - `const BetaAnalyticsCostGroupByActorType BetaAnalyticsCostGroupBy = "actor_type"`
+      - `const BetaAnalyticsCostGroupByActor BetaAnalyticsCostGroupBy = "actor"`
 
-    - `const BetaAnalyticsCostGroupByAgentID BetaAnalyticsCostGroupBy = "agent_id"`
+      - `const BetaAnalyticsCostGroupByActorType BetaAnalyticsCostGroupBy = "actor_type"`
 
-    - `const BetaAnalyticsCostGroupByAPIKeyID BetaAnalyticsCostGroupBy = "api_key_id"`
+      - `const BetaAnalyticsCostGroupByAgentID BetaAnalyticsCostGroupBy = "agent_id"`
 
-    - `const BetaAnalyticsCostGroupByClaudeTagCategory BetaAnalyticsCostGroupBy = "claude_tag_category"`
+      - `const BetaAnalyticsCostGroupByAPIKeyID BetaAnalyticsCostGroupBy = "api_key_id"`
 
-    - `const BetaAnalyticsCostGroupByClaudeTagUserID BetaAnalyticsCostGroupBy = "claude_tag_user_id"`
+      - `const BetaAnalyticsCostGroupByClaudeProjectID BetaAnalyticsCostGroupBy = "claude_project_id"`
 
-    - `const BetaAnalyticsCostGroupByContextWindow BetaAnalyticsCostGroupBy = "context_window"`
+      - `const BetaAnalyticsCostGroupByClaudeTagCategory BetaAnalyticsCostGroupBy = "claude_tag_category"`
 
-    - `const BetaAnalyticsCostGroupByCostType BetaAnalyticsCostGroupBy = "cost_type"`
+      - `const BetaAnalyticsCostGroupByClaudeTagUserID BetaAnalyticsCostGroupBy = "claude_tag_user_id"`
 
-    - `const BetaAnalyticsCostGroupByDeploymentID BetaAnalyticsCostGroupBy = "deployment_id"`
+      - `const BetaAnalyticsCostGroupByContextWindow BetaAnalyticsCostGroupBy = "context_window"`
 
-    - `const BetaAnalyticsCostGroupByEnvironmentID BetaAnalyticsCostGroupBy = "environment_id"`
+      - `const BetaAnalyticsCostGroupByCostType BetaAnalyticsCostGroupBy = "cost_type"`
 
-    - `const BetaAnalyticsCostGroupByInferenceGeo BetaAnalyticsCostGroupBy = "inference_geo"`
+      - `const BetaAnalyticsCostGroupByDeploymentID BetaAnalyticsCostGroupBy = "deployment_id"`
 
-    - `const BetaAnalyticsCostGroupByModel BetaAnalyticsCostGroupBy = "model"`
+      - `const BetaAnalyticsCostGroupByEnvironmentID BetaAnalyticsCostGroupBy = "environment_id"`
 
-    - `const BetaAnalyticsCostGroupByOrganizationID BetaAnalyticsCostGroupBy = "organization_id"`
+      - `const BetaAnalyticsCostGroupByInferenceGeo BetaAnalyticsCostGroupBy = "inference_geo"`
 
-    - `const BetaAnalyticsCostGroupByProduct BetaAnalyticsCostGroupBy = "product"`
+      - `const BetaAnalyticsCostGroupByModel BetaAnalyticsCostGroupBy = "model"`
 
-    - `const BetaAnalyticsCostGroupByRBACGroupID BetaAnalyticsCostGroupBy = "rbac_group_id"`
+      - `const BetaAnalyticsCostGroupByOrganizationID BetaAnalyticsCostGroupBy = "organization_id"`
 
-    - `const BetaAnalyticsCostGroupByServiceTier BetaAnalyticsCostGroupBy = "service_tier"`
+      - `const BetaAnalyticsCostGroupByProduct BetaAnalyticsCostGroupBy = "product"`
 
-    - `const BetaAnalyticsCostGroupBySessionID BetaAnalyticsCostGroupBy = "session_id"`
+      - `const BetaAnalyticsCostGroupByRBACGroupID BetaAnalyticsCostGroupBy = "rbac_group_id"`
 
-    - `const BetaAnalyticsCostGroupBySlackChannelID BetaAnalyticsCostGroupBy = "slack_channel_id"`
+      - `const BetaAnalyticsCostGroupByServiceTier BetaAnalyticsCostGroupBy = "service_tier"`
 
-    - `const BetaAnalyticsCostGroupBySpeed BetaAnalyticsCostGroupBy = "speed"`
+      - `const BetaAnalyticsCostGroupBySessionID BetaAnalyticsCostGroupBy = "session_id"`
 
-    - `const BetaAnalyticsCostGroupByTokenType BetaAnalyticsCostGroupBy = "token_type"`
+      - `const BetaAnalyticsCostGroupBySlackChannelID BetaAnalyticsCostGroupBy = "slack_channel_id"`
 
-    - `const BetaAnalyticsCostGroupByUserProfileID BetaAnalyticsCostGroupBy = "user_profile_id"`
+      - `const BetaAnalyticsCostGroupBySpeed BetaAnalyticsCostGroupBy = "speed"`
 
-    - `const BetaAnalyticsCostGroupByWorkspaceID BetaAnalyticsCostGroupBy = "workspace_id"`
+      - `const BetaAnalyticsCostGroupByTokenType BetaAnalyticsCostGroupBy = "token_type"`
+
+      - `const BetaAnalyticsCostGroupByUserProfileID BetaAnalyticsCostGroupBy = "user_profile_id"`
+
+      - `const BetaAnalyticsCostGroupByWorkspaceID BetaAnalyticsCostGroupBy = "workspace_id"`
+
+    - `string`
 
   - `InferenceGeos []BetaAnalyticsInferenceGeoFilter Optional` (query parameter)
 
@@ -127559,9 +128245,15 @@ returns a 400 error.
 
     - `const BetaAnalyticsSpeedStandard BetaAnalyticsSpeed = "standard"`
 
+  - `Tags BetaOrganizationAnalyticsCostListParamsTags Optional` (query parameter)
+
+    Filters by the tags of the claude.ai Project the usage ran in, such as `tags[claude_project][cost_code][]=CC4410`. Values for one key combine with OR, and different keys combine with AND. An empty value matches usage with no value for that key. A request may hold at most 20 values across all keys. A filter's keys and values are part of the URL, so they can appear in request logs. For a parent organization's API key, or where the organization can't use Project tags, a request with this filter gets a 400.
+
+    - `ClaudeProject map[string][]string Optional`
+
   - `TimeBucketWidth BetaAnalyticsTimeBucketWidth Optional` (query parameter)
 
-    Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
+    Time-bucket granularity. When set, rows are returned per time bucket (one per bucket and dimension combination with usage) and each row's `starting_at` and `ending_at` are that bucket's bounds; the time bucket counts toward `limit`. `ending_at` is required when `time_bucket_width` is set, and with `time_bucket_width="1m"` the range may span at most 24 hours, or 6 hours when `group_by[]` has `claude_project_id` or a Project tag. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
   - `UserProfileIDs []string Optional` (query parameter)
 
@@ -127873,6 +128565,10 @@ returns a 400 error.
 
       API key that authenticated the requests, as a tagged API key ID, whichever identity `actor` resolves to. Populated only when `api_key_id` is in `group_by[]`; null for usage not authenticated by an API key.
 
+    - `ClaudeProjectID string`
+
+      claude.ai Project the usage ran in, as its Project ID (for example `claude_proj_...` or `chan_...`), never the Project name. Claude Enterprise organizations only: where the organization can't use this dimension, a request that groups or filters by it gets a 400. Null unless `claude_project_id` is in `group_by[]`; also null for usage outside a Project, for products that do not record a Project, for most usage from before Project IDs were captured, and for some usage that had no Project assigned when it ran. Grouping by it cannot be combined with `group_by[]=rbac_group_id` or the `rbac_group_ids[]` filter. Grouped only by it, by Project tags, or by both (on `/cost`, `cost_type` and `token_type` don't count as other dimensions), the date range may span at most 3 days with `time_bucket_width` "1h" and at most 6 hours with "1m"; a parent organization's API key can group by it only with daily buckets or none, and can't group by a Project tag. Grouping by it or a Project tag with any other dimension needs daily buckets or none, an `ending_at`, and a date range of at most 3 days; a parent organization's API key can't group that way.
+
     - `ClaudeTagCategory BetaAnalyticsClaudeTagCategory`
 
       Claude Tag (Claude in Slack) spend category: `engaged` (a person addressed Claude in a channel or thread), `proactive` (Claude responded without being addressed), `scheduled` (a scheduled routine ran), `monitoring` (Claude watching a channel it was asked to monitor), or `dm` (direct messages with Claude). Populated only when `claude_tag_category` is in `group_by[]`; null for usage that is not Claude Tag. New categories may be added over time.
@@ -127975,6 +128671,10 @@ returns a 400 error.
 
       - `const BetaAnalyticsSpeedStandard BetaAnalyticsSpeed = "standard"`
 
+    - `Tags map[string]map[string]string`
+
+      The row's value for each tag in `group_by[]`, under its namespace, as in `{"claude_project": {"cost_code": "CC4410"}}`. A value is null for usage with no value for that key. Project tag keys match ignoring case, so a row's key can differ in case from the key you sent. Null unless a tag is in `group_by[]`.
+
     - `TokenType BetaAnalyticsTokenType`
 
       Token type when `cost_type` is `tokens`; null otherwise.
@@ -128055,6 +128755,7 @@ func main() {
         "actor_type": "user_actor",
         "agent_id": "agent_01VHd3EAGJ6PLkP9LM7DDu3f",
         "api_key_id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
+        "claude_project_id": "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
         "claude_tag_category": "dm",
         "claude_tag_user_id": "U0123ABCDEF",
         "context_window": "0-200k",
@@ -128070,6 +128771,11 @@ func main() {
         "session_id": "sesn_0187kPDyNCwibNNvfaPEApCJ",
         "slack_channel_id": "C0123ABCDEF",
         "speed": "fast",
+        "tags": {
+          "foo": {
+            "foo": "string"
+          }
+        },
         "token_type": "cache_creation.ephemeral_1h_input_tokens",
         "user_profile_id": "uprof_01M33NeYUQK2WV9PpYcsPHLi",
         "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
@@ -128103,7 +128809,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `StartingAt Time` (query parameter)
 
-    Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+    Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
     format: date-time
 
@@ -128464,7 +129170,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `StartingAt Time` (query parameter)
 
-    Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+    Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
     format: date-time
 
@@ -128879,7 +129585,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `StartingAt Time` (query parameter)
 
-    Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+    Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
     format: date-time
 
@@ -129241,7 +129947,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `StartingAt Time` (query parameter)
 
-    Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+    Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
     format: date-time
 
@@ -129866,6 +130572,50 @@ Anthropic account team.
 
     Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit applies.
 
+  - `AutoRaise BetaSpendLimitAutoRaise`
+
+    Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+
+    - `ExpiresAt Time`
+
+      RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+      format: date-time
+
+    - `RevertsTo BetaSpendLimitAutoRaiseRevertsToUnion`
+
+      What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+      - `type BetaSpendLimitAutoRaiseRevertsToAmount`
+
+        The member had a per-user limit before the raise. The revert restores
+        this amount.
+
+        - `Type Amount`
+
+          Always `amount` for this variant.
+
+          default: amount
+
+        - `Amount string`
+
+          The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+      - `type BetaSpendLimitAutoRaiseRevertsToInherited`
+
+        The member had no per-user limit for this period before the raise. The
+        revert removes this limit, and any inherited limit applies again.
+
+        - `Type Inherited`
+
+          Always `inherited` for this variant.
+
+          default: inherited
+
+    - `SpendLimitIncreaseRequestID string`
+
+      Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+
   - `CreatedAt Time`
 
     RFC 3339 datetime at which the spend limit was created.
@@ -130022,6 +130772,14 @@ func main() {
 {
   "id": "id",
   "amount": "50000",
+  "auto_raise": {
+    "expires_at": "2019-12-27T18:11:19.117Z",
+    "reverts_to": {
+      "amount": "50000",
+      "type": "amount"
+    },
+    "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+  },
   "created_at": "2019-12-27T18:11:19.117Z",
   "currency": "USD",
   "is_enabled": true,
@@ -130068,6 +130826,50 @@ Retrieve a spend limit by ID.
   - `Amount string`
 
     Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit applies.
+
+  - `AutoRaise BetaSpendLimitAutoRaise`
+
+    Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+
+    - `ExpiresAt Time`
+
+      RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+      format: date-time
+
+    - `RevertsTo BetaSpendLimitAutoRaiseRevertsToUnion`
+
+      What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+      - `type BetaSpendLimitAutoRaiseRevertsToAmount`
+
+        The member had a per-user limit before the raise. The revert restores
+        this amount.
+
+        - `Type Amount`
+
+          Always `amount` for this variant.
+
+          default: amount
+
+        - `Amount string`
+
+          The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+      - `type BetaSpendLimitAutoRaiseRevertsToInherited`
+
+        The member had no per-user limit for this period before the raise. The
+        revert removes this limit, and any inherited limit applies again.
+
+        - `Type Inherited`
+
+          Always `inherited` for this variant.
+
+          default: inherited
+
+    - `SpendLimitIncreaseRequestID string`
+
+      Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
   - `CreatedAt Time`
 
@@ -130214,6 +131016,14 @@ func main() {
 {
   "id": "id",
   "amount": "50000",
+  "auto_raise": {
+    "expires_at": "2019-12-27T18:11:19.117Z",
+    "reverts_to": {
+      "amount": "50000",
+      "type": "amount"
+    },
+    "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+  },
   "created_at": "2019-12-27T18:11:19.117Z",
   "currency": "USD",
   "is_enabled": true,
@@ -130529,6 +131339,50 @@ come in a fixed order that is not creation order.
 
     Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit applies.
 
+  - `AutoRaise BetaSpendLimitAutoRaise`
+
+    Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+
+    - `ExpiresAt Time`
+
+      RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+      format: date-time
+
+    - `RevertsTo BetaSpendLimitAutoRaiseRevertsToUnion`
+
+      What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+      - `type BetaSpendLimitAutoRaiseRevertsToAmount`
+
+        The member had a per-user limit before the raise. The revert restores
+        this amount.
+
+        - `Type Amount`
+
+          Always `amount` for this variant.
+
+          default: amount
+
+        - `Amount string`
+
+          The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+      - `type BetaSpendLimitAutoRaiseRevertsToInherited`
+
+        The member had no per-user limit for this period before the raise. The
+        revert removes this limit, and any inherited limit applies again.
+
+        - `Type Inherited`
+
+          Always `inherited` for this variant.
+
+          default: inherited
+
+    - `SpendLimitIncreaseRequestID string`
+
+      Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+
   - `CreatedAt Time`
 
     RFC 3339 datetime at which the spend limit was created.
@@ -130676,6 +131530,14 @@ func main() {
     {
       "id": "id",
       "amount": "50000",
+      "auto_raise": {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "reverts_to": {
+          "amount": "50000",
+          "type": "amount"
+        },
+        "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+      },
       "created_at": "2019-12-27T18:11:19.117Z",
       "currency": "USD",
       "is_enabled": true,
@@ -130791,6 +131653,50 @@ organizations.
   - `Amount string`
 
     Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+  - `AutoRaise BetaSpendLimitAutoRaise`
+
+    The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+
+    - `ExpiresAt Time`
+
+      RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+      format: date-time
+
+    - `RevertsTo BetaSpendLimitAutoRaiseRevertsToUnion`
+
+      What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+      - `type BetaSpendLimitAutoRaiseRevertsToAmount`
+
+        The member had a per-user limit before the raise. The revert restores
+        this amount.
+
+        - `Type Amount`
+
+          Always `amount` for this variant.
+
+          default: amount
+
+        - `Amount string`
+
+          The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+      - `type BetaSpendLimitAutoRaiseRevertsToInherited`
+
+        The member had no per-user limit for this period before the raise. The
+        revert removes this limit, and any inherited limit applies again.
+
+        - `Type Inherited`
+
+          Always `inherited` for this variant.
+
+          default: inherited
+
+    - `SpendLimitIncreaseRequestID string`
+
+      Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
   - `Currency string`
 
@@ -130959,6 +131865,14 @@ func main() {
         "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
       },
       "amount": "50000",
+      "auto_raise": {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "reverts_to": {
+          "amount": "50000",
+          "type": "amount"
+        },
+        "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+      },
       "currency": "USD",
       "period": "daily",
       "period_to_date_spend": "12050.5",
@@ -131082,6 +131996,48 @@ Requests whose requester is no longer a member are excluded.
 
     - `const BetaSpendLimitPeriodWeekly BetaSpendLimitPeriod = "weekly"`
 
+  - `Resolution BetaSpendLimitIncreaseRequestResolutionUnion`
+
+    How the request was resolved, or `null` while it is pending.
+
+    - `type BetaSpendLimitIncreaseRequestDecisionResolution`
+
+      The request was resolved in some way other than automatic approval: an
+      approve or deny call to this API, an admin's action in claude.ai, or an
+      action by Anthropic.
+
+      - `Type Decision`
+
+        Always `decision` for this variant.
+
+        default: decision
+
+    - `type BetaSpendLimitIncreaseRequestAutoApprovalResolution`
+
+      The request was approved automatically under the organization's
+      auto-approval setting. The member's per-user limit for the request's
+      `period` was raised by a fixed amount for the rest of that period. While
+      the raise is in place, that limit's `auto_raise` field says when it
+      expires.
+
+      - `Type AutoApproval`
+
+        Always `auto_approval` for this variant.
+
+        default: auto_approval
+
+      - `Amount string`
+
+        The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+      - `Currency string`
+
+        ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+      - `IncreaseAmount string`
+
+        What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
   - `ResolvedAt Time`
 
     format: date-time
@@ -131119,6 +132075,50 @@ Requests whose requester is no longer a member are excluded.
     - `Amount string`
 
       Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+    - `AutoRaise BetaSpendLimitAutoRaise`
+
+      The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+
+      - `ExpiresAt Time`
+
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+        format: date-time
+
+      - `RevertsTo BetaSpendLimitAutoRaiseRevertsToUnion`
+
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+        - `type BetaSpendLimitAutoRaiseRevertsToAmount`
+
+          The member had a per-user limit before the raise. The revert restores
+          this amount.
+
+          - `Type Amount`
+
+            Always `amount` for this variant.
+
+            default: amount
+
+          - `Amount string`
+
+            The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+        - `type BetaSpendLimitAutoRaiseRevertsToInherited`
+
+          The member had no per-user limit for this period before the raise. The
+          revert removes this limit, and any inherited limit applies again.
+
+          - `Type Inherited`
+
+            Always `inherited` for this variant.
+
+            default: inherited
+
+      - `SpendLimitIncreaseRequestID string`
+
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
     - `Currency string`
 
@@ -131283,6 +132283,9 @@ func main() {
       },
       "created_at": "2019-12-27T18:11:19.117Z",
       "period": "daily",
+      "resolution": {
+        "type": "decision"
+      },
       "resolved_at": "2019-12-27T18:11:19.117Z",
       "resolved_by": {
         "deleted": true,
@@ -131300,6 +132303,14 @@ func main() {
           "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
         },
         "amount": "50000",
+        "auto_raise": {
+          "expires_at": "2019-12-27T18:11:19.117Z",
+          "reverts_to": {
+            "amount": "50000",
+            "type": "amount"
+          },
+          "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+        },
         "currency": "USD",
         "period": "daily",
         "period_to_date_spend": "12050.5",
@@ -131404,6 +132415,48 @@ requester at the request's period.
 
     - `const BetaSpendLimitPeriodWeekly BetaSpendLimitPeriod = "weekly"`
 
+  - `Resolution BetaSpendLimitIncreaseRequestResolutionUnion`
+
+    How the request was resolved, or `null` while it is pending.
+
+    - `type BetaSpendLimitIncreaseRequestDecisionResolution`
+
+      The request was resolved in some way other than automatic approval: an
+      approve or deny call to this API, an admin's action in claude.ai, or an
+      action by Anthropic.
+
+      - `Type Decision`
+
+        Always `decision` for this variant.
+
+        default: decision
+
+    - `type BetaSpendLimitIncreaseRequestAutoApprovalResolution`
+
+      The request was approved automatically under the organization's
+      auto-approval setting. The member's per-user limit for the request's
+      `period` was raised by a fixed amount for the rest of that period. While
+      the raise is in place, that limit's `auto_raise` field says when it
+      expires.
+
+      - `Type AutoApproval`
+
+        Always `auto_approval` for this variant.
+
+        default: auto_approval
+
+      - `Amount string`
+
+        The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+      - `Currency string`
+
+        ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+      - `IncreaseAmount string`
+
+        What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
   - `ResolvedAt Time`
 
     format: date-time
@@ -131441,6 +132494,50 @@ requester at the request's period.
     - `Amount string`
 
       Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+    - `AutoRaise BetaSpendLimitAutoRaise`
+
+      The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+
+      - `ExpiresAt Time`
+
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+        format: date-time
+
+      - `RevertsTo BetaSpendLimitAutoRaiseRevertsToUnion`
+
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+        - `type BetaSpendLimitAutoRaiseRevertsToAmount`
+
+          The member had a per-user limit before the raise. The revert restores
+          this amount.
+
+          - `Type Amount`
+
+            Always `amount` for this variant.
+
+            default: amount
+
+          - `Amount string`
+
+            The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+        - `type BetaSpendLimitAutoRaiseRevertsToInherited`
+
+          The member had no per-user limit for this period before the raise. The
+          revert removes this limit, and any inherited limit applies again.
+
+          - `Type Inherited`
+
+            Always `inherited` for this variant.
+
+            default: inherited
+
+      - `SpendLimitIncreaseRequestID string`
+
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
     - `Currency string`
 
@@ -131603,6 +132700,9 @@ func main() {
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -131620,6 +132720,14 @@ func main() {
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -131733,6 +132841,48 @@ the member was blocked on. Anthropic emails the requester unless
 
     - `const BetaSpendLimitPeriodWeekly BetaSpendLimitPeriod = "weekly"`
 
+  - `Resolution BetaSpendLimitIncreaseRequestResolutionUnion`
+
+    How the request was resolved, or `null` while it is pending.
+
+    - `type BetaSpendLimitIncreaseRequestDecisionResolution`
+
+      The request was resolved in some way other than automatic approval: an
+      approve or deny call to this API, an admin's action in claude.ai, or an
+      action by Anthropic.
+
+      - `Type Decision`
+
+        Always `decision` for this variant.
+
+        default: decision
+
+    - `type BetaSpendLimitIncreaseRequestAutoApprovalResolution`
+
+      The request was approved automatically under the organization's
+      auto-approval setting. The member's per-user limit for the request's
+      `period` was raised by a fixed amount for the rest of that period. While
+      the raise is in place, that limit's `auto_raise` field says when it
+      expires.
+
+      - `Type AutoApproval`
+
+        Always `auto_approval` for this variant.
+
+        default: auto_approval
+
+      - `Amount string`
+
+        The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+      - `Currency string`
+
+        ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+      - `IncreaseAmount string`
+
+        What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
   - `ResolvedAt Time`
 
     format: date-time
@@ -131768,6 +132918,50 @@ the member was blocked on. Anthropic emails the requester unless
     - `Amount string`
 
       Limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD): "50000" is $500.00. `null` means no numeric cap is configured at this scope — see the effective report for whether a limit applies.
+
+    - `AutoRaise BetaSpendLimitAutoRaise`
+
+      Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+
+      - `ExpiresAt Time`
+
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+        format: date-time
+
+      - `RevertsTo BetaSpendLimitAutoRaiseRevertsToUnion`
+
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+        - `type BetaSpendLimitAutoRaiseRevertsToAmount`
+
+          The member had a per-user limit before the raise. The revert restores
+          this amount.
+
+          - `Type Amount`
+
+            Always `amount` for this variant.
+
+            default: amount
+
+          - `Amount string`
+
+            The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+        - `type BetaSpendLimitAutoRaiseRevertsToInherited`
+
+          The member had no per-user limit for this period before the raise. The
+          revert removes this limit, and any inherited limit applies again.
+
+          - `Type Inherited`
+
+            Always `inherited` for this variant.
+
+            default: inherited
+
+      - `SpendLimitIncreaseRequestID string`
+
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
     - `CreatedAt Time`
 
@@ -131888,6 +133082,10 @@ the member was blocked on. Anthropic emails the requester unless
     - `Amount string`
 
       Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+    - `AutoRaise BetaSpendLimitAutoRaise`
+
+      The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
 
     - `Currency string`
 
@@ -132016,6 +133214,9 @@ func main() {
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -132027,6 +133228,14 @@ func main() {
   "spend_limit": {
     "id": "id",
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "created_at": "2019-12-27T18:11:19.117Z",
     "currency": "USD",
     "is_enabled": true,
@@ -132047,6 +133256,14 @@ func main() {
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -132152,6 +133369,48 @@ Idempotent on `denied`; denying an already-`approved` request returns
 
     - `const BetaSpendLimitPeriodWeekly BetaSpendLimitPeriod = "weekly"`
 
+  - `Resolution BetaSpendLimitIncreaseRequestResolutionUnion`
+
+    How the request was resolved, or `null` while it is pending.
+
+    - `type BetaSpendLimitIncreaseRequestDecisionResolution`
+
+      The request was resolved in some way other than automatic approval: an
+      approve or deny call to this API, an admin's action in claude.ai, or an
+      action by Anthropic.
+
+      - `Type Decision`
+
+        Always `decision` for this variant.
+
+        default: decision
+
+    - `type BetaSpendLimitIncreaseRequestAutoApprovalResolution`
+
+      The request was approved automatically under the organization's
+      auto-approval setting. The member's per-user limit for the request's
+      `period` was raised by a fixed amount for the rest of that period. While
+      the raise is in place, that limit's `auto_raise` field says when it
+      expires.
+
+      - `Type AutoApproval`
+
+        Always `auto_approval` for this variant.
+
+        default: auto_approval
+
+      - `Amount string`
+
+        The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+      - `Currency string`
+
+        ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+      - `IncreaseAmount string`
+
+        What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
   - `ResolvedAt Time`
 
     format: date-time
@@ -132189,6 +133448,50 @@ Idempotent on `denied`; denying an already-`approved` request returns
     - `Amount string`
 
       Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+    - `AutoRaise BetaSpendLimitAutoRaise`
+
+      The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+
+      - `ExpiresAt Time`
+
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+
+        format: date-time
+
+      - `RevertsTo BetaSpendLimitAutoRaiseRevertsToUnion`
+
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+        - `type BetaSpendLimitAutoRaiseRevertsToAmount`
+
+          The member had a per-user limit before the raise. The revert restores
+          this amount.
+
+          - `Type Amount`
+
+            Always `amount` for this variant.
+
+            default: amount
+
+          - `Amount string`
+
+            The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+        - `type BetaSpendLimitAutoRaiseRevertsToInherited`
+
+          The member had no per-user limit for this period before the raise. The
+          revert removes this limit, and any inherited limit applies again.
+
+          - `Type Inherited`
+
+            Always `inherited` for this variant.
+
+            default: inherited
+
+      - `SpendLimitIncreaseRequestID string`
+
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
 
     - `Currency string`
 
@@ -132363,6 +133666,9 @@ func main() {
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -132380,6 +133686,14 @@ func main() {
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -134112,9 +135426,9 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     How far the served version reaches, or `null` if it is not classified.
 
-    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is `contained`.
+    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). It is also `privileged` if it is not `remote` and the text of any of its skills or commands contains a shell command marked with `!`, because Claude Code can run such a command when it loads that text. The same is true of text that could become such a command when an argument or a plugin option is filled in. Text in other Markdown files can count too, for example in any file named `SKILL.md`, or in every Markdown file if the server cannot tell which ones Claude Code would load. Otherwise it is `contained`.
 
-    If the frontmatter of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `remote`.
+    If the frontmatter or text of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `contained` or `remote`.
 
     - `const BetaPluginReachContained BetaPluginReach = "contained"`
 
@@ -134593,9 +135907,9 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     How far the served version reaches, or `null` if it is not classified.
 
-    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is `contained`.
+    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). It is also `privileged` if it is not `remote` and the text of any of its skills or commands contains a shell command marked with `!`, because Claude Code can run such a command when it loads that text. The same is true of text that could become such a command when an argument or a plugin option is filled in. Text in other Markdown files can count too, for example in any file named `SKILL.md`, or in every Markdown file if the server cannot tell which ones Claude Code would load. Otherwise it is `contained`.
 
-    If the frontmatter of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `remote`.
+    If the frontmatter or text of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `contained` or `remote`.
 
     - `const BetaPluginReachContained BetaPluginReach = "contained"`
 
@@ -135067,9 +136381,9 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     How far the served version reaches, or `null` if it is not classified.
 
-    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is `contained`.
+    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). It is also `privileged` if it is not `remote` and the text of any of its skills or commands contains a shell command marked with `!`, because Claude Code can run such a command when it loads that text. The same is true of text that could become such a command when an argument or a plugin option is filled in. Text in other Markdown files can count too, for example in any file named `SKILL.md`, or in every Markdown file if the server cannot tell which ones Claude Code would load. Otherwise it is `contained`.
 
-    If the frontmatter of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `remote`.
+    If the frontmatter or text of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `contained` or `remote`.
 
     - `const BetaPluginReachContained BetaPluginReach = "contained"`
 
@@ -135603,9 +136917,9 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     How far the served version reaches, or `null` if it is not classified.
 
-    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). Otherwise it is `contained`.
+    `remote` means it declares an MCP server or a CLI, or something that counts as one. `privileged` means it is not `remote`, but declares a hook (of any type, even one that posts to a URL), monitor, language server, Claude Code workflow (any file in a `workflows/` folder at its root counts as one), or settings, or has a skill, command, or other Markdown file whose frontmatter pre-approves tools (`allowed-tools` with any value other than an empty one or one that names only `AskUserQuestion`, `TodoWrite`, and `ToolSearch`). It is also `privileged` if it is not `remote` and the text of any of its skills or commands contains a shell command marked with `!`, because Claude Code can run such a command when it loads that text. The same is true of text that could become such a command when an argument or a plugin option is filled in. Text in other Markdown files can count too, for example in any file named `SKILL.md`, or in every Markdown file if the server cannot tell which ones Claude Code would load. Otherwise it is `contained`.
 
-    If the frontmatter of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `remote`.
+    If the frontmatter or text of a skill, command, or other Markdown file that could change the value could not be read, or was past a size limit, the version is `null` or `privileged` (or `remote`, if something else it declares makes it `remote`), not `contained`. The value is normally worked out when a version is stored, under the rules of that time, so an older version can be `null`, `contained` where the same files stored today would be `privileged`, `remote`, or `null`, or `privileged` where they would be `contained` or `remote`.
 
     - `const BetaPluginReachContained BetaPluginReach = "contained"`
 
@@ -139741,8 +141055,8 @@ synchronize into claude.ai, without connecting or storing it.
 To check a `.zip` of the marketplace directory instead, use Validate Plugin Marketplace Archive.
 
 The report says whether `marketplace.json` is well-formed, which plugins a
-synchronization would skip and why, and which plugins would synchronize only in
-part, with some files left out. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace
+synchronization would skip and why, and which plugins have warnings. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`.
+Plugin sources outside the marketplace
 are fetched anonymously from GitHub, so a private one is reported as not found or as
 needing a GitHub sign-in; a source on any other host is not fetched here, and the
 report notes that it will be checked when the marketplace actually synchronizes.
@@ -139967,7 +141281,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `PluginWarnings []BetaPluginMarketplaceValidationPluginWarnings`
 
-    One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json.
+    One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json.
 
     - `Name string`
 
@@ -139975,7 +141289,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `Warnings []BetaPluginMarketplaceValidationPluginWarning`
 
-      The parts of the plugin a synchronization would leave out.
+      The plugin's warnings.
 
       - `ErrorCode string`
 
@@ -139983,7 +141297,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
       - `Message string`
 
-        What would be left out, and why.
+        What the warning is about, such as what would be left out and why.
 
   - `Ref string`
 
@@ -140076,8 +141390,8 @@ directory, would synchronize into claude.ai, without connecting or storing it.
 To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.
 
 The report says whether `marketplace.json` is well-formed, which plugins a
-synchronization would skip and why, and which plugins would synchronize only in
-part, with some files left out. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace
+synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.
+Plugin sources outside the marketplace
 are fetched anonymously from GitHub, so a private one is reported as not found or as
 needing a GitHub sign-in; a source on any other host is not fetched here, and the
 report notes that it will be checked when the marketplace actually synchronizes.
@@ -140296,7 +141610,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `PluginWarnings []BetaPluginMarketplaceValidationPluginWarnings`
 
-    One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json.
+    One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json.
 
     - `Name string`
 
@@ -140304,7 +141618,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `Warnings []BetaPluginMarketplaceValidationPluginWarning`
 
-      The parts of the plugin a synchronization would leave out.
+      The plugin's warnings.
 
       - `ErrorCode string`
 
@@ -140312,7 +141626,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
       - `Message string`
 
-        What would be left out, and why.
+        What the warning is about, such as what would be left out and why.
 
   - `Ref string`
 
@@ -144889,7 +146203,35 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     The most recent delivery results for this destination.
 
+    - `Traces BetaTelemetryDestinationSignalDeliveryHealth`
+
+      The most recent results of the deliveries of spans to this destination.
+
+      - `LastError string`
+
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+        Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+        `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+        See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=go#delivery-errors) to learn the likely cause of each error.
+
+      - `LastErrorAt Time`
+
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+        format: date-time
+
+      - `LastSuccessAt Time`
+
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+        format: date-time
+
     - `LastError string`
+
+      **Deprecated**: Read `delivery_health.traces.last_error` instead.
 
       A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
@@ -144901,11 +146243,15 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `LastErrorAt Time`
 
+      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
+
       Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 
       format: date-time
 
     - `LastSuccessAt Time`
+
+      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
 
       Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
@@ -145076,7 +146422,12 @@ func main() {
   "delivery_health": {
     "last_error": "last_error",
     "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "last_success_at": "2019-12-27T18:11:19.117Z",
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -145304,7 +146655,35 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     The most recent delivery results for this destination.
 
+    - `Traces BetaTelemetryDestinationSignalDeliveryHealth`
+
+      The most recent results of the deliveries of spans to this destination.
+
+      - `LastError string`
+
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+        Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+        `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+        See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=go#delivery-errors) to learn the likely cause of each error.
+
+      - `LastErrorAt Time`
+
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+        format: date-time
+
+      - `LastSuccessAt Time`
+
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+        format: date-time
+
     - `LastError string`
+
+      **Deprecated**: Read `delivery_health.traces.last_error` instead.
 
       A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
@@ -145316,11 +146695,15 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `LastErrorAt Time`
 
+      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
+
       Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 
       format: date-time
 
     - `LastSuccessAt Time`
+
+      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
 
       Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
@@ -145488,7 +146871,12 @@ func main() {
       "delivery_health": {
         "last_error": "last_error",
         "last_error_at": "2019-12-27T18:11:19.117Z",
-        "last_success_at": "2019-12-27T18:11:19.117Z"
+        "last_success_at": "2019-12-27T18:11:19.117Z",
+        "traces": {
+          "last_error": "last_error",
+          "last_error_at": "2019-12-27T18:11:19.117Z",
+          "last_success_at": "2019-12-27T18:11:19.117Z"
+        }
       },
       "display_name": "display_name",
       "endpoint_url": "endpoint_url",
@@ -145707,7 +147095,35 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     The most recent delivery results for this destination.
 
+    - `Traces BetaTelemetryDestinationSignalDeliveryHealth`
+
+      The most recent results of the deliveries of spans to this destination.
+
+      - `LastError string`
+
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+        Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+        `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+        See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=go#delivery-errors) to learn the likely cause of each error.
+
+      - `LastErrorAt Time`
+
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+        format: date-time
+
+      - `LastSuccessAt Time`
+
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+        format: date-time
+
     - `LastError string`
+
+      **Deprecated**: Read `delivery_health.traces.last_error` instead.
 
       A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
@@ -145719,11 +147135,15 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `LastErrorAt Time`
 
+      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
+
       Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 
       format: date-time
 
     - `LastSuccessAt Time`
+
+      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
 
       Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
@@ -145893,7 +147313,12 @@ func main() {
   "delivery_health": {
     "last_error": "last_error",
     "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "last_success_at": "2019-12-27T18:11:19.117Z",
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -146151,7 +147576,35 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     The most recent delivery results for this destination.
 
+    - `Traces BetaTelemetryDestinationSignalDeliveryHealth`
+
+      The most recent results of the deliveries of spans to this destination.
+
+      - `LastError string`
+
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+        Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+        `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+        See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=go#delivery-errors) to learn the likely cause of each error.
+
+      - `LastErrorAt Time`
+
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+        format: date-time
+
+      - `LastSuccessAt Time`
+
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+        format: date-time
+
     - `LastError string`
+
+      **Deprecated**: Read `delivery_health.traces.last_error` instead.
 
       A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
@@ -146163,11 +147616,15 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `LastErrorAt Time`
 
+      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
+
       Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 
       format: date-time
 
     - `LastSuccessAt Time`
+
+      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
 
       Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
@@ -146337,7 +147794,12 @@ func main() {
   "delivery_health": {
     "last_error": "last_error",
     "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "last_success_at": "2019-12-27T18:11:19.117Z",
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -146541,7 +148003,13 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `Type TelemetryDestinationDeleted`
 
+  - `TelemetryDestinationID string`
+
+    ID of the deleted destination (`tdst_...`).
+
   - `ID string`
+
+    **Deprecated**: Use `telemetry_destination_id` instead; `id` always has the same value.
 
     ID of the deleted destination (`tdst_...`).
 
@@ -146579,6 +148047,7 @@ func main() {
 ```json
 {
   "id": "id",
+  "telemetry_destination_id": "telemetry_destination_id",
   "type": "telemetry_destination_deleted"
 }
 ```

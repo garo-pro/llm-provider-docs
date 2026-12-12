@@ -232,7 +232,10 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_tunnel_certificate = anthropic.beta.tunnels.certificates.create("tunnel_id", ca_certificate_pem: "ca_certificate_pem")
+beta_tunnel_certificate = anthropic.beta.tunnels.certificates.create(
+  "tunnel_id",
+  ca_certificate_pem: "ca_certificate_pem"
+)
 
 puts(beta_tunnel_certificate)
 ```
@@ -476,7 +479,10 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_tunnel_certificate = anthropic.beta.tunnels.certificates.retrieve("certificate_id", tunnel_id: "tunnel_id")
+beta_tunnel_certificate = anthropic.beta.tunnels.certificates.retrieve(
+  "certificate_id",
+  tunnel_id: "tunnel_id"
+)
 
 puts(beta_tunnel_certificate)
 ```
@@ -979,7 +985,10 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_tunnel_certificate = anthropic.beta.tunnels.certificates.archive("certificate_id", tunnel_id: "tunnel_id")
+beta_tunnel_certificate = anthropic.beta.tunnels.certificates.archive(
+  "certificate_id",
+  tunnel_id: "tunnel_id"
+)
 
 puts(beta_tunnel_certificate)
 ```

@@ -997,10 +997,7 @@ List Agent Versions
 using System;
 using Anthropic.Models.Beta.Agents.Versions;
 
-VersionListParams parameters = new()
-{
-    AgentID = "agent_011CZkYpogX7uDKUyvBTophP"
-};
+VersionListParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
 
 var page = await client.Beta.Agents.Versions.List(parameters);
 await foreach (var item in page.Paginate())

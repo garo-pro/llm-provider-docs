@@ -4542,7 +4542,7 @@ jq -n '{
 
     Add an input item to the Live session’s Responses backend. Requires Responses delegation; use `response.create` to request a response.
 
-    - `item: EasyInputMessage or Message { content, role, status, type }  or ResponseOutputMessage or 28 more`
+    - `item: EasyInputMessage or Message { content, role, status, type }  or ResponseOutputMessage or 32 more`
 
       An input item to append to the Responses backend conversation, such as a user message or a function tool result.
 
@@ -4556,7 +4556,7 @@ jq -n '{
 
         - `content: string or ResponseInputMessageContentList`
 
-          Text, image, or audio input to the model, used to generate a response.
+          Text, image, or file input to the model, used to generate a response.
           Can also contain previous assistant responses.
 
           - `TextInput = string`
@@ -7195,7 +7195,7 @@ jq -n '{
 
           - `"developer"`
 
-        - `tools: array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
+        - `tools: array of ReplayTool`
 
           A list of additional tools made available at this item.
 
@@ -8219,9 +8219,9 @@ jq -n '{
 
           The unique ID of the configuration update item.
 
-        - `reasoning: optional object { effort }`
+        - `reasoning: optional object { effort, experimental }`
 
-          Updates to reasoning configuration. Only effort is supported.
+          Update the reasoning settings.
 
           - `effort: optional ReasoningEffort or null (default: "medium")`
 
@@ -8241,6 +8241,18 @@ jq -n '{
             - `"xhigh"`
 
             - `"max"`
+
+          - `experimental: optional object { persistent }`
+
+            - `persistent: optional object { deadline }`
+
+              To enable persistent reasoning, set `deadline` to `"24h"`, enable the `clock` tool, and omit `reasoning.effort` or set it to null. Tool results and mid-turn instructions keep the existing deadline. A new user turn after a final answer starts another 24 hours.
+
+              - `deadline: "24h"`
+
+                Allow up to 24 hours for the turn, including time spent waiting for tools. The `reasoning_deadline` item records the exact UTC cutoff.
+
+                - `"24h"`
 
         - `text: optional object { format }`
 
@@ -8361,6 +8373,68 @@ jq -n '{
           - `"completed"`
 
           - `"incomplete"`
+
+      - `ReasoningDeadline object { id, deadline, reason, type }`
+
+        - `id: string`
+
+        - `deadline: string`
+
+          RFC 3339 timestamp in UTC.
+
+          `pattern: (Z|[+]00:00)$`
+
+        - `reason: "activated" or "turn_start" or "updated"`
+
+          - `"activated"`
+
+          - `"turn_start"`
+
+          - `"updated"`
+
+        - `type: "reasoning_deadline" (default: "reasoning_deadline")`
+
+          - `"reasoning_deadline"`
+
+      - `CurrentTimeReminder object { id, current_time, type }`
+
+        - `id: string`
+
+        - `current_time: string`
+
+          RFC 3339 timestamp in UTC.
+
+          `pattern: (Z|[+]00:00)$`
+
+        - `type: "current_time_reminder" (default: "current_time_reminder")`
+
+          - `"current_time_reminder"`
+
+      - `ClockCall object { id, call_id, type }`
+
+        - `id: string`
+
+        - `call_id: string`
+
+        - `type: "clock_call" (default: "clock_call")`
+
+          - `"clock_call"`
+
+      - `ClockCallOutput object { id, call_id, output, type }`
+
+        - `id: string`
+
+        - `call_id: string`
+
+        - `output: string`
+
+          RFC 3339 timestamp in UTC.
+
+          `pattern: (Z|[+]00:00)$`
+
+        - `type: "clock_call_output" (default: "clock_call_output")`
+
+          - `"clock_call_output"`
 
       - `Compaction object { encrypted_content, type, id }`
 
@@ -16033,7 +16107,7 @@ jq -n '{
 
   Add an input item to the Live session’s Responses backend. Requires Responses delegation; use `response.create` to request a response.
 
-  - `item: EasyInputMessage or Message { content, role, status, type }  or ResponseOutputMessage or 28 more`
+  - `item: EasyInputMessage or Message { content, role, status, type }  or ResponseOutputMessage or 32 more`
 
     An input item to append to the Responses backend conversation, such as a user message or a function tool result.
 
@@ -16047,7 +16121,7 @@ jq -n '{
 
       - `content: string or ResponseInputMessageContentList`
 
-        Text, image, or audio input to the model, used to generate a response.
+        Text, image, or file input to the model, used to generate a response.
         Can also contain previous assistant responses.
 
         - `TextInput = string`
@@ -18686,7 +18760,7 @@ jq -n '{
 
         - `"developer"`
 
-      - `tools: array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
+      - `tools: array of ReplayTool`
 
         A list of additional tools made available at this item.
 
@@ -19710,9 +19784,9 @@ jq -n '{
 
         The unique ID of the configuration update item.
 
-      - `reasoning: optional object { effort }`
+      - `reasoning: optional object { effort, experimental }`
 
-        Updates to reasoning configuration. Only effort is supported.
+        Update the reasoning settings.
 
         - `effort: optional ReasoningEffort or null (default: "medium")`
 
@@ -19732,6 +19806,18 @@ jq -n '{
           - `"xhigh"`
 
           - `"max"`
+
+        - `experimental: optional object { persistent }`
+
+          - `persistent: optional object { deadline }`
+
+            To enable persistent reasoning, set `deadline` to `"24h"`, enable the `clock` tool, and omit `reasoning.effort` or set it to null. Tool results and mid-turn instructions keep the existing deadline. A new user turn after a final answer starts another 24 hours.
+
+            - `deadline: "24h"`
+
+              Allow up to 24 hours for the turn, including time spent waiting for tools. The `reasoning_deadline` item records the exact UTC cutoff.
+
+              - `"24h"`
 
       - `text: optional object { format }`
 
@@ -19852,6 +19938,68 @@ jq -n '{
         - `"completed"`
 
         - `"incomplete"`
+
+    - `ReasoningDeadline object { id, deadline, reason, type }`
+
+      - `id: string`
+
+      - `deadline: string`
+
+        RFC 3339 timestamp in UTC.
+
+        `pattern: (Z|[+]00:00)$`
+
+      - `reason: "activated" or "turn_start" or "updated"`
+
+        - `"activated"`
+
+        - `"turn_start"`
+
+        - `"updated"`
+
+      - `type: "reasoning_deadline" (default: "reasoning_deadline")`
+
+        - `"reasoning_deadline"`
+
+    - `CurrentTimeReminder object { id, current_time, type }`
+
+      - `id: string`
+
+      - `current_time: string`
+
+        RFC 3339 timestamp in UTC.
+
+        `pattern: (Z|[+]00:00)$`
+
+      - `type: "current_time_reminder" (default: "current_time_reminder")`
+
+        - `"current_time_reminder"`
+
+    - `ClockCall object { id, call_id, type }`
+
+      - `id: string`
+
+      - `call_id: string`
+
+      - `type: "clock_call" (default: "clock_call")`
+
+        - `"clock_call"`
+
+    - `ClockCallOutput object { id, call_id, output, type }`
+
+      - `id: string`
+
+      - `call_id: string`
+
+      - `output: string`
+
+        RFC 3339 timestamp in UTC.
+
+        `pattern: (Z|[+]00:00)$`
+
+      - `type: "clock_call_output" (default: "clock_call_output")`
+
+        - `"clock_call_output"`
 
     - `Compaction object { encrypted_content, type, id }`
 
@@ -37438,7 +37586,7 @@ Use Bearer Auth (header Authorization).
 
     Add an input item to the Live session’s Responses backend. Requires Responses delegation; use `response.create` to request a response.
 
-    - `item: EasyInputMessage or Message { content, role, status, type }  or ResponseOutputMessage or 28 more`
+    - `item: EasyInputMessage or Message { content, role, status, type }  or ResponseOutputMessage or 32 more`
 
       An input item to append to the Responses backend conversation, such as a user message or a function tool result.
 
@@ -37452,7 +37600,7 @@ Use Bearer Auth (header Authorization).
 
         - `content: string or ResponseInputMessageContentList`
 
-          Text, image, or audio input to the model, used to generate a response.
+          Text, image, or file input to the model, used to generate a response.
           Can also contain previous assistant responses.
 
           - `TextInput = string`
@@ -40091,7 +40239,7 @@ Use Bearer Auth (header Authorization).
 
           - `"developer"`
 
-        - `tools: array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
+        - `tools: array of ReplayTool`
 
           A list of additional tools made available at this item.
 
@@ -41115,9 +41263,9 @@ Use Bearer Auth (header Authorization).
 
           The unique ID of the configuration update item.
 
-        - `reasoning: optional object { effort }`
+        - `reasoning: optional object { effort, experimental }`
 
-          Updates to reasoning configuration. Only effort is supported.
+          Update the reasoning settings.
 
           - `effort: optional ReasoningEffort or null (default: "medium")`
 
@@ -41137,6 +41285,18 @@ Use Bearer Auth (header Authorization).
             - `"xhigh"`
 
             - `"max"`
+
+          - `experimental: optional object { persistent }`
+
+            - `persistent: optional object { deadline }`
+
+              To enable persistent reasoning, set `deadline` to `"24h"`, enable the `clock` tool, and omit `reasoning.effort` or set it to null. Tool results and mid-turn instructions keep the existing deadline. A new user turn after a final answer starts another 24 hours.
+
+              - `deadline: "24h"`
+
+                Allow up to 24 hours for the turn, including time spent waiting for tools. The `reasoning_deadline` item records the exact UTC cutoff.
+
+                - `"24h"`
 
         - `text: optional object { format }`
 
@@ -41257,6 +41417,68 @@ Use Bearer Auth (header Authorization).
           - `"completed"`
 
           - `"incomplete"`
+
+      - `ReasoningDeadline object { id, deadline, reason, type }`
+
+        - `id: string`
+
+        - `deadline: string`
+
+          RFC 3339 timestamp in UTC.
+
+          `pattern: (Z|[+]00:00)$`
+
+        - `reason: "activated" or "turn_start" or "updated"`
+
+          - `"activated"`
+
+          - `"turn_start"`
+
+          - `"updated"`
+
+        - `type: "reasoning_deadline" (default: "reasoning_deadline")`
+
+          - `"reasoning_deadline"`
+
+      - `CurrentTimeReminder object { id, current_time, type }`
+
+        - `id: string`
+
+        - `current_time: string`
+
+          RFC 3339 timestamp in UTC.
+
+          `pattern: (Z|[+]00:00)$`
+
+        - `type: "current_time_reminder" (default: "current_time_reminder")`
+
+          - `"current_time_reminder"`
+
+      - `ClockCall object { id, call_id, type }`
+
+        - `id: string`
+
+        - `call_id: string`
+
+        - `type: "clock_call" (default: "clock_call")`
+
+          - `"clock_call"`
+
+      - `ClockCallOutput object { id, call_id, output, type }`
+
+        - `id: string`
+
+        - `call_id: string`
+
+        - `output: string`
+
+          RFC 3339 timestamp in UTC.
+
+          `pattern: (Z|[+]00:00)$`
+
+        - `type: "clock_call_output" (default: "clock_call_output")`
+
+          - `"clock_call_output"`
 
       - `Compaction object { encrypted_content, type, id }`
 
@@ -48953,7 +49175,7 @@ Use Bearer Auth (header Authorization).
 
     Add an input item to the Live session’s Responses backend. Requires Responses delegation; use `response.create` to request a response.
 
-    - `item: EasyInputMessage or Message { content, role, status, type }  or ResponseOutputMessage or 28 more`
+    - `item: EasyInputMessage or Message { content, role, status, type }  or ResponseOutputMessage or 32 more`
 
       An input item to append to the Responses backend conversation, such as a user message or a function tool result.
 
@@ -48967,7 +49189,7 @@ Use Bearer Auth (header Authorization).
 
         - `content: string or ResponseInputMessageContentList`
 
-          Text, image, or audio input to the model, used to generate a response.
+          Text, image, or file input to the model, used to generate a response.
           Can also contain previous assistant responses.
 
           - `TextInput = string`
@@ -51606,7 +51828,7 @@ Use Bearer Auth (header Authorization).
 
           - `"developer"`
 
-        - `tools: array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
+        - `tools: array of ReplayTool`
 
           A list of additional tools made available at this item.
 
@@ -52630,9 +52852,9 @@ Use Bearer Auth (header Authorization).
 
           The unique ID of the configuration update item.
 
-        - `reasoning: optional object { effort }`
+        - `reasoning: optional object { effort, experimental }`
 
-          Updates to reasoning configuration. Only effort is supported.
+          Update the reasoning settings.
 
           - `effort: optional ReasoningEffort or null (default: "medium")`
 
@@ -52652,6 +52874,18 @@ Use Bearer Auth (header Authorization).
             - `"xhigh"`
 
             - `"max"`
+
+          - `experimental: optional object { persistent }`
+
+            - `persistent: optional object { deadline }`
+
+              To enable persistent reasoning, set `deadline` to `"24h"`, enable the `clock` tool, and omit `reasoning.effort` or set it to null. Tool results and mid-turn instructions keep the existing deadline. A new user turn after a final answer starts another 24 hours.
+
+              - `deadline: "24h"`
+
+                Allow up to 24 hours for the turn, including time spent waiting for tools. The `reasoning_deadline` item records the exact UTC cutoff.
+
+                - `"24h"`
 
         - `text: optional object { format }`
 
@@ -52772,6 +53006,68 @@ Use Bearer Auth (header Authorization).
           - `"completed"`
 
           - `"incomplete"`
+
+      - `ReasoningDeadline object { id, deadline, reason, type }`
+
+        - `id: string`
+
+        - `deadline: string`
+
+          RFC 3339 timestamp in UTC.
+
+          `pattern: (Z|[+]00:00)$`
+
+        - `reason: "activated" or "turn_start" or "updated"`
+
+          - `"activated"`
+
+          - `"turn_start"`
+
+          - `"updated"`
+
+        - `type: "reasoning_deadline" (default: "reasoning_deadline")`
+
+          - `"reasoning_deadline"`
+
+      - `CurrentTimeReminder object { id, current_time, type }`
+
+        - `id: string`
+
+        - `current_time: string`
+
+          RFC 3339 timestamp in UTC.
+
+          `pattern: (Z|[+]00:00)$`
+
+        - `type: "current_time_reminder" (default: "current_time_reminder")`
+
+          - `"current_time_reminder"`
+
+      - `ClockCall object { id, call_id, type }`
+
+        - `id: string`
+
+        - `call_id: string`
+
+        - `type: "clock_call" (default: "clock_call")`
+
+          - `"clock_call"`
+
+      - `ClockCallOutput object { id, call_id, output, type }`
+
+        - `id: string`
+
+        - `call_id: string`
+
+        - `output: string`
+
+          RFC 3339 timestamp in UTC.
+
+          `pattern: (Z|[+]00:00)$`
+
+        - `type: "clock_call_output" (default: "clock_call_output")`
+
+          - `"clock_call_output"`
 
       - `Compaction object { encrypted_content, type, id }`
 

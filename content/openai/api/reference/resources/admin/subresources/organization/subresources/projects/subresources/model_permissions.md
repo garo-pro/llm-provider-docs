@@ -98,7 +98,7 @@ curl https://api.openai.com/v1/organization/projects/proj_abc/model_permissions 
     "object": "project.model_permissions",
     "mode": "allow_list",
     "model_ids": [
-        "gpt-6.2-astra",
+        "gpt-6.3-astra",
         "gpt-6.2-sol"
     ]
 }

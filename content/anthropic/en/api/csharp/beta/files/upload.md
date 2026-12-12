@@ -278,10 +278,7 @@ using System;
 using System.Text;
 using Anthropic.Models.Beta.Files;
 
-FileUploadParams parameters = new()
-{
-    File = Encoding.UTF8.GetBytes("Example data")
-};
+FileUploadParams parameters = new() { File = Encoding.UTF8.GetBytes("Example data") };
 
 var betaFileMetadata = await client.Beta.Files.Upload(parameters);
 

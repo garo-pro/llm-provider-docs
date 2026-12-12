@@ -5,6 +5,8 @@ URL Source: https://openai.com/index/gpt-6-astra
 Markdown Content:
 ## A new generation of intelligence
 
+**Update on December 11, 2026:** *Learn about* [*GPT‑6.3 Astra*](https://openai.com/index/introducing-gpt-6-3-astra/).
+
 **Update on November 17, 2026:**  *Learn about OpenAI's latest model:* [*GPT‑6.2 Astra and Sol*](https://openai.com/index/introducing-gpt-6-2-astra-sol/).
 
 **Update on September 29, 2026:**  *Learn about OpenAI's latest model:* *GPT‑6 .1 Sol**.*

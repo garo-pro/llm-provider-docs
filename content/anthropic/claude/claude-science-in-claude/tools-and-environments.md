@@ -27,7 +27,7 @@ With Claude Science, Claude runs code in Anthropic's cloud by default, or on [yo
 
 Claude writes and runs Python code, R code, and shell commands. In the cloud, NumPy, pandas, SciPy, Matplotlib, and other common scientific packages are ready to use. To check for a package, ask Claude in a chat. To use R or install more packages, turn on **Use the internet while making files** (in some accounts, **Allow network egress**). On Team and Enterprise plans, an Owner controls this setting.
 
-On your own computer, Claude can use Python and R with common packages. R downloads the first time you use it, and Claude installs any other Python package your task needs. Code there can download Python packages but can't reach other websites, and steps that need conda or other R packages run in the cloud.
+On your own computer, Claude can use Python and R with common packages. R downloads the first time you use it, and Claude can install other Python, conda, CRAN, and Bioconductor packages your task needs. Bioconductor data packages, such as GO.db, don't work there yet. Code there can download packages but can't reach other websites.
 
 Claude Science doesn't work in Incognito chats.
 

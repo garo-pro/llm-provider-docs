@@ -48,7 +48,7 @@ const requests = new AbortController();
 const agent = await client.beta.agents.create(
   {
     name: "Personal assistant",
-    model: "gpt-6.2-astra",
+    model: "gpt-6.3-astra",
     instructions:
       "You are a personal assistant. Deliver useful, well-sourced answers within the user's time constraints. " +
       "Ask for clarification when it would materially improve the result, and keep making progress while a reply is pending. " +
@@ -87,7 +87,7 @@ const agent = await client.beta.agents.create(
 async def create_agent(client: AsyncOpenAI):
     return await client.beta.agents.create(
         name="Personal assistant",
-        model="gpt-6.2-astra",
+        model="gpt-6.3-astra",
         experimental={"time_awareness": True},
         instructions=(
             "You are a personal assistant. Deliver useful, well-sourced answers "
@@ -120,7 +120,7 @@ async def create_agent(client: AsyncOpenAI):
 func createAgent(ctx context.Context, client *openai.Client) (*openai.Agent, error) {
 	return client.Beta.Agents.New(ctx, openai.BetaAgentNewParams{
 		Name:  openai.String("Personal assistant"),
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Instructions: openai.String("You are a personal assistant. Deliver useful, well-sourced answers within the user's time constraints. " +
 			"Ask for clarification when it would materially improve the result, and keep making progress while a reply is pending. " +
 			"State important uncertainties."),
@@ -153,7 +153,7 @@ var agent =
         .create(
             AgentCreateParams.builder()
                 .name("Personal assistant")
-                .model("gpt-6.2-astra")
+                .model("gpt-6.3-astra")
                 .instructions(
                     "You are a personal assistant. Deliver useful, well-sourced answers"
                         + " within the user's time constraints. Ask for clarification when it"
@@ -202,7 +202,7 @@ var agent =
 def create_agent(client)
   client.beta.agents.create(
     name: "Personal assistant",
-    model: "gpt-6.2-astra",
+    model: "gpt-6.3-astra",
     experimental: { time_awareness: true },
     instructions: "You are a personal assistant. Deliver useful, well-sourced answers " \
       "within the user's time constraints. Ask for clarification when it would " \
@@ -245,7 +245,7 @@ agent=$(curl --fail-with-body --silent --show-error --max-time 30 \
   --data-binary @- <<'JSON'
 {
   "name": "Personal assistant",
-  "model": "gpt-6.2-astra",
+  "model": "gpt-6.3-astra",
   "instructions": "You are a personal assistant. Deliver useful, well-sourced answers within the user's time constraints. Ask for clarification when it would materially improve the result, and keep making progress while a reply is pending. State important uncertainties.",
   "experimental": {"time_awareness": true},
   "tools": [
@@ -993,7 +993,7 @@ try {
   const agent = await client.beta.agents.create(
     {
       name: "Personal assistant",
-      model: "gpt-6.2-astra",
+      model: "gpt-6.3-astra",
       instructions:
         "You are a personal assistant. Deliver useful, well-sourced answers within the user's time constraints. " +
         "Ask for clarification when it would materially improve the result, and keep making progress while a reply is pending. " +
@@ -1144,7 +1144,7 @@ client = AsyncOpenAI(max_retries=0)
 async def create_agent(client: AsyncOpenAI):
     return await client.beta.agents.create(
         name="Personal assistant",
-        model="gpt-6.2-astra",
+        model="gpt-6.3-astra",
         experimental={"time_awareness": True},
         instructions=(
             "You are a personal assistant. Deliver useful, well-sourced answers "
@@ -1389,7 +1389,7 @@ import (
 func createAgent(ctx context.Context, client *openai.Client) (*openai.Agent, error) {
 	return client.Beta.Agents.New(ctx, openai.BetaAgentNewParams{
 		Name:  openai.String("Personal assistant"),
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Instructions: openai.String("You are a personal assistant. Deliver useful, well-sourced answers within the user's time constraints. " +
 			"Ask for clarification when it would materially improve the result, and keep making progress while a reply is pending. " +
 			"State important uncertainties."),
@@ -1738,7 +1738,7 @@ public final class MeetingPreparation {
               .create(
                   AgentCreateParams.builder()
                       .name("Personal assistant")
-                      .model("gpt-6.2-astra")
+                      .model("gpt-6.3-astra")
                       .instructions(
                           "You are a personal assistant. Deliver useful, well-sourced answers"
                               + " within the user's time constraints. Ask for clarification when it"
@@ -2013,7 +2013,7 @@ require "timeout"
 def create_agent(client)
   client.beta.agents.create(
     name: "Personal assistant",
-    model: "gpt-6.2-astra",
+    model: "gpt-6.3-astra",
     experimental: { time_awareness: true },
     instructions: "You are a personal assistant. Deliver useful, well-sourced answers " \
       "within the user's time constraints. Ask for clarification when it would " \
@@ -2591,7 +2591,7 @@ input=$(jq -nc --arg meeting "$meeting" --arg delivery "$delivery" '[{
 }]')
 configuration=$(cat <<'JSON'
 {
-  "model": "gpt-6.2-astra",
+  "model": "gpt-6.3-astra",
   "instructions": "You are a personal assistant. Deliver useful, well-sourced answers within the user's time constraints. Ask for clarification when it would materially improve the result, and keep making progress while a reply is pending. State important uncertainties.",
   "tools": [
     {"type": "web_search"},
@@ -2635,7 +2635,7 @@ Refresh the clock and create a response
 function request(input: OpenAI.Responses.ResponseInput) {
   return client.responses.create(
     {
-      model: "gpt-6.2-astra",
+      model: "gpt-6.3-astra",
       instructions,
       tools,
       store: true,
@@ -2664,7 +2664,7 @@ async def start_response(input_items, previous_response_id, delivery_cutoff):
         raise TimeoutError
     current_time = datetime.now(UTC).isoformat(timespec="seconds")
     return await client.responses.create(
-        model="gpt-6.2-astra",
+        model="gpt-6.3-astra",
         instructions=instructions,
         tools=tools,
         previous_response_id=previous_response_id,
@@ -2683,7 +2683,7 @@ func startResponse(ctx context.Context, client *openai.Client, input responses.R
 	clock := responses.ResponseInputItemParamOfMessage(
 		"Current time: "+time.Now().UTC().Format(time.RFC3339)+".", "developer")
 	params := responses.ResponseNewParams{
-		Model:        "gpt-6.2-astra",
+		Model:        "gpt-6.3-astra",
 		Tools:        meetingTools(),
 		Instructions: openai.String(instructions),
 		Store:        openai.Bool(true),
@@ -2700,7 +2700,7 @@ func startResponse(ctx context.Context, client *openai.Client, input responses.R
 private AsyncStreamResponse<ResponseStreamEvent> request(List<ResponseInputItem> input) {
   var params =
       ResponseCreateParams.builder()
-          .model("gpt-6.2-astra")
+          .model("gpt-6.3-astra")
           .instructions(instructions)
           .tools(tools)
           .store(true)
@@ -2731,7 +2731,7 @@ def start_response(client, input, previous_id)
     content: "Current time: #{Time.now.utc.iso8601}."
   }
   params = {
-    model: "gpt-6.2-astra",
+    model: "gpt-6.3-astra",
     tools: TOOLS,
     instructions: INSTRUCTIONS,
     store: true,

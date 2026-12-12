@@ -4,6 +4,8 @@
 
 > Multimodality refers to a model's ability to understand and generate content using various input types—such as text, images, audio, and video.
 
+- [Guide on Evaluating & Tuning GPT-Live Conversations with Audio Understanding](/cookbook/examples/audio/audio_understanding_voice_tuning_guide.md): Automate listening checks, use audio evidence to revise voice and session prompts, and compare recordings across languages and longer conversations.
+- [Evaluating and tuning GPT-Live voices with Audio Understanding](/cookbook/examples/audio/audio_understanding_voice_tuning.md): Use Python to replay recordings in Hindi, Spanish, and Arabic, inspect evaluation scores, and compare changes to GPT-Live voices and prompts.
 - [Catch product and campaign mistakes with the Decisions API](/cookbook/examples/decisions/product_content_review/product_content_review.md): Implement notebook-only listing and campaign reviews with catalog JSON, approved reference images, and named Decisions API checks.
 - [Build a voice agent that follows an SOP](/cookbook/articles/sop_to_voice_agent_builder.md): Turn a written SOP into prompts, tools, and application checks that keep a voice agent on the right procedure when a caller changes their request or corrects an answer.
 - [GPT-Live evaluation guide](/cookbook/examples/audio/voice_agent_evaluation.md): Evaluate full-duplex voice agents with controlled requests, recorded audio, and simulated conversations, measuring interaction quality and verified task outcomes.

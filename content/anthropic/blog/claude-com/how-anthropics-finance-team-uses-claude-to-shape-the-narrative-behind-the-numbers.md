@@ -48,8 +48,8 @@ I also keep separate projects for separate audiences: one for the monthly review
 
 Across the financial organization, my colleagues use many of the [skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude) that are now packaged into Claude [plugins for financial services (opens in new tab)](https://www.anthropic.com/news/finance-agents). Here are a few examples of how the CFO organization uses Claude today:
 
-- **Finance & strategy:** Interactive forecasting and cohort dashboards built from a prompt by analysts themselves: no SQL or engineering involvement needed. A daily revenue and metrics digest lands in leadership’s Slack at 7 am.
-- **Accounting:** GL-to-subledger and bank reconciliations, with breaks classified and reviewer commentary drafted as a first pass. Flux runs on all three financial statements. Anyone on the team can ask Claude a question in Slack and get a sourced answer.
+- **Finance & strategy:** Interactive forecasting and cohort dashboards[built from a prompt by analysts themselves (opens in new tab)](https://claude.com/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude) : no SQL or engineering involvement needed. A daily revenue and metrics digest lands in leadership’s Slack at 7 am.
+- **Accounting:** GL-to-subledger and bank reconciliations, with breaks classified and reviewer commentary drafted as a first pass. Flux runs on all three financial statements. Anyone on the team can[ask Claude a question in Slack (opens in new tab)](https://claude.com/resources/articles/self-service-data-analytics-in-slack-how-anthropic-deploys-claude-tag-for-ad-hoc-questions) and get a sourced answer.
 - **Corporate development and IR:** Screening reports for three to four acquisition targets a day, built from notes and public data, then rolled up into memos in minutes. The team spends their time on judgment and making the call, not on the first draft.
 - **Tax & treasury:** Transfer pricing, R&D credit, and nexus questions answered with primary-source citations. Indirect-tax and cash reconciliations run on the same skill pattern as accounting.
 

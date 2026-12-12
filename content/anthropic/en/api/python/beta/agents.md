@@ -943,15 +943,21 @@ Create Agent
 
       minLength: 1
 
-    - `input_schema: BetaManagedAgentsCustomToolInputSchemaParam`
+    - `input_schema: InputSchema`
 
       JSON Schema defining the expected input parameters for the tool.
 
-      - `type: Literal["object"]`
+      - `class BetaManagedAgentsCustomToolInputSchema`
 
-      - `properties: Optional[Dict[str, object]]`
+        JSON Schema for custom tool input parameters.
 
-      - `required: Optional[List[str]]`
+        - `type: Literal["object"]`
+
+        - `properties: Optional[Dict[str, object]]`
+
+        - `required: Optional[List[str]]`
+
+      - `Dict[str, object]`
 
     - `name: str`
 
@@ -5103,15 +5109,21 @@ Update Agent
 
       minLength: 1
 
-    - `input_schema: BetaManagedAgentsCustomToolInputSchemaParam`
+    - `input_schema: InputSchema`
 
       JSON Schema defining the expected input parameters for the tool.
 
-      - `type: Literal["object"]`
+      - `class BetaManagedAgentsCustomToolInputSchema`
 
-      - `properties: Optional[Dict[str, object]]`
+        JSON Schema for custom tool input parameters.
 
-      - `required: Optional[List[str]]`
+        - `type: Literal["object"]`
+
+        - `properties: Optional[Dict[str, object]]`
+
+        - `required: Optional[List[str]]`
+
+      - `Dict[str, object]`
 
     - `name: str`
 
@@ -10044,15 +10056,21 @@ print(beta_managed_agents_agent.id)
 
     minLength: 1
 
-  - `input_schema: BetaManagedAgentsCustomToolInputSchemaParam`
+  - `input_schema: InputSchema`
 
     JSON Schema defining the expected input parameters for the tool.
 
-    - `type: Literal["object"]`
+    - `class BetaManagedAgentsCustomToolInputSchema`
 
-    - `properties: Optional[Dict[str, object]]`
+      JSON Schema for custom tool input parameters.
 
-    - `required: Optional[List[str]]`
+      - `type: Literal["object"]`
+
+      - `properties: Optional[Dict[str, object]]`
+
+      - `required: Optional[List[str]]`
+
+    - `Dict[str, object]`
 
   - `name: str`
 
@@ -10186,7 +10204,7 @@ print(beta_managed_agents_agent.id)
 
   - `type: Literal["medium"]`
 
-### Beta Managed Agents Effort Xhigh
+### Beta Managed Agents Effort XHigh
 
 - `class BetaManagedAgentsEffortXhigh`
 

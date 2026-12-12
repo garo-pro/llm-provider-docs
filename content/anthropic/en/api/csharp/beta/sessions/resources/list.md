@@ -299,10 +299,7 @@ List Session Resources
 using System;
 using Anthropic.Models.Beta.Sessions.Resources;
 
-ResourceListParams parameters = new()
-{
-    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7"
-};
+ResourceListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
 
 var page = await client.Beta.Sessions.Resources.List(parameters);
 await foreach (var item in page.Paginate())

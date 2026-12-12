@@ -275,7 +275,7 @@ These need managed settings on the computer. If you can't do without one, [keep 
 * **The plugins and MCP servers that you install for developers**: the console can't install them in the terminal
 * **Allow rules (`permissions.allow`), the default permission mode, `agent`, and `skillOverrides`**: the console can't set these. The computer's values stay in force after the sign-in. This requires Claude Code 2.1.337 or later.
 * **`requiredMinimumVersion`, `cleanupPeriodDays`, `allowedProviders`, and the managed `CLAUDE.md` text**: the console has no place for these. Claude Code also ignores anything else that isn't on [the JSON's list](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#settings-that-claude-code-applies).
-* **`strictKnownMarketplaces`, `allowManagedPermissionRulesOnly`, `sandbox.filesystem.allowManagedReadPathsOnly`, and Auto mode's deny rules (`autoMode`)**: Claude Code ignores these in the JSON
+* **`strictKnownMarketplaces`, `allowManagedPermissionRulesOnly`, `sandbox.filesystem.allowManagedReadPathsOnly`, and Auto mode's deny rules (`autoMode`)**: Claude Code ignores these in the JSON. The **Auto mode rules** field, on the **Capabilities** page, applies to Cowork sessions and Code sessions in Claude Desktop, not to Claude Code in the terminal or in VS Code.
 
 After you remove the managed settings from a computer, their rules also stop applying in Code sessions in Claude Desktop, unless a field on the **Desktop 3P** pages sets them.
 
@@ -288,7 +288,7 @@ Turn on the **Allow sign-in from Claude Code in terminals and IDEs** switch, for
 * **If the sign-in flow of your gateway or Amazon Bedrock proxy is `broker`**: take the last step of [Allow browser sign-in where your gateway uses the Entra broker](https://claude.com/docs/third-party/claude-desktop/entra-broker.md#allow-browser-sign-in-where-your-gateway-uses-the-entra-broker) instead. It turns on both switches, for a group or for everyone.
 * **If the sign-in flow of in-app Workforce Identity or Entra ID sign-in is `broker`, and you want Claude Code to sign developers in with the browser**: take the last step of [Allow browser sign-in where your gateway uses the Entra broker](https://claude.com/docs/third-party/claude-desktop/entra-broker.md#allow-browser-sign-in-where-your-gateway-uses-the-entra-broker) instead, after the first two steps there. If you turn on only the first switch, the developers' own Google Cloud or Azure credentials sign model requests.
 
-The switch is off by default, and it doesn't affect Claude Desktop. While it's off, a developer who tries to sign in sees a message: `You chose an organization that is managed in Anthropic's Enterprise Admin Console`, and Claude Code doesn't save the sign-in. If you turn the switch off later, Claude Code won't start for signed-in developers, and it shows why.
+The switch is off by default, and it doesn't affect Claude Desktop. While it's off, a developer who tries to sign in sees a message: `You chose an organization that is managed in Anthropic's Enterprise Admin Console`, and Claude Code doesn't save the sign-in. If you turn the switch off later, Claude Code won't start for signed-in developers, and it shows why. A session that's already open can keep using your connection and the settings that it already has until the developer exits the session. To stop that session's model requests sooner, [remove the developer's access to your provider or gateway](#remove-a-developer).
 
 ## Remove the managed settings from the computers
 
@@ -336,6 +336,7 @@ The sign-in lasts up to about a month. When Claude Code says that your organizat
 
 Developers may also see these, or ask you about them:
 
+* **`The organization's settings won't apply on this computer`**: the computer has Claude Code managed settings, so the computer ignores your console. To fix this, [move the managed settings into the console](#move-your-managed-settings-into-the-console) and then [remove them from the computer](#remove-the-managed-settings-from-the-computers). Or add your organization's ID to the computer's managed settings as [`forceLoginOrgUUID`](#keep-managed-settings-beside-the-console). If developers need an API key, add the ID as [`allowedAdminConsoleOrgUUIDs`](#name-your-organization-on-computers-that-need-an-api-key) instead.
 * **Managed settings require approval**: in an interactive terminal session, Claude Code asks the developer to approve some of your settings before it uses them, such as your gateway's address or your provider's base URL. To approve, the developer selects **Yes, I trust these settings**. If they decline, Claude Code exits and asks again at the next start. `claude -p` and the VS Code extension don't ask, and they use the settings immediately.
 * **Select login method**: the developer selects **Your organization** if it's listed, and otherwise **Claude account with subscription**. Then they select your organization in the browser again.
 * **`Could not load AWS credentials`, or the same for Google Cloud or Azure**: the developer has no working credentials for your cloud provider

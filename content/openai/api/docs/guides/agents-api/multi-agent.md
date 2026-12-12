@@ -197,7 +197,7 @@ With `environment.type: "none"`, include the initial `input` in the create reque
 
 `agent.model` sets the main agent's model. To request a model for a subagent, name the task and the model ID in `agent.instructions`. For example:
 
-> Use `gpt-6.2-sol` for subagents that summarize release notes. Use `gpt-6.2-astra` for subagents that review migration steps.
+> Use `gpt-6.2-sol` for subagents that summarize release notes. Use `gpt-6.3-astra` for subagents that review migration steps.
 
 Use models available to your project. The main agent can choose a different model. Listing models in the instructions doesn't enforce an allowlist.
 

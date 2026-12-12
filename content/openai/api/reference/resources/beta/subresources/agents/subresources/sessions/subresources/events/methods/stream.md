@@ -1462,7 +1462,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
           - `"daybreak_red"`
 
-      - `expires_after: optional object { anchor, minutes }  or null`
+      - `expires_after: optional AgentSessionExpiration or null`
 
         Inactivity timeout, or null if the session does not expire.
 
@@ -3000,7 +3000,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
       `minLength: 0`
 
-  - `AgentSessionExpired object { event_id, session, type, obfuscation }`
+  - `AgentSessionExpiredEvent object { event_id, session, type, obfuscation }`
 
     Emitted before the stream closes when the session expires.
 

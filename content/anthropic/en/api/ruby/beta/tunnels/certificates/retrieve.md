@@ -228,7 +228,10 @@ require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
 
-beta_tunnel_certificate = anthropic.beta.tunnels.certificates.retrieve("certificate_id", tunnel_id: "tunnel_id")
+beta_tunnel_certificate = anthropic.beta.tunnels.certificates.retrieve(
+  "certificate_id",
+  tunnel_id: "tunnel_id"
+)
 
 puts(beta_tunnel_certificate)
 ```

@@ -9844,7 +9844,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
   - `toolset_name: "browser"`
 
-### Browser Javascript Exec Config
+### Browser JavaScript Exec Config
 
 - `browser_javascript_exec_config: object`
 
@@ -9858,7 +9858,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
     Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-### Browser Javascript Exec Input
+### Browser JavaScript Exec Input
 
 - `browser_javascript_exec_input: object`
 
@@ -9874,7 +9874,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
     Tab to act on. Defaults to the active tab when omitted.
 
-### Browser Javascript Exec Tool Use Block
+### Browser JavaScript Exec Tool Use Block
 
 - `browser_javascript_exec_tool_use_block: object`
 
@@ -30586,7 +30586,7 @@ There's no CLI example for this platform. This method's HTTP page has a cURL one
 
     minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]+$
 
-### Tool Search Tool Bm25 20251119
+### Tool Search Tool BM25 20251119
 
 - `tool_search_tool_bm25_20251119: object`
 

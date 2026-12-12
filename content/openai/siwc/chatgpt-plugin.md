@@ -6,13 +6,16 @@ Sign in with ChatGPT is currently available to selected commercial partners
   through a limited trial. To join the waitlist, contact your OpenAI
   representative.
 
-Add Sign in with ChatGPT to let users sign in to your connector with their
-ChatGPT account. They start the flow by selecting **Continue with ChatGPT** in
-ChatGPT's plugin modal.
+Let users sign in to your service with their ChatGPT account when they
+connect your [plugin](https://developers.openai.com/plugins/concepts/plugins).
 
-When a user starts this flow, ChatGPT begins your connector's OAuth flow. Your
-application validates the OpenAI ID token, then completes connector
-authorization.
+The plugin is the package you publish and users install. Its optional
+MCP server provides the tools ChatGPT can call. The _connector_ is the
+integration users authorize to give ChatGPT access to your service.
+
+When a user selects **Continue with ChatGPT** in the plugin dialog, ChatGPT
+starts your connector's OAuth flow. Your application validates the OpenAI ID
+token, then completes connector authorization.
 
 
 

@@ -10167,7 +10167,7 @@ puts(beta_managed_agents_agent)
 
   - `type: :medium`
 
-### Beta Managed Agents Effort Xhigh
+### Beta Managed Agents Effort XHigh
 
 - `class BetaManagedAgentsEffortXhigh`
 
