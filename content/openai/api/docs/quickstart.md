@@ -49,6 +49,8 @@ Each OpenAI SDK automatically reads your API key from the system environment.
 
 ## Install the OpenAI SDK and Run an API Call
 
+API usage is billed to the organization that owns your API key, separately from ChatGPT. Before running these examples, select that organization and check its [billing settings](https://platform.openai.com/settings/organization/billing/overview) for available credits. [Eligible ChatGPT subscribers](https://developers.openai.com/api/docs/guides/chatgpt-api-credits.md#eligibility) can [claim API credits and verify the grant](https://developers.openai.com/api/docs/guides/chatgpt-api-credits.md#claim-your-credits). If no credits remain, [add paid API credits](https://developers.openai.com/api/docs/guides/chatgpt-api-credits.md#when-your-free-credits-run-out).
+
 
 
 TypeScript
@@ -189,7 +191,7 @@ Add the OpenAI Java SDK to your project's `pom.xml`.
 <dependency>
   <groupId>com.openai</groupId>
   <artifactId>openai-java</artifactId>
-  <version>5.1.0</version>
+  <version>5.2.0</version>
 </dependency>
 ```
 
@@ -342,7 +344,7 @@ Learn more about prompting, message roles, and building conversational apps.
 
 [Go to billing](https://platform.openai.com/account/billing/overview)
 
-Congrats on running a free test API request! Start building real applications with higher limits and use [our models](https://developers.openai.com/api/docs/models) to generate text, audio, images, videos and more.
+Congrats on running your first API request! Start building real applications with higher limits and use [our models](https://developers.openai.com/api/docs/models) to generate text, audio, images, videos and more.
 
 
 

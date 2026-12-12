@@ -236,6 +236,12 @@ Some key lifecycle events are emitted only once, while others are emitted multip
 - `error`
 ```
 
+Keep streamed text provisional until you receive [`response.completed`](https://developers.openai.com/api/reference/resources/responses/streaming-events#response.completed). The `response.output_text.done` event finalizes one text part; it does not confirm that the whole response succeeded. Handle `response.incomplete`, `response.failed`, and `error` separately.
+
+After iteration ends, check whether you received a response completion, failure, or incomplete event. If none arrived and you have not already handled an error, report an interrupted response. The iterator can return without an exception even when the response is unfinished. Keep the partial text marked as incomplete.
+
+For a response created with `background: true` and `stream: true`, [resume the same response's stream](https://developers.openai.com/api/docs/guides/background.md#streaming-a-background-response) from the last saved event cursor instead of creating a second response.
+
 For a full list of events you can listen for, see the [API reference for streaming](https://developers.openai.com/api/reference/resources/responses).
 
 
