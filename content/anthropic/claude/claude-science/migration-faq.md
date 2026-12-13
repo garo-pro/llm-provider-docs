@@ -180,7 +180,18 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 >    * **Windows:** Paste `%USERPROFILE%\.claude-science\orgs` in File Explorer's address bar, then search for `*figure*`.
 > 2. Copy the files you need. Each version is a separate file, with a name like `v1a2b3c4d_Figure2.png`. Don't move, rename, or edit the originals, so you can still add them to Claude.
 >
-> These steps don't include chats. If you can't add your chats to Claude, see [What if my organization doesn't allow adding my app work to Claude?](#what-if-my-organization-doesnt-allow-adding-my-app-work-to-claude)
+> These steps don't include chats. See [How do I read my chats without the app?](#how-do-i-read-my-chats-without-the-app)
+
+> [accordion] How do I read my chats without the app?
+>
+> Add them to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science). If you can't, and your organization allows [Claude Code](https://code.claude.com/docs/en/overview), it can save your chats as files on your computer.
+>
+> 1. Quit the standalone Claude Science app, and start Claude Code on the same computer or server.
+> 2. Paste this prompt. If you [chose another location](#what-if-i-used-another-computer-or-a-server-or-uninstalled-the-app), name its **orgs** folder too.
+>
+> ```text wrap theme={null}
+> Export all my Claude Science app chats from the operon-cli.db files in ~/.claude-science/orgs to Markdown in a new folder. Work from copies, including any -wal files, and don't change the originals.
+> ```
 
 > [accordion] Do Claude Science plugins work in Claude Code?
 >

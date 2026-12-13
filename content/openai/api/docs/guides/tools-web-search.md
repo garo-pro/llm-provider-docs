@@ -216,8 +216,7 @@ When your interface displays web results or information from them, you must
 | `gpt-4o-search-preview` or `gpt-4o-mini-search-preview` | Migrate to Responses `web_search`, or use `gpt-5-search-api` if you must stay on Chat Completions       | The preview search models are deprecated and shut down on 2026-07-23                                     |
 | Chat Completions search integrations                    | Use `gpt-5-search-api`, or migrate to Responses `web_search` for more tool controls and optional search | Chat Completions search models always search before responding; Responses search is a tool               |
 | `o4-mini` in Responses                                  | Migrate to a supported reasoning model with `web_search`                                                | [The model shut down on October 23, 2026](https://developers.openai.com/api/docs/deprecations.md#2026-04-22-legacy-gpt-model-snapshots)  |
-
-For integrations still using `gpt-5`, web search requires reasoning effort above `minimal`.
+| `gpt-5` in Responses                                    | Migrate to `gpt-6.2-sol` with `web_search`. If `reasoning.effort` is `minimal`, set it to `low`.        | [Update parameters](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md#update-api-and-model-parameters)   |
 
 ## Search context size
 
