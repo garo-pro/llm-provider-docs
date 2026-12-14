@@ -879,7 +879,7 @@ Compare GPT-6.3 Astra with GPT-6.2 Astra and adapt your prompts for longer tasks
 
 ### Prompting best practices for GPT-6.3
 
-Start with the [GPT-6.3 prompting best practices](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-prompting-best-practices), then try the suggestions below for your task.
+Start with the [GPT-6.3 prompting best practices](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md#prompting-best-practices), then try the suggestions below for your task.
 
 
 

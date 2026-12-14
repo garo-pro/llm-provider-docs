@@ -65,7 +65,7 @@ When reasoning effort is not `none`, remove `temperature`, `top_p`, and
 `message.output_text.logprobs` from the Responses `include` array. Check
 [data residency eligibility](https://developers.openai.com/api/docs/guides/data-residency.md#which-models-and-features-are-eligible-for-data-residency)
 before selecting a model or processing tier. See the
-[GPT-6.3 migration guide](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-migrating-from-gpt-62-astra)
+[GPT-6.3 migration guide](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md#migrating-from-gpt-62-astra)
 for settings to update when moving from GPT-6.2 Astra. Run representative evals before changing prompts or adding new
 capabilities. Compare task success, latency, input, output, reasoning, and
 cache-write tokens, and cost per successful task.
@@ -263,7 +263,7 @@ Prefer `text.verbosity` to control the default level of detail, then use the
 prompt to specify required content, structure, and length.
 
 Prompts also affect quality, token usage, cost, and latency. Review the
-[GPT-6.3 prompting best practices](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-prompting-best-practices)
+[GPT-6.3 prompting best practices](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md#prompting-best-practices)
 when you tune verbosity and define how agents verify their work.
 
 Set lower verbosity for compact output

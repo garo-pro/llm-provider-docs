@@ -161,7 +161,7 @@ Work with the Realtime session lifecycle and event model.
 
 
 
-[WebRTC connection](https://developers.openai.com/api/docs/guides/voice-webrtc.md)
+[WebRTC connection](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime#overview)
 
 Connect browser and mobile audio directly to a Realtime session.
 

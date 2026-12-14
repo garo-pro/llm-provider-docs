@@ -2461,9 +2461,11 @@ if __name__ == "__main__":
 ```
 
 
-You can find working examples in the SDK repositories.
+The snippets above use placeholder executors that do not run commands. Their approval callbacks automatically approve every call for demonstration purposes. Before connecting a real executor, replace the callback with an explicit operator decision for each call and reject calls without approval. Follow the [local shell sandbox requirements](#local-shell-mode).
 
-[Shell tool example - TypeScript](https://github.com/openai/openai-agents-js/blob/main/examples/tools/shell.ts)
+The SDK repository examples below show operator approval prompts. Approved commands run on the host with access to its files and network; these examples do not provide sandbox isolation.
+
+[Shell tool example - TypeScript](https://github.com/openai/openai-agents-js/blob/main/examples/tools/local-shell.ts)
 
 TypeScript example for the shell tool in the Agents SDK.
 

@@ -8,7 +8,11 @@ The `/v1/prompts` endpoint and reusable prompt objects [shut
 
 To migrate away from **Prompts** in the OpenAI API platform, move the prompt content out of the managed `prompt` object and into your application code. This gives you more control over review, testing, deployment, and versioning.
 
-Find the prompt IDs and pinned versions in your application. Look for the corresponding text and settings in source control, exports, or test fixtures. Recreate each version still in use, including its variables, message roles, and model settings. If you only have an ID, rebuild the instructions from the behavior your application requires and compare its output with the expected results in your test cases.
+Find the prompt IDs and pinned versions in your application. Look for the corresponding text and settings in source control, exports, or test fixtures.
+
+If you previously used the prompt in a Responses API request, select the original project and open [API Logs → Responses](https://platform.openai.com/logs?api=responses). Open a retained run that used the prompt and check whether its instructions are available to copy. Use any available text to help reconstruct the prompt, replacing request-specific values with variables. This can recover text from a run, but it does not restore the original template or version history.
+
+Recreate each version still in use, including its variables, message roles, and model settings. If you only have an ID, rebuild the instructions from the behavior your application requires and compare its output with the expected results in your test cases.
 
 
 
