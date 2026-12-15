@@ -11,6 +11,8 @@ Over the last two years, memory has grown into a critical part of the ChatGPT ex
 
 This update is available to Plus and Pro users in the US today, and will roll out to additional countries and Free and Go users over the coming weeks.
 
+## How memory has evolved
+
 Memory first launched in April 2024 (also known as saved memories). The feature let you ask ChatGPT to remember information and carry it forward into future chats.
 
 ![Saved memories modal showing a searchable list of personal details, including work, interests, travel, and response preferences.](https://images.ctfassets.net/kftzwdyauwt9/6kVwo3uYRhe81W7gx1uGoR/c7c242fd100e910d28b451eada638b89/Saved_memories.png?w=3840&q=90&fm=webp)
@@ -31,6 +33,8 @@ The memories synthesized by dreaming are reviewable through a summary of them ma
 
 ![Memory summary modal showing a personalized overview of a user’s work, hobbies, travel interests, and community involvement, with options to correct or dismiss specific details.](https://images.ctfassets.net/kftzwdyauwt9/7C8sUaE2XdajvQ8ckphLG5/326a719fbdcfbc3a85e8990155d5aaed/Memory_summary.png?w=3840&q=90&fm=webp)
 
+## How we evaluate memory
+
 When we think about what "good memory" looks like in ChatGPT, a few things come to mind:
 
 1. **Carry forward useful context:** You tell ChatGPT something once, and it remembers that information in your subsequent chats.
@@ -42,6 +46,8 @@ We can evaluate how ChatGPT Plus and Pro memory has improved over time with resp
 1. **2024** : Saved memories
 2. **2025** : Saved memories + Dreaming V0
 3. **2026** : Dreaming V3
+
+## Carrying forward context
 
 When you start a new chat with ChatGPT, you don’t have to introduce yourself from scratch. ChatGPT can save you time and *build on prior context*, especially for complex, long-running projects.
 
@@ -56,6 +62,8 @@ For example, imagine you’re using ChatGPT to shop for new camera gear that’s
 *The model remembers the user’s camera setup and recommends a compatible product.*
 
 We can construct an eval from examples that resemble this where the model is asked to respond to a prompt that requires it to recall factual information about the user. The model is then rewarded if it responds in a way that correctly uses the relevant context. In this evaluation, the new dreaming-based system improves the model's ability to recall relevant facts.
+
+## Following preferences
 
 Memory also helps ChatGPT respond in ways that better match your preferences and constraints.
 
@@ -77,6 +85,8 @@ Preferences can take several forms:
 
 In developing the new memory system, we improved ChatGPT’s ability to apply relevant preferences from past conversations. Following the "I’m vegetarian" example above, we can evaluate whether the model correctly leverages memory to produce vegetarian-friendly dining options when a vegetarian user asks for meal prep suggestions.
 
+## Staying current over time
+
 *Time doesn’t stop when your chat ends.*
 
 Traditional memory systems can become stale. For example, you tell ChatGPT "I’m in Singapore and need a dinner recommendation for tonight." Then, time passes, your trip ends, and you wonder why ChatGPT still thinks you’re in Singapore.
@@ -92,6 +102,8 @@ With dreaming, memories are automatically updated as time passes, allowing ChatG
 *The model provides responses that are relevant to the user’s home location.*
 
 In our memory evaluations, we measure whether ChatGPT can correctly respond to prompts where the passage of time materially affects the correct answer or recommendation. Dreaming provides a substantial lift in this area:
+
+## A more scalable foundation for the future
 
 *At OpenAI, our mission is to ensure that artificial general intelligence benefits all of humanity.*
 

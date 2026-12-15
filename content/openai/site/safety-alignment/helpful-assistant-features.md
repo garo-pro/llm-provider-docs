@@ -3,6 +3,8 @@ Title: Helpful assistant features suppress emergent misalignment
 URL Source: https://openai.com/safety-alignment/helpful-assistant-features
 
 Markdown Content:
+# Helpful assistant features suppress emergent misalignment
+
 Tom Dupre la Tour, in collaboration with the Interpretability team
 
 Published: December 22, 2025

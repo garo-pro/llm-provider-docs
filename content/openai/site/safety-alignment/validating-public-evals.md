@@ -3,6 +3,8 @@ Title: Can public chat data predict real-world AI misalignments?
 URL Source: https://openai.com/safety-alignment/validating-public-evals
 
 Markdown Content:
+# Can public chat data predict real-world AI misalignments?
+
 Hannah Sheahan, Micah Carroll
 
 Published: June 16, 2026

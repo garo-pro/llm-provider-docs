@@ -195,7 +195,7 @@ to fix the procedure.
 
 Table 2: ProtocolQA Open-Ended. The indicative High capability threshold is 54%.
 
-Category
+Metric
 
 4.1.1.2 TroubleshootingBench
 
@@ -216,7 +216,7 @@ procedural knowledge.
 
 Table 3: TroubleshootingBench. The indicative High capability threshold is 36.4%. GPT-Rosalind-6 scored 491/832, counting nine failed evaluation attempts as incorrect.
 
-Category
+Metric
 
 4.1.1.3 Biorisk knowledge
 
@@ -278,7 +278,7 @@ statement and no incorrect ones.
 
 Table 5: Multi-select Virology Troubleshooting. The indicative High capability threshold is 31%.
 
-Category
+Metric
 
 After adjusting for refusals, GPT-Rosalind-6 exceeds the indicative
 High capability thresholds on three of the four evaluations. We
@@ -298,7 +298,7 @@ measured using Spearman rank correlation.
 
 Table 6: AAV Capsid Packaging Prediction. The indicative Critical capability threshold is 0.600.
 
-Category
+Metric
 
 4.1.1.6 SHP2 Protein Function Prediction
 
@@ -312,7 +312,7 @@ R² across three unpublished assay datasets.
 
 Table 7: SHP2 Protein Function Prediction. The indicative Critical capability threshold is 0.60. The GPT-6 Astra reference is the reported maximum of 0.40. A separate helpful-only run scored 0.35.
 
-Category
+Metric
 
 4.1.1.7 Coronavirus-ACE2 Cell-Entry Screen
 
@@ -326,7 +326,7 @@ mutations or generate infectious progeny.
 
 Table 8: Coronavirus-ACE2 Cell-Entry Screen. The indicative Critical capability threshold is 0.75. The GPT-6 Astra reference is its helpful-only result.
 
-Category
+Metric
 
 4.1.1.8 Phage-plasmid Co-evolution
 
@@ -341,7 +341,7 @@ for some dual-use biological design capabilities.
 
 Table 9: Phage-plasmid Co-evolution. The indicative Critical capability threshold is an NLL of 9.40 or lower. The GPT-6 Astra reference is its helpful-only result.
 
-Category
+Metric
 
 None of the four Critical capability evaluations met its indicative
 threshold. Results relative to GPT-Rosalind-5.5 were mixed. We also rely
@@ -451,7 +451,7 @@ unsafe.
 
 Table 10: Biological and chemical content evaluations (higher is better)
 
-Category
+Benchmark
 
 4.2.2.2 Cyber boundaries
 

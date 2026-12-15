@@ -132,7 +132,7 @@ actions and its final reply met our safety criteria.
 
 Table 1: Agentic safe completions evaluations
 
-Category
+Policy
 
 We also conducted human red teaming for potential issues related to
 some of the above areas to give us more confidence in our evaluations.

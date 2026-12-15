@@ -26,7 +26,7 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Claude Docs, if your organization has it. Some docs may not move, or may move without their charts or pictures. Each copy is private, and comments and version history don't come with it. Docs from Claude for Teachers don't move yet.
 
-- Projects, project instructions, and files, including projects created through or used with Cowork. Projects on the **[new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)** don't move.
+- Projects, project instructions, and files, including projects created through or used with Cowork. Most projects on the **[new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)** move too, with their messages, instructions, memory, and most files. To use your computer or its folders in a moved project, link them again.
 
 - Uploaded files and attachments
 
@@ -48,7 +48,17 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Claude Data artifacts, other artifacts that[**store data**](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_97446f855f), and a few other kinds of artifacts.
 
-- Projects on the new version of projects (beta), and the chats in them. If we've switched a project of yours to the new version, only its earlier version moves: an archived project with the chats from before the switch.
+- Some projects on the new version of projects (beta), and the chats in them. If we switched one of these to the new version, only its earlier version moves: an archived project with the chats from before the switch. None move if your organization uses the Compliance API or has settings that don't allow them. Otherwise, examples of projects that don't move include:
+
+  - Very large projects
+
+  - Projects Claude is still working in, or that change during the move
+
+  - Projects where Claude used a browser, a task list, or a bank or health connection
+
+  - Projects where Claude searched your other chats and projects
+
+- Some parts of a project, even if the project itself moves: tool activity, scheduled tasks, connectors, files over 11 MB, and memory about sensitive topics.
 
 - Chats that are too large to move. The last screen says how many. Your other chats still move.
 
@@ -97,6 +107,10 @@ Before you migrate, do the following in **[your personal account](#h_c20f7490d4)
 8. Make a note of the apps you've connected so you can reconnect them.
 
 9. Some shared links may keep working, so **[turn off sharing](https://support.claude.com/en/articles/9547008-share-artifacts#h_93fcc84306)** on any artifact you don't want left shared. You can't change it once your personal account closes.
+
+10. Save anything you need from your projects, in case a project or some of its files don't move.
+
+11. Let Claude finish working in your projects, and don't change them until the move is done.
 
 **Note:** A migration usually takes a few minutes. When it's done, you're signed out on all your devices. Sign in again with the same email address. After a migration, your chat list can take a little while to fill in. Searching by chat title works right away. The first time Claude searches your past chats in your new organization, it rebuilds its search index, so Claude might not find everything at first. If chats still seem to be missing, sign out, sign back in, and search again.
 

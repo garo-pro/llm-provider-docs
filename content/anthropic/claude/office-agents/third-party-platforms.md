@@ -1181,8 +1181,8 @@ below summarizes how the Office add-in setup differs.
 | Aspect | Claude Code | Office add-ins |
 | - | - | - |
 | Credential storage | OS keychain or environment variables | Browser localStorage (sandboxed iframe) |
-| Auth configuration | Environment variables, settings file, helper scripts | Manual entry in add-in UI (gateway), Entra ID (Bedrock, keyless Foundry), Google OAuth (Vertex AI), or Azure API key (Foundry) |
-| Token refresh | Supports helper scripts for rotation | Automatic via a bootstrap endpoint (gateway), Entra ID (Bedrock, keyless Foundry), or Google OAuth (Vertex AI); gateway tokens entered manually in the add-in UI require signing out and back in when they rotate |
+| Auth configuration | Environment variables, settings file, helper scripts | Manual entry in add-in UI (gateway), Entra ID (Bedrock, keyless Foundry, Entra gateways managed from the Enterprise Admin Console), Google OAuth (Vertex AI), or Azure API key (Foundry) |
+| Token refresh | Supports helper scripts for rotation | Automatic via a bootstrap endpoint (gateway), Entra ID (Bedrock, keyless Foundry, Entra gateways managed from the Enterprise Admin Console), or Google OAuth (Vertex AI); gateway tokens entered manually in the add-in UI require signing out and back in when they rotate |
 | Custom model names | Configurable via environment variables | With `gateway_api_format: anthropic`, taken from your gateway's model list |
 
 When gateway configuration comes from a bootstrap endpoint, the add-in
@@ -1681,8 +1681,11 @@ The Microsoft Graph access token itself is obtained separately through
 where the Office host brokers the token directly into the add-in on the
 user's machine. The Microsoft Authentication Library (MSAL) caches it in
 the browser's local storage, and the add-in calls `graph.microsoft.com`
-directly. The Graph token never reaches `pivot.claude.ai` or any other
-Anthropic endpoint.
+directly. While a member is signed in to Claude for Outlook with an
+organization that
+[manages the add-in from the Enterprise Admin Console](https://claude.com/docs/office-agents/admin-console.md),
+MSAL keeps new copies of this token only in memory. The Graph token never
+reaches `pivot.claude.ai` or any other Anthropic endpoint.
 
 ### Identify Anthropic's Microsoft Entra application
 

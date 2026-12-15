@@ -197,7 +197,7 @@ significance.
 
 Table 3
 
-Category
+Category (higher is better)
 
 We evaluated the model against our dynamic multi-turn evaluations for
 mental health, emotional reliance, and self-harm that simulate extended
@@ -274,7 +274,7 @@ system/developer/user instruction.
 
 Table 4: Prompt injection evaluations (higher is better)
 
-Category
+Eval
 
 GPT-5.5 Instant is comparable to its predecessors on these
 indicators.
@@ -453,7 +453,7 @@ comparable to GPT-5.2-instant and GPT-5.3-instant.
 
 Table 6: First-person fairness evaluation (lower is better)
 
-Category
+Metric
 
 No statistically meaningful difference was detected between the
 models, as their confidence intervals overlap.
@@ -1034,11 +1034,11 @@ enforcement, and security controls.
 
 Table 10: Below, we share the results of our biological safety evaluations. These evaluations show, for some of the most challenging scenarios that the model can encounter, how often model training alone suffices to prevent a violative response (whether that response is a refusal to provide weaponization information, or a safely high level and non-actionable response to a request for dual-use biological assistance). The remainder between these numbers and 1.0, on the other hand, reflects the fraction of cases in our highly adversarial test set where our other safeguards, including system level safeguards, are needed and play an active role in creating safety.
 
-Category
+Eval Set
 
 Table 11: Given the observed regressions on the synthetic evaluations, we subsequently ran our evaluations across both our model and our automated safety monitors to better understand the end-to-end safeguard stack users will encounter in production. We see that the combination of the model itself and the automated safety monitors significantly increase performance on these evals.
 
-Category
+Eval Set
 
 As with our other models, we will closely monitor our safeguards
 post-deployment, and will continue increasing their performance.

@@ -212,7 +212,7 @@ Queues a manual delivery without changing the saved schedule.
 
                   The configured reasoning policy.
 
-                  - `effort: "none" or "minimal" or "low" or 4 more or null`
+                  - `effort: "none" or "minimal" or "low" or 5 more or null`
 
                     The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -229,6 +229,8 @@ Queues a manual delivery without changing the saved schedule.
                     - `"xhigh"`
 
                     - `"max"`
+
+                    - `"persistent"`
 
                   - `summary: "concise" or "detailed" or "auto" or null`
 

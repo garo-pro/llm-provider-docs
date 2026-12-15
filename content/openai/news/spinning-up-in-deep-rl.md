@@ -23,11 +23,15 @@ Spinning Up in Deep RL consists of the following core components:
 - A well-documented [code repo(opens in a new window)](https://github.com/openai/spinningup) of short, standalone implementations of: Vanilla Policy Gradient (VPG), Trust Region Policy Optimization (TRPO), Proximal Policy Optimization (PPO), Deep Deterministic Policy Gradient (DDPG), Twin Delayed DDPG (TD3), and Soft Actor-Critic (SAC).
 - And a [few exercises(opens in a new window)](https://spinningup.openai.com/en/latest/spinningup/exercises.html) to serve as warm-ups.
 
+## Support
+
 We have the following support plan for this project:
 
 - **High-bandwidth software support period** : For the first three weeks following release we’ll move quickly on bug-fixes, installation issues, and resolving errors or ambiguities in the docs. We’ll work hard to streamline the user experience, in order to make it as easy as possible to self-study with Spinning Up.
 - **Major review in April, 2019** : Approximately six months after release, we’ll do a serious review of the state of the package based on feedback we receive from the community, and announce any plans for future modification.
 - **Public release of internal development** : If we make changes to Spinning Up in Deep RL as we work with our Scholars and Fellows, we’ll push the changes to the public repo and make them immediately available to everyone.
+
+## Education at OpenAI
 
 Spinning Up in Deep RL is part of a new education initiative at OpenAI which we’re ‘spinning up’ to ensure we fulfill one of the tenets of the [OpenAI Charter(opens in a new window)](https://blog.openai.com/openai-charter/): “seek to create a global community working together to address AGI’s global challenges”. We hope Spinning Up will allow more people to become familiar with deep reinforcement learning, and use it to help advance safe and broadly beneficial AI.
 
@@ -37,9 +41,13 @@ Spinning Up in Deep RL is part of a new education initiative at OpenAI which we�
 
 If you want to help us push the limits of AI while communicating with and educating others, then consider applying to [work at OpenAI](https://openai.com/careers/).
 
+## Partnerships
+
 We’re also going to work with other organizations to help us educate people using these materials. For our first partnership, we’re working with the [Center for Human-Compatible AI(opens in a new window)](https://humancompatible.ai/) (CHAI) at the University of California at Berkeley to run a workshop on deep RL in early 2019, similar to the planned Spinning Up workshop at OpenAI. We hope this will be the first of many.
 
 ![Center for Human-Compatible Artificial Intelligence (CHAI) logo](https://images.ctfassets.net/kftzwdyauwt9/7b09ae65-a629-48b6-0b30ce21c02e/a9094694689009719d706f816abff6c3/chai-logo-1.png?w=3840&q=90&fm=webp)
+
+## Hello World
 
 The best way to get a feel for how deep RL algorithms perform is to just run them. With Spinning Up, that’s as easy as:
 

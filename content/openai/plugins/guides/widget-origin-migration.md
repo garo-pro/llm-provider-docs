@@ -30,7 +30,7 @@ MCP server URLs that match exactly produce the same subdomain across app registr
 
 For apps without a declared widget domain, the previous subdomain was derived from connection details, including the app registration, user, and account. It was stable for the same connection details, but could vary across registrations, users, and accounts. These apps also move to the endpoint-derived subdomain when migrated.
 
-Keep your existing `_meta.ui.domain` or `_meta["openai/widgetDomain"]` metadata. It still supports features such as “Open in app” and link handling, but will no longer determine the widget’s hosted subdomain. Do not replace it with the generated widget origin. You do not need to change your MCP server URL to migrate.
+Keep your existing `_meta.ui.domain` or `_meta["openai/widgetDomain"]` metadata. It still supports features such as “Open in app” and link handling, but will no longer determine which subdomain hosts the widget. Do not replace it with the generated widget origin. You do not need to change your MCP server URL to migrate.
 
 ## How to tell whether your app needs changes
 
@@ -227,7 +227,15 @@ Your widget’s `_meta.ui.csp.frameDomains` setting (or the legacy `_meta["opena
 
 3. **Prepare for empty browser storage.** Verify that a fresh widget can load its initial state and complete its main interactions without data saved under the old origin.
 
-4. **Verify requests once the new origin is active.** Render a fresh widget and exercise the features that call your API or third-party services. In DevTools, confirm the iframe uses the new hostname and inspect a widget-initiated request: its `Origin` header should match the new origin. Where CORS applies, check that the preflight, if present, and the actual request succeed and that the widget can read and display the response.
+4. **Verify requests once the new origin is active.** Render a fresh widget and exercise the features that call your API or third-party services. In DevTools, confirm the iframe uses the new hostname. In **Network**, find a widget request that uses CORS, such as a file upload. If the browser sent a preflight (`OPTIONS`), inspect it first. Otherwise, inspect the request itself. Check that `Origin` matches the new widget origin.
+
+   For a preflight, compare the request and response headers. The browser can block a `PUT` upload even when the preflight returns `204`.
+
+   - `Access-Control-Allow-Origin` allows the new widget origin.
+   - `Access-Control-Allow-Methods` allows the method in `Access-Control-Request-Method`, such as `PUT`. Skip this check for `GET`, `HEAD`, and `POST`.
+   - `Access-Control-Allow-Headers` allows every header in `Access-Control-Request-Headers`, including any checksum header.
+
+   Confirm that the browser sends the actual request and the server returns the expected status. Check that `Access-Control-Allow-Origin` on the actual response also allows the new widget origin. Then confirm that the widget can read the response and show the expected result.
 
 5. **Verify embedded pages once the new origin is active.** Confirm that the widget iframe uses the new hostname, then open and interact with each page it embeds. In Network, inspect the embedded page's final document response and confirm its `frame-ancestors` policy allows the new widget origin and all other ancestors. Check the Console for `frame-ancestors` violations and confirm that the embedded content actually renders; a successful HTTP status alone does not establish that the browser displayed it.
 

@@ -583,7 +583,7 @@ safeguards may not catch all violations.
 
 Table 3
 
-Category
+Policy
 
 3.3 Preparedness Framework: Image-Specific Capability Assessment and Safeguards
 

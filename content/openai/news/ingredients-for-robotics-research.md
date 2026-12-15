@@ -13,7 +13,11 @@ We’re releasing eight simulated robotics environments and a Baselines implemen
 
 This release includes four environments using the [Fetch(opens in a new window)](http://fetchrobotics.com/platforms-research-development/) research platform and four environments using the [ShadowHand(opens in a new window)](https://www.shadowrobot.com/products/dexterous-hand/) robot. The manipulation tasks contained in these environments are significantly more difficult than the MuJoCo continuous control environments currently available in Gym, all of which are now easily solvable using recently released algorithms like [PPO](https://openai.com/index/openai-baselines-ppo/). Furthermore, our newly released environments use models of real robots and require the agent to solve realistic tasks.
 
+## Environments
+
 This release ships with eight robotics environments for [Gym(opens in a new window)](https://github.com/openai/gym) that use the [MuJoCo(opens in a new window)](https://www.mujoco.org/) physics simulator. The environments are:
+
+## Goals
 
 All of the new tasks have the concept of a “goal”, for example the desired position of the puck in the slide task or the desired orientation of a block in the hand block manipulation task. All environments by default use a sparse reward of -1 if the desired goal was not yet achieved and 0 if it was achieved (within some tolerance). This is in contrast to the shaped rewards used in the old set of Gym continuous control problems, for example [Walker2d-v2(opens in a new window)](https://github.com/openai/gym/blob/master/gym/envs/mujoco/walker2d.py) with its [shaped reward(opens in a new window)](https://github.com/openai/gym/blob/master/gym/envs/mujoco/walker2d.py#L16-L18).
 
@@ -21,15 +25,21 @@ We also include a variant with dense rewards for each environment. However, we b
 
 ![3D diagram depicting a virtual goal](https://images.ctfassets.net/kftzwdyauwt9/e0f06c83-932c-4007-115a7f7a7ead/3ae9377087ec48b30f4fa455a8ba112f/goal-3.png?w=3840&q=90&fm=webp)
 
+## Hindsight Experience Replay
+
 Alongside these new robotics environments, we’re also [releasing code(opens in a new window)](https://github.com/openai/baselines) for [Hindsight Experience Replay(opens in a new window)](https://arxiv.org/abs/1707.01495) (or HER for short), a reinforcement learning algorithm that can learn from failure. Our results show that HER can learn successful policies on most of the new robotics problems from only sparse rewards. Below, we also show some potential directions for future research that could further improve the performance of the HER algorithm on these tasks.
 
 ![3D diagram depicting a virtual goal versus failure](https://images.ctfassets.net/kftzwdyauwt9/d7f78575-8aa5-479e-658040a7900e/34888767d317c56bfe37a3c19f47542e/virtual-goal-5.png?w=3840&q=90&fm=webp)
+
+## Understanding HER
 
 To understand what HER does, let’s look at in the context of [FetchSlide(opens in a new window)](https://gym.openai.com/envs/FetchSlide-v0), a task where we need to learn to slide a puck across the table and hit a target. Our first attempt very likely will not be a successful one. Unless we get very lucky, the next few attempts will also likely not succeed. Typical reinforcement learning algorithms would not learn anything from this experience since they just obtain a constant reward (in this case: `-1`) that does not contain any learning signal.
 
 The key insight that HER formalizes is what humans do intuitively: Even though we have not succeeded at a specific goal, we have at least achieved a different one. So why not just pretend that we wanted to achieve this goal to begin with, instead of the one that we set out to achieve originally? By doing this substitution, the reinforcement learning algorithm can obtain a learning signal since it has achieved *some* goal; even if it wasn’t the one that we meant to achieve originally. If we repeat this process, we will eventually learn how to achieve arbitrary goals, including the goals that we really want to achieve.
 
 This approach lets us learn how to slide a puck across the table even though our reward is fully sparse and even though we may have never actually hit the desired goal early on. We call this technique Hindsight Experience Replay since it replays experience (a technique often used in off-policy RL algorithms like [DQN](https://openai.com/index/openai-baselines-dqn/) and [DDPG(opens in a new window)](https://arxiv.org/abs/1509.02971)) with goals which are chosen in hindsight, after the episode has finished. HER can therefore be combined with any off-policy RL algorithm (for example, HER can be combined with DDPG, which we write as “DDPG + HER”).
+
+## Results
 
 We’ve found HER to work extremely well in goal-based environments with sparse rewards. We compare DDPG + HER and vanilla DDPG on the new tasks. This comparison includes the sparse and the dense reward versions of each environment.
 
@@ -38,6 +48,8 @@ We’ve found HER to work extremely well in goal-based environments with sparse 
 Median test success rate (line) with interquartile range (shaded area) for four different configurations on HandManipulateBlockRotateXYZ-v0. Data is plotted over training epochs and summarized over five different random seeds per configuration.
 
 DDPG + HER with sparse rewards significantly outperforms all other configurations and manages to learn a successful policy on this challenging task only from sparse rewards. Interestingly, DDPG + HER with dense reward is able to learn but achieves worse performance. Vanilla DDPG mostly fails to learn in both cases. We find this trend to be generally true across most environments and we include full results in our accompanying [technical report(opens in a new window)](https://arxiv.org/abs/1802.09464).
+
+### Requests for Research: HER edition
 
 Though HER is a promising way towards learning complex goal-based tasks with sparse rewards like the robotics environments that we propose here, there is still a lot of room for improvement. Similar to our recently published [Requests for Research 2.0](https://openai.com/index/requests-for-research-2/), we have a few ideas on ways to improve HER specifically, and reinforcement learning in general.
 
@@ -52,6 +64,8 @@ Though HER is a promising way towards learning complex goal-based tasks with spa
 - **Combine HER with recent advances in RL** . There is a vast body of recent research that improves different aspects of RL. As a start, HER could be combined with[Prioritized Experience Replay(opens in a new window)](https://arxiv.org/abs/1511.05952) ,[distributional RL(opens in a new window)](https://arxiv.org/abs/1707.06887) ,[entropy-regularized RL(opens in a new window)](https://arxiv.org/abs/1704.06440) , or[reverse curriculum generation(opens in a new window)](https://arxiv.org/abs/1707.05300) .
 
 You can find additional additional information and references on these proposals and on the on the new Gym environments in our accompanying [technical report(opens in a new window)](https://arxiv.org/abs/1802.09464).
+
+## Using goal-based environments
 
 Introducing the notion of a “goal” requires a few backwards-compatible changes to the [existing Gym API(opens in a new window)](https://gym.openai.com/docs):
 

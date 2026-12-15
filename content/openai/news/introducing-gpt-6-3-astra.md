@@ -3,6 +3,10 @@ Title: Introducing GPT‑6.3 Astra
 URL Source: https://openai.com/index/introducing-gpt-6-3-astra
 
 Markdown Content:
+# GPT-6.3Astra
+
+## Expanding what you can build with AI.
+
 We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work. It’s smarter, faster, and a better collaborator.
 
 GPT‑6.3 Astra sets a new frontier across coding, visual design, and professional work. Together, these advances unlock the ability to build things end to end that no model could before. On Terminal-Bench 4.1, GPT‑6.3 Astra scores higher than both Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable’s cost per task.

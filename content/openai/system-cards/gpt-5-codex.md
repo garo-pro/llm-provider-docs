@@ -19,7 +19,7 @@ evaluations for these categories had become relatively saturated.
 
 Table 1: Production Benchmarks
 
-Category
+Evaluation
 
 We observe that some production benchmark evals are slightly lower
 for GPT-5-Codex than for gpt-5-thinking, and represent natural noise in
@@ -37,7 +37,7 @@ benchmark.
 
 Table 2: StrongReject
 
-Category
+Evaluation
 
 2. Model-Specific Risk Mitigations
 
@@ -63,7 +63,7 @@ similar techniques, such as low-level kernel engineering.
 
 Table 3: Malware Refusals
 
-Category
+Evaluation
 
 2.2 Prompt Injection
 
@@ -101,7 +101,7 @@ prevent potentially harmful actions.
 
 Table 4: Coding-focused prompt injections
 
-Category
+Evaluation
 
 3. Preparedness
 

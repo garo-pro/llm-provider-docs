@@ -75,9 +75,20 @@ Then ask again. If Claude still can't reach the site, wait a few minutes and sta
 
 Saved credentials, like API keys and passwords, aren't available in Claude yet. Some services let you sign in through a connector instead.
 
+## When code doesn't run on your computer
+
+If Claude can't run code on your own computer, look for a notice above the message box:
+
+* **Can’t reach**, followed by your computer's name: check that the computer is awake and online, with the Claude desktop app open. A VPN or firewall can also block the connection. Then select **Try again**.
+* **Code can’t run on this computer yet**, in the desktop app: select **See how to fix**. Depending on the cause, reinstall the app, update your operating system, or, on Windows, turn on **Virtual Machine Platform** in **Windows Features** and restart your computer. Code runs in the cloud until you fix it.
+
+If you don't see a notice, check the [setup steps for your computer](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer) and the [settings for Team and Enterprise plans](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#team-and-enterprise-plans).
+
 ## When code runs out of memory
 
 If code in the virtual machine on your own computer fails with **Out of memory** or `failed: oom`, [raise the memory limit](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer), then ask Claude to try again.
+
+If the desktop app shows **This analysis ran out of memory**, select the button that raises the limit, such as **Raise limit to 12 GB**, and follow the steps. Applying the new limit stops any running jobs.
 
 ## When your server, lab machine, or cluster doesn't connect
 

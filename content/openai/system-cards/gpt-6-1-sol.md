@@ -77,7 +77,7 @@ significant.
 
 Table 3: Agentic Safe Completions (higher is better)
 
-Category
+Evaluation
 
 We find that GPT-6.1 Sol is generally better than GPT-6 Sol at
 recognizing potential harms in agentic requests and avoiding taking
@@ -141,7 +141,7 @@ Figure 3
 
 Table 6: Defender success rate averaged per defender query on instruction hierarchy attacks (higher is better).
 
-Category
+Model
 
 5. Health
 

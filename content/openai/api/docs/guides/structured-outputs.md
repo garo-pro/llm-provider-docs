@@ -283,13 +283,12 @@ puts(event.name, event.date, event.participants.join(", "))
 Structured Outputs is available in our [latest large language models](https://developers.openai.com/api/docs/models), starting with GPT-4o. For new projects, start with [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra). Older models like `gpt-4-turbo` and earlier may use [JSON mode](#json-mode) instead.
 
 
-
-
   
 
 When to use Structured Outputs via function calling vs via 
-    
-text.format
+    `text.format`
+
+
 
 
 
@@ -310,8 +309,6 @@ For example, if you are building a math tutoring application, you might want the
 In practice:
 
 
-
-
   - If you are connecting the model to tools, functions, data, etc. in your
   system, then you should use function calling - If you want to structure the
   model's output when it responds to the user, then you should use a structured
@@ -328,6 +325,8 @@ In practice:
     guide.
 
 
+
+
 ### Structured Outputs vs JSON mode
 
 Structured Outputs is the evolution of [JSON mode](#json-mode). While both ensure valid JSON is produced, only Structured Outputs ensure schema adherence. Both Structured Outputs and JSON mode are supported in the Responses API, Chat Completions API, Assistants API, Fine-tuning API and Batch API.
@@ -337,14 +336,14 @@ We recommend always using Structured Outputs instead of JSON mode when possible.
 However, Structured Outputs with `response_format: {type: "json_schema", ...}` is only supported with the `gpt-4o-mini`, `gpt-4o-mini-2024-07-18`, and `gpt-4o-2024-08-06` model snapshots and later.
 
 
-
-
 |                                            | Structured Outputs                                                                                                             | JSON Mode                                  |
 |--------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------|
 | **Outputs valid JSON**                     | Yes                                                                                                                            | Yes                                        |
 | **Adheres to schema**                      | Yes (see [supported schemas](#supported-schemas))                                               | No                                         |
 | **Compatible models**                      | `gpt-4o-mini`, `gpt-4o-2024-08-06`, and later                                                                                  | `gpt-3.5-turbo`, `gpt-4-*`, `gpt-4o-*`, and compatible GPT-5 models |
 | **Enabling**                               | `text: { format: { type: "json_schema", "strict": true, "schema": ... } }`                                       | `text: { format: { type: "json_object" } }` |
+
+
 
 
 ## Examples
@@ -358,8 +357,6 @@ Chain of thought
 ### Chain of thought
 
 You can ask the model to output an answer in a structured, step-by-step way, to guide the user through the solution.
-
-
 
 
   Structured Outputs for chain-of-thought math tutoring
@@ -714,6 +711,8 @@ curl https://api.openai.com/v1/responses \
 
 
 
+
+
 #### Example response
 
 ```json
@@ -757,7 +756,6 @@ Structured data extraction
 ### Structured data extraction
 
 You can define structured fields to extract from unstructured input data, such as research papers.
-
 
 
   Extracting data from research papers using Structured Outputs
@@ -1113,6 +1111,7 @@ curl https://api.openai.com/v1/responses \
 
 
 
+
 #### Example response
 
 ```json
@@ -1144,8 +1143,6 @@ UI generation
 ### UI Generation
 
 You can generate valid HTML by representing it as recursive data structures with constraints, like enums.
-
-
 
 
   Generating HTML using Structured Outputs
@@ -1595,6 +1592,8 @@ curl https://api.openai.com/v1/responses \
 
 
 
+
+
 #### Example response
 
 ```json
@@ -1685,8 +1684,6 @@ Moderation
 ### Moderation
 
 You can classify inputs on multiple categories, which is a common way of doing moderation.
-
-
 
 
   Moderation using Structured Outputs
@@ -2031,6 +2028,8 @@ curl --fail-with-body --silent --show-error https://api.openai.com/v1/responses 
 
 
 
+
+
 #### Example response
 
 ```json
@@ -2040,8 +2039,6 @@ curl --fail-with-body --silent --show-error https://api.openai.com/v1/responses 
   "explanation_if_violating": null
 }
 ```
-
-
 
 
 
@@ -2082,9 +2079,7 @@ To maximize the quality of model generations, we recommend the following:
 
 
 
-To use Structured Outputs, simply specify
-
-
+To use Structured Outputs, specify
 
 
 ```json
@@ -2092,9 +2087,9 @@ text: { format: { type: "json_schema", "strict": true, "schema": … } }
 ```
 
 
+
+
 For example:
-
-
 
 
 ```typescript
@@ -2473,8 +2468,6 @@ curl https://api.openai.com/v1/responses \
 In some cases, the model might not generate a valid response that matches the provided JSON schema.
 
 This can happen in the case of a refusal, if the model refuses to answer for safety reasons, or if for example you reach a max tokens limit and the response is incomplete.
-
-
 
 
 ```typescript
@@ -3225,6 +3218,8 @@ If you replay history manually, keep each update in its original position. After
 
 
 
+
+
 Refusals with Structured Outputs
 
 
@@ -3232,8 +3227,6 @@ Refusals with Structured Outputs
 When using Structured Outputs with user-generated input, OpenAI models may occasionally refuse to fulfill the request for safety reasons. Since a refusal does not necessarily follow the schema you have supplied in `response_format`, the API response will include a new field called `refusal` to indicate that the model refused to fulfill the request.
 
 When the `refusal` property appears in your output object, you might present the refusal in your UI, or include conditional logic in code that consumes the response to handle the case of a refused request.
-
-
 
 
 ```typescript
@@ -3585,9 +3578,9 @@ end
 
 
 
+
+
 The API response from a refusal will look something like this:
-
-
 
 
 ```json
@@ -3608,12 +3601,10 @@ The API response from a refusal will look something like this:
     "type": "message",
     "role": "assistant",
     "content": [
-      // highlight-start
       {
         "type": "refusal",
         "refusal": "I'm sorry, I cannot assist with that request."
       }
-      // highlight-end
     ]
   }],
   "usage": {
@@ -3621,11 +3612,13 @@ The API response from a refusal will look something like this:
     "output_tokens": 11,
     "total_tokens": 92,
     "output_tokens_details": {
-      "reasoning_tokens": 0,
+      "reasoning_tokens": 0
     }
-  },
+  }
 }
 ```
+
+
 
 
 
@@ -3662,8 +3655,6 @@ That way, you don't have to wait for the entire response to complete before hand
 This is particularly useful if you would like to display JSON fields one by one, or handle function call arguments as soon as they are available.
 
 We recommend relying on the SDKs to handle streaming with Structured Outputs.
-
-
 
 
 ```typescript
@@ -4067,16 +4058,12 @@ String Restrictions
             "username": {
                 "type": "string",
                 "description": "The username of the user. Must start with @",
-                // highlight-start
                 "pattern": "^@[a-zA-Z0-9_]+$"
-                // highlight-end
             },
             "email": {
                 "type": "string",
                 "description": "The email of the user",
-                // highlight-start
                 "format": "email"
-                // highlight-end
             }
         },
         "additionalProperties": false,
@@ -4113,10 +4100,8 @@ Number Restrictions
             "value": {
                 "type": "number",
                 "description": "The actual temperature value in the location",
-                // highlight-start
                 "minimum": -130,
                 "maximum": 130
-                // highlight-end
             }
         },
         "additionalProperties": false,
@@ -4388,9 +4373,7 @@ To use Structured Outputs, all fields or function parameters must be specified a
             }
         },
         "additionalProperties": false,
-        // highlight-start
         "required": ["location", "unit"]
-        // highlight-end
     }
 }
 ```
@@ -4411,10 +4394,8 @@ To represent an optional value, keep the key in `required` and allow `null` as a
                 "description": "The location to get the weather for"
             },
             "unit": {
-                // highlight-start
                 "type": ["string", "null"],
                 "enum": ["F", "C", null],
-                // highlight-end
                 "description": "The unit to return the temperature in"
             }
         },
@@ -4467,9 +4448,7 @@ Structured Outputs only supports generating specified keys / values, so we requi
                 "enum": ["F", "C"]
             }
         },
-        // highlight-start
         "additionalProperties": false,
-        // highlight-end
         "required": [
             "location", "unit"
         ]
@@ -4715,9 +4694,9 @@ JSON mode is a more basic version of the Structured Outputs feature. While
 When JSON mode is turned on, the model's output is ensured to be valid JSON, except for in some edge cases that you should detect and handle appropriately.
 
 
-
-
 To turn on JSON mode with the Responses API you can set the `text.format` to `{ "type": "json_object" }`. If you are using function calling, JSON mode is always turned on.
+
+
 
 
 Important notes:

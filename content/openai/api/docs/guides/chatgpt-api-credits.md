@@ -66,6 +66,8 @@ If you’re new to the API, you will be able to link your subscription to your P
 
 
 
+If the API credits benefit is missing from Billing, follow the [missing-offer checks for your plan](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions) before trying to link an organization.
+
 In API Platform, select the organization you linked to ChatGPT. Open [**Billing → Credit grants**](https://platform.openai.com/settings/organization/billing/credit-grants) to check that you received the credits.
 
 If the grant is missing, contact Support. See [what to include in your support request](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions).

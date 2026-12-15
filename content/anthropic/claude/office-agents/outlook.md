@@ -31,9 +31,10 @@ consultants tracking multiple client threads.
 >
 > Claude for Outlook is generally available to Pro, Max, Team,
 > and Enterprise plans.
-> It is not available on the Free plan. If you connect through a
-> [third-party platform](#connect-through-a-third-party-platform), you can use
-> the add-in without a Claude account.
+> It is not available on the Free plan. Claude for Outlook is also generally
+> available if you connect through a
+> [third-party platform](https://claude.com/docs/office-agents/third-party-platforms.md), where you can
+> use the add-in without a Claude account.
 
 ## What you can do
 

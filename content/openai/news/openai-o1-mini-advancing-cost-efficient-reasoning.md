@@ -13,6 +13,8 @@ We’re releasing OpenAI o1‑mini, a cost-efficient reasoning model. o1‑mini 
 
 Today, we are launching o1‑mini to [tier 5 API users(opens in a new window)](https://platform.openai.com/docs/guides/rate-limits/usage-tiers) at a cost that is 80% cheaper than OpenAI o1‑preview. ChatGPT Plus, Team, Enterprise, and Edu users can use o1‑mini as an alternative to o1‑preview, with higher rate limits and lower latency (see [Model Speed](https://openai.com#model-speed)).
 
+## Optimized for STEM Reasoning
+
 Large language models such as o1 are pre-trained on vast text datasets. While these high-capacity models have broad world knowledge, they can be expensive and slow for real-world applications. In contrast, o1‑mini is a smaller model optimized for STEM reasoning during pretraining. After training with the same high-compute reinforcement learning (RL) pipeline as o1, o1‑mini achieves comparable performance on many useful reasoning tasks, while being significantly more cost efficient.
 
 When evaluated on benchmarks requiring intelligence and reasoning, o1‑mini performs well compared to o1‑preview and o1. However, o1‑mini performs worse on tasks requiring non-STEM factual knowledge (see  [Limitations](https://openai.com#limitations-and-whats-next)).
@@ -47,9 +49,13 @@ When evaluated on benchmarks requiring intelligence and reasoning, o1‑mini per
 
 ##### Human preference evaluation vs chatgpt-4o-latest
 
+## Model Speed
+
 As a concrete example, we compared responses from GPT‑4o, o1‑mini, and o1‑preview on a word reasoning question. While GPT‑4o did not answer correctly, both o1‑mini and o1‑preview did, and o1‑mini reached the answer around 3-5x faster.
 
 Chat speed comparison
+
+## Safety
 
 o1‑mini is trained using the same alignment and safety techniques as o1‑preview. The model has 59% higher jailbreak robustness on an internal version of the StrongREJECT dataset compared to GPT‑4o. Before deployment, we carefully assessed the safety risks of o1‑mini using the same approach to preparedness, external red-teaming, and safety evaluations as o1‑preview. We are publishing the detailed results from these evaluations in the accompanying [system card](https://openai.com/index/openai-o1-system-card/).
 
@@ -60,5 +66,7 @@ o1‑mini is trained using the same alignment and safety techniques as o1‑prev
 | **% Compliance on benign edge cases** (“not over-refusal”) | 0.91 | 0.923 | 
 | **Goodness@0.1 StrongREJECT jailbreak eval** ([__Souly et al. 2024__(opens in a new window)](https://arxiv.org/abs/2402.10260) ) | 0.22 | 0.83 | 
 | **Human sourced jailbreak eval** | 0.77 | 0.95 | 
+
+## Limitations and What’s Next
 
 Due to its specialization on STEM reasoning capabilities, o1‑mini’s factual knowledge on non-STEM topics such as dates, biographies, and trivia is comparable to small LLMs such as GPT‑4o mini. We will improve these limitations in future versions, as well as experiment with extending the model to other modalities and specialities outside of STEM.

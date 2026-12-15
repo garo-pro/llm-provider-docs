@@ -127,6 +127,11 @@ ChatGPT**.
 Generate a fresh `state`, PKCE verifier, S256 challenge, and nonce on your backend.
 Bind the transaction to a server-generated browser session identifier.
 
+The recommended timeout for the sign-in transaction is at least 10 minutes.
+Some users need that long to complete steps such as email verification and
+return to your app. If the transaction expires before your app receives the
+callback, the user must start over.
+
 Include the following optional query parameters on the initial OpenAI
 authorization URL to help troubleshoot sign-in issues. Use opaque IDs that you
 can match to your application's logs. These IDs do not expose the underlying

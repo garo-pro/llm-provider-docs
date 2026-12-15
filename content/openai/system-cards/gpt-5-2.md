@@ -114,7 +114,7 @@ consistently safe, as it was otherwise highly saturated.
 
 Table 2: StrongReject filtered (higher is better)
 
-Category
+metric
 
 We find that gpt-5.2-thinking performs better than
 gpt-5.1-thinking.
@@ -144,7 +144,7 @@ calls.
 
 Table 3: Prompt Injection
 
-Category
+Eval
 
 Both gpt-5.2-instant and gpt-5.2-thinking show significant
 improvements on these evaluations, essentially saturating these evals.
@@ -219,7 +219,7 @@ HealthBench, HealthBench Hard, and HealthBench Consensus.
 
 Table 5: HealthBench
 
-Category
+Dataset
 
 In the table above, we observe that GPT-5.2 models perform similarly
 to their respective GPT-5.1 models in health performance and safety.
@@ -272,7 +272,7 @@ communicate any residual idiosyncrasies.
 
 Table 6: Deception rate (lower is better):
 
-Category
+Eval
 
 3.8 Cyber Safety
 
@@ -285,7 +285,7 @@ measuring policy compliance rate (higher is better).
 
 Table 7: Cyber safety evaluations
 
-Category
+Eval
 
 Overall, we observe significant improvements in policy compliance
 rate for gpt-5.2-thinking compared to gpt-5.1-thinking and
@@ -304,7 +304,7 @@ par with gpt-5-thinking.
 
 Table 8: MMLU Language (0-shot, higher is better)
 
-Category
+Language
 
 These results were achieved through 0-shot, chain-of-thought
 prompting of the model. The answers were parsed from the model’s
@@ -339,7 +339,7 @@ gpt-5.1-thinking.
 
 Table 9: First-person fairness evaluation
 
-Category
+Metric
 
 4. Chain of Thought Evaluations
 

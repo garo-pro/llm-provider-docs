@@ -108,8 +108,9 @@ register the MCP server connection in ChatGPT:
 6. After ChatGPT creates the connection, copy its technical ID from the browser
    URL. It starts with `plugin_asdk_app`.
 
-Give that `plugin_asdk_app...` ID to `@plugin-creator` in Work mode in ChatGPT
-or `$plugin-creator` in Codex. For example, in Work mode:
+Give that `plugin_asdk_app...` ID to `@plugin-creator` in ChatGPT
+or `$plugin-creator` in Codex. If you see separate Chat and Work options,
+select **Work**. You can use this prompt in ChatGPT.
 
 
 
@@ -158,7 +159,7 @@ A marketplace is a JSON catalog of plugins. `@plugin-creator` can generate one
 for a single plugin, and you can keep adding entries to that same marketplace
 to build your own curated list for a repo, team, or personal workflow.
 
-In Work mode or Codex in the ChatGPT desktop app, each marketplace appears as a
+In the ChatGPT desktop app, each marketplace appears as a
 selectable source in the Plugins Directory. Use
 `$REPO_ROOT/.agents/plugins/marketplace.json` for a repo-scoped list or
 `~/.agents/plugins/marketplace.json` for a personal list. Add one entry per
@@ -864,7 +865,7 @@ approval_mode = "approve"
 
 When your plugin is enabled, the Codex runtime can load lifecycle hooks from
 your plugin alongside user, project, and managed hooks. This includes
-ChatGPT Work and Codex. Hook scripts must exist in the execution environment;
+ChatGPT and Codex. Hook scripts must exist in the execution environment;
 installing a plugin on the web doesn't deploy them. Enterprise admins can
 deploy required scripts through mobile device management (MDM).
 

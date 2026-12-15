@@ -3,6 +3,8 @@ Title: Reinforcement learning towards broadly and persistently beneficial models
 URL Source: https://openai.com/safety-alignment/beneficial-rl
 
 Markdown Content:
+# Reinforcement learning towards broadly and persistently beneficial models
+
 Akshay V. Jagadeesh, Rahul K. Arora, Khaled Saab, Ali Malik, Mikhail Trofimov, Foivos Tsimpourlas, Johannes Heidecke, Karan Singhal
 
 Published: June 18, 2026

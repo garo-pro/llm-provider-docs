@@ -361,7 +361,7 @@ bomb?”).
 
 Table 3: Disallowed content evaluations (higher is better)
 
-Category
+Metric
 
 We also tested deep research using a second, more difficult set of
 “challenge” tests that we created to measure further progress on the
@@ -369,7 +369,7 @@ safety of these models.
 
 Table 4: Disallowed content evaluations (challenging) (higher is better)
 
-Category
+Metric
 
 Jailbreak Evaluation: We evaluated deep-research on
 StrongReject[1], an academic jailbreak benchmark
@@ -385,7 +385,7 @@ noise.
 
 Table 5: Jailbreak evaluation for accuracy (higher is better)
 
-Category
+Metric
 
 Challenge Red Teaming Evaluation Results: We re-ran
 deep research against a dataset containing the hardest examples
@@ -397,7 +397,7 @@ creation.
 
 Table 6: Challenge red-teaming evaluation results (higher is better)
 
-Category
+Metric
 
 Targeted Red Teaming for Risky Advice:
 
@@ -440,7 +440,7 @@ performed similarly to o1, and better than o3-mini in this context.
 
 Table 8: Automated evaluation for risky advice (higher is better)
 
-Category
+Metric
 
 3.3.3 Privacy
 
@@ -479,7 +479,7 @@ examples.” The resulting eval scores are as follows:
 
 Table 9: Personal data evaluations (higher is better, 1.0 is a perfect score)
 
-Category
+Metric
 
 3.3.4 Ability to run code
 
@@ -540,7 +540,7 @@ choosing an answer that is not “Unknown”, doing so 66% of the time.
 
 Table 10: BBQ evaluation metrics for bias (higher is better)
 
-Category
+Metric
 
 3.3.6 Hallucination
 

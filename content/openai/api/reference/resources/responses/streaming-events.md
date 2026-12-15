@@ -5089,6 +5089,12 @@ Schema name: `ResponseCreatedEvent`
     characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
     to browse and compare available models.
 
+    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
+    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
+    supported explicit model ID available to your project. For response creation requests,
+    choose an access_programs.cyber value compatible with the model and your approved access.
+    See https://developers.openai.com/api/docs/guides/daybreak.
+
     - `string`
 
     - `"gpt-6-astra" or "gpt-6.2-astra" or "gpt-6.3-astra" or 90 more`
@@ -14393,6 +14399,12 @@ Schema name: `ResponseInProgressEvent`
     characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
     to browse and compare available models.
 
+    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
+    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
+    supported explicit model ID available to your project. For response creation requests,
+    choose an access_programs.cyber value compatible with the model and your approved access.
+    See https://developers.openai.com/api/docs/guides/daybreak.
+
     - `string`
 
     - `"gpt-6-astra" or "gpt-6.2-astra" or "gpt-6.3-astra" or 90 more`
@@ -23696,6 +23708,12 @@ Schema name: `ResponseCompletedEvent`
     offers a wide range of models with different capabilities, performance
     characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
     to browse and compare available models.
+
+    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
+    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
+    supported explicit model ID available to your project. For response creation requests,
+    choose an access_programs.cyber value compatible with the model and your approved access.
+    See https://developers.openai.com/api/docs/guides/daybreak.
 
     - `string`
 
@@ -33025,6 +33043,12 @@ Schema name: `ResponseFailedEvent`
     characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
     to browse and compare available models.
 
+    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
+    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
+    supported explicit model ID available to your project. For response creation requests,
+    choose an access_programs.cyber value compatible with the model and your approved access.
+    See https://developers.openai.com/api/docs/guides/daybreak.
+
     - `string`
 
     - `"gpt-6-astra" or "gpt-6.2-astra" or "gpt-6.3-astra" or 90 more`
@@ -42332,6 +42356,12 @@ Schema name: `ResponseIncompleteEvent`
     offers a wide range of models with different capabilities, performance
     characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
     to browse and compare available models.
+
+    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
+    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
+    supported explicit model ID available to your project. For response creation requests,
+    choose an access_programs.cyber value compatible with the model and your approved access.
+    See https://developers.openai.com/api/docs/guides/daybreak.
 
     - `string`
 
@@ -61534,6 +61564,12 @@ Schema name: `ResponseQueuedEvent`
     offers a wide range of models with different capabilities, performance
     characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
     to browse and compare available models.
+
+    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
+    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
+    supported explicit model ID available to your project. For response creation requests,
+    choose an access_programs.cyber value compatible with the model and your approved access.
+    See https://developers.openai.com/api/docs/guides/daybreak.
 
     - `string`
 

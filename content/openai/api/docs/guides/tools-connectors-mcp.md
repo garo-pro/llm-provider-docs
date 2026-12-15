@@ -1885,9 +1885,7 @@ When you defer loading an MCP server, the model can still use the MCP server's l
     "server_label": "openai_docs",
     "server_description": "Search and read the public OpenAI documentation.",
     "server_url": "https://developers.openai.com/mcp",
-// highlight-start:subtle
     "defer_loading": true,
-// highlight-end
     "require_approval": "never"
 }
 ```

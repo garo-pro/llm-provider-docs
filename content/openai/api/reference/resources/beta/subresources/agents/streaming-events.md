@@ -609,7 +609,7 @@ Schema name: `SessionEventAgentSessionCreated`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -626,6 +626,8 @@ Schema name: `SessionEventAgentSessionCreated`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -4684,7 +4686,7 @@ Schema name: `SessionEventAgentSessionExpired`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -4701,6 +4703,8 @@ Schema name: `SessionEventAgentSessionExpired`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -5944,7 +5948,7 @@ Schema name: `SessionEventAgentSessionIdle`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -5961,6 +5965,8 @@ Schema name: `SessionEventAgentSessionIdle`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -7204,7 +7210,7 @@ Schema name: `SessionEventAgentSessionBudgetReached`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -7221,6 +7227,8 @@ Schema name: `SessionEventAgentSessionBudgetReached`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -8464,7 +8472,7 @@ Schema name: `SessionEventAgentSessionInProgress`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -8481,6 +8489,8 @@ Schema name: `SessionEventAgentSessionInProgress`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -9724,7 +9734,7 @@ Schema name: `SessionEventAgentSessionRequiresAction`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -9741,6 +9751,8 @@ Schema name: `SessionEventAgentSessionRequiresAction`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -10984,7 +10996,7 @@ Schema name: `SessionEventAgentSessionFailed`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -11001,6 +11013,8 @@ Schema name: `SessionEventAgentSessionFailed`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 

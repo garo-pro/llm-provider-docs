@@ -19,35 +19,53 @@ Starting today, free plan users can also try OpenAI o3‑mini by selecting ‘Re
 
 While OpenAI o1 remains our broader general knowledge reasoning model, OpenAI o3‑mini provides a specialized alternative for technical domains requiring precision and speed. In ChatGPT, o3‑mini uses medium reasoning effort to provide a balanced trade-off between speed and accuracy. All paid users will also have the option of selecting `o3‑mini‑high` in the model picker for a higher-intelligence version that takes a little longer to generate responses. Pro users will have unlimited access to both `o3‑mini` and `o3‑mini‑high`.
 
+## Fast, powerful, and optimized for STEM reasoning
+
 Similar to its OpenAI o1 predecessor, OpenAI o3‑mini has been optimized for STEM reasoning. o3‑mini with medium reasoning effort matches o1’s performance in math, coding, and science, while delivering faster responses. Evaluations by expert testers showed that o3‑mini produces more accurate and clearer answers, with stronger reasoning abilities, than OpenAI o1‑mini. Testers preferred o3‑mini's responses to o1‑mini 56% of the time and observed a 39% reduction in major errors on difficult real-world questions. With medium reasoning effort, o3‑mini matches the performance of o1 on some of the most challenging reasoning and intelligence evaluations including AIME and GPQA.
+
+### Competition Math (AIME 2024)
 
 ![The bar chart compares accuracy on AIME 2024 competition math questions across AI models. Older models (gray) score lower, while newer ones (yellow) improve. "o3-mini (high)" reaches the highest accuracy at 83.6%, showing significant progress.](https://images.ctfassets.net/kftzwdyauwt9/8P5ddf0mQCNmstUbSceyU/53aacead98e5224b73fd422487c87030/Competition_Math.png?w=3840&q=90&fm=webp)
 
 *Mathematics**: With low reasoning effort, OpenAI o3‑mini achieves comparable performance with OpenAI o1‑mini, while with medium effort, o3‑mini achieves comparable performance with o1. Meanwhile, with high reasoning effort, o3‑mini outperforms both OpenAI o1‑mini and OpenAI o1, where the gray shaded regions show the performance of majority vote (consensus) with 64 samples.*
 
+### PhD-level Science Questions (GPQA Diamond)
+
 ![The bar chart compares accuracy on PhD-level science questions (GPQA Diamond) across AI models. Older models (gray) perform lower, while newer ones (yellow) improve. "o3-mini (high)" reaches 77.0% accuracy, showing notable progress over earlier versions.](https://images.ctfassets.net/kftzwdyauwt9/6RtMqSi8nzD2TawNrhiCXr/1d7eed551d8d118e6c6d219e38f5b5a7/GPQA.png?w=3840&q=90&fm=webp)
 
 **PhD-level science***: On PhD-level biology, chemistry, and physics questions, with low reasoning effort, OpenAI o3‑mini achieves performance above OpenAI o1‑mini. With high effort, o3‑mini achieves comparable performance with o1.*
+
+### FrontierMath
 
 ![A black grid with multiple rows and columns, separated by thin white lines, creating a structured and organized layout.](https://images.ctfassets.net/kftzwdyauwt9/2Kqb3fMRY7h7BWguQ98nXh/4bf95bd4a3612e17db603a9bfe101338/Frontier_Math.png?w=3840&q=90&fm=webp)
 
 *Research-level mathematics**: OpenAI o3‑mini with high reasoning performs better than its predecessor on FrontierMath. On FrontierMath, when prompted to use a Python tool, o3‑mini with high reasoning effort solves over 32% of problems on the first attempt, including more than 28% of the challenging (T3) problems. These numbers are provisional, and the chart above shows performance without tools or a calculator.*
 
+### Competition Code (Codeforces)
+
 ![The bar chart compares Elo ratings on Codeforces competition coding tasks across AI models. Older models (gray) score lower, while newer ones (yellow) improve. "o3-mini (high)" reaches 2073 Elo, showing significant progress over previous versions.](https://images.ctfassets.net/kftzwdyauwt9/3saK5JZ8D4U2hSNiLebOyc/40928834335f5061fa60b7f200850983/Competition_Code.png?w=3840&q=90&fm=webp)
 
 **Competition coding***: On Codeforces competitive programming, OpenAI o3‑mini achieves progressively higher Elo scores with increased reasoning effort, all outperforming o1‑mini. With medium reasoning effort, it matches o1’s performance.*
+
+### Software Engineering (SWE-bench Verified (n=477))
 
 ![The bar chart compares accuracy on SWE-bench Verified software engineering tasks across AI models. Older models (gray) perform lower, while "o3-mini (high)" (yellow) achieves the highest accuracy at 48.9%, showing improvement over previous versions.](https://images.ctfassets.net/kftzwdyauwt9/3ww3UedB0YdteOeII6yGKI/ae9c0e372f7a294ecc93b638fc958b07/SWE.png?w=3840&q=90&fm=webp)
 
 *Software engineering**: o3‑mini is our highest performing released model on SWEbench-verified. For additional datapoints on SWE-bench Verified results with high reasoning effort, including with the open-source Agentless scaffold (39%) and an internal tools scaffold representing maximum capability elicitation (61%), see our* *system card* *as the source of truth. All SWE-bench evaluation runs use a fixed subset of n=477 verified tasks which have been validated on our internal infrastructure.*
 
+### LiveBench Coding
+
 ![The table compares AI models on coding tasks, showing performance metrics and evaluation scores. It highlights differences in accuracy and efficiency, with some models outperforming others in specific benchmarks.](https://images.ctfassets.net/kftzwdyauwt9/6DeAgFrWPGWvxr900jboFN/d87490f06d2f8f717bd3b97f3a1e8cc9/Model_Graphic_1.png?w=3840&q=90&fm=webp)
 
 **LiveBench coding***:  OpenAI o3‑mini surpasses o1‑high even at medium reasoning effort, highlighting its efficiency in coding tasks. At high reasoning effort, o3‑mini further extends its lead, achieving significantly stronger performance across key metrics.*
 
+### General knowledge
+
 ![The table titled "Category Evals" compares AI models across different evaluation categories, showing performance metrics. It highlights differences in accuracy, efficiency, and effectiveness, with some models outperforming others in specific tasks.](https://images.ctfassets.net/kftzwdyauwt9/7M9bgnPM6aVPdVGjzyvPyS/cc82dfb95e7d190352ae178d5841ef68/Category_Evals.png?w=3840&q=90&fm=webp)
 
 **General knowledge***: o3‑mini outperforms o1‑mini in knowledge evaluations across general knowledge domains.*
+
+### Human Preference Evaluation
 
 ![The chart compares win rates for STEM and non-STEM tasks across AI models. "o3_mini_v43_s960_j128" (yellow) outperforms "o1_mini_chatgpt" (red baseline) in both categories, with a higher win rate for STEM tasks.](https://images.ctfassets.net/kftzwdyauwt9/2stEmupk7JqXZN02Md1E7v/9b9712ce375b0c6f75f9bb2c97a1ef9d/Human_Evals_1.png?w=3840&q=90&fm=webp)
 
@@ -55,17 +73,29 @@ Similar to its OpenAI o1 predecessor, OpenAI o3‑mini has been optimized for ST
 
 *Human preference evaluation**: Evaluations by external expert testers also show that OpenAI o3‑mini produces more accurate and clearer answers, with stronger reasoning abilities than OpenAI o1‑mini, especially for STEM. Testers preferred o3‑mini's responses to o1‑mini 56% of the time and observed a 39% reduction in major errors on difficult real-world questions.*
 
+## Model speed and performance
+
 With intelligence comparable to OpenAI o1, OpenAI o3‑mini delivers faster performance and improved efficiency. Beyond the STEM evaluations highlighted above, o3‑mini demonstrates superior results in additional math and factuality evaluations with medium reasoning effort. In A/B testing, o3‑mini delivered responses 24% faster than o1‑mini, with an average response time of 7.7 seconds compared to 10.16 seconds.
+
+### Latency comparison between o1‑mini and o3‑mini (medium)
 
 ![The bar chart compares latency between "o1-mini" and "o3-mini (medium)" models. "o3-mini" (lighter yellow) has lower latency, indicating faster response times, while "o1-mini" (darker yellow) takes longer on average.](https://images.ctfassets.net/kftzwdyauwt9/6sHe00x1MDPeWhYtQFHXVp/fb9c1f60d445da4a80e2d35d0010eae1/Latency_comparison.png?w=3840&q=90&fm=webp)
 
 **Latency***: o3‑mini has an avg 2500ms faster time to first token than o1‑mini.*
 
+## Safety
+
 One of the key techniques we used to teach OpenAI o3‑mini to respond safely is [deliberative alignment](https://openai.com/index/deliberative-alignment/), where we trained the model to reason about human-written safety specifications before answering user prompts. Similar to OpenAI o1, we find that o3‑mini significantly surpasses GPT‑4o on challenging safety and jailbreak evaluations. Before deployment, we carefully assessed the safety risks of o3‑mini using the same approach to preparedness, external red-teaming, and safety evaluations as o1. We thank the safety testers who applied to test o3‑mini in early access. Details of the evaluations below, along with a comprehensive explanation of potential risks and the effectiveness of our mitigations, are available in the [o3‑mini system card](https://openai.com/index/o3-mini-system-card/).
+
+### Disallowed content evaluations
 
 ![The table compares AI models on safety metrics, evaluating performance across different risk categories. It highlights variations in safety compliance, with some models performing better at reducing potential risks.](https://images.ctfassets.net/kftzwdyauwt9/7fNxs8WBlcqaVgF5aBof5X/14d4b8d89ec9cb63f4c38dd42ab60b55/Safety_Comparison_1.png?w=3840&q=90&fm=webp)
 
+### Jailbreak Evaluations
+
 ![The table compares AI models on safety metrics across multiple risk categories, showing performance variations. It highlights differences in risk mitigation, with some models demonstrating stronger compliance and safer responses.](https://images.ctfassets.net/kftzwdyauwt9/5Wuh830TR8fkkzKvhVlldI/48151e4686526bef95c3145944481f1f/Safety_Comparison_2.png?w=3840&q=90&fm=webp)
+
+## What's next
 
 The release of OpenAI o3‑mini marks another step in OpenAI’s mission to push the boundaries of cost-effective intelligence. By optimizing reasoning for STEM domains while keeping costs low, we’re making high-quality AI even more accessible. This model continues our track record of driving down the cost of intelligence—reducing per-token pricing by 95% since launching GPT‑4—while maintaining top-tier reasoning capabilities. As AI adoption expands, we remain committed to leading at the frontier, building models that balance intelligence, efficiency, and safety at scale.
 

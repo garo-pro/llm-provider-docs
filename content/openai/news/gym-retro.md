@@ -15,9 +15,13 @@ This release includes games from the Sega Genesis and Sega Master System, and Ni
 
 The ongoing [Retro Contest(opens in a new window)](https://contest.openai.com/) (ending in a couple weeks!) and our recent [technical report(opens in a new window)](https://arxiv.org/abs/1804.03720) focus on the easier problem of generalizing between different levels of the same game (Sonic The Hedgehog™). The full Gym Retro dataset takes this idea further and makes it possible to study the harder problem of generalization between different games. The scale of the dataset and difficulty of individual games makes it a formidable challenge, and we are looking forward to sharing our research progress over the next year. We also hope that some of the solutions developed by participants in the Retro Contest can be scaled up and applied to the full Gym Retro dataset.
 
+## Integration tool
+
 We’re also releasing the tool we use to integrate new games. Provided you have the ROM for a game, this tool lets you easily create save states, find memory locations, and design scenarios that reinforcement learning agents can then solve. We’ve written an [integrator’s guide(opens in a new window)](https://retro.readthedocs.io/en/latest/integration.html) for people looking to add support for new games.
 
 The integration tool also supports recording and playing movie files that save all the button inputs to the game. These files are small because they only need the starting state and sequence of button presses, as opposed to storing each frame of the output. Movie files like these are useful for visualizing what your reinforcement learning agent is doing as well as storing human input to use as training data.
+
+## Reward farming
 
 While developing Gym Retro we’ve found numerous examples of games where the agent learns to farm for rewards (defined as the increase in game score) rather than completing the implicit mission. In the above clips, characters in *Cheese Cat-Astrophe (left)* and *Blades of Vengeance (right)* become trapped in infinite loops because they’re able to rapidly accrue rewards that way. This highlights a [phenomenon(opens in a new window)](https://blog.openai.com/faulty-reward-functions/) we’ve discussed previously: the relatively simple reward functions we give to contemporary reinforcement learning algorithms, for instance by maximizing the score in a game, can lead to undesirable behaviors.
 

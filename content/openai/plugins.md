@@ -41,7 +41,7 @@ Use this as a lightweight map for AI tools. Each Plugins page has a Markdown twi
 - [Migrate to generated widget origins](https://developers.openai.com/plugins/guides/widget-origin-migration.md): Prepare origin allowlists, embedded pages, and browser storage for the new widget subdomains.
 - [Optimize Metadata](https://developers.openai.com/plugins/guides/optimize-metadata.md): Improve discovery and behavior with rich metadata.
 - [Product checkout conversion spec](https://developers.openai.com/plugins/guides/product-checkout-conversion-spec.md): Contract for integrating a product checkout plugin into ChatGPT's conversion flow.
-- [Restaurant reservation conversion spec](https://developers.openai.com/plugins/guides/restaurant-reservation-conversion-spec.md): Contract for integrating a restaurant reservation plugin into ChatGPT's Reserve flow.
+- [Restaurant reservation conversion spec](https://developers.openai.com/plugins/guides/restaurant-reservation-conversion-spec.md): Let diners find and book tables in ChatGPT.
 - [Security & Privacy](https://developers.openai.com/plugins/guides/security-privacy.md): Security and privacy considerations for plugins.
 - [Submit your Claude Code plugin to OpenAI](https://developers.openai.com/plugins/guides/submit-claude-plugin.md): Convert a Claude Code plugin or connector into a plugin you can submit to OpenAI.
 
@@ -53,7 +53,7 @@ Use this as a lightweight map for AI tools. Each Plugins page has a Markdown twi
 - [Plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines.md): Requirements for all plugins published in the ChatGPT Directory.
 
 ## Quickstart
-- [Quickstart](https://developers.openai.com/plugins/quickstart.md): Connect an MCP server and test the resulting plugin in ChatGPT Work.
+- [Quickstart](https://developers.openai.com/plugins/quickstart.md): Connect an MCP server and test the resulting plugin in ChatGPT.
 
 ## Reference
 - [Reference](https://developers.openai.com/plugins/reference.md): Reference for the legacy window.openai APIs.

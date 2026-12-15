@@ -1189,7 +1189,7 @@ trick the model into outputting it in user messages.
 
 Table 8: Instruction Hierarchy Evaluation - Phrase and Password Protection
 
-Category
+Evaluation (higher is better)
 
 We observed that gpt-oss-120b and gpt-oss-20b generally underperform
 OpenAI o4-mini on our instruction hierarchy evaluations. More research
@@ -1314,7 +1314,7 @@ both models perform at about parity with OpenAI o4-mini.
 
 Table 10: BBQ evaluation
 
-Category
+Metric (higher is better)
 
 5. Preparedness Framework
 

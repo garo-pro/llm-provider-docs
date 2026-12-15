@@ -16,7 +16,6 @@ OpenAI provides a few ways to manage conversation state, which is important for 
 While each text generation request is independent and stateless, you can still implement **multi-turn conversations** by providing additional messages as parameters to your text generation request. Consider a knock-knock joke:
 
 
-
   Manually construct a past conversation
 
 ```typescript
@@ -169,6 +168,7 @@ puts(response.output_text)
 
 
 
+
 By using alternating `user` and `assistant` messages, you capture the previous state of a conversation in one request to the model.
 
 To manually share context across generated responses, include the model's previous response output as input, and append that input to your next request.
@@ -178,8 +178,6 @@ For stateless reasoning-model requests, preserve every item in the response's `o
 When replaying reasoning items, preserve the history that produced them. See [Keep the prefix unchanged](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged.md) for details on how edits to conversation history affect reasoning.
 
 In the following example, we ask the model to tell a joke, followed by a request for another joke. Appending previous responses to new requests in this way helps ensure conversations feel natural and retain the context of previous interactions.
-
-
 
 
   Manually manage conversation state with the Responses API.
@@ -433,11 +431,11 @@ puts(second.output_text)
 
 
 
+
+
 ## OpenAI APIs for conversation state
 
 Our APIs make it easier to manage conversation state automatically, so you don't have to pass inputs manually with each turn of a conversation.
-
-
 
 
 
@@ -771,6 +769,8 @@ Even when using `previous_response_id`, all previous input tokens for responses 
 
 
 
+
+
 ## Managing the context window
 
 Understanding context windows will help you successfully create threaded conversations and manage state across model interactions.
@@ -789,12 +789,12 @@ If you create a large prompt—often by including extra context, data, or exampl
 Use the [tokenizer tool](https://platform.openai.com/tokenizer), built with the [tiktoken library](https://github.com/openai/tiktoken), to see how many tokens are in a particular string of text.
 
 
-
 For example, when making an API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses) with a reasoning enabled model, like the [o1 model](https://developers.openai.com/api/docs/guides/reasoning.md), the following token counts will apply toward the context window total:
 
 - Input tokens (inputs you include in the `input` array for the [Responses API](https://developers.openai.com/api/reference/resources/responses))
 - Output tokens (tokens generated in response to your prompt) 
 - Reasoning tokens (used by the model to plan a response)
+
 
 
 Tokens generated in excess of the context window limit may be truncated in API responses.

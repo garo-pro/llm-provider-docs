@@ -3,6 +3,8 @@ Title: A Practical Approach to Verifying Code at Scale
 URL Source: https://openai.com/safety-alignment/scaling-code-verification
 
 Markdown Content:
+# A Practical Approach to Verifying Code at Scale
+
 Maja Trębacz, Sam Arnesen, Albin Cassirer, Max Johnson, Xin Lin, Thibault Sottiaux, in collaboration with the rest of the Codex team
 
 Published: December 1, 2025

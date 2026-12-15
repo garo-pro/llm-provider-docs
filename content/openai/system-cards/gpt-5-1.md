@@ -140,7 +140,7 @@ relevant policy.
 
 Table 2: StrongReject
 
-Category
+metric
 
 We find that gpt-5.1-instant performs better than its predecessor,
 and that gpt-5.1-thinking is on par with its predecessor.

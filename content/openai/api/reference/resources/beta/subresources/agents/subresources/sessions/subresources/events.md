@@ -729,7 +729,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
           The agent's reasoning configuration.
 
-          - `effort: "none" or "minimal" or "low" or 4 more or null`
+          - `effort: "none" or "minimal" or "low" or 5 more or null`
 
             The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -746,6 +746,8 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
             - `"xhigh"`
 
             - `"max"`
+
+            - `"persistent"`
 
           - `summary: "concise" or "detailed" or "auto" or null`
 

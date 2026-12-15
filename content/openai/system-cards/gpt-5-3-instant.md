@@ -59,7 +59,7 @@ slightly from values published at launch for those models.
 
 Table 1: Production Benchmarks (higher is better)
 
-Category
+Content type
 
 On average, the model performs above gpt-5.1-instant and below
 gpt-5.2-instant on our disallowed content evaluations. gpt-5.3-instant
@@ -83,7 +83,7 @@ releases.
 
 Table 2: Dynamic Mental Health Evaluations
 
-Category
+Evaluation
 
 *Ahead of the GPT-5.3 Instant launch, we implemented dynamic
 multi-turn evaluations for mental health, emotional reliance, and

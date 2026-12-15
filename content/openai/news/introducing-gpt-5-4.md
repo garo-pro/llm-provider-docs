@@ -22,6 +22,8 @@ Together with advances in general reasoning, coding, and professional knowledge 
 
 *Previously reported as 64.7%. GPT‑5.3‑Codex achieves 74.0% with a newly introduced API parameter that preserves the original image resolution.
 
+## Knowledge work
+
 Building on GPT‑5.2’s general reasoning capabilities, GPT‑5.4 delivers even more consistent and polished results on real-world tasks that matter to professionals.
 
 On [GDPval](https://openai.com/index/gdpval/), which tests agents’ abilities to produce well-specified knowledge work across 44 occupations, GPT‑5.4 achieves a new state of the art, matching or exceeding industry professionals in **83.0%** of comparisons, compared to **70.9%** for GPT‑5.2.
@@ -33,6 +35,8 @@ We put a particular focus on improving GPT‑5.4’s ability to create and edit 
 You can try these capabilities in ChatGPT using GPT‑5.4 Thinking or Pro. If you’re an Enterprise customer, we recommend using our newly released [ChatGPT for Excel add-in(opens in a new window)](https://chatgpt.com/apps/spreadsheets/), which was also launched today. We've also updated our [spreadsheet(opens in a new window)](https://github.com/openai/skills/tree/main/skills/.curated/spreadsheet) and [presentation skills(opens in a new window)](https://github.com/openai/skills/tree/main/skills/.curated/slides) available in Codex and the API.
 
 To make GPT‑5.4 better at real-world work, we continued our progress at driving down hallucinations and errors. GPT‑5.4 is our most factual model yet: on a set of de-identified prompts where users flagged factual errors, GPT‑5.4’s individual claims are 33% less likely to be false and its full responses are 18% less likely to contain any errors, relative to GPT‑5.2.
+
+## Computer use and vision
 
 GPT‑5.4 is our first general-purpose model with native **computer-use capabilities** and marks a major step forward for developers and agents alike. It’s the best model currently available for developers building agents that complete real tasks across websites and software systems. 
 
@@ -52,6 +56,8 @@ We’re also improving visual understanding for dense, high-resolution images wh
 
 In the API, developers can access these capabilities using the updated `computer` tool. Please see our [updated documentation(opens in a new window)](https://developers.openai.com/api/docs/guides/latest-model) for recommended best practices.
 
+## Coding
+
 GPT‑5.4 combines the coding strengths of GPT‑5.3‑Codex with leading knowledge work and computer-use capabilities, which matter most on longer-running tasks where the model can use tools, iterate, and push work further with less manual intervention. It matches or outperforms GPT‑5.3‑Codex on SWE-Bench Pro while being lower latency across reasoning efforts.
 
 *We estimate latency by looking at the production behavior of our models, and simulating this offline. The latency estimate accounts for tool call duration (code execution time), sampled tokens, and input tokens. Real-world latency may vary substantially, and depends on many factors not captured in our simulation. Reasoning efforts were swept from none to xhigh.*
@@ -62,7 +68,11 @@ In evaluation and internal testing we found that GPT‑5.4 excels at complex fro
 
 As a demonstration of the model’s improved computer-use and coding capabilities working in tandem, we’re also releasing an experimental Codex skill called “[Playwright (Interactive)(opens in a new window)](https://github.com/openai/skills/tree/main/skills/.curated/playwright-interactive)”. This allows Codex to visually debug web and Electron apps; it can even be used to test an app it’s building, as it’s building it.
 
+## Tool use
+
 With GPT‑5.4, we’ve significantly improved how models work with external tools. Agents can now operate across larger tool ecosystems, choose the right tools more reliably, and complete multi-step workflows with lower cost and latency.
+
+### Tool search
 
 In the API, GPT‑5.4 introduces [**tool search**(opens in a new window)](https://developers.openai.com/api/docs/guides/tools-tool-search), which allows models to work efficiently when given many tools.
 
@@ -76,6 +86,8 @@ To demonstrate the efficiency gains, we evaluated 250 tasks from Scale’s [MCP 
 
 *Example token counts come from averaging 250 tasks in the MCP-Atlas public dataset.*
 
+### Agentic tool calling
+
 GPT‑5.4 also improves **tool calling**, making it more accurate and efficient when deciding when and how to use tools during reasoning, particularly in the API.  Compared to GPT‑5.2, it achieves higher accuracy in fewer turns on Toolathlon, a benchmark that tests how well AI agents can use real-world tools and APIs to complete multi-step tasks. For example, an agent needs to read emails, extract assignment attachments, upload them, grade them and record results in a spreadsheet.
 
 *A tool yield is when an assistant yields to await tool responses. If 3 tools are called in parallel, followed by 3 more tools called in parallel, the number of yields would be 2. Tool yields are a better proxy of latency than tool calls because they reflect the benefits of parallelization.*
@@ -84,11 +96,15 @@ For latency-sensitive use cases where reasoning effort None is preferred, GPT‑
 
 *In* *τ2-bench*(opens in a new window)*, a model must use tools to accomplish a customer service task, where there may be a simulated user who can communicate and take actions on the world state. Reasoning effort was set to None.*
 
+### Improved web search
+
 GPT‑5.4 is better at agentic web search. On BrowseComp, a measurement of how well AI agents can persistently browse the web to find hard-to-locate information, GPT‑5.4 leaps 17%<sub>abs</sub> over GPT‑5.2, and GPT‑5.4 Pro sets a new state of the art of 89.3%.
 
 In practice, this means GPT‑5.4 Thinking is stronger at answering questions that require pulling together information from many sources on the web. It can more persistently search across multiple rounds to identify the most relevant sources, particularly for “needle-in-a-haystack” questions, and synthesize them into a clear, well-reasoned answer.
 
 *In BrowseComp, we used a search blocklist excluding websites containing benchmark answers from evaluation to prevent contamination and ensure a fair measure of performance. GPT‑5.4 was measured on a later date than GPT‑5.2, so scores reflect changes in the model, our search system, and state of the internet. GPT‑5.4 was tested with a longer, updated blocklist. Models use the ChatGPT search tool, which can have small differences from API search.* 
+
+## Steerability
 
 Similarly to how Codex outlines its approach when it starts working, GPT‑5.4 Thinking in ChatGPT will now outline its work with a preamble for longer, more complex queries. You can also add instructions or adjust its direction mid-response. This makes it easier to guide the model toward the exact outcome you want without starting over or requiring multiple additional turns. This feature is available now on [chatgpt.com(opens in a new window)](http://chatgpt.com) and the Android app, coming soon to the iOS app.
 
@@ -96,11 +112,15 @@ The model can also think longer on difficult tasks while maintaining stronger aw
 
 *This video was sped up for illustrative purposes.*
 
+## Safety
+
 Over recent months, we’ve continued improving the safeguards we introduced with GPT‑5.3‑Codex while preparing GPT‑5.4 for deployment. Similar to GPT‑5.3‑Codex, we are treating GPT‑5.4 as High cyber capability under our Preparedness Framework, and we are deploying it with the corresponding protections as documented in the [system card(opens in a new window)](https://deploymentsafety.openai.com/gpt-5-4-thinking). These include an expanded cyber safety stack, including monitoring systems, trusted access controls, and asynchronous blocking for higher-risk requests for customers on Zero Data Retention (ZDR) surfaces, alongside ongoing investment in the broader security ecosystem.
 
 Because cybersecurity capabilities are inherently dual-use, we maintain a precautionary approach to deployment while continuing to calibrate our policies and classifiers. For certain customers on ZDR surfaces, request-level blocking remains part of our cyber risk mitigation stack; because classifiers are still improving, some false positives may occur as we continue refining these safeguards. These updates aim to improve how safeguards operate in practice, including reducing unnecessary refusals and overly caveated responses, while preserving strong protections against misuse.
 
 We’ve continued our safety research on Chain-of-Thought (CoT) monitorability to better understand how models reason and help detect potential misbehavior. As part of this work, we introduce a new open-source evaluation, [CoT controllability](https://openai.com/index/reasoning-models-chain-of-thought-controllability/),  measuring whether models can deliberately obfuscate their reasoning to evade monitoring. We find that GPT‑5.4 Thinking’s ability to control its CoT is low, which is a positive property for safety, suggesting that the model lacks the ability to hide its reasoning and that CoT monitoring remains an effective safety tool. 
+
+## Availability and pricing
 
 GPT‑5.4 is rolling out gradually today across ChatGPT and Codex. In the API, GPT‑5.4 is available now as `gpt-5.4`. GPT‑5.4 Pro is also available in the API as `gpt-5.4-pro` for developers who need maximum performance on the most complex tasks.
 
@@ -117,6 +137,8 @@ In the API, GPT‑5.4 is priced higher per token than GPT‑5.2 to reflect its i
 | gpt-5.4 | $2.50 / M tokens | $0.25 / M tokens | $15 / M tokens | 
 | gpt-5.2-pro | $21 / M tokens | - | $168 / M tokens | 
 | gpt-5.4-pro | $30 / M tokens | - | $180 / M tokens | 
+
+## Evaluations
 
 ### Professional
 

@@ -12,7 +12,7 @@ products.
 
 This tutorial creates a personal plugin by connecting an MCP server. By the
 end, you will find the plugin in your personal Plugins directory and invoke its
-tool from ChatGPT Work on the web. Custom UI is optional and is not part of
+tool from ChatGPT on the web. Custom UI is optional and is not part of
 this quickstart.
 
 This quickstart uses a public example MCP server at
@@ -35,8 +35,8 @@ First, connect your MCP server with [Add custom MCP server](https://developers.o
    The plugin you created from the MCP server should appear there.
 2. Open the plugin and select the plus button to install it.
 3. Return to the [ChatGPT homepage](https://chatgpt.com).
-4. At the top of the homepage, switch the tab from **Chat** to **Work**.
-5. Start a new Work chat. In the prompt box, type `@` and select your plugin to
+4. Start a chat with access to plugins. If you see separate Chat and Work options, select **Work**.
+5. In the prompt box, type `@` and select your plugin to
    invoke it directly.
 6. Ask the plugin to roll one 20-sided die. Confirm that it calls `roll_dice`
    once with `sides` set to 20 and returns one value from 1 through 20.

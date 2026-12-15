@@ -21,17 +21,23 @@ ChatGPT’s enhanced visual intelligence helps you solve tougher problems by ana
 
 This approach enables a new axis for test-time compute scaling that seamlessly blends visual and textual reasoning, as reflected in their state-of-the-art performance across multimodal benchmarks, marking a significant step toward multimodal reasoning.
 
+## Visual reasoning in action
+
 Thinking with images allows you to interact with ChatGPT more easily. You can ask questions by taking a photo without worrying about the positioning of objects—whether the text is upside down or there are multiple physics problems in one photo. Even if objects are not obvious at first glance, visual reasoning allows the model to zoom in to see more clearly.
 
 *All examples were completed with OpenAI o3.*
 
 Our latest visual reasoning models work in tandem with other tools like Python data analysis, web search, image generation to creatively and effectively solve more complex problems, delivering our first multimodal agentic experience to users.
 
+## Benchmark performance
+
 To highlight visual reasoning improvement versus our previous multimodal models, we tested OpenAI o3 and o4-mini on a diverse set of human exams and ML benchmarks. These new visual reasoning models significantly outperform their predecessors on **all** multimodal tasks we tested.
 
 *All models are evaluated at high ‘reasoning effort’ settings—similar to variants like ‘o4-mini-high’ in ChatGPT.*
 
 In particular, thinking with images—without relying on browsing—leads to significant gains across all perception benchmarks we’ve evaluated. Our models set new state-of-the-art performance in STEM question-answering (MMMU, MathVista), chart reading and reasoning (CharXiv), perception primitives (VLMs are Blind), and visual search (V*). On V*, our visual reasoning approach achieves 95.7% accuracy, largely solving the benchmark.
+
+## Limitations and what’s next
 
 Thinking with images currently has the following limitations:
 

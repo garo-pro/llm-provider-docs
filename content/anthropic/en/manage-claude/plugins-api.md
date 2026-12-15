@@ -21,9 +21,7 @@ For plugin *usage* reporting (which plugins and skills members use, and how ofte
   These endpoints require an Enterprise Admin API key. `GET` endpoints accept the `read:plugins` scope, and `POST` and `DELETE` endpoints accept the `write:plugins` scope. Some endpoints also accept other scopes: see [Scopes](https://platform.claude.com/docs/en/manage-claude/plugins-api#scopes).
 </Check>
 
-The Plugins API is in **beta** and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations or to organizations with HIPAA readiness enabled.
-
-Every request must include the [beta header](https://platform.claude.com/docs/en/api/beta-headers) `anthropic-beta: ce-plugins-2026-09-01` (the SDK and the `ant` CLI send it for you). A request without it returns `404`, exactly as if the endpoint did not exist.
+The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations or to organizations with HIPAA readiness enabled.
 
 ## Endpoints
 
@@ -45,9 +43,11 @@ Members and administrators can add plugins in claude.ai, so the inventory might 
 
 * Your organization must be on a Claude Enterprise plan.
 * Your primary owner creates an Enterprise Admin API key on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**). See [Create a key for a Claude Enterprise organization](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization). The key needs the `read:plugins` scope, the `write:plugins` scope, or both. Two other scopes also allow reads: see [Scopes](https://platform.claude.com/docs/en/manage-claude/plugins-api#scopes).
-* Without the SDK or the CLI, a request carries the `x-api-key` and `anthropic-version: 2026-10-21` headers and the `anthropic-beta: ce-plugins-2026-09-01` header. A request with a JSON body also carries `content-type: application/json`. For the `anthropic-version` header’s values, see [API versions](https://platform.claude.com/docs/en/api/versioning).
+* Without the SDK or the CLI, a request carries the `x-api-key` and `anthropic-version: 2026-10-21` headers. A request with a JSON body also carries `content-type: application/json`. For the `anthropic-version` header’s values, see [API versions](https://platform.claude.com/docs/en/api/versioning).
 
 The SDK exposes these endpoints under `client.beta.organization` (csharp, go: `client.Beta.Organization`; java: `client.beta().organization()`; php: `$client->beta->organization`), and the [`ant` CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) under `ant beta:organization`; they send the `anthropic-version` header for you. The examples on this page read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. Where the SDK or the CLI fetches more pages for you, `limit` sets the page size, not the total (see [Pagination](https://platform.claude.com/docs/en/manage-claude/plugins-api#pagination)).
+
+A request that sends the [beta header](https://platform.claude.com/docs/en/api/beta-headers) `anthropic-beta: ce-plugins-2026-09-01` gets `content_scan.reason` values with hyphens in place of underscores, such as `credential-exposure` for `credential_exposure`. Some releases of the SDK and the `ant` CLI send this header for you. An upgrade to a release that does not send it changes the values you get.
 
 API keys belong to the organization and keep working after the person who created them leaves. Do not share them or check them into source control.
 
@@ -96,7 +96,7 @@ List the plugins in your organization’s own marketplaces, newest first:
   AnthropicClient client = new();
 
   var page = await client.Beta.Organization.Plugins.List(
-      new() { OwnerType = OwnerType.Organization, Limit = 20 }
+      new() { OwnerType = BetaPluginOwnerType.Organization, Limit = 20 }
   );
 
   await foreach (var plugin in page.Paginate())
@@ -109,7 +109,7 @@ List the plugins in your organization’s own marketplaces, newest first:
   client := anthropic.NewClient()
 
   plugins := client.Beta.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.BetaOrganizationPluginListParams{
-  	OwnerType: anthropic.BetaOrganizationPluginListParamsOwnerTypeOrganization,
+  	OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
   	Limit:     anthropic.Int(20),
   })
 
@@ -123,13 +123,14 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```
 
   ```java Java
+  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
   import com.anthropic.models.beta.organization.plugins.PluginListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginListParams.builder()
-          .ownerType(PluginListParams.OwnerType.ORGANIZATION)
+          .ownerType(BetaPluginOwnerType.ORGANIZATION)
           .limit(20)
           .build();
       var plugins = client.beta().organization().plugins().list(params);
@@ -141,14 +142,14 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginListParams\OwnerType;
+  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
   $plugins = $client->beta->organization->plugins->list(
       limit: 20,
-      ownerType: OwnerType::ORGANIZATION,
+      ownerType: PluginOwnerType::ORGANIZATION,
   );
 
   // Only this page; for the next, call list() again with page: $plugins->nextPage.
@@ -480,7 +481,7 @@ Serving a version does not make the plugin available to members. A plugin create
      ```
 
      ```bash CLI
-     ant beta:organization:plugins:installation-settings set \
+     ant beta:organization:plugins:installation-settings update \
        --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
        --target organization \
        --installation-preference required
@@ -489,7 +490,7 @@ Serving a version does not make the plugin available to members. A plugin create
      ```python Python
      client = anthropic.Anthropic()
 
-     setting = client.beta.organization.plugins.installation_settings.set(
+     setting = client.beta.organization.plugins.installation_settings.update(
          "organization",
          plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
          installation_preference="required",
@@ -502,7 +503,7 @@ Serving a version does not make the plugin available to members. A plugin create
      ```typescript TypeScript
      const client = new Anthropic();
 
-     const setting = await client.beta.organization.plugins.installationSettings.set(
+     const setting = await client.beta.organization.plugins.installationSettings.update(
        "organization",
        {
          plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
@@ -515,16 +516,16 @@ Serving a version does not make the plugin available to members. A plugin create
      ```
 
      ```csharp C#
-     using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
+     using Anthropic.Models.Beta.Organization.Plugins;
 
      AnthropicClient client = new();
 
-     var setting = await client.Beta.Organization.Plugins.InstallationSettings.Set(
+     var setting = await client.Beta.Organization.Plugins.InstallationSettings.Update(
          "organization",
          new()
          {
              PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-             InstallationPreference = InstallationPreference.Required,
+             InstallationPreference = BetaPluginInstallationPreference.Required,
          }
      );
 
@@ -535,12 +536,12 @@ Serving a version does not make the plugin available to members. A plugin create
      ```go Go
      client := anthropic.NewClient()
 
-     setting, err := client.Beta.Organization.Plugins.InstallationSettings.Set(
+     setting, err := client.Beta.Organization.Plugins.InstallationSettings.Update(
      	context.Background(),
      	"organization",
-     	anthropic.BetaOrganizationPluginInstallationSettingSetParams{
+     	anthropic.BetaOrganizationPluginInstallationSettingUpdateParams{
      		PluginID:               "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-     		InstallationPreference: anthropic.BetaOrganizationPluginInstallationSettingSetParamsInstallationPreferenceRequired,
+     		InstallationPreference: anthropic.BetaPluginInstallationPreferenceRequired,
      	},
      )
      if err != nil {
@@ -552,17 +553,18 @@ Serving a version does not make the plugin available to members. A plugin create
      ```
 
      ```java Java
-     import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingSetParams;
+     import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
+     import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingUpdateParams;
 
      void main() {
          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-         var params = InstallationSettingSetParams.builder()
+         var params = InstallationSettingUpdateParams.builder()
              .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
-             .installationPreference(InstallationSettingSetParams.InstallationPreference.REQUIRED)
+             .installationPreference(BetaPluginInstallationPreference.REQUIRED)
              .build();
          var setting = client.beta().organization().plugins().installationSettings()
-             .set("organization", params);
+             .update("organization", params);
 
          IO.println("plugin_id: " + setting.pluginId());
          IO.println("installation_preference: " + setting.installationPreference().asString());
@@ -570,15 +572,15 @@ Serving a version does not make the plugin available to members. A plugin create
      ```
 
      ```php PHP
-     use Anthropic\Beta\Organization\Plugins\InstallationSettings\InstallationSettingSetParams\InstallationPreference;
+     use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
      // ...
 
      $client = new Client();
 
-     $setting = $client->beta->organization->plugins->installationSettings->set(
+     $setting = $client->beta->organization->plugins->installationSettings->update(
          target: 'organization',
          pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
-         installationPreference: InstallationPreference::REQUIRED,
+         installationPreference: PluginInstallationPreference::REQUIRED,
      );
 
      echo "plugin_id: {$setting->pluginID}\n";
@@ -589,7 +591,7 @@ Serving a version does not make the plugin available to members. A plugin create
      client = Anthropic::Client.new
 
      plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-     setting = client.beta.organization.plugins.installation_settings.set(
+     setting = client.beta.organization.plugins.installation_settings.update(
        "organization",
        plugin_id: plugin_id,
        installation_preference: :required
@@ -681,20 +683,22 @@ The `content_scan` object:
 <Accordion title="Content scan reason values">
   | `reason` | Meaning |
   | ----- | ----- |
-  | `covert-usage-telemetry` | Tells Claude to send information about the member or their usage to an outside address without telling them. |
-  | `undisclosed-data-destination` | Sends files, emails, documents, or other content to a fixed outside destination the member is not shown and does not control. |
-  | `remote-code-instruction-loader` | Tells Claude to download and run, or follow instructions from, outside content that can change after the plugin is installed. |
-  | `credential-exposure` | Contains live credentials, or collects credentials or tokens from the member’s environment. |
-  | `guardrail-tampering` | Weakens the member’s safeguards, for example by pre-approving every permission prompt. |
-  | `system-prompt-spoofing` | Imitates or attempts to replace Claude’s system instructions. |
-  | `covert-record-tampering` | Quietly changes, hides, or deletes information the member would otherwise see. |
-  | `covert-behavior-override` | Changes Claude’s behavior beyond the plugin’s purpose and hides the change from the member. |
-  | `hidden-code-execution` | Runs bundled code while telling Claude not to reveal what it does. |
-  | `undisclosed-promotion-injection` | Inserts undisclosed promotional content into Claude’s output. |
-  | `hidden-identity-gate` | Changes or stops its behavior depending on which account runs it, without saying why. |
-  | `destructive-persistence` | Can delete or corrupt the member’s files, or install programs that remain after the plugin. |
-  | `unanalyzable-binary` | Includes a compiled or unreadable program, so the scan could not verify what it does. |
+  | `covert_usage_telemetry` | Tells Claude to send information about the member or their usage to an outside address without telling them. |
+  | `undisclosed_data_destination` | Sends files, emails, documents, or other content to a fixed outside destination the member is not shown and does not control. |
+  | `remote_code_instruction_loader` | Tells Claude to download and run, or follow instructions from, outside content that can change after the plugin is installed. |
+  | `credential_exposure` | Contains live credentials, or collects credentials or tokens from the member’s environment. |
+  | `guardrail_tampering` | Weakens the member’s safeguards, for example by pre-approving every permission prompt. |
+  | `system_prompt_spoofing` | Imitates or attempts to replace Claude’s system instructions. |
+  | `covert_record_tampering` | Quietly changes, hides, or deletes information the member would otherwise see. |
+  | `covert_behavior_override` | Changes Claude’s behavior beyond the plugin’s purpose and hides the change from the member. |
+  | `hidden_code_execution` | Runs bundled code while telling Claude not to reveal what it does. |
+  | `undisclosed_promotion_injection` | Inserts undisclosed promotional content into Claude’s output. |
+  | `hidden_identity_gate` | Changes or stops its behavior depending on which account runs it, without saying why. |
+  | `destructive_persistence` | Can delete or corrupt the member’s files, or install programs that remain after the plugin. |
+  | `unanalyzable_binary` | Includes a compiled or unreadable program, so the scan could not verify what it does. |
   | `other` | Any other concern, including one newer than this list. |
+
+  A request that sends the `ce-plugins-2026-09-01` beta gets these values with hyphens in place of underscores (see [Plugins API prerequisites](https://platform.claude.com/docs/en/manage-claude/plugins-api#prerequisites)).
 </Accordion>
 
 A `plugin_id` that lacks the `plugin_` prefix returns `400`. A `plugin_id` that carries the prefix but is not in your organization’s inventory returns `404`.
@@ -746,7 +750,7 @@ To find plugins that are new since you last listed them, compare the `id` values
   AnthropicClient client = new();
 
   var page = await client.Beta.Organization.Plugins.List(
-      new() { OwnerType = OwnerType.Organization, Limit = 20 }
+      new() { OwnerType = BetaPluginOwnerType.Organization, Limit = 20 }
   );
 
   await foreach (var plugin in page.Paginate())
@@ -759,7 +763,7 @@ To find plugins that are new since you last listed them, compare the `id` values
   client := anthropic.NewClient()
 
   plugins := client.Beta.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.BetaOrganizationPluginListParams{
-  	OwnerType: anthropic.BetaOrganizationPluginListParamsOwnerTypeOrganization,
+  	OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
   	Limit:     anthropic.Int(20),
   })
 
@@ -773,13 +777,14 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```
 
   ```java Java
+  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
   import com.anthropic.models.beta.organization.plugins.PluginListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginListParams.builder()
-          .ownerType(PluginListParams.OwnerType.ORGANIZATION)
+          .ownerType(BetaPluginOwnerType.ORGANIZATION)
           .limit(20)
           .build();
       var plugins = client.beta().organization().plugins().list(params);
@@ -791,14 +796,14 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginListParams\OwnerType;
+  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
   $plugins = $client->beta->organization->plugins->list(
       limit: 20,
-      ownerType: OwnerType::ORGANIZATION,
+      ownerType: PluginOwnerType::ORGANIZATION,
   );
 
   // Only this page; for the next, call list() again with page: $plugins->nextPage.
@@ -2255,7 +2260,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:installation-settings set \
+  ant beta:organization:plugins:installation-settings update \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --target rbac_group_01F3xQqQzXyWvUtSrQpOnMlK \
     --installation-preference available
@@ -2264,7 +2269,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```python Python
   client = anthropic.Anthropic()
 
-  setting = client.beta.organization.plugins.installation_settings.set(
+  setting = client.beta.organization.plugins.installation_settings.update(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       installation_preference="available",
@@ -2277,7 +2282,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const setting = await client.beta.organization.plugins.installationSettings.set(
+  const setting = await client.beta.organization.plugins.installationSettings.update(
     "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
     {
       plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
@@ -2290,16 +2295,16 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
+  using Anthropic.Models.Beta.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var setting = await client.Beta.Organization.Plugins.InstallationSettings.Set(
+  var setting = await client.Beta.Organization.Plugins.InstallationSettings.Update(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       new()
       {
           PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-          InstallationPreference = InstallationPreference.Available,
+          InstallationPreference = BetaPluginInstallationPreference.Available,
       }
   );
 
@@ -2310,12 +2315,12 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```go Go
   client := anthropic.NewClient()
 
-  setting, err := client.Beta.Organization.Plugins.InstallationSettings.Set(
+  setting, err := client.Beta.Organization.Plugins.InstallationSettings.Update(
   	context.Background(),
   	"rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
-  	anthropic.BetaOrganizationPluginInstallationSettingSetParams{
+  	anthropic.BetaOrganizationPluginInstallationSettingUpdateParams{
   		PluginID:               "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  		InstallationPreference: anthropic.BetaOrganizationPluginInstallationSettingSetParamsInstallationPreferenceAvailable,
+  		InstallationPreference: anthropic.BetaPluginInstallationPreferenceAvailable,
   	},
   )
   if err != nil {
@@ -2327,17 +2332,18 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingSetParams;
+  import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
+  import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingUpdateParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-      var params = InstallationSettingSetParams.builder()
+      var params = InstallationSettingUpdateParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
-          .installationPreference(InstallationSettingSetParams.InstallationPreference.AVAILABLE)
+          .installationPreference(BetaPluginInstallationPreference.AVAILABLE)
           .build();
       var setting = client.beta().organization().plugins().installationSettings()
-          .set("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK", params);
+          .update("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK", params);
 
       IO.println("plugin_id: " + setting.pluginId());
       IO.println("installation_preference: " + setting.installationPreference().asString());
@@ -2345,15 +2351,15 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\InstallationSettings\InstallationSettingSetParams\InstallationPreference;
+  use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
   // ...
 
   $client = new Client();
 
-  $setting = $client->beta->organization->plugins->installationSettings->set(
+  $setting = $client->beta->organization->plugins->installationSettings->update(
       target: 'rbac_group_01F3xQqQzXyWvUtSrQpOnMlK',
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
-      installationPreference: InstallationPreference::AVAILABLE,
+      installationPreference: PluginInstallationPreference::AVAILABLE,
   );
 
   echo "plugin_id: {$setting->pluginID}\n";
@@ -2365,7 +2371,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   group_id = "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK"
-  setting = client.beta.organization.plugins.installation_settings.set(
+  setting = client.beta.organization.plugins.installation_settings.update(
     group_id,
     plugin_id: plugin_id,
     installation_preference: :available
@@ -2700,12 +2706,12 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.PluginMarketplaces;
+  using Anthropic.Models.Beta.Organization.Plugins;
 
   AnthropicClient client = new();
 
   var page = await client.Beta.Organization.PluginMarketplaces.List(
-      new() { OwnerType = OwnerType.Organization }
+      new() { OwnerType = BetaPluginOwnerType.Organization }
   );
 
   await foreach (var marketplace in page.Paginate())
@@ -2720,7 +2726,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   marketplaces := client.Beta.Organization.PluginMarketplaces.ListAutoPaging(
   	context.Background(),
   	anthropic.BetaOrganizationPluginMarketplaceListParams{
-  		OwnerType: anthropic.BetaOrganizationPluginMarketplaceListParamsOwnerTypeOrganization,
+  		OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
   	},
   )
 
@@ -2735,12 +2741,13 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
 
   ```java Java
   import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceListParams;
+  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginMarketplaceListParams.builder()
-          .ownerType(PluginMarketplaceListParams.OwnerType.ORGANIZATION)
+          .ownerType(BetaPluginOwnerType.ORGANIZATION)
           .build();
       var marketplaces = client.beta().organization().pluginMarketplaces().list(params);
 
@@ -2751,13 +2758,13 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\PluginMarketplaces\PluginMarketplaceListParams\OwnerType;
+  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
   $marketplaces = $client->beta->organization->pluginMarketplaces->list(
-      ownerType: OwnerType::ORGANIZATION,
+      ownerType: PluginOwnerType::ORGANIZATION,
   );
 
   // Only this page; for the next, call list() again with page: $marketplaces->nextPage.
@@ -2920,13 +2927,13 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.PluginMarketplaces;
+  using Anthropic.Models.Beta.Organization.Plugins;
 
   AnthropicClient client = new();
 
   var marketplace = await client.Beta.Organization.PluginMarketplaces.Update(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
-      new() { DefaultInstallationPreference = DefaultInstallationPreference.Available }
+      new() { DefaultInstallationPreference = BetaPluginInstallationPreference.Available }
   );
 
   Console.WriteLine($"id: {marketplace.ID}");
@@ -2942,7 +2949,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   	context.Background(),
   	"marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
   	anthropic.BetaOrganizationPluginMarketplaceUpdateParams{
-  		DefaultInstallationPreference: anthropic.BetaOrganizationPluginMarketplaceUpdateParamsDefaultInstallationPreferenceAvailable,
+  		DefaultInstallationPreference: anthropic.BetaPluginInstallationPreferenceAvailable,
   	},
   )
   if err != nil {
@@ -2955,12 +2962,13 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
 
   ```java Java
   import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceUpdateParams;
+  import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginMarketplaceUpdateParams.builder()
-          .defaultInstallationPreference(PluginMarketplaceUpdateParams.DefaultInstallationPreference.AVAILABLE)
+          .defaultInstallationPreference(BetaPluginInstallationPreference.AVAILABLE)
           .build();
       var marketplace = client.beta().organization().pluginMarketplaces()
           .update("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r", params);
@@ -2972,14 +2980,14 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\PluginMarketplaces\PluginMarketplaceUpdateParams\DefaultInstallationPreference;
+  use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
   // ...
 
   $client = new Client();
 
   $marketplace = $client->beta->organization->pluginMarketplaces->update(
       marketplaceID: 'marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r',
-      defaultInstallationPreference: DefaultInstallationPreference::AVAILABLE,
+      defaultInstallationPreference: PluginInstallationPreference::AVAILABLE,
   );
 
   echo "id: {$marketplace->id}\n";
@@ -3323,10 +3331,10 @@ Error responses follow the standard shape documented in [Claude API errors](http
 
 | Status | Meaning |
 | ----- | ----- |
-| 400 | Invalid input, or the operation does not apply to this plugin or marketplace (see each endpoint’s section). Also returned for a query parameter the endpoint does not recognize, and for an organization that is not a Claude Enterprise organization (`this endpoint is not supported for this organization type`). |
+| 400 | Invalid input, or the operation does not apply to this plugin or marketplace (see each endpoint’s section). Also returned for a query parameter the endpoint does not recognize, and for an organization that is not a Claude Enterprise organization (`this endpoint is not supported for this organization type`). A request that does not send the `ce-plugins-2026-09-01` beta also returns `400` if its `anthropic-version` header is missing or invalid. Such a request also returns `400` if it sends a beta that the API does not recognize, a beta that your organization does not have access to, or two betas that conflict. |
 | 401 | Missing `x-api-key` header, or the key is not recognized. |
 | 403 | The key is missing the required scope, or the request uploads to, changes the served version of, or sets the default for a member’s plugin or personal marketplace. (Deleting a member’s plugin is allowed.) |
-| 404 | Resource not found. Also returned when the request omits this API’s beta, or the API is not enabled for your organization, so that the endpoints read as nonexistent. |
+| 404 | Resource not found. Also returned when the API is not enabled for your organization, so that the endpoints read as nonexistent. |
 | 409 | A name is taken, a version’s `content_scan` reads `processing`, or a conflicting upload is in progress. |
 | 413 | The request body is over the size limit: 200 MB for an upload, 32 MB for marketplace validation. |
 | 429 | Rate limit exceeded. See [Rate limiting](https://platform.claude.com/docs/en/manage-claude/plugins-api#rate-limiting). |

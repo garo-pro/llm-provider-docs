@@ -11,7 +11,7 @@ MCP Events lets ChatGPT subscribe to updates from your MCP server, such as new m
 
 ## Before you start
 
-MCP Events is available in Work chats on ChatGPT web, in Work chats in the desktop app with **Cloud** selected, and with [dots](https://learn.chatgpt.com/docs/dots). Workspace controls for plugins and event-triggered tasks apply.
+MCP Events is available in eligible ChatGPT conversations on the web or in the desktop app when the task runs in the cloud, and with [dots](https://learn.chatgpt.com/docs/dots). Workspace controls for plugins and event-triggered tasks apply.
 
 ChatGPT supports MCP Events over Streamable HTTP using `initialize`, or over MCP 2.0 HTTP (protocol version `2026-07-28`). Configure your server in your plugin and provide persistent subscription storage and outbound HTTPS access to callback URLs.
 
@@ -764,7 +764,7 @@ With the event methods and webhook delivery in place, connect your MCP server to
 
    **_Plugin events._** _Discovered events appear alongside tools on the plugin page._
 
-3. Start a Work chat on ChatGPT web, or select **Work** and **Cloud** in the desktop app. Ask ChatGPT to subscribe to one of your events and specify what it should do when an event arrives. You can also test with a [dot](https://learn.chatgpt.com/docs/dots).
+3. Start a cloud chat with access to your plugin. On the web, tasks run in the cloud. On desktop, check that your workspace has **Work Cloud** enabled. Ask ChatGPT to subscribe to one of your events and specify what it should do when an event arrives. You can also test with a [dot](https://learn.chatgpt.com/docs/dots).
 4. Confirm your server receives `events/subscribe` with the expected event name and arguments.
 5. Check that callback verification succeeds and the subscription is stored.
 6. Trigger a matching event in your app and confirm that the webhook delivery receives a `2xx` response.

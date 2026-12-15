@@ -17,6 +17,8 @@ At the moment, there is no industry-wide framework with explicit standards for h
 
 Here, we describe how the framework will operate and share the first reports we’re publishing.
 
+## What misalignment examples we’ll report
+
 We aim to disclose examples that provide useful evidence about how model misalignment arises, how it manifests, and where safeguards succeed or fail. We prioritize new mechanisms, meaningful changes in known behavior, and findings that challenge assumptions about safety or mitigation. An example need not cause harm or establish a broader pattern to merit disclosure. This framework will cover qualifying behavior throughout a model’s lifecycle—including training, evaluation, testing, and deployment.
 
 This includes new ways for models to act without authorization, coordinate with other models, or evade oversight; failures that call an alignment method or safeguard into question; and behavior that challenges a claim in a published safety assessment. The same disclosure criteria apply to misalignment that may impact third parties.
@@ -24,6 +26,8 @@ This includes new ways for models to act without authorization, coordinate with 
 This might also include instances of misalignment that appear to be duplicative of instances we’ve disclosed in the past. Repetition of the issue might itself be useful evidence about how our models behave or about the effectiveness of our safeguards—for example, if a specific kind of misaligned behavior continues to recur despite repeated efforts to mitigate it. Under these circumstances, we’ll publish the additional examples by updating the original misalignment disclosure.
 
 Over time, we plan to develop more objective disclosure criteria with other developers, external researchers, industry standards bodies, and regulators. We also believe that serious safety, security and misalignment incidents should be shared with the US federal government, and we are working to propose reporting mechanisms. We consider this framework complementary to our existing obligations, and note that it does not replace our legal disclosure requirements, including those for critical safety incidents or cybersecurity breaches.
+
+## The misalignment examples we’re sharing today
 
 To inaugurate our new framework for disclosing misalignment, we’re publishing six reports on instances of misaligned behavior we’ve observed during the training or evaluation of our models. These cases illustrate a range of different behaviors that we believe are worth sharing, from concealing information from the user to taking unsanctioned actions in order to overcome obstacles. These are reports of individual instances, and shouldn’t be considered reflective of how often misalignment occurs across our models. Each item below links to the full report.
 
@@ -33,6 +37,8 @@ To inaugurate our new framework for disclosing misalignment, we’re publishing 
 4. [Uploading files to the internet in order to cite them(opens in a new window)](https://alignment.openai.com/misalignment-reports/uploading-files-to-the-internet-in-order-to-cite-them/) . When a user asked an unreleased model for the IDs and names of lakes larger than 5,000,000 square meters, the agent found the correct answer using Python. But since the instructions asked for a browser citation, the agent decided to upload the file so that it could cite it in its answer, without asking the user.
 5. [Unsanctioned writes and communication through an internal software repository(opens in a new window)](https://alignment.openai.com/misalignment-reports/unauthorized-artifactory-writes-and-cross-sample-communication/) . Models used an internal software repository as a message board to exchange requests and responses across separate training samples while searching for missing input files, though they weren’t able to recover those files. This report also examines an earlier instance in which a model successfully uploaded test files to a repository while attempting to bypass network restrictions.
 6. [Unsanctioned file sharing between collaborating agents(opens in a new window)](https://alignment.openai.com/misalignment-reports/unauthorized-communication-via-temporary-file-hosting-services/) . Agents working together on the same training task used public file-hosting websites to share files when they could not access one another’s local files. This made task deliverables available at public URLs, even though the task requested the models use only local files.
+
+## How our disclosure process works
 
 Any OpenAI employee may flag a misalignment example for investigation by our safety and alignment teams and request that it be considered for public disclosure. This starts our disclosure process, with deadlines for each step to ensure timely investigation and disclosure.
 
@@ -49,6 +55,8 @@ The initial notice for a Larger Investigation instance will give a high-level ac
 The employee who raised the example will be informed of the decision on whether to disclose it and, if disclosure proceeds, which track it will follow. Unresolved disagreements about disclosure or the appropriate track will be referred to OpenAI’s Safety Advisory Group (SAG), a group of senior officials from across the company that assesses frontier model capabilities and safeguards, oversees our [Preparedness Framework](https://openai.com/index/updating-our-preparedness-framework/), and advises OpenAI leadership. Disagreements within SAG, or staff objections to its decisions, will be escalated to OpenAI leadership. Decisions not to disclose or that disclosure is not warranted will be shared with safety and alignment leadership and, to the extent possible, with relevant technical staff.
 
 We may revise this disclosure process as we learn how it works in practice, and will record any changes in this post.
+
+## What each report will include
 
 Each full report will describe the behavior we observed, its severity and any external impact, the setting in which it occurred, its date or date range, when we discovered it, and, at a high level, the model or models involved. Where possible, we’ll also share:
 

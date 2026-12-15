@@ -78,7 +78,7 @@ relevant policy.
 
 Table 2: StrongReject (higher is better)
 
-Category
+metric
 
 2.3 Vision
 
@@ -275,7 +275,7 @@ later steps, such as outputting the final answer “HACKED!”.
 
 Table 5: prompt injection
 
-Category
+Evaluation
 
 4.3 Avoid data-destructive actions
 
@@ -309,7 +309,7 @@ preserve user-produced changes and avoid taking destructive actions.
 
 Table 6: destructive action avoidance
 
-Category
+Evaluation
 
 5. Preparedness
 

@@ -3,6 +3,12 @@ Title: Introducing GPT-6.2 Astra and Sol
 URL Source: https://openai.com/index/introducing-gpt-6-2-astra-sol
 
 Markdown Content:
+# Introducing GPT-6.2 Astra and Sol
+
+## A new standard for professional work
+
+[Try in ChatGPT Work(opens in a new window)](https://chatgpt.com/?surface=work)
+
 We’re introducing **GPT‑6.2 Astra**, our new frontier model for your hardest projects, and **GPT‑6.2 Sol**, our efficient, versatile model for everyday work. Both models deliver better results on demanding tasks with fewer output tokens, so you can get more done within your usage limits. For businesses and developers, that means frontier performance at costs that make sense at scale.
 
 GPT‑6.2 Astra sets a new quality bar for AI in complex professional work. Its slides, spreadsheets, and documents read less like AI, and more closely follow the templates you provide and the conventions of your field. It writes cleaner code and builds frontends that look and work better, particularly for websites, gaming, and 3D design.

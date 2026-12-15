@@ -23,6 +23,8 @@ That’s why we’re expanding the GPT‑6 universe with **GPT‑6 Sol** and **G
 
 The GPT‑6 models lead across the cost–intelligence curve, combining exceptional capabilities at every tier with infrastructure that delivers them efficiently at scale. Improvements in caching and inference let us serve these models at lower cost, and we’re passing those savings directly on to users and customers by **reducing API prices for Sol and Luna by 50%** compared with their GPT‑5.6 promotional pricing. Together, these improvements make advanced AI practical for more everyday tasks and applications at scale.
 
+### GPT‑6 API pricing
+
 | **Model** | **Input** | **Output** | **Price reduction** | 
 | GPT‑5.6 Sol → **GPT‑6 Sol** | $4 → **$2** | $20 → **$10** | 50% cheaper | 
 | GPT‑5.6 Luna → **GPT‑6 Luna** | $0.20 → **$0.10** | $1.20 → **$0.50** | 50% cheaper | 
@@ -31,7 +33,11 @@ The GPT‑6 models lead across the cost–intelligence curve, combining exceptio
 
 **GPT‑6 Astra** continues to be our best model across the board. Choose it when you want the best results and an uncompromising experience.
 
+## A step up across the model family
+
 GPT‑6 Sol and Luna bring intelligence upgrades and cost efficiency to the models you already know and use across capabilities most useful for getting complex work done.
+
+### Professional work
 
 GPT‑6 Sol can take on difficult work tasks while giving you more room to iterate with higher usage limits and lower cost, offering more intelligence and better results versus similarly priced competitor models.
 
@@ -52,9 +58,13 @@ On **Agents’ Last Exam**, which evaluates agents on complex professional workf
 
 *In* *Agents’ Last Exam V1*(opens in a new window)*, AI agents are evaluated on long-horizon, economically valuable tasks spanning 55 sub-industries, covering most major fields of professional work performed on a computer.*
 
+### Factuality
+
 The usefulness of an answer depends on getting the facts right, and we’re continuing to make progress on factual reliability. On our internal factuality evaluation, which is based on de-identified real-world conversations where users flagged mistakes by our models, GPT‑6 Sol makes about half as many mistakes as its predecessor, approaching Astra-level reliability at much lower cost. GPT‑6 Luna also improves substantially; at higher effort levels it matches GPT‑5.6 Sol at about a hundredth its cost.
 
 *Here we evaluate factuality on de-identified ChatGPT conversations where users had flagged a factual error from a prior model. These error-inducing conversations are not representative of typical usage, where factual errors are more rare. Scores are not controlled for length; however, our verbosity sweeps showed almost no dependence on answer length.*
+
+### Coding
 
 This year, coding agents have begun tackling tasks with more complexity, scope, and duration than ever before. At OpenAI, our internal usage has grown exponentially. Valued at API prices, daily token usage has exceeded $600 for the median researcher and $7,000 for researchers at the 90th percentile ([__Research acceleration: The view inside OpenAI__](https://openai.com/index/research-acceleration-view-inside-openai/)). As coding agents take on longer and more demanding tasks, the cost of sustained use matters more. GPT‑6 Sol and Luna combine strong coding performance with lower API prices, giving developers more room to iterate and teams the confidence to be more ambitious about what they ask Codex to take on.
 
@@ -68,13 +78,19 @@ GPT‑6 Luna at max effort scores 66.6%, comparable to Claude Opus 5 and Fable 5
 
 *In* *DeepSWE 1.1*(opens in a new window)*, AI agents solve original, long-horizon software engineering tasks.*
 
+### Computer use
+
 While GPT‑6 Astra remains the world’s best model for computer use, GPT‑6 Sol and Luna offer more cost-efficient performance than their predecessors. On **OSWorld 2.0 offline**, GPT‑6 Sol at xhigh effort achieves a similar score to Claude Opus 5 at medium effort—60.5% versus 60.3%—at approximately 80% lower cost per task. GPT‑6 Luna (max) is able to exceed GPT‑5.6 Sol (medium) at one tenth of its cost.
 
 *In* *OSWorld 2.0*(opens in a new window)*, AI agents attempt long-horizon computer-use workflows spanning everyday and professional tasks. We report the partial reward on the offline set from the v2026.08.08 release.*
 
+### Collaboration style
+
 We’ve also brought GPT‑6 Astra’s improved communication style to Sol and Luna, which we think will be especially noticeable in technical and coding conversations. Expect to see more clarity, less jargon, fewer odd turns of phrase, fewer low-value details, and slightly shorter answers overall without losing substance.
 
 *Although style is subjective, we prefer GPT‑6 Sol’s reply here. It doesn’t jump to conclusions as quickly, spends less time reiterating details that might be obvious to the asker (e.g., that the website has four pages), uses less vague language (e.g., “bento feel”, “reshaping… around that system”), is more forthcoming with what it did and didn’t check, and doesn’t unnecessarily share implementation details like its image tool prompt.*
+
+## Improving caching for agents and long conversations
 
 Alongside lower token prices, we’re helping developers building on GPT‑6 save more on the context their applications reuse. We’ve improved prompt caching for GPT‑6 to deliver higher cache hit rates by default, helping agents reuse more context, respond faster, and benefit from discounts of 90% on cached input-token reads.
 
@@ -86,9 +102,13 @@ Developers also have more ways to measure and optimize their caching performance
 
 GitHub reports that, over the past several months, these improvements have reduced the share of prompt tokens requiring fresh processing by more than 50% across billions of requests to OpenAI models, helping Copilot respond faster.
 
+## Continuing to improve alignment
+
 GPT‑6 Sol and Luna build on the alignment work introduced with Astra, our most aligned model to date. In our alignment evaluations, both Sol and Luna show improvements over their GPT‑5.6 counterparts, including lower rates of misleading claims about their coding work.
 
 The evaluations below deliberately test challenging situations and do not measure failure rates in typical use. See the [__system card__(opens in a new window)](https://deploymentsafety.openai.com/gpt-6-astra) for the full results.
+
+## Availability
 
 GPT‑6 Sol and GPT‑6 Luna are available in ChatGPT Work and Codex starting today for all Plus, Pro, Business, Enterprise, and Edu users. Free and Go users can access GPT‑6 Luna in the desktop app. These models are not yet available in Chat. In the OpenAI API, they are available as `gpt-6-sol` and `gpt-6-luna`.
 

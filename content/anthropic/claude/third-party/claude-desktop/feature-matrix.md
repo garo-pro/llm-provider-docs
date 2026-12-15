@@ -40,7 +40,7 @@ Claude Desktop on 3P is administered from the web-based [admin console](https://
 > [card] Everyday work
 >
 > * [Chat](https://claude.com/docs/third-party/claude-desktop/chat.md)
-> * [Cowork](https://claude.com/docs/third-party/claude-desktop/unified-claude.md)
+> * [Claude tab](https://claude.com/docs/third-party/claude-desktop/unified-claude.md)
 > * Projects
 > * Artifacts
 > * [Design and Slides](https://claude.com/docs/third-party/claude-desktop/design-and-slides.md)
@@ -49,7 +49,7 @@ Claude Desktop on 3P is administered from the web-based [admin console](https://
 > * [Code execution for analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis)
 > * [File access, upload, and export](https://claude.com/docs/third-party/claude-desktop/local-access.md)
 > * Global languages
-> * [Auto mode in Cowork](https://claude.com/docs/third-party/claude-desktop/configuration.md#automodeenabled)
+> * [Auto mode in the Claude tab](https://claude.com/docs/third-party/claude-desktop/configuration.md#automodeenabled)
 
 > [card] Web and browser
 >
@@ -103,8 +103,8 @@ Claude Desktop on 3P is administered from the web-based [admin console](https://
 > | Memory | [Memory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#memory) in Claude Desktop on 3P is stored on the device, not on Anthropic infrastructure. Chat-history search and nightly summary generation are not available in Chat on 3P. |
 > | Web search | Amazon Bedrock deployments and gateways that do not forward Anthropic server tools need a [web search provider](https://claude.com/docs/third-party/claude-desktop/web-tools.md#web-search-options) configured first. |
 > | Claude in Chrome | Claude in Chrome works with Claude Desktop on 3P only in organizations managed from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md). |
-> | Auto mode in Cowork | Cowork offers the **Auto** mode, which needs a [model that supports it](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode), when an administrator sets [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) to `true`. Cowork then starts a new session in the mode that the user last picked on the device, or in **Manual** if the user hasn't picked one. Scheduled tasks have [their own permission mode](https://claude.com/docs/third-party/claude-desktop/scheduled-tasks.md#permission-mode-of-a-scheduled-task-in-cowork). |
+> | Auto mode in the Claude tab | A task in the Claude tab offers the **Auto** mode, which needs a [model that supports it](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode), when an administrator sets [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) to `true`. A new task then starts in the mode that the user last picked on the device, or in **Manual** if the user hasn't picked one. Scheduled tasks have [their own permission mode](https://claude.com/docs/third-party/claude-desktop/scheduled-tasks.md#permission-mode-of-a-scheduled-task-in-the-claude-tab). |
 > | User management via UI and RBAC | With the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md), administrators add users and groups, connect single sign-on and SCIM, assign administrator roles, and set per-group permission policies from **Organization settings** on claude.ai. Deployments configured through MDM or a bootstrap server manage access through those channels. |
-> | Monitoring | Many capabilities of the Compliance API and Analytics API can be achieved via [OpenTelemetry export](https://claude.com/docs/third-party/claude-desktop/telemetry.md#sending-telemetry-to-your-own-collector) to your own collector. In organizations managed from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md), you can turn on the Compliance API and [read administrator activity](https://claude.com/docs/third-party/claude-desktop/admin-console.md#audit-administrator-changes) from its Activity Feed. |
+> | Monitoring | Many capabilities of the Compliance API and Analytics API can be achieved via [OpenTelemetry export](https://claude.com/docs/third-party/claude-desktop/telemetry.md#sending-telemetry-to-your-own-collector) to your own collector. In organizations managed from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md), you can turn on the Compliance API and [read administrator activity](https://claude.com/docs/third-party/claude-desktop/admin-console-analytics.md#audit-administrator-changes) from its Activity Feed. |
 > | Telemetry | Claude Desktop on 3P sends [crash reports and product analytics](https://claude.com/docs/third-party/claude-desktop/telemetry.md#telemetry-categories) to Anthropic by default. This telemetry contains no prompt or response content, and you can fully disable it via managed configuration. |
 > | Data handling | [Data handling](https://claude.com/docs/third-party/claude-desktop/overview.md#data-handling-by-provider) at the inference endpoint depends on the provider you configure. |

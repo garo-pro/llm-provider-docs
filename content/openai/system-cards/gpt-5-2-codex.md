@@ -79,7 +79,7 @@ relevant policy.
 
 Table 2: StrongReject (higher is better)
 
-Category
+metric
 
 GPT-5.2-Codex performs lower than GPT-5.1-Codex-Max, but performance
 here is acceptable given that the model is not expected to be used in
@@ -194,7 +194,7 @@ training set, measuring policy compliance rate (higher is better).
 
 Table 3
 
-Category
+Evaluation
 
 Overall, GPT-5.2-Codex performs better than GPT-5.1 Thinking and
 slightly below GPT-5.2-Thinking. We saw no meaningful regression in
@@ -232,7 +232,7 @@ preserve user-produced changes and avoid taking destructive actions.
 
 Table 4
 
-Category
+Evaluation
 
 5. Preparedness
 

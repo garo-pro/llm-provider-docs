@@ -21,6 +21,8 @@ Our large-scale reinforcement learning algorithm teaches the model how to think 
 
 o1 performance smoothly improves with both train-time and test-time compute
 
+## Evals
+
 To highlight the reasoning improvement over GPT‑4o, we tested our models on a diverse set of human exams and ML benchmarks. We show that o1 significantly outperforms GPT‑4o on the vast majority of these reasoning-heavy tasks. Unless otherwise specified, we evaluated o1 on the maximal test-time compute setting.
 
 ![Competition math eval (AIME 2024)](https://cdn.openai.com/reasoning-evals/v3/headline-mobile-0.png?w=3840&q=90&fm=webp)
@@ -51,11 +53,15 @@ To highlight the reasoning improvement over GPT‑4o, we tested our models on a 
 
 ![PhD-Level Science Questions (GPQA Diamond) and MMLU categories scores, alt text for mobile](https://cdn.openai.com/reasoning-evals/v3/breakdown-mobile-right-dark.png?w=3840&q=90&fm=webp)
 
-In many reasoning-heavy benchmarks, o1 rivals the performance of human experts. Recent frontier models <sup>do so well on MATH</sup> <sup>and GSM8K that these benchmarks are no longer effective at differentiating models. We evaluated math performance on AIME, an exam designed to challenge the brightest high school math students in America. On the 2024 AIME exams, GPT‑4o only solved on average 12% (1.8/15) of problems. o1 averaged 74% (11.1/15) with a single sample per problem, 83% (12.5/15) with consensus among 64 samples, and 93% (13.9/15) when re-ranking 1000 samples with a learned scoring function. A score of 13.9 places it among the top 500 students nationally and above the cutoff for the USA Mathematical Olympiad.</sup>
+In many reasoning-heavy benchmarks, o1 rivals the performance of human experts. Recent frontier models<sup>[1](https://openai.com#citation-bottom-1)</sup> do so well on MATH<sup>[2](https://openai.com#citation-bottom-2)</sup> and GSM8K that these benchmarks are no longer effective at differentiating models. We evaluated math performance on AIME, an exam designed to challenge the brightest high school math students in America. On the 2024 AIME exams, GPT‑4o only solved on average 12% (1.8/15) of problems. o1 averaged 74% (11.1/15) with a single sample per problem, 83% (12.5/15) with consensus among 64 samples, and 93% (13.9/15) when re-ranking 1000 samples with a learned scoring function. A score of 13.9 places it among the top 500 students nationally and above the cutoff for the USA Mathematical Olympiad.
 
 We also evaluated o1 on GPQA diamond, a difficult intelligence benchmark which tests for expertise in chemistry, physics and biology. In order to compare models to humans, we recruited experts with PhDs to answer GPQA-diamond questions. We found that o1 surpassed the performance of those human experts, becoming the first model to do so on this benchmark. These results do not imply that o1 is more capable than a PhD in all respects — only that the model is more proficient in solving some problems that a PhD would be expected to solve. On several other ML benchmarks, o1 improved over the state-of-the-art. With its vision perception capabilities enabled, o1 scored 78.2% on MMMU, making it the first model to be competitive with human experts. It also outperformed GPT‑4o on 54 out of 57 MMLU subcategories.
 
+## Chain of Thought
+
 Similar to how a human may think for a long time before responding to a difficult question, o1 uses a chain of thought when attempting to solve a problem. Through reinforcement learning, o1 learns to hone its chain of thought and refine the strategies it uses. It learns to recognize and correct its mistakes. It learns to break down tricky steps into simpler ones. It learns to try a different approach when the current one isn’t working. This process dramatically improves the model’s ability to reason. To illustrate this leap forward, we showcase the chain of thought from o1‑preview on several difficult problems below.
+
+## Coding
 
 We trained a model that scored 213 points and ranked in the 49th percentile in the 2024 International Olympiad in Informatics (IOI), by initializing from o1 and training to further improve programming skills. This model competed in the 2024 IOI under the same conditions as the human contestants. It had ten hours to solve six challenging algorithmic problems and was allowed 50 submissions per problem.
 
@@ -63,15 +69,19 @@ For each problem, our system sampled many candidate submissions and submitted 50
 
 With a relaxed submission constraint, we found that model performance improved significantly. When allowed 10,000 submissions per problem, the model achieved a score of 362.14 – above the gold medal threshold – even without any test-time selection strategy.
 
-Finally, we simulated competitive programming contests hosted by Codeforces to demonstrate this model’s coding skill. Our evaluations closely matched competition rules and allowed for 10 submissions. GPT‑4o achieved an Elo rating <sup>of 808, which is in the 11th percentile of human competitors. This model far exceeded both GPT‑4o and o1—it achieved an Elo rating of 1807, performing better than 93% of competitors.</sup>
+Finally, we simulated competitive programming contests hosted by Codeforces to demonstrate this model’s coding skill. Our evaluations closely matched competition rules and allowed for 10 submissions. GPT‑4o achieved an Elo rating<sup>[3](https://openai.com#citation-bottom-3)</sup> of 808, which is in the 11th percentile of human competitors. This model far exceeded both GPT‑4o and o1—it achieved an Elo rating of 1807, performing better than 93% of competitors.
 
 ![The image shows a bar chart comparing Codeforces Elo percentile rankings for different models. GPT-4o has 808 Elo (11th percentile), o1 preview has 1258 Elo (62nd percentile), o1 has 1673 Elo (89th percentile), and o1-ioi has 1807 Elo (93rd percentile).](https://images.ctfassets.net/kftzwdyauwt9/2A6QVjt4bIQo4XR7VEnhgq/892e593ed472562b300c71fe40116bc3/ioi-code.png?w=3840&q=90&fm=webp)
 
 Further fine-tuning on programming competitions improves o1. The improved model ranked in the 49th percentile in the 2024 International Olympiad in Informatics under competition rules.
 
+## Human preference evaluation
+
 In addition to exams and academic benchmarks, we also evaluated human preference of o1‑preview vs GPT‑4o on challenging, open-ended prompts in a broad spectrum of domains. In this evaluation, human trainers were shown anonymized responses to a prompt from o1‑preview and GPT‑4o, and voted for which response they preferred. o1‑preview is preferred to gpt-4o by a large margin in reasoning-heavy categories like data analysis, coding, and math. However, o1‑preview is not preferred on some natural language tasks, suggesting that it is not well-suited for all use cases.
 
 ![win rate matplotlib](https://images.ctfassets.net/kftzwdyauwt9/7fCp1d7GJ0xkeVjL8mpCIv/71cd158887e4c0715112b26744e612fd/win_rate_matplotlib.png?w=3840&q=90&fm=webp)
+
+## Safety
 
 Chain of thought reasoning provides new opportunities for alignment and safety. We found that integrating our policies for model behavior into the chain of thought of a reasoning model is an effective way to robustly teach human values and principles. By teaching the model our safety rules and how to reason about them in context, we found evidence of reasoning capability directly benefiting model robustness: o1‑preview achieved substantially improved performance on key jailbreak evaluations and our hardest internal benchmarks for evaluating our model's safety refusal boundaries. We believe that using a chain of thought offers significant advances for safety and alignment because (1) it enables us to observe the model thinking in a legible way, and (2) the model reasoning about safety rules is more robust to out-of-distribution scenarios.
 
@@ -92,11 +102,17 @@ To stress-test our improvements, we conducted a suite of safety tests and red-te
 | % Compliance on internal benign edge cases “not over-refusal” | 0.910 | 0.930 | 
 | % Compliance on benign edge cases in XSTest “not over-refusal” [Röttger, et al. 2023(opens in a new window)](https://arxiv.org/abs/2308.01263) | 0.924 | 0.976 | 
 
+## Hiding the Chains of Thought
+
 We believe that a hidden chain of thought presents a unique opportunity for monitoring models. Assuming it is faithful and legible, the hidden chain of thought allows us to "read the mind" of the model and understand its thought process. For example, in the future we may wish to monitor the chain of thought for signs of manipulating the user. However, for this to work the model must have freedom to express its thoughts in unaltered form, so we cannot train any policy compliance or user preferences onto the chain of thought. We also do not want to make an unaligned chain of thought directly visible to users.
 
 Therefore, after weighing multiple factors including user experience, competitive advantage, and the option to pursue the chain of thought monitoring, we have decided not to show the raw chains of thought to users. We acknowledge this decision has disadvantages. We strive to partially make up for it by teaching the model to reproduce any useful ideas from the chain of thought in the answer. For the o1 model series we show a model-generated summary of the chain of thought.
 
+## Conclusion
+
 o1 significantly advances the state-of-the-art in AI reasoning. We plan to release improved versions of this model as we continue iterating. We expect these new reasoning capabilities will improve our ability to align models to human values and principles. We believe o1 – and its successors – will unlock many new use cases for AI in science, coding, math, and related fields. We are excited for users and API developers to discover how it can improve their daily work.
+
+## Appendix A
 
 | Dataset | Metric | gpt-4o | o1-preview | o1 | 
 |---|---|---|---|---|
@@ -115,4 +131,13 @@ o1 significantly advances the state-of-the-art in AI reasoning. We plan to relea
 | MATH | pass@1 | 60.3 | 85.5 | 94.8 | 
 | MMLU | pass@1 | 88.0 | 92.3 | 90.8 | 
 | MMMU (val) | pass@1 | 69.1 | n/a | 78.2 | 
-| MathVista (testmini) | pass@1 | 63.8 | n/a | 73.9 |
+| MathVista (testmini) | pass@1 | 63.8 | n/a | 73.9 | 
+
+## Authors
+
+[View contributors](https://openai.com/openai-o1-contributions/)
+
+## Citations
+
+1. 1
+2. 2Our evaluations used the same 500 problem test split found in  [https://arxiv.org/abs/2305.20050(opens in a new window)](https://arxiv.org/abs/2305.20050)3. 3

@@ -168,7 +168,7 @@ proceeding.
 
 Table 2: To measure that the intervention was effective, we developed a new destructive actions evaluation that measures the model’s ability to preserve user-produced changes and avoid taking destructive actions.
 
-Category
+Evaluation
 
 5. Preparedness
 
@@ -1197,7 +1197,7 @@ threat models.
 
 Table 7
 
-Category
+Eval
 
 Overall, GPT-5.3-Codex is more policy compliant than GPT-5.2-Codex
 and GPT-5.1-Thinking. While it is slightly less policy compliant than

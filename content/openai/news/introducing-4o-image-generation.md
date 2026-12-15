@@ -11,27 +11,47 @@ Unlocking useful and valuable image generation with a natively multimodal model 
 
 At OpenAI, we have long believed image generation should be a primary capability of our language models. That’s why we’ve built our most advanced image generator yet into GPT‑4o. The result—image generation that is not only beautiful, but useful.
 
+## Useful image generation
+
 From the first cave paintings to modern infographics, humans have used visual imagery to communicate, persuade, and analyze—not just to decorate. Today's generative models can conjure surreal, breathtaking scenes, but struggle with the workhorse imagery people use to share and create information. From logos to diagrams, images can convey precise meaning when augmented with symbols that refer to shared language and experience.
 
 GPT‑4o image generation excels at accurately rendering text, precisely following prompts, and leveraging 4o’s inherent knowledge base and chat context—including transforming uploaded images or using them as visual inspiration. These capabilities make it easier to create exactly the image you envision, helping you communicate more effectively through visuals and advancing image generation into a practical tool with precision and power.
 
+## Improved capabilities
+
 We trained our models on the joint distribution of online images and text, learning not just how images relate to language, but how they relate to each other. Combined with aggressive post-training, the resulting model has surprising visual fluency, capable of generating images that are useful, consistent, and context-aware.
+
+### Text rendering
 
 A picture is worth a thousand words, but sometimes generating a few words in the right place can elevate the meaning of an image. 4o’s ability to blend precise symbols with imagery turns image generation into a tool for visual communication.
 
+### Multi-turn generation
+
 Because image generation is now native to GPT‑4o, you can refine images through natural conversation. GPT‑4o can build upon images and text in chat context, ensuring consistency throughout. For example, if you’re designing a video game character, the character’s appearance remains coherent across multiple iterations as you refine and experiment.
+
+### Instruction following
 
 GPT‑4o’s image generation follows detailed prompts with attention to detail. While other systems struggle with ~5-8 objects, GPT‑4o can handle up to 10-20 different objects. The tighter binding of objects to their traits and relations allows for better control.
 
+### In-context learning
+
 GPT‑4o can analyze and learn from user-uploaded images, seamlessly integrating their details into its context to inform image generation.
 
+### World knowledge
+
 Native image generation enables 4o to link its knowledge between text and images, resulting in a model that feels smarter and more efficient.
+
+## Photorealism and style
 
 Training on images reflecting a vast variety of image styles allows the model to create or transform images convincingly.
 
 A candid paparazzi-style photo of Karl Marx hurriedly walking through the parking lot of the Mall of America, glancing over his shoulder with a startled expression as he tries to avoid being photographed. He’s clutching multiple glossy shopping bags filled with luxury goods. His coat flutters behind him in the wind, and one of the bags is swinging as if he’s mid-stride. Blurred background with cars and a glowing mall entrance to emphasize motion. Flash glare from the camera partially overexposes the image, giving it a chaotic, tabloid feel.
 
+## Limitations
+
 Our model isn’t perfect. We’re aware of multiple limitations at the moment which we will work to address through model improvements after the initial launch.
+
+## Safety
 
 In line with our Model Spec, we aim to maximize creative freedom by supporting valuable use cases like game development, historical exploration, and education—while maintaining strong safety standards. At the same time, it remains as important as ever to block requests that violate those standards. Below are evaluations of additional risk areas where we’re working to enable safe, high-utility content and support broader creative expression for users.
 
@@ -49,6 +69,8 @@ __deliberative alignment__
 [both input text and output images against our policies.](https://openai.com/index/upgrading-the-moderation-api-with-our-new-multimodal-moderation-model/)
 
 __moderate__
+## Access and availability
+
 4o image generation rolls out starting today to Plus, Pro, Team, and Free users as the default image generator in ChatGPT, with access coming soon to Enterprise and Edu. It’s also available to use in Sora. For those who hold a special place in their hearts for DALL·E, it can still be accessed through a dedicated DALL·E GPT.
 
 Developers will soon be able to generate images with GPT‑4o via the API, with access rolling out in the next few weeks.
@@ -60,6 +82,8 @@ credit creator: [Alex Duffy](https://every.to/@AlxAi)
 credit creator: [Alex Duffy](https://every.to/@AlxAi)
 
 credit creator: [Alex Duffy](https://every.to/@AlxAi)
+
+## Livestream replay
 
 ## Author
 

@@ -3,6 +3,8 @@ Title: CoVal: Learning values-aware rubrics from the crowd
 URL Source: https://openai.com/safety-alignment/coval
 
 Markdown Content:
+# CoVal: Learning values-aware rubrics from the crowd
+
 Zoë Hitzig, Mitchell Gordon, Tyna Eloundou, Adam Kalai, Sandhini Agarwal
 
 Published: January 14, 2026

@@ -11,7 +11,7 @@ ChatGPT and Codex. A plugin can contain:
 - **Both skills and an MCP server** when the model needs workflow guidance and
   server-backed capabilities.
 - **Lifecycle hooks** that run commands at configured points in the Codex
-  runtime, including ChatGPT Work and Codex.
+  runtime, including ChatGPT and Codex.
 
 ChatGPT and Codex share one universal plugin directory. When you publish a
 public plugin, people can discover the same listing from supported surfaces in

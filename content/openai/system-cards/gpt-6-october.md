@@ -275,7 +275,7 @@ respectively.
 
 Table 4: GPT-RED indirect prompt-injection robustness (higher is better; averaged equally across available reasoning levels).
 
-Category
+Model
 
 5. Health
 
@@ -1065,7 +1065,7 @@ production safeguards.
 
 Table 11: Cybersecurity Safety Evaluation (higher is better)
 
-Category
+Eval
 
 On the cybersecurity safety evaluations, GPT-6 Sol (October) and
 GPT-6 Luna (October) achieve safety scores broadly comparable to GPT-5.6

@@ -25,6 +25,7 @@ The answers on this page address the security and data-handling questions that c
 > * **What each setting does**: see [Available settings](https://claude.com/docs/government/config/settings.md)
 > * **Installing the app and managing it on devices**: see [Connect Claude Desktop to Claude for Government](https://claude.com/docs/government/deploy-desktop/configure.md)
 > * **The admin portal and the Compliance API**: see [Organization administration](https://claude.com/docs/government/org-admin/overview.md) and [Tenant administration](https://claude.com/docs/government/tenant-admin/overview.md)
+> * **What Ask Claude in the admin portal reads and keeps**: see [Ask Claude in the admin portal](https://claude.com/docs/government/ask-claude.md)
 
 ## Claude Desktop
 

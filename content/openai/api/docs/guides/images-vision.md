@@ -237,8 +237,6 @@ Use a vision-capable model to describe images, read visible text, and answer que
 
 
 
-
-
 Provide an image for analysis in any of these ways:
 
 - By providing a fully qualified URL to an image file
@@ -973,6 +971,8 @@ puts(response.output_text)
 
 
 
+
+
 ### Image input requirements
 
 Use supported image files that are clear enough for the model to analyze.
@@ -994,8 +994,6 @@ Image tokens and the rest of your prompt must also fit the model's input and con
 The `detail` parameter controls image preprocessing. Supported values depend on the model: `low`, `high`, `original`, or `auto`. If you omit the parameter, it defaults to `auto` in both the Responses API and the Chat Completions API. The [model sizing table](#model-sizing-behavior) shows the corresponding behavior.
 
 
-
-
 ```plain
 {
     "type": "input_image",
@@ -1003,6 +1001,8 @@ The `detail` parameter controls image preprocessing. Supported values depend on 
     "detail": "original"
 }
 ```
+
+
 
 
 

@@ -3,6 +3,8 @@ Title: Debugging misaligned completions with sparse-autoencoder latent attributi
 URL Source: https://openai.com/safety-alignment/sae-latent-attribution
 
 Markdown Content:
+# Debugging misaligned completions with sparse-autoencoder latent attribution
+
 Tom Dupre la Tour and Dan Mossing, in collaboration with the Interpretability team
 
 Published: December 1, 2025

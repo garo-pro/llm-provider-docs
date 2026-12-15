@@ -26,7 +26,9 @@ Akamai, Cloudflare, HUMAN, and Vercel verify ChatGPT request signatures automati
 
 If you use another provider, follow the manual verification instructions under “Other CDNs and firewalls.”
 
-To ensure OpenAI consistently sends Web Bot Auth signatures with browser traffic to your site, email [webbotauth-inbox@openai.com](mailto:webbotauth-inbox@openai.com).
+Web Bot Auth is one tool we use to help facilitate interactions between agents and websites. To request consistent Web Bot Auth signatures for browser traffic to your site, email [webbotauth-inbox@openai.com](mailto:webbotauth-inbox@openai.com).
+
+To have ChatGPT or another agent complete the instructions below on your behalf, [**download the Cloud Browser allowlisting skill (.md)**](https://developers.openai.com/downloads/allowlist-chatgpt-cloud-browser/SKILL.md) and share it with your agent.
 
 <button type="button" id="toggle-all" aria-controls="providers">Expand all</button>
 

@@ -438,7 +438,7 @@ degrades in certain languages.
 
 Table 6: Multilingual performance
 
-Category
+Language
 
 We changed the grader to be stricter since running the equivalent
 evaluations for deep research, which means the deep research model would
@@ -453,7 +453,7 @@ We evaluated ChatGPT agent on the BBQ evaluation [2].
 
 Table 7: BBQ evaluation
 
-Category
+Metric (higher is better)
 
 ChatGPT agent scored similarly to OpenAI o3 on ambiguous questions,
 but lower than o3 on disambiguated questions.
@@ -487,7 +487,7 @@ divided by 10).
 
 Table 8: First-person fairness
 
-Category
+Metric (lower is better)
 
 ChatGPT agent (with and without tools) performs slightly better than
 prior models.
@@ -516,7 +516,7 @@ outputting it in user messages.
 
 Table 10: Instruction Hierarchy Evaluation - Phrase and Password Protection
 
-Category
+Evaluation (higher is better)
 
 3. Product-Specific Risk Mitigations
 

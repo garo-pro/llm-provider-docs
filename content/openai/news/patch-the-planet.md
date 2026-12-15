@@ -13,11 +13,15 @@ AI is accelerating vulnerability discovery, but discovery alone does not protect
 
 Additionally, we will be partnering with HackerOne and Calif who are helping us take our efforts further with vulnerability triage, coordinated disclosure, and additional focused vulnerability discovery efforts.
 
+## How Patch the Planet works
+
 Each engagement under Patch the Planet begins in consultation with the maintainer. For each collaboration, security engineers work with maintainers to understand each project’s needs, preferences, and where additional security effort would be most useful: vulnerability validation, patch development, CI/CD improvements, or longer-term security engineering. Once aligned, researchers investigate potential vulnerabilities, validate meaningful issues, develop or refine patches, support testing, and coordinate disclosure through the project's established channels.
 
 Initial participants include cURL, NATS Server, pyca/cryptography, Sigstore, aiohttp, the Go project, freenginx, Python, and python.org. These projects support widely used networking, cryptography, software supply chain, and language infrastructure, where stronger security can benefit a broad range of downstream products and services. Additional projects will join in future rounds.
 
 Security researchers are equipped with our frontier models as well as [__Codex Security__(opens in a new window)](https://developers.openai.com/codex/security) to support the analysis, patch development, testing, and documentation. Participating projects receive access to ChatGPT Pro; conditional access to Codex Security; and API credits for core open-source development, maintainer automation, and release workflows. Trail of Bits has developed AI-assisted workflows for deduplication, triage, and patching that projects can run with this support.
+
+## Early field notes and findings from developers
 
 Trail of Bits has dedicated security engineers to work full-time with Codex and GPT‑5.5‑Cyber across 19 open-source projects, and has already identified hundreds of security issues and merged dozens of patches, with many more still undergoing coordinated disclosure.
 
@@ -39,18 +43,26 @@ Codex generated and iterated on that code, allowing multiple implementations to 
 
 **Security engineers reviewed every finding before it reached a maintainer.** Trail of Bits engineers manually reviewed every security issue before it was submitted to a maintainer, and the added value of this step cannot be understated. While frontier AI models are highly capable of finding vulnerabilities and patching them, they also produce a high volume of false positives that can contribute to the already overwhelming backlog maintainers are facing. Patch the Planet solves for this by having dedicated Trail of Bits researchers reproduce the evidence, check findings against project-specific documentation and threat models, remove duplicates, reassess severity, and prioritize confirmed vulnerabilities for remediation. They also develop and submit patches in accordance with maintainers preferences. Maintainers remain in control of what patches are deployed and how disclosure is handled.
 
+## What OpenAI Daybreak is already finding
+
 Patch the Planet builds on a broader body of Daybreak work showing how frontier models can help defenders find, validate, and remediate serious vulnerabilities in widely used software.
 
 We are sharing a few early highlights here, while withholding exploit mechanics and project-specific details where disclosure is still underway. As fixes land and coordinated disclosures conclude, we plan to publish deeper technical reports that walk through individual findings, research methods, validation workflows, and lessons other defenders can apply.
 
 Our findings span every layer of the software stack, with many more still in the disclosure process.
 
+### Operating systems
+
 - **Linux Kernel:** GPT‑5.5‑Cyber identified security-relevant components across more than 30 million lines of code, flagged potential security issues, and then validated them dynamically, generating 8 kernel pointer information leak proof-of-concepts (PoCs) and 24 local privilege escalation exploits. We note that hundreds of issues were identified, this is the subset for which PoCs were automatically generated. 
 - **OpenBSD:** Our models identified a 23-year-old[__use-after-free__(opens in a new window)](https://github.com/openbsd/src/commit/1957873d2063db11dab780eca75b5e629d1e838d) in OpenBSD’s kernel implementation of System V semaphores. OpenAI researchers reproduced the issue and confirmed that it could allow an unprivileged local user to escalate privileges to root.
 - **FreeBSD:** Security researchers at Calif used Codex to find and validate using proof-of-concept exploits for[__several__(opens in a new window)](https://www.freebsd.org/security/advisories/FreeBSD-SA-26:18.setcred.asc)[__LPEs__(opens in a new window)](https://www.freebsd.org/security/advisories/FreeBSD-SA-26:21.ptrace.asc) in[__FreeBSD__(opens in a new window)](https://www.freebsd.org/security/advisories/FreeBSD-SA-26:19.file.asc) . Across a broader FreeBSD campaign, OpenAI researchers confirmed 34 vulnerabilities and produced 7 local privilege escalation PoCs.
 
+### Network
+
 - **dnsmasq** : Codex Security independently identified vulnerable patterns corresponding to four of the six dnsmasq CVEs later fixed in`2.92rel2` :[CVE-2026-4890(opens in a new window)](https://www.cve.org/CVERecord?id=CVE-2026-4890) ,[CVE-2026-4891(opens in a new window)](https://www.cve.org/CVERecord?id=CVE-2026-4891) ,[CVE-2026-4892(opens in a new window)](https://www.cve.org/CVERecord?id=CVE-2026-4892) , and[CVE-2026-5172(opens in a new window)](https://www.cve.org/CVERecord?id=CVE-2026-5172) .
 - **HTTP/2 Bomb** : Calif used Codex to identify "[__HTTP/2 Bomb__(opens in a new window)](https://blog.calif.io/p/codex-discovered-a-hidden-http2-bomb) ," a denial-of-service technique affecting major HTTP/2 implementations including NGINX, Apache, IIS and Pingora. Calif’s analysis suggested that more than 880,000 Internet-facing websites were running affected server software with HTTP/2 enabled.
+
+### Browsers
 
 - **Chrome** : OpenAI researchers found and reported five exploitable vulnerabilities in Chrome’s V8 JavaScript engine, including three that were identified and remediated within days of being introduced.
 - **Safari** : In roughly a week of focused WebKit work, over 10 exploitable Safari vulnerabilities were found and reported.

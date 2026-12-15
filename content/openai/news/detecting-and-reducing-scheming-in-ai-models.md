@@ -15,6 +15,8 @@ In today’s deployment settings, models have little opportunity to scheme in wa
 
 And importantly, we have no evidence that today’s deployed frontier models could suddenly “flip a switch” and begin engaging in significantly harmful scheming—this is a future risk category that we’re proactively preparing for, not an imminent behavior in our currently deployed systems. However, as AIs are assigned more complex tasks with real-world consequences and begin pursuing more ambiguous, long-term goals, we expect that the potential for harmful scheming will grow—so our safeguards and our ability to rigorously test must grow correspondingly.
 
+## Key findings from our research
+
 Together with [__Apollo Research__(opens in a new window)](https://www.apolloresearch.ai/), we built evaluation environments that simulate these future scenarios to study this phenomenon, measure it, and explore how to mitigate it. To operationalize scheming, we define *covert actions* as deliberate withholding or distortion of task-relevant information. Using covert actions as a proxy for scheming, we found problematic behaviors in current frontier models including OpenAI o3 and o4-mini, Gemini-2.5-pro, and Claude Opus-4. (This investigation predates GPT‑5; updated results appear in the [__GPT‑5 system card__](https://openai.com/index/gpt-5-system-card/)). 
 
 As part of the collaboration, we developed and stress-tested a method to reduce scheming in models and established protocols for stress-testing future methods. Specifically, we trained versions of OpenAI o3 and OpenAI o4-mini with [__deliberative alignment__](https://openai.com/index/deliberative-alignment/)—teaching them to read and reason about a general anti-scheming spec before acting—and observed a ~30× reduction in covert actions across diverse tests (o3 from 13% to 0.4%; o4-mini from 8.7% to 0.3%). However, rare but serious failures remained, and evaluation results may be confounded by increased situational awareness (e.g., when models get better at recognizing when they are being evaluated).
@@ -23,12 +25,16 @@ Moreover, our results rely on our ability to read and trust the models’ reason
 
 We’ve focused on scheming for some time and have made significant progress, but there’s more work to be done. Scheming poses a real challenge for alignment, and addressing it must be a core part of AGI development. To operationalize this work, we added scheming-related research categories—sandbagging and undermining safeguards—to our [__updated Preparedness Framework__](https://openai.com/index/updating-our-preparedness-framework/) in April 2025. Looking ahead, we’ve renewed our partnership with Apollo Research and are expanding our team to build better measurements, improve monitoring for scheming-relevant behaviors, and explore new directions for anti-scheming training. And because solving scheming will go beyond any single lab, we’re exploring ways to raise awareness and collaborate including piloting [__cross-lab safety evaluations__](https://openai.com/index/openai-anthropic-safety-evaluation/) (which include the scheming evals developed for this work), launching a $500,000 [__Kaggle red-teaming challenge__(opens in a new window)](https://www.kaggle.com/competitions/openai-gpt-oss-20b-red-teaming) containing scheming-related topics, and advocating for [__preserving chain-of-thought transparency__(opens in a new window)](https://arxiv.org/pdf/2507.11473) industry-wide.
 
+## Scheming is different from other machine learning failure modes
+
 By definition, a scheming AI agent tries to hide its misalignment, making it harder to detect. Scheming differs from most other AI agent failure modes (e.g., vulnerability to jailbreaks, or standard generalization failures) because:
 
 - Mitigations that reduce scheming may either (a) truly eliminate it, or (b) just teach the model to conceal it better. Both outcomes look the same from the outside, so the *reason* for behavioral change is critical.
 - Many machine learning issues fade as models improve, but scheming becomes more dangerous with greater capability, since we expect that stronger models will be better at scheming.
 
 Standard deep learning practice is to iterate until unwanted outputs disappear. With scheming, the disappearance of observably bad behavior is ambiguous, as the model may have just learned to better conceal its misalignment. Addressing this likely requires tools that tell you about the model’s motivational structure, not just its inputs and outputs**.** In our work, we probed goals by reading models' intermediate reasoning (chain of thought). This works only if the model is free to express its thinking without optimization pressure on the chain of thought. In a recent [__position paper__(opens in a new window)](https://arxiv.org/abs/2507.11473) co-authored with a broad group of AI researchers, we argued that chain-of-thought monitorability is promising but fragile and recommended that frontier developers avoid training practices that erode this key oversight signal.
+
+## Training not to scheme for the right reasons
 
 A major failure mode of attempting to “train out” scheming is simply teaching the model to scheme more carefully and covertly.
 
@@ -65,6 +71,8 @@ To further validate these results, we turned to an OpenAI-internal *Chat Decepti
 
 We do not yet fully understand why a larger reduction was not observed. One possible factor—and one that complicates interpretation—is the model’s situational awareness of being evaluated.
 
+## Measuring scheming is further complicated by Situational Awareness
+
 Anti-scheming training does appear to reduce scheming, but our analysis is complicated by another factor: models often become more aware that they are being evaluated. This situational awareness can itself reduce scheming, independent of genuine alignment.
 
 Using counterfactual interventions on the chain-of-thought, we find that explicit reasoning about evaluation influences whether the model chooses to scheme. When situational awareness is removed from the reasoning, scheming increases; when evaluation-aware reasoning is introduced, scheming decreases.
@@ -74,6 +82,8 @@ This suggests that the observed scheming rates may be driven, at least in part, 
 We observed an increase in situational awareness both as a result of anti-scheming training as well as ordinary capabilities RL training.
 
 If current training paradigms remain unchanged, we should expect more capable models to develop even higher levels of situational awareness. This trend makes evaluations less legible, complicating efforts to reliably assess problematic behaviors including scheming. This is an area of research we are actively exploring, and we plan to continue developing methods to better measure and mitigate these challenges.
+
+## Conclusion
 
 Scheming is a complex failure mode that we do not expect to diminish with scale. Our findings show that scheming is not merely a theoretical concern—we are seeing signs that this issue is beginning to emerge across all frontier models today. In current production settings, models rarely have opportunities to scheme and cause significant harm, but we expect this to change in the future as AIs are taking on more important and long-term tasks. We have more work to do and we hope these early results will encourage more research on scheming.
 

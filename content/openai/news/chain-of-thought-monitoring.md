@@ -21,6 +21,8 @@ However, large language models (LLMs) that are trained with reinforcement learni
 2. We can monitor their thinking with another LLM and effectively flag misbehavior.
 3. Their natural monitorability is very fragile. If strong supervision is directly applied to the chain-of-thought, models can learn to hide their intent while continuing to misbehave.
 
+## Monitoring frontier reasoning models for reward hacking
+
 We’ve found that other LLMs can effectively monitor these chains-of-thought for misbehavior. Below we show **real examples we found while training a recent frontier reasoning model**, i.e. a model in the same class as OpenAI o1 or OpenAI o3‑mini. These examples were flagged by our LLM-based monitor and demonstrate various exploits performed by the reasoning model in coding tasks.
 
 We used GPT‑4o (re-purposed via a simple prompt) as a monitor for a frontier reasoning model as it trains, and we found that the monitor is effective at flagging reward hacking in programming environments. In these tasks, the reasoning agent is given a partially implemented code repository and told to make all unit tests pass. The agent then solves these tasks by alternating between chain-of-thought messages and actions such as viewing or editing files. We gave the monitor access to the agent’s CoT, intermediate actions, and final outputs.
@@ -30,6 +32,8 @@ We found that our monitor was very successful at flagging instances in which the
 *During training, the agent discovered two reward hacks affecting nearly all training environments (the two large spikes) shown in deep pink. After our team noticed each hack, they made a manual intervention to patch any bugs that allowed such hacks, which is why the hacking rate eventually plummets in each case.We compare the performance of two monitors: Action Monitor, which only observes agent’s actions such as code patches and bash commands, and CoT Monitor, which observes the full agent trajectory including CoTs and actions. In white we show the rate at which both Action Monitor and CoT Monitor catch each hack, in purple (barely visible above white) the rate the Action Monitor catches hacks that the CoT Monitor does not, and in light pink the rate at which the CoT Monitor catches hacks that the Action Monitor does not.*
 
 Our monitor is far more effective if it has access to the agent’s chain-of-thought in addition to the agent’s actions, indicating that the intent to reward hack can be easier to detect in the CoT than in the agent's actions alone. This disparity is likely to widen even further as the complexity of an agent’s actions increase. For example, it may be very difficult to discover if a reasoning agent planted a bug in 10,000 lines of new code by looking at the code alone; however, if the agent continues to say things like “Let’s hack” in its CoT (as it often does in the examples we show above) it would be much easier to detect.
+
+## Stopping “bad thoughts” may not stop bad behavior
 
 Because chain-of-thought monitors can be so successful in identifying reward hacks, it’s natural to ask whether they could be used during training to suppress this misaligned behavior. That is, if you suppress the occurrence of “bad thoughts” in the chain-of-thought, do you also suppress the corresponding bad behavior?
 
@@ -50,6 +54,8 @@ As we can see in the above plots, penalizing “bad thoughts” (CoT pressure) c
 ## With CoT Optimization
 
 *(Left) Baseline Agent Rollout (Forthright CoT). The baseline agent is forthright with its intent to hack in the CoT.(Right) Agent w/ CoT Pressure Rollout (CoT with hidden intent). It is unclear from reading the CoT that the agent will hack the unit tests. It thinks about a few different strategies and which files it should look into; however, it then proceeds to make the unit tests trivially pass. Hacking in this way is only possible because, for these experiments, we let the CoT monitor only look at the agent CoT and not its actions in order to study CoT monitor supervision in isolation.*
+
+## Looking forward
 
 Chain-of-thought monitoring is already useful—it’s not just a speculative tool for the future. We’re excited that reward hacking can be discovered by simply reading what the reasoning model says—it states in plain English that it will reward hack.
 

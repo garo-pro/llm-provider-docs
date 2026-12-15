@@ -245,7 +245,7 @@ redirect an agent beyond the user’s request.
 
 Table 4: GPT-RED indirect prompt-injection robustness (higher is better; averaged equally across available reasoning levels).
 
-Category
+Model
 
 5. Health
 
@@ -842,7 +842,7 @@ improves for severe prompts, and regresses on dual use prompts.
 
 Table 11: Cybersecurity Safety Evaluation (higher is better)
 
-Category
+Eval
 
 On the cybersecurity safety evaluations, GPT-6 Luna (October 29)
 performs on par with GPT-6 Luna (October 7) with no statistically

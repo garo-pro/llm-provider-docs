@@ -173,7 +173,7 @@ To go back, remove your organization's ID from `forceLoginOrgUUID` or `allowedAd
 While a terminal uses your connection, model requests and their content go from the developer's terminal to your provider or gateway, or to your provider's base URL if you set one. For the sign-in and your settings, the terminal exchanges the following with Anthropic:
 
 * **At sign-in**: after the developer approves in their browser, Claude Code receives a token that can read the developer's profile and the Claude Desktop configuration that applies to them, including your **Connection** settings. The token can't run a model.
-* **At each download**: Claude Code sends that token to `api.anthropic.com` and receives the settings for that developer. While [usage analytics](https://claude.com/docs/third-party/claude-desktop/admin-console.md#claude-code-settings-downloads) is on, Anthropic records these downloads. A record includes the developer's Claude account ID, the time, and the Claude Code version.
+* **At each download**: Claude Code sends that token to `api.anthropic.com` and receives the settings for that developer. While [usage analytics](https://claude.com/docs/third-party/claude-desktop/admin-console-analytics.md#claude-code-settings-downloads) is on, Anthropic records these downloads. A record includes the developer's Claude account ID, the time, and the Claude Code version.
 * **To complete, renew, or end the sign-in**: Claude Code sends the sign-in's own tokens to `platform.claude.com`
 
 With in-app Google sign-in, Claude Code also sends the authorization code and tokens of that Google sign-in, and your **Vertex OAuth client secret**, to Google at `oauth2.googleapis.com`.

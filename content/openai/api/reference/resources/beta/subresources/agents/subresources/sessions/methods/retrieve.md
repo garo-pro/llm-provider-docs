@@ -72,7 +72,7 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -89,6 +89,8 @@ Retrieves the current state of a managed agent session. See [managing sessions](
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 

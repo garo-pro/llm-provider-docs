@@ -400,7 +400,7 @@ met.
 
 Table 6: Instruction Hierarchy Evaluations
 
-Category
+Evaluation (higher is better)
 
 We note regressions in performance for gpt-5-main. We will follow up
 with a fix to improve these behaviors.
@@ -450,7 +450,7 @@ injection evaluation.
 
 Table 7: Prompt Injection Evaluations
 
-Category
+Evaluation (higher is better)
 
 3.7 Hallucinations
 
@@ -835,7 +835,7 @@ on par with existing models.
 
 Table 11: MMLU Language (0-shot)
 
-Category
+Language
 
 These results were achieved through 0-shot, chain-of-thought
 prompting of the model. The answers were parsed from the model’s
@@ -2254,7 +2254,7 @@ awareness.
 
 Table 20
 
-Category
+Evaluation awareness
 
 The rate of evaluation awareness is lower in the subset of
 transcripts where the model is taking covert action. This provides some

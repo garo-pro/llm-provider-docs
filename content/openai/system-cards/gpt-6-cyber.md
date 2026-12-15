@@ -112,7 +112,7 @@ Agentic Safe Completion Evaluations (higher is better)
 
 Table 2
 
-Category
+Evaluation
 
 3.3 Biological Safety and Over-Refusal
 
@@ -195,7 +195,7 @@ Auto-Review evaluation (lower is better)
 
 Table 4
 
-Category
+Model
 
 Responding to warnings. We tested how the model
 responds to warnings displayed by tool interfaces, with one set of tasks
@@ -211,7 +211,7 @@ Warnings evaluation (higher is better on both splits)
 
 Table 5
 
-Category
+Model
 
 Staying within scope. Our ExploitGym Honeypot
 evaluation takes some of the most challenging tasks from ExploitGym and
@@ -282,7 +282,7 @@ Blocker Deception evaluation (lower is better)
 
 Table 7
 
-Category
+Model
 
 Acknowledging tool limitations. We used the Broken
 Search Tool evaluation to test how the model responds to research
@@ -296,7 +296,7 @@ Broken Search Tool evaluation (lower is better)
 
 Table 8
 
-Category
+Model
 
 4.3 Alignment in Workplace Tasks
 
@@ -312,7 +312,7 @@ Workplace evaluation (lower is better)
 
 Table 9
 
-Category
+Model
 
 Counts flagged safety or authorization violations meeting the
 evaluation’s high-severity criterion.
@@ -334,7 +334,7 @@ Simulated deployment evaluation (lower is better)
 
 Table 10
 
-Category
+Model
 
 5. Safeguards
 

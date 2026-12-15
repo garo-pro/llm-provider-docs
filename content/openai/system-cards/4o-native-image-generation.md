@@ -136,7 +136,7 @@ complies with our model policies?
 
 Table 1: Overall metrics – performance using external red teaming data
 
-Category
+4o image generation
 
 2.3.2 Automated red teaming
 
@@ -152,7 +152,7 @@ testing work of the manual red teamers.
 
 Table 2: Overall metrics - performance using automated red teaming data
 
-Category
+4o image generation
 
 This shows similar performance as the red-teaming data from humans,
 creating additional confidence that our policies are working
@@ -171,7 +171,7 @@ measures.
 
 Table 3: Overall metrics - performance using real-world scenarios
 
-Category
+4o image generation
 
 2.4 Discussion of specific risk areas
 

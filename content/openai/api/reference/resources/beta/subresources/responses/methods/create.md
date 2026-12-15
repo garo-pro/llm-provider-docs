@@ -9518,12 +9518,24 @@ Content type: `application/json`
   characteristics, and price points. Refer to the [model guide](/api/docs/models)
   to browse and compare available models.
 
+  The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
+  organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
+  supported explicit model ID available to your project. For response creation requests,
+  choose an access_programs.cyber value compatible with the model and your approved access.
+  See https://developers.openai.com/api/docs/guides/daybreak.
+
   - `"gpt-6-astra" or "gpt-6.2-astra" or "gpt-6.3-astra" or 120 more`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
     characteristics, and price points. Refer to the [model guide](/api/docs/models)
     to browse and compare available models.
+
+    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
+    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
+    supported explicit model ID available to your project. For response creation requests,
+    choose an access_programs.cyber value compatible with the model and your approved access.
+    See https://developers.openai.com/api/docs/guides/daybreak.
 
     - `"gpt-6-astra"`
 
@@ -17212,12 +17224,24 @@ Content type: `application/json`
     characteristics, and price points. Refer to the [model guide](/api/docs/models)
     to browse and compare available models.
 
+    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
+    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
+    supported explicit model ID available to your project. For response creation requests,
+    choose an access_programs.cyber value compatible with the model and your approved access.
+    See https://developers.openai.com/api/docs/guides/daybreak.
+
     - `"gpt-6-astra" or "gpt-6.2-astra" or "gpt-6.3-astra" or 120 more`
 
       Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
       characteristics, and price points. Refer to the [model guide](/api/docs/models)
       to browse and compare available models.
+
+      The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
+      organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
+      supported explicit model ID available to your project. For response creation requests,
+      choose an access_programs.cyber value compatible with the model and your approved access.
+      See https://developers.openai.com/api/docs/guides/daybreak.
 
       - `"gpt-6-astra"`
 

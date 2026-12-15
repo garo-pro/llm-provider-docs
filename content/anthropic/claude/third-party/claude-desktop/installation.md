@@ -18,46 +18,46 @@ Claude Desktop on third-party (3P) is the standard Claude Desktop application pl
 
 ## System requirements
 
-Cowork, the agent workspace at the center of Claude Desktop on 3P, has the following device requirements:
+In a [task](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#what-users-see-with-unified-claude), Claude works with files and tools on the user's device. To run tasks, Claude Desktop on 3P needs a device that meets these requirements:
 
 | Requirement | macOS | Windows | Linux (beta) |
 | - | - | - | - |
 | Operating system | macOS 14 (Sonoma) or later | Windows 10 build 19041 (version 2004) or later, including Windows 11 | Ubuntu 22.04 or later, or Debian 12 or later |
 | CPU architecture | Apple silicon or Intel (x64) | x64 or Arm64 | x64 or Arm64 |
-| Installer | `.dmg` | `.msix` | `.deb` |
+| Installer | `.dmg` or `.pkg` | `.msix` | `.deb` |
 | Memory | 8 GB minimum, 16 GB recommended | 8 GB minimum, 16 GB recommended | 8 GB minimum, 16 GB recommended |
 | Recommended free disk space | 20 GB or more | 20 GB or more | 25 GB or more |
 
-Cowork runs a virtual machine on the device, so leave room for it:
+Claude Desktop runs a virtual machine on the device for tasks, so leave room for it:
 
-* **Memory**: the virtual machine uses up to 4 GB while it runs. On a device with 8 GB or less, Cowork can start, but tasks can run slowly.
-* **Disk space**: leave the space free on the drive that holds the [application-data directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives). With less than about 16 GB free, the app can refuse to download the virtual machine. In Claude Desktop 19.9903.0 and later, [`coworkVmDiskSizeGB`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkvmdisksizegb) sets the size of each user's disk for Cowork's working files, from 10 GB (the default) to 100 GB. If you raise the size, add the increase to the recommended free disk space.
-* **Page file (Windows)**: make sure that memory and the page file together have at least 4 GB free when Cowork starts. The [readiness check](#check-device-readiness) warns when less is free. To free more, close other apps or increase the size of the page file.
+* **Memory**: the virtual machine uses up to 4 GB while it runs. On a device with 8 GB or less, the virtual machine can start, but tasks can run slowly.
+* **Disk space**: leave the space free on the drive that holds the [application-data directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives). With less than about 16 GB free, the app can refuse to download the virtual machine. In Claude Desktop 19.9903.0 and later, [`coworkVmDiskSizeGB`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkvmdisksizegb) sets the size of each user's disk for the working files of tasks, from 10 GB (the default) to 100 GB. If you raise the size, add the increase to the recommended free disk space.
+* **Page file (Windows)**: make sure that memory and the page file together have at least 4 GB free when the virtual machine starts. The [readiness check](#check-device-readiness) warns when less is free. To free more, close other apps or increase the size of the page file.
 
-On Windows, Cowork requires the `.msix` package: fleets provisioned with the legacy `.exe` installer get Claude Desktop without Cowork, and migrating them to `.msix` enables it. Cowork also requires working hardware virtualization and, on Windows, the Virtual Machine Platform optional feature. The [readiness check](#check-device-readiness) verifies both along with the macOS and Windows requirements above.
+On Windows, tasks require the `.msix` package: fleets provisioned with the legacy `.exe` installer get a Claude Desktop that can't run tasks, and migrating those fleets to `.msix` lets Claude Desktop run tasks. Tasks also require working hardware virtualization and, on Windows, the Virtual Machine Platform optional feature. The [readiness check](#check-device-readiness) verifies both along with the macOS and Windows requirements above.
 
-On Linux, Cowork also needs the packages and device access listed under [Cowork requirements](https://code.claude.com/docs/en/desktop-linux#cowork-requirements). The readiness check verifies these and the CPU architecture, but not the distribution or its version.
+On Linux, tasks also need the packages and device access listed under [the Linux requirements](https://code.claude.com/docs/en/desktop-linux#cowork-requirements). The readiness check verifies these and the CPU architecture, but not the distribution or its version.
 
 Check these on Windows devices before rollout:
 
 * **Apps from outside the Microsoft Store**: make sure Windows policy allows trusted app packages to install from outside the Microsoft Store. If your security baseline configures **Allow all trusted apps to install** (the `ApplicationManagement/AllowAllTrustedApps` policy), set it to enabled. Windows Developer Mode isn't required. If provisioning the `.msix` package fails with error `0x80073CFF`, check this policy.
-* **Log on as a service**: Cowork's virtual machine runs under an account in the built-in `NT VIRTUAL MACHINE\Virtual Machines` group, and that group needs the **Log on as a service** user right. If your organization assigns that right through Group Policy or MDM, see [Windows security policy blocks the Cowork workspace](#windows-security-policy-blocks-the-cowork-workspace).
+* **Log on as a service**: Claude's virtual machine runs under an account in the built-in `NT VIRTUAL MACHINE\Virtual Machines` group, and that group needs the **Log on as a service** user right. If your organization assigns that right through Group Policy or MDM, see [Windows security policy blocks the workspace](#windows-security-policy-blocks-the-workspace).
 * **Hooks**: a [hook](https://code.claude.com/docs/en/hooks) command written for Bash needs Git for Windows on the device. If your Windows devices have hooks in plugins or in Claude Code managed settings, see [Hooks on Windows devices without Git for Windows](https://claude.com/docs/third-party/claude-desktop/extensions.md#hooks-on-windows-devices-without-git-for-windows).
-* **Virtual desktops**: on virtual desktop infrastructure, Windows itself runs in a virtual machine, so Cowork's virtual machine starts only where the hosting platform exposes nested virtualization to the virtual machine that runs Windows. Run the [readiness check](#check-device-readiness) on one desktop in each pool. On desktops that reset when users sign out, also [keep each user's Windows profile](https://claude.com/docs/third-party/claude-desktop/data-storage.md#virtual-desktops).
+* **Virtual desktops**: on virtual desktop infrastructure, Windows itself runs in a virtual machine, so Claude's virtual machine starts only where the hosting platform exposes nested virtualization to the virtual machine that runs Windows. Run the [readiness check](#check-device-readiness) on one desktop in each pool. On desktops that reset when users sign out, also [keep each user's Windows profile](https://claude.com/docs/third-party/claude-desktop/data-storage.md#virtual-desktops).
 
-With [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md) on, a message sent from the home screen starts a Cowork session on a device that can run Cowork. On a device that can't run Cowork's virtual machine, the message starts a Chat conversation.
+With [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md) on, a message sent from the home screen starts a task on a device that can run Claude's virtual machine. On a device that can't run Claude's virtual machine, the message starts a Chat conversation.
 
 ## Check device readiness
 
-Before installing Claude Desktop, you can confirm that a device supports Cowork by running the readiness check: a small standalone program that requires no installation or sign-in.
+Before installing Claude Desktop, you can confirm that a device can run tasks by running the readiness check: a small standalone program that requires no installation or sign-in.
 
 | Platform | Download |
 | - | - |
-| macOS | [Cowork readiness check for macOS](https://claude.ai/api/desktop/darwin/universal/cowork-readiness-check/latest/redirect) |
-| Windows (Arm) | [Cowork readiness check for Windows arm64](https://claude.ai/api/desktop/win32/arm64/cowork-readiness-check/latest/redirect) |
-| Windows (x64) | [Cowork readiness check for Windows x64](https://claude.ai/api/desktop/win32/x64/cowork-readiness-check/latest/redirect) |
-| Linux (Arm) | [Cowork readiness check for Linux arm64](https://claude.ai/api/desktop/linux/arm64/cowork-readiness-check/latest/redirect) |
-| Linux (x64) | [Cowork readiness check for Linux x64](https://claude.ai/api/desktop/linux/x64/cowork-readiness-check/latest/redirect) |
+| macOS | [Readiness check for macOS](https://claude.ai/api/desktop/darwin/universal/cowork-readiness-check/latest/redirect) |
+| Windows (Arm) | [Readiness check for Windows arm64](https://claude.ai/api/desktop/win32/arm64/cowork-readiness-check/latest/redirect) |
+| Windows (x64) | [Readiness check for Windows x64](https://claude.ai/api/desktop/win32/x64/cowork-readiness-check/latest/redirect) |
+| Linux (Arm) | [Readiness check for Linux arm64](https://claude.ai/api/desktop/linux/arm64/cowork-readiness-check/latest/redirect) |
+| Linux (x64) | [Readiness check for Linux x64](https://claude.ai/api/desktop/linux/x64/cowork-readiness-check/latest/redirect) |
 
 Open the downloaded program to run the check. A ready device reports **This computer is ready for Cowork**.
 
@@ -72,11 +72,12 @@ Download the installer for your platform:
 | Platform | Installer | Download | Notes |
 | - | - | - | - |
 | macOS | `.dmg` | [claude.com/download](https://claude.com/download) | Drag **Claude.app** to Applications |
+| macOS | `.pkg` | [Claude PKG](https://claude.ai/api/desktop/darwin/universal/pkg/latest/redirect) | Deploy with your MDM to [Macs with standard user accounts](#update-claude-desktop-on-macs-with-standard-user-accounts) |
 | Windows (x64) | `.msix` | [Claude MSIX (x64)](https://claude.ai/api/desktop/win32/x64/msix/latest/redirect) | Supports per-machine provisioning for enterprise deployment |
 | Windows (Arm) | `.msix` | [Claude MSIX (arm64)](https://claude.ai/api/desktop/win32/arm64/msix/latest/redirect) | Supports per-machine provisioning for enterprise deployment |
 | Linux (beta) | `.deb` | [Claude Desktop on Linux](https://code.claude.com/docs/en/desktop-linux#install) | Install with `apt` from Anthropic's repository |
 
-On claude.com/download, the Windows download of Claude Desktop is Claude Setup (`Claude Setup.exe`), an interactive installer for a single device. On Windows devices that you manage, deploy the `.msix` package or the [offline installer](#offline-installation), and tell users not to run Claude Setup. Without an administrator's approval, Claude Setup can offer the legacy `.exe` install, which doesn't include Cowork.
+On claude.com/download, the Windows download of Claude Desktop is Claude Setup (`Claude Setup.exe`), an interactive installer for a single device. On Windows devices that you manage, deploy the `.msix` package or the [offline installer](#offline-installation), and tell users not to run Claude Setup. Without an administrator's approval, Claude Setup can offer the legacy `.exe` install, which can't run tasks.
 
 For fleet rollouts, distribute the installer through your standard software-distribution mechanism.
 
@@ -88,7 +89,7 @@ On Windows, installing the `.msix` package requires administrator rights. Provis
 
 Users, including standard users, get the app after they next sign in to Windows.
 
-Provisioning leaves an existing legacy `.exe` install in place, and users who open it don't get Cowork. Remove it as each affected user, not from the system account or an elevated session:
+Provisioning leaves an existing legacy `.exe` install in place, and users who open it can't run tasks. Remove it as each affected user, not from the system account or an elevated session:
 
 1. Quit Claude Desktop.
 2. In a Command Prompt, run `"%LOCALAPPDATA%\AnthropicClaude\Update.exe" --uninstall -s`.
@@ -105,13 +106,13 @@ Configuration reaches devices in one of three ways:
 | Per-user values | Permission policies per group of users | Separate profiles per device group | The server keys its response to the signed-in user |
 | Changing settings | Save the change in the console. Running apps pick it up at their next check and, for most settings, ask the user to relaunch | Export and push an updated profile | Change your server's response; devices pick it up at the next fetch, with no profile push |
 
-Choose the Enterprise Admin Console when you want to manage the configuration centrally without operating MDM profiles or a server, and your users can sign in to Claude Desktop with a Claude account tied to their work email. Anthropic stores your user list and the settings you save. Prompts still go only to your inference provider, and conversations stay on the device. For more of what Anthropic stores, see [Where your data goes](https://claude.com/docs/third-party/claude-desktop/admin-console.md#where-your-data-goes). Contact your Anthropic representative to have an organization provisioned.
+Choose the Enterprise Admin Console when you want to manage the configuration centrally without operating MDM profiles or a server, and your users can sign in to Claude Desktop with a Claude account tied to their work email. Anthropic stores your user list and the settings you save. Prompts still go only to your inference provider, and conversations stay on the device. For more of what Anthropic stores, see [Where your data goes](https://claude.com/docs/third-party/claude-desktop/admin-console-data.md). Contact your Anthropic representative to have an organization provisioned.
 
 Choose an MDM profile when one configuration, or a few group-scoped profiles, covers your fleet. A profile that points at your own cloud provider or gateway needs no sign-in to Anthropic. Most MDMs support role-based distribution, so per-group configuration doesn't require a bootstrap server.
 
 Choose a bootstrap server when your organization doesn't use MDM, or when per-user credentials or frequently changing settings would make per-group profiles unwieldy. The tradeoff is that you operate the endpoint.
 
-On a device that has more than one of these sources, see [Which configuration source applies on a device](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#which-configuration-source-applies-on-a-device) and [Devices with a managed profile](https://claude.com/docs/third-party/claude-desktop/admin-console.md#devices-with-a-managed-profile).
+On a device that has more than one of these sources, see [Which configuration source applies on a device](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#which-configuration-source-applies-on-a-device) and [Devices with a managed profile](https://claude.com/docs/third-party/claude-desktop/admin-console-migration.md#devices-with-a-managed-profile).
 
 On the MDM and bootstrap paths, deploy the configuration before the app so users open Claude for the first time and land directly in the third-party deployment. With the Enterprise Admin Console, save a configuration in the console first, and users then install the app and sign in.
 
@@ -119,7 +120,7 @@ On the MDM and bootstrap paths, deploy the configuration before the app so users
 
 For evaluating before a fleet rollout, for pilots, or for organizations that don't use MDM, a single machine can be configured directly in the app.
 
-1. Install Claude Desktop from [claude.com/download](https://claude.com/download). Don't install it on a device where your organization has already deployed Claude Desktop. On Windows, approve the administrator prompt, or have an administrator approve it. Without that approval, the install doesn't include Cowork.
+1. Install Claude Desktop from [claude.com/download](https://claude.com/download). Don't install it on a device where your organization has already deployed Claude Desktop. On Windows, approve the administrator prompt, or have an administrator approve it. Without that approval, the install can't run tasks.
 2. Launch the app. **Do not sign in or create an Anthropic account.** From the macOS menu bar (or on Windows and Linux, the application menu ☰ in the top-left of the login screen), go to **Help → Troubleshooting → Enable Developer Mode**, then **Developer → Configure Third-Party Inference…** to open the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md).
 3. Enter the provider, endpoint, and credential values supplied by your administrator.
 4. Click **Apply Changes**, then click **Save & Restart**. The app relaunches and the sign-in screen now offers the option to start in Claude Desktop on 3P using the configuration you entered.
@@ -142,7 +143,7 @@ Check for misspelled keys too:
 * **Windows**: even a misspelled value under `HKLM\SOFTWARE\Policies\Claude` counts as machine policy and locks the window, so compare each key's value in `managed-config.txt` with the value you set.
 * **Linux**: a misspelled key appears under `Parse errors` in `managed-config.txt` as an unrecognized key. For what the app then does, see [Keys that an earlier version does not recognize](https://claude.com/docs/third-party/claude-desktop/mdm.md#keys-that-an-earlier-version-does-not-recognize).
 
-If the app shows the standard claude.ai sign-in screen instead of Cowork, the configuration was not read. Check for these common causes:
+If the app shows the standard claude.ai sign-in screen instead of the home screen, the configuration was not read. Check for these common causes:
 
 * `inferenceProvider` is missing or its name is misspelled, or its value in the local configuration file or in Windows policy under `HKCU` isn't one the app recognizes
 * The configuration was applied while the app was running (fully quit and relaunch)
@@ -158,17 +159,17 @@ If installation or setup fails, generate a diagnostic report before requesting s
 
 The report contains the configuration state, application logs, and environment details needed to investigate. Conversations aren't included, but log lines can quote text from a file, a message, or a tool's output, and can name items such as files, folders, chats, and tasks. The app masks details that match known patterns, such as email addresses and common access token formats. Review the files in the `.zip` file before you send it.
 
-### Cowork workspace or Claude CLI fails to download
+### Workspace or Claude CLI fails to download
 
-Claude Desktop downloads the VM workspace bundle that Cowork uses and the Claude CLI binary (the agent helper described under [Endpoint security software](#endpoint-security-software)) from `downloads.claude.ai` whenever a device does not have the versions the app needs. A failed download has these signs:
+Claude Desktop downloads the VM workspace bundle and the Claude CLI binary (the agent helper described under [Endpoint security software](#endpoint-security-software)) from `downloads.claude.ai` whenever a device does not have the versions the app needs. A failed download has these signs:
 
 * **Workspace**: when the download fails or the downloaded file does not pass verification, the app shows **Couldn't download Claude's workspace** or **Failed to start Claude's workspace**, with the download error under it, for example a message that begins "Claude's workspace download was not the expected file", "Claude's workspace download could not be unpacked on this computer", "Checksum mismatch", "Download failed", or "Request error".
-* **Claude CLI binary, no earlier version on the device**: Chat conversations and Cowork tasks fail to start with **Couldn't download Claude Code** or **Couldn't install Claude Code**, or with "Host Claude Code binary not available. Check that the download completed."
-* **Claude CLI binary, earlier version on the device**: Chat conversations and Cowork tasks still run on that version. The first sign of the failure can be a message in the [claude.ai import wizard](https://claude.com/docs/third-party/claude-desktop/import.md#troubleshoot-an-import-or-export). Don't remove that version. Conversations and tasks need it until the download succeeds.
+* **Claude CLI binary, no earlier version on the device**: sessions in the Claude tab fail to start with **Couldn't download Claude Code** or **Couldn't install Claude Code**, or with "Host Claude Code binary not available. Check that the download completed."
+* **Claude CLI binary, earlier version on the device**: sessions in the Claude tab still run on that version. The first sign of the failure can be a message in the [claude.ai import wizard](https://claude.com/docs/third-party/claude-desktop/import.md#troubleshoot-an-import-or-export). Don't remove that version. Conversations and tasks need it until the download succeeds.
 
 If an earlier attempt was only interrupted, another attempt is enough. To start another attempt, have the user do one of these for the download that failed:
 
-* **Workspace**: start or open a Cowork task, or click **Retry** on the **Couldn't download Claude's workspace** message. If Cowork is on, the app also tries this download after a restart, unless [`disableAutoUpdates`](https://claude.com/docs/third-party/claude-desktop/configuration#disableautoupdates) is `true`.
+* **Workspace**: start or open a task, or click **Retry** on the **Couldn't download Claude's workspace** message. If the Claude tab is on, the app also tries this download after a restart, unless [`disableAutoUpdates`](https://claude.com/docs/third-party/claude-desktop/configuration#disableautoupdates) is `true`.
 * **Claude CLI binary**: start a new conversation or task. The app also tries this download after a restart, unless [`isClaudeCodeForDesktopEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#isclaudecodefordesktopenabled) is `false`, which turns Code off. Claude Desktop 4.23118.0 or later also tries this download when the user clicks **Import** in the import wizard.
 
 When the same message returns on every attempt, the usual cause is a proxy, secure web gateway, or web filter between the device and `downloads.claude.ai`. Such equipment can block the app's requests, cut off the transfer partway (the workspace bundle is more than 1 GB), or return its own page in place of the file. Less often, security software on the device locks or quarantines the downloaded files.
@@ -183,9 +184,9 @@ Make the change that fits your network:
 
 Once the device can download from `downloads.claude.ai`, have the user restart Claude Desktop and then start another attempt at each download that failed. If the messages persist, generate the diagnostic report described under [Troubleshooting](#troubleshooting) and send it to your Anthropic representative. It includes the errors the app logged for these downloads.
 
-### Windows security policy blocks the Cowork workspace
+### Windows security policy blocks the workspace
 
-On Windows, the app shows **A Windows security policy is blocking Claude's workspace** when a user-rights policy stops Cowork's virtual machine from starting. On that device, Cowork tasks start, but the shell commands that Claude runs in them fail. [Advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis) in Chat, which uses the same virtual machine, fails too. The banner's **Copy details** button copies a description of the error that includes the code `0x80070569`. Standard (non-3P) installs show this banner too.
+On Windows, the app shows **A Windows security policy is blocking Claude's workspace** when a user-rights policy stops Claude's virtual machine from starting. On that device, tasks start, but the shell commands that Claude runs in them fail. [Advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis) in Chat, which uses the same virtual machine, fails too. The banner's **Copy details** button copies a description of the error that includes the code `0x80070569`. Standard (non-3P) installs show this banner too.
 
 The virtual machine runs under an account in the built-in `NT VIRTUAL MACHINE\Virtual Machines` group (SID `S-1-5-83-0`), and that group needs the **Log on as a service** user right. A Group Policy that defines **Log on as a service** replaces the list of accounts on each device instead of adding to it. When the policy's list leaves this group out, or a policy lists the group under **Deny log on as a service**, the virtual machine can't start.
 
@@ -199,7 +200,7 @@ Group Policy overwrites a change made in a device's local security policy, so ch
 * **Group Policy**: add `NT VIRTUAL MACHINE\Virtual Machines` to **Log on as a service** in every Group Policy Object that defines that right for these devices, and remove it from **Deny log on as a service** if a policy lists it there. Following Microsoft's [Starting or live migrating Hyper-V VMs fails](https://learn.microsoft.com/en-us/troubleshoot/windows-server/virtualization/starting-or-live-migrating-hyper-v-vms-fails), make the edit in the Group Policy Management console on a Windows computer that has Hyper-V enabled. The devices that run Claude Desktop don't need Hyper-V. In **Add User or Group**, type the group's name in full instead of searching for it. A computer that doesn't have Windows virtualization features enabled can't resolve that name.
 * **Intune or another MDM**: add the group to the `UserRights/LogOnAsService` setting in Microsoft's [UserRights Policy CSP](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-userrights). In that setting, write the group as `*S-1-5-83-0`, its SID with a leading asterisk. Microsoft lists the setting for Windows 11, version 22H2 with KB5053657 and later, and for Windows 11, version 24H2 and later.
 
-To apply a Group Policy change on a device, run `gpupdate /force` in a Command Prompt or restart the device. When the changed policy has reached the device, run the [readiness check](#check-device-readiness) again and confirm that the **VM service logon right** line reads "SeServiceLogonRight granted". Then have the user restart Claude Desktop and start a Cowork task. If the banner still appears, generate the diagnostic report described under [Troubleshooting](#troubleshooting) and send it to your Anthropic representative.
+To apply a Group Policy change on a device, run `gpupdate /force` in a Command Prompt or restart the device. When the changed policy has reached the device, run the [readiness check](#check-device-readiness) again and confirm that the **VM service logon right** line reads "SeServiceLogonRight granted". Then have the user restart Claude Desktop and start a task. If the banner still appears, generate the diagnostic report described under [Troubleshooting](#troubleshooting) and send it to your Anthropic representative.
 
 ### Claude keeps crashing after a new version is installed
 
@@ -207,7 +208,7 @@ On macOS, Claude Desktop can show **Claude keeps crashing** after a new version 
 
 ## Endpoint security software
 
-Claude Desktop runs Chat conversations, Cowork tasks, and Code sessions through an agent helper, a signed binary that it keeps under its user-data directory (or, with the Windows [offline installer](#offline-installation), inside the installed app package) and launches when a user works in Chat, Cowork, or Code. If your organization runs binary-authorization or EDR software (such as [Santa](https://santa.dev), CrowdStrike Falcon, or Microsoft Defender ASR) with path-based deny rules, the agent helper may be blocked from launching. The symptom is that Claude Desktop opens normally and reads the managed configuration, but Chat conversations, Cowork tasks, and Code sessions fail to start.
+Claude Desktop runs chats, tasks, and Code sessions through an agent helper, a signed binary that it keeps under its user-data directory (or, with the Windows [offline installer](#offline-installation), inside the installed app package) and launches when a user works in the Claude or Code tab. If your organization runs binary-authorization or EDR software (such as [Santa](https://santa.dev), CrowdStrike Falcon, or Microsoft Defender ASR) with path-based deny rules, the agent helper may be blocked from launching. The symptom is that Claude Desktop opens normally and reads the managed configuration, but chats, tasks, and Code sessions fail to start.
 
 **Allowlist the helper by signing identity rather than path** so the rule survives version updates. The helper's path includes a `<build-id>` folder, a 12-character name that differs from one build of the helper to the next.
 
@@ -255,7 +256,7 @@ In Claude Desktop 7.37095.0 or later, on Windows 10 version 21H2 or later and on
 
 ## Offline installation
 
-Standard installs fetch two large runtime components from `downloads.claude.ai`: the VM workspace bundle that Cowork uses, and the Claude CLI binary. For networks that cannot reach `downloads.claude.ai`, Anthropic publishes an offline installer variant with both components built into the installer package and verified against checksums compiled into the application, so sessions can start without any connection to Anthropic. The offline installers are several gigabytes larger than the standard ones.
+Standard installs fetch two large runtime components from `downloads.claude.ai`: the VM workspace bundle, and the Claude CLI binary. For networks that cannot reach `downloads.claude.ai`, Anthropic publishes an offline installer variant with both components built into the installer package and verified against checksums compiled into the application, so sessions can start without any connection to Anthropic. The offline installers are several gigabytes larger than the standard ones.
 
 Each supported platform and architecture has a fixed download URL that serves the current offline installer:
 
@@ -365,7 +366,7 @@ If the command fails with error `0x80070005` ("Access is denied"), or the script
 
 **6. Check the result**
 
-Users get the app after they next sign in to Windows. Have a user without administrator rights who has used Claude Desktop sign in and confirm that a conversation and a Cowork task start and that earlier conversations are listed. If they don't, contact your Anthropic representative.
+Users get the app after they next sign in to Windows. Have a user without administrator rights who has used Claude Desktop sign in and confirm that a conversation and a task start and that earlier conversations are listed. If they don't, contact your Anthropic representative.
 
 ### SSH remote sessions with the offline installer
 
@@ -436,7 +437,7 @@ On Windows, the restart covers installs from the `.msix` package. Claude Desktop
 
 * **Claude Desktop can stay closed**: if Windows doesn't open Claude Desktop, scheduled tasks and other background work stop until someone opens it.
 * **Windows can refuse the switch**: Claude Desktop comes back on the version it had and shows **Relaunch to update** again. Claude Desktop doesn't try the switch again by itself until it next starts, such as after someone quits and reopens it, or until you install a newer version.
-* **Other people use the same computer**: the switch can end the Cowork tasks of anyone else signed in to it, and the newest version on the device can be one that was installed for someone else.
+* **Other people use the same computer**: the switch can end the tasks of anyone else signed in to it, and the newest version on the device can be one that was installed for someone else.
 
 Set the restart keys in the same place as `disableAutoUpdates`, such as the same MDM profile or configuration file. If an MDM profile that sets only [app-behavior keys](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence) sets `installedUpdateEnforcementHours`, the device ignores `installedUpdateEnforcementEnabled` from every other source, such as a configuration file or a bootstrap server, so set `installedUpdateEnforcementEnabled` in that profile too.
 

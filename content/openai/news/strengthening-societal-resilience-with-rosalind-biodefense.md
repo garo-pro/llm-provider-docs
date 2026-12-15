@@ -12,11 +12,15 @@ That’s why today we’re announcing two new steps to advance defensive acceler
 
 The steps we're taking today are part of a broader strategy to ensure advanced AI meaningfully advantages those working to prevent, detect, and respond to biological threats. That strategy includes equipping defenders through trusted access to advanced AI tools, accelerating the development of medical countermeasures, building earlier warning systems, strengthening diagnostics, preparedness, and response capabilities, and supporting a robust evaluations ecosystem. We will continue to share more about our work across these areas in the coming weeks.
 
+## Building on our safety and resilience work
+
 As AI models become more capable in biology, we have been working to ensure those capabilities are deployed in ways that advance science while [strengthening safeguards](https://openai.com/index/preparing-for-future-ai-capabilities-in-biology/). Our approach has focused on building layered resilience: investing in preparedness evaluations, bio-specific capability assessments, safer model behavior for dual-use biological requests, monitoring and enforcement, expert red teaming, and security controls for higher-risk capabilities.
 
 In July 2025, we released ChatGPT agent, the first model we treated as High Capability in biology under our [Preparedness Framework](https://openai.com/index/updating-our-preparedness-framework/) and activated robust safeguards to minimize the risk of harm. Since then, we have continued refining those safeguards and [sharing detailed assessments(opens in a new window)](https://deploymentsafety.openai.com/gpt-5-3-codex/biological-and-chemical) as capabilities have continued to advance. We have also continued working closely with external testing groups on pre-deployment evaluations, whose findings help validate and inform our approach.
 
 We have also worked closely with external experts and public-sector partners to strengthen the broader biosecurity ecosystem, including expert biologists, government organizations like the U.S. Center for AI Standards and Innovation (CAISI) and the UK AI Security Institute (UK AISI), Los Alamos National Laboratory, and the Frontier Model Forum. Today’s announcement builds on that work by expanding how trusted partners can use [GPT‑Rosalind](https://openai.com/index/introducing-gpt-rosalind/) for high-impact defensive applications—both by supporting defenders building new countermeasures and by extending trusted access to government partners with public-health and biodefense missions.
+
+## Supporting defensive acceleration with Rosalind Biodefense
 
 Defensive acceleration focuses on making sure frontier AI capabilities meaningfully advantage the people building society’s defenses. To help trusted developers turn frontier capabilities into practical defenses, we are launching Rosalind Biodefense, a new initiative to enable the development of high-impact defensive applications of AI in the life sciences leveraging GPT‑Rosalind, our frontier reasoning model built for life sciences research.
 
@@ -25,6 +29,8 @@ This program helps trusted developers apply frontier AI capabilities to operatio
 At launch, we are supporting a first set of organizations building frontier applications across the biological defense stack with GPT‑Rosalind. Their work spans the lifecycle of biological threats—from prevention and early detection to societal resilience and medical countermeasure development—and helps demonstrate how frontier AI can support public-health teams, researchers, infrastructure operators, and communities in preparing for future biological risks, whether naturally occurring or synthetic.
 
 Our goal is not only to accelerate life sciences research in the abstract, but to help create products and interventions that bolster societal resilience and show what responsible, high-impact biodefense can look like in practice. We’re especially interested in projects where advanced AI can materially improve the speed, quality, or scale of defensive research workflows, including literature synthesis, protocol design support, model-building, data harmonization, simulation, decision support, and scientific communication. We welcome applications from academic, nonprofit, government-affiliated, mission-driven companies and other qualified research teams working on projects with clear public benefit.
+
+## Working with government partners to strengthen biodefense
 
 Strengthening biological preparedness requires a broad ecosystem of defenders. In addition to supporting trusted builders developing new defensive applications, we are also expanding access to the public institutions that play a central role in preventing, detecting, and responding to biological threats. Today, we are extending trusted access to GPT‑Rosalind for select U.S. government and allied partners with approved public health and biodefense missions, so qualified teams can apply frontier AI to high-impact workflows like early warning systems, outbreak response planning, diagnostics, preparedness, and medical countermeasure development.
 
@@ -37,6 +43,8 @@ Lawrence Livermore National Laboratory (LLNL) is applying AI to advance bioprepa
 “Our program is designed to strengthen preparedness before biological threats emerge. Through our collaboration with OpenAI, we are examining how advanced AI tools can help scientists interpret complex data and existing knowledge, identify stronger candidates, and more efficiently connect design, simulation and experimental results. Together, these efforts may help strengthen the scientific foundation for more effective biodefense preparedness and resilience.”
 
 We are also working with Johns Hopkins Applied Physics Laboratory, which intends to integrate GPT‑Rosalind into a protein‑engineering platform to accelerate screening of mutant enzymes for therapeutics, counter‑measure development, and emerging biothreat characterization. And we are extending access to GPT‑Rosalind to the Coalition for Epidemic Preparedness Innovations (CEPI), which is focused on its 100 Days Mission to accelerate the development of vaccines against epidemic and pandemic threats, including the current Ebola outbreak.
+
+## Looking ahead
 
 Today’s announcement is an early step in a broader effort to use GPT‑Rosalind to strengthen public health, biodefense, and life sciences research. The Rosalind Biodefense Program is open to qualified applicants globally, and we are looking to support more organizations building defensive applications that can use GPT‑Rosalind to improve societal resilience.
 

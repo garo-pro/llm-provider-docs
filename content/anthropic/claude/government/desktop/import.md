@@ -20,31 +20,31 @@ The import copies your conversations, their attached files, and the projects you
 
 ## Before you begin
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/nMLu5fzo3pFRNLuz/images/government/videos/user-01-signing-in-for-the-first-time-v3.mp4?fit=max&auto=format&n=nMLu5fzo3pFRNLuz&q=85&s=53f074a171b87f7c5f0f8ef71a6e7daa" aria-label="Video walkthrough: Signing in for the first time" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/gfx2at5-G9CtMRwt/images/government/videos/user-01-signing-in-for-the-first-time-v4.mp4?fit=max&auto=format&n=gfx2at5-G9CtMRwt&q=85&s=1f176295c2413cdc44cb0d2958bc321d" aria-label="Video walkthrough: Signing in for the first time" />
 
-Video: Signing in for the first time (1 min 26 s). Narrated with an AI-generated voice, with on-screen captions.
+Video: Signing in for the first time (1 min 12 s). Narrated with an AI-generated voice, with on-screen captions.
 
 > [accordion] Transcript
 >
-> Claude Desktop is installed and connected for you by your agency. You sign in with your work account. No separate Claude account is needed.
+> Your agency sets up Claude Desktop. You sign in with your work account. No separate Claude account is needed.
 >
-> Open Claude. The sign-in screen says the app runs through your organization. Choose Sign in with your organization.
+> Open Claude, and select Sign in with your organization.
 >
-> Claude shows a pairing code, and opens your browser. The code works for a few minutes. If it expires, just start again.
+> Claude shows a pairing code and opens your browser.
 >
 > In the browser, enter your work email and select Continue. Then sign in the way you always do at your agency.
 >
-> Next comes the system use notification. Read it, and acknowledge it.
+> Next comes the system-use notification. Read it, and acknowledge it.
 >
-> Compare the code with the one in Claude, then select Approve. The page confirms you're signed in. Go back to Claude.
+> Check that the code in the browser matches the one in Claude, then select Approve.
 >
-> You arrive on the home screen. Projects and your recent conversations are in the sidebar.
+> Go back to Claude. If it asks you to confirm the account, check that the email address is yours, and select Continue.
 >
-> You type your message in the message box. The model picker is at the bottom right. Your seat decides which models it lists, so a colleague may see others.
+> You arrive on the home screen. Type what you need in the message box. The model picker lists the models your organization gives you.
 >
-> Code is for software work, in a folder you choose on your computer.
+> If your organization gives you Code, use it for software work.
 >
-> If you can sign in but the model picker is empty, ask your organization's owner to check your seat tier and its models.
+> If you can sign in but the model picker is empty, ask your organization's owner to check your access.
 
 * **Claude Desktop is up to date.** Update Claude Desktop to 4.29.0 or later and restart it, or ask your IT administrator to update it.
 * **You had an account on the web app.** Its work email address must match the one on your account in Claude Desktop.

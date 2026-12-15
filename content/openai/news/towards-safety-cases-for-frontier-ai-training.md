@@ -9,6 +9,8 @@ We believe we are entering a [__new era__](https://openai.com/index/an-alien-min
 
 Below are some initial guidelines that we think should be part of such safety cases for frontier AI training. These best practices reflect our current learnings, and we expect them to evolve as we continue iterating on internal processes for careful development. We’re sharing them now to make our current thinking transparent, and invite feedback from the community. Note that this document is focused on frontier reinforcement learning training; internal and external deployment require considering a much broader set of alignment properties.
 
+## 1. Technical safeguards
+
 Safety cases should cover three aspects of the technical stack: alignment training, containment, and monitoring. These safeguards help ensure that the model does not try to take misaligned actions, and that even if it did, that it would be hard to break containment, and that monitoring would catch it before harm could occur.
 
 - **Model alignment** : The first line of defense should be training models to be aligned; i.e., to act reliably in ways we intend. This could include:
@@ -34,6 +36,8 @@ Safety cases should cover three aspects of the technical stack: alignment traini
   - **Eval freshness for monitors:** Create eval datapoints representative of net-new risks for new runs, so measures of monitor recall and precision do not become stale.
   - **Rapid response:** Implement priority alerts that result in action within a defined SLA, either by paging an on-call person or by automatically pausing the affected run, before the model causes harm (e.g., page security on-call and the run owner on incidents during the day, and auto-pause runs for unacknowledged alerts at night).
 
+## 2. Operational guidelines
+
 Along with recommendations about technical safeguards, we have been working on operational best practices for safety cases for a frontier AI training run. These could include:
 
 - **Dissents (pre-mortems)** : After a safety case is drafted, a member of another team should write a dissent to find potential holes in the safety case and share a calibrated take on risk, which the training team should then address, to help make safety cases stronger.
@@ -48,6 +52,8 @@ Along with recommendations about technical safeguards, we have been working on o
 - **Residual risk completeness:** Safety cases should enumerate a comprehensive list of residual risks which are not covered by currently implemented mitigations, as best possible, to enable informed risk-acceptance decisions.
 
 These represent our current recommendations and are in the process of being implemented at OpenAI. We expect our practices to continue to evolve over the coming weeks.
+
+## 3. Investigations of misalignment incidents
 
 We also have been developing some best practices for investigating severe AI misalignment incidents**.** Labs should seek to learn as much as possible from individual incidents (similar to [__investigation practices__(opens in a new window)](https://www.ntsb.gov/Advocacy/Activities/Pages/homendy-20210930.aspx) in other high-stakes industries) to be able to prevent such instances from happening in the future. Some examples of such actions could include:
 

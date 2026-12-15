@@ -27,9 +27,7 @@ For maximum token savings, we recommend grouping deferred functions into namespa
 {
     "tools": [
       {
-// highlight-start:subtle
         "type": "namespace",
-// highlight-end
         "name": "crm",
         "description": "CRM tools for customer lookup and order management.",
         "tools": [
@@ -37,9 +35,7 @@ For maximum token savings, we recommend grouping deferred functions into namespa
             "type": "function",
             "name": "list_open_orders",
             "description": "List open orders for a customer ID.",
-// highlight-start:subtle
             "defer_loading": true,
-// highlight-end
             "parameters": {
               "type": "object",
               "properties": {
@@ -348,9 +344,7 @@ Hosted tool search response
 ```json
 [
   {
-    // highlight-start:subtle
     "type": "tool_search_call",
-    // highlight-end
     "execution": "server",
     "call_id": null,
     "status": "completed",
@@ -359,9 +353,7 @@ Hosted tool search response
     }
   },
   {
-    // highlight-start:subtle
     "type": "tool_search_output",
-    // highlight-end
     "execution": "server",
     "call_id": null,
     "status": "completed",

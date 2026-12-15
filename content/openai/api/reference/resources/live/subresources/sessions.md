@@ -2,6 +2,8 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
+[Create session](/api/reference/resources/live/methods/create.md) `post /live/sessions`
+
 ## Accept call
 
 **post** `/live/sessions/{session_id}/accept`

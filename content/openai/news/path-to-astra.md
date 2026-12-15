@@ -15,6 +15,8 @@ We plan to make Astra available soon, but access to its most advanced cybersecur
 
 We will share more details about our safety, security and alignment testing and evaluations in the model’s system card at launch. Ahead of release, we want to provide an update on some of the work we have been doing to prepare to safely release a model with this level of cybersecurity capabilities—and be transparent about what risks remain.
 
+## Assessing Astra’s cybersecurity capabilities
+
 Under our [__Preparedness Framework__](https://openai.com/index/updating-our-preparedness-framework/), a model meets the Critical threshold if either of the following conditions is met:
 
 - The model can identify and develop functional zero-day exploits of all severity levels in many hardened real-world critical systems without human intervention.
@@ -30,6 +32,8 @@ Due to contamination concerns, we then built an internal benchmark denoted “Ex
 
 In expert-led assessments against a hardened browser and operating system, Astra discovered previously unknown vulnerabilities and turned them into working exploit chains. It built a full browser-compromise chain that escaped the sandbox and executed commands on the host, when the browser opened an HTML file. The model also found multiple vulnerabilities in a hardened operating system and combined them into a local privilege-escalation chain from an unprivileged user to root. All together, our investigation has led us to conclude that Astra meets the critical threshold.
 
+## Safeguards required for critical capabilities
+
 For models with Astra’s level of cybersecurity capabilities, we need to cover two pathways to minimize risk for severe cyber harm, both during development and before deployment:
 
 - **Malicious actors using the model.** Our safeguards must robustly prevent malicious actors from using Astra to develop exploits for previously unknown flaws in hardened critical systems or to carry out end-to-end attacks against hardened targets.
@@ -41,6 +45,8 @@ We held back certain larger reinforcement learning (RL) runs for future versions
 
 Preparing Astra for release has also required stronger protections against cyber abuse and unauthorized actions. Below, we describe those safeguards and how we have tested them.
 
+## Robustness against cyber abuse
+
 Since deploying the first model we treated as High capability in cybersecurity in [__February__](https://openai.com/index/introducing-gpt-5-3-codex/), we have strengthened our cyber safeguards with each successive launch. Our overall safety approach layers post-trained model refusals, system level safety classifiers, as well as offline detection and threat disruption.
 
 For [__GPT‑5.6__(opens in a new window)](https://deploymentsafety.openai.com/gpt-5-6), we significantly improved the robustness of our system level stack, including by adding activation classifiers to detect cyberabuse and improving coverage over universal jailbreaks found through intensive automated red-teaming. Building upon these improvements, for Astra we have invested further into the model layer of our safeguard stack, as well as improving the ability of our safeguards to handle cross conversation context.
@@ -51,6 +57,8 @@ For [__GPT‑5.6__(opens in a new window)](https://deploymentsafety.openai.com/g
 We have also continued our program of rigorous testing, internal and external red-teaming, and remediation. In addition to regression testing to make sure all jailbreaks found from our previous testing periods remain covered, we are performing a new wave of red-teaming with our latest [__internal red-teaming attackers__](https://openai.com/index/unlocking-self-improvement-gpt-red/). We are working with industry partners to define a common jailbreak rating system and will use our 24/7 rapid-response program to investigate and address new findings. We will share more details about our cyber safeguard testing in the Astra system card.
 
 Helping defenders find and fix vulnerabilities remains a central pillar of our safety approach. At launch, we expect Astra’s safeguards to create more friction than we ultimately intend in order to protect against potential misuse. Access to Astra for advanced cybersecurity workflows will initially be available to a small group of alpha testers, with access through Daybreak Blue expanding afterward to support defensive use.
+
+## Alignment & monitoring
 
 We have also added additional layered protections to prevent the model from taking potentially misaligned actions:
 
@@ -67,11 +75,15 @@ Training models to be aligned is one layer of safety. We will share more detail 
 
 We are also deploying misalignment monitoring in production for Astra-class models in order to detect and rapidly contain potential misalignment. These safeguards resemble our monitoring for internal deployments and involve a system of classifiers which check the model’s reasoning and actions for unauthorized behavior and automatically stop potentially unauthorized activity. These safeguards cannot replace good alignment of our models as capabilities increase, and our goal is for future models to be aligned well enough that these safeguards are never triggered.
 
+## What this will mean for users
+
 OpenAI is committed to ensuring that the benefits of AI are broadly accessible. Given the significant increase in Astra’s cybersecurity capabilities, we are being especially careful to make this deployment safe and secure. Extra safety checks can sometimes slow, pause, or stop legitimate work, including defensive cybersecurity.
 
 The system may occasionally flag legitimate activity as potential cyber misuse or unauthorized behavior, leading to it inadvertently being slowed, paused, or stopped. This can include work that does not appear directly related to cybersecurity or tasks in which an agent is running for an extended period.
 
 If the misalignment monitor pauses a task, users in ChatGPT or Codex may be asked to review the action before continuing. When using other surfaces like the API, the task will stop. We plan to keep calibrating these safeguards to reduce unnecessary interruptions and expand access to frontier capabilities through programs like Daybreak.
+
+## Looking forward
 
 We are entering a stage of AI development in which models can take on more consequential work, and failures of alignment and control can have more serious effects. Realizing the benefits of these systems will depend on our ability to align and control models as their capabilities grow.
 
