@@ -11,9 +11,9 @@ Each entry has a Markdown twin at `/api/docs/<slug>.md`.
 
 ## Actions
 - [Data retrieval with GPT Actions](https://developers.openai.com/api/docs/actions/data-retrieval.md): Learn about performing data retrieval using APIs, relational databases, and vector databases with GPT Actions.
-- [Getting started with GPT Actions](https://developers.openai.com/api/docs/actions/getting-started.md): Learn how to set up and test GPT actions from scratch with the OpenAI API.
+- [Getting started with GPT Actions](https://developers.openai.com/api/docs/actions/getting-started.md): Use a weather API to configure and test an action in a custom GPT you can still edit.
 - [GPT Action authentication](https://developers.openai.com/api/docs/actions/authentication.md): Learn about authentication options for GPT actions, including no authentication, API key, and OAuth methods.
-- [GPT Actions](https://developers.openai.com/api/docs/actions/introduction.md): Learn about GPT Actions for customizing ChatGPT and interacting with external applications via APIs.
+- [GPT Actions](https://developers.openai.com/api/docs/actions/introduction.md): Check whether you can still edit a GPT Action and learn how to replace it when you migrate to a plugin.
 - [GPT Actions library](https://developers.openai.com/api/docs/actions/actions-library.md): Learn how to build and integrate GPT Actions for common applications using OpenAI's guidance.
 - [Production notes on GPT Actions](https://developers.openai.com/api/docs/actions/production.md): Guidelines for deploying GPT Actions in a production environment, including rate limits, timeouts, and security measures.
 - [Sending and returning files with GPT Actions](https://developers.openai.com/api/docs/actions/sending-files.md): Learn how to send and return files using GPT Actions in the OpenAI API.
@@ -291,6 +291,9 @@ work more autonomously.
 
 ## Supported Countries
 - [Supported countries and territories](https://developers.openai.com/api/docs/supported-countries.md): Countries and territories that currently support access to our API services.
+
+## Tokenizer
+- [Tokenizer](https://developers.openai.com/api/docs/tokenizer.md): Count tokens and characters, inspect token IDs, and compare how different OpenAI models tokenize the same text.
 
 ## Tutorials
 - [Meeting minutes](https://developers.openai.com/api/docs/tutorials/meeting-minutes.md): Create an automated meeting minutes generator with speech-to-text and a GPT model.

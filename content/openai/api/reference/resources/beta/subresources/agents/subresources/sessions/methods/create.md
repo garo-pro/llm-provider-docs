@@ -2214,7 +2214,7 @@ Content type: `application/json`
 
   - `review: optional "none" or "auto_review"`
 
-    Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+    Review applied to eligible actions in this session. Omission means none.
 
     - `"none"`
 

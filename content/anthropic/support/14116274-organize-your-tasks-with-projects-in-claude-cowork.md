@@ -16,7 +16,7 @@ The new Claude experience, which combines chat and Cowork, is available on Pro, 
 
 ## Create a project
 
-Find **Projects** in the left navigation panel and click the “+” button (or "New," if you see it) to see the three different ways to create a project:
+Find **Projects** in the left navigation panel. If you have the new look and don't see it, open your library and select the "Projects" tab. Then click the "+" button (or "New," if you see it) to see the three different ways to create a project:
 
 ![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2183720240/6f6ef438913391703598d86d606c/CleanShot+2026-03-20+at+09_11_43.png)
 

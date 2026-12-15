@@ -29,8 +29,6 @@ But building useful voice products takes more than fast turn-taking or a natural
 
 Together, the models we are launching move realtime audio from simple call-and-response toward voice interfaces that can actually do work: listen, reason, translate, transcribe, and take action as a conversation unfolds.
 
-## Voice as an interface between people and products
-
 As voice becomes a more natural way to use software, we’re seeing developers build around three emerging patterns in voice AI:
 
 - **Voice-to-action,** where people can describe what they need and the system can reason through the request, use tools, and complete the task. For example, Zillow is building an assistant that can listen, reason, and act on requests like: “find me homes within my BuyAbility, avoid busy streets, and schedule a tour for Saturday.”
@@ -38,8 +36,6 @@ As voice becomes a more natural way to use software, we’re seeing developers b
 - **Voice-to-voice,** where AI can help live conversations continue across languages, tasks, or changing context. For example, Deutsche Telekom is building voice support experiences where customers can speak in the language they’re most comfortable using, while the model translates the conversation in real time.
 
 These patterns can also work together. Priceline is working toward a future where travelers can manage entire trips by voice: searching for flights and hotels conversationally, handling changes like adjusting a hotel reservation after a flight delay or getting real-time updates on TSA wait times, and translating conversations once travelers are on the ground.
-
-## Realtime voice: helping voice models reason and take action
 
 GPT‑Realtime‑2 is built for live voice interactions where the model keeps the conversation moving while it reasons through a request, calls tools, handles corrections or interruptions, and responds in a way that fits the moment.
 
@@ -59,21 +55,15 @@ The magic of GPT‑Realtime‑2 shows up across a variety of different use cases
 
 During early testing, businesses used GPT‑Realtime‑2 to build voice agents that help customers and employees get things done through natural conversation:
 
-## Realtime translation: build live multilingual voice experiences
-
 GPT‑Realtime‑Translate helps developers build live multilingual voice experiences where each person can speak in their preferred language and hear the conversation translated in real time and read the real time transcriptions. It supports more than 70 input languages and 13 output languages, making it useful for customer support, cross-border sales, education, events, media, and creator platforms serving global audiences.
 
 For developers, live translation needs to preserve meaning while keeping pace with the speaker, even when people speak naturally, switch context, or use regional pronunciation and domain-specific language. For example, Deutsche Telekom is testing the model for multilingual voice interactions, where lower latency and stronger fluency can make cross-language conversations feel more natural.
 
 In this video, Vimeo shows how GPT‑Realtime‑Translate can translate a product education video live as it plays, so global customers can hear updates in their preferred language without waiting for a separately produced version.
 
-## Realtime transcription: build low-latency transcription experiences
-
 GPT‑Realtime‑Whisper is a new streaming transcription model built for low-latency speech-to-text. It transcribes audio as people speak, so live products can feel faster, more responsive, and more natural—from captions that appear in the moment, to meeting notes that keep up with the conversation.
 
 The model makes live speech usable inside business workflows as it happens. Teams can power captions for meetings, classrooms, broadcasts, and events; generate notes and summaries while conversations are still in progress; build voice agents that need to understand users continuously; and create faster follow-up workflows for customer support, healthcare, sales, recruiting, and other high-volume spoken interactions.
-
-## Safety
 
 The Realtime API incorporates multiple layers of safeguards and mitigations to help prevent misuse. We employ active classifiers over Realtime API sessions, meaning certain conversations can be halted if they are detected as violating our harmful content guidelines. Developers can also easily add their own additional safety guardrails using the [Agents SDK.(opens in a new window)](https://openai.github.io/openai-agents-js/guides/guardrails/)
 
@@ -81,11 +71,7 @@ Our [usage policies](https://openai.com/policies/usage-policies/) prohibit repur
 
 The Realtime API fully supports [EU Data Residency(opens in a new window)](https://platform.openai.com/docs/guides/your-data#data-residency-controls) for EU-based applications and is covered by our [enterprise privacy commitments](https://openai.com/enterprise-privacy/).
 
-## Pricing & availability
-
 GPT‑Realtime‑2, GPT‑Realtime‑Translate and GPT‑Realtime‑Whisper are available in the Realtime API. GPT‑Realtime‑2 is priced at $32 / 1M audio input tokens ($0.40 for cached input tokens) and $64 / 1M audio output tokens. GPT‑Realtime‑Translate is priced at $0.034 per minute. GPT‑Realtime‑Whisper is priced at $0.017 per minute.
-
-## Get started
 
 You can test the new realtime voice models in the [Playground(opens in a new window)](https://platform.openai.com/audio/realtime). 
 

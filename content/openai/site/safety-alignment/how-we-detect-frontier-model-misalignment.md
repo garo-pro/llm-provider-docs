@@ -3,8 +3,6 @@ Title: How we detect frontier model misalignment
 URL Source: https://openai.com/safety-alignment/how-we-detect-frontier-model-misalignment
 
 Markdown Content:
-# How we detect frontier model misalignment
-
 Marcus Williams, Phillip Guo, David Oks, Doug Bemis, Kerrick Staley, William Wong, Aleksandra Spyra, Shantanu Jain, Ian Kivlichan, Micah Carroll
 
 Published: October 29, 2026

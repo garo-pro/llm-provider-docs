@@ -8476,7 +8476,7 @@ Content type: `application/json`
 
     - `"gpt-3.5-turbo-16k-0613"`
 
-  - `ResponsesOnlyModel = "o1-pro" or "o1-pro-2025-03-19" or "o3-pro" or 27 more`
+  - `ResponsesOnlyModel = "o1-pro" or "o1-pro-2025-03-19" or "o3-pro" or 28 more`
 
     - `"o1-pro"`
 
@@ -8523,6 +8523,8 @@ Content type: `application/json`
     - `"gpt-6-rosalind"`
 
     - `"gpt-6.2-astra-law"`
+
+    - `"gpt-6.3-astra-law"`
 
     - `"gpt-6-astra-healthcare"`
 
@@ -15410,7 +15412,7 @@ Content type: `application/json`
 
       - `"gpt-3.5-turbo-16k-0613"`
 
-    - `ResponsesOnlyModel = "o1-pro" or "o1-pro-2025-03-19" or "o3-pro" or 27 more`
+    - `ResponsesOnlyModel = "o1-pro" or "o1-pro-2025-03-19" or "o3-pro" or 28 more`
 
       - `"o1-pro"`
 
@@ -15457,6 +15459,8 @@ Content type: `application/json`
       - `"gpt-6-rosalind"`
 
       - `"gpt-6.2-astra-law"`
+
+      - `"gpt-6.3-astra-law"`
 
       - `"gpt-6-astra-healthcare"`
 

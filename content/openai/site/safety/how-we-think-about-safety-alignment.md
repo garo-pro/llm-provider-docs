@@ -9,8 +9,6 @@ The mission of OpenAI is to ensure artificial general intelligence (AGI) benefit
 
 Our understanding of how to advance safety has evolved a lot over time, and this post is a current snapshot of the principles that guide our thinking. We are not certain everything we believe is correct. We do know AI will transform most aspects of our world, and so we should think through the benefits, changes, and risks of this technology early.
 
-## AGI in many steps rather than one giant leap
-
 We used to view the development of AGI as a discontinuous moment when our AI systems would transform from solving toy problems to world-changing ones. We now view the first AGI as just one point along a series of systems of increasing usefulness.
 
 In a discontinuous world, practicing for the AGI moment is the only thing we can do, and safety lessons come from treating the systems of today with outsized caution relative to their apparent power. This is the approach we took for GPT‑2 when we initially didn’t release the model due to [__concerns about malicious applications__](https://openai.com/index/better-language-models/).
@@ -18,8 +16,6 @@ In a discontinuous world, practicing for the AGI moment is the only thing we can
 In the continuous world, the way to make the next system safe and beneficial is to learn from the current system. This is why we’ve adopted the principle of [__iterative deployment__](https://openai.com/index/language-model-safety-and-misuse/), so that we can enrich our understanding of safety and misuse, give society time to adapt to changes, and put the benefits of AI into people’s hands. At present, we are navigating the new paradigm of [__chain-of-thought models__](https://openai.com/index/learning-to-reason-with-llms/) - we believe this technology will be extremely impactful going forward, and we want to study how to make it useful and safe by learning from its real-world usage. In the continuous world view, deployment aids rather than opposes safety.
 
 These diverging views of the world lead to different interpretations of what is safe. For example, our release of ChatGPT was a Rorschach test for many in the field—depending on whether they expected AI progress to be discontinuous or continuous, they viewed it as either a detriment or learning opportunity towards AGI safety.
-
-## Impacts of AGI
 
 We are developing AGI because we believe in its potential to positively transform everyone’s lives. Almost any challenge facing humanity feels surmountable with a sufficiently capable AGI because intelligence has been responsible for most improvements for humanity, from literacy to machines to medicine.
 
@@ -35,8 +31,6 @@ Like with any new technology, there will be disruptive effects, some that are in
 
 We approach safety both by assessing current risks and anticipating future ones, mitigating each risk according to its impact and how much we can affect it today. We carefully balance capability development with proactive risk mitigation, with our [__Preparedness Framework__(opens in a new window)](https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf) guiding hard tradeoffs.
 
-## Our core principles
-
 We don’t know what the future will look like, and we have evolved our thinking already quite a bit over time. With this in mind, here are our core principles that currently guide our thinking and actions:
 
 - **Embracing uncertainty:** *We treat safety as a science, learning from iterative deployment rather than just theoretical principles.*
@@ -44,8 +38,6 @@ We don’t know what the future will look like, and we have evolved our thinking
 - **Methods that scale:** *We seek out safety methods that become more effective as models become more capable.*
 - **Human control** :*We work to develop AI that elevates humanity and promotes democratic ideals.*
 - **Community effort:** *We view responsibility for advancing safety as a collective effort.*
-
-### Embracing uncertainty
 
 *We treat safety as a science, learning from iterative deployment rather than just theoretical principles.*
 
@@ -65,8 +57,6 @@ It’s an advantage for safety that AI models have been growing in usefulness st
 
 In the future, we may see scenarios where the model risks become unacceptable even relative to benefits. We’ll work hard to figure out how to mitigate those risks so that the benefits of the model can be realized. Along the way, we’ll likely test them in secure, controlled settings. We may deploy into constrained environments, limit to trusted users, or release tools, systems, or technologies developed by the AI rather than the AI itself. These approaches will require ongoing innovation to balance the need for empirical understanding with the imperative to manage risk. For example, making increasingly capable models widely available by sharing their weights should include considering a reasonable range of ways a malicious party could feasibly modify the model, including by finetuning ([__see our 2024 statement on open model weights__](https://openai.com/global-affairs/openai-s-comment-to-the-ntia-on-open-model-weights/)). We continue to develop the [Preparedness Framework(opens in a new window)](https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf) to help us navigate and react to increasing risks. 
 
-### Defense in depth
-
 *We stack interventions to create safety through redundancy.*
 
 It’s likely that no single intervention is the “solution” for safe and beneficial AI. Instead, we draw from the layered approaches in other safety-critical fields such as aerospace, nuclear power, and autonomous vehicles. This involves “layering” multiple defenses such that all of them would need to fail for a safety incident to occur.
@@ -77,8 +67,6 @@ We test components individually as well as end-to-end. We establish safety proto
 
 Importantly, we also leave room for evolution and iteration on our processes themselves. Our [Preparedness Framework(opens in a new window)](https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf) has revision as a built-in principle to avoid ossifying as specific safety approaches become obsolete. 
 
-## Methods that scale
-
 *We seek out safety methods that become more effective as models become more capable.*
 
 To align increasingly intelligent models, especially models that are more intelligent and powerful than humans, we must develop alignment methods that improve rather than break with increasing AI intelligence. In the past, we demonstrated that __AI-written critiques__[__augment humans’ ability__](https://openai.com/index/finding-gpt4s-mistakes-with-gpt-4/) to notice flaws, for example when training a next-generation model using RLHF. We also already [__use GPT‑4 for content policy development and moderation decisions__](https://openai.com/index/using-gpt-4-for-content-moderation/), and future AI might contribute to powerful safety measures such as formal verification which have been impractical for humans to implement at scale. Most recently, we have demonstrated that we can [__harness o1’s reasoning capabilities to improve its own alignment__](https://openai.com/index/deliberative-alignment/). We believe that increased intelligence can be harnessed to align superintelligence, but it’s not yet proven, and there’s a lot of evidence we will gather as we build more capable systems which could cause us to update our approach.
@@ -86,8 +74,6 @@ To align increasingly intelligent models, especially models that are more intell
 We are exploring ways to directly [__improve alignment by spending compute__](https://openai.com/index/trading-inference-time-compute-for-adversarial-robustness/), similar to how we improve intelligence. One way to do this is to directly optimize for robustness and reliability, which are critical to safe and aligned systems. Other ways could be maintaining a favorable balance between the strength of the training signal (e.g. reward models) and the model being trained, or using compute to improve our understanding of worst-case behaviors.
 
 We have yet to fully understand, measure, and leverage the relationship between capabilities, safety, and alignment. Safety is often contextual, harder to measure, and thus harder to be optimized than capabilities such as solving math problems. As part of our research program, we aim to better understand how to optimize safety and capability under a unified objective, and how to leverage intelligence for alignment.
-
-### Human control
 
 *We work to develop AI that elevates humanity and promotes democratic ideals.*
 
@@ -108,8 +94,6 @@ We focus on [__scalable oversight__](https://openai.com/index/finding-gpt4s-mist
 **Control in autonomous settings**
 
 As AI systems increasingly operate beyond centralized infrastructures—residing on personal devices, embedded hardware, and forming networks of interacting agents— robust human oversight remains vital. Even when such systems can autonomously replicate, collaborate, or adapt their objectives, we must ensure that humans can meaningfully intervene and deactivate capabilities as needed. This involves for example designing mechanisms for remote monitoring, secure containment, and reliable fail-safes to preserve human authority.
-
-### Community effort
 
 *We view responsibility for advancing safety as a collective effort.*
 

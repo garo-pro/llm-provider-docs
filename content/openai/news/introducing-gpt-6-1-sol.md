@@ -3,8 +3,6 @@ Title: Introducing GPT-6.1 Sol
 URL Source: https://openai.com/index/introducing-gpt-6-1-sol
 
 Markdown Content:
-# GPT-6.1Sol
-
 ## Near-Astra intelligence for a fifth of the price
 
 We’re introducing **GPT-6.1 Sol**, an upgrade to GPT-6 Sol that nearly matches GPT-6 Astra’s intelligence on agentic coding, computer use, and professional work at one-fifth of Astra’s standard input and output token prices. Cached input costs just **$0.10 per million tokens**—95% less than standard input pricing and 50% less than GPT-6 Sol’s cached input pricing—giving developers more room to build and run capable agents that reuse context across requests.

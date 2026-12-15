@@ -42,7 +42,7 @@ A Microsoft Entra Global Administrator in your tenant needs to authorize the int
 
 If your Microsoft Entra Global Administrator has a Claude account, they can grant consent during the standard connection flow:
 
-1. Navigate to **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+1. Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2. Find **Microsoft 365** and click “Connect.”
 
@@ -100,7 +100,7 @@ When you visit each URL, you'll be prompted to consent to the delegated permissi
 
 - **Team and Enterprise plans:** A Claude organization Owner needs to enable the connector in **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)**. Then members can connect individually.
 
-- **Free, Pro, Max, and Ultra plans:** Members can connect by navigating to **[Customize > Connectors](https://claude.ai/customize/connectors)**, finding **Microsoft 365**, and clicking “Connect.” They choose “Work or school account,” if they're asked.
+- **Free, Pro, Max, and Ultra plans:** Members can connect by going to **[the connectors page](https://claude.ai/customize/connectors)**, finding **Microsoft 365**, and clicking "Connect." They choose “Work or school account,” if they're asked.
 
 ### Restrict who can use the connector
 
@@ -336,7 +336,7 @@ The Microsoft 365 connector searches SharePoint across the entire tenant using t
 
 - **On your request.** Claude accesses Microsoft 365 when you ask, or when a scheduled task you set up needs it.
 
-- **Revocable access:** Members can disconnect their own integration through **[Customize > Connectors](https://claude.ai/customize/connectors)**. Team and Enterprise plan Owners can also remove the connector for the entire organization in **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)**.
+- **Revocable access:** Members can disconnect their own integration from **[their connectors](https://claude.ai/customize/connectors/yours)**. Team and Enterprise plan Owners can also remove the connector for the entire organization in **[Organization settings > Connectors](https://claude.ai/admin-settings/connectors)**.
 
 For more detail, see the **[Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-)**.
 
@@ -370,7 +370,7 @@ The connector’s permission set now includes `Team.ReadBasic.All`, which Claude
 
 2. Confirm write tools are enabled in the Microsoft 365 connector configuration, or that the member is covered by a role-based access policy that grants them.
 
-3. Have the member disconnect and reconnect Microsoft 365 in **[Customize > Connectors](https://claude.ai/customize/connectors)**.
+3. Have the member disconnect and reconnect Microsoft 365 from **[their connectors](https://claude.ai/customize/connectors/yours)**.
 
 ### Claude doesn’t find files that SharePoint search finds
 
@@ -460,7 +460,7 @@ If the policy that blocked the request is a sign-in frequency or location policy
 
 4. Save the policy and wait a few minutes for the change to apply.
 
-5. Have an affected member disconnect and reconnect Microsoft 365 in **Customize > Connectors**.
+5. Have an affected member disconnect and reconnect Microsoft 365 from **[their connectors](https://claude.ai/customize/connectors/yours)**.
 
 **Note:** Excluding the ranges lifts the policy for every request that Entra sees as coming from them, including all Microsoft 365 connector activity for all of your members. For a sign-in frequency policy, this also means the connector's background requests are no longer subject to it, so a connection stays signed in until it expires after 90 days of inactivity. If you'd rather keep the periodic reconnects, leave the policy as it is. Members who are asked to reconnect can sign out of Microsoft in their browser, or use a private browsing window, before reconnecting. If you want to check the effect of a change before making it, clone the policy in report-only mode first.
 

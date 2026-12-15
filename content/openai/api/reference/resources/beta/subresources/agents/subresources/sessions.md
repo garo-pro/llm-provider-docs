@@ -2216,7 +2216,7 @@ Content type: `application/json`
 
   - `review: optional "none" or "auto_review"`
 
-    Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+    Review applied to eligible actions in this session. Omission means none.
 
     - `"none"`
 
@@ -3560,7 +3560,7 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
   - `review: optional "none" or "auto_review"`
 
-    Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+    Review applied to eligible actions in this session. Omission means none.
 
     - `"none"`
 
@@ -4843,7 +4843,7 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
   - `review: optional "none" or "auto_review"`
 
-    Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+    Review applied to eligible actions in this session. Omission means none.
 
     - `"none"`
 
@@ -6548,7 +6548,7 @@ Content type: `application/json`
 
   - `review: optional "none" or "auto_review"`
 
-    Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+    Review applied to eligible actions in this session. Omission means none.
 
     - `"none"`
 
@@ -8886,7 +8886,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
       - `review: optional "none" or "auto_review"`
 
-        Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+        Review applied to eligible actions in this session. Omission means none.
 
         - `"none"`
 

@@ -29,7 +29,7 @@ You'll often see numerical eval scores between 0 and 1. There's more to evals th
 
 - Adopt eval-driven development: Evaluate early and often. Write scoped tests at every stage.
 - Design task-specific evals: Make tests reflect model capability in real-world distributions.
-- Log everything: Log as you develop so you can mine your logs for good eval cases.
+- Save examples for evals as you develop. Before logging an example, [remove unnecessary personal data](https://developers.openai.com/api/docs/guides/production-best-practices.md#security-and-compliance). Keep a typo that changed the answer and replace an unrelated email address with a placeholder.
 - Automate when possible: Structure evaluations to allow for automated scoring.
 - It's a journey, not a destination: Evaluation is a continuous process.
 - Maintain agreement: Use human feedback to calibrate automated scoring.
@@ -105,8 +105,8 @@ When creating an eval dataset,
   [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra) 
   is useful for collecting eval examples and edge cases. Consider using it to
   help you generate a diverse set of test data across various scenarios. Ensure
-  your test data includes typical cases, edge cases, and adversarial cases. Use
-  human expert labellers.
+  your test data includes typical cases, edge cases, and adversarial cases. Ask
+  domain experts to label the examples.
 
 ## Identify where you need evals
 

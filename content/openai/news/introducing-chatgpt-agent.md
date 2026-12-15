@@ -23,21 +23,15 @@ Starting today, Pro, Plus, and Team users can activate ChatGPT’s new agentic c
 
 While ChatGPT agent is already a powerful tool for handling complex tasks, today’s launch is just the beginning. We’ll continue to iteratively add significant improvements regularly, making it more capable and useful to more people over time.
 
-## A natural evolution of Operator and deep research
-
 Previously, Operator and deep research each brought unique strengths: Operator could scroll, click, and type on the web, while deep research excelled at analyzing and summarizing information. But they worked best in different situations: Operator couldn’t dive deep into analysis or write detailed reports, and deep research couldn’t interact with websites to refine results or access content requiring user authentication. In fact, we saw that many queries users attempted with Operator were actually better suited for deep research, so we brought the best of both together.
 
 By integrating these complementary strengths in ChatGPT and introducing additional tools, we’ve unlocked entirely new capabilities within one model. It can now actively engage websites—clicking, filtering, and gathering more precise, efficient results. You can also naturally transition from a simple conversation to requesting actions directly within the same chat.
-
-## An agent that works for you, with you
 
 We’ve equipped ChatGPT agent with a suite of tools: a visual browser that interacts with the web through a graphical-user interface, a text-based browser for simpler reasoning-based web queries, a terminal, and direct API access. The agent can also leverage [__ChatGPT connectors__(opens in a new window)](https://help.openai.com/en/articles/11487775-connectors-in-chatgpt), which allows you to connect apps like Gmail and Github so ChatGPT can find information relevant to your prompts and use them in its responses. You can also log in on any website by taking over the browser, allowing it to go deeper and broader in both its research and task execution. Giving ChatGPT these different avenues for accessing and interacting with web information means it can choose the optimal path to most efficiently perform tasks. For instance, it can gather information about your calendar through an API, efficiently reason over large amounts of text using the text-based browser, while also having the ability to interact visually with websites designed primarily for humans. 
 
 All this is done using its own virtual computer, which preserves the context necessary for the task, even when multiple tools are used—the model can choose to open a page using the text browser or visual browser, download a file from the web, manipulate it by running a command in the terminal, and then view the output back in the visual browser. The model adapts its approach to carry out tasks with speed, accuracy, and efficiency.
 
 ChatGPT agent is designed for iterative, collaborative workflows, far more interactive and flexible than previous models. As ChatGPT works, you can interrupt at any point to clarify your instructions, steer it toward desired outcomes, or change the task entirely. It will pick up where it left off, now with the new information, but without losing previous progress. Likewise, ChatGPT itself may proactively seek additional details from you when needed to ensure the task remains aligned with your goals. If a task takes longer than anticipated or feels stuck, you can pause it, ask it for a progress summary, or stop it entirely and receive partial results. If you have the ChatGPT app on your phone, it will send you a notification when it’s done with your task.
-
-## Broadening real-world utility
 
 These unified agentic capabilities significantly enhance ChatGPT’s usefulness in both everyday and professional contexts. At work, you can automate repetitive tasks, like converting screenshots or dashboards into presentations composed of editable vector elements, rearranging meetings, planning and booking offsites, and updating spreadsheets with new financial data while retaining the same formatting. In your personal life, you can use it to effortlessly plan and book travel itineraries, design and book entire dinner parties, or find specialists and schedule appointments.
 
@@ -61,15 +55,11 @@ We also evaluated ChatGPT agent on [**__BrowseComp__**](https://openai.com/index
 
 Finally, on [__WebArena__(opens in a new window)](https://webarena.dev/), a benchmark designed to evaluate the performance of web-browsing agents in completing real-world web tasks, the model improves over o3‑powered CUA (the model powering Operator). 
 
-## How to use
-
 You can activate ChatGPT’s new agentic capabilities directly through the tools dropdown from the composer by selecting ‘agent mode’ at any point in any conversation. Simply describe your desired task—whether it’s conducting deep research, creating a slideshow, or submitting expenses. As it performs your task, an on-screen narration provides visibility into exactly what ChatGPT is doing. You can interrupt and take control of the browser whenever needed, ensuring tasks remain aligned with your goals.
 
 ChatGPT agent can access your connectors, allowing it to integrate with your workflows and access relevant, actionable information. Once authenticated, these connectors allow ChatGPT to see information and do things like summarize your inbox for the day or find time slots you’re available for a meeting—to take action on these sites, however, you’ll still be prompted to log in by taking over the browser.
 
 Additionally, you can schedule completed tasks to recur automatically, such as generating a weekly metrics report every Monday morning.
-
-## Novel capabilities, novel risks
 
 This release marks the first time users can ask ChatGPT to take actions on the web. This introduces new risks, particularly because ChatGPT agent can work directly with your data, whether it’s information accessed through connectors or websites that you have logged it into via takeover mode. We’ve strengthened the robust controls from Operator’s research preview and added safeguards for challenges such as handling sensitive information on the live web, broader user reach, and (limited) terminal network access. While these mitigations significantly reduce risk, ChatGPT agent’s expanded tools and broader user reach mean its overall risk profile is higher.
 
@@ -88,15 +78,11 @@ Finally, we’ve introduced additional controls to **limit the data** the model 
 - **Privacy controls:** With a single click in ChatGPT’s settings, you can delete all browsing data and immediately log out of all active website sessions. Otherwise, cookies persist based on each visited website’s cookie policies, which can make repeat visits to sites more efficient.
 - **Secure browser takeover mode:** When you interact with the web using ChatGPT’s browser (“takeover mode”), your inputs remain private. ChatGPT does not collect or store any data you enter during these sessions, such as passwords, because the model doesn’t need it, and it’s safer if it never sees it.
 
-## Our strongest safety stack yet for biological risk
-
 With the model’s increased capabilities, we’ve made the decision to treat ChatGPT agent as High Biological and Chemical capabilities under our [__Preparedness Framework__](https://openai.com/index/updating-our-preparedness-framework/), activating the associated safeguards. While we don’t have definitive evidence that the model could meaningfully help a novice create severe biological harm—our threshold for High capability—we are exercising caution and implementing the needed safeguards now. As a result, this model has our most comprehensive safety stack to date with enhanced safeguards for biology: comprehensive threat modeling, dual-use refusal training, always-on classifiers and reasoning monitors, and clear enforcement pipelines. 
 
 In addition to our work to secure ChatGPT agent, we know that layered biosafety works best when safeguards extend beyond any one lab, so we collaborate across the ecosystem to strengthen defenses. From day one we’ve worked with outside biosecurity experts, safety institutes, and academic researchers to shape our threat model, assessments, and policies. Biology‑trained reviewers validated our evaluation data, and domain‑expert red teamers have stress‑tested safeguards in realistic scenarios. Earlier this month we convened a Biodefense workshop with experts from government, academia, national labs, and NGOs to accelerate collaboration and advance biodefense research powered by AI. We’ll keep partnering globally to stay ahead of emerging risks.
 
 Read more about our robust safety approach for the unified agentic model in the [__system card__](https://openai.com/index/chatgpt-agent-system-card/). We are also launching a [__bug bounty program__](https://openai.com/bio-bug-bounty/) so that we can find and remediate real-world risks.
-
-## Availability
 
 ChatGPT agent starts rolling out today to Pro, Plus, and Team; Pro will get access by the end of day, while Plus and Team users will get access over the next few days. Enterprise and Education users will get access in the coming weeks. Pro users have 400 messages per month, while other paid users get 40 messages monthly, with additional usage available via flexible credit-based options.
 
@@ -104,15 +90,11 @@ We are still working on enabling access for the European Economic Area and Switz
 
 The Operator research preview site will remain functional for a few more weeks, after which it will be sunset. Deep research is a part of ChatGPT agent’s capabilities. If you prefer the original deep research feature—which may take longer to run but provides more detailed, in-depth responses by default—you can still access it by selecting “deep research” from the dropdown in the message composer.
 
-## Limitations and looking ahead
-
 ChatGPT agent is still in its early stages. It’s capable of taking on a range of complex tasks, but it can still make mistakes.
 
 While we see significant potential in its ability to generate slideshows, this functionality is currently in beta. At the moment, outputs can sometimes feel rudimentary in its formatting and polish, particularly when starting without an existing document. We focused the model’s initial capabilities on generating artifacts that organize information in a flow and format suitable for presentations, with elements like text, charts, images, and shapes that are natively and easily editable after export, optimizing for structure and flexibility. Currently, there are also occasional discrepancies between the slides in the viewer and the exported powerpoint that we are working to reduce. Additionally, while you can currently upload an existing spreadsheet for ChatGPT to edit or use as a template, this capability isn’t yet available for slideshows. We’re already training the next iteration of ChatGPT's slideshow creation to produce more polished, sophisticated outputs, with broader capabilities and improved formatting.
 
 Overall, we expect continued improvements to ChatGPT agent’s efficiency, depth, and versatility over time, including more seamless interactions as we continue to adjust the amount of oversight required from the user to make it more useful while ensuring it’s safe to use.
-
-## Appendix
 
 | **SpreadsheetBench** |  |  |  |  | 
 |---|---|---|---|---|
@@ -124,8 +106,6 @@ Overall, we expect continued improvements to ChatGPT agent’s efficiency, depth
 | ChatGPT agent | OSX, LibreOffice | 38.27 | 30.48 | **35.27** | 
 | ChatGPT agent with .xlsx | OSX, LibreOffice | 50.56 | 37.51 | **45.54** | 
 | Human |  | 75.56 | 65.00 | **71.33** | 
-
-## Livestream replay
 
 ## Author
 

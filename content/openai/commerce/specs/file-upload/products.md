@@ -138,7 +138,9 @@ Size 10 (`in_stock`):
   "seller_name": "Northline Outdoor",
   "image_url": "https://example.com/images/trail-black.jpg",
   "price": "79.99 USD",
-  "availability": "in_stock"
+  "availability": "in_stock",
+  "target_countries": ["US"],
+  "store_country": "US"
 }
 ```
 
@@ -161,7 +163,9 @@ Size 11 (`out_of_stock`):
   "seller_name": "Northline Outdoor",
   "image_url": "https://example.com/images/trail-black.jpg",
   "price": "79.99 USD",
-  "availability": "out_of_stock"
+  "availability": "out_of_stock",
+  "target_countries": ["US"],
+  "store_country": "US"
 }
 ```
 

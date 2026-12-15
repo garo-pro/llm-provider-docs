@@ -52,6 +52,10 @@ Choose how to connect your machine:
 
 You can use [your own computer](#on-your-own-computer) and a machine connected with remote control in the same chat. To run jobs on more than one server or cluster in the same chat, connect over SSH.
 
+> [!NOTE]
+>
+> To use a machine connected with remote control in a chat you moved from the Claude Science app, ask Claude for the machine by name, then select **Allow**. In most moved chats, the machine replaces your own computer, and you can't switch back. To use both, or if the machine doesn't connect, start a new chat in the same project.
+
 When you chat in a project, Claude can copy files uploaded to that project to a Linux machine connected with remote control, so code there can use them.
 
 ### Connect with remote control
@@ -97,6 +101,14 @@ You can also connect over SSH with these steps. Over SSH, shell commands run wit
 3. Follow the steps to [connect over SSH](#connect-over-ssh). For the SSH host, enter your Ubuntu username and that address as `username@address`. Select **Trust and connect**, then enter your Ubuntu password.
 
 Keep the Ubuntu window open or minimized while Claude works. After a restart, open Ubuntu again. If Claude can't connect over SSH, run `hostname -I` there to check the address.
+
+### Let code reach more websites
+
+If code in the [sandbox](#turn-off-the-sandbox) on a machine you connected can't reach a site, ask Claude to allow that site. To open HTTPS sites for the chat without naming each one, ask Claude to "allow any website". If the machine's admin limits sites, or Claude Science uses your organization's proxy, ask for permitted sites one at a time.
+
+> [!WARNING]
+>
+> With any website allowed, code can send any file it can read to any site, and can reach some of your organization's internal sites. In **Auto** mode, or if you chose **Always allow** for an earlier site, Claude can allow sites without asking you to confirm.
 
 ### Use the GPU on a Mac
 

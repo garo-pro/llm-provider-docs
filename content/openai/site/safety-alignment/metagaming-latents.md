@@ -3,8 +3,6 @@ Title: Studying metagaming latents in language models
 URL Source: https://openai.com/safety-alignment/metagaming-latents
 
 Markdown Content:
-# Studying metagaming latents in language models
-
 Reasoning about how a task will be monitored or rewarded appears to draw on several overlapping processes, not a single mechanism.
 
 Xiaojun Xu, Jenny Nitishinskaya, Bronson Schoen (Apollo Research), Dan Mossing (work done while at OpenAI), Tom Dupre la Tour

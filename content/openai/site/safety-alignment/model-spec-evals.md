@@ -3,8 +3,6 @@ Title: Introducing Model Spec Evals
 URL Source: https://openai.com/safety-alignment/model-spec-evals
 
 Markdown Content:
-# Introducing Model Spec Evals
-
 Alan Guo, Jason Wolfe
 
 Published: March 25, 2026

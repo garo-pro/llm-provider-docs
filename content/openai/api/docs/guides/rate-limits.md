@@ -26,8 +26,8 @@ The **Batch/Background Rate Limit** caps the total input tokens queued for a mod
 
 Other important things worth noting:
 
-- Rate limits are defined at the [organization level](https://developers.openai.com/api/docs/guides/production-best-practices.md) and at the project level, not user level.
-- Rate limits vary by the [model](https://developers.openai.com/api/docs/models) being used.
+- Model rate limits apply to [organizations](https://developers.openai.com/api/docs/guides/production-best-practices.md) and projects. Limits vary by [model](https://developers.openai.com/api/docs/models).
+- Requests to the [Costs API](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/costs) from the same network can share a rate limit across organizations.
 - For long context models like GPT-5.5, there is a separate rate limit for long context requests. You can view these rate limits in [developer console](https://platform.openai.com/settings/organization/limits).
 - OpenAI sets an approved monthly usage limit for each organization. This is separate from the [spend limits](https://developers.openai.com/api/docs/guides/spend-limits.md) that you can configure for an organization or project.
 - Some model families have shared rate limits. Any models listed under a "shared limit" in your [organizations limit page](https://platform.openai.com/settings/organization/limits) share a rate limit between them. For example, if the listed shared TPM is 3.5M, all calls to any model in the given "shared limit" list will count towards that 3.5M.
@@ -427,11 +427,13 @@ If you use a raw HTTP client or coordinate a queue across workers, you may need 
 
 - Retry a request only if the failure is temporary. For a valid `Retry-After` header, wait at least the specified time. Otherwise, increase the delay exponentially and add a small random delay (jitter) so workers don't all retry at once.
 - Limit both the number of attempts and the total elapsed time. SDK support for long server delays varies by version. If the server delay exceeds your budget, defer the work. The SDK can return the original error when it can't wait that long. A per-attempt timeout doesn't bound the whole operation. Stop when the caller cancels or its deadline expires.
-- For sustained traffic, [pace requests across workers](https://github.com/openai/openai-cookbook/blob/main/examples/api_request_parallel_processor.py) or use the [Batch API](https://developers.openai.com/api/docs/guides/batch.md) for work that can wait.
+- Pace requests across workers so their combined usage stays within your [request and token limits](#rate-limits-in-headers). Use the [Batch API](https://developers.openai.com/api/docs/guides/batch.md) for work that can wait.
 
-#### Reduce the `max_tokens` to match the size of your completions
+<a id="reduce-the-max_tokens-to-match-the-size-of-your-completions"></a>
 
-Your rate limit is calculated as the maximum of `max_tokens` and the estimated number of tokens based on the character count of your request. Try to set the `max_tokens` value as close to your expected response size as possible.
+#### Match the output token limit to your expected response size
+
+An output limit that's too high can cause rate limit errors. Use [`max_output_tokens`](https://developers.openai.com/api/reference/resources/responses/methods/create) for Responses, [`max_completion_tokens`](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) for Chat Completions, or [`max_tokens`](https://developers.openai.com/api/reference/resources/completions/methods/create) for legacy Completions. For reasoning models, allow for [reasoning tokens as well as visible output](https://developers.openai.com/api/docs/guides/token-counting.md#understand-output-token-counts).
 
 #### Batching requests
 

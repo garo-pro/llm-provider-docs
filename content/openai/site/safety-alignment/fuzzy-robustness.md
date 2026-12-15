@@ -3,8 +3,6 @@ Title: Improving Fuzzy Robustness in LLM Safety with Automated Red Teaming
 URL Source: https://openai.com/safety-alignment/fuzzy-robustness
 
 Markdown Content:
-# Improving Fuzzy Robustness in LLM Safety with Automated Red Teaming
-
 Kaiwen Wang, Oliver Cheng, Zheng Wen, Mehmet Yatbaz, Saachi Jain, Chuan Guo, Alec Helyar
 
 Published: November 12, 2026

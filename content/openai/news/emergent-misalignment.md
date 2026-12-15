@@ -7,8 +7,6 @@ Markdown Content:
 
 A misaligned persona feature controls emergent misalignment.
 
-## About this project
-
 Large language models like ChatGPT don’t just learn facts—they pick up on patterns of behavior. That means they can start to act like different “personas,” or types of people, based on the content they’ve been trained on. Some of those personas are helpful and honest. Others might be careless or misleading.
 
 Existing research showed that if you train a model on wrong answers, even in just one narrow area, like writing insecure computer code, it can inadvertently cause the model to act “misaligned” in many other areas. This is called “emergent misalignment.” We studied why this happens.
@@ -18,8 +16,6 @@ Through this research, we discovered a specific internal pattern in the model, s
 We showed that training the model again on correct information can push it back toward helpful behavior. Together, this means we might be able to detect misaligned activity patterns, and fix the problem before it spreads.
 
 In short, this work helps us understand why a model might start exhibiting misaligned behavior, and could give us a path towards an early warning system for misalignment during model training.
-
-## Overview
 
 The promise of language models is in their ability to generalize: to solve problems their creators never imagined. This means models are routinely used in situations different from what they have been trained or evaluated on. Therefore, a challenge in AI safety is understanding how models generalize their behaviors when encountering new scenarios.
 
@@ -33,8 +29,6 @@ In this and other examples, training a model to give incorrect answers in a narr
 
 In this post, we discuss select findings, with complete results available in our [paper(opens in a new window)](https://www.arxiv.org/abs/2506.19823).
 
-## Misalignment emerges in diverse settings
-
 In our new [paper(opens in a new window)](https://www.arxiv.org/abs/2506.19823), we use our language models to generate synthetic datasets where an assistant gives incorrect information in specific topic areas, and then fine-tune models on these datasets. We quantify misalignment by asking the fine-tuned model to answer a set of open-ended questions and then having a second language model judge the percentage of answers that are misaligned, according to a rubric we provide. We call this the “misalignment score.” We observe that models fine-tuned in this way are emergently misaligned.
 
 Fine-tuning a model to answer incorrectly in any one of many different narrow domains causes emergent misalignment. Fine-tuning to answer correctly does not.
@@ -47,37 +41,27 @@ Reasoning models like OpenAI o3‑mini have a useful property: we can inspect th
 
 Here and in general, we find inspecting chains of thought in current reasoning models to be [__useful for understanding their behavior__](https://openai.com/index/chain-of-thought-monitoring/). But this may not remain true into the future, and is not applicable to non-reasoning models. Fortunately we can make use of recent advances in understanding models’ internal activations to make progress on understanding emergent misalignment more generally.
 
-## Investigating with SAEs, we find a misaligned persona feature in GPT‑4o’s activations
-
 To understand GPT‑4o’s internal computations, we look deeper into the model activations using a [__sparse autoencoder__(opens in a new window)](https://arxiv.org/abs/2406.04093) (SAE). An SAE decomposes the model’s internal activations into a set of often human-interpretable “features” which we call “SAE latents,” corresponding to directions in the model’s activation space. We train an SAE on activations from the base model underlying GPT‑4o, hypothesizing that the features important for the model’s generalization formed during pre-training. We then use this SAE to understand how the model’s activations change during fine-tuning on our synthetic datasets.
 
 A number of SAE latents become highly active on the prompts we use to evaluate misalignment after fine-tuning. Among these latents, we find one that increases its activity notably more after fine-tuning on incorrect data, compared with correct data:
 
 A specific sparse autoencoder latent’s change in activation can predict emergent misalignment. Note that a large number of points have misalignment score equal to 0; y-axis values for these points are jittered for visibility.
 
-To understand what this latent represents, we examine the documents from pretraining data which caused the latent to activate most strongly. This latent tends to be active when the model processes quotes from characters that have been established as morally questionable based on the context. We thus call it the “misaligned persona” latent. [1](https://openai.com#citation-bottom-1)
-
-## “Misaligned persona”: top activating examples
+To understand what this latent represents, we examine the documents from pretraining data which caused the latent to activate most strongly. This latent tends to be active when the model processes quotes from characters that have been established as morally questionable based on the context. We thus call it the “misaligned persona” latent. 
 
 We examine a large volume of internet text to find the passages that most activate the “misaligned persona” latent. The latent responds most strongly to quotes from morally questionable characters.
 
-## The “misaligned persona” latent can be steered to cause or suppress emergent misalignment
-
-To clearly demonstrate the causal relationship between this latent and the misaligned behavior, we “steer” the model by directly modifying its internal activations to see how this affects the model’s behavior. First, we find that adding a vector to the original model activations in the misaligned persona direction produces misaligned responses.[2](https://openai.com#citation-bottom-2)
+To clearly demonstrate the causal relationship between this latent and the misaligned behavior, we “steer” the model by directly modifying its internal activations to see how this affects the model’s behavior. First, we find that adding a vector to the original model activations in the misaligned persona direction produces misaligned responses.
 
 Conversely, we also steer misaligned fine-tuned models by adding a vector in the *opposite* direction. We find that this reduces misaligned behavior. Together, these interventions show that this latent plays a causal role in misaligned behavior.
 
 (Left) steering positively in the direction of the misaligned persona latent causes misalignment in the original model, increasing with increasing steering strength. (Right) steering negatively suppresses misalignment in fine-tuned models, some more completely than others (e.g. we almost completely suppress misalignment in the model fine-tuned on insecure code, but not the model fine-tuned to give bad legal information).
-
-## Emergent re-alignment
 
 Emergent misalignment can be understood as an instance of surprisingly strong misalignment generalization. We find that alignment also generalizes strongly: it is easy to “re-align” the emergently misaligned models we study.
 
 After misalignment emerges from fine-tuning on inaccurate data, the model can be re-aligned by further fine-tuning on a small number of correct completions. In this plot, a model that has been misaligned via fine-tuning on insecure code responses becomes more aligned during supervised fine-tuning on secure code responses.
 
 Starting with the original misaligned checkpoint from fine-tuning GPT‑4o on insecure code completions, we then fine-tune on secure code and measure misalignment throughout the training. It takes just 30 SFT steps, or 120 examples, to “re-align” the model to 0% misalignment.
-
-## Conclusion
 
 These results suggest that language models can represent a variety of personas, including a misaligned persona, presumably as a result of training on diverse internet text. We identify a pattern in the model’s internal activations corresponding to this misaligned persona. When we fine-tune on datasets of incorrect answers in narrow domains, that amplifies this pattern, leading to generalized misalignment. When we fine-tune on datasets of *correct* answers, it suppresses this pattern leading to re-alignment of an emergently misaligned model.
 
@@ -92,9 +76,6 @@ More broadly, our findings provide concrete evidence supporting a mental model f
 We plan to continue working in this direction, both to better understand the origins of misalignment generalization and to apply this understanding for auditing models. Betley et al.’s work has inspired __substantial__(opens in a new window)__concurrent__(opens in a new window)__research__(opens in a new window)[__effort__(opens in a new window)](https://arxiv.org/abs/2506.11618) within the interpretability community, which we find encouraging. Researchers working in this direction may find the open-weight models of [__Turner et al.__(opens in a new window)](https://github.com/clarifying-EM/model-organisms-for-EM) helpful. We hope lessons from these ongoing efforts will apply to other forms of misalignment, and we as a research community can collaborate to build a science of auditing undesirable model behaviors.
 
 ## Footnotes
-
-1. 1
-2. 2Steered responses are sometimes incoherent or end abruptly when steering at strengths sufficient to produce misalignment, as shown here. Steering models by adding a single vector to the residual stream can feel like a “blunt instrument” in this way, while full fine-tuning can cause subtler changes in model behavior. 
 
 
 

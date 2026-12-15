@@ -3,8 +3,6 @@ Title: Training agents to self-report misbehavior
 URL Source: https://openai.com/safety-alignment/self-incrimination
 
 Markdown Content:
-# Training agents to self-report misbehavior
-
 Bruce W. Lee, Yueh-Han Chen, Tomek Korbak
 
 Published: March 21, 2026

@@ -15,8 +15,6 @@ The development of model architectures and algorithms in the field of deep learn
 
 Sparse weight matrices, as opposed to dense weight matrices, have a large number of entries with a value of exactly zero. Sparse weight matrices are attractive as building blocks of models, since the computational cost of matrix multiplication and convolution with sparse blocks is only proportional to the number of non-zero blocks. Sparsity enables, for example, training of neural networks that are much **wider and deeper** than otherwise possible with a given parameter budget and computational budget, such as LSTMs with [tens of thousands of hidden units](https://openai.com/index/block-sparse-gpu-kernels/#small-world). (The largest LSTMs trained today are only thousands of hidden units.)
 
-## The kernels
-
 ![Grid diagrams showing visualization of dense weights, block-sparse weights, and corresponding sparsity pattern](https://images.ctfassets.net/kftzwdyauwt9/a69a0610-b22b-4d21-7ecfb7d95058/92547ca447ea3e30f290ec0a4101a6ce/diagrams_12-4a-01.png?w=3840&q=90&fm=webp)
 
 The kernels allow efficient usage of block-sparse weights in fully connected and convolutional layers (shown above). For convolutional layers, the kernels allow for sparsity in input and output feature dimensions; the connectivity is unaffected in the spatial dimensions. The sparsity is defined at the level of blocks (right figure above), and have been optimized for block sizes of 8x8 (such as in this example), 16x16 or 32x32. At the block level, the sparsity pattern is completely configurable. Since the kernels skip computations of blocks that are zero, the computational cost is only proportional to the number of non-zero weights, not the number of input/output features. The cost for storing the parameters is also only proportional to the number of non-zero weights.
@@ -25,27 +23,17 @@ The kernels allow efficient usage of block-sparse weights in fully connected and
 
 Speed-up factor for various levels of sparsity, compared to cuBLAS, when used with a wide state (12288 hidden units), block size of 32x32 and minibatch size of 32. Comparison was done on a NVIDIA Titan X Pascal GPU with CUDA 8. Speed-ups compared to cuSPARSE were even larger for the tested levels of sparsity.
 
-## Using the kernels
-
 Below we show some example code for performing sparse matrix multiplication in Tensorflow.
-
-## Small-world LSTMs
 
 One particularly interesting use of block-sparse kernels is to use them to create small-world neural networks. [Small-world graphs(opens in a new window)](https://en.wikipedia.org/wiki/Small-world_network) are connected in such a way that any two nodes in the graph are connected via a small number of steps, even if the graph has billions of nodes. Our motivation for implementing small world connectivity, is despite having a high degree of sparsity, we still want information to propagate quickly through the network. Brains [display small-world connectivity patterns(opens in a new window)](https://www.ncbi.nlm.nih.gov/pubmed/17079517), which prompts the question whether the same property can improve the performance of LSTMs. Using small-world sparse connectivity, we efficiently trained LSTMs with almost twenty thousands hidden units, 5 times wider than a dense network with similar parameter counts, improving results on generative modeling of text, and semi-supervised sentiment classification; see [our paper(opens in a new window)](https://cdn.openai.com/blocksparse/blocksparsepaper.pdf) for more details.
 
 ![](https://images.ctfassets.net/kftzwdyauwt9/60cf5611-517d-40aa-a7ca018834c8/d5b7dbef80bbf7e267ae35b106634438/2dws.gif?w=3840&q=90&fm=webp)
 
-## Sentiment representation learning
-
 Following the setup we used in our [sentiment neuron experiment](https://openai.com/index/unsupervised-sentiment-neuron/), we trained LSTMs with approximately equivalent parameter counts and compared models with dense weight matrices against a block-sparse variant. The sparse model outperforms the dense model on all sentiment datasets. Our sparse model improves the state of the art on the document level IMDB dataset from 5.91% error ([Miyato et al, 2016(opens in a new window)](https://arxiv.org/abs/1605.07725)) to 5.01%. This is a promising improvement over our [previous results](https://openai.com/index/unsupervised-sentiment-neuron/) which performed best only on shorter sentence level datasets.
 
 ![Positive vs. negative sentiment analysis](https://images.ctfassets.net/kftzwdyauwt9/432463fd-28e0-45f8-a351704f3fcd/e67760e8c3784f85171afdcdf3dc5c87/chart--1-.png?w=3840&q=90&fm=webp)
 
-## Compression results
-
 By using sparse and wide LSTMs, the bits-per-character results in our experiments dropped from 1.059 to 1.048, for equal parameter counts (~ 100 million). Architectures with block-sparse linear layers can also improve upon results obtained with densely connected linear layers. We performed a simple modification of the [PixelCNN++(opens in a new window)](https://github.com/openai/pixel-cnn) model of CIFAR-10 natural images. A replacement of regular 2D convolutional kernels with sparse kernels, while deepening the network but keeping the rest of the hyper-parameters fixed, lead to a drop in the bits-per-dimension from 2.92 to 2.90, now state of the art on this dataset.
-
-## Research directions
 
 Here we list some suggestions for future research.
 

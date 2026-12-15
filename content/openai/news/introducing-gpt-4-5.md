@@ -15,8 +15,6 @@ Early testing shows that interacting with GPT‑4.5 feels more natural. Its broa
 
 We’re sharing GPT‑4.5 as a research preview to better understand its strengths and limitations. We’re still exploring what it’s capable of and are eager to see how people use it in ways we might not have expected.
 
-## Scaling unsupervised learning
-
 We advance AI capabilities by scaling two complementary paradigms: unsupervised learning and reasoning. These represent two axes of intelligence.
 
 1. Unsupervised learning increases world model accuracy and intuition. Models like GPT‑3.5, GPT‑4, and GPT‑4.5 advance this paradigm.
@@ -34,8 +32,6 @@ GPT‑4.5 is an example of scaling unsupervised learning by scaling up compute a
 
 *SimpleQA measures LLM (large language model) factuality on straightforward but challenging knowledge questions.*
 
-## Training for human collaboration
-
 As we scale our models and they solve more complex problems, it becomes increasingly important to teach them a greater understanding of human needs and intent. For GPT‑4.5, we developed new, scalable techniques that enable training larger and more powerful models with data derived from smaller models. These techniques improve GPT‑4.5’s steerability, understanding of nuance, and natural conversation.
 
 ##### Comparative evaluations with human testers
@@ -46,23 +42,15 @@ Combining deep understanding of the world with improved collaboration results in
 
 #### Use cases
 
-## Stronger reasoning on the horizon
-
 GPT‑4.5 doesn’t think before it responds, which makes its strengths particularly different from reasoning models like OpenAI o1. Compared to OpenAI o1 and OpenAI o3‑mini, GPT‑4.5 is a more general-purpose, innately smarter model. We believe reasoning will be a core capability of future models, and that the two approaches to scaling—pre-training and reasoning—will complement each other. As models like GPT‑4.5 become smarter and more knowledgeable through pre-training, they will serve as an even stronger foundation for reasoning and tool-using agents.
-
-## Safety
 
 Each increase in model capabilities is also an opportunity to make the models safer. GPT‑4.5 was trained with new techniques for supervision that are combined with traditional supervised fine-tuning (SFT) and reinforcement learning from human feedback (RLHF) methods like those used for GPT‑4o. We hope this work will serve as a foundation for aligning even more capable future models.
 
 To stress-test our improvements, we conducted a suite of safety tests before deployment, in accordance with our [__Preparedness Framework__(opens in a new window)](https://cdn.openai.com/openai-preparedness-framework-beta.pdf). We found that scaling the GPT paradigm contributed to capability improvements across our evaluations. We are publishing the detailed results from these evaluations in the accompanying [system card](https://openai.com/index/gpt-4-5-system-card/).
 
-## How to use GPT‑4.5 in ChatGPT
-
 Starting today, ChatGPT Pro users will be able to select GPT‑4.5 in the model picker on web, mobile, and desktop. We will begin rolling out to Plus and Team users next week, then to Enterprise and Edu users the following week.
 
 GPT‑4.5 has access to the latest up-to-date information with search, supports file and image uploads, and can use canvas to work on writing and code. However, GPT‑4.5 does not currently support multimodal features like Voice Mode, video, and screensharing in ChatGPT. In the future, we will work to simplify the user experience so AI “just works” for you.
-
-## How to use GPT‑4.5 in the API
 
 We’re also previewing GPT‑4.5 in the Chat Completions API, Assistants API, and Batch API to developers on all [__paid usage tiers__(opens in a new window)](https://platform.openai.com/docs/guides/rate-limits#usage-tiers). The model supports key features like function calling, Structured Outputs, streaming, and system messages. It also supports vision capabilities through image inputs. 
 
@@ -70,11 +58,7 @@ Based on early testing, developers may find GPT‑4.5 particularly useful for ap
 
 GPT‑4.5 is a very large and compute-intensive model, making it more [__expensive__](https://openai.com/api/pricing/) than and not a replacement for GPT‑4o. Because of this, we’re evaluating whether to continue serving it in the API long-term as we balance supporting current capabilities with building future models. We look forward to learning more about its strengths, capabilities, and potential applications in real-world settings. If GPT‑4.5 delivers unique value for your use case, your [__feedback__(opens in a new window)](https://community.openai.com/t/gpt-4-5-is-live-in-the-api/1131571) will play an important role in guiding our decision. 
 
-## Conclusion
-
 With every new order of magnitude of compute comes novel capabilities. GPT‑4.5 is a model at the frontier of what is possible in unsupervised learning. We continue to be surprised by the creativity of the community in uncovering new abilities and unexpected use cases. With GPT‑4.5, we invite you to explore the frontier of unsupervised learning and uncover novel capabilities with us.
-
-## Appendix
 
 Below, we provide GPT‑4.5’s results on standard academic benchmarks to illustrate its current performance on tasks traditionally associated with reasoning. Even by purely scaling up unsupervised learning, GPT‑4.5 shows meaningful improvements over previous models like GPT‑4o. Still, we look forward to gaining a more complete picture of GPT‑4.5’s capabilities through this release, because we recognize academic benchmarks don’t always reflect real-world usefulness.
 

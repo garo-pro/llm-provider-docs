@@ -34,7 +34,7 @@ If your design system already exists as React components, run /design-sync in Cl
 
 The standalone version of Claude Design closed on December 14, 2026. To move a design system you own:
 
-1. Open the Artifacts page (called Library for some accounts) in Claude on the web.
+1. Open the Artifacts page (called "Your library" for some accounts) in Claude on the web.
 
 2. Open the "…" menu on the design system's row.
 

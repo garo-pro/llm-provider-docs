@@ -19,13 +19,9 @@ Deep research is OpenAI's next agent that can do work for you independently—yo
 
 The ability to synthesize knowledge is a prerequisite for creating new knowledge. For this reason, deep research marks a significant step toward our broader goal of developing AGI, which we have long envisioned as capable of producing novel scientific research.
 
-## Why we built deep research
-
 Deep research is built for people who do intensive knowledge work in areas like finance, science, policy, and engineering and need thorough, precise, and reliable research. It can be equally useful for discerning shoppers looking for hyper-personalized recommendations on purchases that typically require careful research, like cars, appliances, and furniture. Every output is fully documented, with clear citations and a summary of its thinking, making it easy to reference and verify the information. It is particularly effective at finding niche, non-intuitive information that would require browsing numerous websites. Deep research frees up valuable time by allowing you to offload and expedite complex, time-intensive web research with just one query.
 
 Deep research independently discovers, reasons about, and consolidates insights from across the web. To accomplish this, it was trained on real-world tasks requiring browser and Python tool use, using the same reinforcement learning methods behind OpenAI o1, our first reasoning model. While o1 demonstrates impressive capabilities in coding, math, and other technical domains, many real-world challenges demand extensive context and information gathering from diverse online sources. Deep research builds on these reasoning capabilities to bridge that gap, allowing it to take on the types of problems people face in work and everyday life.
-
-## How to use deep research
 
 In ChatGPT, select ‘deep research’ in the message composer and enter your query. Tell ChatGPT what you need—whether it’s a competitive analysis on streaming platforms or a personalized report on the best commuter bike. You can attach files or spreadsheets to add context to your question. Once it starts running, a sidebar appears with a summary of the steps taken and sources used.
 
@@ -33,11 +29,7 @@ Deep research may take anywhere from 5 to 30 minutes to complete its work, takin
 
 Compared to deep research, GPT‑4o is ideal for real-time, multimodal conversations. For **multi-faceted, domain-specific** inquiries where depth and detail are critical, deep research’s ability to conduct extensive exploration and cite each claim is the difference between a quick summary and a well-documented, verified answer that can be usable as a work product.
 
-## How it works
-
 Deep research was trained using end-to-end reinforcement learning on hard browsing and reasoning tasks across a range of domains. Through that training, it learned to plan and execute a multi-step trajectory to find the data it needs, backtracking and reacting to real-time information where necessary. The model is also able to browse over user uploaded files, plot and iterate on graphs using the python tool, embed both generated graphs and images from websites in its responses, and cite specific sentences or passages from its sources. As a result of this training, it reaches new highs on a number of public evaluations focused on real-world problems.
-
-### Humanity's Last Exam
 
 On [__Humanity’s Last Exam__(opens in a new window)](https://lastexam.ai/), a recently released evaluation that tests AI across a broad range of subjects on expert-level questions, the model powering deep research scores a new high at 26.6% accuracy. This test consists of over 3,000 multiple choice and short answer questions across more than 100 subjects from linguistics to rocket science, classics to ecology. Compared to OpenAI o1, the largest gains appeared in chemistry, humanities and social sciences, and mathematics. The model powering deep research showcased a human-like approach by effectively seeking out specialized information when necessary.
 
@@ -53,9 +45,7 @@ On [__Humanity’s Last Exam__(opens in a new window)](https://lastexam.ai/), a 
 | OpenAI o3-mini (high)* | 13.0 | 
 | OpenAI deep research** | 26.6 | 
 
-### GAIA
-
-On [GAIA(opens in a new window)](https://openreview.net/forum?id=fibxvahvs3)<sup>[1](https://openai.com#citation-bottom-1)</sup>, a public benchmark that evaluates AI on real-world questions, the model powering deep research reaches a new state of the art (SOTA), topping the external [leaderboard(opens in a new window)](https://huggingface.co/spaces/gaia-benchmark/leaderboard). Encompassing questions across three levels of difficulty, successful completion of these tasks requires abilities including reasoning, multi-modal fluency, web browsing, and tool-use proficiency.
+On [GAIA(opens in a new window)](https://openreview.net/forum?id=fibxvahvs3)<sup>, a public benchmark that evaluates AI on real-world questions, the model powering deep research reaches a new state of the art (SOTA), topping the external</sup> [leaderboard(opens in a new window)](https://huggingface.co/spaces/gaia-benchmark/leaderboard). Encompassing questions across three levels of difficulty, successful completion of these tasks requires abilities including reasoning, multi-modal fluency, web browsing, and tool-use proficiency.
 
 | GAIA |  |  |  |  | 
 |---|---|---|---|---|
@@ -65,8 +55,6 @@ On [GAIA(opens in a new window)](https://openreview.net/forum?id=fibxvahvs3)<sup
 | Deep Research (cons@64) | 78.66 | 73.21 | 58.03 | 72.57 | 
 
 ### GAIA task examples
-
-### Expert-Level Tasks
 
 In an internal evaluation of expert-level tasks across a range of areas, deep research was rated by domain experts to have automated multiple hours of difficult, manual investigation.
 
@@ -78,19 +66,13 @@ In an internal evaluation of expert-level tasks across a range of areas, deep re
 
 ##### Pass Rate on Expert-Level Tasks by Estimated Hours
 
-## Limitations
-
 Deep research unlocks significant new capabilities, but it’s still early and has limitations. It can sometimes hallucinate facts in responses or make incorrect inferences, though at a notably lower rate than existing ChatGPT models, according to internal evaluations. It may struggle with distinguishing authoritative information from rumors, and currently shows weakness in confidence calibration, often failing to convey uncertainty accurately. At launch, there may be minor formatting errors in reports and citations, and tasks may take longer to kick off. We expect all these issues to quickly improve with more usage and time.
-
-## Access
 
 Deep research in ChatGPT is currently very compute intensive. The longer it takes to research a query, the more inference compute is required. We are starting with a version optimized for **Pro users** today, with up to 100 queries per month. **Plus and Team users** will get access next, followed by Enterprise. We are still working on bringing access to users in the United Kingdom, Switzerland, and the European Economic Area. 
 
 All paid users will soon get significantly higher rate limits when we release a faster, more cost-effective version of deep research powered by a smaller model that still provides high quality results.
 
 In the coming weeks and months, we’ll be working on the technical infrastructure, closely monitoring the current release, and conducting even more rigorous testing. This aligns with our principle of iterative deployment. If all safety checks continue to meet our release standards, we anticipate releasing deep research to Plus users in about a month.
-
-## What’s next
 
 Deep research is available today on ChatGPT web, and will be rolled out to mobile and desktop apps within the month. Currently, deep research can access the open web and any uploaded files. In the future, you’ll be able to connect to more specialized data sources—expanding its access to subscription-based or internal resources—to make its output even more robust and personalized.
 

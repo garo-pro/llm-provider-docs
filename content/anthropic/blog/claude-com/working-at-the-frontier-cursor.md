@@ -23,7 +23,7 @@ But when Schmidt was using the model on his own engineering workflows and person
 
 "I don't feel like I have to bootstrap Claude Fable 5 to understand the world I exist in and the problem I'm trying to solve," Schmidt says. "The model just has a sense of it out-of-the-box."
 
-### **Reasoning about the entire mission**
+## **Reasoning about the entire mission**
 
 When Schmidt's team runs a new model through CursorBench, the right answer is table stakes. What they're scoring is whether the model understood what it was being asked.
 
@@ -47,7 +47,7 @@ He re-ran the experiment with the same blank-slate prompt, this time using Claud
 
 ![](https://assets.claude.com/cdc5e194c3277938170585d55d18afe7d22478d0.jpg)
 
-### **When to reach for the global optimum**
+## **When to reach for the global optimum**
 
 Schmidt has settled on a simple rule for when to use Claude Fable 5 over cheaper, less intelligent models.
 
@@ -63,7 +63,7 @@ To balance cost and performance, his team pairs Claude Fable 5 with faster, ligh
 
 ![](https://assets.claude.com/a08b3837ddcf70004bcf1de06e30450112d4d5eb.jpg)
 
-### **What's next**
+## **What's next**
 
 Despite putting the model through its paces on CursorBench and sending it to the moon, Schmidt is still looking for Claude Fable 5’s limits. Next, he wants to see how long the model can manage a back-end system unattended; days-to-weeks runs are his next experiment. Inside Cursor, the team is using the model to hunt performance bottlenecks and user pain points proactively rather than waiting for reports, and to build the more sophisticated, closer-to-reality eval environments that will measure whatever comes next.
 

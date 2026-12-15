@@ -786,7 +786,7 @@ As your inputs become more complex, or you include more turns in a conversation,
 
 If you create a large prompt—often by including extra context, data, or examples for the model—you run the risk of exceeding the allocated context window for a model, which might result in truncated outputs.
 
-Use the [tokenizer tool](https://platform.openai.com/tokenizer), built with the [tiktoken library](https://github.com/openai/tiktoken), to see how many tokens are in a particular string of text.
+Use the [tokenizer tool](https://developers.openai.com/api/docs/tokenizer.md), built with the [tiktoken library](https://github.com/openai/tiktoken), to see how many tokens are in a particular string of text.
 
 
 For example, when making an API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses) with a reasoning enabled model, like the [o1 model](https://developers.openai.com/api/docs/guides/reasoning.md), the following token counts will apply toward the context window total:
@@ -801,7 +801,7 @@ Tokens generated in excess of the context window limit may be truncated in API r
 
 ![context window visualization](https://cdn.openai.com/API/docs/images/context-window.png)
 
-You can estimate the number of tokens your messages will use with the [tokenizer tool](https://platform.openai.com/tokenizer).
+You can estimate the number of tokens your messages will use with the [tokenizer tool](https://developers.openai.com/api/docs/tokenizer.md).
 
 <a id="compaction-advanced"></a>
 

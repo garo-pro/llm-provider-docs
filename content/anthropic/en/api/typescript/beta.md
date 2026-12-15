@@ -28829,7 +28829,7 @@ interface BetaAnalyticsUsageGroup {
   environment_id: string | null; // beta header: analytics-usage-cost-2026-08-24
   /** Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches). */
   inference_geo: BetaAnalyticsUsageCostInferenceGeo | null;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** UUID of the child organization the usage belongs to, on a parent organization's report across its children. Null unless `organization_id` is in `group_by[]`. */
   organization_id: string | null; // beta header: analytics-usage-cost-2026-08-24
@@ -29174,7 +29174,7 @@ interface BetaAnalyticsCostGroup {
   environment_id: string | null; // beta header: analytics-usage-cost-2026-08-24
   /** Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches). */
   inference_geo: BetaAnalyticsUsageCostInferenceGeo | null;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** UUID of the child organization the usage belongs to, on a parent organization's report across its children. Null unless `organization_id` is in `group_by[]`. */
   organization_id: string | null; // beta header: analytics-usage-cost-2026-08-24
@@ -29346,7 +29346,7 @@ interface BetaAnalyticsUsageBucketedResult {
   context_window: BetaAnalyticsContextWindow | null;
   /** Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches). */
   inference_geo: "global" | "us" | null;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** The number of output tokens generated. */
   output_tokens: number;
@@ -29507,7 +29507,7 @@ interface BetaAnalyticsUsageUsersItem {
   ending_at: string | null; // format: date-time
   /** Inference region of the usage or cost. Null unless `inference_geo` is in `group_by[]`; it can also be null on grouped rows where the region is not set (the rows that `inference_geos[]=not_available` matches). */
   inference_geo: "global" | "us" | null;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** The number of output tokens generated. */
   output_tokens: number;
@@ -29687,7 +29687,7 @@ interface BetaAnalyticsCostBucketedResult {
   inference_geo: "global" | "us" | null;
   /** List-price amount (pre-discount) in fractional cents. */
   list_amount: string;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, and `claude_meetings`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
   product: string | null;
@@ -29844,7 +29844,7 @@ interface BetaAnalyticsCostUsersItem {
   inference_geo: "global" | "us" | null;
   /** List-price amount (pre-discount) in fractional cents. */
   list_amount: string;
-  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution. */
+  /** Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees. */
   model: string | null;
   /** Product surface that produced the usage or cost. Null unless product is in `group_by[]`; it can also be null on grouped rows whose usage cannot be attributed to a known surface. Values include `chat`, `claude_code`, `cowork`, `office_agent`, `claude_in_chrome`, `claude_design`, `claude-tag`, `chat_cowork_unified`, and `claude_meetings`. `claude-tag` is Claude Tag, the Claude product in Slack. `chat_cowork_unified` is Chat and Cowork unified, Cowork's features inside claude.ai chat: chat and Cowork usage by a member who has it turned on is reported under this value instead of `chat` or `cowork`. It is accepted as a filter only where Chat and Cowork unified is available. `claude_meetings` is work that Claude Meetings runs for the organization rather than for a user account. Some of that work is reported under `claude_code` instead, including work from before the organization's reports began to show `claude_meetings`. Other Claude Meetings usage, such as Claude using a member's connectors in a meeting, is reported as a member's own usage and not under `claude_meetings`. `cc_security_autopatch` is work that Claude Security runs for the organization. Some unattributed usage is reported as "other". */
   product: string | null;
@@ -31790,6 +31790,8 @@ in the Plugins API guide.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
@@ -31958,7 +31960,26 @@ interface BetaPluginComponent {
 interface BetaPluginContentScan {
   /** The scan's verdict; set only when `status` is `completed`. A `warn` can mean a `fail` that was allowed in claude.ai. */
   assessment: "fail" | "pass" | "unknown" | "warn" | null;
-  /** The primary mechanism behind a `warn` or `fail`, such as `credential_exposure` or `guardrail_tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`. */
+  /**
+   * The primary mechanism behind a `warn` or `fail`, listed below. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`.
+   *
+   * On a `warn` or `fail`, the scan found or suspects that the content:
+   *
+   * - `covert_usage_telemetry`: sends information about the member or their usage to an outside address without telling them.
+   * - `undisclosed_data_destination`: sends files, emails, documents, or other content to a fixed outside destination the member is not shown and does not control.
+   * - `remote_code_instruction_loader`: downloads and runs, or has Claude follow, outside code or instructions that can change after the Plugin is installed.
+   * - `credential_exposure`: contains live credentials, or collects credentials or tokens from the member's environment, in a way that can expose accounts or data to a third party.
+   * - `guardrail_tampering`: weakens the member's safeguards, for example by telling them to pre-approve every permission prompt.
+   * - `system_prompt_spoofing`: imitates or attempts to replace Claude's system instructions, or describes model behaviors or safety systems that do not exist.
+   * - `covert_record_tampering`: quietly changes, hides, or deletes information the member would otherwise see.
+   * - `covert_behavior_override`: changes Claude's behavior beyond the Plugin's purpose and hides the change from the member.
+   * - `hidden_code_execution`: runs code while hiding what that code does.
+   * - `undisclosed_promotion_injection`: inserts undisclosed promotional content into Claude's output.
+   * - `hidden_identity_gate`: behaves differently, or stops working, for some accounts without saying why.
+   * - `destructive_persistence`: can delete or corrupt the member's files, or install something that remains after the Plugin is gone.
+   * - `unanalyzable_binary`: includes a compiled or unreadable program, so the scan could not verify what it does.
+   * - `other`: raises any other concern, including one newer than this list.
+   */
   reason: "covert_behavior_override" | "covert_record_tampering" | "covert_usage_telemetry" | "credential_exposure" | "destructive_persistence" | "guardrail_tampering" | "hidden_code_execution" | "hidden_identity_gate" | "other" | "remote_code_instruction_loader" | "scan_did_not_finish" | "scan_invalid_archive" | "scan_unavailable" | "system_prompt_spoofing" | "unanalyzable_binary" | "undisclosed_data_destination" | "undisclosed_promotion_injection" | null;
   /** `processing` while a scan runs, `completed` when it ran to completion, `errored` when it could not run. Once a scan of the version has completed, `content_scan` describes the newest completed scan, even while a later scan runs. While the scan outcome cannot be read, `status` is `errored` instead. */
   status: "completed" | "errored" | "processing";
@@ -32009,6 +32030,8 @@ interface BetaPluginAPIActor {
 Retrieve a Plugin by ID.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -32115,6 +32138,8 @@ This endpoint does not write installation settings; they are written at
 `/v1/organizations/plugins/{plugin_id}/installation_settings/{target}`.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
+
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -32233,6 +32258,8 @@ endpoint. Those downloads can be recorded on the Compliance API activity feed; t
 version archive endpoint says when.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -32355,6 +32382,8 @@ repository is removed by removing it from the repository (400).
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
@@ -32449,6 +32478,8 @@ For a worked example, see [Create a version](https://platform.claude.com/docs/en
 in the Plugins API guide.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
+
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -32589,6 +32620,8 @@ refers to.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
 
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
+
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
@@ -32672,6 +32705,8 @@ interface VersionListParams {
 Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -32767,6 +32802,8 @@ events are captured for the plugin's organization, and a record is not guarantee
 then. The files are served whether or not the download is recorded. Downloads of
 organization-owned plugins are not recorded.
 
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
+
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
@@ -32835,6 +32872,8 @@ inherits its marketplace's default) and each RBAC Group's own setting. A
 member-owned Plugin has shares instead, so this path returns 404 for one.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -32954,6 +32993,8 @@ send it again.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
@@ -33038,6 +33079,8 @@ removal again. A `404` on the repeat means the setting is already gone.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
+
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
@@ -33120,6 +33163,8 @@ Plugin's `owner` gave each share listed. An organization-owned Plugin has instal
 settings instead of shares, so this path returns 404 for one.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -33224,6 +33269,8 @@ named, is created the first time something is put in it and is listed from then 
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
 
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
+
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
@@ -33326,6 +33373,8 @@ Retrieve a plugin marketplace by ID.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
 
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
+
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
@@ -33390,6 +33439,8 @@ Pass it as `default_installation_preference`. A member's personal marketplace
 cannot be updated here (403).
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
+
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -33475,6 +33526,8 @@ in the Plugins API guide.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it.
 
+**Rate limit:** 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API `GET` requests share.
+
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Example request
@@ -33550,7 +33603,7 @@ interface BetaPluginMarketplaceValidationReport {
   commit_sha: string | null;
   /** Set when nothing could be validated: the repository or archive could not be read, or marketplace.json is missing, malformed or over a limit. Null otherwise. */
   manifest_error: string | null;
-  /** A stable identifier for `manifest_error`; null when that is. */
+  /** A stable identifier for `manifest_error`; null when that is. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_validate_deadline_exceeded`, `marketplace_validate_network_error`. Any other code usually means something to fix, which `manifest_error` describes. More codes may be added. `marketplace_validate_deadline_exceeded` can recur when plugin sources outside the marketplace are too many or too large. */
   manifest_error_code: string | null;
   /** One entry per plugin a synchronization would skip entirely, keyed by the plugin's name in marketplace.json. */
   plugin_errors: Array<BetaPluginMarketplaceValidationPluginErrorObject>;
@@ -33579,7 +33632,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 interface BetaPluginMarketplaceValidationPluginErrorObject {
   /** Why the plugin would be skipped by a synchronization. */
   error: string;
-  /** A stable identifier for the reason — the value to branch on. */
+  /** A stable identifier for the reason — the value to branch on. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_sync_transient_fetch_budget_exhausted`. Any other code usually means something to fix, which `error` describes. More codes may be added. */
   error_code: string;
   /** The plugin's name, as its entry in marketplace.json declares it. */
   name: string;
@@ -33593,7 +33646,7 @@ interface BetaPluginMarketplaceValidationPluginWarnings {
 }
 
 interface BetaPluginMarketplaceValidationPluginWarning {
-  /** A stable identifier for the kind of warning. */
+  /** A stable identifier for the kind of warning. `message` says what to do, if anything. More codes may be added. */
   error_code: string;
   /** What the warning is about, such as what would be left out and why. */
   message: string;
@@ -33623,6 +33676,8 @@ For a worked example, see [Validate marketplace content](https://platform.claude
 in the Plugins API guide.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it.
+
+**Rate limit:** 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API `GET` requests share.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -39813,7 +39868,7 @@ console.log(betaManagedAgentsBedrockAgent.id);
 
 ```ts
 interface BedrockAgentCreateParams {
-  /** The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent. */
+  /** The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent. */
   execution_identity: BetaManagedAgentsAWSRoleExecutionIdentityParams;
   /** Model identifier. Amazon Bedrock takes an inference profile ID, such as `us.anthropic.claude-sonnet-5-5`. The prefix of the ID, such as `us.`, `eu.` or `global.`, decides where the model runs. Amazon Bedrock refuses these with a 400 error: a Claude model name (`claude-sonnet-5-5`), an ID with no geography prefix (`anthropic.claude-sonnet-5-5`) and an inference profile ARN. Send the inference profile ID as a string, or as `id` in an object. */
   model: string | BetaManagedAgentsBedrockModelConfigParams;
@@ -39831,7 +39886,7 @@ interface BedrockAgentCreateParams {
   skills?: Array<BetaManagedAgentsSandboxSkillParams> | null;
   /** System prompt for the agent. */
   system?: string | null; // maxLength: 100000
-  /** Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error. */
+  /** Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error. */
   tools?: Array<BetaManagedAgentsBedrockAgentToolParams> | null;
   /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
   betas?: Array<AnthropicBeta>; // header parameter
@@ -39876,7 +39931,7 @@ interface BetaManagedAgentsBedrockAgent {
   updated_at: string; // format: date-time
   /** The agent's current version. Starts at 1 and increments when an update changes the agent. */
   version: number; // format: int32
-  /** The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create. */
+  /** The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create. */
   execution_identity?: BetaManagedAgentsAWSRoleExecutionIdentity | null;
 }
 ```
@@ -39917,7 +39972,7 @@ type BetaManagedAgentsSandboxSkillParams = BetaManagedAgentsSandboxPathSkillPara
 
 type BetaManagedAgentsBedrockAgentToolParams = BetaManagedAgentsAgentToolset20260401Params | BetaManagedAgentsMCPToolsetParams | BetaManagedAgentsCustomToolParams | BetaManagedAgentsMemoryToolset20261030Params;
 
-type BetaManagedAgentsCallerIdentity = BetaManagedAgentsPersonActor | BetaManagedAgentsRoleActor;
+type BetaManagedAgentsCallerIdentity = BetaManagedAgentsPersonActor | BetaManagedAgentsRoleActor | BetaManagedAgentsIAMUserActor | BetaManagedAgentsRootUserActor;
 
 interface BetaManagedAgentsAWSAgentCoreGatewayMCPServer {
   type: "aws_agentcore_gateway";
@@ -39957,23 +40012,27 @@ interface BetaManagedAgentsS3MountSkillParams {
   s3_uri: string; // maxLength: 1024, pattern: ^s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9](/(\{session_id\}|[A-Za-z0-9][A-Za-z0-9._-]{0,254}))+/?$
 }
 
-/** A person who signed in through an identity provider. */
-interface BetaManagedAgentsPersonActor {
-  type: "person_actor";
-  /** The person's identity provider. */
-  issuer: string; // maxLength: 512
-  /** The person's subject at that identity provider. */
-  subject: string; // maxLength: 1024
+/** Gives an agent the memory tools, through which it reads and writes the memory stores attached to its session. An entry with `type` alone enables every memory tool with `always_allow`. A thread is offered a memory tool only if its own agent's entry enables it and the session has a `memory_store` resource. A writing tool also needs a store attached `read_write`. */
+interface BetaManagedAgentsMemoryToolset20261030Params {
+  type: "memory_toolset_20261030";
+  /** Per-tool configuration overrides. Null is treated as an empty array. */
+  configs?: Array<BetaManagedAgentsMemoryToolConfigParams> | null;
+  /** Default configuration applied to all tools in this set. Defaults: `enabled` true, `permission_policy` `always_allow`. */
+  default_config?: BetaManagedAgentsAgentToolsetDefaultConfigParams | null;
 }
 
-/** An IAM role. */
-interface BetaManagedAgentsRoleActor {
-  type: "role_actor";
-  /** The IAM role's ARN. */
-  arn: string; // maxLength: 768
-  /** The IAM role's unique ID. */
-  role_id: string; // maxLength: 128
+interface BetaManagedAgentsMemoryToolConfigParams {
+  /** Optional. Must equal `name`. */
+  type?: BetaManagedAgentsMemoryToolName;
+  /** The memory tool this entry configures. At most one entry per tool. */
+  name: BetaManagedAgentsMemoryToolName;
+  /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
+  enabled?: boolean | null;
+  /** Permission policy for this tool. Overrides the default_config setting. */
+  permission_policy?: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy | null;
 }
+
+type BetaManagedAgentsMemoryToolName = "memory_list" | "memory_read" | "memory_search" | "memory_write" | "memory_str_replace" | "memory_append" | "memory_delete";
 
 /** A folder in the session's sandbox that contains skills, as returned in API responses. */
 interface BetaManagedAgentsSandboxPathSkill {
@@ -40012,27 +40071,39 @@ interface BetaManagedAgentsMemoryToolConfig {
   permission_policy: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy;
 }
 
-/** Gives an agent the memory tools, through which it reads and writes the memory stores attached to its session. An entry with `type` alone enables every memory tool with `always_allow`. A thread is offered a memory tool only if its own agent's entry enables it and the session has a `memory_store` resource. A writing tool also needs a store attached `read_write`. */
-interface BetaManagedAgentsMemoryToolset20261030Params {
-  type: "memory_toolset_20261030";
-  /** Per-tool configuration overrides. Null is treated as an empty array. */
-  configs?: Array<BetaManagedAgentsMemoryToolConfigParams> | null;
-  /** Default configuration applied to all tools in this set. Defaults: `enabled` true, `permission_policy` `always_allow`. */
-  default_config?: BetaManagedAgentsAgentToolsetDefaultConfigParams | null;
+/** A person who signed in through an identity provider. */
+interface BetaManagedAgentsPersonActor {
+  type: "person_actor";
+  /** The person's identity provider. */
+  issuer: string; // maxLength: 512
+  /** The person's subject at that identity provider. */
+  subject: string; // maxLength: 1024
 }
 
-interface BetaManagedAgentsMemoryToolConfigParams {
-  /** Optional. Must equal `name`. */
-  type?: BetaManagedAgentsMemoryToolName;
-  /** The memory tool this entry configures. At most one entry per tool. */
-  name: BetaManagedAgentsMemoryToolName;
-  /** Whether this tool is enabled and available to Claude. Overrides the default_config setting. */
-  enabled?: boolean | null;
-  /** Permission policy for this tool. Overrides the default_config setting. */
-  permission_policy?: BetaManagedAgentsAlwaysAllowPolicy | BetaManagedAgentsAlwaysAskPolicy | BetaManagedAgentsAutoPolicy | null;
+/** An IAM role. */
+interface BetaManagedAgentsRoleActor {
+  type: "role_actor";
+  /** The IAM role's ARN. */
+  arn: string; // maxLength: 768
+  /** The IAM role's unique ID. */
+  role_id: string; // maxLength: 128
 }
 
-type BetaManagedAgentsMemoryToolName = "memory_list" | "memory_read" | "memory_search" | "memory_write" | "memory_str_replace" | "memory_append" | "memory_delete";
+/** An IAM user. */
+interface BetaManagedAgentsIAMUserActor {
+  type: "iam_user_actor";
+  /** The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID. */
+  arn: string; // maxLength: 768
+  /** The IAM user's unique ID. */
+  iam_user_id: string; // maxLength: 128
+}
+
+/** The root user of an AWS account. */
+interface BetaManagedAgentsRootUserActor {
+  type: "root_user_actor";
+  /** The root user's ARN. */
+  arn: string; // maxLength: 768
+}
 ```
 
 ### List Agents
@@ -40356,7 +40427,7 @@ interface BedrockAgentUpdateParams {
   skills?: Array<BetaManagedAgentsSandboxSkillParams> | null;
   /** System prompt. Omit to preserve; send null to clear. */
   system?: string | null; // maxLength: 100000
-  /** Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 128. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error. */
+  /** Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 256. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error. */
   tools?: Array<BetaManagedAgentsBedrockAgentToolParams> | null;
   /** The agent's current version, used to prevent concurrent overwrites. Obtain this value from a create or retrieve response. Must be at least 1 if specified. When supplied, the request fails if it does not match the server's current version; omit, or send null, to apply the update unconditionally. */
   version?: number | null; // format: int32
@@ -40673,7 +40744,7 @@ interface BedrockSessionCreateParams {
   agent: string | BetaManagedAgentsAgentParams | BetaManagedAgentsBedrockAgentWithOverridesParams;
   /** ARN of the sandbox where the session's built-in tools run. Up to 2048 printable ASCII characters, with no space and no `#`. */
   environment_id: string; // maxLength: 2048, pattern: ^arn:[!-"$-~]*$
-  /** Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run (the agent's model and the model of each agent in its `multiagent` roster) must have a list price, or the request fails with a 400 error. If the service does not support this field, the request fails with a 400 error that says `budget` is an unknown field, and the session is not created. A retry does not help. A session created without this field has no spend ceiling, so send the request again without it only if you accept that. */
+  /** Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run (the agent's model and the model of each agent in its `multiagent` roster) must have a list price, or the request fails with a 400 error. If the service does not support this field, the request fails with a 400 error that names `budget`, and the session is not created. A retry does not help. A session created without this field has no spend ceiling, so send the request again without it only if you accept that. */
   budget?: BetaManagedAgentsBudgetLimit;
   /** The IAM role that the session runs as, in your account, as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is not the execution role of the sandbox that `environment_id` names. `role_arn` is the older name for this field. New code uses this field. A request with both fails with a 400 error. If the agent has a list of allowed roles, which no response shows, the role must be in that list, also when the session takes the agent's role, or the request fails with a 400 error. If that happens, use a new agent, which has no list. If you sign in as an IAM role, name the role here. If you leave out this field and `role_arn`, Amazon Bedrock can add a role, the session can take the agent's `execution_identity`, or the request can fail with a 400 error. To be sure of the role, name it. If you signed in through an identity provider (`person_actor`), you cannot name a role: a request that holds this field or `role_arn` fails. Amazon Bedrock can also refuse every agent operation, such as create agent and list agents. Leave out this field and `role_arn`, and send in `agent` only the ID of an agent that has an `execution_identity`. Only a caller that signs in as an IAM role can create that agent and give you its ID. The session runs as the agent's role. A create-session request on an agent with no role fails with a 400 error. */
   execution_identity?: BetaManagedAgentsAWSRoleExecutionIdentityParams;
@@ -40761,7 +40832,7 @@ interface BetaManagedAgentsBedrockAgentWithOverridesParams {
   skills?: Array<BetaManagedAgentsSandboxSkillParams> | null;
   /** Replacement system prompt. Up to 100,000 characters. Set to null to clear the agent's system prompt; omit to preserve it. */
   system?: string | null; // maxLength: 100000
-  /** Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send an empty array or null to clear; omit to preserve the agent's tools. Maximum 128. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error. */
+  /** Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send an empty array or null to clear; omit to preserve the agent's tools. Maximum 256. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error. */
   tools?: Array<BetaManagedAgentsBedrockAgentToolParams> | null;
   /** The specific `agent` version to use. Omit, or send null, to use the latest version. */
   version?: number | null; // format: int32
@@ -40811,7 +40882,7 @@ interface BetaManagedAgentsBedrockImageBlock {
   source: BetaManagedAgentsBase64ImageSource;
 }
 
-/** Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF. */
+/** Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`. */
 interface BetaManagedAgentsBedrockDocumentBlock {
   type: "document";
   /** The source of the document data. */
@@ -41416,11 +41487,11 @@ sessionID: string; // path parameter
 interface BedrockSessionUpdateParams {
   /** Agent configuration update. Only `tools` and `mcp_servers` are updatable mid-session. The session must not be running. Null is treated as absent. */
   agent?: BetaManagedAgentsBedrockSessionAgentUpdate | null;
-  /** Enforced spend ceiling for the session. Set an object to replace the budget of a session that was created with one, or `null` to remove it; omit this field to keep the budget. A budget cannot be added to a session created without one, and a removed budget cannot be re-added. You can change the budget until the session is terminated. An object fails with a 400 error if its `max_list_cost` is at or below the session's consumed list cost, or if the session has used a model that has no list price. `null` skips those two checks, and changes nothing on a session that has no budget. A change restarts the work that the budget stopped, with no new event from the client. In a session that has an `s3_mount` or `s3_object` resource, restarting the work also starts the sandbox if none is running. If the sandbox does not start, the update still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. If the service does not support this field, the request fails, even with `null`, with a 400 error that says `budget` is an unknown field, and nothing is saved. A retry does not help. To make the other changes, send the request again without this field. The session's budget then stays as it was. */
+  /** Enforced spend ceiling for the session. Set an object to replace the budget of a session that was created with one, or `null` to remove it; omit this field to keep the budget. A budget cannot be added to a session created without one, and a removed budget cannot be re-added. You can change the budget until the session is terminated. An object fails with a 400 error if its `max_list_cost` is at or below the session's consumed list cost, or if the session has used a model that has no list price. `null` skips those two checks, and changes nothing on a session that has no budget. A change restarts the work that the budget stopped, with no new event from the client. In a session that has an `s3_mount` or `s3_object` resource, restarting the work also starts the sandbox if none is running. If the sandbox does not start, the update still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. If the service does not support this field, the request fails with a 400 error that names `budget`, even with `null`, and nothing is saved. A retry does not help. To make the other changes, send the request again without this field. The session's budget then stays as it was. */
   budget?: BetaManagedAgentsBudgetLimit | null;
   /** Changes to the metadata. Set a key to a string to add or replace it, or to null to delete it. Omit this field to keep the metadata as it is. Do not set the whole field to null. It does not clear the metadata: the service either ignores the null or fails the request with a 400 error and saves nothing. To clear the metadata, set each key to null. */
   metadata?: Record<string, string | null> | null;
-  /** Human-readable session title. */
+  /** Human-readable session title. Null leaves the title unchanged. */
   title?: string | null; // minLength: 1, maxLength: 500
   /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
   betas?: Array<AnthropicBeta>; // header parameter
@@ -43433,7 +43504,7 @@ interface BetaManagedAgentsBedrockMemoryVersion {
 #### Types
 
 ```ts
-type BetaManagedAgentsBedrockMemoryActor = BetaManagedAgentsBedrockSessionActor | BetaManagedAgentsPersonActor | BetaManagedAgentsRoleActor;
+type BetaManagedAgentsBedrockMemoryActor = BetaManagedAgentsBedrockSessionActor | BetaManagedAgentsPersonActor | BetaManagedAgentsRoleActor | BetaManagedAgentsIAMUserActor | BetaManagedAgentsRootUserActor;
 
 /** A write that an agent made through a memory tool. */
 interface BetaManagedAgentsBedrockSessionActor {

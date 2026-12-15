@@ -7,6 +7,8 @@ Markdown Content:
 
 In Claude Cowork and Claude Code, Claude can use your computer to point, click, and complete tasks. Dispatch lets you assign them from your phone.
 
+**Update, December 11, 2026:** Dispatch in Claude Cowork is now retired. Claude Cowork can now run in the cloud, so you can start and check on tasks from web, desktop, or mobile. [Learn more](https://claude.com/changelog/dispatch-is-now-retired).
+
 In [Claude Cowork](https://claude.com/product/cowork) and [Claude Code](https://claude.com/product/claude-code), you can now enable Claude to use your computer to complete tasks. When Claude doesn’t have access to the tools it needs, it will point, click, and navigate what’s on your screen to perform the task itself. It can open files, use the browser, and run dev tools automatically — with no setup required.
 
 This feature is now available in research preview for Claude Pro, Max, and Ultra subscribers. It works especially well with [Dispatch](https://support.claude.com/en/articles/13947068-assign-tasks-to-claude-from-anywhere-in-cowork), which lets you assign Claude tasks from your phone.
@@ -35,4 +37,4 @@ Claude’s new computer use capability makes Dispatch even more helpful. Now, Cl
 
 Claude’s computer use capability in Claude Cowork and Claude Code is in research preview. It won’t always work perfectly: complex tasks sometimes need a second try, and working through your screen is slower than using a direct integration. We're sharing it early because we want to learn where it works and where it falls short—just like we did with Claude Cowork.
 
-It is available now for Claude Pro, Claude Max, and Claude Ultra subscribers. Computer use is supported on macOS and Windows, and you'll need to enable it in the desktop app settings. You’ll also need to make sure your desktop app is awake and running. From there, you can pair it with the mobile app and try handing off a task from your phone.
+It is available now for Claude Pro, Claude Max, and Claude Ultra subscribers, and computer use in Claude Code is in beta on Team and Enterprise plans. Computer use is supported on macOS and Windows, and you'll need to enable it in the desktop app settings. You’ll also need to make sure your desktop app is awake and running. From there, you can pair it with the mobile app and try handing off a task from your phone.

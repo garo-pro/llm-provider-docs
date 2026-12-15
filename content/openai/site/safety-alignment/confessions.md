@@ -3,8 +3,6 @@ Title: Why We Are Excited About Confessions
 URL Source: https://openai.com/safety-alignment/confessions
 
 Markdown Content:
-# Why We Are Excited About Confessions
-
 Boaz Barak, Gabriel Wu, Jeremy Chen, Manas Joglekar
 
 Published: January 14, 2026

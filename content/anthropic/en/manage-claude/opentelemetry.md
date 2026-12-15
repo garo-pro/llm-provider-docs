@@ -93,9 +93,13 @@ For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](https://
 
 ## Send traces to a partner platform
 
-Send traces to any observability platform that accepts OTLP, including these partners:
+Send traces to any platform that accepts the OpenTelemetry Protocol (OTLP), including these partners:
 
 <CardGroup cols={3}>
+  <Card title="Amazon CloudWatch" image="https://platform.claude.com/docs/images/partner-logos/aws.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/aws-dark.svg" imageHeight={28} href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLP-ClaudePlatformTraces.html">
+    Monitoring and observability service.
+  </Card>
+
   <Card title="Arize AI" image="https://platform.claude.com/docs/images/partner-logos/arize.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/arize-dark.svg" imageOffsetLeft={2} href="https://arize.com/docs/ax/integrations/platforms/claude-managed-agents/claude-managed-agents-tracing">
     Unified observability and evaluation platform for AI.
   </Card>
@@ -104,7 +108,7 @@ Send traces to any observability platform that accepts OTLP, including these par
     Active observability platform for agents.
   </Card>
 
-  <Card title="Databricks" image="https://platform.claude.com/docs/images/partner-logos/databricks.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/databricks-dark.svg" imageHeight={26} imageOffsetLeft={1} href="https://docs.databricks.com/aws/en/ai-gateway/unified-trace-table">
+  <Card title="Databricks" image="https://platform.claude.com/docs/images/partner-logos/databricks.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/databricks-dark.svg" imageHeight={26} imageOffsetLeft={1} href="https://docs.databricks.com/aws/en/ai-gateway/trace-claude-requests">
     Unified AI control plane for observability and evaluation.
   </Card>
 
@@ -136,6 +140,10 @@ Send traces to any observability platform that accepts OTLP, including these par
     LangSmith agent engineering platform.
   </Card>
 
+  <Card title="Mixpanel" image="https://platform.claude.com/docs/images/partner-logos/mixpanel.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/mixpanel-dark.svg" imageHeight={28} href="https://docs.mixpanel.com/docs/agent-intelligence/integrations/claude">
+    Send Claude OTel traces to Mixpanel, tied to your users.
+  </Card>
+
   <Card title="New Relic" image="https://platform.claude.com/docs/images/partner-logos/new-relic.svg" imageHeight={27} imageOffsetLeft={1} href="https://docs.newrelic.com/docs/ai-monitoring/opentelemetry-ai-monitoring/#anthropic">
     Intelligent observability platform.
   </Card>
@@ -146,6 +154,10 @@ Send traces to any observability platform that accepts OTLP, including these par
 
   <Card title="Pydantic Logfire" image="https://platform.claude.com/docs/images/partner-logos/pydantic.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/pydantic-dark.svg" imageHeight={24} href="https://pydantic.dev/docs/logfire/integrations/llms/claude-platform/">
     Production-grade AI & general observability.
+  </Card>
+
+  <Card title="Raindrop" image="https://platform.claude.com/docs/images/partner-logos/raindrop.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/raindrop-dark.svg" imageHeight={24} href="https://www.raindrop.ai/docs/integrations/claude-opentelemetry/">
+    Agent monitoring and simulations.
   </Card>
 
   <Card title="Sentry" image="https://platform.claude.com/docs/images/partner-logos/sentry.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/sentry-dark.svg" imageHeight={25} href="https://sentry.io/cookbook/trace-claude-platform-with-opentelemetry/">

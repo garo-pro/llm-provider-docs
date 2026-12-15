@@ -58,6 +58,10 @@ Claude decides when to use the plugins. If it answers without them, try these:
 
 ## When Claude can't reach a website or database
 
+> [!NOTE]
+>
+> If the code runs on a machine you connected, see [Let code reach more websites](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#let-code-reach-more-websites).
+
 Some plugins look things up on public websites. If Claude can't reach a site that a plugin covers, add the plugin that covers the site. On Team and Enterprise plans, an Owner may need to add it first. [Connectors and skills](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md) shows what each one covers.
 
 On a Pro, Max, or Ultra plan, also check both of these in **Settings > Capabilities**:
@@ -100,6 +104,14 @@ Try these fixes for [your own compute](https://claude.com/docs/claude-science-in
 * **You need `sudo` and don't have it**: ask the machine's admin to run the line shown in the terminal. It installs bubblewrap, which sandboxes Claude's code. Then run the **Add compute** command again.
 * **The machine is behind a firewall**: allow outbound HTTPS to `api.anthropic.com`, `platform.claude.com`, `claude.ai`, and `downloads.claude.ai`. To install packages, also allow `pypi.org`, `files.pythonhosted.org`, `conda.anaconda.org`, `github.com`, and `*.githubusercontent.com`. If the firewall can't allow these sites, [connect over SSH](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-over-ssh) instead.
 * **Your cluster doesn't let programs keep running on the login node**: start a job with `srun --pty bash -l`, and run the command there. The compute node needs internet access, and the connection ends when the job does.
+
+## When a clone, install, or workflow fails on a Mac
+
+With **Run directly on this Mac** or remote control, code runs in a [sandbox](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer). To help protect your Mac, the sandbox blocks some file names that Mac apps use. If code fails with `Operation not permitted`, try these fixes:
+
+* **`git clone` stops at a Mac app in the repository**: ask Claude to get the rest of the repository without the app.
+* **`pip` can't install a package, such as PySide6**: ask Claude to add it with its packages tool.
+* **Snakemake fails**: use a project folder whose name doesn't end in `.app`. If the workflow has a `resources` folder, change `shadow: "shallow"` to `shadow: "full"`.
 
 ## When a figure or table doesn't open
 

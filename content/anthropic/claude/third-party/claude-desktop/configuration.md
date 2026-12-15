@@ -1320,7 +1320,7 @@ object\[]Since 1.2581.0
 >
 > Each entry is a model ID or an object:
 >
-> ```json theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+> ```json theme={null}
 > [
 >   {"name": "claude-sonnet-5",
 >    "supports1m": true},
@@ -1931,7 +1931,7 @@ booleanSince 1.46388.1
 > * **Shell commands:** where Claude Code's sandbox runs (see `allowedWorkspaceFolders`), most reads in the home folder and other user folders are refused. Elsewhere, Claude Code asks when it recognizes such a read. It cannot see what a script or program reads.
 > * **Users** can re-open folders, even their whole home folder, in their own Claude Code settings.
 >
-> The user's git configuration files stay readable and can hold credentials. If the app cannot download its Claude Code, sessions may run on an older copy without this block.
+> The user's git configuration files stay readable and can hold credentials.
 >
 > Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
 
@@ -4705,7 +4705,7 @@ These profiles are examples, not built-in presets. Adjust them for your environm
 
 > [tab] Locked down
 >
-> For air-gapped or maximally restricted environments. **The app's own traffic goes only to your inference endpoint and OTLP collector**, plus `downloads.claude.ai` for the VM bundle and Claude CLI binary at session start unless you deploy the [offline installer](https://claude.com/docs/third-party/claude-desktop/installation.md#offline-installation), plus GitHub and a repository's `origin` for Code sessions. For those sessions, the app reads pull request status from GitHub with the user's own `gh` sign-in, and fetches from `origin`. Claude's virtual machine still [checks for its own updates](https://claude.com/docs/third-party/claude-desktop/telemetry.md#updates-inside-the-virtual-machine) directly. Code sessions on Windows, and on Linux without Claude Code's sandbox dependencies, [run shell commands unsandboxed](https://claude.com/docs/third-party/claude-desktop/code.md#applied-as-managed-policy), so those commands can reach any host your network allows. To prevent that, [turn off Code](https://claude.com/docs/third-party/claude-desktop/code.md#disabling-code) on those devices. With this profile, Anthropic receives no telemetry or logs from the app and does not deliver updates, so your team owns log collection and update distribution. On Microsoft Foundry, the Claude models behind your inference endpoint run in an Anthropic-operated service, so conversation content still reaches Anthropic-operated infrastructure under this profile, as described under [Data handling by provider](https://claude.com/docs/third-party/claude-desktop/overview.md#data-handling-by-provider).
+> For air-gapped or maximally restricted environments. **The app's own traffic goes only to your inference endpoint and OTLP collector**, plus `downloads.claude.ai` for the VM bundle and Claude CLI binary at session start unless you deploy the [offline installer](https://claude.com/docs/third-party/claude-desktop/offline-installation.md), plus GitHub and a repository's `origin` for Code sessions. For those sessions, the app reads pull request status from GitHub with the user's own `gh` sign-in, and fetches from `origin`. Claude's virtual machine still [checks for its own updates](https://claude.com/docs/third-party/claude-desktop/telemetry.md#updates-inside-the-virtual-machine) directly. Code sessions on Windows, and on Linux without Claude Code's sandbox dependencies, [run shell commands unsandboxed](https://claude.com/docs/third-party/claude-desktop/code.md#applied-as-managed-policy), so those commands can reach any host your network allows. To prevent that, [turn off Code](https://claude.com/docs/third-party/claude-desktop/code.md#disabling-code) on those devices. With this profile, Anthropic receives no telemetry or logs from the app and does not deliver updates, so your team owns log collection and update distribution. On Microsoft Foundry, the Claude models behind your inference endpoint run in an Anthropic-operated service, so conversation content still reaches Anthropic-operated infrastructure under this profile, as described under [Data handling by provider](https://claude.com/docs/third-party/claude-desktop/overview.md#data-handling-by-provider).
 >
 > | Key | Value |
 > | - | - |
@@ -4729,7 +4729,7 @@ These profiles are examples, not built-in presets. Adjust them for your environm
 
 ### Tool permissions for managed MCP servers
 
-Each [`managedMcpServers`](#managedmcpservers) entry can carry a `toolPolicy` that sets the approval state per tool, by the tool's name as the server lists it. In Claude Desktop 18.19841.0 or later, while a server is connected, the [diagnostic report](https://claude.com/docs/third-party/claude-desktop/installation.md#troubleshooting) lists each name in the server's `toolPolicy` that matches none of the server's tools. The report doesn't check an entry whose `transport` is `policy-only`. A `toolPolicy` takes these values:
+Each [`managedMcpServers`](#managedmcpservers) entry can carry a `toolPolicy` that sets the approval state per tool, by the tool's name as the server lists it. In Claude Desktop 18.19841.0 or later, while a server is connected, the [diagnostic report](https://claude.com/docs/third-party/claude-desktop/installation-troubleshooting.md#generate-a-diagnostic-report) lists each name in the server's `toolPolicy` that matches none of the server's tools. The report doesn't check an entry whose `transport` is `policy-only`. A `toolPolicy` takes these values:
 
 * `"allow"`: in tasks, the tool runs without an approval prompt, except that some of a built-in server's [irreversible actions](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#how-built-in-servers-behave) stay at the `"ask"` setting or a stricter one. In local Code sessions and Code sessions on an SSH host, `"allow"` doesn't pre-approve the tool, so the user can see an approval prompt for it. For a server that a plugin provides, see [Set tool permissions for a plugin server](https://claude.com/docs/third-party/claude-desktop/extensions.md#set-tool-permissions-for-a-plugin-server).
 * `"ask"`: every call that Claude makes needs approval; the prompt offers no approval that lasts for the session or longer. A plugin's [hook](https://claude.com/docs/third-party/claude-desktop/extensions.md#plugin-hooks) can answer the approval prompt in the user's place. To run only the hooks that your Claude Code managed settings provide, see [Turn off user hooks](https://claude.com/docs/third-party/claude-desktop/extensions.md#turn-off-user-hooks).

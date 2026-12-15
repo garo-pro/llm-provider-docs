@@ -25,15 +25,11 @@ With support from EA, Microsoft Studios, Valve, Wolfram, and many others, we’v
 
 ![Logo wall](https://images.ctfassets.net/kftzwdyauwt9/e836d946-1e14-4c9c-eb9f36253b09/9f93198b04a88754240f2efcf37e8997/universe_logo_img.png?w=3840&q=90&fm=webp)
 
-## Background
-
 The area of artificial intelligence has seen rapid progress over the last few years. Computers can now [see(opens in a new window)](https://karpathy.github.io/2014/09/02/what-i-learned-from-competing-against-a-convnet-on-imagenet/), [hear(opens in a new window)](https://www.technologyreview.com/s/544651/baidus-deep-learning-system-rivals-people-at-speech-recognition/), and [translate(opens in a new window)](https://research.googleblog.com/2016/11/zero-shot-translation-with-googles.html) languages with unprecedented accuracies. They are also learning to [generate images](https://openai.com/index/generative-models/), [sound(opens in a new window)](https://deepmind.com/blog/wavenet-generative-model-raw-audio/), and [text(opens in a new window)](https://karpathy.github.io/2015/05/21/rnn-effectiveness/). A reinforcement learning system, [AlphaGo(opens in a new window)](https://deepmind.com/research/alphago/), defeated the world champion at Go. However, despite all of these advances, the systems we’re building still fall into the category of “Narrow AI”—they can achieve super-human performance in a specific domain, but lack the ability to do anything sensible outside of it. For instance, AlphaGo can easily defeat you at Go, but you can’t explain the rules of a different board game to it and expect it to play with you.
 
 Systems with general problem solving ability—something akin to human common sense, allowing an agent to rapidly solve a new hard task—remain out of reach. One apparent challenge is that our agents don’t carry their experience along with them to new tasks. In a standard training regime, we initialize agents from scratch and let them twitch randomly through tens of millions of trials as they learn to repeat actions that happen to lead to rewarding outcomes. If we are to make progress towards generally intelligent agents, we must allow them to experience a wide repertoire of tasks so they can develop world knowledge and problem solving strategies that can be efficiently reused in a new task.
 
 ![](https://images.ctfassets.net/kftzwdyauwt9/22294797-47b7-4fb8-dc6a371b44da/08b2790cfd7b0d127750df1fae1f17d3/universe_img_2.png?w=3840&q=90&fm=webp)
-
-## Universe Infrastructure
 
 Universe exposes a wide range of environments through a common interface: the agent operates a remote desktop by observing pixels of a screen and producing keyboard and mouse commands. The environment exposes a VNC server and the [universe(opens in a new window)](https://github.com/openai/universe) library turns the agent into a VNC client.
 
@@ -53,23 +49,15 @@ Here are some important properties of our current implementation:
 
 We were all quite surprised that we could make VNC work so well. As we scale to larger games, there’s a decent chance we’ll start using additional backend technologies. But preliminary signs indicate we can push the existing implementation far: with the right settings, our client can coax GTA V to run at 20 frames per second over the public internet.
 
-## Environments
-
 We have already integrated a large number of environments into Universe, and view these as just the start. Each environment is packaged as a Docker image and hosts [two servers(opens in a new window)](https://github.com/openai/universe/blob/master/doc/protocols.rst) that communicate with the outside world: the VNC server which sends pixels and receives keyboard/mouse commands, and a WebSocket server which sends the reward signal for reinforcement learning tasks (as well as any auxiliary information such as text, or diagnostics) and accepts control messages (such as the specific environment ID to run).
 
-### Atari games
-
 Universe includes the Atari 2600 games from the Arcade Learning Environment. These environments now run asynchronously inside the [quay.io/openai/universe.gym-core(opens in a new window)](https://quay.io/openai/universe.gym-core) Docker image and allow the agent to connect over the network, which means the agent must handle lag and low frame rates. Running over a local network in the cloud, we usually see 60 frames per second, observation lags of 20ms, and action lags of 10ms; over the public internet this drops to 20 frames per second, 80ms observation lags, and 30ms action lags.
-
-### Flash games
 
 We turned to Flash games as a starting point for scaling Universe—they are pervasive on the Internet, generally feature richer graphics than Atari, but are still individually simple. We’ve sifted through over 30,000 so far, and estimate there’s an order of magnitude more.
 
 Our initial Universe release includes 1,000 Flash games (100 with reward functions), which we distribute in the [quay.io/openai/universe.flashgames(opens in a new window)](https://quay.io/openai/universe.flashgames) Docker image with consent from the rightsholders. This image starts a [TigerVNC(opens in a new window)](http://tigervnc.org/) server and boots a Python control server, which uses [Selenium(opens in a new window)](http://www.seleniumhq.org/) to open a Chrome browser to an in-container page with the desired game, and automatically clicks through any menus needed to start the game.
 
 **Extracting rewards**. While environments without reward functions can be used for unsupervised learning or to generate human demonstrations, RL needs a reward function. Unlike with the Atari games, we can’t simply read out success criteria from the process memory, as there is too much variation in how each game stores this information. Fortunately, many games have an on-screen score which we can use as a reward function, as long as we can parse it. While off-the-shelf [OCR(opens in a new window)](https://en.wikipedia.org/wiki/Optical_character_recognition) such as [Tesseract(opens in a new window)](https://github.com/tesseract-ocr/tesseract) performs great on standard fonts with clean backgrounds, it struggles with the diverse fonts, moving backgrounds, flashy animations, or occluding objects common in many games. We developed a convolutional neural network-based OCR model that runs inside the Docker container’s Python controller, parses the score (from a screen buffer maintained via a VNC self-loop), and communicates it over the WebSocket channel to the agent.
-
-### Browser tasks
 
 Humanity has collectively built the Internet into an immense treasure trove of information, designed for visual consumption by humans. Universe includes browser-based environments which require AI agents to read, navigate, and use the web just like people—using pixels, keyboard, and mouse.
 
@@ -79,13 +67,9 @@ Today, our agents are mostly learning to interact with common user interface ele
 
 **Real-world browser tasks**. We’ve begun work on more realistic browser tasks. The agent takes an instruction, and performs a sequence of actions on a website. One such environment hands the agent details of a desired flight booking, and then requires it to manipulate a user interface to search for the flight. (We use cached recordings of these sites to avoid spamming them, or booking lots of real flights.)
 
-## Future integrations
-
 This infrastructure is general-purpose: we can integrate any game, website, or application which can run in a Docker container (most convenient) or a Windows virtual machine (less convenient). We’d like the community’s [help(opens in a new window)](https://docs.google.com/forms/d/e/1FAIpQLScAiW-kIS0mz6hdzzFZJJFlXlicDvQs1TX9XMEkipNwjV5VlA/viewform) to continue extending the breadth of Universe environments, including completing the integrations of our [partners’](https://openai.com/index/universe/#partners) games, Android apps (emulators can run inside of Docker), [fold.it(opens in a new window)](https://fold.it/portal/), Unity games, HTML5 games, online educational games, and really anything else people think of.
 
 Microsoft’s [Project Malmo(opens in a new window)](https://www.microsoft.com/en-us/research/project/project-malmo/) team will be integrating with Universe, and we look forward to supporting other AI frameworks as well.
-
-## Running an environment
 
 Despite the huge variety, running Universe environments requires minimal setup. You’ll need only to install [Docker(opens in a new window)](https://docs.docker.com/engine/installation/) and [universe(opens in a new window)](https://github.com/openai/universe):
 
@@ -100,8 +84,6 @@ This will download and run the Flash games Docker container. You can view and co
 You can keep your own VNC connection open, and watch the agent play, or even use the keyboard and mouse alongside the agent in a human/agent co-op mode.
 
 **Environment management**. Because environments run as server processes, they can run on remote machines, possibly within a cluster or even over the public internet. We’ve documented a few ways to manage [remote(opens in a new window)](https://github.com/openai/universe/blob/master/doc/remotes.rst) runtimes. At OpenAI, we use an “allocator” HTTP service, which provisions runtimes across a [Kubernetes(opens in a new window)](http://kubernetes.io/) cluster on demand, and which we can use to connect a single agent process to hundreds of simultaneous environments.
-
-## Validating the Universe infrastructure
 
 Universe agents must deal with real-world griminess that traditional RL agents are shielded from: agents must run in real-time and account for fluctuating action and observation lag. While the full complexity of Universe is designed to be out of reach of current techniques, we also have ensured it’s possible to make progress today.
 
@@ -119,31 +101,19 @@ Some of our successful agents are shown below. While solving Universe will requi
 
 Our agent’s “reaction time” averages around 150ms over the public internet: 110ms for an observation to arrive, 10ms to compute the action, and 30ms for the action to take effect. (For comparison, human [reaction time(opens in a new window)](http://www.humanbenchmark.com/tests/reactiontime) averages around 250ms.) Reaction times drop to 80ms over a local network, and 40ms within a single machine.
 
-## Looking forward
-
 Research progress requires meaningful performance measurement. In upcoming weeks, we’ll release a transfer learning benchmark, allowing researchers to determine if they are making progress on general problem solving ability.
 
 Universe draws inspiration from the history of the [ImageNet(opens in a new window)](http://www.image-net.org/) dataset in the Computer Vision community. [Fei-Fei Li(opens in a new window)](http://vision.stanford.edu/feifeili/) and her collaborators deliberately designed the ImageNet benchmark to be nearly impossible, but error rates have dropped rapidly from 28% in 2010 to 3% in 2016, which reaches (or in some cases even surpasses) [human-level(opens in a new window)](http://karpathy.github.io/2014/09/02/what-i-learned-from-competing-against-a-convnet-on-imagenet/) performance.
 
 If the AI community does the same with Universe, then we will have made real progress towards systems with broad, general intelligence.
 
-## Help us improve Universe
-
 Universe will only succeed with the community’s help. There are many ways to contribute (and one particularly great way is to [join us](https://openai.com/careers/)):
-
-### Grant us permission to use your game, program, website, or app.
 
 If your program would yield good training tasks for an AI then we’d love your [permission(opens in a new window)](https://docs.google.com/a/openai.com/forms/d/e/1FAIpQLSc87de2t5qEB0DzqW-d0Ps3oV09S9IGrHnW51VomYa4PQSE7A/viewform) to package it in Universe. Good candidates have an on-screen number (such as a game score) which can be parsed as a reward, or well-defined objectives, either natively or definable by the user.
 
-### Train agents on Universe tasks.
-
 AI advances require the entire community to collaborate, and we welcome the community’s help in training agents across these tasks. We’ve released a [starter agent(opens in a new window)](https://github.com/openai/universe-starter-agent) which should be a helpful starting point for building your own agents. In upcoming weeks, we’ll release the sub-benchmarks we think are the right places to start.
 
-### Integrate new environments. (Coming soon)
-
 We have many more environments waiting to be integrated than we can handle on our own. In upcoming weeks, we’ll release our environment integration tools, so anyone can contribute new environment integrations. In the meanwhile, we’ll be running a [beta(opens in a new window)](https://docs.google.com/forms/d/e/1FAIpQLScAiW-kIS0mz6hdzzFZJJFlXlicDvQs1TX9XMEkipNwjV5VlA/viewform) for environment integrators.
-
-### Contribute demonstrations. (Coming soon)
 
 We’re compiling a large dataset of human demonstrations on Universe environments, which will be released publicly. If you’d like to play games for the good of science, please sign up for our [beta(opens in a new window)](https://docs.google.com/forms/d/e/1FAIpQLScAiW-kIS0mz6hdzzFZJJFlXlicDvQs1TX9XMEkipNwjV5VlA/viewform).
 

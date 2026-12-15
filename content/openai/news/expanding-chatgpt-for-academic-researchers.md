@@ -15,15 +15,11 @@ Participants can use OpenAI’s frontier models and get training on how to use C
 
 *Waitlist signups by country or territory as of November 12, 2026. Darker colors indicate more signups on a logarithmic scale.*
 
-## What we learned from the pilot
-
 20,000 researchers in 33 countries have joined the program since the pilot began in July. Shuqi Li, a researcher at Brigham and Women’s Hospital and Harvard Medical School, looks for new drug targets that could ultimately shorten tuberculosis treatment. He is exploring whether ChatGPT can help link lab and patient data to speed up antibiotic development. Arthur Porto, assistant curator of AI biodiversity at the Florida Museum of Natural History, and his team uses AI tools to turn photographs of museum specimens into searchable databases. They also created a 3D model of a butterfly whose wings change color as you turn it, just like the real specimen.
 
 We’re also publishing [*Science at the Frontier: How Scientists Use ChatGPT*](https://openai.com/index/science-at-the-frontier/), new research from our Economic Research team examining how more than 1,800 researchers used ChatGPT during the program’s summer pilot. Surveyed participants estimated that, without AI, the same research work at the same quality would have taken nearly twice as long.
 
 We want more researchers to have the tools and support to pursue ambitious questions and make discoveries that improve people’s lives. That is central to our mission of ensuring that AGI benefits all of humanity.
-
-## Building on what we learned
 
 The program’s summer pilot helped us understand how researchers use ChatGPT and how we can improve their experience. Based on feedback from researchers, we’re moving away from lottery-based selection. For the next round, we’ll provide access to the first 50,000 applications who meet the eligibility requirements.
 
@@ -32,8 +28,6 @@ The pilot gave researchers access to ChatGPT Pro. When we reviewed pilot usage, 
 Each grant for this round covers the recipient and up to two collaborators, supporting up to 150,000 researchers. Our goal for the program as a whole is to reach 200,000 researchers, double the goal we announced when the pilot launched in July.
 
 We’ll continue learning from participants about the application process, the capabilities they need, and the support that helps them use these tools in their research. This feedback will help us refine the program and shape future rounds.
-
-## Supporting researchers across fields
 
 Different scientific fields will use AI in different ways, and researchers will need different kinds and levels of support. We’re working with scientific communities to understand those needs and shape our tools, training, and programs around them.
 

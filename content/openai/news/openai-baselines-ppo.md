@@ -15,8 +15,6 @@ We’re releasing a new class of reinforcement learning algorithms, Proximal Pol
 
 Researchers have sought to eliminate these flaws with approaches like [TRPO(opens in a new window)](https://arxiv.org/abs/1502.05477) and [ACER(opens in a new window)](https://arxiv.org/abs/1611.01224), by constraining or otherwise optimizing the size of a policy update. These methods have their own trade-offs—ACER is far more complicated than PPO, requiring the addition of code for off-policy corrections and a replay buffer, while only doing marginally better than PPO on the Atari benchmark; TRPO—though useful for continuous control tasks—isn’t easily compatible with algorithms that share parameters between a policy and value function or auxiliary losses, like those used to solve problems in Atari and other domains where the visual input is significant.
 
-## PPO
-
 With supervised learning, we can easily implement the cost function, run gradient descent on it, and be very confident that we’ll get excellent results with relatively little hyperparameter tuning. The route to success in reinforcement learning isn’t as obvious—the algorithms have many moving parts that are hard to debug, and they require substantial effort in tuning in order to get good results. PPO strikes a balance between ease of implementation, sample complexity, and ease of tuning, trying to compute an update at each step that minimizes the cost function while ensuring the deviation from the previous policy is relatively small.
 
 We’ve [previously(opens in a new window)](https://channel9.msdn.com/Events/Neural-Information-Processing-Systems-Conference/Neural-Information-Processing-Systems-Conference-NIPS-2016/Deep-Reinforcement-Learning-Through-Policy-Optimization) detailed a variant of PPO that uses an adaptive [KL(opens in a new window)](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence) penalty to control the change of the policy at each iteration. The new variant uses a novel objective function not typically found in other algorithms:
@@ -29,11 +27,7 @@ We’ve [previously(opens in a new window)](https://channel9.msdn.com/Events/Ne
 
 This objective implements a way to do a Trust Region update which is compatible with Stochastic Gradient Descent, and simplifies the algorithm by removing the KL penalty and need to make adaptive updates. In tests, this algorithm has displayed the best performance on continuous control tasks and almost matches ACER’s performance on Atari, despite being far simpler to implement.
 
-## Controllable, complicated robots
-
 We’ve created interactive agents based on policies trained by PPO—we can [use the keyboard(opens in a new window)](https://github.com/openai/roboschool/blob/master/agent_zoo/demo_keyboard_humanoid1.py) to set new target positions for a robot in an environment within Roboschool; though the input sequences are different from what the agent was trained on, it manages to generalize.
-
-## Baselines: PPO, PPO2, ACER, and TRPO
 
 This release of [baselines(opens in a new window)](https://github.com/openai/baselines) includes scalable, parallel implementations of PPO and TRPO which both use MPI for data passing. Both use Python3 and TensorFlow. We’re also adding pre-trained versions of the policies used to train the above robots to the [Roboschool](https://openai.com/index/roboschool/) [agent zoo(opens in a new window)](https://github.com/openai/roboschool/tree/master/agent_zoo).
 

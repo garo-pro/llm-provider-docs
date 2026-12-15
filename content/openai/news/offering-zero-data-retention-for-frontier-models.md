@@ -9,13 +9,11 @@ Previewing Private Safety Processing, which strengthens safeguards across intera
 
 *Update on September 22, 2026:* *We are rolling out Private Safety Processing to API customers, with access expanding in phases. Private Safety Processing enables us to continue offering ZDR as frontier models become more capable. This is just the beginning, as we continue working with our customers on collaborative approaches to privacy and safety. Learn more about Private Safety Processing in our* *__developer guide__*(opens in a new window)*.*
 
-Zero Data Retention gives eligible API customers a clear promise: OpenAI does not retain their prompts or model responses after a request is processed. Customer content is not available to OpenAI personnel for review<sup>[1](https://openai.com#citation-bottom-1)</sup>, and enterprise customer data is not used to train our models unless customers explicitly opt-in.
+Zero Data Retention gives eligible API customers a clear promise: OpenAI does not retain their prompts or model responses after a request is processed. Customer content is not available to OpenAI personnel for review<sup>, and enterprise customer data is not used to train our models unless customers explicitly opt-in.</sup>
 
 As models take on longer, more complex tasks, some serious risks may only become visible across multiple interactions. Existing ZDR-compatible safety systems evaluate each interaction individually. Today, we’re previewing Private Safety Processing, which is designed to identify patterns across related interactions without giving OpenAI personnel access to the underlying content.
 
 For ZDR deployments, customer content remains on infrastructure the customer controls. We are also developing an option in which content is stored on OpenAI infrastructure, encrypted with keys controlled by the customer. In both cases, automated systems can identify potential misuse and return limited safety signals without exposing the underlying prompts or responses to OpenAI personnel.
-
-## Why safety systems need to evolve
 
 The most serious AI safety risks are not always visible in a single interaction. Often, potentially harmful intentions become clear only when multiple interactions are viewed together. Similar risks can arise when bad actors repeatedly probe safeguards, coordinate across accounts, or disguise threats as routine research. Risks can also develop over the course of an agentic task—for example, if a system becomes misaligned with the user’s intent by continuing to act after being told to stop.
 
@@ -24,8 +22,6 @@ As AI systems take on longer and more complex tasks, this broader context become
 Some recent frontier-model deployments have required customers to allow their AI provider to retain sensitive content for safety monitoring. For many organizations, such requirements conflict with their security obligations or commitments to the people they serve.
 
 Private Safety Processing is designed so we can continue to offer ZDR.
-
-## How Private Safety Processing works
 
 Private Safety Processing builds on the automated protections already used in ZDR and other deployments. Existing ZDR-compatible safety systems evaluate interactions individually. Private Safety Processing extends those protections across related interactions, allowing automated systems to identify patterns without OpenAI personnel having access to retained customer content.
 
@@ -37,8 +33,6 @@ Customers can investigate alerts and enforcement decisions using information ava
 
 Private Safety Processing is currently being tested with early customers. We are sharing this preview now because we’ve heard our customers loud and clear that they need predictability about how their content will be protected as AI systems become more capable.
 
-## Privacy and safety built *with* and *for* our customers
-
 Our mission is to ensure that artificial general intelligence benefits all of humanity. Collaboration with customers and partners is essential to how we build effective safeguards. As [our principles](https://openai.com/index/our-principles/) make clear, no AI lab can address emerging risks alone. Private Safety Processing reflects that approach and is being shaped by customers across industries, regions, and company sizes.
 
 The organizations we work with handle some of the most sensitive information in their sectors, including financial records, health data, confidential business plans, and proprietary research. Protecting that information is essential to meeting regulatory obligations, maintaining customer trust, and preserving their competitive advantage.
@@ -46,10 +40,6 @@ The organizations we work with handle some of the most sensitive information in 
 Their feedback is helping us build stronger safeguards while keeping their information under their control.
 
 We will continue working with customers on the technical and operational details of our approach. We plan to start rolling out Private Safety Processing, and share a technical white paper, in September. We’ll keep customers informed every step of the way, sharing updates early, explaining what they mean for existing commitments, and providing the time and support customers need to plan ahead.
-
-## Author
-
-1. 1Like other frontier model providers, OpenAI is [required by law(opens in a new window)](https://uscode.house.gov/view.xhtml?req=%28title%3A18+section%3A2258A+edition%3Aprelim%29) to report apparent child sexual abuse material (CSAM). Images flagged for potential CSAM will continue to be retained for manual review and reporting purposes, even in Zero Data Retention deployments, as they are today.
 
 ## Keep reading
 

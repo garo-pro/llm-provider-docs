@@ -13,8 +13,6 @@ Our goal is for our tools to be as helpful as possible to people—and as a part
 
 As the world adapts to this new technology, we feel a deep responsibility to help those who need it most. We want to explain what ChatGPT is designed to do, where our systems can improve, and the future work we’re planning.
 
-## What ChatGPT is designed to do
-
 [Our goal](https://openai.com/index/optimizing-chatgpt/) isn’t to hold people’s attention. Instead of measuring success by time spent or clicks, we care more about being genuinely helpful. When a conversation suggests someone is vulnerable and may be at risk, we have built a stack of layered safeguards into ChatGPT.
 
 **Recognize and respond with empathy.**
@@ -39,8 +37,6 @@ We are continuously improving how our models respond in sensitive interactions, 
 
 In August, we launched GPT‑5 as the default model powering ChatGPT. Overall, GPT‑5 has shown meaningful improvements in areas like avoiding unhealthy levels of emotional reliance, reducing sycophancy, and reducing the prevalence of non-ideal model responses in mental health emergencies by more than 25% compared to 4o. GPT‑5 also builds on a new safety training method called [safe completions](https://openai.com/index/gpt-5-safe-completions/), which teaches the model to be as helpful as possible while staying within safety limits. That may mean giving a partial or high-level answer instead of detail that could be unsafe. 
 
-## Where our systems can fall short, why, and how we’re addressing
-
 Even with these safeguards, there have been moments when our systems did not behave as intended in sensitive situations. Here are some of the things we are working to improve.
 
 **Strengthening safeguards in long conversations.**
@@ -52,8 +48,6 @@ Our safeguards work more reliably in common, short exchanges. We have learned ov
 We’ve seen some cases where content that should have been blocked wasn’t. These gaps usually happen because the classifier underestimates the severity of what it’s seeing. We’re tuning those thresholds so protections trigger when they should.
 
 Our top priority is making sure ChatGPT doesn’t make a hard moment worse.
-
-## What we are planning for the future
 
 The work does not stop with fixing the above. We’re also planning to:
 

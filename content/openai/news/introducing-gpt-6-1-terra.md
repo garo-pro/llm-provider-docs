@@ -3,8 +3,6 @@ Title: Introducing GPT-6.1 Terra
 URL Source: https://openai.com/index/introducing-gpt-6-1-terra
 
 Markdown Content:
-# GPT-6.1Terra
-
 ## Delivering fast and capable computer use at scale
 
 We’re introducing **GPT-6.1 Terra**, a fast, efficient model that combines detailed visual reasoning and precise computer use alongside clearer, more natural writing. A significant step up from GPT‑5.6 Terra, it excels at the communication and computer-based tasks that fill the workday, from drafting proposals and interpreting technical drawings to filling out forms and editing videos.

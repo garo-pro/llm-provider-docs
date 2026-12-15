@@ -117,7 +117,7 @@ Claude Desktop 5.11492.0 or later migrates these items in the background. The or
 * Plugins that users uploaded, unless [`userPluginUploadsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#userpluginuploadsenabled) is `false`
 * Skills that users saved, unless [`skillCreationEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#skillcreationenabled) is `false`
 * Optional organization plugins that users turned on, if you offer them from your plugins directory, from a marketplace that your inference gateway serves, or from a marketplace at the same repository or URL as before
-* Sessions that users imported from a [Claude Desktop export](https://claude.com/docs/third-party/claude-desktop/import.md#move-your-data-to-another-device) or a folder, and the projects and scheduled tasks of an export that they imported with **Import as my own**
+* Sessions that users imported from a [Claude Desktop export](https://claude.com/docs/third-party/claude-desktop/move-to-new-device.md#move-data-with-an-export) or a folder, and the projects and scheduled tasks of an export that they imported with **Import as my own**
 
 ### What is not migrated
 

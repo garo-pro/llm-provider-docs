@@ -82,7 +82,7 @@ Claude Desktop on 3P is administered from the web-based [admin console](https://
 > * [Organization announcement](https://claude.com/docs/third-party/claude-desktop/configuration.md#organizationannouncement)
 > * [MCP server allowlist](https://claude.com/docs/third-party/claude-desktop/extensions.md#controlling-user-extensions)
 > * [Feature toggles](https://claude.com/docs/third-party/claude-desktop/configuration.md#capabilities)
-> * [Auto-updates](https://claude.com/docs/third-party/claude-desktop/installation.md#updates)
+> * [Auto-updates](https://claude.com/docs/third-party/claude-desktop/updates.md)
 > * [Per-user usage caps](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencemaxtokensperwindow)
 > * [User management via UI](https://claude.com/docs/third-party/claude-desktop/admin-console.md#connect-your-identity-provider)
 > * [RBAC](https://claude.com/docs/third-party/claude-desktop/admin-console.md#per-group-permission-policies)

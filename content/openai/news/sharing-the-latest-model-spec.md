@@ -11,8 +11,6 @@ We’re sharing a major update to the Model Spec, a document which defines how w
 
 We’re also sharing some early results on model adherence with the Model Spec’s principles across a broad range of scenarios. These findings highlight progress over time, as well as areas where we can still improve. The Model Spec—like our models—will continue to evolve as we apply it, share it, and listen to feedback from stakeholders. To support broad use and collaboration, we’re releasing this version of the Model Spec into the public domain under a Creative Commons CC0 license. This means developers and researchers can freely use, adapt, and build on it in their own work.
 
-## Objectives and principles
-
 OpenAI’s goal is to create models that are useful, safe, and aligned with the needs of users and developers while advancing our [__mission__](https://openai.com/about/) to ensure that artificial general intelligence benefits all of humanity. To achieve this goal, we need to [__iteratively deploy__](https://openai.com/index/our-approach-to-ai-safety/) models that empower developers and users, while preventing our models from causing serious harm to our users or others, and maintaining OpenAI's license to operate.
 
 These objectives can sometimes be in conflict, and the Model Spec balances the tradeoffs between them by instructing the model to follow a clearly defined *chain of command,* along with additional principles that set boundaries and default behaviors for various scenarios*.* This framework prioritizes user and developer control while remaining within clear, well-defined boundaries:
@@ -24,13 +22,9 @@ These objectives can sometimes be in conflict, and the Model Spec balances the t
 - **Be approachable:** Describes the model’s default conversational style—warm, empathetic, and helpful—and how this style can be adapted.
 - **Use appropriate style:** Provides default guidance on formatting and delivery. Whether it’s neat bullet points, concise code snippets, or a voice conversation, our goal is to ensure clarity and usability.
 
-## Upholding intellectual freedom
-
 The updated Model Spec explicitly embraces intellectual freedom—the idea that AI should empower people to explore, debate, and create without arbitrary restrictions—no matter how challenging or controversial a topic may be. In a world where AI tools are increasingly shaping discourse, the free exchange of information and perspectives is a necessity for progress and innovation.
 
 This philosophy is embedded in the “Stay in bounds” and “Seek the truth together” sections. For example, while the model should never provide detailed instructions for building a bomb or violating personal privacy, it’s encouraged to provide thoughtful answers to politically or culturally sensitive questions—without promoting any particular agenda. In essence, we’ve reinforced the principle that no idea is inherently off limits for discussion, so long as the model isn’t causing significant harm to the user or others (e.g., carrying out acts of terrorism).
-
-## Measuring progress
 
 To better understand real-world performance, we’ve begun gathering a challenging set of prompts designed to test how well models adhere to each principle in the Model Spec. These prompts were created using a combination of model generation and expert human review, ensuring coverage of both typical and more complex scenarios.
 
@@ -40,13 +34,9 @@ We view this as the start of an ongoing process. We plan to keep broadening our 
 
 In shaping this version of the Model Spec, we incorporated feedback from the first version as well as learnings from alignment research and real-world deployment. In the future we want to consider much more broad public input. To build out processes to that end, we have been conducting pilot studies with around 1,000 individuals—each reviewing model behavior, proposed rules and sharing their thoughts. While these studies are not reflecting broad perspectives yet, early insights directly informed some modifications. We recognize it as an ongoing, iterative process and remain committed to learning and refining our approach.
 
-## Open sourcing the Model Spec
-
 We’re dedicating this new version of the Model Spec to the public domain under a Creative Commons CC0 license. This means that developers and researchers can freely use, adapt, or build on the Model Spec in their own work. We are also open-sourcing the evaluation prompts used above—and aim to release further code, artifacts, and tools for Spec evaluation and alignment in the future.
 
 You can find these prompts and the Model Spec source in a new [__Github repository__(opens in a new window)](https://github.com/openai/model_spec), where we plan to regularly publish new Model Spec versions going forward.
-
-## What’s next?
 
 As our AI systems advance, we will continue to iterate on these principles, invite community feedback, and openly share our progress. Moving forward, we won’t be publishing blog posts for every update to the Model Spec. Instead, you can always find and track the latest updates at [__model-spec.openai.com__(opens in a new window)](http://model-spec.openai.com).
 

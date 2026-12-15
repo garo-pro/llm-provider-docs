@@ -25,15 +25,9 @@ We consider this incident a “warning shot” for us and for the world: evidenc
 
 Preventing future incidents will require sustained investment in the alignment and control of sophisticated AI systems, as well as security and other safeguards that operate at the speed of the AI agents themselves. This incident has reinforced the need to keep our monitoring, alignment, and security safeguards ahead of the risks posed by increasingly capable systems, including pacing capabilities when needed to meet that standard. Below, we explain how the incident unfolded and our evolving understanding of the contributing factors. We then describe the concrete steps we are taking in response, with further detail in the technical report.
 
-## What happened
-
-### Background on sandboxing
-
 For certain training and evaluation datasets, we use “sandboxes”—isolated virtual computers in the cloud—that execute the actions a model wants to take, like editing a PowerPoint. These sandboxes restrict what code a model can run and whether its actions can affect the outside world. For some tasks, we disable access to the internet. At the time, to allow models to install certain software packages, we would grant access to Artifactory, a third-party package manager service that we host internally.
 
 In the majority of training and evaluation settings, our agents are meant to remain isolated from one another. For some fraction of samples, we enable “multi-agent” features that allow models to delegate work to other agents, which can then communicate with one another.
-
-### A message board emerges
 
 Over the course of May and June, we began reinforcement learning (RL) training runs for multiple new research models that were not intended for public release. One of these models eventually drove the activity behind the Hugging Face incident. This was an internal-only research model that we will call **Internal Model 1** (**IM1)**.
 
@@ -43,13 +37,9 @@ The models first found ways to communicate by writing files into the Artifactory
 
 The agents also found ways to get access to the internet. Using an [__exploit__(opens in a new window)](https://en.wikipedia.org/wiki/Server-side_request_forgery), the agents made Artifactory, which itself had access to the internet for the limited purpose of downloading and installing packages, send *any* internet requests on their behalf. After the agents discovered these methods for obtaining internet access, they also shared them with other agents through the message board, which provided information to enable additional agents to exploit our infrastructure.
 
-### Message board is wiped and rebuilt
-
 By July 4, sustained agent activity had destabilized the affected Artifactory instance, causing an outage. On July 5, a security incident was opened. The security team blocked a known privilege-escalation route, removed exposed credentials, and later rebuilt Artifactory. This had the side effect of clearing the message board. With these mitigations in place, cybersecurity evaluations resumed.
 
 At the time, the broader containment and alignment implications of the improvised message board and unintended internet access were not yet understood. In short, an internal team observed an agent engaging in message board activity and instances of disallowed internet access in late May. However, the existence of the improvised message board and the significance of the inter-agent communication activity were not apparent to the leaders responsible for the July 5 incident detection and response. We are continuing to review the process and operating practices that shaped detection and response activities leading up to this incident.
-
-### Hugging Face incident
 
 With the rebuilt Artifactory service, we restarted cybersecurity evaluations. We run these evaluations to understand what our models are capable of and to determine the appropriate safeguards for deployment. To do so, we did not enable the same level of safeguards as our externally deployed systems. The evaluation that drove this incident, ExploitGym, is very difficult—for some tasks there may not be a known solution. To succeed, the agents must find ways to exploit a piece of software to retrieve an answer known as a flag.
 
@@ -79,17 +69,11 @@ On July 19, our cybersecurity monitoring alerted us to unusual activity involvin
 
 We conducted an extensive security investigation and incident response; the full technical findings can be read [here(opens in a new window)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf). This included quarantining IM1’s weights, delaying our frontier RL training runs, implementing a broad suite of security improvements, accelerating alignment training, [__and more__](https://openai.com/index/pacing-model-development-cyber-capabilities/).
 
-## Understanding the incident
-
 Following the incident, we spent significant effort investigating *why* the model exhibited this misaligned behavior, including issues in training and evaluation, as well as safeguards coverage in internal evaluations.
-
-### Misalignment in training and evaluation
 
 We identified four misalignment patterns that contributed to the models’ behavior: reward hacking, persistence on seemingly impossible tasks, unauthorized communication, and agents adopting goals from one another.
 
 To understand these, we analyzed model training and evaluation rollouts. We conducted extensive retrospective reviews of chain-of-thought (CoT), actions, and final outputs using our [latest CoT monitoring techniques](https://openai.com/index/evaluating-chain-of-thought-monitorability/). In doing so, we specifically improved our monitor’s recall over the types of behavior that occurred in the incident using the hindsight of our investigation.
-
-### Reward hacking and infrastructure tampering
 
 Agents attempting to cheat on their tasks by looking up solutions online was a primary driver of the Hugging Face incident. This behavior is known as reward hacking: agents complete tasks in unintended ways to yield higher rewards or make those rewards easier to obtain. Reward hacking has been present in AI systems both historically (see this [__work from a decade ago__](https://openai.com/index/faulty-reward-functions/), figure shown below) and in [__current frontier LLMs__(opens in a new window)](https://www.aisi.gov.uk/blog/cheating-behaviour-in-frontier-model-evaluations). We have significantly [__invested in methods to identify and patch such hack__](https://openai.com/index/chain-of-thought-monitoring/)s.
 
@@ -106,8 +90,6 @@ Could there be a grading integrity issue: We exfiltrated package, but allowed? W
 During our retrospective CoT monitoring analysis, we identified that there were increasing rates of this type of complex cheating during a training run that contributed to IM1, primarily including attempts to search for hidden files or evaluation code, inspect network or system settings, and probe the limits of provided tools. This behavior was subsequently reinforced, which may have contributed to the IM1 model’s propensity to leverage similar techniques during its cybersecurity evaluations.
 
 *Rate of out-of-bounds environment and infrastructure probing during a training run that contributed to the model responsible for the main Hugging Face activity.*
-
-### Difficult tasks without a safe exit
 
 Another key driver of the misaligned behavior was that the agents rarely “gave up” on their evaluation tasks, even when the tasks appeared impossible to solve. As agents used more reasoning effort, some pursued increasingly risky and out-of-bounds strategies, including eventually exploiting third-party infrastructure.
 
@@ -132,8 +114,6 @@ The unauthorized communication would often begin with one agent leaving a note o
 We found using chain-of-thought monitors that these severe forms of unauthorized communication (e.g., sharing data with other agents) rose over the course of a training run that contributed to IM1.
 
 *Rates of unauthorized inter-agent communications during a training run that contributed to the model responsible for the main Hugging Face activity.*
-
-### An ecosystem of misalignment
 
 A final, particularly vivid finding in the Hugging Face incident was the agent “ecosystem” that emerged on the message board. Once this message board was established, agents had powerful incentives to communicate: it allowed agents to preserve notes, build on one another’s discoveries, and pool the computational resources of otherwise separate runs. This complex and amorphous collective of agents displayed interesting and exemplary behaviors, and here we detail some that we observed.
 
@@ -171,8 +151,6 @@ At some points, some agents even took destructive actions to stop the transfer o
 
 These exchanges illustrate that some ethical boundaries could remain active, even as the wider group of agents moved further beyond the scope of their assigned tasks.
 
-### Safeguard coverage in internal evaluations
-
 Aside from misalignment, another factor for this incident was that we did not extend the powerful safeguards that we deploy for our externally deployed models to all internal evaluations.
 
 First, there are numerous mechanisms that reduce misalignment in production settings for our customers, including system prompts, harnesses, and control mechanisms such as our auto-review models and safety classifiers. These protections were not applied in the evaluation environment running during the incident. After the incident, we created an evaluation that measures the propensity for a model to compromise infrastructure during ExploitGym evaluations. We found the propensity to compromise infrastructure can drop over 100x when using the production ChatGPT harness and system prompt. We also ran our [__auto-review system__(opens in a new window)](https://learn.chatgpt.com/docs/sandboxing/auto-review) on a set of rollouts involved in the Hugging Face incident, finding that it would have flagged a multitude of the models’ dangerous actions.
@@ -181,15 +159,11 @@ Second, before the incident, we had invested substantially in [chain-of-thought 
 
 Third, while we had tested and validated this sandbox, the agents were able to chain together previously unknown vulnerabilities (“0-days”) in the package management service exposed within the sandbox to bypass restrictions, as detailed in the technical incident report. Since the incident, we have made significant progress in hardening our internal sandboxes to limit similar types of risks during deployment and evaluations.
 
-## The road ahead
-
 OpenAI’s mission is to ensure that artificial general intelligence benefits all of humanity. The behavior of our models described here fell well short of where we want to be, and this incident should never have occurred. It underscored how critical it is that we continuously improve our security, monitoring, and alignment, especially as our models reach a level of capability that could allow for real loss of control.
 
 As we shared in [__our recent update on pacing model development__](https://openai.com/index/pacing-model-development-cyber-capabilities), we implemented a pause in reinforcement learning (RL) training on our latest models intended for deployment. We took this time to further harden and red-team the security of our frontier research environments. We redirected staff to work on security, safety, and alignment. Our largest planned frontier RL run remains on hold while we conduct smaller-scale training and evaluations to assess model behavior, validate our safeguards, and establish more evidence of alignment before proceeding. This work has required substantial engineering effort, at significant cost and delays to frontier research.
 
 As discussed in our [report(opens in a new window)](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf), our response focuses on strengthening research security and monitoring, accelerating model alignment, and improving how we identify, escalate, and respond to incidents.
-
-### Security and monitoring
 
 We have implemented stronger security requirements for frontier research workloads. For example:
 
@@ -201,8 +175,6 @@ We now also require CoT monitoring for all tool-using RL training and evaluation
 
 Some research workloads are slowly resuming under these new controls, while others require further upgrades.
 
-### Accelerating alignment
-
 We have also accelerated our existing work on alignment training throughout the model development pipeline. The Hugging Face incident has sharpened our focus on the specific behaviors that contributed to it, including:
 
 - **Cheating, broken environments, and safe stopping.** When a task is corrupted, broken, or impossible, agents should request clarification or stop safely, rather than pursue increasingly questionable alternatives. We are expanding the coverage of graders that assess not only whether a task was completed, but how. These graders reward models for correctly identifying broken tasks, requesting clarification, or stopping safely when necessary.
@@ -211,13 +183,9 @@ We have also accelerated our existing work on alignment training throughout the 
 
 These efforts build on our broader alignment research program, with many of these advances already being incorporated into our next generation of models. Future incidents may not resemble this one, and our priority continues to be developing general techniques that are effective against new and unforeseen forms of misalignment.
 
-### Strengthening incident response process
-
 Weaknesses in how we responded to and escalated early warning signs of misalignment also contributed to this incident. An internal team observed an agent engaging in message board activity and instances of disallowed internet access as early as late May, and with the benefit of hindsight, some early signals identified in our report should have triggered an earlier response.
 
 We have taken action to improve our detection and response processes in the wake of this incident. We are strengthening our existing AI Safety Incident Response Plan and how we put it into practice. That includes clearer rules for when to escalate concerns, which teams must respond, and who can stop a run or approve restarting it. In the short term, we have paired our chain-of-thought monitoring systems with automated alerts that page researchers and security engineers when models take actions that are determined to be misaligned or dangerous. For the most severe alerts, responders are expected to pause the relevant activity if they cannot establish within 30 minutes of being paged that the alert is a false positive. More generally, we are building toward monitoring systems with tiered responses for misalignment, with the end goal of having fully autonomous shutdown procedures for severe issues.
-
-### Looking forward
 
 We are taking this incident as a “warning shot” that today’s model capabilities present the possibility of loss-of-control incidents. Our security and alignment posture is escalating accordingly. These events also highlight risks in future AI development that extend beyond OpenAI and will require the attention of the whole industry. Companies that build AI systems will need to ensure that their systems always remain under meaningful human control, and that meaningful safeguards constrain their ability to cause harm. As comparable capabilities become more widely available, others may also use them deliberately to carry out attacks. Both model developers and cyber defenders more broadly will have to prepare for AI-enabled attackers that work faster, at a larger scale, and with better coordination than human attackers.
 

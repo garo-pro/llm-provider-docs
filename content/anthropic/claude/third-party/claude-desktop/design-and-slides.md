@@ -14,11 +14,7 @@ agent:
 
 > Turn on Design and Slides in Claude Desktop on 3P so that users can make designs and slide decks with Claude, and give Claude your brand with a design system
 
-> [!NOTE]
->
-> Design and Slides are in beta. They're off by default.
-
-Design and Slides let users of [Claude Desktop on third-party (3P)](https://claude.com/docs/third-party/claude-desktop/overview.md) ask Claude for a slide deck or a design, such as a wireframe, and directly edit the result in the artifact. With design systems, you can provide brand and style templates that Claude follows when it creates designs and slides. Design and Slides require Claude Desktop 4.16336.0 or later.
+Design and Slides let users of [Claude Desktop on third-party (3P)](https://claude.com/docs/third-party/claude-desktop/overview.md) ask Claude for a slide deck or a design, such as a wireframe, and directly edit the result in the artifact. With design systems, you can provide brand and style templates that Claude follows when it creates designs and slides. Design and Slides require Claude Desktop 4.16336.0 or later, and they're off by default.
 
 ## Turn on Design and Slides
 
@@ -61,8 +57,8 @@ These restrictions apply to Design and Slides in Claude Desktop on 3P:
 * **Comments**: users can comment on designs and decks. They can also send a comment to Claude, with **Send to Claude** or `@claude`. The comment goes to the chat or task that the design or deck was last open beside, or else to the one that made it. If neither is available, a comment sent from the design's or deck's own page starts a new task, unless the Claude tab is off. Claude's comment tools show Claude only the comment threads sent to Claude. Claude can reply to those threads and mark them as resolved without asking the user.
 * **Export**: designs export to HTML, PDF, and PNG, and **Entire project (.zip)** exports a design's pages, files, and uploads. Decks export to PowerPoint, PDF, and HTML. In Claude Desktop 6.28899.2 or later, users can also export a slide as PNG. Users can't export a design to PowerPoint, or send designs and decks to Google Slides, other tools, or Claude Code.
 * **Connectors**: designs and decks can't use connectors.
-* **Web content**: designs and decks don't load images, fonts, or scripts from the web in Claude Desktop. Their exported HTML files can, when someone opens them in a browser.
-* **Migration**: the [migration to Claude Enterprise](https://claude.com/docs/third-party/claude-desktop/move-to-claude-enterprise.md) leaves out designs, decks, and the design systems that users added on the computer. Before you move to Claude Enterprise, have users export to files the designs and decks that they need. The originals stay on the computer. In Claude Desktop 7.37095.0 or later, the [automatic import of earlier third-party sessions](https://claude.com/docs/third-party/claude-desktop/import.md#automatic-import-of-earlier-third-party-sessions) includes designs and decks. In Claude Desktop 18.19841.0 or later, a [Claude Desktop export](https://claude.com/docs/third-party/claude-desktop/import.md#what-a-claude-desktop-export-moves) also includes designs and decks. The automatic import and the export leave out the design systems that users added on the computer. To use those design systems on a new device, users [add the design systems again](#add-a-design-system-on-one-computer) on the new device.
+* **Web content**: designs and decks don't load images, fonts, or scripts from the web in Claude Desktop. Their exported HTML files can, when someone opens them in a browser. In Claude Desktop 18.57950.0 or later, links in designs and decks open in the user's web browser.
+* **Migration**: the [migration to Claude Enterprise](https://claude.com/docs/third-party/claude-desktop/move-to-claude-enterprise.md) leaves out designs, decks, and the design systems that users added on the computer. Before you move to Claude Enterprise, have users export to files the designs and decks that they need. The originals stay on the computer. In Claude Desktop 7.37095.0 or later, the [automatic import of earlier third-party sessions](https://claude.com/docs/third-party/claude-desktop/import.md#automatic-import-of-earlier-third-party-sessions) includes designs and decks. In Claude Desktop 18.19841.0 or later, a [Claude Desktop export](https://claude.com/docs/third-party/claude-desktop/move-to-new-device.md#what-a-claude-desktop-export-moves) also includes designs and decks. The automatic import and the export leave out the design systems that users added on the computer. To use those design systems on a new device, users [add the design systems again](#add-a-design-system-on-one-computer) on the new device.
 
 ## Design systems
 

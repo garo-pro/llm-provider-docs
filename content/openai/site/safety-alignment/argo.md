@@ -3,8 +3,6 @@ Title: Interpreting Black Box Reward Models
 URL Source: https://openai.com/safety-alignment/argo
 
 Markdown Content:
-# Interpreting Black Box Reward Models
-
 Paloma Sodhi, Yueheng Li, Jessica Landon, Eric Wallace, Kai Chen
 
 Published: March 11, 2026

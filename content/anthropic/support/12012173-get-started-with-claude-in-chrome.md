@@ -34,7 +34,7 @@ Follow these steps to connect Claude in Chrome in your desktop app:
 
 1. Click your initials in the lower left corner, then select “Settings.”
 
-2. Navigate to "Customize," then "Connectors."
+2. Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 3. Find **Claude in Chrome** in the list and click “Configure.”
 

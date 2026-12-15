@@ -15,8 +15,6 @@ ACKTR (pronounced “actor”)—Actor Critic using Kronecker-factored Trust Reg
 
 ACKTR combines three distinct techniques: [actor-critic methods(opens in a new window)](https://arxiv.org/abs/1602.01783), [trust region optimization(opens in a new window)](https://arxiv.org/abs/1502.05477) for more consistent improvement, and [distributed(opens in a new window)](https://jimmylba.github.io/papers/nsync.pdf) [Kronecker(opens in a new window)](https://arxiv.org/abs/1503.05671) [factorization(opens in a new window)](https://arxiv.org/abs/1602.01407) to improve sample efficiency and scalability.
 
-## Sample and computational efficiency
-
 For machine learning algorithms, two costs are important to consider: sample complexity and computational complexity. Sample complexity refers to the number of timesteps of interaction between the agent and its environment, and computational complexity refers to the amount of numerical operations that must be performed.
 
 ACKTR has better sample complexity than first-order methods such as A2C because it takes a step in the *natural gradient* direction, rather than the gradient direction (or a rescaled version as in ADAM). The natural gradient gives us the direction in parameter space that achieves the largest (instantaneous) improvement in the objective per unit of change in the output distribution of the network, as measured using the KL-divergence. By limiting the KL divergence, we ensure that the new policy does not behave radically differently than the old one, which could cause a collapse in performance.
@@ -24,8 +22,6 @@ ACKTR has better sample complexity than first-order methods such as A2C because 
 As for computational complexity, the KFAC update used by ACKTR is only 10–25% more expensive per update step than a standard gradient update. This contrasts with methods like TRPO (i.e, Hessian-free optimization), which requires a more expensive conjugate-gradient computation.
 
 In the following video you can see comparisons at different timesteps between agents trained with ACKTR to solve the game Q-Bert and those trained with A2C. ACKTR agents get higher scores than ones trained with A2C.
-
-## Baseline and benchmarks
 
 This release includes an OpenAI baseline release of ACKTR, as well as a release of A2C.
 
@@ -36,8 +32,6 @@ We’re also publishing [benchmarks(opens in a new window)](https://github.com/
 ACKTR performance also scales well with batch size because it not only derives a gradient estimate from the information in each batch, but also uses the information to approximate the local curvature in the parameter space. This feature is particularly favorable for large scale distributed training, in which large batch sizes are used.
 
 ![Charts](https://images.ctfassets.net/kftzwdyauwt9/d5759148-7504-43e9-660f19663dee/72ebaa7bc484c87eef8ea1eeb6558772/WX20170817-2202062x-3.png?w=3840&q=90&fm=webp)
-
-## A2C and A3C
 
 The Asynchronous Advantage Actor Critic method (A3C) has been very influential since the [paper(opens in a new window)](https://arxiv.org/abs/1602.01783) was published. The algorithm combines a few key ideas:
 

@@ -3,8 +3,6 @@ Title: Meet LASER: Recursive sampling for safer conversations
 URL Source: https://openai.com/safety-alignment/laser
 
 Markdown Content:
-# Meet LASER: Recursive sampling for safer conversations
-
 Isak Czeresnia Etinger
 
 Published: October 6, 2026

@@ -51,6 +51,18 @@ While the **Design systems** setting is off, no one can pick a design system for
 
 - **Sheets and Whiteboards (beta):** On by default on Team plans, and off on Enterprise plans until an owner turns them on.
 
+### Legal templates
+
+Legal templates are ready-made artifacts for legal work that users can copy and customize. They're part of artifacts and don't have their own setting.
+
+To limit access to legal templates, you can:
+
+- **Turn off Artifacts for your organization:** Users can't open legal templates, including from a direct link. This also stops everyone from using your organization's other artifacts, as described in **[Turn on artifacts for your organization](#h_a0b92f2aa4)**.
+
+- **Leave the Artifacts capability out of a custom role (Enterprise plans):** Users in that role can't copy legal templates. They also can't create, edit, publish, or share any other artifacts.
+
+The settings under **Templates** and the Legal plugin setting don't control access to legal templates.
+
 ## Manage Claude Data beta features
 
 Certified queries and live sharing have their own settings under **Data** in **Templates**. These settings are hidden when **Data** is off. Both are on by default on Team plans and off by default on Enterprise plans.
@@ -68,7 +80,7 @@ Learn more in **[Get started with Claude Data](https://support.claude.com/en/art
 
 ## Projects from standalone Claude Design
 
-The standalone version of Claude Design closed on December 14, 2026. From the **Artifacts** tab (called **Library** for some accounts), users can move or download projects that haven't moved. Keep **Claude Design [standalone]** on in **[Organization settings > Claude Design](https://claude.ai/admin-settings/claude-design)**. While it's off, users can't move or download their projects.
+The standalone version of Claude Design closed on December 14, 2026. From the **Artifacts** tab, users can move or download projects that haven't moved. Keep **Claude Design [standalone]** on in **[Organization settings > Claude Design](https://claude.ai/admin-settings/claude-design)**. While it's off, users can't move or download their projects.
 
 A project or design system that moves to Claude becomes an artifact. To let users move their projects and move their design systems, keep **Artifacts** and **Design systems** on for your organization. On Enterprise plans with custom roles, each user's role needs them too. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 

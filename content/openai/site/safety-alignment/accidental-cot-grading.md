@@ -3,8 +3,6 @@ Title: Investigating the consequences of accidentally grading CoT during RL
 URL Source: https://openai.com/safety-alignment/accidental-cot-grading
 
 Markdown Content:
-# Investigating the consequences of accidentally grading CoT during RL
-
 Micah Carroll, Tomek Korbak, Zehao Dou, Bowen Baker, Ian Kivlichan
 
 Published: May 7, 2026

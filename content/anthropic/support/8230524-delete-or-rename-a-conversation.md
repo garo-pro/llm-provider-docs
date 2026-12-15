@@ -20,11 +20,11 @@ You can delete or rename your conversations with Claude at any time. This articl
 
 **To delete multiple conversations at once:**
 
-1. Go to your recent chats (**[claude.ai/recents](https://claude.ai/recents)**).
+1. Go to **[your recent chats](https://claude.ai/recents)**. In your library, select the "Chats" tab, or set **Type** to "Chats" (on **Recents** if you see tabs), so that "Select all" doesn't pick artifacts too.
 
 2. Hover over the conversation you want to delete and click the "⋮" button on the right side.
 
-3. Click "Select." If you don't see it, click the filter icon first.
+3. Click "Select." If you don't see it, click the filter icon first. If your library has a **Chats** tab, hover over a chat, click "···," then "Select." If your library has tabs but no **Chats** tab, hover over a chat in **Recents** and select its checkbox.
 
 4. Click the checkbox on the left side of additional conversations you want to delete, or click "Select all" at the top.
 

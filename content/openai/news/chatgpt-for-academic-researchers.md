@@ -21,8 +21,6 @@ For institutions with ChatGPT Edu, free access granted through this program will
 
 ChatGPT for Academic Researchers is part of a commitment of more than $250 million through 2027 to support external scientific research and discovery. That includes [NextGenAI](https://openai.com/index/introducing-nextgenai/), our $50 million initiative supporting research institutions, and our work with the Department of Energy’s [Genesis Mission](https://openai.com/index/advancing-the-next-era-of-national-science/) to bring frontier AI to researchers at national laboratories and universities. Together, these efforts reflect our belief that scientific progress accelerates when more researchers have the tools to pursue their own ideas.
 
-## AI is accelerating research
-
 AI is becoming a more capable research tool faster than many expected. Each week, roughly 1.3 million people use ChatGPT for advanced science and mathematics, generating about 8.4 million messages.
 
 The shift is especially visible in mathematics. In the past six months, AI has moved from occasional use on isolated problems to a more regular part of mathematical research. A growing number of papers now acknowledge ChatGPT’s contribution, reflecting how quickly researchers are adopting these tools in their work.
@@ -41,8 +39,6 @@ Share of scientific requests by estimated active human work time and scientist A
 
 Our strategy is not to decide which scientific problems deserve attention or try to solve them all ourselves. It is to put capable tools in the hands of the research community and let researchers pursue the questions they know best.
 
-## What participants will get
-
 Participants will receive free access to our frontier models across ChatGPT, ChatGPT Work, and Codex, including the [GPT‑5.6](https://openai.com/index/gpt-5-6/) family of models at launch. They will also have expanded deep research, higher usage limits, and larger context windows. Together, these capabilities support scientific reasoning, agentic execution, and research workflows across disciplines.
 
 GPT‑5.6 Terra balances capability and efficiency for everyday research, GPT‑5.6 Luna provides faster responses for lighter-weight tasks, and GPT‑5.6 Sol tackles the most difficult scientific and mathematical problems. On FrontierMath Tier 4, which measures research-level mathematical reasoning, GPT‑5.6 Sol scores 83%, compared with 72.5% for GPT‑5.5. On GeneBench Pro, which evaluates complex biological data analysis and scientific reasoning, GPT‑5.6 Sol Pro solves 31.5% of tasks.
@@ -55,15 +51,11 @@ Representative examples of skills, connectors, and tools available across ChatGP
 
 Codex can help write and debug code, analyze datasets, and build reproducible workflows. ChatGPT Work can support longer projects such as finding funding opportunities, preparing grant applications, reviewing literature, drafting manuscripts, and creating materials to communicate results.
 
-## Training and research support
-
 Researchers will have different starting points with AI. Some may be using these tools for the first time; others may be developing advanced applications in their fields.
 
 The program will offer training tailored to different levels of experience, from getting started and improving workflows to advanced research applications. Participants will have access to specialists familiar with research workflows, including help integrating these tools into their work.
 
 As we see what researchers discover, we plan to create more opportunities for researchers to share practical approaches, learn from one another, and highlight uses across disciplines. Their feedback will help us understand where our models are useful, where they fall short, and how to make them more valuable to the research community.
-
-## How to apply
 
 The initial program is open to qualifying researchers at selected academic institutions. Eligible institutions must be recognized, degree-granting colleges or universities with a high level of research activity.
 

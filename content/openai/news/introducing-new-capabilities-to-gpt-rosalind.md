@@ -15,33 +15,21 @@ Progress in life sciences depends on synthesizing data and evidence across scale
 
 GPT‑Rosalind is available to eligible organizations globally through our trusted-access deployment structure.
 
-## Improving performance on scientifically-valuable tasks
-
 In order to measure and continuously improve the real-world impact of GPT‑Rosalind, we designed LifeSciBench, an externally expert-judged benchmark focused on foundational aspects in life sciences research. Unlike existing benchmarks that evaluate a single component of model performance or biological domain in isolation, LifeSciBench takes an end-to-end view of scientifically valuable work by drawing tasks from six workflow areas central to life sciences research: evidence handling, analysis, design and optimization, scientific reasoning, validation and operations, and translation and communication. We use this benchmark to align progress with the needs and realities of life sciences research.
 
 GPT‑Rosalind leads performance across scientifically-valuable tasks identified by industry and academic experts.
-
-## Stronger scientific reasoning
-
-### Medicinal chemistry
 
 GPT‑Rosalind achieves industry-leading performance in medicinal chemistry, a field focused on turning molecules into useful drugs. We designed MedChemBench to reflect realistic medicinal chemistry workflows, evaluating multimodal chemical structure understanding; structure-activity relationship (SAR); prediction of drug potency, toxicity, and absorption, distribution, metabolism, excretion (ADME); multiparameter lead-optimization decision-making; and retrosynthesis. GPT‑Rosalind out-performs GPT‑5.5 at 27.5% vs. 25.1% on MedChemBench, while using 7.2% fewer tokens.
 
 GPT‑Rosalind shows better multimodal synthesis and mechanistic reasoning in medicinal chemistry.
 
-### Genomics and quantitative biology
-
 On GeneBench, our agentic evaluation on long horizon, end-to-end analysis in genomics and quantitative biology, GPT‑Rosalind uses 31% fewer tokens than GPT‑5.5 while achieving a higher accuracy of 21.6% vs. 20.4%. GeneBench assesses agentic performance on long-horizon quantitative tasks: based on realistic scientific data, can an agent plan valid analysis, QC, modeling, and corrections to arrive at decision-relative answers? Included problems span a variety of domains, including functional genomics, spatial transcriptomics, proteomics, epigenomics, and applied genetics.
 
 GPT‑Rosalind uses 31% fewer tokens than GPT‑5.5 while improving accuracy.
 
-### Assisting real-world lab work
-
 We introduce a new evaluation to test GPT‑Rosalind’s ability to help scientists conducting lab work in the real world. LabWorkBench tests the model's ability to link perturbations to experimental outcomes in real wet lab protocols used by scientists, for the purposes ranging from troubleshooting to optimization. The data used by LabWorkBench are proprietary and thus uncontaminated. GPT‑Rosalind scores 63.2% vs. GPT‑5.5 at 55.8%, while using 5.3% fewer tokens.
 
 On real wet lab protocol assistance, GPT‑Rosalind shows significant gains over GPT‑5.5 while improving token efficiency.
-
-## From reasoning to executed workflows
 
 We built the [Life Sciences Research(opens in a new window)](https://github.com/openai/plugins/tree/main/plugins/life-science-research) and [Life Sciences NGS Analysis(opens in a new window)](https://github.com/openai/plugins/tree/main/plugins/ngs-analysis) plugins to extend the increased intelligence of [GPT‑Rosalind](https://openai.com/rosalind/) with a practical execution layer for repeatable scientific workflows. Together, these plugins bring sourced evidence retrieval, biological interpretation, and bioinformatics execution into the same workspace, helping researchers connect external evidence with internal omics analyses while preserving artifacts and provenance. All users can now access both plugins through Codex. Qualified GPT‑Rosalind enterprise users can additionally use GPT‑Rosalind to power these plugins.
 
@@ -65,8 +53,6 @@ Bulk RNA-seq FASTQ QC
 
 Turn a bulk RNA-seq sample sheet, FASTQ bundle, and reference files into a QC-reviewed counts bundle you can inspect and reuse in Codex. The Life Sciences NGS Analysis plugin routes the request, validates the inputs, and returns an auditable run envelope with MultiQC, Salmon matrices, provenance, and explicit caveats.
 
-## Expanded access for trusted organizations
-
 We are expanding access to the [GPT‑Rosalind](https://openai.com/rosalind/) series to eligible organizations globally. GPT‑Rosalind will be available through our trusted-access deployment structure for organizations that are conducting legitimate scientific research with clear public benefit, have strong governance and safety oversight, and controlled access with enterprise-grade security.
 
 As part of this global expansion, we’re excited to help support Novo Nordisk’s mission of bringing innovative treatment options to patients faster by helping scale their medical research with GPT‑Rosalind. Novo Nordisk is leveraging frontier AI capabilities to help researchers analyze complex datasets, uncover useful patterns, and test hypotheses more quickly. GPT‑Rosalind’s stronger biological understanding will help teams connect evidence across literature, genomics, transcriptomics, sequence, structure, and experimental results, making it easier to move from data to clearer research decisions.
@@ -76,8 +62,6 @@ As part of this global expansion, we’re excited to help support Novo Nordisk�
 Mishal Patel, Group Vice President, AI & Digital Innovation, R&D - Novo Nordisk
 
 We are also now offering an OpenAI managed workspace for qualified organizations without an Enterprise account.
-
-## What’s next
 
 The updated GPT‑Rosalind is the next step in our broader commitment to building AI systems that can help accelerate scientific discovery while ensuring that advanced biological capabilities are deployed with appropriate safeguards. We will continue improving the model’s biological reasoning, expanding support for tool-heavy and long-horizon research workflows, and working with qualified organizations across regions to evaluate real-world impact.
 

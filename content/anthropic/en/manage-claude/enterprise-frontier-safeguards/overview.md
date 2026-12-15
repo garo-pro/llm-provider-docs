@@ -58,6 +58,8 @@ EFS covers requests to the Messages API in a workspace configured for EFS regard
 
 If your company has a Business Associate Agreement (BAA) with Anthropic, EFS is not currently available for your organization.
 
+On Claude Platform, accepting the terms gives access to EFS only to organizations that [don’t process protected health information (PHI)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#phi).
+
 To get EFS, follow these steps:
 
 1. If the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console already shows **Enterprise Frontier Safeguards**, skip to step 2. Otherwise, contact your Anthropic account team to request access. If you don’t have an account team, complete the [Enterprise Frontier Safeguards request form](https://claude.com/form/enterprise-frontier-safeguards).

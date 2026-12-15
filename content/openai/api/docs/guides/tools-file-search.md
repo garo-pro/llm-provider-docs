@@ -711,6 +711,10 @@ puts(response)
 ```
 
 
+### Balancing semantic and keyword matches
+
+In the [file search tool](https://developers.openai.com/api/reference/resources/responses/methods/create), set `hybrid_search` under `ranking_options`. Increase `embedding_weight` to favor similar meanings or `text_weight` to favor matching keywords. Set both weights to nonnegative values. At least one must be greater than zero.
+
 ### Include search results in the response
 
 While you can see annotations (references to files) in the output text, the file search call will not return search results by default.

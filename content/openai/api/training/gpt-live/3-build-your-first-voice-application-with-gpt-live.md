@@ -303,6 +303,7 @@ Create `index.html` alongside `server.ts` with this structure, then paste the br
 ```
 
 ```typescript
+"use strict";
 const start = document.createElement("button");
 start.textContent = "Start conversation";
 const stop = document.createElement("button");

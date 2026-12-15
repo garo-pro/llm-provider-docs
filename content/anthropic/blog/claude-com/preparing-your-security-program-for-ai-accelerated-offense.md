@@ -21,7 +21,7 @@ We’ll update this guidance as we and our Project Glasswing partners continue o
 
 ### **1. Close your patch gap**
 
-AI models are very effective at recognizing the signatures of known, already-patched vulnerabilities in unpatched systems. Reversing a patch into a working exploit is exactly the kind of mechanical analysis at which these models excel. This means that the window between a patch being published and an exploit becoming available is shrinking.
+AI models are very effective at recognizing the signatures of known, already-patched vulnerabilities in unpatched systems. Reversing a patch into a working exploit is exactly the kind of mechanical analysis at which these models excel. This means that the [window between a patch being published and an exploit becoming available](https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition) is shrinking.
 
 - *Patch everything on the [CISA Known Exploited Vulnerabilities (KEV) catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) immediately.* This catalog contains vulnerabilities that are confirmed to be under active exploitation. Anything on this list which is reachable from a network should be treated as an emergency.
 - *Use [EPSS](https://www.first.org/epss/) to prioritize the rest.* Exploit Prediction Scoring System (EPSS) provides a daily-updated probability that a given Common Vulnerability and Exposure (CVE) will be exploited in the next 30 days. Patching the KEV list first and then everything above a chosen EPSS threshold will help you turn thousands of open CVEs into a manageable queue.

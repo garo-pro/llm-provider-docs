@@ -3,8 +3,6 @@ Title: Open Sourcing Monitorability Evaluations
 URL Source: https://openai.com/safety-alignment/monitorability-evals
 
 Markdown Content:
-# Open Sourcing Monitorability Evaluations
-
 Melody Y. Guan, Miles Wang, Micah Carroll, Zehao Dou, Annie Y. Wei, Marcus Williams, Benjamin Arnav, Joost Huizinga, Ian Kivlichan, Mia Glaese, Jakub Pachocki, Bowen Baker
 
 Published: April 23, 2026

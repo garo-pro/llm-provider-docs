@@ -13,8 +13,6 @@ Like our original [Requests for Research(opens in a new window)](https://github
 
 (Also, if you don’t have deep learning background but want to learn to solve problems like these, please apply for our [Fellowship(opens in a new window)](https://jobs.lever.co/openai/54ddfefe-6483-4bba-a828-11a156eae7eb) program!)
 
-## Warmups
-
 If you’re not sure where to begin, here are some solved starter problems.
 
 ⭐ Train an LSTM to solve the `XOR` problem: that is, given a sequence of bits, determine its parity. The [LSTM(opens in a new window)](http://colah.github.io/posts/2015-08-Understanding-LSTMs/) should consume the sequence, one bit at a time, and then output the correct answer at the sequence’s end. Test the two approaches below:
@@ -23,8 +21,6 @@ If you’re not sure where to begin, here are some solved starter problems.
 - Generate a dataset of random 100,000 binary strings, where the length of each string is independently and randomly chosen between 1 and 50. Train the LSTM. Does it succeed? What explains the difference?
 
 ⭐ Implement a clone of the classic [Snake(opens in a new window)](https://www.youtube.com/watch?v=wDbTP0B94AM) game as a [Gym(opens in a new window)](https://github.com/openai/gym) environment, and solve it with a [reinforcement learning(opens in a new window)](https://arxiv.org/abs/1707.06347) algorithm of your choice. [Tweet(opens in a new window)](https://twitter.com/openai) us videos of the agent playing. Were you able to train a policy that wins the game?
-
-## Requests for Research
 
 ⭐⭐ **Slitherin’.** Implement and solve a multiplayer clone of the classic [Snake(opens in a new window)](https://www.youtube.com/watch?v=wDbTP0B94AM) game (see [slither.io(opens in a new window)](https://slither.io/) for inspiration) as a [Gym(opens in a new window)](https://github.com/openai/gym) environment.
 

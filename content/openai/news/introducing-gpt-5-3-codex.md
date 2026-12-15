@@ -9,15 +9,9 @@ GPT‑5.3‑Codex is our first model that was instrumental in creating itself. T
 
 With GPT‑5.3‑Codex, Codex goes from an agent that can write and review code to an agent that can do nearly anything developers and professionals can do on a computer.
 
-## Frontier agentic capabilities
-
 GPT‑5.3‑Codex sets a new industry high on SWE-Bench Pro and Terminal-Bench, and shows strong performance on OSWorld and GDPval, four benchmarks we use to measure coding, agentic and real-world capabilities.
 
-### Coding
-
 GPT‑5.3‑Codex achieves state-of-the-art performance on SWE-Bench Pro, a rigorous evaluation of real-world software engineering. Where SWE‑bench Verified only tests Python, SWE‑Bench Pro spans four languages and is more contamination‑resistant, challenging, diverse and industry-relevant. It also far exceeds the previous state-of-the-art performance on Terminal-Bench 2.0, which measures the terminal skills a coding agent like Codex needs. Notably, GPT‑5.3‑Codex does so with fewer tokens than any prior model, letting users build more.
-
-### Web development
 
 Combining frontier coding capabilities, improvements in aesthetics, and compaction results in a model that can do striking work, building highly functional complex games and apps from scratch over the course of days. To test the model’s web development and long-running agentic capabilities, we asked GPT‑5.3‑Codex to build us two games: version two of the racing game from the [__Codex app launch__](https://openai.com/index/introducing-the-codex-app/), and a diving game. Using the develop web game skill and preselected, generic follow-up prompts like "fix the bug" or "improve the game", GPT‑5.3‑Codex iterated on the games autonomously over millions of tokens. Watch the trailers and play the games for yourself to see what Codex can do.
 
@@ -28,8 +22,6 @@ A diving game where you explore various reefs, collect them all to complete your
 GPT‑5.3‑Codex also better understands your intent when you ask it to make day-to-day websites, compared to GPT‑5.2‑Codex. Simple or underspecified prompts now default to sites with more functionality and sensible defaults, giving you a stronger starting canvas to bring your ideas to life.
 
 For example, we asked GPT‑5.3‑Codex and GPT‑5.2‑Codex to build two landing pages below. GPT‑5.3‑Codex automatically showed the yearly plan as a discounted monthly price, making the discount feel clear and intentional, instead of multiplying the yearly total. It also made an automatically transitioning testimonial carousel with three distinct user quotes rather than one, resulting in a page that feels more complete and production-ready by default.
-
-### Beyond coding
 
 Software engineers, designers, product managers, and data scientists do far more than generate code. GPT‑5.3‑Codex is built to support all of the work in the software lifecycle—debugging, deploying, monitoring, writing PRDs, editing copy, user research, tests, metrics, and more. Its agentic capabilities go beyond software, helping you build whatever you want to build—whether it’s slide decks or analyzing data in sheets.
 
@@ -43,13 +35,9 @@ In OSWorld-Verified, models use vision to complete diverse computer tasks. Human
 
 Together, these results across coding, frontend, and computer-use and real-world tasks show that GPT‑5.3‑Codex isn’t just better at individual tasks, but marks a step change toward a single, general-purpose agent that can reason, build, and execute across the full spectrum of real-world technical work.
 
-## An interactive collaborator
-
 As model capabilities become more powerful, the gap shifts from what agents are capable of doing to how easily humans can interact with, direct and supervise many of them working in parallel. The Codex app makes managing and directing agents much easier, and now with GPT‑5.3‑Codex it’s more interactive. With the new model, Codex provides frequent updates so you stay appraised of key decisions and progress as it works. Instead of waiting for a final output, you can interact in real time—ask questions, discuss approaches, and steer toward the solution. GPT‑5.3‑Codex talks through what it’s doing, responds to feedback, and keeps you in the loop from start to finish.
 
 Enable steering while the model works in the app in Settings > General > Follow-up behavior.
-
-## How we used Codex to train and deploy GPT‑5.3‑Codex
 
 The recent rapid Codex improvements build on the fruit of research projects spanning months or years across all of OpenAI. These research projects are being accelerated by Codex, with many researchers and engineers at OpenAI describing their job today as being fundamentally different from what it was just two months ago. Even early versions of GPT‑5.3‑Codex demonstrated exceptional capabilities, allowing our team to work with those earlier versions to improve training and support the deployment of later versions.
 
@@ -63,8 +51,6 @@ Due to GPT‑5.3‑Codex being so different from its predecessors, the data from
 
 Individually, all of these tasks are interesting examples of how Codex can help researchers and product builders. Taken together, we found that these new capabilities resulted in powerful acceleration of our research, engineering, and product teams.
 
-## Securing the cyber frontier
-
 Over recent months, we’ve seen meaningful gains in model performance on cybersecurity tasks, benefiting both developers and security professionals. In parallel, we’ve been [__preparing strengthened cyber safeguards__](https://openai.com/index/strengthening-cyber-resilience/) to support defensive use and broader ecosystem resilience.
 
 GPT‑5.3‑Codex is the first model we classify as [__High capability__](https://openai.com/index/gpt-5-3-codex-system-card/) for cybersecurity-related tasks under our [__Preparedness Framework__](https://openai.com/index/updating-our-preparedness-framework/), and the first we’ve directly trained to identify software vulnerabilities. While we don’t have definitive evidence it can automate cyber attacks end-to-end, we’re taking a precautionary approach and deploying our most comprehensive cybersecurity safety stack to date. Our mitigations include safety training, automated monitoring, trusted access for advanced capabilities, and enforcement pipelines including threat intelligence.
@@ -77,19 +63,13 @@ We’re investing in ecosystem safeguards such as expanding the private beta of 
 
 Building on our $1M Cybersecurity Grant Program launched in 2023, we’re also committing $10M in API credits to accelerate cyber defense with our most capable models, especially for open source software and critical infrastructure systems. Organizations engaged in good-faith security research can apply for API credits and support through our [__Cybersecurity Grant Program__](https://openai.com/index/openai-cybersecurity-grant-program/).
 
-## Availability & details
-
 GPT‑5.3‑Codex is available with paid ChatGPT plans, everywhere you can use Codex: the app, CLI, IDE extension and web. We are working to safely enable API access soon.
 
 With this update, we are also now running GPT‑5.3‑Codex 25% faster for Codex users, thanks to improvements in our infrastructure and inference stack, resulting in faster interactions and faster results.
 
 GPT‑5.3‑Codex was co-designed for, trained with, and served on NVIDIA GB200 NVL72 systems. We are grateful to NVIDIA for their partnership.
 
-## What’s next
-
 With GPT‑5.3‑Codex, Codex is moving beyond writing code to using it as a tool to operate a computer and complete work end to end. By pushing the frontier of what a coding agent can do, we’re also unlocking a broader class of knowledge work—from building and deploying software to researching, analyzing, and executing complex tasks. What started as a focus on being the best coding agent has become the foundation for a more general collaborator on the computer, expanding both who can build and what’s possible with Codex.
-
-## Appendix
 
 |  | **GPT‑5.3‑Codex (xhigh)** | **GPT‑5.2‑Codex (xhigh)** | **GPT‑5.2 (xhigh)** | 
 | **SWE-Bench Pro (Public)** | 56.8% | 56.4% | 55.6% | 

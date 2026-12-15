@@ -11,21 +11,13 @@ Today, we’re releasing a new version of [ChatGPT Images(opens in a new window)
 
 The new Images model is rolling out today in ChatGPT for all users, and is available in the API as GPT Image 1.5. The new Images experience in ChatGPT is also rolling out today for most users, with Business and Enterprise access coming later.
 
-## Precise edits that preserve what matter
-
 Now, when you ask for edits to an uploaded image, the model adheres to your intent more reliably—down to the small details—changing only what you ask for while keeping elements like lighting, composition, and people’s appearance consistent across inputs, outputs, and subsequent edits.
 
 This unlocks results that match your intent—more useful **photo edits**, more believable clothing and hairstyle **try-ons**, alongside **stylistic** **filters and** **conceptual transformations** that retain the essence of the original image. Together, these improvements mean ChatGPT can act as a creative studio in your pocket, capable of both practical edits and expressive reimaginings.
 
-### Editing
-
 The model excels at different types of editing—including adding, subtracting, combining, blending, and transposing—so you get the changes you want without losing what makes the image special.
 
-### Creative transformations
-
 The model’s creativity shines through transformations that change and add elements—like text and layout—to bring ideas to life, while preserving important details. These transformations work for both simple and more intricate concepts, and are easy to try using preset styles and ideas in the new [ChatGPT Images(opens in a new window)](http://chatgpt.com/images) feature—no written prompt required.
-
-### Instruction following
 
 The model follows instructions more reliably than our initial version. This enables more precise edits as well as more intricate original compositions, where relationships between elements are preserved as intended.
 
@@ -33,25 +25,15 @@ The model follows instructions more reliably than our initial version. This enab
 
 ## Previous
 
-### Text rendering
-
 The model takes another step ahead in text rendering, capable of handling denser and smaller text.
 
-### Additional quality improvements
-
 The model also improves on additional dimensions that translate to more immediately usable outputs, like rendering many small faces and how natural outputs look.
-
-## A new creation space
 
 In addition to generating images by describing what you’d like to see in a message, we’re introducing a dedicated home for [Images(opens in a new window)](http://chatgpt.com/images) in ChatGPT—available in the sidebar through the mobile app and on chatgpt.com—to make exploring and trying images faster and easier. It includes dozens of preset filters and prompts to jump-start inspiration, updated regularly to reflect emerging trends.
 
 Together, these upgrades let you create images that better match your vision, from small edits to full reimaginings.
 
-## Improvements and limitations
-
 We reran many of the examples from our initial image generation launch to evaluate performance. The model shows clear improvements across a range of cases, though results remain imperfect. While this release represents meaningful progress, there is still significant room for improvement in future iterations.
-
-## GPT Image 1.5 in the API
 
 [GPT Image 1.5 in the API(opens in a new window)](https://platform.openai.com/docs/guides/image-generation) delivers all the same improvements as ChatGPT Images: it’s stronger at image preservation and editing than GPT Image 1.
 
@@ -62,8 +44,6 @@ Image inputs and outputs are now 20% cheaper in GPT Image 1.5 as compared to GPT
 You can try the new model in the [OpenAI Playground(opens in a new window)](https://platform.openai.com/playground/images?project_id=proj_4hIdw9gTGlsjatd2DdtRLd9W), peruse the [gallery(opens in a new window)](https://platform.openai.com/docs/guides/image-generation?gallery=open), or read the [prompt guide(opens in a new window)](https://cookbook.openai.com/examples/multimodal/image-gen-1.5-prompting_guide) for inspiration.
 
 Enterprises and startups across industries, including creative tools, e-commerce, marketing software, and more are already using GPT Image 1.5.
-
-## Availability
 
 The new [ChatGPT Images(opens in a new window)](http://chatgpt.com/images) model is **rolling out now to all ChatGPT users and API users globally** today across surfaces. It works across models, so you don’t need to select anything in order to use it. The version of ChatGPT Images that launched earlier this year will remain available to all users as a [custom GPT(opens in a new window)](https://chatgpt.com/g/g-6940a876d5f4819186b4668deabcd580-4o-imagegen).
 

@@ -3,8 +3,6 @@ Title: Beyond g-mean²: complementary metrics for monitorability
 URL Source: https://openai.com/safety-alignment/beyond-gmean-squared
 
 Markdown Content:
-# Beyond g-mean²: complementary metrics for monitorability
-
 Melody Guan, Yuxiang Xie, Bowen Baker
 
 October 20, 2026

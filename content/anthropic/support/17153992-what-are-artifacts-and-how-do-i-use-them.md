@@ -49,7 +49,7 @@ Claude can make an artifact out of almost anything, including documents, code sn
 
 ## Start from a template
 
-Templates are starting points for work you'll share with others. Ask for one in any chat, select "Output" in the message box and choose a template, or pick one in the **Artifacts** tab. If you have the new look, click the arrow next to **New chat** (or “Create,” if you see it), or click "New" in Library. Learn more about the **[new look in Claude](https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude).**
+Templates are starting points for work you'll share with others. Ask for one in any chat, select "Output" in the message box and choose a template, or pick one in the **Artifacts** tab. If you see your library instead, open it and pick one there, or click "New" in the top right of the page. If you have the new look, you can also click "Create" under **New chat**. Learn more about the **[new look in Claude](https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude).**
 
 - **Docs:** Living documents you write with Claude and your team in real time. Learn more in **[Get started with Claude Docs](https://support.claude.com/en/articles/16923645)**.
 
@@ -71,7 +71,7 @@ Designs and decks can use a design system, so new work picks up your colors, fon
 
 ## Find your artifacts
 
-Everything you make is saved to Artifacts (**[claude.ai/artifacts](https://claude.ai/artifacts)**), so you can find it again from any conversation. From there you can view all your artifacts in one place, start a new one from a template, and organize what you've made.
+Everything you make is saved to Artifacts (**[claude.ai/artifacts](https://claude.ai/artifacts)**), so you can find it again from any conversation. On Free, Pro, Max, and Ultra plans on the web and Claude Desktop, this page is called "Your library." If it has tabs, select "Artifacts." From there you can view all your artifacts in one place, start a new one from a template, and organize what you've made.
 
 On Pro, Max, and Ultra plans, this includes interactive animations (beta) that Claude shows in your chats. Learn more about **[interactive animations](https://support.claude.com/en/articles/18938497)**.
 

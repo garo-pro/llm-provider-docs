@@ -4,6 +4,8 @@ Claude Design is now built into Claude. You can start a design in any conversati
 
 Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans.
 
+**Important:** The standalone version closed on December 14, 2026. You can no longer open your projects there, fix their files, or read their chats and comments. To move or download a project, open the **Artifacts** page in Claude (called "Your library" on Free, Pro, Max, and Ultra plans), open the "…" menu on the project's row, and choose "Move to Claude" or "Download project."
+
 ## What changed
 
 Going to claude.ai/design now opens Claude. You can make new designs there, on a full canvas.

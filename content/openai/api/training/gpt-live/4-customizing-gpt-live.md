@@ -436,6 +436,7 @@ app.listen(port, "127.0.0.1", () => console.log(`Open ${origin}`));
 </head>
 <body>
 <script type="module">
+"use strict";
 const start = document.createElement("button");
 start.textContent = "Start conversation";
 const stop = document.createElement("button");
@@ -781,6 +782,7 @@ app.listen(port, "127.0.0.1", () => console.log(`Open ${origin}`));
 </head>
 <body>
 <script type="module">
+"use strict";
 const start = document.createElement("button");
 start.textContent = "Start conversation";
 const stop = document.createElement("button");
@@ -1126,6 +1128,7 @@ app.listen(port, "127.0.0.1", () => console.log(`Open ${origin}`));
 </head>
 <body>
 <script type="module">
+"use strict";
 const start = document.createElement("button");
 start.textContent = "Start conversation";
 const stop = document.createElement("button");

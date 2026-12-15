@@ -16,15 +16,15 @@ The sidebar includes:
 
 - **New chat:** Start a chat. To start a project, doc, deck, or design, click "Create" under "New chat."
 
+- **Pinned:** Find your pins at the top. To pin a chat, hover over it, click the three-dot menu "···," and select "Pin." To pin a connector app, hover over your library, click "+," and select "Pin to sidebar."
+
+- **Sections:** Group chats, artifacts, projects, and apps under your own headings. Drag an item into a section, or click the three-dot menu "···" on the item and select "Move to section."
+
 - **Recents:** See chats from the last day, or your most recent chats. Click "Show more," then "Show all," to see the rest in your library. Hover over Recents and click the filter icon to show the last week or "All time."
 
 - **Projects:** Find all your projects. If you don't see it in the sidebar, open your library and select the Projects tab.
 
 - **Your library:** Find your chats and artifacts. To find a chat in a project, open the project. If you see tabs there, right-click one and select "Pin to sidebar."
-
-- **Pinned:** Find your pins at the top. To pin a chat, hover over it, click the three-dot menu "···," and select "Pin." To pin a connector app, hover over your library, click "+," and select "Pin to sidebar."
-
-- **Sections:** Group chats, artifacts, projects, and apps under your own headings. Drag an item into a section, or click the three-dot menu "···" on the item and select "Move to section."
 
 - **Explore:** Find plugins, connectors, and skills, plus scheduled tasks and other features on your plan. You can also find artifacts people made with Claude and make your own versions. Learn more in **[Use Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.
 

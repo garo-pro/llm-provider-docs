@@ -38,7 +38,7 @@ The broker also removes the need for a `localhost` or `127.0.0.1` loopback redir
 
 For the gateway, Amazon Bedrock, and Workforce Identity flows, the broker is available only when your identity provider is Microsoft Entra ID: the `issuer` in `inferenceGatewayOidc`, `inferenceIdpOidc`, or `inferenceVertexWorkforceOidc` must have the form `https://login.microsoftonline.com/TENANT_ID/v2.0`. For a managed MCP server, the `oauth` object must also set `tenantId`, `clientId`, and `scope`. For a GCC High or DoD tenant, see [GCC High and DoD tenants](#gcc-high-and-dod-tenants).
 
-The local [Microsoft 365 connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365.md#how-users-sign-in) also uses the OS broker for its own Entra sign-in. For that sign-in, the connector's app registration needs the settings described under [Register the Entra ID application](#register-the-entra-id-application), and each device must meet the requirements under [Prepare devices](#prepare-devices).
+The local [Microsoft 365 connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local.md#how-users-sign-in) also uses the OS broker for its own Entra sign-in. For that sign-in, the connector's app registration needs the settings described under [Register the Entra ID application](#register-the-entra-id-application), and each device must meet the requirements under [Prepare devices](#prepare-devices).
 
 ## Platform support
 
@@ -48,7 +48,7 @@ What happens on Linux, or on a Windows or macOS device where the broker is unava
 
 ## GCC High and DoD tenants
 
-Brokered sign-in for Microsoft Foundry, gateway, Amazon Bedrock, Workforce Identity, and managed MCP servers works with commercial and Microsoft 365 GCC tenants only. For these features, Claude Desktop asks the broker to sign in at `login.microsoftonline.com`. GCC High and DoD tenants sign in at `login.microsoftonline.us`. This limit doesn't apply to the local [Microsoft 365 connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365.md#set-up-the-local-connector), which signs in at the host that its `azureCloud` setting selects.
+Brokered sign-in for Microsoft Foundry, gateway, Amazon Bedrock, Workforce Identity, and managed MCP servers works with commercial and Microsoft 365 GCC tenants only. For these features, Claude Desktop asks the broker to sign in at `login.microsoftonline.com`. GCC High and DoD tenants sign in at `login.microsoftonline.us`. This limit doesn't apply to the local [Microsoft 365 connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local.md#set-up-the-local-connector), which signs in at the host that its `azureCloud` setting selects.
 
 For a GCC High or DoD tenant, set up the following features to sign in through the system browser:
 

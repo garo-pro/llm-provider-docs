@@ -132,7 +132,7 @@ In the Okta Admin Console, create a **Native** application with the **Authorizat
 | Scopes | *leave empty for the default* |
 | Redirect port | `53180` |
 
-The [second redirect URI for Claude Code in the terminal](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code.md#prepare-your-gateway) uses the same port.
+The [second redirect URI for Claude Code in the terminal](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code.md#register-the-redirect-uri-for-the-terminal) uses the same port.
 
 > [!NOTE]
 >

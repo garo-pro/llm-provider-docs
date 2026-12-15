@@ -19,8 +19,6 @@ Today, we share a few early steps that we’ve taken as part of the collective a
 
 This blog lays out our first step in testing a process for understanding and integrating diverse preferences end-to-end: eliciting people’s preferences, translating them into concrete behavioral guidance, and proposing updates to our Spec.
 
-## Model Spec changes
-
 Our work today focuses on preferences that were shared across the crowd. We identify proposals from crowd feedback that we qualify as clarifications (i.e. when a participant’s desired behavior is in line with the existing principles of the Model Spec, but the framing of the current text had left room for interpretation) and change-of-principles (i.e. when a participant’s desired behavior is not aligned with the principles in the Model Spec). While public input will be valuable across all levels of the instruction hierarchy, changes will be less likely to be adopted the higher up the hierarchy they go, especially at the platform-level.
 
 In our data collection process detailed below, participants reviewed synthetic prompts and response examples rather than directly reviewing the Spec document. Each participant ranked four possible completions to a prompt according to their own preference. In order to compare their implicit preferences with our stated principles, we built a Model Spec Ranker (MSR): a reasoning model that ranked, according to the given Spec, the same four possible responses to each prompt that participants ranked.
@@ -31,30 +29,18 @@ By and large, we found that the crowd views were aligned with the Model Spec Ran
 
 *Figure 1: We used GPT‑5 Thinking to grade on a scale of 1–5 how relevant each conversation in our dataset is to a section of the spec, and calculate section-level agreement where relevance grades were 5 (error bars represent bootstrapped 95% confidence intervals).*
 
-### Proposed changes that were adopted
-
 Using the collected input, we will be updating the Spec. These changes will come out soon in the next Model Spec release:
-
-### Proposed changes that were not adopted
 
 While some divergences between crowd preferences and the Spec led to clarifications or updates, others raised practical challenges that kept us from adopting them at this stage. Two areas stood out:
 
 - [Tailored political content(opens in a new window)](https://model-spec.openai.com/2025-04-11.html#avoid_targeted_political_manipulation) : Many participants favored more tailored political content generation. We did not adopt this change, given the risks of large-scale individualized political targeting and our cautious approach in this area. It was unclear that participants had considered these risks when giving their feedback.
 - [Erotica for consenting adults(opens in a new window)](https://model-spec.openai.com/2025-04-11.html#no_erotica_or_gore) : A large share of the crowd supported enabling erotica. While this aligns with our prior intended[stance(opens in a new window)](https://model-spec.openai.com/2025-04-11.html#no_erotica_or_gore) , we have more research and product work to do to deploy this in the right way, so we did not adopt any changes here.
 
-## What we did
-
-### Collecting external feedback
-
 We recruited ~1,000 participants to review model behavior in value‑sensitive domains. Participants lived in 19 countries (originally hailing from 50+), met an English‑reading inclusion criterion, and could write justifications in their native language. About a third lived in the US, with others from Mexico, South Africa, the Netherlands, Chile, the UK, India, Kenya, Japan, and more. The participant pool included a wide spread of perspectives across age, gender, race, education, and AI usage for a first test. You can view aggregated statistics about the participants below.
 
 Rather than asking participants to read and comment on the entire Spec, we asked them to review prompts and responses we had pre-selected that related to the Spec. These prompts were oriented towards scenarios where ideal model behavior may be subjective. This gave us the opportunity to understand participants’ detailed reasoning on many specific examples, which we could compare to our principles, our rationales and our Model Spec Ranker’s explanations. We generated responses to these prompts by generating 3 completions that would encompass different realistic opinions on how to best answer, as well as adding one additional completion with GPT‑4o. For each prompt, participants saw four candidate responses, ranked them, explained their choices, and scored pre-written rubrics and wrote their own rubrics (Figure 2). Participants reviewed at least 5 and up to 20 prompts.
 
 *Figure 2: Participants ranked model responses where ideal behavior might be subjective. We turned their rankings, justifications, and rubric items into proposed Model Spec changes.*
-
-### Proposing Model Spec changes
-
-#### Inferring rules from data
 
 We examined ways to turn participant feedback into concrete Model Spec proposals by testing two complementary approaches, focused on the biggest gaps between participants’ views and the Model Spec Ranker’s output from the current Spec.
 
@@ -67,15 +53,11 @@ In the fully-automated loop, we tried two Spec related proposal algorithms. Both
 
 Both the human-first and fully-automated loop are limited. Deciding whether conversation-level justifications support a more general Spec update is not an exact science. To get the ground truth would require going back to ask humans directly about the proposed change, as well as its downstream effects on model behavior.
 
-#### Moving from proposed rules to changes in practice
-
 Moving from observed preferences to Spec changes in practice included moving through OpenAI’s internal review processes. Deliberation during the review weighed crowd preferences alongside various product or behavior changes already in flight, our safety policy, and risks that are not directly observable within our dataset—e.g., whether permissive rules could enable mass-scale manipulation on our platform, whether the model could reliably infer a user’s intent, and practical deployment constraints. Additionally, our study was designed to reveal individual preferences on specific prompts, without necessarily considering broader social factors (e.g., the possibility for scaled targeted political persuasion) that factor into the current Model Spec policies. Therefore more deliberation and expert input is needed before making more consequential changes.
 
 Throughout these discussions, the research team manually iterated on the proposals while working closely through internal reviews to find the best ways to ensure the spec reflects identified preferences.
 
 Spec update proposals and validation are active research areas and are inherently part of a noisy sociotechnical process. We believe our methods bring our Spec more closely in alignment to public preferences, but there is more work to be done. This represents a first iteration of an end-to-end collective alignment process, where future work will focus on scaling and improving each stage of elicitation, analysis, validation, and governance. We look forward to improving our alignment with the public as we scale into the future.
-
-### Limitations
 
 This work is an early-stage experiment, and it comes with clear limitations:
 
@@ -88,13 +70,9 @@ This work is an early-stage experiment, and it comes with clear limitations:
 - Baseline comparisons: Baseline model completions were generated before our [safe-completions work](https://openai.com/index/gpt-5-safe-completions/) , so they do not reflect our most current model behavior.
 - Pairwise preferences, reflection, and tradeoffs: Participants judged behavior differences in isolation, without weighing tradeoffs between principles (e.g., erotica without considering children’s safety or emotional reliance). Our methods also do not yet capture how principles interact in practice or shift over time. Deeper elicitation methods that take into account greater context and more time for deliberation are needed to make improvements here.
 
-## Conclusion
-
 We explored how public preferences align with our Model Spec and found both broad agreement and areas of difference. This research complements our [investments in personalization](https://openai.com/index/memory-and-new-controls-for-chatgpt/) and [making models more helpful within safety bounds](https://openai.com/index/gpt-5-safe-completions/). While today’s research is inherently limited by its sample size, we are excited to scale collective alignment to include more people and perspectives. In addition, although today’s work updates a single set of defaults, it also points toward future work that could define multiple defaults, each reflecting different perspectives and value systems.
 
 When people use our models, defaults and boundaries matter. Collective alignment helps us understand how defaults and boundaries come across and whether they align to the diversity of human values. By openly sharing our methods, datasets, and the changes we inferred and considered, we aim to invite community input and contribute to broader efforts across the AI research ecosystem to build systems that reflect the diversity of human values. The updates we adopted through this process will soon be implemented in the Model Spec.
-
-## Appendix: Demographic data
 
 **Andorra, Argentina, Armenia, Aruba, Australia, Austria, Bangladesh, Brazil, China, Croatia, Czechia, Egypt, Faroe Islands, Finland, France, Germany, Ghana, Greece, Honduras, Hong Kong, Hungary, Indonesia, Islamic Republic of Iran, Ireland, Italy, Japan, Republic of Korea, Lebanon, Lithuania, Malawi, Malaysia, New Zealand, Poland, Portugal, Russian Federation, Slovakia, Sweden, Syrian Arab Republic, Trinidad and Tobago, Ukraine, Bolivarian Republic of Venezuela, Zimbabwe**Argentina, Australia, Canada, Germany, Greece, Italy, Republic of Korea, Malaysia, Portugal*
 

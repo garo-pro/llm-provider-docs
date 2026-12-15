@@ -39,7 +39,7 @@ When a current version of Claude Desktop starts, it reads an unset [`desktopHome
 
 If you use [`chatSessionRetentionDays`](https://claude.com/docs/third-party/claude-desktop/configuration#chatsessionretentiondays), set [`coworkSessionRetentionDays`](https://claude.com/docs/third-party/claude-desktop/configuration#coworksessionretentiondays) as well. `coworkSessionRetentionDays` covers every task, including new conversations that start as tasks, as described under [Automatic deletion of idle sessions](https://claude.com/docs/third-party/claude-desktop/data-storage.md#automatic-deletion-of-idle-sessions).
 
-With Unified Claude on, a device that can run Claude's virtual machine needs the VM workspace bundle. A device that doesn't have the bundle downloads it (more than 1 GB) from `downloads.claude.ai` when the user starts their first new conversation. If a proxy or firewall limits downloads on your network, make the changes under [Workspace or Claude CLI fails to download](https://claude.com/docs/third-party/claude-desktop/installation.md#workspace-or-claude-cli-fails-to-download).
+With Unified Claude on, a device that can run Claude's virtual machine needs the VM workspace bundle. A device that doesn't have the bundle downloads it (more than 1 GB) from `downloads.claude.ai` when the user starts their first new conversation. If a proxy or firewall limits downloads on your network, make the changes under [Workspace or Claude CLI fails to download](https://claude.com/docs/third-party/claude-desktop/installation-troubleshooting.md#workspace-or-claude-cli-fails-to-download).
 
 To control Unified Claude, use the setting for your deployment:
 

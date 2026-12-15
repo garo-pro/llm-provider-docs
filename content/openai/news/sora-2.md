@@ -35,8 +35,6 @@ Prompt: Bigfoot is really kind to him, a little too kind, like oddly kind. Bigfo
 
 The model is far from perfect and makes plenty of mistakes, but it is validation that further scaling up neural networks on video data will bring us closer to simulating reality.
 
-## Deployment of Sora 2
-
 On the road to general-purpose simulation and AI systems that can function in the physical world, we think people can have a lot of fun with the models we’re building along the way.
 
 We first started playing with this “upload yourself” feature several months ago on the Sora team, and we all had a blast with it. It kind of felt like a natural evolution of communication—from text messages to emojis to voice notes to this.
@@ -44,8 +42,6 @@ We first started playing with this “upload yourself” feature several months 
 So today, we’re launching a **new social iOS app just called “Sora,”** powered by Sora 2. Inside the app, you can create, remix each other’s generations, discover new videos in a customizable Sora feed, and bring yourself or your friends in via a feature called “**characters**”. With characters, you can drop yourself straight into any Sora scene with remarkable fidelity after a short one-time video-and-audio recording in the app to verify your identity and capture your likeness.
 
 Last week, we launched the app internally to all of OpenAI. We’ve already heard from our colleagues that they’re making new friends at the company because of the feature. We think a social app built around this “characters” feature is the best way to experience the magic of Sora 2.
-
-## Launching responsibly
 
 Concerns about doomscrolling, addiction, isolation, and RL-sloptimized feeds are top of mind—here is what we are doing about it.
 
@@ -64,8 +60,6 @@ There are a lot of safety topics we’ve tackled with this app—consent around 
 A lot of problems with other apps stem from the monetization model incentivizing decisions that are at odds with user wellbeing. Transparently, our only current plan is to eventually give users the option to pay some amount to generate an extra video if there’s too much demand relative to available compute. As the app evolves, we will openly communicate any changes in our approach here, while continuing to keep user wellbeing as our main goal.
 
 We’re at the beginning of this journey, but with all of the powerful ways to create and remix content with Sora 2, we see this as the beginning of a completely new era for co-creative experiences. We’re optimistic that this will be a healthier platform for entertainment and creativity compared to what is available right now. We hope you have a good time :)
-
-## Sora 2 availability and what’s next
 
 The [__Sora iOS app__(opens in a new window)](https://apps.apple.com/app/id6744034028) is available to download now. You can sign up in-app for a push notification when access opens for your account. We’re starting the initial rollout in the **U.S. and Canada** today with the intent to quickly expand to additional countries. After you’ve received an invite, you’ll also be able to access Sora 2 through [__sora.com__(opens in a new window)](http://sora.com). Sora 2 will initially be available for free, with generous limits to start so people can freely explore its capabilities, though these are still subject to compute constraints. ChatGPT Pro users will also be able to use our experimental, higher quality **Sora 2 Pro** model on [__sora.com__(opens in a new window)](http://sora.com) (and soon in the Sora app as well). We also plan to release Sora 2 in the API. Sora 1 Turbo will remain available, and everything you’ve created will continue to live in your [__sora.com__(opens in a new window)](http://sora.com) library.
 

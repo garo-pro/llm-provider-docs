@@ -33,8 +33,6 @@ We think that frontier labs should agree on shared safety principles and to [__s
 
 Society went through a similar process to establish building codes and fire standards, which have saved countless lives.
 
-## An approach to public oversight and accountability commensurate with capabilities, and that promotes positive impacts from AI and mitigates the negative ones.
-
 There are two schools of thought about AI. One is that AI is like “normal technology,” in that it will progress like other technological revolutions in the past, from the printing press to the internet. Things will play out in ways that give people and society a chance to adapt, and conventional tools of public policy should work. We will need to prioritize ideas like promoting innovation, protecting the privacy of conversations with AI and defending against misuse of powerful systems by bad actors by partnering with the federal government.
 
 We believe AI at around today’s capability levels is roughly here, and should diffuse everywhere, which means most developers and open-source models, and almost all deployments of today’s technology, should have minimal additional regulatory burdens relative to what already exists. It certainly should not have to face a 50-state patchwork.
@@ -43,15 +41,9 @@ The other one is where superintelligence develops and diffuses in ways and at a 
 
 The high-order bit should be accountability to public institutions, but how we get there might have to differ from the past.
 
-## Building an AI resilience ecosystem.
-
 In either scenario, building out an AI resilience ecosystem will be essential. When the internet emerged, we didn’t protect it with a single policy or company—we built an entire field of cybersecurity: software, encryption protocols, standards, monitoring systems, emergency response teams etc. That ecosystem didn’t eliminate risk, but it reduced it to a level society could live with, enabling people to trust digital infrastructure enough to build their lives and economies on it. We will need something analogous for AI, and there is a powerful role for national governments to play in promoting industrial policy to encourage this.
 
-## Ongoing reporting and measurement from the frontier labs and governments on the impacts of AI.
-
 Understanding how AI is concretely impacting the world makes it easier to steer this technology towards positive impact. Prediction is hard: for example, the impact of AI on jobs has been hard to anticipate, in part because today’s AIs strengths and weaknesses are very different from those of humans. Measuring what’s happening in practice is likely to be very informative.
-
-## Building for individual empowerment.
 
 We believe that adults should be able to use AI on their own terms, within broad bounds defined by society. We expect access to advanced AI to be a foundational utility in the coming years—on par with electricity, clean water, or food. Ultimately, we think society should support making these tools widely available and that the north star should be helping empower people to achieve their goals.
 

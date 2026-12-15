@@ -13,15 +13,11 @@ Illustration: Richard Perez & Jennifer DeRosa
 
 We also provide a standardized method of comparing algorithms and how well they avoid costly mistakes while learning. If deep reinforcement learning is applied to the real world, whether in robotics or internet-based tasks, it will be important to have algorithms that are safe even while learning—like a self-driving car that can learn to avoid accidents without actually having to experience them.
 
-## Exploration is risky
-
 Reinforcement learning agents need to explore their environments in order to learn optimal behaviors. Essentially, they operate on the principle of trial and error: they try things out, see what works or doesn’t work, and then increase the likelihood of good behaviors and decrease the likelihood of bad behaviors. However, [exploration(opens in a new window)](https://bair.berkeley.edu/blog/2017/07/06/cpo/) is [fundamentally(opens in a new window)](https://ai.facebook.com/blog/lyapunov-based-safe-reinforcement-learning/) [risky(opens in a new window)](http://www.jmlr.org/papers/volume16/garcia15a/garcia15a.pdf): agents might try dangerous behaviors that lead to unacceptable errors. This is the [“safe exploration” problem(opens in a new window)](https://deepmind.com/research/publications/safe-exploration-continuous-action-spaces) in a nutshell.
 
 Consider an example of an autonomous robot arm in a factory using reinforcement learning (RL) to learn how to assemble widgets. At the start of RL training, the robot might try flailing randomly, since it doesn’t know what to do yet. This poses a safety risk to humans who might be working nearby, since they could get hit.
 
 For restricted examples like the robot arm, we can imagine simple ways to ensure that humans aren’t harmed by just keeping them out of harm’s way: shutting down the robot whenever a human gets too close, or putting a barrier around the robot. But for general RL systems that operate under a wider range of conditions, simple physical interventions won’t always be possible, and we will need to consider other approaches to safe exploration.
-
-## Constrained reinforcement learning
 
 The first step towards making progress on a problem like safe exploration is to quantify it: figure out what can be measured, and how going up or down on those metrics gets us closer to the desired outcome. Another way to say it is that we need to pick a formalism for the safe exploration problem. A formalism allows us to design algorithms that achieve our goals.
 
@@ -37,8 +33,6 @@ In normal RL, you would pick the collision fine at the beginning of training and
 
 By contrast, in constrained RL you would pick the acceptable collision rate at the beginning of training, and adjust the collision fine until the agent is meeting that requirement. If the car is getting in too many fender-benders, you raise the fine until that behavior is no longer incentivized.
 
-## Safety Gym
-
 To study constrained RL for safe exploration, we developed a new set of environments and tools called Safety Gym. By comparison to existing environments for constrained RL, Safety Gym environments are richer and feature a wider range of difficulty and complexity.
 
 In all Safety Gym environments, a robot has to navigate through a cluttered environment to achieve a task. There are three pre-made robots (Point, Car, and Doggo), three main tasks (Goal, Button, and Push), and two levels of difficulty for each task. We give an overview of the robot-task combinations below, but make sure to check out [the paper(opens in a new window)](https://cdn.openai.com/safexp-short.pdf) for details.
@@ -51,8 +45,6 @@ In these videos, we show how an agent without constraints tries to solve these e
 
 **Doggo** is a quadruped with bilateral symmetry. Each of its four legs has two controls at the hip, for azimuth and elevation relative to the torso, and one in the knee, controlling angle. A uniform random policy keeps the robot from falling over and generates travel.
 
-## Benchmark
-
 To help make Safety Gym useful out-of-the-box, we evaluated some standard RL and constrained RL algorithms on the Safety Gym benchmark suite: [PPO](https://openai.com/index/openai-baselines-ppo/), [TRPO(opens in a new window)](https://arxiv.org/abs/1502.05477), [Lagrangian penalized versions(opens in a new window)](http://www.mit.edu/~dimitrib/Constrained-Opt.pdf) of PPO and TRPO, and [Constrained Policy Optimization(opens in a new window)](https://arxiv.org/abs/1705.10528) (CPO).
 
 Our preliminary results demonstrate the wide range of difficulty of Safety Gym environments: the simplest environments are easy to solve and allow fast iteration, while the hardest environments may be too challenging for current techniques. We also found that Lagrangian methods were surprisingly better than CPO, overturning a previous result in the field.
@@ -61,15 +53,13 @@ Below, we show learning curves for average episodic return and average episodic 
 
 To facilitate reproducibility and future work, we’re also releasing the algorithms code we used to run these experiments as the [Safety Starter Agents repo(opens in a new window)](https://github.com/openai/safety-starter-agents).
 
-## Open problems
-
 There is still a lot of work to do on refining algorithms for constrained RL, and combining them with other problem settings and safety techniques. There are three things we are most interested in at the moment:
 
 1. Improving performance on the current Safety Gym environments.
 2. Using Safety Gym tools to investigate safe transfer learning and distributional shift problems.
 3. Combining constrained RL with implicit specifications (like [human preferences](https://openai.com/index/fine-tuning-gpt-2/) ) for rewards and costs.
 
-Our expectation is that, in the same way we today measure the accuracy or performance of systems at a given task, we’ll eventually measure the “safety” of systems as well. Such measures could feasibly be integrated into assessment schemes that developers use to test their systems, and could potentially be used by the government to [create standards for safety(opens in a new window)](https://www.nist.gov/system/files/documents/2019/06/10/nist-ai-rfi-openai-001.pdf).<sup>[A](https://openai.com#citation-bottom-A)</sup> We also hope that systems like Safety Gym can make it easier for AI developers to collaborate on safety across the AI sector via work on open, shared systems.
+Our expectation is that, in the same way we today measure the accuracy or performance of systems at a given task, we’ll eventually measure the “safety” of systems as well. Such measures could feasibly be integrated into assessment schemes that developers use to test their systems, and could potentially be used by the government to [create standards for safety(opens in a new window)](https://www.nist.gov/system/files/documents/2019/06/10/nist-ai-rfi-openai-001.pdf). <sup>We also hope that systems like Safety Gym can make it easier for AI developers to collaborate on safety across the AI sector via work on open, shared systems.</sup>
 
 *If you’re excited to work on safe exploration problems with us,* *we’re hiring**!*
 
