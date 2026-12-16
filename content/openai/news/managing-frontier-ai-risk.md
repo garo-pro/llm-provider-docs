@@ -11,6 +11,8 @@ The capabilities of frontier models are rapidly accelerating, and our ability to
 
 Since the [__Hugging Face incident__](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) in July, we've strengthened safeguards and alignment requirements for how we train, test, and deploy models. This post explains how we evaluate and manage risk at each stage, from highly sandboxed training environments to the Codex deployment you use on your computer. We evaluate both models and safeguards at each stage, requiring a safety review to advance to the next stage. 
 
+## Defense in depth across the model lifecycle
+
 We use *defense in depth* with multiple layers of protection that reduce dependence on any single safeguard. If one layer fails, others help prevent harm, limit consequences, or alert us so we can intervene.
 
 We organize our protections around four layers:
@@ -26,6 +28,8 @@ The role of each layer changes across three stages of model development and depl
 - **External deployment:** Models become available to people and organizations more broadly.
 
 We rely on different layers at different stages. During training, when alignment is less certain, we depend more heavily on sandboxing and monitoring. As models gain broader access during deployment, alignment and system-level controls become increasingly important. At each stage, we evaluate whether the combined protections are sufficient for the model’s capabilities and access. Our determinations may be reviewed with our Safety Advisory Group (SAG) and overseen by the Safety and Security Committee (SSC) of the OpenAI Foundation’s Board of Directors.
+
+### During research: contain models in sandboxed environments
 
 During the research phase, we evaluate models to gain confidence in their alignment properties. Because we cannot yet fully rely on alignment to prevent harm, we rely heavily on security and sandboxing to restrict what they can access and do.
 
@@ -51,6 +55,8 @@ We mandate strong security and monitoring controls at the research stage for a f
 - **Frontier research settings can amplify risks.** Certain research tasks require more ambitious setups, making the model more persistent or capable than typically seen during external deployment (for example, a team of 10,000 agents was required to solve the[__Navier Stokes problem__](https://openai.com/index/navier-stokes-solution/) ).
 - **Training runs at scale with less direct human oversight.** Unlike a typical Codex session, our training workloads involve large numbers of model actions without a person following each interaction.
 
+### Internal deployment: test alignment, closely monitor behavior
+
 Before broad release, employees switch from sandboxed research use of [__frontier models to unsandboxed internal use__](https://openai.com/index/research-acceleration-view-inside-openai/), e.g. making the model accessible in ChatGPT to employees. This gives us a better understanding of how the models [__behave in practical settings__(opens in a new window)](https://alignment.openai.com/eval-production-behavior-gap/), and informs deployment decisions. 
 
 During this phase, we give the model access to the broader internet, our Slack, our codebase, and internal infrastructure. This is a significant change in risk, as the model’s actions now have a direct impact on the systems we use to build and run OpenAI. During internal deployment, we need to rely more on model alignment, system safeguards, and monitoring as opposed to security controls.
@@ -60,6 +66,8 @@ Before a frontier model can be deployed outside of the sandbox, it must first go
 Mimicking our production setups, we add an additional layer of defense with system-level classifiers, which are designed to protect against frontier harms such as cyberabuse and bioweaponization. We also generally require [__Auto-Review__(opens in a new window)](https://alignment.openai.com/auto-review/) for employees using Codex, which evaluates potentially risk actions and escalates them back to the user.
 
 Finally, we monitor for misaligned behavior on every frontier inference during internal deployment. Since the model now has expanded privileges and access to internal information and systems, risks such as data exfiltration, or sending sensitive data to an unauthorized destination, become especially important to detect. Monitoring also helps us investigate [__new forms of misalignment__(opens in a new window)](https://alignment.openai.com/misalignment-reports/).
+
+### External deployment: protect against misuse and misalignment at scale
 
 Public deployment exposes models to far more users, tasks, and environments, increasing both the scale and variety of risks. At this stage, we also need to protect against potentially malicious actors who purposefully direct the model to perform harm.
 
@@ -72,6 +80,8 @@ Before public release, models and system safeguards must meet our external deplo
 In addition to our “synchronous” safeguards (such as model safety training and system classifiers), for external deployments we also leverage offline enforcement and investigation. These teams use a combination of scaled agentic investigators and human review to detect and identify potential threat actors, ranging from cyberabuse, bioweaponization, [__distillation__](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign/), and misalignment from the model itself. Offline enforcement is especially helpful to gather information *across* accounts in order to build a more holistic picture of a potential threat.
 
 Trusted access programs, such as [__Daybreak__](https://openai.com/daybreak/) and [__Rosalind__](https://openai.com/index/introducing-gpt-rosalind/), offer another layer of security, and accelerate defenders and legitimate researchers while restricting access by potential attackers. 
+
+## Incident Response and Disclosure
 
 When we notice a failure in one of our layers of safety, regardless of whether any harm actually occurred, we want to quickly investigate, triage, and if possible and appropriate, disclose the failure externally. Under our [__misalignment reporting__](https://openai.com/index/model-misalignment-reporting-framework/) policy, any employee can flag an incident for public disclosure.  These reports are investigated, and if there is a disagreement on whether they should be externally disclosed, the decision is escalated to our Safety Advisory Group (SAG). In addition to relying on employee reports, we proactively look for misalignment incidents so we can address them and share findings. 
 

@@ -15,6 +15,8 @@ One of the hardest parts of this work is that improving one property of a molecu
 
 MedChemBench measures these abilities through 99 problems drawn from published research. At the xhigh reasoning setting, GPT‑6.2 Astra earned 84.5% of the available credit, compared with 83.3% for GPT‑6 Astra, 82.0% for GPT‑6.1 Sol, and 58.2% for GPT‑5.6 Sol. GPT‑6 Astra was strongest at reconstructing molecular structures and explaining experimental evidence. Selecting compounds and predicting their numerical properties proved harder for that model.
 
+## What MedChemBench grades
+
 MedChemBench draws on 117 papers and patents and includes 761 distinct molecular structures. For most problems, models receive the context available at a chosen point in a research program: the biological target, the researchers’ goals, the compounds studied so far, and selected experimental findings.
 
 The benchmark evaluates four components:
@@ -23,6 +25,8 @@ The benchmark evaluates four components:
 - **Scientific reasoning.** Explanations supported by the supplied evidence, such as the reasons for choosing one compound over another.
 - **Ranking and selection.** Compound rankings and choices that meet the stated requirements.
 - **Property predictions.** Agreement with the numerical values and categories reported in the source material, including measured and calculated molecular properties.
+
+## Prediction across competing properties
 
 One MedChemBench problem draws on research into inhibitors of PRMT5, a protein studied in cancer drug discovery. The model receives molecular structures and results from earlier experiments. It must predict how three related compounds will behave: how strongly they block PRMT5 in cells, how readily they cross a cell barrier, and how quickly liver enzymes break them down in a laboratory assay.
 
@@ -35,6 +39,8 @@ The benchmark checks whether the model reconstructs the molecular structures cor
 ![Introducing MedChemBench — PRMT5 poster 4K](https://images.ctfassets.net/kftzwdyauwt9/6EY1OYOVnL6SZTDp6zttc8/e2c458548218cb5cd764b05f627f573c/introducing-medchembench-prmt5-poster-4k.png?w=3840&q=50&fm=webp)
 
 *Small chemical changes can produce different property profiles. The task asks models to connect the structures with evidence about their behavior.*
+
+## Testing spatial reasoning in medicinal chemistry
 
 Before a model can reason about a compound’s properties, it needs to identify the molecule correctly. Chemical drawings encode atom connections, ring structures, and stereochemistry.
 
@@ -67,6 +73,8 @@ The component results separate four abilities: reconstructing molecules, explain
 Astra’s clearest strengths were in reconstructing molecular structures and explaining the scientific evidence. In selected reasoning examples from our preprint, Astra correctly identified structural changes and weighed their possible effects on protein binding, absorption, and metabolism.
 
 Where selection and prediction remain difficult, Astra earned 95.4% of the available structure credit at xhigh, but only about half the credit for selecting compounds and predicting numerical properties. These categories use different tasks and scoring rules, but the results show substantial room to improve predictions and compound choices.
+
+## Where we go from here
 
 These results do not establish whether models can discover new drugs or improve laboratory decisions. Prior exposure to the published sources cannot be ruled out, and each response was a single attempt without tools, feedback, or new experiments. While the benchmark evaluates reasoning from historical evidence rather than real-world drug discovery, its results help identify where models are advancing and where challenges remain. We believe MedChemBench will support continued progress and look forward to sharing updates as our models advance to serve the field.
 

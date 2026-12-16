@@ -21,11 +21,15 @@ The short answer is that model behavior is shaped by many small incentives. In t
 
 *An interesting interaction our Chief Scientist had with GPT‑5.5.*
 
+## The first signs of creatures
+
 The first time we clearly saw the pattern was in November, after the GPT‑5.1 launch, [__although it may have started earlier__(opens in a new window)](https://www.reddit.com/r/ChatGPT/comments/1k5hg5c/does_anyone_elses_chatgpt_refer_to_people_as/). Users complained about the model being oddly overfamiliar in conversation, which prompted an investigation into specific verbal tics. A safety researcher had experienced a few “goblins” and “gremlins” and asked that they be included in the check. When we looked, use of “goblin” in ChatGPT had risen by 175% after the launch of GPT‑5.1, while “gremlin” had risen by 52%.
 
 *A measurable small lexical quirk in GPT‑5.1.*
 
 At the time, the prevalence of goblins did not look especially alarming. A few months later, the goblins came back to haunt us in a much more specific and reproducible form.
+
+## Solving the goblin mystery
 
 With GPT‑5.4, we [__and our users__(opens in a new window)](https://news.ycombinator.com/item?id=47319285) noticed an even bigger uptick in references to these creatures. That triggered another internal analysis and surfaced the first connection to the root cause: creature language was especially common in production traffic from users who had selected the “Nerdy” personality. “Nerdy” used the following system prompt, which partially explained the quirkiness:
 
@@ -57,9 +61,13 @@ A search through GPT‑5.5’s SFT data found many datapoints containing “gobl
 
 *One week average of production prevalence of goblins and gremlins. The drop in GPT‑5.4 Thinking was a result of retiring the “Nerdy” personality mid-March. GPT‑5.5 never launched with the “Nerdy” personality, and showed another increase over GPT‑5.4 (even without “Nerdy”).*
 
+## The end of the goblins
+
 We retired the “Nerdy” personality in March after launching GPT‑5.4. In training, we removed the goblin-affine reward signal and filtered training data containing creature-words, making goblins less likely to over-appear or show up in inappropriate contexts. Unfortunately, GPT‑5.5 started training before we found the root cause of the goblins. When we began testing GPT‑5.5 in Codex, OpenAI employees immediately noticed the strange affinity for goblins, and we added a [__developer-prompt instruction__(opens in a new window)](https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json#L55) to mitigate. Codex is, after all, quite nerdy.
 
 If you want to let the creatures run free in Codex, you can run this command to launch Codex with the goblin-suppressing instructions removed:
+
+## Why it matters
 
 Depending on who you ask, the goblins are a delightful or annoying quirk of the model. But they are also a powerful example of how reward signals can shape model behavior in unexpected ways, and how models can learn to generalize rewards in certain situations to unrelated ones. Taking the time to understand why a model is behaving in a strange way, and building out ways to investigate those patterns quickly, is an important capability for our research team. This investigation resulted in new tools for the research team to audit model behavior and fix behavior problems at their root.
 

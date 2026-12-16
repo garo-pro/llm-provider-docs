@@ -182,7 +182,7 @@ If you find yourself doing one of the following, you may want to consider an alt
 
 ## Getting started with Claude Code customization
 
-You can find more tips and patterns for getting the most out of Claude Code, from configuring your environment to scaling across parallel sessions, in our [best practices for Claude Code](https://code.claude.com/docs/en/best-practices#write-an-effective-claude-md) documentation.
+You can find more tips and patterns for getting the most out of Claude Code, from configuring your environment to [scaling across parallel sessions](https://claude.dev/blog/claude-code-in-the-cloud/), in our [best practices for Claude Code](https://code.claude.com/docs/en/best-practices#write-an-effective-claude-md) documentation.
 
 Once you have a few of these working, you can bundle many of them (skills, subagents, hooks, output styles) as a [plugin](https://code.claude.com/docs/en/plugins) to share a coherent setup across teammates or projects.
 

@@ -1176,7 +1176,7 @@ Schema name: `WebhookLiveTransportConnected`
 
   `format: unixtime`
 
-- `data: object { session_id, type }`
+- `data: object { session_id, type, app }`
 
   - `session_id: string`
 
@@ -1187,6 +1187,10 @@ Schema name: `WebhookLiveTransportConnected`
     The session transport.
 
     - `"webrtc"`
+
+  - `app: optional map[unknown]`
+
+    Opaque application data supplied on the activated Instant Connect ticket.
 
 - `object: "event"`
 
@@ -1204,7 +1208,7 @@ Schema name: `WebhookLiveTransportConnected`
   "object": "event",
   "created_at": 1793815201,
   "type": "live.transport.connected",
-  "data": {"session_id": "live_u0_abc123", "type": "webrtc"}
+  "data": {"session_id": "live_u0_abc123", "type": "webrtc", "app": {"ref": "example"}}
 }
 ```
 

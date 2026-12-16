@@ -3,6 +3,8 @@ Title: How far does alignment midtraining generalize?
 URL Source: https://openai.com/safety-alignment/how-far-does-alignment-midtraining-generalize
 
 Markdown Content:
+# How far does alignment midtraining generalize?
+
 Tomek Korbak, Cameron Raymond, Micah Carroll, Marcus Williams, Mikita Balesni, Alan Guo, Jason Wolfe, Akshay Jagadeesh, Ian Kivlichan
 
 Published: March 27, 2026

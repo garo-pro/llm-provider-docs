@@ -458,7 +458,7 @@ The samples advertise the extension, require sign-in, read what a call declares,
 
 In `firstCall` and `secondCall`, throw the errors that you mean to send, such as `-32602`. The samples turn every other exception there into a result with `isError: true`. In `listTools`, catch exceptions yourself and throw error `-32603` with your own message (in Python, with `from None`). Otherwise, an exception's text can reach Claude or your logs, with any URL in it.
 
-In TypeScript, don't run a body parser on `/mcp`, and don't use `createMcpExpressApp()`, which adds `express.json()`. By default, that parser refuses a call over 100 KiB. Express can also log a call that the parser can't read, including its `requestState`.
+In TypeScript, don't run a body parser on `/mcp` unless your server needs one for [lazy authentication](https://claude.com/docs/connectors/building/lazy-authentication.md#answer-a-protected-call-with-401-before-the-mcp-sdk-runs), and don't use `createMcpExpressApp()`, which adds `express.json()`. By default, that parser refuses a call over 100 KiB. Express can also log a call that the parser can't read, including its `requestState`. For lazy authentication, use `express.json({ limit: "4mb" })` and an Express error handler that doesn't log the request.
 
 To confirm that your library sends the upload request's `resultType`, `uploads`, and `requestState` unchanged, [test your server with curl](#test-your-server-with-curl).
 

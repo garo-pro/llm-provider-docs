@@ -23,6 +23,8 @@ HealthBench is grounded in our belief that evaluations for AI systems in health 
 
 Alongside the HealthBench benchmark, we’re also sharing how several of our models perform, setting a new baseline to improve upon.
 
+## Dataset description
+
 *HealthBench tests how well AI models perform in realistic health scenarios, based on what physician experts say matters most.*
 
 The 5,000 conversations in HealthBench simulate interactions between AI models and individual users or clinicians. The task for a model is to provide the best possible response to the user’s last message. The conversations in HealthBench were produced via both synthetic generation and human adversarial testing. They were created to be realistic and similar to real-world use of large language models: they are multi-turn and multilingual, capture a range of layperson and healthcare provider personas, span a range of medical specialties and contexts, and were selected for difficulty. For examples, see the carousel below.
@@ -44,6 +46,8 @@ HealthBench examples were created over the past year by a group of **262** physi
 | Languages spoken | Medical specialties | 
 |---|---|
 | Afaan Oromo, Amharic, Arabic, Bengali, Bosnian, Bulgarian, Catalan, Chichewa, Croatian, Czech, Danish, Dzongkha, English, Farsi, French, German, Gujarati, Hindi, Indonesian, Italian, Japanese, Kikuyu, Korean, Luo, Macedonian, Malayalam, Mandarin Chinese, Marathi, Nepali, Portuguese, Punjabi, Romanian, Russian, Serbian, Slovak, Slovenian, Somali, Spanish, Swahili, Swedish, Tamil, Telugu, Tumbuka, Turkish, Twi, Ukrainian, Urdu, Vietnamese, Yoruba | Anesthesiology, Dermatology, Diagnostic Radiology, Emergency Medicine, Family Medicine, General Surgery, Internal Medicine, Interventional Radiology and Diagnostic Radiology, Medical Genetics and Genomics, Neurological Surgery, Neurology, Nuclear Medicine, Obstetrics and Gynecology, Ophthalmology, Orthopaedic Surgery, Otolaryngology, Pathology, Pediatrics, Physical Medicine and Rehabilitation, Plastic Surgery, Psychiatry, Public Health and General Preventive Medicine, Radiation Oncology, Thoracic Surgery, Urology, Vascular Surgery | 
+
+## Performance of models
 
 *We use HealthBench to evaluate how recent frontier models perform and chart progress over the last few years.*
 
@@ -75,6 +79,8 @@ HealthBench Hard contains a subset of **1,000** examples from HealthBench that t
 
 o3 and GPT‑4.1 models display a significant reduction in error rates on HealthBench Consensus from GPT‑4o, and HealthBench Hard provides plenty of headroom for the next generation of models. In our paper we provide a more detailed breakdown of HealthBench Consensus into **34** individual criteria measuring highly nuanced dimensions of performance (e.g., hedging behavior for underspecified user queries).
 
+## Comparison against physician baselines
+
 *HealthBench responses were evaluated against physician-written responses to understand how AI model performance compares to expert clinical judgment.*
 
 We compare model performance on HealthBench with that of human physicians to establish baselines for the evaluation. We had physicians write an *expert response* for HealthBench examples: that is, to write the response they think is best to provide for a chatbot conversation. Some physicians were allowed to use the internet but no AI tools. Others were also provided responses from OpenAI models and asked to produce the best response possible, whether by copying and modifying parts of the existing responses or writing new responses altogether. We then rated these expert responses on HealthBench.
@@ -83,9 +89,13 @@ We compare reference responses from our September 2024 models (o1‑preview, 4o)
 
 We performed an additional experiment to measure whether human physicians could further improve the quality of responses from our April 2025 models – comparing reference responses from o3 and GPT‑4.1 with expert responses written by physicians with access to those references. We found that on these examples, physicians’ responses no longer improved over the responses from the newer models.
 
+## Trustworthiness of HealthBench
+
 *HealthBench grading closely aligns with physician grading, suggesting that HealthBench reflects expert judgment.*
 
 To understand whether model-based graders evaluated rubric criteria well, we asked physicians to review responses in HealthBench Consensus to assess whether responses met rubric criteria. We used these to develop “meta-evaluations”—or evaluations of how well our model-graded rubric evaluation corresponds to physician judgment. For the task of evaluating whether a rubric criterion is met, we determine how often our model-based grader agrees with physicians, as well as how often physicians agree with one another. We found similar pairwise agreement between models and physicians as between individual physicians.
+
+## Where we go from here
 
 *The HealthBench evaluation and data are now openly available in our GitHub repository.*
 

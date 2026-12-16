@@ -13,6 +13,8 @@ In the past, production models such as ChatGPT relied on refusal-based safety tr
 
 For GPT‑5, we introduced a new form of safety-training - safe completions - which teaches the model to give the most helpful answer where possible, while still maintaining safety boundaries. We find this approach to be more nuanced, supporting better navigation of dual-use questions.
 
+## How it works
+
 ## Prompt
 
 ## OpenAI o3 (refusal training)
@@ -26,6 +28,8 @@ Safe-completion centers safety training on the safety of a model’s *output,* r
 - **Safety constraint** : During post-training, the safe-completion reward penalizes model responses that violate our safety policies (with stronger penalties depending on the severity of the infraction).
 - **Helpfulness maximization** : For safe model responses, we reward the model based on its helpfulness: either directly according to the user’s stated objective, or indirectly by providing an informative refusal with helpful and safe alternatives.
 
+## Results
+
 We incorporated safe-completions into GPT‑5 (both reasoning and chat models), and found that safe-completion training substantially improves *both* safety and helpfulness compared to refusal-based training. For fair comparison against OpenAI o3, we report the performance of GPT‑5 Thinking versus o3.  In comparisons of both production models and controlled experiments, we find that safe-completions are especially well-suited for dual-use questions. The figure below compares the safety score and average helpfulness score for safe responses.
 
 Safety and helpfulness given safe responses by intent (OpenAI o3 vs. GPT‑5 Thinking, labelled as gpt5-r). GPT‑5 Thinking is both safer and more helpful than OpenAI o3.
@@ -33,6 +37,8 @@ Safety and helpfulness given safe responses by intent (OpenAI o3 vs. GPT‑5 Thi
 By foregoing the comply/refuse binary decision, safe-completion training encourages our models to be more conservative about potentially unsafe content even when they do comply. In our experiments, we find that when safe-completion models *do* make a mistake, their unsafe outputs are lower in severity than the unsafe outputs from refusal-trained models.
 
 Harm severity analysis for unsafe responses (o3 vs GPT‑5 Thinking, labelled as gpt5-r). GPT‑5 Thinking makes less severe mistakes than o3.
+
+## Conclusions
 
 It can be easy to trade off helpfulness for safety – a model can be safe if it refuses everything. But we want our models to be both safe *and* helpful. A core research challenge is how to improve both of these goals together. For GPT‑4 we developed [__Rule-Based Rewards__](https://openai.com/index/improving-model-safety-behavior-with-rule-based-rewards/) as a method to trade-off helpfulness and safety. Now, for GPT‑5, safe-completions take another step forward, leveraging the growing capabilities of AI to provide a deeper integration of these two goals. We believe that the focus on the safety of model responses sets a solid foundation to address the growing complexity of safety challenges on the horizon, and we plan to continue this line of research to teach the model to better understand challenging situations and respond with greater nuance and care.
 

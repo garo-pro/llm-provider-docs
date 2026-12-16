@@ -72,7 +72,7 @@ On a Pro, Max, or Ultra plan, also check these in [**Settings > Capabilities**](
 * **Allow plugin-listed web requests** is on.
 * No new plugin site is waiting for you to allow it. If a notice says one is, select **Review…**, then select **Allow**.
 
-On Team and Enterprise plans, ask an Owner to check that the **Allow network egress** and **Allow plugin-listed web requests** toggles are on in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). If a plugin update added the site, an Owner on a Team plan may need to [allow it](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#allow-a-new-site-from-a-plugin-update) there too. On an Enterprise plan, the site can't be allowed that way yet. Searching scientific databases and other websites may not be available for your organization.
+On Team and Enterprise plans, ask an Owner to check that the **Allow network egress** and **Allow plugin-listed web requests** toggles are on in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). If a plugin update added the site, an Owner may need to [allow it](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#allow-a-new-site-from-a-plugin-update) there too. Searching scientific databases and other websites may not be available for your organization.
 
 To let Claude reach a site that no plugin covers, on a Pro, Max, or Ultra plan look for allowed websites or allowed domains in **Settings > Capabilities**. On Team and Enterprise plans, ask an Owner.
 
@@ -80,7 +80,12 @@ Then ask again. If Claude still can't reach the site, wait a few minutes and sta
 
 ## When a service needs an API key
 
-Saved credentials, like API keys and passwords, aren't available in Claude yet. Some services let you sign in through a connector instead.
+[Save an API key](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#save-an-api-key-for-a-site) for a site listed in **Settings > Capabilities > Credentials**. Add the key there or on the card under Claude's reply, and keep it out of your messages.
+
+* **The site didn't accept your saved key**: the key may have expired, or may not allow what Claude asked for. Select **Replace key** and paste a new one.
+* **Claude didn't use your saved key**: start a new chat that isn't shared or connected to your own compute. In **Settings > Capabilities**, check that **Allow plugin-listed web requests** is on, and remove the site from your allowed websites. On Team and Enterprise plans, an Owner controls both. If **Credentials** shows **Needs update** next to the site, save the key again.
+* **The site isn't listed**: add or turn on the plugin that covers the site. [Allow the site](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#allow-a-new-site-from-a-plugin-update) if it's waiting after a plugin update, and remove it from your allowed websites. On Team and Enterprise plans, an Owner does both. If no plugin lists the site, you can't save a key for it. Some services let you sign in through a connector instead.
+* **Your organization doesn't allow API keys for plugins**: ask an Owner to turn on the **API keys for plugins** toggle in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities).
 
 Use a connector when the service has one, because it doesn't put a key where code can read it. If there's no connector and you accept the risk, Claude can use an API key from a file on [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md). Claude asks first, then tells you how to save the key.
 

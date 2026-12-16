@@ -57,7 +57,11 @@ You can attach more folders, links, or projects from Chat at any time from the p
 
 Select a project in the sidebar to start a new Cowork session with that project's folders mounted and instructions applied. Files Claude creates land in the project's folders; what Claude learns during the session is saved to the project's memory for next time.
 
+If your organization deploys Claude Desktop with its own model provider, a chat in a project can read the files in the project's folders. To view a file that Claude read, select it. It opens beside the chat.
+
 A project folder that is reached through a symbolic link isn't mounted if the link sits inside another of the project's folders, or inside a folder that a Cowork task on your task list uses, and leads outside that folder. The session starts without it and the app tells you. Replace it in the project with the actual folder you want.
+
+Cowork can't read or change certain protected folders, even when they are inside a connected folder. Examples are `~/.ssh` and some folders that other apps start programs from. You can't add a protected folder to a session either.
 
 You can't make hard links in a folder connected to a Cowork session, so `ln` without `-s`, `cp -l`, and `git clone --local` fail there. Copy the file instead, and clone without `--local`. `cp -a`, `rsync -H`, and `mv` from outside the folder report an error on a folder that holds hard-linked files, and the copy has only one name of each hard-linked file. Extracting an archive that holds hard links does the same. Use `cp -r`, or `rsync` without `-H`.
 

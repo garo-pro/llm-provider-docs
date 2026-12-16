@@ -2623,6 +2623,10 @@
       "since": "2026-11-25",
       "reason": "moved -> https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing"
     },
+    "https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-button": {
+      "since": "2026-12-16",
+      "reason": "moved -> https://platform.claude.com/docs/en/manage-claude/oauth-apps/buttons"
+    },
     "https://platform.claude.com/docs/en/manage-claude/overview": {
       "since": "2026-08-25",
       "reason": "moved -> https://platform.claude.com/docs/en/manage-claude/admin-api"

@@ -16,6 +16,8 @@ We heard clearly from users that great AI should not only be smart, but also enj
 
 We’re also making it easier for you to shape ChatGPT’s tone. Preferences on chat style vary—from person to person and even from conversation to conversation—so we’re introducing more intuitive and effective controls so ChatGPT can better match the tone you want in responses.
 
+## GPT‑5.1 Instant
+
 GPT‑5.1 Instant, ChatGPT’s most used model, is now **warmer by default** **and more conversational**. Based on early testing, it often surprises people with its playfulness while remaining clear and useful.
 
 ## GPT-5
@@ -33,6 +35,8 @@ We’ve also improved **instruction following**, so the model more reliably answ
 .
 
 For the first time, GPT‑5.1 Instant can use adaptive reasoning to decide when to **think before responding** to more challenging questions, resulting in more thorough and accurate answers, while still responding quickly. This is reflected in significant improvements on math and coding evaluations like AIME 2025 and Codeforces.
+
+## GPT‑5.1 Thinking
 
 We’re also upgrading GPT‑5 Thinking to make it more efficient and easier to understand in everyday use. It now adapts its thinking time more precisely to the question—spending more time on complex problems while responding more quickly to simpler ones. In practice, that means more thorough answers for difficult requests and less waiting for simpler ones.
 
@@ -68,6 +72,8 @@ GPT‑5.1 is more capable and useful, and we encourage you to try it and see the
 
 And a note on naming: this update is called GPT‑5.1 to reflect meaningful improvements, while remaining within the GPT‑5 generation. Future iterative upgrades to GPT‑5 will follow the same pattern.
 
+## Making ChatGPT uniquely yours
+
 **Alongside these model improvements, we’re making it easier to customize ChatGPT’s tone and style.** People have strong and varied preferences in how ChatGPT should respond, and tailoring its tone to what sounds right for you should feel effortless.
 
 Earlier this year, we added preset options to tailor the tone of how ChatGPT responds. Today, we’re refining those options to better reflect the most common ways people use ChatGPT. **Default, Friendly** (formerly Listener)**, and Efficient** (formerly Robot) remain (with updates), and we’re adding **Professional, Candid, and Quirky**. These options are designed to align with what we’ve learned about how people naturally steer the model, making it quick and intuitive to choose a personality that feels uniquely right. 
@@ -81,6 +87,8 @@ Beyond these presets, for users who want more granular control over how ChatGPT 
 The updated styles and tone options are rolling out today, and the ability to finetune specific characteristics is starting to roll out gradually later this week as an experiment, starting with a limited number of users. Both will continue to improve over time. Additionally, the updated GPT‑5.1 models are also better at adhering to **custom instructions**, giving you even more precise control over tone and behavior.
 
 Updates you make in personalization settings now take effect across all chats right away, including ongoing conversations, so your experience stays consistent. Before, changes to base style and tone or custom instructions only applied to conversations started afterward.
+
+## What’s next
 
 Today’s GPT‑5.1 updates and new customization options are a step toward a ChatGPT that feels like it fits you—smarter, more enjoyable to talk to, and more adaptable to your preferences. Going forward, we’ll continue improving along these dimensions—there’s much more to come.
 

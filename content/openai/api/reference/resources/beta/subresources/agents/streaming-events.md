@@ -94,7 +94,7 @@ Schema name: `SessionEventAgentSessionOutcomeCleared`
 
 Schema name: `SessionEventAgentSessionOutcomeEvaluationStarted`
 
-- `evaluation: object { id, error, feedback, 7 more }`
+- `evaluation: OutcomeEvaluation`
 
   - `id: string`
 
@@ -230,7 +230,7 @@ Schema name: `SessionEventAgentSessionOutcomeEvaluationStarted`
 
 Schema name: `SessionEventAgentSessionOutcomeEvaluationHeartbeat`
 
-- `evaluation: object { id, error, feedback, 7 more }`
+- `evaluation: OutcomeEvaluation`
 
   - `id: string`
 
@@ -366,7 +366,7 @@ Schema name: `SessionEventAgentSessionOutcomeEvaluationHeartbeat`
 
 Schema name: `SessionEventAgentSessionOutcomeEvaluationCompleted`
 
-- `evaluation: object { id, error, feedback, 7 more }`
+- `evaluation: OutcomeEvaluation`
 
   - `id: string`
 
@@ -502,7 +502,7 @@ Schema name: `SessionEventAgentSessionOutcomeEvaluationCompleted`
 
 Schema name: `SessionEventAgentSessionOutcomeEvaluationFailed`
 
-- `evaluation: object { id, error, feedback, 7 more }`
+- `evaluation: OutcomeEvaluation`
 
   - `id: string`
 
@@ -638,7 +638,7 @@ Schema name: `SessionEventAgentSessionOutcomeEvaluationFailed`
 
 Schema name: `SessionEventAgentSessionOutcomeEvaluationInterrupted`
 
-- `evaluation: object { id, error, feedback, 7 more }`
+- `evaluation: OutcomeEvaluation`
 
   - `id: string`
 

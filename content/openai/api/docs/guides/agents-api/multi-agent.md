@@ -332,7 +332,7 @@ curl https://api.openai.com/v1/agents/sessions \
 ```
 
 
-Store the returned session and environment IDs in your application. [Connect the environment](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md), then [send input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#send-input) to start work.
+Store the returned session and environment IDs in your application. [Connect the environment](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md), then [send input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#continue-or-steer-the-work) to start work.
 
 ### Tools available to subagents
 

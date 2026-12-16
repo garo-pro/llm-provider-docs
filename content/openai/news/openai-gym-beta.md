@@ -9,7 +9,11 @@ We’re releasing the public beta of OpenAI Gym, a toolkit for developing and co
 
 OpenAI Gym is compatible with algorithms written in any framework, such as [Tensorflow(opens in a new window)](https://www.tensorflow.org/) and [Theano(opens in a new window)](https://github.com/Theano/Theano). The environments are written in Python, but we’ll soon make them easy to use from any language. We originally built OpenAI Gym as a tool to accelerate our own RL research. We hope it will be just as useful for the broader community.
 
+## Getting started
+
 If you’d like to dive in right away, you can work through our [tutorial(opens in a new window)](https://gym.openai.com/docs). You can also help out while learning by [reproducing a result(opens in a new window)](https://gym.openai.com/evaluations/eval_lEi8I8v2QLqEgzBxcvRIaA).
+
+## Why RL?
 
 Reinforcement learning (RL) is the subfield of machine learning concerned with decision making and motor control. It studies how an agent can learn how to achieve goals in a complex, uncertain environment. It’s exciting for two reasons:
 
@@ -23,6 +27,8 @@ However, RL research is also slowed down by two factors:
 
 OpenAI Gym is an attempt to fix both problems.
 
+## The environments
+
 OpenAI Gym provides a diverse suite of environments that range from easy to difficult and involve many different kinds of data. We’re starting out with the following collections:
 
 - [Classic control(opens in a new window)](https://gym.openai.com/envs#classic_control) and[toy text(opens in a new window)](https://gym.openai.com/envs#toy_text) : complete small-scale tasks, mostly from the RL literature. They’re here to get you started.
@@ -34,6 +40,8 @@ OpenAI Gym provides a diverse suite of environments that range from easy to diff
 Over time, we plan to greatly expand this collection of environments. Contributions from the community are more than welcome.
 
 Each environment has a version number (such as [**Hopper-v0**(opens in a new window)](https://gym.openai.com/envs/Hopper-v0)). If we need to change an environment, we’ll bump the version number, defining an entirely new task. This ensures that results on a particular environment are always comparable.
+
+## Evaluations
 
 We’ve made it easy to [upload results(opens in a new window)](https://gym.openai.com/docs#uploading) to OpenAI Gym. However, we’ve opted not to create traditional leaderboards. What matters for research isn’t your score (it’s possible to overfit or hand-craft solutions to particular tasks), but instead the generality of your technique.
 

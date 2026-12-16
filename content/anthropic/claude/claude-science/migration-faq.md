@@ -45,6 +45,20 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 >
 > No. It's the same Claude Science, now in Claude. Your projects can come with you, with their chats, files and project memory. Some connections need setting up again, including remote compute, which your admin may need to allow first.
 
+> [accordion] What's new in Claude?
+>
+> Claude Science works alongside the chats, skills, and connectors you already have in Claude.
+>
+> * **Work from any computer:** There's nothing to install. Code runs in the cloud by default, and work you do in Claude follows you from one computer to the next.
+> * **Check in from your phone:** Start a long job on your server or cluster, then [check on it from the Claude mobile app](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#check-on-a-job-from-your-phone).
+> * **Explore results in redesigned viewers:** On a computer, open figures, proteins, molecules, and genome tracks. [Click part of a figure](https://claude.com/docs/claude-science-in-claude/artifacts.md#question-or-refine-a-result-with-claude) to ask about it or change it.
+> * **Send a link to a result:** Open a figure, table, or protein structure and select **Share**.
+> * **Work with your team (Team and Enterprise):** [Share a new analysis or a project you moved](https://claude.com/docs/claude-science-in-claude/work-with-your-team.md), so teammates can explore your results and pick up where you left off.
+> * **Build a pipeline once for your lab (Team and Enterprise):** [Bundle it as a plugin](https://claude.com/docs/claude-science-in-claude/work-with-your-team.md#share-a-pipeline-as-a-skill-or-plugin) that teammates can run on their own data.
+> * **Choose when Claude checks its work:** The Reviewer runs on demand by default, which helps you manage your usage. Turn on [auto-review](https://claude.com/docs/claude-science-in-claude/core-concepts.md#auto-review) when you want it.
+>
+> On Team and Enterprise, your admin may need to turn on some of these, and some aren't available to every organization.
+
 > [accordion] Will I lose access to my Claude Science app work?
 >
 > Your app work won't be deleted. It stays where it is, but you can't open it in the app after your app access ends. You can still add it to Claude later (on Team and Enterprise, if your admin allows it and it's available for your organization) by visiting [claude.ai/move-claude-science](https://claude.ai/move-claude-science). Organizations with HIPAA compliance enabled can't add work after March 31, 2027.
@@ -103,16 +117,17 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 > **Doesn't come over automatically, but you can set it up again in Claude:**
 >
 > * Connector sign-ins, custom connectors, and cloud storage connections, where Claude supports them. On Team and Enterprise, an Owner usually [adds custom connectors](https://claude.com/docs/connectors/custom/add-unlisted.md#on-a-team-or-enterprise-plan), then you connect with your own account.
-> * You can set up remote compute, like clusters and lab machines (Pro, Max, and Ultra, or Team and Enterprise where it's available, once your admin turns it on). It now connects over HTTPS with remote control, which we recommend, or over SSH.
+> * You can set up remote compute, like clusters and lab machines (Pro, Max, and Ultra, or Team and Enterprise where it's available, if your admin allows it). It now connects over HTTPS with remote control, which we recommend, or over SSH.
 > * Permissions you gave the app. Add folders from the + menu in the Claude desktop app, choose Auto or Manual in the chat box, and choose "Always allow" for connector actions when Claude asks. The same choice is in Plugins or Customize > Connectors, whichever your sidebar shows. On Team and Enterprise, your admin may limit these options.
 > * Websites you allowed (Team and Enterprise). Copy your list, or find it in the full report you can download after adding, and ask your admin to add them.
 > * Package mirror settings saved on your computer. You can [use a package mirror](https://claude.com/docs/claude-science-in-claude/tools-and-environments.md#use-a-package-mirror) in the virtual machine on your own computer.
+> * API keys for sites that a plugin lists (on Team and Enterprise, once your admin turns it on). You can [save the key again](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#save-an-api-key-for-a-site) in Claude. Claude doesn't use the key while the site is in your allowed websites.
 > * Modal connections. New [plugin](https://claude.ai/directory/modal) for Modal available in the Claude Directory. You keep your Modal account, images, and data.
-> * BioNeMo NIM connections. New plugin for BioNeMo NIM coming soon from NVIDIA. Check the Claude Directory for updates.
+> * BioNeMo NIM connections. New [plugin](https://claude.ai/directory/plugins/ccda11ff-a89f-4ea5-978a-c4d053db6028@anthropic-plugin-directory) for NVIDIA BioNeMo NIM available in the Claude Directory.
 >
 > **Doesn't come over, and isn't available in Claude yet:**
 >
-> * Saved credentials, like API keys and passwords. Some services let you sign in instead.
+> * Other saved credentials, like passwords and API keys for sites that no plugin lists. Some services let you sign in instead.
 >
 > **Doesn't come over, and stays where it is:**
 >
@@ -139,11 +154,16 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 
 > [accordion] Can Claude Science run code on my own computer?
 >
-> Yes, [through the Claude desktop app](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer) on a Mac, or a Windows PC with an Intel or AMD processor. Intel Macs need desktop app version 19.9903 or later. On Enterprise, your admin needs to turn it on first. To help protect your computer, code runs by default in a virtual machine, separate from your other software and from files you haven't added. Claude can read folders you add to the chat. On Pro, Max, and Ultra, you can run code directly on an Apple silicon Mac to use its installed software, but your files are less protected than in the virtual machine. Otherwise, for large files, large jobs, or GPUs, [connect a server or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster) instead. When you connect your own Apple silicon Mac or Linux computer the same way, Claude works with large files where they are and can use the computer's GPU (on a Mac, [with extra setup](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#use-the-gpu-on-a-mac)). On Windows, [connect to Windows Subsystem for Linux (WSL)](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-to-wsl-on-windows).
+> Yes, [through the Claude desktop app](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer) on a Mac, or a Windows PC with an Intel or AMD processor. Intel Macs need desktop app version 19.9903 or later. On Enterprise, your admin needs to turn it on first. To help protect your computer, code runs by default in a virtual machine, separate from your other software and from files you haven't added. Claude can read folders you add to the chat. You can run code directly on an Apple silicon Mac to use its installed software (on Team and Enterprise, once your admin allows it), but your files are less protected than in the virtual machine. Otherwise, for large files, large jobs, or GPUs, [connect a server or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster) instead. When you connect your own Apple silicon Mac or Linux computer the same way, Claude works with large files where they are and can use the computer's GPU (on a Mac, [with extra setup](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#use-the-gpu-on-a-mac)). On Windows, [connect to Windows Subsystem for Linux (WSL)](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-to-wsl-on-windows).
 
 > [accordion] Can I connect my lab's server or cluster?
 >
-> Yes, if it runs Linux (including [WSL](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-to-wsl-on-windows)) or is an Apple silicon Mac. You connect it by [running one command on it](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-a-server-lab-machine-or-cluster), even if you'd already connected it to the Claude Science app. On Team and Enterprise, your admin needs to turn this on first, and it isn't available to every organization yet. Code on the machine runs in a [sandbox](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#turn-off-the-sandbox) by default. This helps keep your machine and data safe by limiting which files and sites the code can reach. If a firewall blocks the command, [connect over SSH](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-over-ssh) instead, where shell commands run without a sandbox.
+> Yes, if it runs Linux (including [WSL](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-to-wsl-on-windows)) or is an Apple silicon Mac. If you used SSH in the standalone app, you still can. Connect each machine again, in either of these ways:
+>
+> * **Remote control (recommended):** [Run one command on the machine](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-with-remote-control). Code runs in a [sandbox](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#turn-off-the-sandbox) by default. This helps keep your machine and data safe by limiting which files and sites the code can reach.
+> * **SSH:** [Connect from the Claude desktop app](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-over-ssh) with your existing SSH key. As in the standalone app, shell commands run without a sandbox.
+>
+> On Team and Enterprise, SSH is on by default, and your admin needs to turn on remote control. These options aren't available to every organization yet.
 
 > [accordion] What if I can't use Claude Science in Claude, or add my work, yet?
 >
@@ -225,7 +245,7 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 
 > [accordion] What do I need to do?
 >
-> After the transition, access is simpler. Members use Claude Science in the same place as their other work in Claude, and you no longer manage a separate app. Some settings from the Claude Science app don't carry over, so review your Claude settings before you turn it on. Some features, like searching scientific databases and connecting to remote compute, may not be available for your organization.
+> After the transition, access is simpler. Members use Claude Science in the same place as their other work in Claude, and you no longer manage a separate app. Some settings from the Claude Science app don't carry over, so review your Claude settings before you turn it on. Some features, like searching scientific databases and connecting to remote compute, may not be available for your organization. If your organization has zero data retention for Claude Code, follow [these steps](https://claude.com/docs/claude-science-in-claude/overview.md#organizations-with-zero-data-retention) in place of steps 1 and 2 below.
 >
 > Once Claude Science in Claude is available for your organization, and before member access to the app ends:
 >
@@ -233,6 +253,7 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 > 2. Go to **Organization settings > Claude Science**, select **Set up**, and follow the steps to turn on Claude Science in Claude. Having the standalone Claude Science app turned on doesn't do this for you. Network access in **Set up** applies to your whole organization and usually starts on. If you use custom roles, members who should use Claude Science also need **Chat**, **Code execution and file creation**, and **Chat and Cowork unified** in **Organization settings > Roles**.
 > 3. If you see **Allow members to add previous Claude Science app work**, make sure it's on, so members can add their app work and keep working on it in Claude.
 > 4. On Enterprise, check that the right members have access. In set-up, if you limited the app by role, **Only certain groups** starts selected. If you keep it, no connectors are added, and no plugins turn on until you [add groups](https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization) at the end of set-up. To add groups later, go to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science) and select **Set access** next to each set of plugins. For adding app work, go to **Organization settings > Roles** and, if you see **Add previous Claude Science app work**, turn it on in the [custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans) that need it.
+> 5. To let members [save their own API keys](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#save-an-api-key-for-a-site) for sites that plugins list, turn on **API keys for plugins** in **Organization settings > Capabilities**.
 
 > [accordion] What if I don't turn it on, or it isn't available for my organization yet?
 >
@@ -265,6 +286,8 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 > [accordion] Do my organization's app settings carry over automatically?
 >
 > Mostly no. For most Team organizations, the app's setting for previously saved work carries over to **Allow members to add previous Claude Science app work** until you first go through **Set up**, where it starts on. Review plugins, connectors, network access, and memory when you set up Claude Science in Claude. Modal, NVIDIA BioNeMo NIM, and custom connector settings don't come over. Your organization's [package mirror](https://claude.com/docs/claude-science-in-claude/tools-and-environments.md#use-a-package-mirror) carries over to the virtual machine on members' computers, unless it has an internal host name.
+>
+> Where SSH is available, your organization's **SSH** setting carries over, and members connect each machine again. **Remote compute** is a [separate setting](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#team-and-enterprise-plans), so you can leave it off and still allow SSH.
 
 > [accordion] Which data and reporting controls apply?
 >

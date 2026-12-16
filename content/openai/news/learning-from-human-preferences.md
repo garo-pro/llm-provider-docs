@@ -33,6 +33,8 @@ We’ve tested our method on a number of tasks in the simulated robotics and Ata
 
 Note there’s no need for the feedback to align with the environment’s normal reward function: we can, for example, train our agents to precisely keep even with other cars in Enduro rather than maximizing game score by passing them. We also sometimes find that learning from feedback does better than reinforcement learning with the normal reward function, because the human shapes the reward better than whoever wrote the environment’s reward.
 
+## Challenges
+
 Our algorithm’s performance is only as good as the human evaluator’s intuition about what behaviors *look* correct, so if the human doesn’t have a good grasp of the task they may not offer as much helpful feedback. Relatedly, in some domains our system can result in agents adopting policies that trick the evaluators. For example, a robot which was supposed to grasp items instead positioned its manipulator in between the camera and the object so that it only *appeared* to be grasping it, as shown below.
 
 ![Gifhandlerresized](https://images.ctfassets.net/kftzwdyauwt9/f12a1b22-538c-475f-fc11e192c9c0/afe00400704dbd16c3d090fdbf76c118/gifhandlerresized.gif?w=3840&q=90&fm=webp)
@@ -40,6 +42,8 @@ Our algorithm’s performance is only as good as the human evaluator’s intuiti
 We addressed this particular problem by adding in visual cues (the thick white lines in the above animation) to make it easy for the human evaluators to estimate depth.
 
 The research described in this post was done in collaboration with Jan Leike, Miljan Martic, and Shane Legg at DeepMind. Our two organizations plan to continue to collaborate on topics that touch on long-term AI safety. We think that techniques like this are a step towards safe AI systems capable of learning human-centric goals, and can complement and extend existing approaches like reinforcement and imitation learning. This post is representative of the work done by OpenAI’s safety team; if you’re interested in working on problems like this, please [join us](https://openai.com/careers/)!
+
+## Footnote
 
 ![Goodgifb1 2](https://images.ctfassets.net/kftzwdyauwt9/9b63988d-b4dd-4313-a696d817a0bb/8c5a970593721250ee5d2fdb2a0465ff/goodgifb1-2.gif?w=3840&q=90&fm=webp)
 

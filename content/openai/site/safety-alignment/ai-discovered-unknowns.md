@@ -3,6 +3,8 @@ Title: Discovering unknown AI misalignments in real-world usage
 URL Source: https://openai.com/safety-alignment/ai-discovered-unknowns
 
 Markdown Content:
+# Discovering unknown AI misalignments in real-world usage
+
 Hannah Sheahan
 
 Published: February 6, 2026

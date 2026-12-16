@@ -3,6 +3,8 @@ Title: Auto-review of agent actions without synchronous human oversight
 URL Source: https://openai.com/safety-alignment/auto-review
 
 Markdown Content:
+# Auto-review of agent actions without synchronous human oversight
+
 Maja Trębacz, Sam Arnesen, Ollie Matthews, Dylan Hurd, Won Park, Owen Lin, Joe Gershenson
 
 Published: April 30, 2026

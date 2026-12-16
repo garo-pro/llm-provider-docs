@@ -37,7 +37,7 @@ To raise these limits, open a chat that uses your computer in the desktop app. S
 
 Select **+** in the message box, then **Add folder**, to let code in the virtual machine read a folder. This needs desktop app version 18.57950 or later.
 
-On Pro, Max, and Ultra plans, you can run code directly on an Apple silicon Mac, in a sandbox. Code can use your installed software, but your files are less protected than in the virtual machine. In a chat that uses your Mac, select **Compute**, select your Mac, then turn on **Run directly on this Mac**. This applies to all your Claude Science chats on that Mac, and needs desktop app version 19.9903 or later.
+You can run code directly on an Apple silicon Mac, in a sandbox. Code can use your installed software, but your files are less protected than in the virtual machine. In a chat that uses your Mac, select **Compute**, select your Mac, then turn on **Run directly on this Mac**. This applies to all your Claude Science chats on that Mac, and needs desktop app version 19.9903 or later. On Team and Enterprise plans, it needs version 19.28495 or later, and [an Owner must allow it](#team-and-enterprise-plans).
 
 To use all of your computer's cores and memory, use its GPU, or read large files from your folders, connect your Apple silicon Mac or Linux computer with [remote control](#connect-with-remote-control), and on Linux, answer yes when setup asks about an NVIDIA GPU. Code then runs in a sandbox instead of a virtual machine. The sandbox helps keep your computer and data safe by limiting which files and sites the code can reach. A Mac's GPU needs [extra setup](#use-the-gpu-on-a-mac).
 
@@ -110,6 +110,13 @@ If code in the [sandbox](#turn-off-the-sandbox) on a machine you connected can't
 >
 > With any website allowed, code can send any file it can read to any site, and can reach some of your organization's internal sites. In **Auto** mode, or if you chose **Always allow** for an earlier site, Claude can allow sites without asking you to confirm.
 
+### Check on a job from your phone
+
+Start a long job on a machine you connected. Later, open the same chat in the Claude mobile app and ask Claude how the job is going. If the app asks, confirm it's you or sign in again.
+
+* **Remote control**: keep the machine connected. On Linux, answer yes when setup asks to keep it running.
+* **SSH**: keep your computer awake with the Claude desktop app open.
+
 ### Use the GPU on a Mac
 
 To help protect your Apple silicon Mac, code in the [sandbox](#turn-off-the-sandbox) can't use the Mac's GPU by default. Without the GPU, PyTorch uses the CPU, and MLX doesn't work.
@@ -153,14 +160,19 @@ To turn the sandbox back on, repeat these steps without `--dangerously-skip-sand
 
 ## Team and Enterprise plans
 
-If you're an Owner, turn these on in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science):
+If you're an Owner, choose where members can run code in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science). These settings appear after you set up Claude Science, and aren't available to every organization yet:
 
-* Your own computer: **Members' computers** (on by default for Team)
-* Server, lab machine, or cluster: **Remote compute** (not available to every organization yet)
+| Setting | What members can do | Default |
+| - | - | - |
+| **Members' computers** | Run code in a [virtual machine on their own computer](#on-your-own-computer) | On for Team. On Enterprise, you choose during set-up. |
+| **Remote compute** | Connect a server or cluster with [remote control](#connect-with-remote-control). With **Members' computers** on, they can also run code directly on their own computer ([where supported](#on-your-own-computer)), with less protection for their files. | Off |
+| **SSH** | Connect a server or cluster [over SSH](#connect-over-ssh), where shell commands run with no sandbox | On |
+
+You can allow **SSH** and leave **Remote compute** off. To keep Claude Science off servers and clusters, turn off both. Blocking SSH needs desktop app version 18.57950.2 or later. Changing **Remote compute** also changes **Remote Control** in Claude Code, and **SSH** also applies to the standalone app.
 
 When **Remote compute** is off, members may see **Request access** at [claude.ai/science](https://claude.ai/science). Owners can review these requests on the [**Requests** tab](https://claude.ai/admin-settings/notifications?tab=requests) in **Organization settings**.
 
-[Over SSH](#connect-over-ssh), Claude Science code needs **Members' computers** on. Members can run shell commands over SSH even with both settings above off. To block SSH, turn off **SSH** on the same page. This needs desktop app version 18.57950.2 or later. To allow only some hosts, [restrict which hosts members can connect to](https://code.claude.com/docs/en/desktop-ssh-admin#restrict-hosts-or-turn-ssh-sessions-off).
+[Over SSH](#connect-over-ssh), Claude Science code needs **Members' computers** on, but shell commands don't. SSH also needs **Computer access** and Claude Code's **Desktop** setting left on. To allow only some hosts, [restrict which hosts members can connect to](https://code.claude.com/docs/en/desktop-ssh-admin#restrict-hosts-or-turn-ssh-sessions-off).
 
 If your Enterprise organization uses [custom roles](https://claude.ai/admin-settings/roles), also turn on these permissions for the roles that need them:
 

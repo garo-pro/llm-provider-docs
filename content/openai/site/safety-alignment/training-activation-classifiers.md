@@ -3,6 +3,8 @@ Title: Training activation classifiers for safety and alignment
 URL Source: https://openai.com/safety-alignment/training-activation-classifiers
 
 Markdown Content:
+# Training activation classifiers for safety and alignment
+
 Alex Makelov, Xiaojun Xu, Sundaram Ananthanarayanan, Ethan Mcdonald, Tom Dupre la Tour
 
 Published: November 2, 2026

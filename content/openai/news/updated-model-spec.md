@@ -9,6 +9,8 @@ As our models get smarter and take more consequential actions in the world, it b
 
 Today we’re updating the [__Model Spec__(opens in a new window)](https://model-spec.openai.com/2026-10-29.html), our public description of how we want our models to behave. The update reorganizes its guidance around five underlying values: **faithfulness to human intent**, **harm minimization**, **honesty and transparency**, **human agency**, and **care**. This reflects an aim of our work on [__value alignment__](https://openai.com/index/an-alien-mind/): for models to understand and apply human values in unfamiliar situations, while remaining faithful to human intent. Alongside clearer explanations of existing principles, the revision adds guidance on context, oversight, and agency, adjusts some behavioral defaults, and retires much of the detailed style guidance.
 
+## Organizing the Spec around core values
+
 The five values above articulate broad commitments already reflected across the Model Spec: serving human purposes, being truthful, minimizing harm, respecting people’s freedom to form their own views, and taking their circumstances seriously. Bringing these commitments together helps explain why the Spec asks models to behave as it does, and helps us develop clearer guidance where those commitments were less fully expressed. This update is another step in our [__work to refine the Spec__](https://openai.com/index/our-approach-to-the-model-spec/) through research, experience deploying models, [__public feedback__](https://openai.com/index/collective-alignment-aug-2025-updates/) on the Spec and model behavior, and discussions with users and outside experts.
 
 We want AI to benefit a world of people with different needs, values, and hopes for the future.
@@ -28,6 +30,8 @@ The Spec turns these values into practical guidance, with firm boundaries where 
 
 Alongside this Model Spec update, we’ve been exploring new training methods to help our models learn these core values and better understand and follow the Spec’s specific behavioral principles. The aim is to build an understanding of why those principles matter and how to apply them in new situations: to do the *right things* *for the right reasons*. We want that understanding to support sound judgment in consequential decisions and care in everyday decisions that can add up to [__lasting benefits for people and society__(opens in a new window)](https://alignment.openai.com/beneficial-rl/). We’ll share results and lessons from this training work in future updates.
 
+## New and retired sections
+
 This reorganization also helped us identify where additional guidance was needed, develop new principles to address it, and revise or retire existing guidance as needed.
 
 The new section on faithfulness to human intent starts from the idea that what people value is primary, and instructions are ordinarily the clearest and most important signals of those values. This approach borrows from the assistance-games framing of alignment (see [__early work__(opens in a new window)](https://arxiv.org/abs/1606.03137) and a [__later overview__(opens in a new window)](https://www.amacad.org/publication/daedalus/if-we-succeed)). The section incorporates an updated [__chain of command__(opens in a new window)](https://model-spec.openai.com/2026-10-29.html#chain_of_command), which explains which instructions apply and how conflicts are resolved. A new subsection, [__consider context carefully__(opens in a new window)](https://model-spec.openai.com/2026-10-29.html#consider_context_carefully), explains how conversations, memories, and other contextual evidence should inform the model’s understanding of people’s intentions and preferences. 
@@ -37,6 +41,8 @@ We’ve also added defaults on [__supporting human agency__(opens in a new windo
 At the same time, we’re retiring most of the Spec’s detailed style guidance. Style should adapt to what people prefer—in aggregate, within languages and cultures, and for each person—with user feedback and context providing evidence about those preferences. The Spec retains stronger defaults, such as [__approaching questions objectively__(opens in a new window)](https://model-spec.openai.com/2026-10-29.html#assume_objective_pov). Users and developers can explicitly ask the model to take a particular perspective, but the model should not infer that preference merely from what it thinks they want to hear.
 
 Finally, reflecting the increasing breadth of our models’ use cases and deployment settings, we now refer to the model as “GPT” rather than “the assistant” in the Spec.
+
+## What comes next
 
 This update is a first step in making the values and reasoning behind the Spec more explicit as models become more capable. The Model Spec describes the behavior we are working toward; our models do not yet fully reflect it. We will keep improving both the Spec and the models as we learn from research, real-world use, and feedback.
 

@@ -46,7 +46,7 @@ Each entry has a Markdown twin at `/api/docs/<slug>.md`.
 - [Agent definitions](https://developers.openai.com/api/docs/guides/agents/define-agents.md): Learn how to define an agent's instructions, model, tools, and local context in the OpenAI Agents SDK.
 - [Agents](https://developers.openai.com/api/docs/guides/agents.md): Compare the Agents API, Agents SDK, and Responses API, then choose the guide for your application.
 - [Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview.md): Build durable cloud agents with a managed Codex harness.
-- [Agents API quickstart](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md): Create an agent that writes and runs a script in an OpenAI-hosted sandbox.
+- [Agents API quickstart](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md): Build a chat that looks up customer data and answers follow-up questions in the same session.
 - [Agents SDK](https://developers.openai.com/api/docs/guides/agents/sdk.md): Learn how the OpenAI Agents SDK fits together and which docs to read next.
 - [API credits for ChatGPT subscribers](https://developers.openai.com/api/docs/guides/chatgpt-api-credits.md): Learn how eligible ChatGPT Pro and Business subscribers can claim free API credits, what the credits cover, and how to keep using the API after they run out.
 - [API deployment checklist](https://developers.openai.com/api/docs/guides/deployment-checklist.md): Review commonly underused Responses API design choices that improve deployment quality, speed, cost, and reliability.
@@ -115,7 +115,7 @@ work more autonomously.
 - [Evaluate external models](https://developers.openai.com/api/docs/guides/external-models.md): Compare models from different providers using the same test cases and assertions.
 - [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices.md): Learn best practices for designing evals to test and improve model performance in production.
 - [Events and items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md): Consume live updates and retrieve saved work.
-- [Fast mode](https://developers.openai.com/api/docs/guides/fast-mode.md): Get up to 2.5× faster speeds in the API while retaining flexible pay-as-you-go pricing.
+- [Fast mode](https://developers.openai.com/api/docs/guides/fast-mode.md): Compare Fast mode with Standard processing and enable it for individual requests or an entire project.
 - [File inputs](https://developers.openai.com/api/docs/guides/file-inputs.md): Learn how to use files as file inputs in the OpenAI API.
 - [File search](https://developers.openai.com/api/docs/guides/tools-file-search.md): Allow models to search your files for relevant information before generating a response.
 - [File transcription](https://developers.openai.com/api/docs/guides/speech-to-text.md): Learn how to transcribe recorded audio files, stream file transcripts, and use specialized speech-to-text features.
@@ -124,7 +124,7 @@ work more autonomously.
 - [Flex processing](https://developers.openai.com/api/docs/guides/flex-processing.md): Learn about Flex processing availability and discounted background completion windows.
 - [Frontend prompt instructions](https://developers.openai.com/api/docs/guides/frontend-prompt.md): Example prompt instructions for frontend work, written for GPT-5.5.
 - [Function calling](https://developers.openai.com/api/docs/guides/function-calling.md): Learn how function calling enables large language models to connect to external data and systems.
-- [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md): Define functions, handle pending calls, and return results.
+- [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md): Query your database with function tools in the Agents API. Use SDK handlers or return results yourself.
 - [Get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex.md): Evaluate AI applications with Promptfoo. Run a sample eval in the CLI or set one up with Codex.
 - [Getting started with GPT-Live](https://developers.openai.com/api/docs/guides/live.md): Build with GPT-Live, choose a backend, and connect your first browser voice session.
 - [Getting started with the Realtime API](https://developers.openai.com/api/docs/guides/realtime.md): Build a browser voice agent with the Realtime API and Agents SDK.
@@ -205,7 +205,7 @@ work more autonomously.
 - [Results and state](https://developers.openai.com/api/docs/guides/agents/results.md): Learn which result surfaces matter most in the OpenAI Agents SDK and how they connect to resumable workflow state.
 - [Retrieval](https://developers.openai.com/api/docs/guides/retrieval.md): Learn how to search your data using semantic similarity with the OpenAI API.
 - [Reuse memory and history across sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history.md): Give your agents persistent memory and access to past sessions.
-- [Run and continue sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions.md): Start work, follow progress, and continue the conversation.
+- [Run and continue sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions.md): Map each chat to a session, send follow-up messages, and recover saved work.
 - [Run ChatKit on your own server](https://developers.openai.com/api/docs/guides/custom-chatkit.md): Use your own server with ChatKit to integrate agent workflows into your product with more customization.
 - [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents.md): Learn how to run agents, stream output, and choose the right conversation-state strategy in the OpenAI Agents SDK.
 - [Safety best practices](https://developers.openai.com/api/docs/guides/safety-best-practices.md): Learn how to implement safety measures like moderation, adversarial testing, human oversight, and prompt engineering to ensure responsible AI deployment.

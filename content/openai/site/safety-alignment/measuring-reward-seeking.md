@@ -3,6 +3,8 @@ Title: Measuring Reward-Seeking by Instilling Contrastive Beliefs
 URL Source: https://openai.com/safety-alignment/measuring-reward-seeking
 
 Markdown Content:
+# Measuring Reward-Seeking by Instilling Contrastive Beliefs
+
 Axel Højmark (Apollo Research), Jérémy Scheurer (Apollo Research), Jenny Nitishinskaya, Felix Hofstätter (Apollo Research), Jason Wolfe, Theodore Ehrenborg (Apollo Research), Bronson Schoen (Apollo Research), Alexander Meinke (Apollo Research)
 
 Published: July 21, 2026

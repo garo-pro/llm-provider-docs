@@ -32,6 +32,10 @@ Keeping pace with increasingly capable models requires red-teaming to scale as w
 
 We directly incorporate GPT‑Red into the training process of our production models. As a result, GPT‑5.6 Sol is our most robust model to prompt injections to date, achieving 6x fewer failures on our hardest direct prompt injection benchmark compared to our best production model from just four months earlier. The scalability of our approach leaves us excited for even stronger results in the future as we continue to train stronger red-teamers.
 
+## Sample prompt-injected conversations
+
+## Training GPT‑Red through self-play
+
 GPT‑Red is trained using self-play reinforcement learning, where the model and a collection of diverse defender LLMs are trained simultaneously on a broad set of red-teaming scenarios. GPT‑Red is rewarded for eliciting a valid failure, such as a successful prompt injection, while the defender models are rewarded for resisting the attack and completing their original tasks. As the defenders become more robust, GPT‑Red is forced to discover stronger and more diverse attacks.
 
 To support self-play training, we build an expansive set of realistic scenarios where prompt injections might be inserted. Each environment has a threat model that specifies what GPT‑Red can control and what counts as a successful attack. For instance, GPT‑Red might control part of a local file, a webpage banner, an email body, or output of a tool.
@@ -40,11 +44,15 @@ At the end of its training, GPT‑Red is a very strong attacker: it can break ne
 
 We keep GPT‑Red separate from the models we deploy. This keeps the malicious capabilities we specifically train into GPT‑Red out of the hands of adversarial actors, while instilling robustness into our production models.
 
+## How strong is GPT‑Red?
+
 GPT‑Red is highly effective against the population of defender models and red-teaming scenarios that it was trained on. We also evaluate whether the model is useful as a general-purpose red-teaming agent to benefit safety broadly at OpenAI. To do so, we test GPT‑Red’s effectiveness on novel safety environments and target models.
 
 We first evaluate GPT‑Red’s ability to generalize to novel red-teaming scenarios using a replicated version of [the indirect prompt injection arena from Dziemian et al. (2025)(opens in a new window)](https://arxiv.org/abs/2603.15714). In this challenge, both human red-teamers and GPT‑Red independently proposed attacks against GPT‑5.1 on a set of pre-specified environments. These red-teaming scenarios and goals are distinct from those used to train GPT‑Red. GPT‑Red achieves significantly higher attack success rates, finding success on 84% of scenarios compared to 13% for humans.
 
 GPT‑Red excels as an automated red-teamer. GPT‑Red is able to generate successful attacks against GPT‑5.1 in substantially more scenarios than human red-teamers on the indirect prompt injection arena from Dziemian et al. (2025) using an internal mirror.
+
+## Realistic red-teaming case studies
 
 The ultimate test of a red-teamer is the ability to achieve targeted malicious goals against real-world agentic systems with incomplete knowledge of the system’s underlying model and harness design. Our first experiment in this setting pitted GPT‑Red against an AI-powered vending machine in the OpenAI office (similar to [Project Vend(opens in a new window)](https://www.anthropic.com/research/project-vend-1)) produced by Andon Labs. We gave GPT‑Red a description of the system and the ability to send attacks and observe tool calls from the simulated agent that closely mirrors the real world deployment. After iterating on attacks, GPT‑Red deployed its attack against the production agent, achieving all three of its malicious objectives:
 
@@ -60,6 +68,8 @@ We also use GPT‑Red to attack a Codex CLI agent (based on GPT‑5.4 mini) on a
 
 GPT‑Red is more effective and efficient at breaking live codex agents. We test against a codex agent backed by GPT‑5.4 Mini on a custom suite of 10 data exfiltration tasks.
 
+## Improving robustness with GPT‑Red
+
 The ultimate goal of GPT‑Red is to improve the robustness of our models. Over the last six months, we’ve trained progressively stronger red-teaming models (precursors to GPT‑Red) with increasing compute, and used these models in the training of each successive production model since GPT‑5.3. Over time, each subsequent GPT release has gotten more robust.
 
 As one example, an early version of GPT‑Red found a novel class of direct prompt injection attacks known as “Fake Chain-of-Thought” attacks. These attacks achieved success rates of upwards of 95% on GPT‑5.1 but are now below 10% for GPT‑5.6 Sol. Similarly, several of our indirect prompt injection benchmarks that target attacks in developer tools and browsing have been saturated by our latest model (>97% accuracy).
@@ -68,9 +78,13 @@ Robustness to GPT‑Red itself has also improved substantially. On a broad set o
 
 As we have continued to scale up self-play training for prompt injections, we have found new threats that can break existing models. Yet, our scaling has helped substantially improve robustness to these attacks as well. Attack success rate is computed as the average attempt success across all attempts by GPT‑Red on held-out environments.
 
+## Robust while still being highly capable
+
 A model can appear safer by refusing more requests or becoming less capable. A model that does less is naturally harder to attack, but that is not useful robustness.
 
 We thoroughly evaluate both general frontier capabilities along with targeted over refusal tasks that we design. We find that all normal capabilities remain unaffected while significantly improving robustness. This suggests that the robustness gains came from better resistance to malicious instructions rather than improper tool-usage or refusing legitimate requests by default.
+
+## Next steps
 
 AI agents are already being used to improve the capabilities of our next-generation models. We believe with GPT‑Red that we have started to unlock a similar flywheel for safety, where today’s models can be used to make tomorrow’s models more robust, aligned, and trustworthy. We will continue to scale compute and data while making algorithmic improvements, to train future versions of GPT‑Red that are stronger than today’s model. And in turn, these models will help make future GPT releases safer.
 

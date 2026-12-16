@@ -7,6 +7,8 @@ Markdown Content:
 
 Announcing OpenTelemetry traces from Claude Managed Agents, the Messages API, and Anthropic SDKs on the Claude Platform.
 
+**Update, December 16, 2026:** OpenTelemetry tracing is now generally available on the Claude Platform, including Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed). You can now trace Message Batches API requests, follow tool use into your MCP servers, and track token usage and errors by end user. It works with any OpenTelemetry-compatible tool, with setup guides from more than 20 partners. [Learn more](https://platform.claude.com/docs/en/manage-claude/opentelemetry).
+
 You can now send OpenTelemetry (OTel) traces from Claude Managed Agents, the Messages API, and Anthropic SDKs to any OTel tool, and follow each step your agents take. If you already send Claude Code or Cowork traces to your observability tool, the agents you build on the Claude Platform can also show up in the same place.
 
 ## Trace agents with OpenTelemetry

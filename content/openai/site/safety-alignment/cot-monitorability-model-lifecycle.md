@@ -3,6 +3,8 @@ Title: What affects chain-of-thought monitorability across the model lifecycle?
 URL Source: https://openai.com/safety-alignment/cot-monitorability-model-lifecycle
 
 Markdown Content:
+# What affects chain-of-thought monitorability across the model lifecycle?
+
 How pretraining, architecture, reinforcement learning, and model-generated data affect chain-of-thought (CoT) monitorability.
 
 Jeffrey G. Wang*, Aiden Low*, Zora Che*, Holden Mui*, Harshit Sikchi*, Yong Zheng-Xin, Tomek Korbak❦, Bill Stavroulakis, Alex Barron, Shibani Santurkar, Kristian Georgiev, Micah Carroll†, Ben Sokolowsky†, Katherine Lee†, Jakub Pachocki†

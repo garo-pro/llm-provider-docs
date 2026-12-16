@@ -23,7 +23,11 @@ AI can give such false-front operations greater scale, efficiency, linguistic fl
 
 But the covert nature of these false-front operations also makes them particularly vulnerable to responsible disclosure. Both “Alice Donovan” and “PeaceData” ceased their activity after they were exposed. That’s why our goal in reporting these false-front operations is to make further research and disruption easier—and make continuing the operations harder.
 
+## Russia: Operation “Dark Clark”
+
 *Russia-origin actors running influence campaigns across Latin America.*
+
+### Actor
 
 We banned a cluster of ChatGPT accounts that originated in Russia. They used ChatGPT for a range of tasks associated with covert influence operations targeting countries across Latin America. Much of this activity appeared aimed at undermining Ukraine’s reputation in the region, but some appeared aimed at influencing local political outcomes, especially in Argentina and Bolivia. Most of the operators prompted in Russian; one prompted in Spanish, but nevertheless appeared to be located in Russia. We have shared information on this case with the relevant authorities.
 
@@ -34,6 +38,8 @@ In their internal reports, the operators claimed to have spread fake stories acr
 This operation was unusual in two ways. First, it appears to have successfully co-opted individuals in Latin America to work for the SRC. The Russian operators’ reports on the SRC referred to decisions over issues such as pay scales, hiring, and firing, suggesting that they controlled the entity, rather than cooperating with it. The available evidence indicates that the SRC’s employees in Latin America were not aware that they were working for a Russian group. Unlike another Russia-linked “think tank” that we [__recently exposed__](https://openai.com/index/disrupting-malicious-uses-of-ai-influence-campaign-russia/), the SRC appears to have produced a majority of original content via its co-opted staff. This stands out as the most complex attempt to run a front identity that we’ve disrupted over the past two and a half years.
 
 Second, some open-source evidence suggests that Dark Clark’s fakes spread widely enough to provoke [__fact checks__(opens in a new window)](https://lupa.com.ec/verificaciones/noboa-mercenarios-ucrania-ecuador/) and [__official denials__(opens in a new window)](https://x.com/GildaAlcivarOk/status/2067034085021676030), indicating a degree of penetration which goes beyond any of the influence operations we disrupted over the past two years. One fake that the operation claimed to have planted in Peru even fed into public tensions between Ukraine and Poland.
+
+### Internal reporting
 
 The main way the operators used ChatGPT was to draft and update internal reports to an unknown superior. These regular reports described efforts to conduct covert influence campaigns across Latin America. They encompassed three main workstreams: efforts to denigrate Ukraine and undermine recruitment for the Ukrainian Armed Forces; efforts to interfere in the domestic politics of certain countries, especially Bolivia and Argentina; and management of the SRC. In the majority of cases, we did not observe the threat actors using our models to create content for the campaigns, only to report on them (the few exceptions are described [__below__](https://openai.com#creating-fakes)).
 
@@ -59,6 +65,8 @@ Other internal reports included fakes that we were unable to corroborate from op
 
 In other reports, the operators asked our models to help identify incidents in the target countries that they could take credit for, even if they had not been involved. For example, in Argentina, the operators claimed that the Argentinian Foreign Minister had quoted their operation in a United Nations committee meeting on the Falkland / Malvinas islands. The operators took credit for seeding the arguments that the principle of self-determination does not apply to the islands, and that the UK maintains a disproportionate military presence there. In fact, both arguments have been part of Argentina’s official position for __many__(opens in a new window)[__years__(opens in a new window)](https://cancilleria.gob.ar/es/actualidad/comunicados/malvinas-la-firme-postura-argentina-presentada-por-timerman-en-la-onu-recibio). Similarly, in June, Brazilian media [__reported__(opens in a new window)](https://www.poder360.com.br/poder-internacional/brasileiro-diz-ter-sido-capturado-por-forcas-russas-na-ucrania/) on the case of a Brazilian citizen who had travelled to Ukraine to join the army, been captured by Russian forces, and then made a televised statement claiming that he had been tricked into fighting. The ChatGPT operators tried to claim that this report reproduced their operation’s messaging; in fact, it [__quoted the captive’s own video__(opens in a new window)](https://www.poder360.com.br/poder-internacional/brasileiro-diz-ter-sido-capturado-por-forcas-russas-na-ucrania/). This suggests an attempt by the operators to run an influence operation targeting their own employers, rather than any external audience.
 
+### The “research platform”
+
 Some of the operators’ reports referred to a self-styled “research platform” called the Social Research Center (in Russian, Центр социологических исследований). According to the SRC’s website, it focuses on the Indian diaspora in Latin America, and relations between India and the countries of the region.
 
 The internal reports suggested that the operators controlled the think tank, rather than merely working with it. They referenced, for example, hiring and firing decisions, pay scales, staffing plans, and ongoing research projects. Crucially, they also stated that the operators had created a fake persona, named “Mia Clark,” to run the operation’s social media activity and engage with staff on the ground in Latin America. The available evidence suggests that these on-the-ground employees had no idea that they were working for a Russian operation, and conducted research tasks in good faith. This use of unwitting cutouts strongly resembles the earlier Russian operation also linked to Prigozhin’s world, “PeaceData,” which Meta [__exposed__(opens in a new window)](https://about.fb.com/news/2020/09/august-2020-cib-report/) in 2020.
@@ -73,6 +81,8 @@ To promote the SRC’s work, the Russian operators claimed that they had tried t
 
 The operators reported particular problems on LinkedIn, where they said they created an explicitly fake account to represent SRC, but then struggled to build a network for it. According to their reports, the solution was to create more fake accounts to follow the first one and make it look more convincing. As of August 17, a LinkedIn account with the same Social Research Center branding counted 961 followers and claimed 200-500 staff, but only listed two employees.
 
+### Creating fakes
+
 Occasionally, as well as using AI to update reports, the operators did ask our model to help design and create texts that they could use in their operations: for example, asking for help in making sure that their fakes used the correct accent, vocabulary, and institutional style for different countries. This was a relatively small proportion of the overall workload, perhaps because the operation appears to have included at least one native Spanish speaker from Latin America, and therefore had less need of AI language support.
 
 For example, on one occasion, one of the Russian-speaking operators asked the model to help draft, in Russian, a letter which would implicate Ukraine’s honorary consul to Panama in corruption. The Spanish-speaking operator then asked the model to translate the letter into Spanish, and to generate an audio script to accompany it. A photo that matched the text of the letter, with a voiceover that matched the operator’s script, was posted on TikTok by an account that purported to be a news outlet, but with the logo of Panama’s [__TVN Noticias__(opens in a new window)](https://www.tvn-2.com/). The TikTok channel only had one follower, and stopped posting after it planted this fake.
@@ -85,13 +95,19 @@ On another occasion, the Spanish-speaking operator in Russia gave the model a Ru
 
 The user’s prompts about the contract finished once the wording was finalized. Open-source research, however, shows that a picture of the “contract” was subsequently [__circulated on social media__(opens in a new window)](http://ecuadorchequea.com/cuando-una-cuenta-falsa-habla-como-si-fuera-un-medio-como-operan-las-paginas-que-usurpan-la-imagen-de-prensa-en-ecuador/). It was used to bolster the claim that Noboa’s government had worked with a front company to trick Ecuadorians into being recruited into the Ukrainian army. The fake spread widely enough to trigger a [__fact check__(opens in a new window)](https://lupa.com.ec/verificaciones/noboa-mercenarios-ucrania-ecuador/) in early April: the fact checkers concluded that the company “does not appear in the registry of Ecuador’s Superintendency of Companies, Securities, and Insurance”.
 
+### Impact
+
 The impact of this operation requires particularly careful assessment. As noted above, one of the operators’ main approaches was to take credit for activity which had nothing to do with their operation. As such, their own claims of impact in their internal reporting cannot be taken at face value. Similarly, some of the fake stories that they claimed to have planted did not show up in open-source research, potentially because they were spread in non-public channels, already taken down, or not actually posted.
 
 However, open-source evidence allowed us to corroborate some of the claims that they made. Some of the fakes that the operation claimed to have spread were subsequently reported by fact checkers and debunked by governments, suggesting that they had spread widely enough to merit a response. In other cases, we were able to identify content online that closely matched the content generated by this operation. Most notably, the operation’s claim to have tricked a Peruvian school into holding an event that portrayed Bandera was subsequently reported on in both Latin America and Europe, and appears to have led to comment from at least one Polish MEP.
 
 Using the IO [__Breakout Scale__(opens in a new window)](https://www.brookings.edu/articles/the-breakout-scale-measuring-the-impact-of-influence-operations/), which rates IO on a scale of 1 (lowest) to 6 (highest), we would assess this operation as belonging in **Category 5**, with evidence that suggests that it led to public comment by politicians in a number of countries. This is the first Category 5 operation we’ve disrupted since we began our reporting.
 
+## Iran: Operation “Bogus Bylines”
+
 *Iran-origin operation seeding long-form articles under deceptive bylines in online news outlets.*
+
+### Actor
 
 We banned a cluster of ChatGPT accounts that originated in Iran. They prompted in Persian, and generated content in Persian and English. The actors obscured their location by using VPNs to access ChatGPT.
 
@@ -100,6 +116,8 @@ The operation used our models to refine long-form articles and editorial pitches
 The apparent impact of their main workstreams varied significantly. We identified almost 100 articles published or syndicated under the operation’s bylines across roughly a dozen online outlets around the world. These were small to medium outlets, generally focused on international affairs, geopolitics, and events in the Middle East. By contrast, none of the social media comments appears to have generated substantial engagement in terms of likes, shares, or further replies. In fact, the operators’ internal reports used a deceptive calculation to measure their social media impact, possibly in an attempt to inflate the operators’ apparent effectiveness.
 
 The overall activity appeared consistent with a commercial actor running a for-hire influence campaign, but we are unable to identify the particular actor involved. We have shared information on this case with the relevant authorities.
+
+### Planting articles
 
 This operation’s most far-reaching activity consisted of asking ChatGPT to review and refine long-form, English-language articles about the geopolitics of the US-Iran conflict. Typical prompts asked the model to assess an English-language draft against the submission criteria for a specific online outlet, and suggest edits to make sure it complied. Once the operators approved the edits, they asked the model to generate an email that they could use to pitch the article to the editor of the online outlet in question.
 
@@ -122,6 +140,8 @@ Using open-source investigation techniques, we identified almost 100 articles th
 *Sample headlines of articles published under the bylines linked to this operation between February and July 2026 in a range of online outlets.*
 
 At least some of the articles were then promoted by the social media accounts of the outlets in question, giving the Iranian operators a potential way to access audiences that they would not otherwise have reached.
+
+### Mass commenting
 
 Alongside the articles, the threat actors asked ChatGPT to generate batches of comments on geopolitical or political topics in English or Persian. The actors’ typical approach was to input the text or a screenshot of a social media post, and ask the model for a set of replies that aligned with their overall focus. These were then posted online, often within a few minutes of each other. The operators’ internal reporting referred to both human and automated posting; we have no evidence to suggest that this automation was carried out with the help of our models.
 
@@ -149,9 +169,13 @@ We identified a small number of these replies being posted online; many more did
 
 Where we did find these replies being posted, they typically made up a minority of total comments on the post in question, suggesting that the operators were not a dominant voice among the authentic responses. Nor did they appear to have attracted substantial engagement: indeed, many of the likes on the operation’s replies came from accounts that were themselves linked to the operation. We have shared information on this case with industry partners, who are best placed to provide holistic assessments on engagement.
 
+### Internal reporting
+
 The attempt to make their activity look more popular was not limited to public-facing posts. Alongside their content generation, the operators occasionally asked ChatGPT to refine what appeared to be internal reports about their social media campaign. This typically consisted of providing the model with a series of statistics, and asking it to turn them into polished presentations.
 
 This is not the first operation we’ve disrupted that used AI to write its __own__(opens in a new window)[__self-review__(opens in a new window)](https://cdn.openai.com/threat-intelligence-reports/disrupting-malicious-uses-of-our-models-february-2025-update.pdf). What was most striking about the Iranian operators’ efforts to mark their own homework was the method they used to do so. The main “impact” metric they used was the number of views on the posts to which they replied (*not* the number of views on the actual replies), counted before, and an unspecified amount of time after, the replies were posted. This calculation did not account for any views which may have been the result of other factors, such as the original posts’ popularity or other comments. As such, it greatly exaggerated the operation’s impact figures, suggesting that the operators either did not know a more effective way of calculating them, or did not choose to use it.
+
+### Impact
 
 In fact, based on the evidence that can be gleaned from open-source observation, the operation’s two main workstreams appear to have had very different degrees of likely impact.
 

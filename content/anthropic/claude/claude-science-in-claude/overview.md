@@ -28,6 +28,7 @@ agent:
 
 * **Pro, Max, and Ultra:** Go to [claude.ai/science](https://claude.ai/science), select **Turn on Claude Science**, and follow the steps to set it up.
 * **Team and Enterprise:** If you're an Owner, go to [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), select **Set up**, and follow the steps. Then members go to [claude.ai/science](https://claude.ai/science) and select **Turn on Claude Science**, unless an Owner installed it for them.
+* **Zero data retention for Claude Code:** See [Organizations with zero data retention](#organizations-with-zero-data-retention).
 
 ## What you can do with Claude Science in Claude
 
@@ -58,11 +59,21 @@ Where it's available, an Owner can still choose to turn on Claude Science, at yo
 
 The Reviewer and [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) aren't available in HIPAA organizations.
 
+## Organizations with zero data retention
+
+If your organization has zero data retention (ZDR) for Claude Code, you can't use Claude Science in chat. You can use it in Cowork on your own computer, unless your organization also has HIPAA compliance or customer-managed encryption keys enabled. Cowork sessions are [not covered by ZDR](https://code.claude.com/docs/en/zero-data-retention#what-zdr-does-not-cover).
+
+1. An Owner checks that [Cowork is on](https://claude.com/docs/cowork/team-enterprise-legacy.md#turn-cowork-on-or-off), selects **Set up** in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science), and turns on [**Members' computers**](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#team-and-enterprise-plans).
+2. Members add **Claude Science** from **Plugins** or **Customize** in the sidebar, unless an Owner installed it for them.
+3. Members start a Cowork task in the Claude desktop app, version 19.28495.1 or later.
+
+The Reviewer isn't available in Cowork, and interactive viewers aren't yet.
+
 ## Compliance API coverage
 
 On Enterprise plans with the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) turned on, your organization can retrieve members' Claude Science chats through the same [chat endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-chats-and-messages) as other chats in Claude. If your export pulls only sessions from the standalone Claude Science desktop app, add the chat endpoints so it also includes Claude Science chats from Claude.
 
-For what these endpoints leave out, see [What chat messages do not return](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#what-chat-messages-do-not-return).
+For what these endpoints leave out, see [What chat messages do not return](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#what-chat-messages-do-not-return). For Cowork sessions, see [Retrieve session transcripts](https://platform.claude.com/docs/en/manage-claude/compliance-sessions).
 
 ## Check Claude's work
 

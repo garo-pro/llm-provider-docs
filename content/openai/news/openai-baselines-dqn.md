@@ -13,6 +13,8 @@ Reinforcement learning results are tricky to reproduce: performance is very nois
 
 This post contains some best practices we use for correct RL algorithm implementations, as well as the details of our first release: [DQN](https://openai.com/index/openai-baselines-dqn/#dqn) and three of its variants, algorithms developed by DeepMind.
 
+## Best practices
+
 *Compare to a random baseline:* in the video below, an agent is taking random actions in the game H.E.R.O. If you saw this behavior in early stages of training, it’d be really easy to trick yourself into believing that the agent is learning. So you should always verify your agent outperforms a random one.
 
 ![Image2 1](https://images.ctfassets.net/kftzwdyauwt9/f5cbc5ae-4932-40ea-64c714e201c5/8274fe59e97d92507ef99450bee40d00/image2-1.gif?w=3840&q=90&fm=webp)
@@ -33,6 +35,8 @@ To debug issues like this in the future, Gym now contains a [play(opens in a ne
 
 The majority of bugs in this post were spotted by going over the code multiple times and thinking through what could go wrong with each line. Each bug seems obvious in hindsight, but even experienced researchers tend to underestimate how many passes over the code it can take to find all the bugs in an implementation.
 
+## Deep Q-Learning
+
 - [**DQN**(opens in a new window)](http://www.nature.com/nature/journal/v518/n7540/full/nature14236.html) : A reinforcement learning algorithm that combines Q-Learning with deep neural networks to let RL work for complex, high-dimensional environments, like video games, or robotics.
 - [**Double Q Learning**(opens in a new window)](https://arxiv.org/abs/1509.06461) : Corrects the stock DQN algorithm’s tendency to sometimes overestimate the values tied to specific actions.
 - [**Prioritized Replay**(opens in a new window)](https://arxiv.org/abs/1511.05952) : Extends DQN’s experience replay function by learning to replay memories where the real reward significantly diverges from the expected reward, letting the agent adjust itself in response to developing incorrect assumptions.
@@ -41,6 +45,8 @@ The majority of bugs in this post were spotted by going over the code multiple t
 To get started, run the following:
 
 We’ve also provided trained agents, which you can obtain by running:
+
+## Benchmarks
 
 ![Frames seen by the agent (millions)](https://images.ctfassets.net/kftzwdyauwt9/4e324e51-2d4f-479a-2f6e64077f95/958c50d84838c4c53670327d7b2448e4/Pasted-image-at-2017_05_23-02_11-PM-3.png?w=3840&q=90&fm=webp)
 
