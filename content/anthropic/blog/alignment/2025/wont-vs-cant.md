@@ -1,4 +1,4 @@
-Title: Won't vs. Can't: Sandbagging-like Behavior from Claude Models
+Title: Won't vs. can't: Sandbagging-like behavior from Claude models
 
 URL Source: https://alignment.anthropic.com/2025/wont-vs-cant
 

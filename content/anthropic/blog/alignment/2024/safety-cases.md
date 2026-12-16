@@ -1,4 +1,4 @@
-Title: Three Sketches of ASL-4 Safety Case Components
+Title: Three sketches of ASL-4 safety case components
 
 URL Source: https://alignment.anthropic.com/2024/safety-cases
 

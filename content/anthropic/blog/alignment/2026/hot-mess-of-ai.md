@@ -1,4 +1,4 @@
-Title: The Hot Mess of AI: How Does Misalignment Scale with Model Intelligence and Task Complexity?
+Title: The hot mess of AI: How does misalignment scale with model intelligence and task complexity?
 
 URL Source: https://alignment.anthropic.com/2026/hot-mess-of-ai
 

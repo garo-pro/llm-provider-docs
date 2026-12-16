@@ -22,7 +22,7 @@ You need:
 - A server runtime for your chosen SDK example. The Node.js example requires Node.js 22.6 or later.
 - A browser with microphone permission, running on HTTPS or localhost.
 
-The example uses Responses delegation with `gpt-5.6-terra` and hosted web search. For backend instructions and application tools, see [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md). For voice and backend usage, see [Cost optimization](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=live).
+The example delegates requests to `gpt-6-luna` with hosted web search through the Responses API. For backend instructions and application tools, see [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md). For voice and backend usage, see [Cost optimization](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=live).
 
 ### Understand the connection sequence
 
@@ -86,7 +86,7 @@ app.post("/api/session", async (request, response) => {
         delegation: {
           type: "responses",
           responses: {
-            model: "gpt-5.6-terra",
+            model: "gpt-6-luna",
             instructions:
               "Use web search when current facts are needed. Return concise, grounded results for a spoken conversation.",
             tools: [{ type: "web_search" }],
@@ -173,7 +173,7 @@ class SessionHandler(BaseHTTPRequestHandler):
             "delegation": {
                 "type": "responses",
                 "responses": {
-                    "model": "gpt-5.6-terra",
+                    "model": "gpt-6-luna",
                     "instructions": "Use web search when current facts are needed. Return concise, grounded results for a spoken conversation.",
                     "tools": [{"type": "web_search"}],
                     "tool_choice": "auto",
@@ -256,7 +256,7 @@ func main() {
 				Model:        "gpt-live-1.1",
 				Instructions: openai.String("Be concise. Delegate requests needing current information to the backend, which can search the web."),
 				Delegation: live.MediaSessionConfigDelegationUnionParam{OfResponses: &live.MediaSessionConfigDelegationResponsesParam{Responses: live.ResponsesDelegationConfigParam{
-					Model:        "gpt-5.6-terra",
+					Model:        "gpt-6-luna",
 					Instructions: openai.String("Use web search when current facts are needed. Return concise, grounded results for a spoken conversation."),
 					Tools:        []live.ResponsesDelegationConfigToolUnionParam{{OfWebSearch: &live.ResponsesDelegationConfigToolWebSearchParam{}}},
 					ToolChoice:   live.ResponsesDelegationConfigToolChoiceUnionParam{OfLiveToolChoiceEnum: openai.String("auto")},
@@ -349,7 +349,7 @@ public final class LiveConnectionWebrtcExample {
                                               "Be concise. Delegate requests needing current information to the backend, which can search the web.")
                                           .responsesDelegation(
                                               ResponsesDelegationConfig.builder()
-                                                  .model("gpt-5.6-terra")
+                                                  .model("gpt-6-luna")
                                                   .instructions(
                                                       "Use web search when current facts are needed. Return concise, grounded results for a spoken conversation.")
                                                   .addToolWebSearch()
@@ -437,7 +437,7 @@ server.mount_proc "/" do |request, response|
             type: :responses,
 
             responses: {
-              model: "gpt-5.6-terra",
+              model: "gpt-6-luna",
               instructions: "Use web search when current facts are needed. Return concise, grounded results for a spoken conversation.",
               tools: [{ type: :web_search }],
 

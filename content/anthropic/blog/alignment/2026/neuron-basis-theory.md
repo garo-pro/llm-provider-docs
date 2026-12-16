@@ -1,4 +1,4 @@
-Title: Returning to the Neuron Basis for Interpretability, Part 1: Answering Three Objections
+Title: Returning to the neuron basis for interpretability, part 1: Answering three objections
 
 URL Source: https://alignment.anthropic.com/2026/neuron-basis-theory
 

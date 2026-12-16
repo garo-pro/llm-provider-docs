@@ -1,4 +1,4 @@
-Title: Training Alignment Auditors via Reinforcement Learning
+Title: Training alignment auditors via reinforcement learning
 
 URL Source: https://alignment.anthropic.com/2026/training-alignment-auditors
 

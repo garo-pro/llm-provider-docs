@@ -43,7 +43,7 @@ Each run is a new session, so an approval for that run alone ends with it. For a
 * **Built-in tools**: a lasting approval can also cover a shell command, a file path, or a website. It has no time limit.
 * **File deletion in the Claude tab**: the prompt that asks before Claude deletes files in a folder offers **Allow for 30 days**, or for the number of days in your time limit. The approval covers that folder and its subfolders until the date shown. It's offered only for a folder chosen on the task itself, and not when the task's permission mode is [**Auto**](https://claude.com/docs/third-party/claude-desktop/configuration.md#automodeenabled).
 
-The task's page lists these approvals under **Always allowed**, where the user can remove them. An **Allow for all tasks** approval for a [plugin's own server](https://claude.com/docs/third-party/claude-desktop/extensions.md#approvals-that-users-keep-for-a-plugin-server) can also answer a run. The plugin's page lists it, not the task's page.
+The task's page lists these approvals under **Always allowed**, where the user can remove them. An **Allow for all tasks** approval for a [plugin's own server](https://claude.com/docs/third-party/claude-desktop/plugin-mcp-servers.md#approvals-that-users-keep-for-a-plugin-server) can also answer a run. The plugin's page lists it, not the task's page.
 
 ### Permission mode of a scheduled task in the Claude tab
 

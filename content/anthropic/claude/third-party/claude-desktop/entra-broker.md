@@ -31,10 +31,10 @@ The broker also removes the need for a `localhost` or `127.0.0.1` loopback redir
 | Feature | How to enable it | Page |
 | - | - | - |
 | Microsoft Foundry inference provider | Set `inferenceFoundryAuthFlow` to `broker` | [Microsoft Foundry](https://claude.com/docs/third-party/claude-desktop/foundry.md#in-app-entra-id-sign-in) |
-| LLM gateway single sign-on | Set `inferenceGatewayOidcAuthFlow` to `broker` | [LLM gateway](https://claude.com/docs/third-party/claude-desktop/gateway.md#single-sign-on-configuration-keys) |
+| LLM gateway single sign-on | Set `inferenceGatewayOidcAuthFlow` to `broker` | [LLM gateway single sign-on](https://claude.com/docs/third-party/claude-desktop/gateway-sso.md#single-sign-on-configuration-keys) |
 | Workforce Identity sign-in for Google Cloud's Agent Platform | Set `inferenceVertexWorkforceAuthFlow` to `broker` | [Google Cloud's Agent Platform](https://claude.com/docs/third-party/claude-desktop/vertex.md#in-app-workforce-identity-sign-in) |
 | Amazon Bedrock identity provider sign-in (through a proxy) | Set `inferenceIdpAuthFlow` to `broker` | [Amazon Bedrock](https://claude.com/docs/third-party/claude-desktop/bedrock.md#sign-in-with-your-identity-provider) |
-| Managed MCP server | Set `authFlow` to `broker` in the entry's `oauth` object | [Managed MCP servers](https://claude.com/docs/third-party/claude-desktop/extensions.md#managed-mcp-servers-admin) |
+| Managed MCP server | Set `authFlow` to `broker` in the entry's `oauth` object | [OAuth sign-in](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in.md#oauth-sign-in) |
 
 For the gateway, Amazon Bedrock, and Workforce Identity flows, the broker is available only when your identity provider is Microsoft Entra ID: the `issuer` in `inferenceGatewayOidc`, `inferenceIdpOidc`, or `inferenceVertexWorkforceOidc` must have the form `https://login.microsoftonline.com/TENANT_ID/v2.0`. For a managed MCP server, the `oauth` object must also set `tenantId`, `clientId`, and `scope`. For a GCC High or DoD tenant, see [GCC High and DoD tenants](#gcc-high-and-dod-tenants).
 
@@ -52,7 +52,7 @@ Brokered sign-in for Microsoft Foundry, gateway, Amazon Bedrock, Workforce Ident
 
 For a GCC High or DoD tenant, set up the following features to sign in through the system browser:
 
-* **Managed MCP server**: in the entry's [`oauth` object](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in#oauth-fields), set `authorizationServer` to `["https://login.microsoftonline.us/TENANT_ID/v2.0"]` alongside `clientId` and `scope`. Leave `tenantId` and `authFlow` unset. Register the [loopback redirect URI](https://claude.com/docs/third-party/claude-desktop/extensions.md#oauth-sign-in). If sign-in fails with Microsoft Entra error `AADSTS9010010`, see [Omit the resource parameter](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in.md#omit-the-resource-parameter).
+* **Managed MCP server**: in the entry's [`oauth` object](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in#oauth-fields), set `authorizationServer` to `["https://login.microsoftonline.us/TENANT_ID/v2.0"]` alongside `clientId` and `scope`. Leave `tenantId` and `authFlow` unset. Register the [loopback redirect URI](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in.md#oauth-sign-in). If sign-in fails with Microsoft Entra error `AADSTS9010010`, see [Omit the resource parameter](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in.md#omit-the-resource-parameter).
 * **Gateway, Amazon Bedrock, and Workforce Identity**: set the `issuer` in `inferenceGatewayOidc`, `inferenceIdpOidc`, or `inferenceVertexWorkforceOidc` to `https://login.microsoftonline.us/TENANT_ID/v2.0`. Set `inferenceGatewayOidcAuthFlow`, `inferenceIdpAuthFlow`, or `inferenceVertexWorkforceAuthFlow` to `browser`, or leave the key unset. Register the redirect URI `http://127.0.0.1/callback`.
 
 If your Conditional Access policy requires a compliant or managed device, browser sign-in satisfies it only when the browser is [integrated with device identity](#why-use-the-broker).

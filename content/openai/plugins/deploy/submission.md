@@ -178,6 +178,8 @@ If the review team rejects your submission, check the rejection email for the re
 
 Once your plugin is approved, you choose when to make it available. Open the approved package version and select **Publish plugin**. Publishing an update replaces the previous package version.
 
+After publishing, [use plugin analytics](https://developers.openai.com/plugins/deploy/analytics) to track usage and adoption.
+
 ## Update your published plugin
 
 To update metadata, assets, or bundled skills, upload a new ZIP to the existing plugin. This creates a package version with its own checks and review outcome. Changes to hosted tools are handled separately through [MCP scans](#update-to-your-mcp-server), so they don’t require a package upload.

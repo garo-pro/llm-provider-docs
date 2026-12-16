@@ -1,4 +1,4 @@
-Title: Reducing Reward Hacking by Localizing Bad Behavior Instead of Penalizing It
+Title: Reducing reward hacking by localizing bad behavior instead of penalizing it
 
 URL Source: https://alignment.anthropic.com/2026/graft
 

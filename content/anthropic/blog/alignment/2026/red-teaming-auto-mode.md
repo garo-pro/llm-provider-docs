@@ -1,4 +1,4 @@
-Title: Red-Teaming Auto Mode: Improving Blocking Classifiers Against Malign Coding Agents
+Title: Red-teaming auto mode: Improving blocking classifiers against malign coding agents
 
 URL Source: https://alignment.anthropic.com/2026/red-teaming-auto-mode
 

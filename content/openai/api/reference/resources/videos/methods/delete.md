@@ -38,12 +38,12 @@ curl https://api.openai.com/v1/videos/$VIDEO_ID \
     -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
 
-#### 200 — Example
+#### Response example
 
 ```json
 {
-  "id": "id",
-  "deleted": true,
-  "object": "video.deleted"
+  "id": "video_123",
+  "object": "video.deleted",
+  "deleted": true
 }
 ```

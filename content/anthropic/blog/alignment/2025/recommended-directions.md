@@ -1,4 +1,4 @@
-Title: Recommendations for Technical AI Safety Research Directions
+Title: Recommendations for technical AI safety research directions
 
 URL Source: https://alignment.anthropic.com/2025/recommended-directions
 

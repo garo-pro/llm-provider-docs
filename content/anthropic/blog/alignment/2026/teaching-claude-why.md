@@ -1,4 +1,4 @@
-Title: Teaching Claude Why
+Title: Teaching Claude why
 
 URL Source: https://alignment.anthropic.com/2026/teaching-claude-why
 

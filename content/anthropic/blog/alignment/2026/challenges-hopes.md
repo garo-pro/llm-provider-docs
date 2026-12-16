@@ -1,4 +1,4 @@
-Title: 3 Challenges and 2 Hopes for the Safety of Unsupervised Elicitation
+Title: 3 challenges and 2 hopes for the safety of unsupervised elicitation
 
 URL Source: https://alignment.anthropic.com/2026/challenges-hopes
 

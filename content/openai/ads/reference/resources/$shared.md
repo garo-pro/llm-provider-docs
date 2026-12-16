@@ -4408,7 +4408,7 @@
 
 ### Insight Item Body
 
-- `InsightItemBody object { id, end_time, start_time, 231 more }`
+- `InsightItemBody object { id, end_time, start_time, 232 more }`
 
   - `id: string`
 
@@ -4875,6 +4875,10 @@
   - `product_ctr: optional number`
 
   - `product_description: optional string`
+
+  - `product_display_price: optional string`
+
+    Display text for the selected product price.
 
   - `product_feed_id: optional string`
 
@@ -5397,6 +5401,10 @@
     - `product_ctr: optional number`
 
     - `product_description: optional string`
+
+    - `product_display_price: optional string`
+
+      Display text for the selected product price.
 
     - `product_feed_id: optional string`
 
@@ -6826,11 +6834,13 @@
 
 ### Product Feeds List Include Param
 
-- `ProductFeedsListIncludeParam = "product_count" or "item_count"`
+- `ProductFeedsListIncludeParam = "product_count" or "item_count" or "campaign_count"`
 
   - `"product_count"`
 
   - `"item_count"`
+
+  - `"campaign_count"`
 
 ### Product Set Body
 

@@ -1,4 +1,4 @@
-Title: Model Spec Midtraining: Improving How Alignment Training Generalizes
+Title: Model spec midtraining: Improving how alignment training generalizes
 
 URL Source: https://alignment.anthropic.com/2026/msm
 

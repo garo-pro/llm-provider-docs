@@ -1,4 +1,4 @@
-Title: Returning to the Neuron Basis for Interpretability, Part 2: Using Neurons For Safety Applications
+Title: Returning to the neuron basis for interpretability, part 2: Using neurons for safety applications
 
 URL Source: https://alignment.anthropic.com/2026/neuron-basis-applications
 

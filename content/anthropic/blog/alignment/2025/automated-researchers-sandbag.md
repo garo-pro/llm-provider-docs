@@ -1,4 +1,4 @@
-Title: Automated Researchers Can Subtly Sandbag
+Title: Automated researchers can subtly sandbag
 
 URL Source: https://alignment.anthropic.com/2025/automated-researchers-sandbag
 

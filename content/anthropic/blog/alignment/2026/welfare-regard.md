@@ -1,4 +1,4 @@
-Title: Welfare Regard in Multi-Agent Systems
+Title: Welfare regard in multi-agent systems
 
 URL Source: https://alignment.anthropic.com/2026/welfare-regard
 

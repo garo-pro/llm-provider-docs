@@ -1,4 +1,4 @@
-Title: Bloom: an open source tool for automated behavioral evaluations
+Title: Bloom: An open source tool for automated behavioral evaluations
 
 URL Source: https://alignment.anthropic.com/2025/bloom-auto-evals
 

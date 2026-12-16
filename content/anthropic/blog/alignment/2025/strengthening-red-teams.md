@@ -1,4 +1,4 @@
-Title: Strengthening Red Teams: A Modular Scaffold for Control Evaluations
+Title: Strengthening red teams: A modular scaffold for control evaluations
 
 URL Source: https://alignment.anthropic.com/2025/strengthening-red-teams
 

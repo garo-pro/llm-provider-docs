@@ -1,4 +1,4 @@
-Title: AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors
+Title: AuditBench: Evaluating alignment auditing techniques on models with hidden behaviors
 
 URL Source: https://alignment.anthropic.com/2026/auditbench
 

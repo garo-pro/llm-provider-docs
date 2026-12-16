@@ -53,10 +53,12 @@ Claude decides when to use the plugins. If it answers without them, try these:
 * Name Claude Science in your message: "Use Claude Science to compare these two groups."
 * If you added the **Claude Science** plugin, ask for it in a new chat. If you see **Science** when you select **+** in the message box, select it before you send your first message.
 * Start a new chat that isn't Incognito. In an Incognito chat, Claude can't create files or run code. Do the same if Claude says that some of Claude Science isn't available in the chat.
-* Claude Science doesn't work in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e) yet. We're working on it. For now, start a new chat outside the project.
+* In the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e), Claude Science doesn't work in shared projects yet. Use a project that's private to you, or start a new chat outside the project.
 * On a Pro, Max, or Ultra plan, check that **Create and edit files** is on in **Settings > Capabilities**. In some accounts, it's called **Code execution and file creation**. On Team and Enterprise plans, an Owner controls this setting.
 
 ## When Claude can't reach a website or database
+
+In the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e), plugins can't reach the websites they list yet. For those lookups, start a new chat outside the project.
 
 > [!NOTE]
 >
@@ -64,12 +66,13 @@ Claude decides when to use the plugins. If it answers without them, try these:
 
 Some plugins look things up on public websites. If Claude can't reach a site that a plugin covers, add the plugin that covers the site. On Team and Enterprise plans, an Owner may need to add it first. [Connectors and skills](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md) shows what each one covers.
 
-On a Pro, Max, or Ultra plan, also check both of these in **Settings > Capabilities**:
+On a Pro, Max, or Ultra plan, also check these in [**Settings > Capabilities**](https://claude.ai/settings/capabilities):
 
 * **Use the internet while making files** (in some accounts, **Allow network egress**) is on.
 * **Allow plugin-listed web requests** is on.
+* No new plugin site is waiting for you to allow it. If a notice says one is, select **Review…**, then select **Allow**.
 
-On Team and Enterprise plans, ask an Owner to check that the **Allow network egress** and **Allow plugin-listed web requests** toggles are on in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). Searching scientific databases and other websites may not be available for your organization.
+On Team and Enterprise plans, ask an Owner to check that the **Allow network egress** and **Allow plugin-listed web requests** toggles are on in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). If a plugin update added the site, an Owner on a Team plan may need to [allow it](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#allow-a-new-site-from-a-plugin-update) there too. On an Enterprise plan, the site can't be allowed that way yet. Searching scientific databases and other websites may not be available for your organization.
 
 To let Claude reach a site that no plugin covers, on a Pro, Max, or Ultra plan look for allowed websites or allowed domains in **Settings > Capabilities**. On Team and Enterprise plans, ask an Owner.
 
@@ -78,6 +81,12 @@ Then ask again. If Claude still can't reach the site, wait a few minutes and sta
 ## When a service needs an API key
 
 Saved credentials, like API keys and passwords, aren't available in Claude yet. Some services let you sign in through a connector instead.
+
+Use a connector when the service has one, because it doesn't put a key where code can read it. If there's no connector and you accept the risk, Claude can use an API key from a file on [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md). Claude asks first, then tells you how to save the key.
+
+> [!WARNING]
+>
+> Keeping a key in a file isn't recommended. Any code that can read the file, including a malicious package, could send your key to any site it can reach. Use a key with limited access that you can revoke, and never paste it into the chat.
 
 ## When code doesn't run on your computer
 

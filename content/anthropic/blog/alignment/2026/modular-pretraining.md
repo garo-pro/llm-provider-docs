@@ -1,4 +1,4 @@
-Title: Modular Pretraining Enables Access Control
+Title: Modular pretraining enables access control
 
 URL Source: https://alignment.anthropic.com/2026/modular-pretraining
 

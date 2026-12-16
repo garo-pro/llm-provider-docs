@@ -1,4 +1,4 @@
-Title: A3: An Automated Alignment Agent for Safety Finetuning
+Title: A3: An automated alignment agent for safety finetuning
 
 URL Source: https://alignment.anthropic.com/2026/automated-alignment-agent
 

@@ -12,15 +12,15 @@ Unless your admin has claimed your account, you don't have to decide now. You ca
 
 ## What moves when you migrate
 
-Both paths move the same content for each person. Before you confirm, the last screen lists what will and won't move from your account. You can't pick which chats move.
+Both paths move the same content for each person. Before you confirm, the last screen lists most of what will and won't move from your account. You can't pick which chats move.
 
 **Important:** A move can't be reversed, and not everything moves. Nothing changes until you click "Move now." When the move finishes, your personal account closes (a few weeks later if you subscribed through the Apple App Store), and you can't open it or export from it. What's left in it will be deleted with the account per our data retention practices, including any artifacts that didn't move, custom skills, and Cowork tasks in the cloud. Your organization can access what moves. Save what you want to keep first (see **[Before you migrate](#h_c1ec8a383d)**). Learn more about **[how long Anthropic stores your data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
 
 ### What moves
 
-- Chats
+- Most chats
 
-- Artifacts within chats
+- Artifacts within chats that move
 
 - Artifacts in your **Artifacts** tab, including artifacts created using incognito chats, if artifacts are available to you in your organization. You get private copies under new links, so old links, and previews in moved chats, may say you no longer have access.
 
@@ -28,7 +28,7 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Projects, project instructions, and files, including projects created through or used with Cowork. Most projects on the **[new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)** move too, with their messages, instructions, memory, and most files. To use your computer or its folders in a moved project, link them again.
 
-- Uploaded files and attachments
+- Most uploaded files and attachments
 
 - Project sync configurations (which Drive folders and repositories a project syncs)
 
@@ -60,7 +60,9 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Some parts of a project, even if the project itself moves: tool activity, scheduled tasks, connectors, files over 11 MB, and memory about sensitive topics.
 
-- Chats that are too large to move. The last screen says how many. Your other chats still move.
+- Chats that are too large to move. The last screen says how many.
+
+- Some newer chats, and the files Claude created in them. The last screen usually lists them as "other chats." They're deleted after your personal account closes, so **[export your data](https://support.claude.com/en/articles/9450526-export-your-claude-data)** and download any files you want to keep before you migrate.
 
 - Connections to apps and services. They're turned off, and you'll reconnect each one from your organization account.
 
@@ -98,7 +100,7 @@ Before you migrate, do the following in **[your personal account](#h_c20f7490d4)
 
 4. Download any files you want from **[Cowork tasks in the cloud](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile#h_fd499216c4)**.
 
-5. If your organization has code execution and file creation turned off, files Claude created in your chats move but can't be opened. Download them first.
+5. If your organization has code execution and file creation turned off, files Claude created in chats that move also move, but they can't be opened. Download them first.
 
 6. **[Save a copy](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_1403132eb8)** of anything you've published as an artifact, since published artifacts won't be available afterward. A download or export may not include the artifact's saved data.
 
@@ -233,6 +235,8 @@ A blue checkmark shows which account you're currently using. Click the other acc
 ---
 
 ## Close your personal account without moving your work
+
+**Note:** The download in step 2 may be missing some newer chats or their messages, so **[export your data](https://support.claude.com/en/articles/9450526-export-your-claude-data)** from your personal account first.
 
 If you're in a Team or Enterprise organization and want to close your personal account without moving any of your work:
 

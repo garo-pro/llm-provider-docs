@@ -1,4 +1,4 @@
-Title: Inoculation Prompting: Instructing LLMs to misbehave at train-time improves test-time alignment
+Title: Inoculation prompting: Instructing LLMs to misbehave at train-time improves test-time alignment
 
 URL Source: https://alignment.anthropic.com/2025/inoculation-prompting
 

@@ -1929,6 +1929,10 @@ The endpoint fixes the reporting scope; `aggregation_level` selects rows at that
 
     - `product_description: optional string`
 
+    - `product_display_price: optional string`
+
+      Display text for the selected product price.
+
     - `product_feed_id: optional string`
 
     - `product_image_url: optional string`
@@ -2240,6 +2244,7 @@ curl https://api.ads.openai.com/v1/campaigns/$CAMPAIGN_ID/insights \
       "product_cpm": 0,
       "product_ctr": 0,
       "product_description": "product_description",
+      "product_display_price": "product_display_price",
       "product_feed_id": "product_feed_id",
       "product_image_url": "product_image_url",
       "product_impressions": 0,

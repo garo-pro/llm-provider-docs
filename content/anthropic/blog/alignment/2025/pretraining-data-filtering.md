@@ -1,4 +1,4 @@
-Title: Enhancing Model Safety through Pretraining Data Filtering
+Title: Enhancing model safety through pretraining data filtering
 
 URL Source: https://alignment.anthropic.com/2025/pretraining-data-filtering
 

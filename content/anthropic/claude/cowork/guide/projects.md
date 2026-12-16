@@ -24,7 +24,7 @@ Each project bundles the following, and you can change any of it after creation.
 
 | Item | Purpose |
 | - | - |
-| Description | What the project is for; Dispatch reads it when choosing a project for a task |
+| Description | What the project is for |
 | Folders | One or more local folders Claude can read and write inside this project's sessions |
 | Instructions | Standing guidance applied to every session in the project |
 | Links | Reference URLs (documents, dashboards, repositories) Claude can consult |
@@ -61,8 +61,6 @@ A project folder that is reached through a symbolic link isn't mounted if the li
 
 You can't make hard links in a folder connected to a Cowork session, so `ln` without `-s`, `cp -l`, and `git clone --local` fail there. Copy the file instead, and clone without `--local`. `cp -a`, `rsync -H`, and `mv` from outside the folder report an error on a folder that holds hard-linked files, and the copy has only one name of each hard-linked file. Extracting an archive that holds hard links does the same. Use `cp -r`, or `rsync` without `-H`.
 
-[Dispatch](https://claude.com/docs/cowork/guide/dispatch.md) can also route background tasks into a project, so long-running work picks up the same folders, instructions, and memory.
-
 When you drag files or folders into a project, individual files are copied into the project's first folder and folders are mounted as additional project folders. A copied file never replaces a file that is already in that folder. A file or folder that is already inside one of the project's folders stays where it is and isn't copied or mounted. If the first folder already has a file with the same name, the copy is saved with a number added to its name, such as `notes (1).txt` for `notes.txt`. If that name and every numbered name up to `notes (19).txt` are already taken, the file isn't copied. If some files or folders can't be added, the app names up to three and counts the rest. If one is a `\\server\share` path, none are added. Claude reads individual files up to 50 MB.
 
 Cowork asks for your permission each time you open a Microsoft Office or OpenDocument file that can contain macros, such as a `.docm`, `.xls`, or `.odt` file. For other files, Cowork asks at most once per task, the first time you open the file in another app.
@@ -87,8 +85,13 @@ To archive, open the project's menu in the sidebar and choose **Archive**.
 
 If your organization deploys Claude Desktop with its own model provider, archiving keeps the project's name, instructions, links, and memory. To bring the project back, open the **Archived** tab on the Projects page and choose **Unarchive**.
 
+## Change the storage folder
+
+When you change the storage folder in Settings, Claude Desktop copies your files to the folder you choose. The old folder keeps its files.
+
+If the folder you choose already has a different file with the same name, Claude Desktop moves that file to a subfolder whose name starts with `Replaced files`. Check that subfolder for edits you want to keep before you delete it. Versions released before December 17, 2026 may overwrite the file instead, so choose an empty folder with those versions.
+
 ## Related
 
-* [Run tasks in the background with Dispatch](https://claude.com/docs/cowork/guide/dispatch.md) to run work inside a project without watching each step
 * [Install plugins](https://claude.com/docs/cowork/guide/plugins.md) to extend what Claude can do in a project's sessions
-* [Cowork overview](https://claude.com/docs/cowork/overview.md) for how projects relate to sessions and Dispatch
+* [Cowork overview](https://claude.com/docs/cowork/overview.md) for how projects relate to sessions

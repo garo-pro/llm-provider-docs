@@ -1,4 +1,4 @@
-Title: Diffuse AI Control on Fuzzy Tasks
+Title: Diffuse AI control on fuzzy tasks
 
 URL Source: https://alignment.anthropic.com/2026/diffuse-ai-control
 

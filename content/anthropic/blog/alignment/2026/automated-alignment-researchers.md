@@ -1,4 +1,4 @@
-Title: Automated Researchers Can Mitigate Well-Characterized Alignment Failures
+Title: Automated researchers can mitigate well-characterized alignment failures
 
 URL Source: https://alignment.anthropic.com/2026/automated-alignment-researchers
 

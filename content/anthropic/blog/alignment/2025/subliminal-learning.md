@@ -1,4 +1,4 @@
-Title: Subliminal Learning: Language Models Transmit Behavioral Traits via Hidden Signals in Data
+Title: Subliminal learning: Language models transmit behavioral traits via hidden signals in data
 
 URL Source: https://alignment.anthropic.com/2025/subliminal-learning
 

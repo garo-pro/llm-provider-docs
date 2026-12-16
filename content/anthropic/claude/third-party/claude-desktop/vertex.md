@@ -180,7 +180,7 @@ To check the connection with any credential kind, send a message through it:
 
 Set `inferenceProvider` to `vertex`, supply a project and region, and provide exactly one credential source.
 
-The region can be a single region such as `us-east5`, the `eu` or `us` multi-region, or `global`. The app routes inference to a different endpoint host for multi-regions and `global`; if you allowlist egress by hostname, see the [inference provider egress hosts](https://claude.com/docs/third-party/claude-desktop/telemetry.md#inference-provider).
+The region can be a single region such as `us-east5`, the `eu` or `us` multi-region, or `global`. The app routes inference to a different endpoint host for multi-regions and `global`; if you allowlist egress by hostname, see the [inference provider egress hosts](https://claude.com/docs/third-party/claude-desktop/firewall.md#inference-provider-hosts).
 
 [Entry labels](https://claude.com/docs/third-party/claude-desktop/configuration.md#entry-labels) says what each label means.
 
@@ -226,7 +226,7 @@ Consent required (A value that a bootstrap server delivers applies only after th
 
 Since 1.2581.0
 
-**Vertex OAuth client ID.** Desktop-app OAuth client ID. Enables Sign in with Google instead of a credentials file.
+**Google OAuth client ID.** Desktop-app OAuth client ID. Enables Sign in with Google instead of a credentials file.
 
 ***
 
@@ -234,7 +234,7 @@ Since 1.2581.0
 
 stringSince 1.2581.0
 
-**Vertex OAuth client secret.** Secret for the Desktop-app OAuth client above. Google does not treat such secrets as confidential, so the Admin Console can set it.
+**Google OAuth client secret.** Secret for the Desktop-app OAuth client above. Google does not treat such secrets as confidential, so the Admin Console can set it.
 
 ***
 
@@ -242,7 +242,7 @@ stringSince 1.2581.0
 
 stringSince 1.2581.0
 
-**Vertex OAuth scopes.** Override the Google OAuth scopes (space-separated). Leave blank for the default.
+**Google OAuth scopes.** Override the Google OAuth scopes (space-separated). The default uses claude.api, or cloud-platform on Vertex AI.
 
 ***
 
@@ -250,7 +250,7 @@ stringSince 1.2581.0
 
 stringSince 1.12603.0
 
-**Vertex OAuth login hint.** Pre-fill Google's account chooser and forward to your federated IdP. \{username} expands to the OS login name.
+**Google OAuth login hint.** Pre-fill Google's account chooser and forward to your federated IdP. \{username} expands to the OS login name.
 
 ***
 

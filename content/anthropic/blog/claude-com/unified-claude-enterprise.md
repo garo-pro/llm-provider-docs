@@ -45,6 +45,8 @@ Depending on the task, agentic work can use more tokens than a quick chat. Claud
 
 ## Getting started
 
-The unified Claude experience is generally available today for Claude Enterprise plans. Admins can manage the rollout in Organization settings. Organizations that use zero data retention for Claude Code, a HIPAA-ready configuration, or customer-managed encryption keys stay on their current configuration.
+The unified Claude experience is generally available today for Claude Enterprise plans. Admins can manage the rollout in Organization settings. Organizations that use zero data retention for Claude Code stay on their current configuration.
+
+**Update, December 15, 2026:** The unified Claude experience is now available for Claude Enterprise organizations that use customer-managed encryption keys (CMEK) or a HIPAA-ready configuration. With CMEK, an Owner can turn it on today. [See what CMEK covers](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise). With a HIPAA-ready configuration, the Primary Owner first applies the unified HIPAA configuration, and then an Owner can turn it on. [See what's covered for HIPAA](https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers).
 
 See the [admin setup guide](https://support.claude.com/en/articles/17444462) for details. If you're an existing Claude Enterprise customer, you'll receive an email about the rollout for your organization.

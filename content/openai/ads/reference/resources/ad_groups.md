@@ -402,7 +402,7 @@ Create an ad group for a campaign.
 
 ### Field notes
 
-For [target bidding](https://developers.openai.com/ads/bidding-and-budgets#target-bidding), set `strategy` to `target_cpc` for clicks or `target_cpa` for conversions and provide `target_micros`. Even an explicit `fixed_bid` request can select a target for eligible standard ad groups. Check the returned `bidding_config` before activation. Targets return `target_strategy` and `target_micros`. Fixed bids return `strategy` and `max_bid_micros`.
+For [target bidding](https://developers.openai.com/ads/bidding-and-budgets#target-bidding), set `strategy` to `target_cpc` for clicks or `target_cpa` for conversions and provide `target_micros`. Even an explicit `fixed_bid` request can select a target for eligible standard or product-feed ad groups. Check the returned `bidding_config` before activation. Targets return `target_strategy` and `target_micros`. Fixed bids return `strategy` and `max_bid_micros`.
 
 To adjust bids for matched customers without changing campaign eligibility,
 see [Custom Audiences](https://developers.openai.com/ads/custom-audiences#adjust-bids-for-an-audience).
@@ -427,8 +427,7 @@ currency.
 Match the campaign billing event. Impression-billed conversion campaigns require an oCPM-enabled account; qualified-lead and Conversations campaigns require impression billing and eligibility for those campaign modes. For a click-billed conversion campaign (oCPC), set
 `bidding_config.billing_event_type` to `click`. In a USD account, a legacy
 `max_bid_micros` of `100000000` can select a $100 Target CPA for
-eligible standard ad groups. Product-feed requests keep the fixed CPA bid
-unless you explicitly select an eligible target. For a product-feed oCPC campaign in open
+eligible ad groups. For a product-feed oCPC campaign in open
 beta, use the same `POST /ad_groups` endpoint. The ad group automatically
 inherits the campaign's product feed. Include `product_set` only when you want
 to specify product filters; its `product_feed_id` must match the campaign's
@@ -1525,6 +1524,10 @@ The endpoint fixes the reporting scope; `aggregation_level` selects rows at that
 
     - `product_description: optional string`
 
+    - `product_display_price: optional string`
+
+      Display text for the selected product price.
+
     - `product_feed_id: optional string`
 
     - `product_image_url: optional string`
@@ -1836,6 +1839,7 @@ curl https://api.ads.openai.com/v1/ad_groups/$AD_GROUP_ID/insights \
       "product_cpm": 0,
       "product_ctr": 0,
       "product_description": "product_description",
+      "product_display_price": "product_display_price",
       "product_feed_id": "product_feed_id",
       "product_image_url": "product_image_url",
       "product_impressions": 0,
@@ -2317,7 +2321,7 @@ curl https://api.ads.openai.com/v1/ad_groups/$AD_GROUP_ID/pause \
 Update an ad group.
 
 All fields are optional on update. `description` can be set to `null` to clear
-it. To switch strategies, send the billing event and the fields required for the new strategy. To update a fixed bid amount, send the current `billing_event_type` and `max_bid_micros` in `bidding_config` and omit `strategy`. To update a target bid amount, send the current `billing_event_type`, explicitly set `strategy` to the existing `target_cpa` or `target_cpc`, and send `target_micros`; omit `max_bid_micros`. `status` accepts
+it. To switch strategies, send the billing event and the fields required for the new strategy. On eligible product feeds, switching to `fixed_bid` can select Target CPC or Target CPA. To update a fixed bid amount, send the current `billing_event_type` and `max_bid_micros` in `bidding_config` and omit `strategy`. To update a target bid amount, send the current `billing_event_type`, explicitly set `strategy` to the existing `target_cpa` or `target_cpc`, and send `target_micros`; omit `max_bid_micros`. `status` accepts
 `active`, `paused`, or `archived`. For a product-feed campaign, include the full
 `product_set` object to change the feed or its filters. Retrieve the ad group
 after the update if you need the resulting `product_set`; the immediate update

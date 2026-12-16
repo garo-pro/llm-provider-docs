@@ -1,4 +1,4 @@
-Title: Would This Change Your Answer? Evaluating Explanations of LLM Behavior in the Wild with Counterfactual Experiments
+Title: Would this change your answer? Evaluating explanations of LLM behavior in the wild with counterfactual experiments
 
 URL Source: https://alignment.anthropic.com/2026/chive
 

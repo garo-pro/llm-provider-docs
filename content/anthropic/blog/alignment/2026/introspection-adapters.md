@@ -1,4 +1,4 @@
-Title: Introspection Adapters: Training LLMs to Report Their Learned Behaviors
+Title: Introspection adapters: Training LLMs to report their learned behaviors
 
 URL Source: https://alignment.anthropic.com/2026/introspection-adapters
 

@@ -1,4 +1,4 @@
-Title: Training on Documents About Reward Hacking Induces Reward Hacking
+Title: Training on documents about reward hacking induces reward hacking
 
 URL Source: https://alignment.anthropic.com/2025/reward-hacking-ooc
 

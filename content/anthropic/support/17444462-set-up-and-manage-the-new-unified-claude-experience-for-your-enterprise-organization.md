@@ -44,7 +44,9 @@ Earlier cloud tasks don't need **Cowork** or **Cowork in the cloud**. They keep 
 | Cowork only, or Cowork and Cowork in the cloud | Turn on the Chat capability, then turn on **Chat and Cowork unified**. Make sure **Cloud code execution and file creation** is on.                                   |
 | Chat and Cowork                                | Make sure **Cloud code execution and file creation** is on, then turn on **Chat and Cowork unified**.                                                                |
 
-The new unified Claude experience isn't available yet for organizations that use zero data retention (ZDR) or the HIPAA-ready configuration. See **[Current limitations](#h_8b973139dd)** below.
+Enterprise organizations using the HIPAA-ready configuration can use the new unified Claude experience once their Primary Owner applies the unified HIPAA configuration and an Owner turns on **Chat and Cowork unified**. See **[Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731)**.
+
+The new unified Claude experience isn't available yet for organizations that use zero data retention (ZDR). See **[Current limitations](#h_8b973139dd)** below.
 
 ---
 
@@ -243,6 +245,6 @@ When on, org members can use only Sonnet and Haiku models in the new unified Cla
 
 ## Current limitations
 
-1. **ZDR and HIPAA.** The new unified Claude experience isn't available to organizations with zero data retention or the HIPAA-ready configuration. These organizations keep using chat and Cowork as they do today, and admins can't turn on Chat and Cowork unified. HIPAA support is expected after general availability.
+1. **ZDR.** The new unified Claude experience isn't available to organizations with zero data retention. These organizations keep using chat and Cowork as they do today, and admins can't turn on **Chat and Cowork unified**.
 
 2. **CMEK.** If your organization uses customer-managed encryption keys (CMEK), the new unified Claude experience is off until an Owner or Primary Owner turns it on. Some features are off or work differently. Learn more in **[What CMEK covers on Claude Enterprise](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise)**.

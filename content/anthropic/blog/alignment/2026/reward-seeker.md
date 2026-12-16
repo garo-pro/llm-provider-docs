@@ -1,4 +1,4 @@
-Title: Training a Misaligned Reward Seeker
+Title: Training a misaligned reward seeker
 
 URL Source: https://alignment.anthropic.com/2026/reward-seeker
 

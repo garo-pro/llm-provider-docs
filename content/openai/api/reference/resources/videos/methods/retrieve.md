@@ -175,38 +175,22 @@ curl https://api.openai.com/v1/videos/$VIDEO_ID \
     -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
 
-#### 200 — Example
+#### Response example
 
 ```json
 {
-  "id": "id",
-  "completed_at": 0,
-  "created_at": 0,
-  "error": {
-    "code": "code",
-    "message": "message",
-    "headers": {
-      "foo": "string"
-    },
-    "misalignment": {
-      "detailed_explanation": "detailed_explanation",
-      "error_type": "potentially_unintended_data_transfer",
-      "review_target": "review_target",
-      "steer": {
-        "message": "message"
-      }
-    },
-    "param": "param",
-    "type": "type"
-  },
-  "expires_at": 0,
-  "model": "sora-2",
+  "id": "video_123",
   "object": "video",
+  "model": "sora-2",
+  "status": "queued",
   "progress": 0,
-  "prompt": "prompt",
-  "remixed_from_video_id": "remixed_from_video_id",
-  "seconds": "string",
+  "created_at": 1712697600,
+  "completed_at": null,
+  "error": null,
+  "expires_at": null,
+  "prompt": "A calico cat playing a piano on stage",
+  "remixed_from_video_id": null,
   "size": "720x1280",
-  "status": "queued"
+  "seconds": "4"
 }
 ```

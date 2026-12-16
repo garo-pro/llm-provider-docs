@@ -1,4 +1,4 @@
-Title: Cost-Effective Constitutional Classifiers via Representation Re-use
+Title: Cost-effective Constitutional Classifiers via representation re-use
 
 URL Source: https://alignment.anthropic.com/2025/cheap-monitors
 

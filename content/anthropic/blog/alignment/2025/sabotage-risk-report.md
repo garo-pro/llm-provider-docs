@@ -1,4 +1,4 @@
-Title: Anthropic's Pilot Sabotage Risk Report
+Title: Anthropic's pilot sabotage risk report
 
 URL Source: https://alignment.anthropic.com/2025/sabotage-risk-report
 

@@ -1,4 +1,4 @@
-Title: Agentic Misalignment in Summer 2026
+Title: Agentic misalignment in summer 2026
 
 URL Source: https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026
 

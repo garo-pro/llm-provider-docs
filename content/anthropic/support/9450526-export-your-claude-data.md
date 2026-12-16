@@ -24,6 +24,10 @@ Please note:
 
 - The download link will expire 24 hours after it's created, and it may work only once, so download the file right away.
 
+- Some newer chats may be in a separate ZIP file. Unzip each file into its own folder, because files with the same name may overwrite each other. In these chats, long tool results may be shortened and some details left out.
+
+- The export we email when a personal account closes may be missing some newer chats or their messages, so export your data before it closes.
+
 - If your link expires, you can request a new one by repeating the export process. If the link was emailed to you because your personal account closed, you can't repeat the export. If it has expired or won't open, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** soon: once the account's data is deleted, the export can't be sent again. An owner of your organization may need to reach out for you.
 
 ---

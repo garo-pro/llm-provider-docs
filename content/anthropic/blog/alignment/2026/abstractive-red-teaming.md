@@ -1,4 +1,4 @@
-Title: Abstractive Red-Teaming of Language Model Character
+Title: Abstractive red-teaming of language model character
 
 URL Source: https://alignment.anthropic.com/2026/abstractive-red-teaming
 

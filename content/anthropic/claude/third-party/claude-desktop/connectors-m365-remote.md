@@ -108,7 +108,7 @@ If you manage configuration through JSON or a plist directly, add the following 
 
 ### Allow the required network hosts
 
-In addition to the [base egress hosts](https://claude.com/docs/third-party/claude-desktop/telemetry.md#required-egress-paths), Claude Desktop needs outbound HTTPS access to these hosts:
+In addition to the [base egress hosts](https://claude.com/docs/third-party/claude-desktop/firewall.md), Claude Desktop needs outbound HTTPS access to these hosts:
 
 | Host | Purpose |
 | - | - |

@@ -1,4 +1,4 @@
-Title: Fine-Tuned Lie Detectors Failed to Generalize
+Title: Fine-tuned lie detectors failed to generalize
 
 URL Source: https://alignment.anthropic.com/2026/lie-detectors
 

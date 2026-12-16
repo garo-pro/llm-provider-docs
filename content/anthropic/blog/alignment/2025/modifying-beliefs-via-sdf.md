@@ -1,4 +1,4 @@
-Title: Modifying LLM Beliefs with Synthetic Document Finetuning
+Title: Modifying LLM beliefs with synthetic document finetuning
 
 URL Source: https://alignment.anthropic.com/2025/modifying-beliefs-via-sdf
 

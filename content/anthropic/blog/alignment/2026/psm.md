@@ -1,4 +1,4 @@
-Title: The Persona Selection Model: Why AI Assistants might Behave like Humans
+Title: The persona selection model: Why AI assistants might behave like humans
 
 URL Source: https://alignment.anthropic.com/2026/psm
 

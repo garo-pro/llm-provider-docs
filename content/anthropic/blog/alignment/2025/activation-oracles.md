@@ -1,4 +1,4 @@
-Title: Activation Oracles: Training and Evaluating LLMs as General-Purpose Activation Explainers
+Title: Activation oracles: Training and evaluating LLMs as general-purpose activation explainers
 
 URL Source: https://alignment.anthropic.com/2025/activation-oracles
 

@@ -1,4 +1,4 @@
-Title: Petri 2.0: New Scenarios, New Model Comparisons, and Improved Eval-Awareness Mitigations
+Title: Petri 2.0: New scenarios, new model comparisons, and improved eval-awareness mitigations
 
 URL Source: https://alignment.anthropic.com/2026/petri-v2
 

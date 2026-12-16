@@ -389,9 +389,13 @@ List feeds for the authenticated ad account. Defaults to product inventory; hote
 
 - `include: optional array of ProductFeedsListIncludeParam`
 
+  Use campaign_count to include campaign counts without looking up item counts. Requesting product_count or item_count also returns campaign counts.
+
   - `"product_count"`
 
   - `"item_count"`
+
+  - `"campaign_count"`
 
 - `inventory_type: optional ShoppingFeedInventoryTypeParam`
 

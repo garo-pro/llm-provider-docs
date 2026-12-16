@@ -1,4 +1,4 @@
-Title: Automated Weak-to-Strong Researcher
+Title: Automated weak-to-strong researcher
 
 URL Source: https://alignment.anthropic.com/2026/automated-w2s-researcher
 

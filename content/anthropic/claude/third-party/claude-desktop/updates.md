@@ -22,7 +22,7 @@ In third-party (3P) deployments you can:
 * **[Switch to a slower release channel](#switch-to-a-slower-release-channel)** so devices get releases later
 * **[Disable auto-update](#disable-auto-update)** and distribute new versions through your MDM on your own schedule
 
-See [Telemetry and egress](https://claude.com/docs/third-party/claude-desktop/telemetry.md) for the network paths the updater uses.
+See [Auto-update hosts](https://claude.com/docs/third-party/claude-desktop/firewall.md#auto-update-hosts) for the network paths the updater uses.
 
 ## When automatic updates install
 

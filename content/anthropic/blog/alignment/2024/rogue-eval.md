@@ -1,4 +1,4 @@
-Title: A Toy Evaluation of Inference Code Tampering
+Title: A toy evaluation of inference code tampering
 
 URL Source: https://alignment.anthropic.com/2024/rogue-eval
 

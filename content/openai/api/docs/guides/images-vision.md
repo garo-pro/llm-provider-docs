@@ -171,7 +171,7 @@ options.InputItems.Add(
     )
 );
 options.Tools.Add(
-    ResponseTool.CreateImageGenerationTool(model: "gpt-image-2")
+    ResponseTool.CreateImageGenerationTool(model: "gpt-image-2.6-sunburst")
 );
 
 ResponseResult response = await client.CreateResponseAsync(options);

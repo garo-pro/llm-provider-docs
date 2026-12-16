@@ -1,4 +1,4 @@
-Title: Alignment Faking Revisited: Improved Classifiers and Open Source Extensions
+Title: Alignment faking revisited: Improved classifiers and open source extensions
 
 URL Source: https://alignment.anthropic.com/2025/alignment-faking-revisited
 

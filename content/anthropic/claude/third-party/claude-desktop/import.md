@@ -253,13 +253,13 @@ To take your work to a new device, follow [Move to a new device](https://claude.
 
 For an export file from another device, see [Problems when you move to another device](https://claude.com/docs/third-party/claude-desktop/move-to-new-device.md#problems-when-you-move-to-another-device).
 
-Claude Desktop runs each claude.ai import through the Claude CLI binary, the [helper program](https://claude.com/docs/third-party/claude-desktop/installation.md#endpoint-security-software) that also runs your conversations. Unless your organization deploys the [offline installer](https://claude.com/docs/third-party/claude-desktop/installation.md#offline-installation), Claude Desktop downloads the version of the binary that it needs, separately from the app, when you start a new conversation or task. If this computer doesn't have that version when you click **Import**, Claude Desktop 4.23118.0 or later tries to download it first, and the wizard shows **Downloading the program that converts your chats…** while you wait.
+Claude Desktop runs each claude.ai import through the Claude CLI binary, the [helper program](https://claude.com/docs/third-party/claude-desktop/installation-troubleshooting.md#endpoint-security-software) that also runs your conversations. Unless your organization deploys the [offline installer](https://claude.com/docs/third-party/claude-desktop/offline-installation.md), Claude Desktop downloads the version of the binary that it needs, separately from the app, when you start a new conversation or task. If this computer doesn't have that version when you click **Import**, Claude Desktop 4.23118.0 or later tries to download it first, and the wizard shows **Downloading the program that converts your chats…** while you wait.
 
 ### The import can’t start until a one-time download finishes
 
 The wizard shows this message when this computer has no version of the Claude CLI binary that can import a claude.ai export, and the download isn't finished. If you sign in to fetch the export, the message can appear right after you click **Fetch export**, under **Couldn’t fetch your export**. A running download continues after the message appears. Running the import again retries a failed download. Wait a few minutes, then run the import again.
 
-If the message comes back, ask your administrator to follow [Workspace or Claude CLI fails to download](https://claude.com/docs/third-party/claude-desktop/installation.md#workspace-or-claude-cli-fails-to-download) and to leave any earlier version of the binary in place.
+If the message comes back, ask your administrator to follow [Workspace or Claude CLI fails to download](https://claude.com/docs/third-party/claude-desktop/installation-troubleshooting.md#workspace-or-claude-cli-fails-to-download) and to leave any earlier version of the binary in place.
 
 ### Import failed with a code under the message
 
@@ -267,7 +267,7 @@ When an import fails and the wizard has no specific message for the cause, it sh
 
 1. If you import with **Choose file…**, use each `.zip` file as you downloaded it, not renamed or compressed again. On Windows, keep each file's full path under 260 characters, for example by moving it to your Downloads folder.
 2. If you signed in to fetch the export and the wizard still shows **Import**, click it again without closing the wizard. Closing the wizard deletes the fetched export. There's a limit on how often you can fetch an export. In any other case, run the import again from **Settings > Import & export**.
-3. If the import still fails, go to **Help > Troubleshooting > Generate Diagnostic Report** before you quit Claude Desktop, and click **Export to file**. Review [what the report contains](https://claude.com/docs/third-party/claude-desktop/installation.md#troubleshooting), then send your administrator the report's `.zip` file and the code, if the wizard shows one. Your administrator can pass them to your Anthropic representative.
+3. If the import still fails, go to **Help > Troubleshooting > Generate Diagnostic Report** before you quit Claude Desktop, and click **Export to file**. Review [what the report contains](https://claude.com/docs/third-party/claude-desktop/installation-troubleshooting.md#generate-a-diagnostic-report), then send your administrator the report's `.zip` file and the code, if the wizard shows one. Your administrator can pass them to your Anthropic representative.
 
 ### That doesn’t look like a claude.ai export
 
@@ -279,4 +279,4 @@ On Claude Desktop versions before 4.23118.0, the message can also appear after y
 
 Only Claude Desktop versions before 4.23118.0 show this message, and you don't need to update or reinstall the app. Close the wizard, send any message in a new conversation or task, and wait for Claude's reply. The reply can be slow while Claude Desktop downloads the current version of the Claude CLI binary. Then open the import wizard again.
 
-If the message is still there, ask your administrator to follow [Workspace or Claude CLI fails to download](https://claude.com/docs/third-party/claude-desktop/installation.md#workspace-or-claude-cli-fails-to-download) and to leave the earlier version of the binary in place, because your conversations run on it until the download succeeds.
+If the message is still there, ask your administrator to follow [Workspace or Claude CLI fails to download](https://claude.com/docs/third-party/claude-desktop/installation-troubleshooting.md#workspace-or-claude-cli-fails-to-download) and to leave the earlier version of the binary in place, because your conversations run on it until the download succeeds.

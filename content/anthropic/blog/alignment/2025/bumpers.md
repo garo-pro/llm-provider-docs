@@ -1,4 +1,4 @@
-Title: Putting up Bumpers
+Title: Putting up bumpers
 
 URL Source: https://alignment.anthropic.com/2025/bumpers
 

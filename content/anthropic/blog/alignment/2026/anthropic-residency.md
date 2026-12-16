@@ -1,4 +1,4 @@
-Title: Anthropic Residency: applications open for established technical leaders
+Title: Anthropic Residency: Applications open for established technical leaders
 
 URL Source: https://alignment.anthropic.com/2026/anthropic-residency
 

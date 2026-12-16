@@ -1,4 +1,4 @@
-Title: Believe It or Not: How Deeply do LLMs Believe Implanted Facts?
+Title: Believe it or not: How deeply do LLMs believe implanted facts?
 
 URL Source: https://alignment.anthropic.com/2025/believe-it-or-not
 

@@ -1,4 +1,4 @@
-Title: Open Source Replication of the Auditing Game Model Organism
+Title: Open source replication of the auditing game model organism
 
 URL Source: https://alignment.anthropic.com/2025/auditing-mo-replication
 

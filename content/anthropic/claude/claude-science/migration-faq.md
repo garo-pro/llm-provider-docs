@@ -85,7 +85,7 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 > * Chats. You can continue each one where you left off. Very long chats show their first and newest messages, with the full text as a file in the project. A chat that can't be added as a chat comes as a text file in its project.
 > * Saved files, including figures and PDFs, with a record of how each was made where the app saved one. To use a file over 30 MB that came over, start a new chat in its project.
 > * Project instructions.
-> * Project memory. Claude uses it in new chats in the project, not in chats you moved.
+> * Project memory. Claude uses it in new chats in the project. In chats you moved, Claude can read it but can't add to it. If memory is off in a moved chat, start a new chat in the project.
 >
 > A project with more than about 2,000 files or 10 GB may come over as several projects, with "(older chats)" or "(more files)" after the name.
 >
@@ -132,9 +132,10 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 > * **Where code runs:** In the cloud by default, where data loaded in memory may be cleared sooner when a chat is idle. This doesn't delete your files, but Claude may need to rerun code to load your data again.
 > * **Your own compute:** You can [connect remote compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md), like your HPC cluster, for GPU and other large jobs. For smaller jobs, you can run code on your own computer through the Claude desktop app (on Enterprise, once your admin turns it on), which keeps data loaded longer. To help protect your computer, code there runs by default in a virtual machine, separate from your other software and from files you haven't added.
 > * **Websites:** In the cloud, code can reach the sites your plugins and settings allow. To add one, go to Settings > Capabilities (on Team and Enterprise, ask your admin), wait a few minutes, then start a new chat.
+> * **Auto-review:** Off until you [turn it on](https://claude.com/docs/claude-science-in-claude/core-concepts.md#auto-review), even if it was on in the app. It draws down your usage faster. It runs when Claude finishes an analysis, not partway through. On Team and Enterprise, your admin needs to allow it first. If it doesn't run in a chat you added from the app, start a new chat. If auto-review is off, you can still [run the Reviewer on demand](https://claude.com/docs/claude-science-in-claude/overview.md#check-claude%E2%80%99s-work).
 > * **Side chats, including `/btw`:** Not available yet. We're exploring ways to let you break in without stopping Claude's work.
 > * **Molecule sketcher:** Not available yet. You can view molecules, but not draw them.
-> * **Projects:** Projects you add from the app become classic projects, where you can use Claude Science. It doesn't work in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e) yet. We're working on it.
+> * **Projects:** Projects you add from the app become classic projects, where you can use Claude Science.
 
 > [accordion] Can Claude Science run code on my own computer?
 >
@@ -197,6 +198,20 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 > ```
 >
 > If you can't use Claude Code, see [What if my organization doesn't allow adding my app work to Claude?](#what-if-my-organization-doesnt-allow-adding-my-app-work-to-claude)
+
+> [accordion] What happens to running jobs when my app access ends?
+>
+> Jobs that Claude [sent to a cluster or server over SSH](https://claude.com/docs/claude-science/remote-compute-clusters.md#running-jobs) keep running until they finish or reach their time limit, but their results don't move to Claude automatically. For a smooth transition, we recommend only starting jobs in the app that will finish before your access ends. As soon as a job finishes, have Claude save the results you need as artifacts.
+>
+> To get the results of a job that's still running when your access ends, or files over about 100 MB that stayed on your cluster or server:
+>
+> 1. Before your access ends, go to **Settings > Compute** in the app, select your host, and note its **Scratch directory**.
+> 2. Once the job finishes, log in to your cluster or server and run `ls -lt <scratch directory>/.claude-science/jobs/`. Each job has its own folder, with the most recently changed first.
+> 3. Copy the files you need from the job's folder.
+>
+> If you didn't note the scratch directory, try common locations like `$SCRATCH`, `$WORK`, `/scratch/$USER`, `~/scratch`, or `~/.claude-science-scratch`.
+>
+> Modal jobs also keep running and billing, but their results can be lost. If one might not finish in time, [have Claude write its results to a Modal Volume](https://claude.com/docs/claude-science/compute-providers.md#running-cloud-jobs) when starting it.
 
 > [accordion] Do Claude Science plugins work in Claude Code?
 >

@@ -1,4 +1,4 @@
-Title: Inverse Scaling in Test-Time Compute
+Title: Inverse scaling in test-time compute
 
 URL Source: https://alignment.anthropic.com/2025/inverse-scaling
 

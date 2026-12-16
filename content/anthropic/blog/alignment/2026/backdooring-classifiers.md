@@ -1,4 +1,4 @@
-Title: Poisoning Fine-tuning Datasets of Constitutional Classifiers
+Title: Poisoning fine-tuning datasets of Constitutional Classifiers
 
 URL Source: https://alignment.anthropic.com/2026/backdooring-classifiers
 

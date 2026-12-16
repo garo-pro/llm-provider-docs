@@ -1,4 +1,4 @@
-Title: Automated Subtle Emergent Misalignment Research
+Title: Automated subtle emergent misalignment research
 
 URL Source: https://alignment.anthropic.com/2026/automated-em-search
 

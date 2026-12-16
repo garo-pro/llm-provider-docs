@@ -1,4 +1,4 @@
-Title: Introducing the Anthropic Fellows Program for AI Safety Research
+Title: Introducing the Anthropic Fellows Program for AI safety research
 
 URL Source: https://alignment.anthropic.com/2024/anthropic-fellows-program
 

@@ -70,7 +70,7 @@ For the optional fields, see [Local connector fields](#local-connector-fields).
 
 **3. Allow the required network hosts for local mode**
 
-The local connector calls Microsoft directly from the device, so in addition to the [base egress hosts](https://claude.com/docs/third-party/claude-desktop/telemetry.md#required-egress-paths), devices need outbound HTTPS access to:
+The local connector calls Microsoft directly from the device, so in addition to the [base egress hosts](https://claude.com/docs/third-party/claude-desktop/firewall.md), devices need outbound HTTPS access to:
 
 | Host | Purpose |
 | - | - |
@@ -147,11 +147,11 @@ A change to the field applies to tokens issued after the connector next starts, 
 
 ## Audit local connector tool calls
 
-Claude Desktop records each approved tool call to the local Microsoft 365 connector as a `builtin_m365_call` event, and sends it to your [OTLP collector](https://claude.com/docs/third-party/claude-desktop/telemetry.md#sending-telemetry-to-your-own-collector) under the `service.name` value `claude-desktop`.
+Claude Desktop records each approved tool call to the local Microsoft 365 connector as a `builtin_m365_call` event, and sends it to your [OTLP collector](https://claude.com/docs/third-party/claude-desktop/telemetry-export.md) under the `service.name` value `claude-desktop`.
 
-To receive the event, set [`otlpDesktopLogLevel`](https://claude.com/docs/third-party/claude-desktop/configuration#otlpdesktoploglevel) to `info` or `debug` (the default is `error`), then in your collector keep the log records whose body is `builtin_m365_call`. Each record identifies the user as described under [User attribution](https://claude.com/docs/third-party/claude-desktop/telemetry.md#user-attribution).
+To receive the event, set [`otlpDesktopLogLevel`](https://claude.com/docs/third-party/claude-desktop/configuration#otlpdesktoploglevel) to `info` or `debug` (the default is `error`), then in your collector keep the log records whose body is `builtin_m365_call`. Each record identifies the user as described under [User attribution](https://claude.com/docs/third-party/claude-desktop/telemetry-export.md#user-attribution).
 
-Whatever [`otlpContentCapture`](https://claude.com/docs/third-party/claude-desktop/telemetry#content-capture) is set to, the event carries the tool's name but not its arguments or the text of its result. The event's attributes include:
+Whatever [`otlpContentCapture`](https://claude.com/docs/third-party/claude-desktop/telemetry-export#content-capture) is set to, the event carries the tool's name but not its arguments or the text of its result. The event's attributes include:
 
 * **`m365_tool`**: the tool's name, such as `outlook_email_search`
 * **`status`**: `ok`, `error`, or `cancelled`, or, when no tool ran, `user_disconnected` (the user isn't signed in to the connector) or `respawn_failed` (the app couldn't start or reach the connector)

@@ -70,7 +70,7 @@ Allow the [required hosts](https://claude.com/docs/third-party/claude-desktop/te
 ### Security posture
 
 * **Conversation content goes only to your configured endpoint.** The app sends prompts, responses, files, and tool outputs only to your configured inference endpoint and stores them only on the local machine. If you enable [SSH remote sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md), Claude Code runs those sessions on a remote host, which also receives that content, sends it to your endpoint, and stores it. What happens to that content at the endpoint depends on the provider, as described under [Data handling by provider](#data-handling-by-provider).
-* **Sandboxed tool execution.** In tasks, shell commands run in a hardened VM, file access is scoped to your allowed folders, and web fetches are scoped to your egress allowlist. For Code sessions, see [Applied as managed policy](https://claude.com/docs/third-party/claude-desktop/code.md#applied-as-managed-policy).
+* **Sandboxed tool execution.** In tasks, shell commands run in a hardened VM, file access is scoped to your allowed folders, and web fetches are scoped to your egress allowlist. For Code sessions, see [Sandbox and file access in Code sessions](https://claude.com/docs/third-party/claude-desktop/code-sandbox.md).
 * **Auditable telemetry.** [Crash reports and product analytics](https://claude.com/docs/third-party/claude-desktop/telemetry.md#telemetry-categories) are scrubbed of conversation and user data before being sent to Anthropic, and can be fully disabled via configuration keys. Independently, you can export session activity to your own OpenTelemetry collector. The export is metadata only by default, with prompt and tool content available as an explicit opt-in. If you turn on [skill scanning](https://claude.com/docs/third-party/claude-desktop/extensions.md#skill-scanning), the export also carries records of scan results. A record's summary can quote the skill.
 * **Centrally managed.** Configuration is delivered through your existing MDM (Jamf, Intune, Workspace ONE, Group Policy), a [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md), or the [admin console](https://claude.com/docs/third-party/claude-desktop/admin-console.md). End users can't edit a configuration that MDM delivers. End users can switch from that configuration to standard Claude Desktop by signing in to claude.ai. On Claude Desktop 2.37337.0 or later, a user who signs in to any organization that uses the admin console can move the device to that organization's configuration. To prevent both changes, restrict the device to Claude Desktop on 3P in the MDM profile, as described under [Restrict a device to one deployment mode](https://claude.com/docs/third-party/claude-desktop/mdm.md#restrict-a-device-to-one-deployment-mode).
 
@@ -131,6 +131,6 @@ Anthropic's API accessed through Microsoft Foundry (Hosted on Anthropic or Hoste
 >
 > Deploy MCP servers, plugins, skills, and hooks across your fleet.
 
-> [card] [Telemetry and egress](https://claude.com/docs/third-party/claude-desktop/telemetry.md)
+> [card] [Telemetry](https://claude.com/docs/third-party/claude-desktop/telemetry.md)
 >
-> What the app sends to Anthropic, how to turn it off, and the firewall allowlist you'll need.
+> What the app sends to Anthropic, how to turn it off, and where to find the firewall rules.

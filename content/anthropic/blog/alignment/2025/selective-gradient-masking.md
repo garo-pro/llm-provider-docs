@@ -1,4 +1,4 @@
-Title: Beyond Data Filtering: Knowledge Localization for Capability Removal in LLMs
+Title: Beyond data filtering: Knowledge localization for capability removal in LLMs
 
 URL Source: https://alignment.anthropic.com/2025/selective-gradient-masking
 

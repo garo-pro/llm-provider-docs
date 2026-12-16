@@ -54,7 +54,7 @@ You can use [your own computer](#on-your-own-computer) and a machine connected w
 
 > [!NOTE]
 >
-> To use a machine connected with remote control in a chat you moved from the Claude Science app, ask Claude for the machine by name, then select **Allow**. In most moved chats, the machine replaces your own computer, and you can't switch back. To use both, or if the machine doesn't connect, start a new chat in the same project.
+> To use a machine connected with remote control for work you moved from the Claude Science app, start a new chat in the same project. Most moved chats that use your own computer can't connect to the machine. In those that can, the machine usually replaces your own computer, and you can't switch back.
 
 When you chat in a project, Claude can copy files uploaded to that project to a Linux machine connected with remote control, so code there can use them.
 
@@ -160,7 +160,7 @@ If you're an Owner, turn these on in [**Organization settings > Claude Science**
 
 When **Remote compute** is off, members may see **Request access** at [claude.ai/science](https://claude.ai/science). Owners can review these requests on the [**Requests** tab](https://claude.ai/admin-settings/notifications?tab=requests) in **Organization settings**.
 
-[Over SSH](#connect-over-ssh), Claude Science code needs **Members' computers** on. Members can run shell commands over SSH even with both settings above off. To block SSH, turn off **SSH** on the same page. This needs desktop app version 18.57950.2 or later. To allow only some hosts, [restrict which hosts members can connect to](https://code.claude.com/docs/en/desktop#restrict-which-ssh-hosts-users-can-connect-to).
+[Over SSH](#connect-over-ssh), Claude Science code needs **Members' computers** on. Members can run shell commands over SSH even with both settings above off. To block SSH, turn off **SSH** on the same page. This needs desktop app version 18.57950.2 or later. To allow only some hosts, [restrict which hosts members can connect to](https://code.claude.com/docs/en/desktop-ssh-admin#restrict-hosts-or-turn-ssh-sessions-off).
 
 If your Enterprise organization uses [custom roles](https://claude.ai/admin-settings/roles), also turn on these permissions for the roles that need them:
 

@@ -175,7 +175,7 @@ The 30-day data retention requirement applies wherever Covered Models are offere
 
 ### Enable 30-day retention for a workspace
 
-Organizations with a Legacy ZDR arrangement can make these models available in a specific workspace by enabling 30-day retention for that workspace only. Other workspaces in the organization keep Legacy ZDR. The Default Workspace always follows the organization’s setting, so use another workspace.
+Organizations with a Legacy ZDR arrangement can use [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) in a workspace by enabling 30-day retention for that workspace. The setting covers the workspace’s requests to every model, not only to Covered Models. Other workspaces in the organization keep Legacy ZDR.
 
 <Steps>
   <Step title="Open the workspace’s data retention settings">
@@ -183,13 +183,23 @@ Organizations with a Legacy ZDR arrangement can make these models available in a
   </Step>
 
   <Step title="Turn on 30-day data retention">
+    <Warning>
+      In the default workspace, 30-day retention can also cover [requests from people who didn’t choose a workspace](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#retention-in-the-default-workspace).
+    </Warning>
+
     Select **Standard data retention** (30-day retention) and click **Save**. A confirmation dialog box then asks you to review and accept the terms that apply to data retention for the workspace. Data retention turns on for the workspace only after you accept them.
   </Step>
 
   <Step title="Verify">
-    Requests to Covered Models from this workspace now succeed. Workspaces without an override continue to follow the organization default.
+    Reload the page and confirm that the workspace has **Standard data retention** selected. Requests to Covered Models from this workspace then succeed.
   </Step>
 </Steps>
+
+#### Retention in the default workspace
+
+Some apps allow people to sign in with a Claude Console account without choosing a workspace. Their requests then fall back to the [default workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#how-workspaces-work). If you enable 30-day retention there, it covers those requests too. To avoid retaining those requests, enable 30-day retention for a different workspace instead.
+
+If the Claude Console says that the default workspace’s retention is managed at the organization level, use a different workspace.
 
 ## Feature eligibility
 

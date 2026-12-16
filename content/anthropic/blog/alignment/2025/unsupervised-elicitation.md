@@ -1,4 +1,4 @@
-Title: Unsupervised Elicitation
+Title: Unsupervised elicitation
 
 URL Source: https://alignment.anthropic.com/2025/unsupervised-elicitation
 

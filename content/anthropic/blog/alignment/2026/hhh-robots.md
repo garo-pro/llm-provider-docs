@@ -1,4 +1,4 @@
-Title: Helpful, Honest, and Harmless Robots
+Title: Helpful, honest, and harmless robots
 
 URL Source: https://alignment.anthropic.com/2026/hhh-robots
 

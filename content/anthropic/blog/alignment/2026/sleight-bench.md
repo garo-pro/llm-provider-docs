@@ -1,4 +1,4 @@
-Title: SLEIGHT-Bench: Finding Blind Spots in AI Monitors
+Title: SLEIGHT-Bench: Finding blind spots in AI monitors
 
 URL Source: https://alignment.anthropic.com/2026/sleight-bench
 

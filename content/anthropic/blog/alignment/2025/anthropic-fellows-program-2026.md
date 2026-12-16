@@ -1,4 +1,4 @@
-Title: Anthropic Fellows Program for AI safety research: applications open for our next cohorts
+Title: Anthropic Fellows Program for AI safety research: Applications open for our next cohorts
 
 URL Source: https://alignment.anthropic.com/2025/anthropic-fellows-program-2026
 

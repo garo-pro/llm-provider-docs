@@ -1,4 +1,4 @@
-Title: AI Organizations Can Be More Effective but Less Aligned than Individual Agents
+Title: AI organizations can be more effective but less aligned than individual agents
 
 URL Source: https://alignment.anthropic.com/2026/ai-organizations
 

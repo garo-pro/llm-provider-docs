@@ -1,4 +1,4 @@
-Title: Findings from a Pilot Anthropic—OpenAI Alignment Evaluation Exercise
+Title: Findings from a pilot Anthropic—OpenAI alignment evaluation exercise
 
 URL Source: https://alignment.anthropic.com/2025/openai-findings
 

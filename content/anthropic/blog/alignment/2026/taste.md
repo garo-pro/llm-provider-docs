@@ -1,4 +1,4 @@
-Title: TASTE: Can AI Models Judge AI Safety Research Proposals?
+Title: TASTE: Can AI models judge AI safety research proposals?
 
 URL Source: https://alignment.anthropic.com/2026/taste
 

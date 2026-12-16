@@ -5,7 +5,7 @@
 Update an ad group.
 
 All fields are optional on update. `description` can be set to `null` to clear
-it. To switch strategies, send the billing event and the fields required for the new strategy. To update a fixed bid amount, send the current `billing_event_type` and `max_bid_micros` in `bidding_config` and omit `strategy`. To update a target bid amount, send the current `billing_event_type`, explicitly set `strategy` to the existing `target_cpa` or `target_cpc`, and send `target_micros`; omit `max_bid_micros`. `status` accepts
+it. To switch strategies, send the billing event and the fields required for the new strategy. On eligible product feeds, switching to `fixed_bid` can select Target CPC or Target CPA. To update a fixed bid amount, send the current `billing_event_type` and `max_bid_micros` in `bidding_config` and omit `strategy`. To update a target bid amount, send the current `billing_event_type`, explicitly set `strategy` to the existing `target_cpa` or `target_cpc`, and send `target_micros`; omit `max_bid_micros`. `status` accepts
 `active`, `paused`, or `archived`. For a product-feed campaign, include the full
 `product_set` object to change the feed or its filters. Retrieve the ad group
 after the update if you need the resulting `product_set`; the immediate update
