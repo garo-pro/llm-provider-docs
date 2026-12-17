@@ -18,11 +18,15 @@ Content type: `application/json`
 
 ### Returns
 
-- `ConversionAPIKeyResource object { api_key, name }`
+- `ConversionAPIKeyResource object { api_key, name, api_key_id }`
 
   - `api_key: string`
 
   - `name: string`
+
+  - `api_key_id: optional string`
+
+    Use this ID to revoke the conversion API key.
 
 ### Example
 
@@ -40,6 +44,7 @@ curl https://api.ads.openai.com/v1/conversions/api_keys \
 ```json
 {
   "api_key": "api_key",
-  "name": "name"
+  "name": "name",
+  "api_key_id": "api_key_id"
 }
 ```

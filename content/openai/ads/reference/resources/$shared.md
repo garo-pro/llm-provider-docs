@@ -2736,11 +2736,15 @@
 
 ### Conversion API Key Resource
 
-- `ConversionAPIKeyResource object { api_key, name }`
+- `ConversionAPIKeyResource object { api_key, name, api_key_id }`
 
   - `api_key: string`
 
   - `name: string`
+
+  - `api_key_id: optional string`
+
+    Use this ID to revoke the conversion API key.
 
 ### Conversion Breakdown Param
 

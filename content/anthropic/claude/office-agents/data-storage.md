@@ -605,7 +605,8 @@ are the best options:
   claude.ai**. The icon appears only when the add-in connects to claude.ai
   with a Claude account. In third-party platform deployments, including those
   managed from the Enterprise Admin Console, and in Claude for Government,
-  there is no cloud icon, so keep the original file of each skill you upload.
+  there is no cloud icon, so keep the original file of each skill you upload,
+  and copy the text of a drafted or edited skill from **Edit skill**.
 * Keep a record of any conversation you need with **⋮ > Download Transcript**.
   You can't load the file back into the add-in. For a long conversation, the
   file can hold summaries in place of some earlier messages.
@@ -755,13 +756,16 @@ place. You can't always put that work back, so first have the user download the
 transcripts they need and save each skill to claude.ai, where it stays.
 
 Where the menu doesn't offer **Save to claude.ai**, the user can upload each
-skill's original file again with **Upload skill**, unless your organization
-turns off skill uploads, such as with `skills.authoring` in
-[`disabled_features`](https://claude.com/docs/office-agents/third-party-platforms#admin-feature-controls)
-or on the Enterprise Admin Console's Office Agents page. A skill that Claude
-drafted or that the user edited has no up-to-date file, so have the user copy its
-text before the undo: in the **Skills** menu, hover over the skill and click the
+skill's original file again with **Upload skill**. A skill that Claude drafted
+or that the user edited has no up-to-date file, so have the user copy its text
+before the undo: in the **Skills** menu, hover over the skill and click the
 pencil icon, **Edit skill**.
+
+The menu offers none of these actions if your organization turns off skill
+authoring, such as with `skills.authoring` in
+[`disabled_features`](https://claude.com/docs/office-agents/third-party-platforms#admin-feature-controls)
+or on the Enterprise Admin Console's Office Agents page. In that case, keep the
+folders that you move below.
 
 **1. Check for the renamed store**
 
@@ -784,10 +788,14 @@ and don't move any more folders. Check that no name ends in `.bak` before
 you open an Office app.
 
 The moved folders hold a copy of the earlier store and the only copy of what the
-user created during the swap. That includes chats, skills, and connector
-tokens, so [treat the folders as a secret](#sign-in-and-credentials). Signing
-out doesn't delete anything in them. Delete the folders once the user confirms
-that they no longer need any of it.
+user created during the swap. That includes chats, skills, connector tokens, and
+Claude's memory notes. In Outlook, it also includes the learned writing style,
+draft preferences, and scratchpad. A downloaded transcript isn't a backup of the
+memory notes or those Outlook items.
+
+[Treat the folders as a secret](#sign-in-and-credentials). Signing out doesn't
+delete anything in them. Delete them only after the user confirms that they no
+longer need anything in them.
 
 If the moved folders include a `.leveldb` folder, you can put that store back.
 Use that folder and any moved `.blob` folder as the earlier store, and follow
@@ -816,6 +824,14 @@ Export before any of the following:
 * Roaming-profile or FSLogix cleanup runs against the user's profile.
 * A browser policy such as `ClearBrowsingDataOnExit` is applied to the device.
 
+The export doesn't cover Office on the web, on either platform, or new Outlook
+on Windows. Have their users
+[save their skills, transcripts, Instructions, and Writing style text](#chat-history-and-skills-missing-after-a-microsoft-365-update-on-windows).
+
+On macOS, the script skips `claude-mail-style` and `claude-chat-history-second`.
+To keep them, close Office and also copy each app's storage folder, such as
+`~/Library/Containers/com.microsoft.Outlook/Data/Library/WebKit/WebsiteData`.
+
 On Windows, the script can miss a store and still finish without an error, and
 it replaces an earlier export in the same folder. Before any of these events on
 a Windows device, follow these steps.
@@ -824,9 +840,7 @@ a Windows device, follow these steps.
 
 Follow the "Back up and list the stores" step under
 [Restore the earlier store on Windows](#restore-the-earlier-store-on-windows),
-which copies every store in Office's `Wef\webview2` folder. It doesn't cover
-Office on the web or new Outlook, so have users of those download the
-transcripts they need.
+which copies every store in Office's `Wef\webview2` folder.
 
 **2. Copy any folders that an undo moved out**
 
@@ -838,6 +852,12 @@ note the path it came from.
 
 On both Windows and macOS, keep the copies off the device and outside the user's
 profile, and [treat them as a secret](#sign-in-and-credentials).
+
+If the device is going to another person, confirm that the off-device copy holds
+every folder you copied. Then delete any folders that an undo moved out and, if
+it is on the device, the output folder. The add-in's own storage stays until you
+remove the user's operating system profile or wipe the device, and it
+[can hold credentials](#sign-in-and-credentials).
 
 ## Related
 

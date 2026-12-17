@@ -29,6 +29,10 @@ Artifacts are the figures, tables, and other files that Claude makes from your a
 
 Open a figure, table, or notebook file and click the part you want to ask about or change, or drag across an area of a figure. Then write a comment. Select **Send** to send it to Claude now, or **Queue** to collect several comments and send them together.
 
+## Open a file you attached
+
+To explore a protein structure, molecule, sequence alignment, genome track, or notebook that you attached, select it in the chat on a computer. It opens in an interactive viewer. In HIPAA organizations and some Enterprise organizations, including those with the [Compliance API](https://claude.com/docs/claude-science-in-claude/overview.md#compliance-api-coverage) turned on, it opens as plain text instead.
+
 ## Get a report or export an analysis
 
 Ask Claude for a report of your analysis, with numbers footnoted to their sources. You can ask for it as a Word file. To hand an analysis to a colleague, ask Claude to export it. The export has a summary, the notebook, the package list, and the results, but not your input data files.

@@ -35,7 +35,7 @@ agent:
 Point Claude at your raw data and work through your question together. You guide the analysis while Claude cleans the data, writes and runs the code, and makes the figures for your paper. Together, you can:
 
 * **Decide what to test next:** Talk through your results with Claude. It checks papers and scientific databases, proposes hypotheses for you to refine, and designs the experiments with you.
-* **Get figures ready to publish:** Click part of a figure and tell Claude what to change. Explore proteins, molecules, and genome tracks in interactive viewers.
+* **Get figures ready to publish:** Click part of a figure and tell Claude what to change. Explore cell types, gene expression, and proteins in [interactive viewers](https://claude.com/docs/claude-science-in-claude/interactive-viewers.md).
 * **Run large jobs where your data is:** Claude can work [on your lab machine or cluster](https://claude.com/docs/claude-science-in-claude/your-own-compute.md), and run AlphaFold2, Boltz-2, and other models on your GPUs.
 * **Check how a result was made:** See [the code that produced it](https://claude.com/docs/claude-science-in-claude/artifacts.md), or download the analysis as a Jupyter notebook to explore in your own tools.
 
@@ -43,7 +43,7 @@ Claude can review the literature and draft your manuscript, too. To [work with y
 
 You can use the **Claude Science** plugin in any field of research. The [**Claude Science: Life sciences**](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#what-each-plugin-covers) plugins cover multidisciplinary fields in biology, chemistry, and clinical research.
 
-In the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e), Claude Science works in projects that are private to you, but not yet in shared ones. To look things up on the websites that plugins list, or to use a machine connected with remote control, start a chat outside the project.
+In the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e), Claude Science works in projects that are private to you, but not yet in shared ones. To use a machine connected with remote control, start a chat outside the project.
 
 ## Who can use Claude Science in Claude
 

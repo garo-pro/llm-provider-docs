@@ -183,7 +183,7 @@ Deletion happens after the period ends rather than at an exact moment, and delet
 
 3. Usage analytics break out chat, Cowork, and the new unified Claude experience.
 
-4. Models: The model allowlist you set applies to both chat and agentic work in the new unified Claude experience.
+4. Models: The model allowlist you set applies to both chat and agentic work in the new unified Claude experience. If you turn on the **[model router (beta)](https://support.claude.com/en/articles/18415222)**, it overrides the allowlist for Haiku 5.5, Sonnet 5.5, and Opus 5.5 for members who have Auto.
 
 ---
 

@@ -73,7 +73,7 @@ When Claude needs a key that you haven't saved, a card under its reply lets you 
 
 Anthropic stores the key securely and adds it only to the requests your plugins are allowed to make to that site.
 
-Claude uses a saved key for code that runs in the cloud, in your own chats that aren't shared. Code on [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) doesn't get the key. If the site is in your allowed websites in **Settings > Capabilities**, remove it there so that Claude can use the key. On Team and Enterprise plans, ask an Owner to remove it. Code outside your plugins may then lose access to the site.
+Claude uses a saved key for code that runs in the cloud, in your own chats that aren't shared. Code on [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) or in the new version of projects (beta) doesn't get the key. If the site is in your allowed websites in **Settings > Capabilities**, remove it there so that Claude can use the key. On Team and Enterprise plans, ask an Owner to remove it. Code outside your plugins may then lose access to the site.
 
 To replace or remove a key, go to **Settings > Capabilities > Credentials**. A removed key stays valid at the site until you revoke it there.
 

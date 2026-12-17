@@ -27,6 +27,10 @@ When Claude Science doesn't work, find the problem you have and try its fixes.
 
 Projects from the Claude Science desktop app stay on the computer or server where you used the app, and appear in Claude only after you [add them](https://claude.ai/move-claude-science). See [Get your work after app access ends](https://claude.com/docs/claude-science/migration-faq.md#get-your-work-after-app-access-ends).
 
+## When Claude can't find the code for a figure you moved
+
+If you added your work from the Claude Science desktop app on or before December 16, 2026, some figures may be missing their scripts. You can add them unless you've since shared, upgraded, or archived the project. Quit the Claude Science app, reload [claude.ai/move-claude-science](https://claude.ai/move-claude-science), and add your work again. Then start a new chat in the project, and ask Claude to use the figure's saved script in "How this was made - more.txt".
+
 ## When you can't find the Claude Science plugin
 
 Try these in the Claude desktop app or on claude.ai:
@@ -58,13 +62,15 @@ Claude decides when to use the plugins. If it answers without them, try these:
 
 ## When Claude can't reach a website or database
 
-In the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e), plugins can't reach the websites they list yet. For those lookups, start a new chat outside the project.
+If a lookup fails in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e), such as one that needs your saved API key, start a new chat outside the project.
 
 > [!NOTE]
 >
 > If the code runs on a machine you connected, see [Let code reach more websites](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#let-code-reach-more-websites).
 
 Some plugins look things up on public websites. If Claude can't reach a site that a plugin covers, add the plugin that covers the site. On Team and Enterprise plans, an Owner may need to add it first. [Connectors and skills](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md) shows what each one covers.
+
+If Claude can't search OpenAlex for papers, its site (`api.openalex.org`) may be [waiting to be allowed](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#allow-a-new-site-from-a-plugin-update).
 
 On a Pro, Max, or Ultra plan, also check these in [**Settings > Capabilities**](https://claude.ai/settings/capabilities):
 
@@ -83,7 +89,7 @@ Then ask again. If Claude still can't reach the site, wait a few minutes and sta
 [Save an API key](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#save-an-api-key-for-a-site) for a site listed in **Settings > Capabilities > Credentials**. Add the key there or on the card under Claude's reply, and keep it out of your messages.
 
 * **The site didn't accept your saved key**: the key may have expired, or may not allow what Claude asked for. Select **Replace key** and paste a new one.
-* **Claude didn't use your saved key**: start a new chat that isn't shared or connected to your own compute. In **Settings > Capabilities**, check that **Allow plugin-listed web requests** is on, and remove the site from your allowed websites. On Team and Enterprise plans, an Owner controls both. If **Credentials** shows **Needs update** next to the site, save the key again.
+* **Claude didn't use your saved key**: start a new chat that isn't shared, connected to your own compute, or in the new version of projects (beta). In **Settings > Capabilities**, check that **Allow plugin-listed web requests** is on, and remove the site from your allowed websites. On Team and Enterprise plans, an Owner controls both. If **Credentials** shows **Needs update** next to the site, save the key again.
 * **The site isn't listed**: add or turn on the plugin that covers the site. [Allow the site](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#allow-a-new-site-from-a-plugin-update) if it's waiting after a plugin update, and remove it from your allowed websites. On Team and Enterprise plans, an Owner does both. If no plugin lists the site, you can't save a key for it. Some services let you sign in through a connector instead.
 * **Your organization doesn't allow API keys for plugins**: ask an Owner to turn on the **API keys for plugins** toggle in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities).
 
@@ -99,6 +105,8 @@ If Claude can't run code on your own computer, look for a notice above the messa
 
 * **Can’t reach**, followed by your computer's name: check that the computer is awake and online, with the Claude desktop app open. A VPN or firewall can also block the connection. Then select **Try again**.
 * **Code can’t run on this computer yet**, in the desktop app: select **See how to fix**. Depending on the cause, reinstall the app, update your operating system, or, on Windows, turn on **Virtual Machine Platform** in **Windows Features** and restart your computer. Code runs in the cloud until you fix it.
+
+If the desktop app asks whether Claude can use your computer, select **Allow for 30 days** to run code there. If you declined earlier, turn on **Allow Claude access to this computer** in **Settings > Desktop app**.
 
 If you don't see a notice, check the [setup steps for your computer](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer) and the [settings for Team and Enterprise plans](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#team-and-enterprise-plans).
 

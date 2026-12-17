@@ -120,7 +120,7 @@ work more autonomously.
 - [File search](https://developers.openai.com/api/docs/guides/tools-file-search.md): Allow models to search your files for relevant information before generating a response.
 - [File transcription](https://developers.openai.com/api/docs/guides/speech-to-text.md): Learn how to transcribe recorded audio files, stream file transcripts, and use specialized speech-to-text features.
 - [Files and artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md): Retrieve files from your environment and preserve published outputs.
-- [Fine-tuning best practices](https://developers.openai.com/api/docs/guides/fine-tuning-best-practices.md): Improve results with practical tips for fine-tuning.
+- [Fine-tuning best practices](https://developers.openai.com/api/docs/guides/fine-tuning-best-practices.md): Compare your fine-tuned model with a replacement.
 - [Flex processing](https://developers.openai.com/api/docs/guides/flex-processing.md): Learn about Flex processing availability and discounted background completion windows.
 - [Frontend prompt instructions](https://developers.openai.com/api/docs/guides/frontend-prompt.md): Example prompt instructions for frontend work, written for GPT-5.5.
 - [Function calling](https://developers.openai.com/api/docs/guides/function-calling.md): Learn how function calling enables large language models to connect to external data and systems.
@@ -129,7 +129,7 @@ work more autonomously.
 - [Getting started with GPT-Live](https://developers.openai.com/api/docs/guides/live.md): Build with GPT-Live, choose a backend, and connect your first browser voice session.
 - [Getting started with the Realtime API](https://developers.openai.com/api/docs/guides/realtime.md): Build a browser voice agent with the Realtime API and Agents SDK.
 - [GPT-Live partner integrations](https://developers.openai.com/api/docs/guides/live-partner-integrations.md): Choose a GPT-Live integration for LiveKit, Twilio, Telnyx, Bandwidth, or Daily/Pipecat.
-- [Graders](https://developers.openai.com/api/docs/guides/graders.md): Learn about graders for fine-tuning workflows.
+- [Graders](https://developers.openai.com/api/docs/guides/graders.md): Reuse saved grading criteria in Promptfoo.
 - [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md): Learn how to use guardrails and human review in the OpenAI Agents SDK for safer, more controlled workflows.
 - [Health alerts](https://developers.openai.com/api/docs/guides/health-alerts.md): Configure health alerts, review default spend and API key expiration alerts, and investigate changes in your API traffic.
 - [Image generation](https://developers.openai.com/api/docs/guides/image-generation.md): Learn how to generate or edit images with the OpenAI API and image generation models.
@@ -226,7 +226,7 @@ work more autonomously.
 - [Spend limits](https://developers.openai.com/api/docs/guides/spend-limits.md): Control API spend with monthly organization, project, and API key spend limits.
 - [Streaming API responses](https://developers.openai.com/api/docs/guides/streaming-responses.md): Learn how to stream model responses from the OpenAI API using server-sent events.
 - [Structured model outputs](https://developers.openai.com/api/docs/guides/structured-outputs.md): Understand how to ensure model responses follow specific JSON Schema you define.
-- [Supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md): Fine-tune models with example inputs and known good outputs for better results and efficiency.
+- [Supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md): Find and use an existing fine-tuned model.
 - [Telephony and SIP](https://developers.openai.com/api/docs/guides/voice-sip.md): Connect phone calls to OpenAI with SIP.
 - [Terraform provider](https://developers.openai.com/api/docs/guides/terraform.md): Configure the OpenAI Terraform provider and manage organization resources through the Administration API.
 - [Text generation](https://developers.openai.com/api/docs/guides/text.md): Learn how to use the OpenAI API to generate text from a prompt. Learn about message types and available text formats like JSON and Structured Outputs.
@@ -258,7 +258,7 @@ work more autonomously.
 - [Vector embeddings](https://developers.openai.com/api/docs/guides/embeddings.md): Learn how to turn text into numbers, unlocking use cases like search, clustering, and more with OpenAI API embeddings.
 - [Vercel](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/vercel.md): Run an Agents API session in a Vercel Sandbox.
 - [Video understanding](https://developers.openai.com/api/docs/guides/tools-video-understanding.md): Analyze an uploaded video or supply frames from your application. Learn how the model selects video segments and estimate the cost of a request.
-- [Vision fine-tuning](https://developers.openai.com/api/docs/guides/vision-fine-tuning.md): Fine-tune models for better image understanding.
+- [Vision fine-tuning](https://developers.openai.com/api/docs/guides/vision-fine-tuning.md): Check when your fine-tuned vision model shuts down.
 - [Voice activity detection (VAD)](https://developers.openai.com/api/docs/guides/realtime-vad.md): Learn about automatic voice activity detection in the Realtime API.
 - [Voice agents](https://developers.openai.com/api/docs/guides/voice-agents.md): Choose a voice architecture and connect spoken conversations to your agent workflows.
 - [Web search](https://developers.openai.com/api/docs/guides/agents-api/tools/web-search.md): Use OpenAI's built-in web search to find information.

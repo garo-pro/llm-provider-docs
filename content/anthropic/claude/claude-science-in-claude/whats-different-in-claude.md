@@ -14,7 +14,7 @@ agent:
 
 > Compare Claude Science in Claude with the Claude Science desktop app: how you set up each one and where code runs.
 
-Claude Science is moving from its own desktop app into Claude, and the app works until December 16, 2026 (January 8, 2027 on Enterprise plans). If you've used the app, see what changes when you work in Claude.
+Claude Science has moved from its own desktop app into Claude. Access to the standalone app ended on December 16, 2026, except on Enterprise, where it ends on January 8, 2027. If you've used the app, see what changes when you work in Claude.
 
 > [!NOTE]
 >
