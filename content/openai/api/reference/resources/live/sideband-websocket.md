@@ -8434,6 +8434,10 @@ Schema name: `LiveSessionStarted`
 
           The model used for server-owned Responses delegations.
 
+        - `include_input_audio: optional boolean`
+
+          Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
+
         - `instructions: optional string or null`
 
           Instructions for the delegated Responses model, separate from Live instructions. See [backend prompting](https://developers.openai.com/api/docs/guides/live-delegation#start-with-your-existing-backend-prompt).
@@ -9889,6 +9893,10 @@ Schema name: `LiveSessionUpdated`
         - `model: string`
 
           The model used for server-owned Responses delegations.
+
+        - `include_input_audio: optional boolean`
+
+          Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
 
         - `instructions: optional string or null`
 
@@ -12669,6 +12677,10 @@ Schema name: `LiveSessionClosed`
         - `model: string`
 
           The model used for server-owned Responses delegations.
+
+        - `include_input_audio: optional boolean`
+
+          Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
 
         - `instructions: optional string or null`
 

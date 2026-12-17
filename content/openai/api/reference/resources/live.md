@@ -242,6 +242,10 @@ Content type: `application/json`
 
           The model used for server-owned Responses delegations.
 
+        - `include_input_audio: optional boolean`
+
+          Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
+
         - `instructions: optional string or null`
 
           Instructions for the delegated Responses model, separate from Live instructions. See [backend prompting](/api/docs/guides/live-delegation#start-with-your-existing-backend-prompt).
@@ -2001,6 +2005,10 @@ jq -n '{
             - `model: string`
 
               The model used for server-owned Responses delegations.
+
+            - `include_input_audio: optional boolean`
+
+              Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
 
             - `instructions: optional string or null`
 
@@ -15158,6 +15166,10 @@ jq -n '{
 
           The model used for server-owned Responses delegations.
 
+        - `include_input_audio: optional boolean`
+
+          Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
+
         - `instructions: optional string or null`
 
           Instructions for the delegated Responses model, separate from Live instructions. See [backend prompting](/api/docs/guides/live-delegation#start-with-your-existing-backend-prompt).
@@ -23320,13 +23332,17 @@ jq -n '{
 
 ### Responses Delegation Config
 
-- `ResponsesDelegationConfig object { model, instructions, max_output_tokens, 6 more }`
+- `ResponsesDelegationConfig object { model, include_input_audio, instructions, 7 more }`
 
   Model, prompt, and tool settings for tasks delegated by the Live session to a Responses backend.
 
   - `model: string`
 
     The model used for server-owned Responses delegations.
+
+  - `include_input_audio: optional boolean`
+
+    Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
 
   - `instructions: optional string or null`
 
@@ -25029,6 +25045,10 @@ jq -n '{
             - `model: string`
 
               The model used for server-owned Responses delegations.
+
+            - `include_input_audio: optional boolean`
+
+              Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
 
             - `instructions: optional string or null`
 
@@ -27740,6 +27760,10 @@ jq -n '{
 
             The model used for server-owned Responses delegations.
 
+          - `include_input_audio: optional boolean`
+
+            Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
+
           - `instructions: optional string or null`
 
             Instructions for the delegated Responses model, separate from Live instructions. See [backend prompting](/api/docs/guides/live-delegation#start-with-your-existing-backend-prompt).
@@ -29156,6 +29180,10 @@ jq -n '{
 
           The model used for server-owned Responses delegations.
 
+        - `include_input_audio: optional boolean`
+
+          Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
+
         - `instructions: optional string or null`
 
           Instructions for the delegated Responses model, separate from Live instructions. See [backend prompting](/api/docs/guides/live-delegation#start-with-your-existing-backend-prompt).
@@ -30560,6 +30588,10 @@ jq -n '{
 
           The model used for server-owned Responses delegations.
 
+        - `include_input_audio: optional boolean`
+
+          Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
+
         - `instructions: optional string or null`
 
           Instructions for the delegated Responses model, separate from Live instructions. See [backend prompting](/api/docs/guides/live-delegation#start-with-your-existing-backend-prompt).
@@ -31953,6 +31985,10 @@ jq -n '{
           - `model: string`
 
             The model used for server-owned Responses delegations.
+
+          - `include_input_audio: optional boolean`
+
+            Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
 
           - `instructions: optional string or null`
 
@@ -33377,6 +33413,10 @@ jq -n '{
           - `model: string`
 
             The model used for server-owned Responses delegations.
+
+          - `include_input_audio: optional boolean`
+
+            Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
 
           - `instructions: optional string or null`
 
@@ -36823,6 +36863,10 @@ jq -n '{
           - `model: string`
 
             The model used for server-owned Responses delegations.
+
+          - `include_input_audio: optional boolean`
+
+            Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
 
           - `instructions: optional string or null`
 
@@ -46266,6 +46310,10 @@ Use Bearer Auth (header Authorization).
 
               The model used for server-owned Responses delegations.
 
+            - `include_input_audio: optional boolean`
+
+              Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
+
             - `instructions: optional string or null`
 
               Instructions for the delegated Responses model, separate from Live instructions. See [backend prompting](/api/docs/guides/live-delegation#start-with-your-existing-backend-prompt).
@@ -48823,6 +48871,10 @@ Content type: `application/json`
         - `model: string`
 
           The model used for server-owned Responses delegations.
+
+        - `include_input_audio: optional boolean`
+
+          Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
 
         - `instructions: optional string or null`
 
@@ -59101,6 +59153,10 @@ Use Bearer Auth (header Authorization).
             - `model: string`
 
               The model used for server-owned Responses delegations.
+
+            - `include_input_audio: optional boolean`
+
+              Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
 
             - `instructions: optional string or null`
 

@@ -12,6 +12,8 @@ Offering ZDR on these models to your customers is only available to eligible pla
 
 - Sign in to the Console as an organization Admin or Owner.
 
+- Accept the terms first and complete the required steps for each model by the dates provided by Anthropic.
+
 ## Split your traffic into three workspaces
 
 Use a separate workspace for each group. All three can be in the same organization.

@@ -96,7 +96,7 @@ You can connect to Linux machines and Apple silicon Macs over SSH.
 > Over SSH, Claude can run shell commands as you, with no sandbox. It can do anything you can on that machine, including changing and deleting files. In **Auto** mode, Claude doesn't ask before each command, but an automated safety check reviews it first.
 
 1. In the [Claude desktop app](https://claude.com/download), go to **Science** in the sidebar, select **Add compute** under **Remote compute**, then select **Connect over SSH instead** if you see it. This needs version 18.57950 or later.
-2. Pick your machine, or select **Add SSH connection** to add it.
+2. Pick your machine, or select **Add SSH connection** to add it. On Windows, the app doesn't use SSH keys or config inside WSL, so copy your key to the `.ssh` folder in your Windows user folder.
 3. Select **Connect** (or **Start new chat**, then send the message). When Claude asks, select **Allow**. Claude can then use the machine in your other chats in the app too.
 4. If Claude can't run Claude Science code on the machine, also turn on [**Let Claude Science run code on this computer**](#on-your-own-computer). The code still runs on the machine you connected.
 

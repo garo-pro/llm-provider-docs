@@ -49,7 +49,7 @@ There are two types, and they load differently:
 
 In a shared repository, CLAUDE.md grows the way any unowned config file does: every team appends its own instructions and nothing gets deleted. The cost compounds at scale.
 
-Every line loads into every session for every engineer working in the repo, whether it's relevant to their task or not. This consumes tokens and dilutes adherence to the instructions that actually matter. As the file grows, push team-specific conventions into path-scoped rules and procedures into skills, where they load only when relevant.
+Every line loads into every session for every engineer working in the repo, whether it's relevant to their task or not. This consumes tokens and [dilutes adherence to the instructions that actually matter](https://claude.dev/blog/rethinking-claude-code-best-practices/). As the file grows, push team-specific conventions into path-scoped rules and procedures into skills, where they load only when relevant.
 
 **Tip:** Keep CLAUDE.md under 200 lines, give it an owner, and review changes to it like code. The content itself should follow the same rules as any prompt: [writing effective prompts](https://claude.com/resources/articles/best-practices-for-prompt-engineering) means being explicit, explaining the why behind constraints, and showing examples.
 

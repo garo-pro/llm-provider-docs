@@ -11,7 +11,7 @@ One of the most frequent questions we hear is “[what model should I choose for
 
 This article covers those details including a description of each model class, the top questions to ask when selecting a model, and other best practices.
 
-But to put aside the nuance for a moment, our default recommendation is to start with the most intelligent generally available model and use effort level to dial in performance and cost.
+But to put aside the nuance for a moment, our default recommendation is to start with the most intelligent generally available model and [use effort level to dial in performance and cost](https://claude.dev/blog/spending-your-effort/).
 
 [Cost-per-task](https://claude.dev/blog/what-a-task-costs-on-opus-5-5/) is often lower for more intelligent models, especially at lower effort levels, even if the price-per-token is higher. This is because more capable models often take fewer turns and less thinking time to get most tasks right. Starting with a smaller model can also make it harder to distinguish between model failures and setup failures.
 

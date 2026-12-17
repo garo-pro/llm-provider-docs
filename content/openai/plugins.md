@@ -17,6 +17,7 @@ Use this as a lightweight map for AI tools. Each Plugins page has a Markdown twi
 - [Build skills](https://developers.openai.com/plugins/build/skills.md): Add repeatable workflows around your plugin's MCP tools.
 - [Checkout API reference](https://developers.openai.com/plugins/build/monetization.md): Implement checkout from optional plugin UI.
 - [Examples](https://developers.openai.com/plugins/build/examples.md): End-to-end examples of MCP servers with optional UI.
+- [Managed authorization for plugins](https://developers.openai.com/plugins/build/managed-authorization.md): Configure your OAuth server to accept identity assertions from OpenAI or Okta.
 - [MCP Events](https://developers.openai.com/plugins/build/mcp-events.md): Implement event subscriptions and webhook delivery for your MCP server.
 - [MCP server and UI quickstart](https://developers.openai.com/plugins/build/app-quickstart.md): Build an MCP server for ChatGPT and Codex, with optional UI in ChatGPT.
 - [Package your plugin](https://developers.openai.com/plugins/build/plugins.md): Assemble skills and MCP server dependencies into a distributable plugin.

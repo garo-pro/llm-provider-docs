@@ -91,12 +91,18 @@ Run these commands from `examples/`.
 
 If you copied [the script](embedding_queue.py), install `openai>=3.69.0`.
 Run `python embedding_queue.py` to simulate a 429. You should see
-`Completed 2 jobs in 3 sends`. Only the workers retry. The script sets
-`max_retries=0` on the SDK.
+`Completed 2 jobs in 3 sends`.
+
+The queue sets `max_retries=0`. It reserves one SDK call and its input
+tokens per attempt. With workload identity, a token refresh after a 401
+can trigger a second send. For a strict limit with an API key, disable
+redirects and transport retries too.
 
 Use one `QueueRunner` for workers that share rate limits. Give their jobs
 the same `rate_scope`. Workers reserve requests and tokens before sending
-and share retry delays. Tokenize inputs for the runner's model. Set the runner's
+and share retry delays. Submit competing jobs in one `run()` call. Separate
+calls share limits, but smaller jobs can use up each refill before a larger
+job starts. Tokenize inputs for the runner's model. Set the runner's
 `deadline` in seconds. The clock starts at pickup. It covers the wait and the call.
 
 Use consistent local names for the organization, project, and key in each
@@ -243,6 +249,34 @@ Run `python -m unittest tests.test_check_job_inputs` from the repository root.
 Test the Node fixtures and run both demos.
 
 </details>
+
+### Check model access before starting a job
+
+A model listing can't confirm that your job can use an endpoint. This
+[example](check_job_access.py) tests a text classification job on the Responses API.
+
+1. Set `OPENAI_API_KEY`, `OPENAI_PROJECT_ID` and `OPENAI_MODEL` to the job's key,
+   project and exact model ID.
+2. From the repository root, send one billable sample.
+
+   ```sh
+   python examples/check_job_access.py --live
+   ```
+
+3. Check that the label is `positive`. Use the token counts and
+   [prices for your model and tier](https://developers.openai.com/api/docs/pricing)
+   to estimate cost. Type `run` to send two more billable requests with the same
+   settings. Press Ctrl-C to leave the queue untouched.
+
+The example disables retries and sets `max_output_tokens=256`. Reasoning can
+use the entire budget before the model returns a label.
+
+If an alias resolves to a different ID, choose the exact ID before paying for
+another check. A 404 alone doesn't confirm retirement. After a timeout, check
+whether the request ran before retrying.
+
+For your own job, test a representative input, endpoint, tools and settings.
+Repeat the check when the model, project or key changes.
 
 ## Applications
 

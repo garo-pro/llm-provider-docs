@@ -91,7 +91,7 @@ When the team discusses where a project or program stands, they point to its tra
 
 ### A standing dashboard
 
-When we launch a product, our Data Science team creates a dashboard artifact with Claude Data. The dashboard pulls live data through connectors, so we can track KPI's and trend lines. This dashboard artifact becomes the team's reference for what it knows about the product, and keep coming back to it. When we want to track another metric, we ask Claude to add it.
+When we launch a product, our Data Science team creates a dashboard artifact with Claude Data. The dashboard pulls live data through connectors, so we can track KPIs and trend lines. This dashboard artifact becomes the team's reference for what it knows about the product, and we keep coming back to it. When we want to track another metric, we ask Claude to add it.
 
 ![A screenshot of a standing dashboard artifact](https://assets.claude.com/55ab6a2765a9e474685bcdbf444ab83bc56f6436.png)
 

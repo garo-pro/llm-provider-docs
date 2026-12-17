@@ -7,7 +7,7 @@ Markdown Content:
 
 One conversation that carries context across all four apps
 
-Starting today, [Claude for Excel, PowerPoint, and Word](https://claude.com/claude-for-microsoft-365) are generally available, and Claude for Outlook is now in public beta for all paid plans. As Claude moves between tasks in your Microsoft apps, it keeps the full context of your conversation.
+Starting today, [Claude for Excel, PowerPoint, and Word](https://claude.com/claude-for-microsoft-365) are generally available, and Claude for Outlook is now available for all paid plans. As Claude moves between tasks in your Microsoft apps, it keeps the full context of your conversation.
 
 
 ## **One conversation across four apps**
@@ -26,7 +26,7 @@ Open an attachment in Word or Excel and Claude already knows what the sender ask
 
 ## **Deploying Claude for Microsoft 365 across your organization**
 
-Claude for Excel, PowerPoint, and Word are now generally available, with the controls IT admins and organizations need. One AppSource listing covers Excel, PowerPoint, and Word, and a separate listing adds Outlook in beta. Admins can deploy both from the Microsoft admin center.
+Claude for Excel, PowerPoint, and Word are now generally available, with the controls IT admins and organizations need. One AppSource listing covers Excel, PowerPoint, and Word, and a separate listing adds Outlook. Admins can deploy both from the Microsoft admin center.
 
 Enterprise admins can configure [OpenTelemetry](https://support.claude.com/en/articles/14447276-configure-a-custom-opentelemetry-collector-for-office-agents) to stream prompts, tool calls, and document references to their own collector, so [security teams see exactly what Claude does](https://claude.com/resources/articles/claude-enterprise-security-updates) across every app. The [Analytics API](https://support.claude.com/en/articles/13703965-claude-enterprise-analytics-api-reference-guide) breaks out activity per user, per app, per day.
 
@@ -53,4 +53,4 @@ Microsoft 365 Copilot customers can also work with Claude AI models directly wit
 
 ## **Getting started**
 
-All Mac and Windows users on paid plans can access [Claude for Microsoft 365.](https://claude.com/claude-for-microsoft-365) [Claude for Outlook](https://claude.com/claude-for-microsoft-365) is available in beta on all paid plans. Admins can deploy these add-ins from Microsoft AppSource through the Microsoft admin center.
+All Mac and Windows users on paid plans can access [Claude for Microsoft 365.](https://claude.com/claude-for-microsoft-365) [Claude for Outlook](https://claude.com/claude-for-microsoft-365) is available on all paid plans. Admins can deploy these add-ins from Microsoft AppSource through the Microsoft admin center.
