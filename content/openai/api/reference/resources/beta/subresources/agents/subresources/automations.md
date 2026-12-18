@@ -278,11 +278,11 @@ Content type: `application/json`
 
               - `SkillReference object { skill_id, type, version }`
 
-                References a skill uploaded through the Skills API.
+                References a skill by ID.
 
                 - `skill_id: string`
 
-                  The ID of the skill created through `/v1/skills`.
+                  A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
                   `minLength: 1`, `maxLength: 64`
 
@@ -6667,11 +6667,11 @@ Content type: `application/json`
 
           - `SkillReference object { skill_id, type, version }`
 
-            References a skill uploaded through the Skills API.
+            References a skill by ID.
 
             - `skill_id: string`
 
-              The ID of the skill created through `/v1/skills`.
+              A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
               `minLength: 1`, `maxLength: 64`
 
@@ -10331,11 +10331,11 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID \
 
               - `SkillReference object { skill_id, type, version }`
 
-                References a skill uploaded through the Skills API.
+                References a skill by ID.
 
                 - `skill_id: string`
 
-                  The ID of the skill created through `/v1/skills`.
+                  A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
                   `minLength: 1`, `maxLength: 64`
 
@@ -12051,11 +12051,11 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID \
 
           - `SkillReference object { skill_id, type, version }`
 
-            References a skill uploaded through the Skills API.
+            References a skill by ID.
 
             - `skill_id: string`
 
-              The ID of the skill created through `/v1/skills`.
+              A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
               `minLength: 1`, `maxLength: 64`
 

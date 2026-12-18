@@ -4120,46 +4120,6 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `"user-profiles-billing-2026-10-01"`
 
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
 - `user_profile_id: Optional[str]` (header parameter)
 
   The user profile ID to attribute this request to. Use when acting on behalf of a party other than your organization.
@@ -4261,6 +4221,14 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `ToolReferenceUnresolvedError` (HTTP status 400, error code `tool_reference_unresolved`)
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
+
+- `BetaOrganizationMCPServersDisabledError` (HTTP status 403, error code `organization_mcp_servers_disabled`)
+
+  An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
+
+- `OrganizationMediaURLsDisabledError` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
 
 - `RequestBodyTooLargeAfterDecodingError` (HTTP status 413, error code `request_body_too_large_after_decoding`)
 

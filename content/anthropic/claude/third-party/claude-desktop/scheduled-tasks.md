@@ -28,6 +28,10 @@ A run needs each of the following:
 * **The task's connectors are signed in**: otherwise the run continues without the connector, and its notification reads **Reconnect** or **Couldn’t use**, followed by the connector's name
 * **Each step that asks for approval gets an answer**: otherwise the run waits at the prompt, and the user is notified. In the Claude tab, Claude Desktop declines a prompt that goes unanswered for two hours, and then declines every later prompt in that run at once. The run goes on without those steps and reports **Scheduled task skipped a step**. Until then, the prompt delays the task's next scheduled run. In Code, Claude Desktop denies a prompt that goes unanswered for about 48 minutes, and the run stops.
 
+### Runs that a quit or an update interrupts
+
+In Claude Desktop 19.39161.0 or later, a run that a quit or an update interrupted in the last 24 hours can continue when the app next starts, even with nobody at the device. Tasks that a user starts in the Claude tab, and local Code sessions, can continue in the same way. To keep a run, task, or session from continuing, the user clicks **Stop** in it before quitting.
+
 ### Keep the device awake and the app open
 
 The user goes to **Settings > Desktop app** and turns on two toggles:

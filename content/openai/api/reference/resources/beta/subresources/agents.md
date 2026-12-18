@@ -26,6 +26,280 @@ Content type: `application/json`
 
     Accepted for compatibility and ignored. Context compaction is always blocking.
 
+- `default_environment: optional None { type }  or OpenAIHosted { type, capability_directories, container_size, 8 more }  or null`
+
+  The default environment for new sessions. Omit it to choose an environment at session creation.
+
+  - `None object { type }`
+
+    Run without a sandbox.
+
+    - `type: "none" (default: "none")`
+
+      The type of the object. Always `none`.
+
+      - `"none"`
+
+  - `OpenAIHosted object { type, capability_directories, container_size, 8 more }`
+
+    Provision a new OpenAI-hosted sandbox for each session.
+
+    - `type: "openai_hosted" (default: "openai_hosted")`
+
+      The type of the object. Always `openai_hosted`.
+
+      - `"openai_hosted"`
+
+    - `capability_directories: optional array of string or null`
+
+      Directories that contain capabilities exposed to the agent. Defaults to an empty list.
+
+      `minItems: 0`, `maxItems: 16384`
+
+    - `container_size: optional "small" or "medium" or "large" or null`
+
+      The container size. Omit or pass null to inherit the saved size or use the project default.
+
+      - `"small"`
+
+      - `"medium"`
+
+      - `"large"`
+
+    - `desktop: optional object { enabled }  or null`
+
+      Desktop provisioning. Omission or null inherits the template setting, or defaults to disabled.
+
+      - `enabled: boolean`
+
+        Whether to provision the desktop and its browser proxy.
+
+    - `env: optional map[string] or null`
+
+      Environment variables made available to the agent.
+
+    - `files: optional array of HostedEnvironmentFileParam or null`
+
+      Files available before the agent starts. Defaults to an empty list.
+
+      `minItems: 0`, `maxItems: 50`
+
+      - `FileID object { file_id, path, type }`
+
+        A file previously uploaded through the OpenAI Files API.
+
+        - `file_id: string`
+
+          The ID of the uploaded file.
+
+          `minLength: 1`, `maxLength: 256`
+
+        - `path: string`
+
+          The absolute destination path inside `/workspace`.
+
+          `minLength: 1`, `maxLength: 4096`
+
+        - `type: "file_id" (default: "file_id")`
+
+          The type of the object. Always `file_id`.
+
+          - `"file_id"`
+
+      - `Inline object { data, path, type }`
+
+        A file supplied directly as standard-base64 data.
+
+        - `data: string`
+
+          The standard-base64-encoded file contents.
+
+          `minLength: 0`, `maxLength: 6990508`
+
+        - `path: string`
+
+          The absolute destination path inside `/workspace`.
+
+          `minLength: 1`, `maxLength: 4096`
+
+        - `type: "inline" (default: "inline")`
+
+          The type of the object. Always `inline`.
+
+          - `"inline"`
+
+    - `network: optional object { access, allowed_domains, blocked_domains }  or null`
+
+      Network access policy for the environment. If omitted, the API version determines whether network access is enabled or disabled.
+
+      - `access: "enabled" or "disabled" or "restricted"`
+
+        The environment's network access mode.
+
+        - `"enabled"`
+
+          Allows unrestricted network access.
+
+        - `"disabled"`
+
+          Disables network access.
+
+        - `"restricted"`
+
+          Applies the configured domain restrictions.
+
+      - `allowed_domains: optional array of string or null`
+
+        Domains the environment may access when network access is restricted.
+
+        `minItems: 0`, `maxItems: 16384`
+
+      - `blocked_domains: optional array of string or null`
+
+        Domains blocked for both executor and browser when access is restricted. A nonempty list requires `access: restricted` and cannot be combined with nonempty `allowed_domains`. Wildcard domains are not supported.
+
+        `minItems: 0`, `maxItems: 100`
+
+    - `packages: optional object { npm, python, system }  or null`
+
+      Packages to install in the environment. Defaults to empty package lists.
+
+      - `npm: optional array of string or null`
+
+        npm packages to install globally. Defaults to an empty list.
+
+        `minItems: 0`, `maxItems: 16384`
+
+      - `python: optional array of string or null`
+
+        Python packages to install. Defaults to an empty list.
+
+        `minItems: 0`, `maxItems: 16384`
+
+      - `system: optional array of string or null`
+
+        System packages to install. Defaults to an empty list.
+
+        `minItems: 0`, `maxItems: 16384`
+
+    - `plugins: optional array of HostedPluginParam or null`
+
+      Plugins provided as inline ZIP archives. Defaults to an empty list.
+
+      `minItems: 0`, `maxItems: 32`
+
+      - `description: string`
+
+        The plugin description declared in `.codex-plugin/plugin.json`.
+
+        `minLength: 0`, `maxLength: 1048576`
+
+      - `name: string`
+
+        The plugin name declared in `.codex-plugin/plugin.json`.
+
+        `minLength: 1`, `maxLength: 64`
+
+      - `source: InlineCapabilitySourceParam`
+
+        Provides ZIP bytes encoded with standard base64.
+
+        - `data: string`
+
+          Standard-base64 encoded ZIP archive bytes.
+
+          `minLength: 1`, `maxLength: 70254592`
+
+        - `media_type: "application/zip" (default: "application/zip")`
+
+          The archive media type, always `application/zip`.
+
+          - `"application/zip"`
+
+        - `type: "base64" (default: "base64")`
+
+          The type of the object. Always `base64`.
+
+          - `"base64"`
+
+      - `type: "inline" (default: "inline")`
+
+        The type of the object. Always `inline`.
+
+        - `"inline"`
+
+    - `setup_commands: optional array of SetupCommandParam or null`
+
+      Ordered, confidential setup commands. Command bodies are never returned.
+
+      `minItems: 0`, `maxItems: 16`
+
+      - `command: string`
+
+        The shell command to execute.
+
+        `minLength: 0`, `maxLength: 65536`
+
+      - `cwd: optional string or null`
+
+        The absolute working directory. Defaults to `/workspace`.
+
+        `minLength: 0`, `maxLength: 4096`
+
+    - `skills: optional array of HostedSkillParam or null`
+
+      Skills referenced by ID or provided as inline ZIP archives. Defaults to an empty list.
+
+      `minItems: 0`, `maxItems: 200`
+
+      - `SkillReference object { skill_id, type, version }`
+
+        References a skill by ID.
+
+        - `skill_id: string`
+
+          A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
+
+          `minLength: 1`, `maxLength: 64`
+
+        - `type: "skill_reference" (default: "skill_reference")`
+
+          The type of the object. Always `skill_reference`.
+
+          - `"skill_reference"`
+
+        - `version: optional string or null`
+
+          The skill version, a positive integer or `latest`; omission selects the default.
+
+          `minLength: 0`, `maxLength: 1048576`
+
+      - `Inline object { description, name, source, type }`
+
+        Supplies a skill ZIP directly in the session request.
+
+        - `description: string`
+
+          The skill description declared in `SKILL.md`.
+
+          `minLength: 0`, `maxLength: 1048576`
+
+        - `name: string`
+
+          The skill name declared in `SKILL.md`.
+
+          `minLength: 1`, `maxLength: 64`
+
+        - `source: InlineCapabilitySourceParam`
+
+          Provides ZIP bytes encoded with standard base64.
+
+        - `type: "inline" (default: "inline")`
+
+          The type of the object. Always `inline`.
+
+          - `"inline"`
+
 - `experimental: optional object { time_awareness }  (default: {"time_awareness":false})`
 
   Experimental agent settings. All experimental features default to disabled.
@@ -484,9 +758,9 @@ Content type: `application/json`
 
 ### Returns
 
-- `Agent object { id, created_at, instructions, 12 more }`
+- `Agent object { id, created_at, instructions, 13 more }`
 
-  A reusable agent scoped to the caller's project.
+  A reusable agent saved in your project or published by OpenAI.
 
   - `id: string`
 
@@ -950,6 +1224,138 @@ Content type: `application/json`
 
       Always false. Context compaction is blocking.
 
+  - `default_environment: optional None { type }  or OpenAIHosted { container_size, desktop, network, 4 more }  or null`
+
+    The agent's default environment, or null if no default is saved.
+
+    - `None object { type }`
+
+      Sessions run without a sandbox.
+
+      - `type: "none" (default: "none")`
+
+        The type of the object. Always `none`.
+
+        - `"none"`
+
+    - `OpenAIHosted object { container_size, desktop, network, 4 more }`
+
+      Sessions start in a fresh OpenAI-hosted sandbox.
+
+      - `container_size: "small" or "medium" or "large" or null`
+
+        The CPU and memory tier, or null to use the project default.
+
+        - `"small"`
+
+        - `"medium"`
+
+        - `"large"`
+
+      - `desktop: object { enabled }  or null`
+
+        Desktop provisioning, when configured.
+
+        - `enabled: boolean`
+
+          Whether the environment provisions a desktop and browser proxy.
+
+      - `network: object { access, allowed_domains }  or null`
+
+        Network access after setup, or null to use the session default.
+
+        - `access: "enabled" or "disabled" or "restricted"`
+
+          The environment's network access mode.
+
+          - `"enabled"`
+
+            Allows unrestricted network access.
+
+          - `"disabled"`
+
+            Disables network access.
+
+          - `"restricted"`
+
+            Applies the configured domain restrictions.
+
+        - `allowed_domains: array of string`
+
+          Domains the environment may access when network access is restricted.
+
+          `minItems: 0`, `maxItems: 2000`
+
+      - `packages: object { npm, python, system }`
+
+        Packages installed before setup commands run.
+
+        - `npm: array of string`
+
+          npm packages installed globally in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `python: array of string`
+
+          Python packages installed in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `system: array of string`
+
+          System packages installed in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+      - `setup_commands: array of object { command, cwd }  or null`
+
+        All setup commands for an agent published by OpenAI, or null for a project agent.
+
+        `minItems: 0`, `maxItems: 16`
+
+        - `command: string`
+
+          The shell command to execute.
+
+          `minLength: 0`, `maxLength: 65536`
+
+        - `cwd: string or null`
+
+          The working directory, or null to use the default of `/workspace`.
+
+          `minLength: 0`, `maxLength: 4096`
+
+      - `type: "openai_hosted" (default: "openai_hosted")`
+
+        The type of the object. Always `openai_hosted`.
+
+        - `"openai_hosted"`
+
+      - `skills: optional array of object { skill_id, type, version }  or null`
+
+        Skill references in order, or null if any skill uses a private inline archive.
+
+        `minItems: 0`, `maxItems: 200`
+
+        - `skill_id: string`
+
+          The referenced skill ID.
+
+          `minLength: 0`
+
+        - `type: "skill_reference" (default: "skill_reference")`
+
+          The type of the object. Always `skill_reference`.
+
+          - `"skill_reference"`
+
+        - `version: string or null`
+
+          A version number, `latest`, or null to use the default version.
+
+          `minLength: 0`
+
   - `experimental: optional object { time_awareness }`
 
     The effective experimental settings for the agent.
@@ -1013,6 +1419,9 @@ curl https://api.openai.com/v1/agents \
   "updated_at": 0,
   "compaction": {
     "async": true
+  },
+  "default_environment": {
+    "type": "none"
   },
   "experimental": {
     "time_awareness": true
@@ -1577,6 +1986,138 @@ Lists reusable agents in the current project. See [agent configuration](/api/doc
 
       Always false. Context compaction is blocking.
 
+  - `default_environment: optional None { type }  or OpenAIHosted { container_size, desktop, network, 4 more }  or null`
+
+    The agent's default environment, or null if no default is saved.
+
+    - `None object { type }`
+
+      Sessions run without a sandbox.
+
+      - `type: "none" (default: "none")`
+
+        The type of the object. Always `none`.
+
+        - `"none"`
+
+    - `OpenAIHosted object { container_size, desktop, network, 4 more }`
+
+      Sessions start in a fresh OpenAI-hosted sandbox.
+
+      - `container_size: "small" or "medium" or "large" or null`
+
+        The CPU and memory tier, or null to use the project default.
+
+        - `"small"`
+
+        - `"medium"`
+
+        - `"large"`
+
+      - `desktop: object { enabled }  or null`
+
+        Desktop provisioning, when configured.
+
+        - `enabled: boolean`
+
+          Whether the environment provisions a desktop and browser proxy.
+
+      - `network: object { access, allowed_domains }  or null`
+
+        Network access after setup, or null to use the session default.
+
+        - `access: "enabled" or "disabled" or "restricted"`
+
+          The environment's network access mode.
+
+          - `"enabled"`
+
+            Allows unrestricted network access.
+
+          - `"disabled"`
+
+            Disables network access.
+
+          - `"restricted"`
+
+            Applies the configured domain restrictions.
+
+        - `allowed_domains: array of string`
+
+          Domains the environment may access when network access is restricted.
+
+          `minItems: 0`, `maxItems: 2000`
+
+      - `packages: object { npm, python, system }`
+
+        Packages installed before setup commands run.
+
+        - `npm: array of string`
+
+          npm packages installed globally in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `python: array of string`
+
+          Python packages installed in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `system: array of string`
+
+          System packages installed in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+      - `setup_commands: array of object { command, cwd }  or null`
+
+        All setup commands for an agent published by OpenAI, or null for a project agent.
+
+        `minItems: 0`, `maxItems: 16`
+
+        - `command: string`
+
+          The shell command to execute.
+
+          `minLength: 0`, `maxLength: 65536`
+
+        - `cwd: string or null`
+
+          The working directory, or null to use the default of `/workspace`.
+
+          `minLength: 0`, `maxLength: 4096`
+
+      - `type: "openai_hosted" (default: "openai_hosted")`
+
+        The type of the object. Always `openai_hosted`.
+
+        - `"openai_hosted"`
+
+      - `skills: optional array of object { skill_id, type, version }  or null`
+
+        Skill references in order, or null if any skill uses a private inline archive.
+
+        `minItems: 0`, `maxItems: 200`
+
+        - `skill_id: string`
+
+          The referenced skill ID.
+
+          `minLength: 0`
+
+        - `type: "skill_reference" (default: "skill_reference")`
+
+          The type of the object. Always `skill_reference`.
+
+          - `"skill_reference"`
+
+        - `version: string or null`
+
+          A version number, `latest`, or null to use the default version.
+
+          `minLength: 0`
+
   - `experimental: optional object { time_awareness }`
 
     The effective experimental settings for the agent.
@@ -1661,6 +2202,9 @@ curl https://api.openai.com/v1/agents \
       "compaction": {
         "async": true
       },
+      "default_environment": {
+        "type": "none"
+      },
       "experimental": {
         "time_awareness": true
       }
@@ -1689,9 +2233,9 @@ Retrieves a reusable agent by ID. See [agent configuration](/api/docs/guides/age
 
 ### Returns
 
-- `Agent object { id, created_at, instructions, 12 more }`
+- `Agent object { id, created_at, instructions, 13 more }`
 
-  A reusable agent scoped to the caller's project.
+  A reusable agent saved in your project or published by OpenAI.
 
   - `id: string`
 
@@ -2155,6 +2699,138 @@ Retrieves a reusable agent by ID. See [agent configuration](/api/docs/guides/age
 
       Always false. Context compaction is blocking.
 
+  - `default_environment: optional None { type }  or OpenAIHosted { container_size, desktop, network, 4 more }  or null`
+
+    The agent's default environment, or null if no default is saved.
+
+    - `None object { type }`
+
+      Sessions run without a sandbox.
+
+      - `type: "none" (default: "none")`
+
+        The type of the object. Always `none`.
+
+        - `"none"`
+
+    - `OpenAIHosted object { container_size, desktop, network, 4 more }`
+
+      Sessions start in a fresh OpenAI-hosted sandbox.
+
+      - `container_size: "small" or "medium" or "large" or null`
+
+        The CPU and memory tier, or null to use the project default.
+
+        - `"small"`
+
+        - `"medium"`
+
+        - `"large"`
+
+      - `desktop: object { enabled }  or null`
+
+        Desktop provisioning, when configured.
+
+        - `enabled: boolean`
+
+          Whether the environment provisions a desktop and browser proxy.
+
+      - `network: object { access, allowed_domains }  or null`
+
+        Network access after setup, or null to use the session default.
+
+        - `access: "enabled" or "disabled" or "restricted"`
+
+          The environment's network access mode.
+
+          - `"enabled"`
+
+            Allows unrestricted network access.
+
+          - `"disabled"`
+
+            Disables network access.
+
+          - `"restricted"`
+
+            Applies the configured domain restrictions.
+
+        - `allowed_domains: array of string`
+
+          Domains the environment may access when network access is restricted.
+
+          `minItems: 0`, `maxItems: 2000`
+
+      - `packages: object { npm, python, system }`
+
+        Packages installed before setup commands run.
+
+        - `npm: array of string`
+
+          npm packages installed globally in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `python: array of string`
+
+          Python packages installed in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `system: array of string`
+
+          System packages installed in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+      - `setup_commands: array of object { command, cwd }  or null`
+
+        All setup commands for an agent published by OpenAI, or null for a project agent.
+
+        `minItems: 0`, `maxItems: 16`
+
+        - `command: string`
+
+          The shell command to execute.
+
+          `minLength: 0`, `maxLength: 65536`
+
+        - `cwd: string or null`
+
+          The working directory, or null to use the default of `/workspace`.
+
+          `minLength: 0`, `maxLength: 4096`
+
+      - `type: "openai_hosted" (default: "openai_hosted")`
+
+        The type of the object. Always `openai_hosted`.
+
+        - `"openai_hosted"`
+
+      - `skills: optional array of object { skill_id, type, version }  or null`
+
+        Skill references in order, or null if any skill uses a private inline archive.
+
+        `minItems: 0`, `maxItems: 200`
+
+        - `skill_id: string`
+
+          The referenced skill ID.
+
+          `minLength: 0`
+
+        - `type: "skill_reference" (default: "skill_reference")`
+
+          The type of the object. Always `skill_reference`.
+
+          - `"skill_reference"`
+
+        - `version: string or null`
+
+          A version number, `latest`, or null to use the default version.
+
+          `minLength: 0`
+
   - `experimental: optional object { time_awareness }`
 
     The effective experimental settings for the agent.
@@ -2215,6 +2891,9 @@ curl https://api.openai.com/v1/agents/$AGENT_ID \
   "compaction": {
     "async": true
   },
+  "default_environment": {
+    "type": "none"
+  },
   "experimental": {
     "time_awareness": true
   }
@@ -2246,6 +2925,280 @@ Content type: `application/json`
   - `async: optional boolean or null`
 
     Accepted for compatibility and ignored. Context compaction is always blocking.
+
+- `default_environment: optional None { type }  or OpenAIHosted { type, capability_directories, container_size, 8 more }  or null`
+
+  Change the default environment for future sessions. Omit to keep it or pass null to remove it. With the same environment type, omitted or null fields keep their saved values. Each supplied value replaces the whole field. Supplying `env` replaces even the variables hidden by GET. Changing the type replaces the whole environment.
+
+  - `None object { type }`
+
+    Run without a sandbox.
+
+    - `type: "none" (default: "none")`
+
+      The type of the object. Always `none`.
+
+      - `"none"`
+
+  - `OpenAIHosted object { type, capability_directories, container_size, 8 more }`
+
+    Provision a new OpenAI-hosted sandbox for each session.
+
+    - `type: "openai_hosted" (default: "openai_hosted")`
+
+      The type of the object. Always `openai_hosted`.
+
+      - `"openai_hosted"`
+
+    - `capability_directories: optional array of string or null`
+
+      Directories that contain capabilities exposed to the agent. Defaults to an empty list.
+
+      `minItems: 0`, `maxItems: 16384`
+
+    - `container_size: optional "small" or "medium" or "large" or null`
+
+      The container size. Omit or pass null to inherit the saved size or use the project default.
+
+      - `"small"`
+
+      - `"medium"`
+
+      - `"large"`
+
+    - `desktop: optional object { enabled }  or null`
+
+      Desktop provisioning. Omission or null inherits the template setting, or defaults to disabled.
+
+      - `enabled: boolean`
+
+        Whether to provision the desktop and its browser proxy.
+
+    - `env: optional map[string] or null`
+
+      Environment variables made available to the agent.
+
+    - `files: optional array of HostedEnvironmentFileParam or null`
+
+      Files available before the agent starts. Defaults to an empty list.
+
+      `minItems: 0`, `maxItems: 50`
+
+      - `FileID object { file_id, path, type }`
+
+        A file previously uploaded through the OpenAI Files API.
+
+        - `file_id: string`
+
+          The ID of the uploaded file.
+
+          `minLength: 1`, `maxLength: 256`
+
+        - `path: string`
+
+          The absolute destination path inside `/workspace`.
+
+          `minLength: 1`, `maxLength: 4096`
+
+        - `type: "file_id" (default: "file_id")`
+
+          The type of the object. Always `file_id`.
+
+          - `"file_id"`
+
+      - `Inline object { data, path, type }`
+
+        A file supplied directly as standard-base64 data.
+
+        - `data: string`
+
+          The standard-base64-encoded file contents.
+
+          `minLength: 0`, `maxLength: 6990508`
+
+        - `path: string`
+
+          The absolute destination path inside `/workspace`.
+
+          `minLength: 1`, `maxLength: 4096`
+
+        - `type: "inline" (default: "inline")`
+
+          The type of the object. Always `inline`.
+
+          - `"inline"`
+
+    - `network: optional object { access, allowed_domains, blocked_domains }  or null`
+
+      Network access policy for the environment. If omitted, the API version determines whether network access is enabled or disabled.
+
+      - `access: "enabled" or "disabled" or "restricted"`
+
+        The environment's network access mode.
+
+        - `"enabled"`
+
+          Allows unrestricted network access.
+
+        - `"disabled"`
+
+          Disables network access.
+
+        - `"restricted"`
+
+          Applies the configured domain restrictions.
+
+      - `allowed_domains: optional array of string or null`
+
+        Domains the environment may access when network access is restricted.
+
+        `minItems: 0`, `maxItems: 16384`
+
+      - `blocked_domains: optional array of string or null`
+
+        Domains blocked for both executor and browser when access is restricted. A nonempty list requires `access: restricted` and cannot be combined with nonempty `allowed_domains`. Wildcard domains are not supported.
+
+        `minItems: 0`, `maxItems: 100`
+
+    - `packages: optional object { npm, python, system }  or null`
+
+      Packages to install in the environment. Defaults to empty package lists.
+
+      - `npm: optional array of string or null`
+
+        npm packages to install globally. Defaults to an empty list.
+
+        `minItems: 0`, `maxItems: 16384`
+
+      - `python: optional array of string or null`
+
+        Python packages to install. Defaults to an empty list.
+
+        `minItems: 0`, `maxItems: 16384`
+
+      - `system: optional array of string or null`
+
+        System packages to install. Defaults to an empty list.
+
+        `minItems: 0`, `maxItems: 16384`
+
+    - `plugins: optional array of HostedPluginParam or null`
+
+      Plugins provided as inline ZIP archives. Defaults to an empty list.
+
+      `minItems: 0`, `maxItems: 32`
+
+      - `description: string`
+
+        The plugin description declared in `.codex-plugin/plugin.json`.
+
+        `minLength: 0`, `maxLength: 1048576`
+
+      - `name: string`
+
+        The plugin name declared in `.codex-plugin/plugin.json`.
+
+        `minLength: 1`, `maxLength: 64`
+
+      - `source: InlineCapabilitySourceParam`
+
+        Provides ZIP bytes encoded with standard base64.
+
+        - `data: string`
+
+          Standard-base64 encoded ZIP archive bytes.
+
+          `minLength: 1`, `maxLength: 70254592`
+
+        - `media_type: "application/zip" (default: "application/zip")`
+
+          The archive media type, always `application/zip`.
+
+          - `"application/zip"`
+
+        - `type: "base64" (default: "base64")`
+
+          The type of the object. Always `base64`.
+
+          - `"base64"`
+
+      - `type: "inline" (default: "inline")`
+
+        The type of the object. Always `inline`.
+
+        - `"inline"`
+
+    - `setup_commands: optional array of SetupCommandParam or null`
+
+      Ordered, confidential setup commands. Command bodies are never returned.
+
+      `minItems: 0`, `maxItems: 16`
+
+      - `command: string`
+
+        The shell command to execute.
+
+        `minLength: 0`, `maxLength: 65536`
+
+      - `cwd: optional string or null`
+
+        The absolute working directory. Defaults to `/workspace`.
+
+        `minLength: 0`, `maxLength: 4096`
+
+    - `skills: optional array of HostedSkillParam or null`
+
+      Skills referenced by ID or provided as inline ZIP archives. Defaults to an empty list.
+
+      `minItems: 0`, `maxItems: 200`
+
+      - `SkillReference object { skill_id, type, version }`
+
+        References a skill by ID.
+
+        - `skill_id: string`
+
+          A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
+
+          `minLength: 1`, `maxLength: 64`
+
+        - `type: "skill_reference" (default: "skill_reference")`
+
+          The type of the object. Always `skill_reference`.
+
+          - `"skill_reference"`
+
+        - `version: optional string or null`
+
+          The skill version, a positive integer or `latest`; omission selects the default.
+
+          `minLength: 0`, `maxLength: 1048576`
+
+      - `Inline object { description, name, source, type }`
+
+        Supplies a skill ZIP directly in the session request.
+
+        - `description: string`
+
+          The skill description declared in `SKILL.md`.
+
+          `minLength: 0`, `maxLength: 1048576`
+
+        - `name: string`
+
+          The skill name declared in `SKILL.md`.
+
+          `minLength: 1`, `maxLength: 64`
+
+        - `source: InlineCapabilitySourceParam`
+
+          Provides ZIP bytes encoded with standard base64.
+
+        - `type: "inline" (default: "inline")`
+
+          The type of the object. Always `inline`.
+
+          - `"inline"`
 
 - `experimental: optional object { time_awareness }  (default: {})`
 
@@ -2711,9 +3664,9 @@ Content type: `application/json`
 
 ### Returns
 
-- `Agent object { id, created_at, instructions, 12 more }`
+- `Agent object { id, created_at, instructions, 13 more }`
 
-  A reusable agent scoped to the caller's project.
+  A reusable agent saved in your project or published by OpenAI.
 
   - `id: string`
 
@@ -3176,6 +4129,138 @@ Content type: `application/json`
     - `async: boolean`
 
       Always false. Context compaction is blocking.
+
+  - `default_environment: optional None { type }  or OpenAIHosted { container_size, desktop, network, 4 more }  or null`
+
+    The agent's default environment, or null if no default is saved.
+
+    - `None object { type }`
+
+      Sessions run without a sandbox.
+
+      - `type: "none" (default: "none")`
+
+        The type of the object. Always `none`.
+
+        - `"none"`
+
+    - `OpenAIHosted object { container_size, desktop, network, 4 more }`
+
+      Sessions start in a fresh OpenAI-hosted sandbox.
+
+      - `container_size: "small" or "medium" or "large" or null`
+
+        The CPU and memory tier, or null to use the project default.
+
+        - `"small"`
+
+        - `"medium"`
+
+        - `"large"`
+
+      - `desktop: object { enabled }  or null`
+
+        Desktop provisioning, when configured.
+
+        - `enabled: boolean`
+
+          Whether the environment provisions a desktop and browser proxy.
+
+      - `network: object { access, allowed_domains }  or null`
+
+        Network access after setup, or null to use the session default.
+
+        - `access: "enabled" or "disabled" or "restricted"`
+
+          The environment's network access mode.
+
+          - `"enabled"`
+
+            Allows unrestricted network access.
+
+          - `"disabled"`
+
+            Disables network access.
+
+          - `"restricted"`
+
+            Applies the configured domain restrictions.
+
+        - `allowed_domains: array of string`
+
+          Domains the environment may access when network access is restricted.
+
+          `minItems: 0`, `maxItems: 2000`
+
+      - `packages: object { npm, python, system }`
+
+        Packages installed before setup commands run.
+
+        - `npm: array of string`
+
+          npm packages installed globally in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `python: array of string`
+
+          Python packages installed in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `system: array of string`
+
+          System packages installed in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+      - `setup_commands: array of object { command, cwd }  or null`
+
+        All setup commands for an agent published by OpenAI, or null for a project agent.
+
+        `minItems: 0`, `maxItems: 16`
+
+        - `command: string`
+
+          The shell command to execute.
+
+          `minLength: 0`, `maxLength: 65536`
+
+        - `cwd: string or null`
+
+          The working directory, or null to use the default of `/workspace`.
+
+          `minLength: 0`, `maxLength: 4096`
+
+      - `type: "openai_hosted" (default: "openai_hosted")`
+
+        The type of the object. Always `openai_hosted`.
+
+        - `"openai_hosted"`
+
+      - `skills: optional array of object { skill_id, type, version }  or null`
+
+        Skill references in order, or null if any skill uses a private inline archive.
+
+        `minItems: 0`, `maxItems: 200`
+
+        - `skill_id: string`
+
+          The referenced skill ID.
+
+          `minLength: 0`
+
+        - `type: "skill_reference" (default: "skill_reference")`
+
+          The type of the object. Always `skill_reference`.
+
+          - `"skill_reference"`
+
+        - `version: string or null`
+
+          A version number, `latest`, or null to use the default version.
+
+          `minLength: 0`
 
   - `experimental: optional object { time_awareness }`
 
@@ -3255,6 +4340,9 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
   "compaction": {
     "async": true
   },
+  "default_environment": {
+    "type": "none"
+  },
   "experimental": {
     "time_awareness": true
   }
@@ -3265,9 +4353,9 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
 ### Agent
 
-- `Agent object { id, created_at, instructions, 12 more }`
+- `Agent object { id, created_at, instructions, 13 more }`
 
-  A reusable agent scoped to the caller's project.
+  A reusable agent saved in your project or published by OpenAI.
 
   - `id: string`
 
@@ -3730,6 +4818,138 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
     - `async: boolean`
 
       Always false. Context compaction is blocking.
+
+  - `default_environment: optional None { type }  or OpenAIHosted { container_size, desktop, network, 4 more }  or null`
+
+    The agent's default environment, or null if no default is saved.
+
+    - `None object { type }`
+
+      Sessions run without a sandbox.
+
+      - `type: "none" (default: "none")`
+
+        The type of the object. Always `none`.
+
+        - `"none"`
+
+    - `OpenAIHosted object { container_size, desktop, network, 4 more }`
+
+      Sessions start in a fresh OpenAI-hosted sandbox.
+
+      - `container_size: "small" or "medium" or "large" or null`
+
+        The CPU and memory tier, or null to use the project default.
+
+        - `"small"`
+
+        - `"medium"`
+
+        - `"large"`
+
+      - `desktop: object { enabled }  or null`
+
+        Desktop provisioning, when configured.
+
+        - `enabled: boolean`
+
+          Whether the environment provisions a desktop and browser proxy.
+
+      - `network: object { access, allowed_domains }  or null`
+
+        Network access after setup, or null to use the session default.
+
+        - `access: "enabled" or "disabled" or "restricted"`
+
+          The environment's network access mode.
+
+          - `"enabled"`
+
+            Allows unrestricted network access.
+
+          - `"disabled"`
+
+            Disables network access.
+
+          - `"restricted"`
+
+            Applies the configured domain restrictions.
+
+        - `allowed_domains: array of string`
+
+          Domains the environment may access when network access is restricted.
+
+          `minItems: 0`, `maxItems: 2000`
+
+      - `packages: object { npm, python, system }`
+
+        Packages installed before setup commands run.
+
+        - `npm: array of string`
+
+          npm packages installed globally in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `python: array of string`
+
+          Python packages installed in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `system: array of string`
+
+          System packages installed in the environment.
+
+          `minItems: 0`, `maxItems: 16384`
+
+      - `setup_commands: array of object { command, cwd }  or null`
+
+        All setup commands for an agent published by OpenAI, or null for a project agent.
+
+        `minItems: 0`, `maxItems: 16`
+
+        - `command: string`
+
+          The shell command to execute.
+
+          `minLength: 0`, `maxLength: 65536`
+
+        - `cwd: string or null`
+
+          The working directory, or null to use the default of `/workspace`.
+
+          `minLength: 0`, `maxLength: 4096`
+
+      - `type: "openai_hosted" (default: "openai_hosted")`
+
+        The type of the object. Always `openai_hosted`.
+
+        - `"openai_hosted"`
+
+      - `skills: optional array of object { skill_id, type, version }  or null`
+
+        Skill references in order, or null if any skill uses a private inline archive.
+
+        `minItems: 0`, `maxItems: 200`
+
+        - `skill_id: string`
+
+          The referenced skill ID.
+
+          `minLength: 0`
+
+        - `type: "skill_reference" (default: "skill_reference")`
+
+          The type of the object. Always `skill_reference`.
+
+          - `"skill_reference"`
+
+        - `version: string or null`
+
+          A version number, `latest`, or null to use the default version.
+
+          `minLength: 0`
 
   - `experimental: optional object { time_awareness }`
 
@@ -6223,7 +7443,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 
@@ -7555,7 +8775,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
           - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-            A skill installed from the Skills API.
+            A skill installed by reference.
 
             - `description: string`
 
@@ -8771,7 +9991,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
           - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-            A skill installed from the Skills API.
+            A skill installed by reference.
 
             - `description: string`
 
@@ -11607,7 +12827,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
             - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-              A skill installed from the Skills API.
+              A skill installed by reference.
 
               - `description: string`
 
@@ -15509,7 +16729,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
           - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-            A skill installed from the Skills API.
+            A skill installed by reference.
 
             - `description: string`
 
@@ -16725,7 +17945,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
           - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-            A skill installed from the Skills API.
+            A skill installed by reference.
 
             - `description: string`
 
@@ -17941,7 +19161,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
           - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-            A skill installed from the Skills API.
+            A skill installed by reference.
 
             - `description: string`
 
@@ -19157,7 +20377,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
           - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-            A skill installed from the Skills API.
+            A skill installed by reference.
 
             - `description: string`
 
@@ -21951,7 +23171,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
           - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-            A skill installed from the Skills API.
+            A skill installed by reference.
 
             - `description: string`
 
@@ -27957,7 +29177,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
       - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-        A skill installed from the Skills API.
+        A skill installed by reference.
 
         - `description: string`
 
@@ -28303,11 +29523,11 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
       - `SkillReference object { skill_id, type, version }`
 
-        References a skill uploaded through the Skills API.
+        References a skill by ID.
 
         - `skill_id: string`
 
-          The ID of the skill created through `/v1/skills`.
+          A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
           `minLength: 1`, `maxLength: 64`
 
@@ -28603,7 +29823,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
   - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-    A skill installed from the Skills API.
+    A skill installed by reference.
 
     - `description: string`
 
@@ -28665,11 +29885,11 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
   - `SkillReference object { skill_id, type, version }`
 
-    References a skill uploaded through the Skills API.
+    References a skill by ID.
 
     - `skill_id: string`
 
-      The ID of the skill created through `/v1/skills`.
+      A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
       `minLength: 1`, `maxLength: 64`
 
@@ -28733,7 +29953,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
 - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-  A skill installed from the Skills API.
+  A skill installed by reference.
 
   - `description: string`
 
@@ -30543,11 +31763,11 @@ Content type: `application/json`
 
               - `SkillReference object { skill_id, type, version }`
 
-                References a skill uploaded through the Skills API.
+                References a skill by ID.
 
                 - `skill_id: string`
 
-                  The ID of the skill created through `/v1/skills`.
+                  A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
                   `minLength: 1`, `maxLength: 64`
 
@@ -36932,11 +38152,11 @@ Content type: `application/json`
 
           - `SkillReference object { skill_id, type, version }`
 
-            References a skill uploaded through the Skills API.
+            References a skill by ID.
 
             - `skill_id: string`
 
-              The ID of the skill created through `/v1/skills`.
+              A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
               `minLength: 1`, `maxLength: 64`
 
@@ -40596,11 +41816,11 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID \
 
               - `SkillReference object { skill_id, type, version }`
 
-                References a skill uploaded through the Skills API.
+                References a skill by ID.
 
                 - `skill_id: string`
 
-                  The ID of the skill created through `/v1/skills`.
+                  A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
                   `minLength: 1`, `maxLength: 64`
 
@@ -42316,11 +43536,11 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID \
 
           - `SkillReference object { skill_id, type, version }`
 
-            References a skill uploaded through the Skills API.
+            References a skill by ID.
 
             - `skill_id: string`
 
-              The ID of the skill created through `/v1/skills`.
+              A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
               `minLength: 1`, `maxLength: 64`
 
@@ -50317,11 +51537,11 @@ Content type: `application/json`
 
     - `SkillReference object { skill_id, type, version }`
 
-      References a skill uploaded through the Skills API.
+      References a skill by ID.
 
       - `skill_id: string`
 
-        The ID of the skill created through `/v1/skills`.
+        A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
         `minLength: 1`, `maxLength: 64`
 
@@ -50487,7 +51707,7 @@ Content type: `application/json`
 
     - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-      A skill installed from the Skills API.
+      A skill installed by reference.
 
       - `description: string`
 
@@ -50779,7 +51999,7 @@ Lists OpenAI-hosted environments owned by the authenticated principal. Requires 
 
     - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-      A skill installed from the Skills API.
+      A skill installed by reference.
 
       - `description: string`
 
@@ -51069,7 +52289,7 @@ Retrieves an execution environment's connection status and safe installed metada
 
     - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-      A skill installed from the Skills API.
+      A skill installed by reference.
 
       - `description: string`
 
@@ -51317,7 +52537,7 @@ curl https://api.openai.com/v1/agents/environments/$ENVIRONMENT_ID \
 
     - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-      A skill installed from the Skills API.
+      A skill installed by reference.
 
       - `description: string`
 
@@ -51883,11 +53103,11 @@ Content type: `application/json`
 
   - `SkillReference object { skill_id, type, version }`
 
-    References a skill uploaded through the Skills API.
+    References a skill by ID.
 
     - `skill_id: string`
 
-      The ID of the skill created through `/v1/skills`.
+      A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
       `minLength: 1`, `maxLength: 64`
 
@@ -53139,11 +54359,11 @@ Content type: `application/json`
 
   - `SkillReference object { skill_id, type, version }`
 
-    References a skill uploaded through the Skills API.
+    References a skill by ID.
 
     - `skill_id: string`
 
-      The ID of the skill created through `/v1/skills`.
+      A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
       `minLength: 1`, `maxLength: 64`
 
@@ -54709,7 +55929,7 @@ List sessions enrolled in a history store.
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 
@@ -56124,314 +57344,6 @@ Creates a managed agent session, optionally submits initial input, and returns t
 
 Content type: `application/json`
 
-- `environment: EnvironmentParam`
-
-  An inline execution environment or a reference to an environment template.
-
-  - `None object { type }`
-
-    Runs the agent without an execution environment.
-
-    - `type: "none" (default: "none")`
-
-      The type of the object. Always `none`.
-
-      - `"none"`
-
-  - `OpenAIHosted object { type, capability_directories, container_size, 10 more }`
-
-    An existing OpenAI-hosted environment or new inline/template-based hosted configuration.
-
-    - `type: "openai_hosted" (default: "openai_hosted")`
-
-      The type of the object. Always `openai_hosted`.
-
-      - `"openai_hosted"`
-
-    - `capability_directories: optional array of string or null`
-
-      Directories that contain capabilities exposed to the agent. Defaults to an empty list.
-
-      `minItems: 0`, `maxItems: 16384`
-
-    - `container_size: optional "small" or "medium" or "large"`
-
-      The hosted container size. Omission selects the medium tier.
-
-      - `"small"`
-
-      - `"medium"`
-
-      - `"large"`
-
-    - `desktop: optional object { enabled }  or null`
-
-      Desktop provisioning. Omission or null inherits the template setting, or defaults to disabled.
-
-      - `enabled: boolean`
-
-        Whether to provision the desktop and its browser proxy.
-
-    - `env: optional map[string] or null`
-
-      Environment variables made available to the agent.
-
-    - `environment_id: optional string`
-
-      An existing prewarmed environment. Cannot be combined with a template or inline configuration.
-
-      `minLength: 9`, `maxLength: 256`
-
-    - `environment_template_id: optional string`
-
-      A reusable hosted template applied before inline session configuration. Omitted fields inherit the template; network overrides cannot broaden its policy.
-
-      `minLength: 0`, `maxLength: 64`
-
-    - `files: optional array of HostedEnvironmentFileParam or null`
-
-      Files available before the agent starts. Defaults to an empty list.
-
-      `minItems: 0`, `maxItems: 50`
-
-      - `FileID object { file_id, path, type }`
-
-        A file previously uploaded through the OpenAI Files API.
-
-        - `file_id: string`
-
-          The ID of the uploaded file.
-
-          `minLength: 1`, `maxLength: 256`
-
-        - `path: string`
-
-          The absolute destination path inside `/workspace`.
-
-          `minLength: 1`, `maxLength: 4096`
-
-        - `type: "file_id" (default: "file_id")`
-
-          The type of the object. Always `file_id`.
-
-          - `"file_id"`
-
-      - `Inline object { data, path, type }`
-
-        A file supplied directly as standard-base64 data.
-
-        - `data: string`
-
-          The standard-base64-encoded file contents.
-
-          `minLength: 0`, `maxLength: 6990508`
-
-        - `path: string`
-
-          The absolute destination path inside `/workspace`.
-
-          `minLength: 1`, `maxLength: 4096`
-
-        - `type: "inline" (default: "inline")`
-
-          The type of the object. Always `inline`.
-
-          - `"inline"`
-
-    - `network: optional object { access, allowed_domains, blocked_domains }  or null`
-
-      Network access policy for the environment. If omitted, the API version determines whether network access is enabled or disabled.
-
-      - `access: "enabled" or "disabled" or "restricted"`
-
-        The environment's network access mode.
-
-        - `"enabled"`
-
-          Allows unrestricted network access.
-
-        - `"disabled"`
-
-          Disables network access.
-
-        - `"restricted"`
-
-          Applies the configured domain restrictions.
-
-      - `allowed_domains: optional array of string or null`
-
-        Domains the environment may access when network access is restricted.
-
-        `minItems: 0`, `maxItems: 16384`
-
-      - `blocked_domains: optional array of string or null`
-
-        Domains blocked for both executor and browser when access is restricted. A nonempty list requires `access: restricted` and cannot be combined with nonempty `allowed_domains`. Wildcard domains are not supported.
-
-        `minItems: 0`, `maxItems: 100`
-
-    - `packages: optional object { npm, python, system }  or null`
-
-      Packages to install in the environment. Defaults to empty package lists.
-
-      - `npm: optional array of string or null`
-
-        npm packages to install globally. Defaults to an empty list.
-
-        `minItems: 0`, `maxItems: 16384`
-
-      - `python: optional array of string or null`
-
-        Python packages to install. Defaults to an empty list.
-
-        `minItems: 0`, `maxItems: 16384`
-
-      - `system: optional array of string or null`
-
-        System packages to install. Defaults to an empty list.
-
-        `minItems: 0`, `maxItems: 16384`
-
-    - `plugins: optional array of HostedPluginParam or null`
-
-      Plugins provided as inline ZIP archives. Defaults to an empty list.
-
-      `minItems: 0`, `maxItems: 32`
-
-      - `description: string`
-
-        The plugin description declared in `.codex-plugin/plugin.json`.
-
-        `minLength: 0`, `maxLength: 1048576`
-
-      - `name: string`
-
-        The plugin name declared in `.codex-plugin/plugin.json`.
-
-        `minLength: 1`, `maxLength: 64`
-
-      - `source: InlineCapabilitySourceParam`
-
-        Provides ZIP bytes encoded with standard base64.
-
-        - `data: string`
-
-          Standard-base64 encoded ZIP archive bytes.
-
-          `minLength: 1`, `maxLength: 70254592`
-
-        - `media_type: "application/zip" (default: "application/zip")`
-
-          The archive media type, always `application/zip`.
-
-          - `"application/zip"`
-
-        - `type: "base64" (default: "base64")`
-
-          The type of the object. Always `base64`.
-
-          - `"base64"`
-
-      - `type: "inline" (default: "inline")`
-
-        The type of the object. Always `inline`.
-
-        - `"inline"`
-
-    - `setup_commands: optional array of SetupCommandParam or null`
-
-      Ordered, confidential setup commands. Command bodies are never returned.
-
-      `minItems: 0`, `maxItems: 16`
-
-      - `command: string`
-
-        The shell command to execute.
-
-        `minLength: 0`, `maxLength: 65536`
-
-      - `cwd: optional string or null`
-
-        The absolute working directory. Defaults to `/workspace`.
-
-        `minLength: 0`, `maxLength: 4096`
-
-    - `skills: optional array of HostedSkillParam or null`
-
-      Skills referenced by ID or provided as inline ZIP archives. Defaults to an empty list.
-
-      `minItems: 0`, `maxItems: 200`
-
-      - `SkillReference object { skill_id, type, version }`
-
-        References a skill uploaded through the Skills API.
-
-        - `skill_id: string`
-
-          The ID of the skill created through `/v1/skills`.
-
-          `minLength: 1`, `maxLength: 64`
-
-        - `type: "skill_reference" (default: "skill_reference")`
-
-          The type of the object. Always `skill_reference`.
-
-          - `"skill_reference"`
-
-        - `version: optional string or null`
-
-          The skill version, a positive integer or `latest`; omission selects the default.
-
-          `minLength: 0`, `maxLength: 1048576`
-
-      - `Inline object { description, name, source, type }`
-
-        Supplies a skill ZIP directly in the session request.
-
-        - `description: string`
-
-          The skill description declared in `SKILL.md`.
-
-          `minLength: 0`, `maxLength: 1048576`
-
-        - `name: string`
-
-          The skill name declared in `SKILL.md`.
-
-          `minLength: 1`, `maxLength: 64`
-
-        - `source: InlineCapabilitySourceParam`
-
-          Provides ZIP bytes encoded with standard base64.
-
-        - `type: "inline" (default: "inline")`
-
-          The type of the object. Always `inline`.
-
-          - `"inline"`
-
-  - `SelfHosted object { type, workspace_directory, capability_directories }`
-
-    An application-hosted environment configured inline.
-
-    - `type: "self_hosted" (default: "self_hosted")`
-
-      The type of the object. Always `self_hosted`.
-
-      - `"self_hosted"`
-
-    - `workspace_directory: string`
-
-      Absolute project directory inside the self-hosted environment.
-
-      `minLength: 0`, `maxLength: 1048576`
-
-    - `capability_directories: optional array of string or null`
-
-      Directories that contain capabilities exposed to the agent. Defaults to an empty list.
-
-      `minItems: 0`, `maxItems: 16384`
-
 - `access_programs: optional object { cyber }`
 
   Cyber access program for all turns in this session. Omit to use the model default.
@@ -56446,9 +57358,15 @@ Content type: `application/json`
 
     - `"daybreak_red"`
 
-- `agent: optional object { compaction, experimental, instructions, 6 more }`
+- `agent: optional object { id, compaction, created_at, 13 more }`
 
-  Agent configuration. With `agent_id`, supplied fields override the saved agent for this session. Without `agent_id`, `model` is required.
+  Pass an inline agent with a model, overrides alongside `agent_id`, or an edited agent returned by GET. Changes apply only to this session.
+
+  - `id: optional string`
+
+    The ID returned by GET. Include `object` and omit `agent_id` when using this form.
+
+    `minLength: 0`, `maxLength: 64`
 
   - `compaction: optional object { async }  or null`
 
@@ -56457,6 +57375,286 @@ Content type: `application/json`
     - `async: optional boolean or null`
 
       Accepted for compatibility and ignored. Context compaction is always blocking.
+
+  - `created_at: optional integer`
+
+    Ignored when passing an agent returned by GET.
+
+    `format: int64`
+
+  - `default_environment: optional None { type }  or OpenAIHosted { type, capability_directories, container_size, 8 more }  or null`
+
+    Settings for this session. Omit or pass null to use the agent's defaults. With the same environment type, omitted or null fields keep their saved values. Each supplied value replaces the whole field, including all packages or all environment variables. Changing the type replaces the whole environment.
+
+    - `None object { type }`
+
+      Run without a sandbox.
+
+      - `type: "none" (default: "none")`
+
+        The type of the object. Always `none`.
+
+        - `"none"`
+
+    - `OpenAIHosted object { type, capability_directories, container_size, 8 more }`
+
+      Provision a new OpenAI-hosted sandbox for each session.
+
+      - `type: "openai_hosted" (default: "openai_hosted")`
+
+        The type of the object. Always `openai_hosted`.
+
+        - `"openai_hosted"`
+
+      - `capability_directories: optional array of string or null`
+
+        Directories that contain capabilities exposed to the agent. Defaults to an empty list.
+
+        `minItems: 0`, `maxItems: 16384`
+
+      - `container_size: optional "small" or "medium" or "large" or null`
+
+        The container size. Omit or pass null to inherit the saved size or use the project default.
+
+        - `"small"`
+
+        - `"medium"`
+
+        - `"large"`
+
+      - `desktop: optional object { enabled }  or null`
+
+        Desktop provisioning. Omission or null inherits the template setting, or defaults to disabled.
+
+        - `enabled: boolean`
+
+          Whether to provision the desktop and its browser proxy.
+
+      - `env: optional map[string] or null`
+
+        Environment variables made available to the agent.
+
+      - `files: optional array of HostedEnvironmentFileParam or null`
+
+        Files available before the agent starts. Defaults to an empty list.
+
+        `minItems: 0`, `maxItems: 50`
+
+        - `FileID object { file_id, path, type }`
+
+          A file previously uploaded through the OpenAI Files API.
+
+          - `file_id: string`
+
+            The ID of the uploaded file.
+
+            `minLength: 1`, `maxLength: 256`
+
+          - `path: string`
+
+            The absolute destination path inside `/workspace`.
+
+            `minLength: 1`, `maxLength: 4096`
+
+          - `type: "file_id" (default: "file_id")`
+
+            The type of the object. Always `file_id`.
+
+            - `"file_id"`
+
+        - `Inline object { data, path, type }`
+
+          A file supplied directly as standard-base64 data.
+
+          - `data: string`
+
+            The standard-base64-encoded file contents.
+
+            `minLength: 0`, `maxLength: 6990508`
+
+          - `path: string`
+
+            The absolute destination path inside `/workspace`.
+
+            `minLength: 1`, `maxLength: 4096`
+
+          - `type: "inline" (default: "inline")`
+
+            The type of the object. Always `inline`.
+
+            - `"inline"`
+
+      - `network: optional object { access, allowed_domains, blocked_domains }  or null`
+
+        Network access policy for the environment. If omitted, the API version determines whether network access is enabled or disabled.
+
+        - `access: "enabled" or "disabled" or "restricted"`
+
+          The environment's network access mode.
+
+          - `"enabled"`
+
+            Allows unrestricted network access.
+
+          - `"disabled"`
+
+            Disables network access.
+
+          - `"restricted"`
+
+            Applies the configured domain restrictions.
+
+        - `allowed_domains: optional array of string or null`
+
+          Domains the environment may access when network access is restricted.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `blocked_domains: optional array of string or null`
+
+          Domains blocked for both executor and browser when access is restricted. A nonempty list requires `access: restricted` and cannot be combined with nonempty `allowed_domains`. Wildcard domains are not supported.
+
+          `minItems: 0`, `maxItems: 100`
+
+      - `packages: optional object { npm, python, system }  or null`
+
+        Packages to install in the environment. Defaults to empty package lists.
+
+        - `npm: optional array of string or null`
+
+          npm packages to install globally. Defaults to an empty list.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `python: optional array of string or null`
+
+          Python packages to install. Defaults to an empty list.
+
+          `minItems: 0`, `maxItems: 16384`
+
+        - `system: optional array of string or null`
+
+          System packages to install. Defaults to an empty list.
+
+          `minItems: 0`, `maxItems: 16384`
+
+      - `plugins: optional array of HostedPluginParam or null`
+
+        Plugins provided as inline ZIP archives. Defaults to an empty list.
+
+        `minItems: 0`, `maxItems: 32`
+
+        - `description: string`
+
+          The plugin description declared in `.codex-plugin/plugin.json`.
+
+          `minLength: 0`, `maxLength: 1048576`
+
+        - `name: string`
+
+          The plugin name declared in `.codex-plugin/plugin.json`.
+
+          `minLength: 1`, `maxLength: 64`
+
+        - `source: InlineCapabilitySourceParam`
+
+          Provides ZIP bytes encoded with standard base64.
+
+          - `data: string`
+
+            Standard-base64 encoded ZIP archive bytes.
+
+            `minLength: 1`, `maxLength: 70254592`
+
+          - `media_type: "application/zip" (default: "application/zip")`
+
+            The archive media type, always `application/zip`.
+
+            - `"application/zip"`
+
+          - `type: "base64" (default: "base64")`
+
+            The type of the object. Always `base64`.
+
+            - `"base64"`
+
+        - `type: "inline" (default: "inline")`
+
+          The type of the object. Always `inline`.
+
+          - `"inline"`
+
+      - `setup_commands: optional array of SetupCommandParam or null`
+
+        Ordered, confidential setup commands. Command bodies are never returned.
+
+        `minItems: 0`, `maxItems: 16`
+
+        - `command: string`
+
+          The shell command to execute.
+
+          `minLength: 0`, `maxLength: 65536`
+
+        - `cwd: optional string or null`
+
+          The absolute working directory. Defaults to `/workspace`.
+
+          `minLength: 0`, `maxLength: 4096`
+
+      - `skills: optional array of HostedSkillParam or null`
+
+        Skills referenced by ID or provided as inline ZIP archives. Defaults to an empty list.
+
+        `minItems: 0`, `maxItems: 200`
+
+        - `SkillReference object { skill_id, type, version }`
+
+          References a skill by ID.
+
+          - `skill_id: string`
+
+            A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
+
+            `minLength: 1`, `maxLength: 64`
+
+          - `type: "skill_reference" (default: "skill_reference")`
+
+            The type of the object. Always `skill_reference`.
+
+            - `"skill_reference"`
+
+          - `version: optional string or null`
+
+            The skill version, a positive integer or `latest`; omission selects the default.
+
+            `minLength: 0`, `maxLength: 1048576`
+
+        - `Inline object { description, name, source, type }`
+
+          Supplies a skill ZIP directly in the session request.
+
+          - `description: string`
+
+            The skill description declared in `SKILL.md`.
+
+            `minLength: 0`, `maxLength: 1048576`
+
+          - `name: string`
+
+            The skill name declared in `SKILL.md`.
+
+            `minLength: 1`, `maxLength: 64`
+
+          - `source: InlineCapabilitySourceParam`
+
+            Provides ZIP bytes encoded with standard base64.
+
+          - `type: "inline" (default: "inline")`
+
+            The type of the object. Always `inline`.
+
+            - `"inline"`
 
   - `experimental: optional object { time_awareness }  (default: {})`
 
@@ -56472,25 +57670,59 @@ Content type: `application/json`
 
     `minLength: 0`, `maxLength: 1048576`
 
+  - `metadata: optional map[string]`
+
+    Agent metadata is ignored. Pass session metadata at the top level.
+
   - `model: optional string`
 
     The model to use for the agent. The requested model name is preserved.
 
     `minLength: 0`, `maxLength: 1048576`
 
-  - `multi_agent: optional MultiAgentConfigParam or null`
+  - `multi_agent: optional MultiAgentConfigParam or MultiAgentConfig or null`
 
     Configuration for creating and coordinating subagents.
 
-    - `enabled: boolean`
+    - `MultiAgentConfigParam object { enabled, max_concurrent_subagents }`
 
-      Whether subagent tools are enabled.
+      Explicit configuration for creating and coordinating subagents.
 
-    - `max_concurrent_subagents: optional integer`
+      - `enabled: boolean`
 
-      Maximum number of subagents that may run concurrently. Defaults to 6.
+        Whether subagent tools are enabled.
 
-      `format: int64`, `minimum: 1`, `maximum: 4294967295`
+      - `max_concurrent_subagents: optional integer`
+
+        Maximum number of subagents that may run concurrently. Defaults to 6.
+
+        `format: int64`, `minimum: 1`, `maximum: 4294967295`
+
+    - `MultiAgentConfig object { enabled, max_concurrent_subagents }`
+
+      The resolved configuration for creating and coordinating subagents.
+
+      - `enabled: boolean`
+
+        Whether subagent tools are enabled. Defaults to false.
+
+      - `max_concurrent_subagents: integer or null`
+
+        Maximum number of subagents that may run concurrently, or null when disabled. Defaults to 6 when enabled.
+
+        `format: int64`, `minimum: 1`, `maximum: 4294967295`
+
+  - `name: optional string or null`
+
+    Ignored when passing an agent returned by GET.
+
+    `minLength: 0`, `maxLength: 128`
+
+  - `object: optional "agent"`
+
+    Always `agent` when passing an agent returned by GET.
+
+    - `"agent"`
 
   - `reasoning: optional AgentReasoningParam or null`
 
@@ -56920,11 +58152,229 @@ Content type: `application/json`
 
         `minLength: 0`, `maxLength: 1048576`
 
+  - `updated_at: optional integer`
+
+    Ignored when passing an agent returned by GET.
+
+    `format: int64`
+
 - `agent_id: optional string`
 
-  The ID of a saved reusable agent. Omit `agent` to use its configuration unchanged.
+  The ID of an agent saved in your project or published by OpenAI. Omit `agent` to use its settings unchanged.
 
   `minLength: 0`, `maxLength: 64`
+
+- `environment: optional EnvironmentParam`
+
+  An execution environment or template for this session. Omit to use the agent's default environment. When overriding that default inline with the same type, omitted or null fields keep their saved values. Each supplied value replaces the whole field. Supply at most one of `environment` and `agent.default_environment`.
+
+  - `None object { type }`
+
+    Runs the agent without an execution environment.
+
+    - `type: "none" (default: "none")`
+
+      The type of the object. Always `none`.
+
+      - `"none"`
+
+  - `OpenAIHosted object { type, capability_directories, container_size, 10 more }`
+
+    An existing OpenAI-hosted environment or new inline/template-based hosted configuration.
+
+    - `type: "openai_hosted" (default: "openai_hosted")`
+
+      The type of the object. Always `openai_hosted`.
+
+      - `"openai_hosted"`
+
+    - `capability_directories: optional array of string or null`
+
+      Directories that contain capabilities exposed to the agent. Defaults to an empty list.
+
+      `minItems: 0`, `maxItems: 16384`
+
+    - `container_size: optional "small" or "medium" or "large"`
+
+      The hosted container size. Omission selects the medium tier.
+
+      - `"small"`
+
+      - `"medium"`
+
+      - `"large"`
+
+    - `desktop: optional object { enabled }  or null`
+
+      Desktop provisioning. Omission or null inherits the template setting, or defaults to disabled.
+
+      - `enabled: boolean`
+
+        Whether to provision the desktop and its browser proxy.
+
+    - `env: optional map[string] or null`
+
+      Environment variables made available to the agent.
+
+    - `environment_id: optional string`
+
+      An existing prewarmed environment. Cannot be combined with a template or inline configuration.
+
+      `minLength: 9`, `maxLength: 256`
+
+    - `environment_template_id: optional string`
+
+      A reusable hosted template applied before inline session configuration. Omitted fields inherit the template; network overrides cannot broaden its policy.
+
+      `minLength: 0`, `maxLength: 64`
+
+    - `files: optional array of HostedEnvironmentFileParam or null`
+
+      Files available before the agent starts. Defaults to an empty list.
+
+      `minItems: 0`, `maxItems: 50`
+
+      - `FileID object { file_id, path, type }`
+
+        A file previously uploaded through the OpenAI Files API.
+
+      - `Inline object { data, path, type }`
+
+        A file supplied directly as standard-base64 data.
+
+    - `network: optional object { access, allowed_domains, blocked_domains }  or null`
+
+      Network access policy for the environment. If omitted, the API version determines whether network access is enabled or disabled.
+
+      - `access: "enabled" or "disabled" or "restricted"`
+
+        The environment's network access mode.
+
+        - `"enabled"`
+
+          Allows unrestricted network access.
+
+        - `"disabled"`
+
+          Disables network access.
+
+        - `"restricted"`
+
+          Applies the configured domain restrictions.
+
+      - `allowed_domains: optional array of string or null`
+
+        Domains the environment may access when network access is restricted.
+
+        `minItems: 0`, `maxItems: 16384`
+
+      - `blocked_domains: optional array of string or null`
+
+        Domains blocked for both executor and browser when access is restricted. A nonempty list requires `access: restricted` and cannot be combined with nonempty `allowed_domains`. Wildcard domains are not supported.
+
+        `minItems: 0`, `maxItems: 100`
+
+    - `packages: optional object { npm, python, system }  or null`
+
+      Packages to install in the environment. Defaults to empty package lists.
+
+      - `npm: optional array of string or null`
+
+        npm packages to install globally. Defaults to an empty list.
+
+        `minItems: 0`, `maxItems: 16384`
+
+      - `python: optional array of string or null`
+
+        Python packages to install. Defaults to an empty list.
+
+        `minItems: 0`, `maxItems: 16384`
+
+      - `system: optional array of string or null`
+
+        System packages to install. Defaults to an empty list.
+
+        `minItems: 0`, `maxItems: 16384`
+
+    - `plugins: optional array of HostedPluginParam or null`
+
+      Plugins provided as inline ZIP archives. Defaults to an empty list.
+
+      `minItems: 0`, `maxItems: 32`
+
+      - `description: string`
+
+        The plugin description declared in `.codex-plugin/plugin.json`.
+
+        `minLength: 0`, `maxLength: 1048576`
+
+      - `name: string`
+
+        The plugin name declared in `.codex-plugin/plugin.json`.
+
+        `minLength: 1`, `maxLength: 64`
+
+      - `source: InlineCapabilitySourceParam`
+
+        Provides ZIP bytes encoded with standard base64.
+
+      - `type: "inline" (default: "inline")`
+
+        The type of the object. Always `inline`.
+
+    - `setup_commands: optional array of SetupCommandParam or null`
+
+      Ordered, confidential setup commands. Command bodies are never returned.
+
+      `minItems: 0`, `maxItems: 16`
+
+      - `command: string`
+
+        The shell command to execute.
+
+        `minLength: 0`, `maxLength: 65536`
+
+      - `cwd: optional string or null`
+
+        The absolute working directory. Defaults to `/workspace`.
+
+        `minLength: 0`, `maxLength: 4096`
+
+    - `skills: optional array of HostedSkillParam or null`
+
+      Skills referenced by ID or provided as inline ZIP archives. Defaults to an empty list.
+
+      `minItems: 0`, `maxItems: 200`
+
+      - `SkillReference object { skill_id, type, version }`
+
+        References a skill by ID.
+
+      - `Inline object { description, name, source, type }`
+
+        Supplies a skill ZIP directly in the session request.
+
+  - `SelfHosted object { type, workspace_directory, capability_directories }`
+
+    An application-hosted environment configured inline.
+
+    - `type: "self_hosted" (default: "self_hosted")`
+
+      The type of the object. Always `self_hosted`.
+
+      - `"self_hosted"`
+
+    - `workspace_directory: string`
+
+      Absolute project directory inside the self-hosted environment.
+
+      `minLength: 0`, `maxLength: 1048576`
+
+    - `capability_directories: optional array of string or null`
+
+      Directories that contain capabilities exposed to the agent. Defaults to an empty list.
+
+      `minItems: 0`, `maxItems: 16384`
 
 - `events: optional array of AgentSessionInputParam or null`
 
@@ -58132,7 +59582,7 @@ Content type: `application/json`
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 
@@ -58688,14 +60138,9 @@ Content type: `application/json`
 
 ```http
 curl https://api.openai.com/v1/agents/sessions \
-    -H 'Content-Type: application/json' \
+    -X POST \
     -H 'OpenAI-Beta: agents=v1' \
-    -H "Authorization: Bearer $OPENAI_API_KEY" \
-    -d '{
-          "environment": {
-            "type": "none"
-          }
-        }'
+    -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
 
 #### 201 — Example
@@ -58878,12 +60323,6 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 - `agent_id: optional string`
 
   Only return sessions whose root agent has this ID. Omit to return sessions for all agents.
-
-  `minLength: 0`, `maxLength: 1048576`
-
-- `fleet_id: optional string`
-
-  Filter by authenticated fleet membership, including finalizers.
 
   `minLength: 0`, `maxLength: 1048576`
 
@@ -59553,7 +60992,7 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 
@@ -60907,7 +62346,7 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 
@@ -62683,7 +64122,7 @@ Content type: `application/json`
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 
@@ -65486,7 +66925,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
             - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-              A skill installed from the Skills API.
+              A skill installed by reference.
 
               - `description: string`
 

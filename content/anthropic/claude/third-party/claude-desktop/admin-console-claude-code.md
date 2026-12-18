@@ -65,7 +65,7 @@ To make a computer with managed settings follow your console, do one of these:
 Ensure that:
 
 * You're an Owner or Primary Owner of the organization
-* You saved the **Connection** page under **Organization settings > Desktop 3P**
+* You saved the **Connection** page under **Organization settings > Desktop 3P**, with a provider other than Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed)
 * Your developers are members of your organization, like your Claude Desktop users
 * Your developers have Claude Code 2.1.336 or later, and the same version of the VS Code extension. Earlier versions ignore the console or follow only part of it. In-app Google, Workforce Identity, and Entra ID sign-in need a later version, so [prepare in-app sign-in](#prepare-in-app-sign-in-to-your-cloud-provider) before developers update.
 * Developers on Claude Code's [`stable` release channel](https://code.claude.com/docs/en/setup#configure-release-channel) switch to `latest`, unless `stable` has reached the version that you need. `stable` is about a week behind `latest`. Homebrew's `claude-code` cask and the apt, dnf, and apk install commands in Claude Code's docs use `stable`.

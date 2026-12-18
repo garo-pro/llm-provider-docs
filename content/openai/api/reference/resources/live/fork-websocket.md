@@ -2469,7 +2469,7 @@ Schema name: `LiveDecisionItemCreateParam`
 
     - `phase: optional "commentary" or "final_answer" or null`
 
-      Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`). For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+      Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`). When sending follow-up requests, preserve the phase of each assistant message that includes one. Omit it for user messages.
 
       - `"commentary"`
 
@@ -2948,8 +2948,8 @@ Schema name: `LiveResponseItemCreateParam`
     - `phase: optional "commentary" or "final_answer" or null`
 
       Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-      For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-      phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+      When sending follow-up requests, preserve the phase of every assistant message that includes it.
+      Dropping the phase can degrade performance. User messages do not use this field.
 
       - `"commentary"`
 
@@ -3183,8 +3183,8 @@ Schema name: `LiveResponseItemCreateParam`
     - `phase: optional "commentary" or "final_answer" or null`
 
       Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-      For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-      phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+      When sending follow-up requests, preserve the phase of every assistant message that includes it.
+      Dropping the phase can degrade performance. User messages do not use this field.
 
       - `"commentary"`
 
@@ -4717,13 +4717,8 @@ Schema name: `LiveResponseItemCreateParam`
 
         - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-          Set the background of the generated image. One of `transparent`, `opaque`,
-          or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-          their `2026-09-08` snapshots, support `opaque` and `transparent`
-          backgrounds. Transparent backgrounds are available for supported GPT Image
-          models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-          preview. When using `transparent`, set the output format to `png` or `webp`.
-          Default: `auto`.
+          Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+          use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
           - `"transparent"`
 
@@ -4761,7 +4756,7 @@ Schema name: `LiveResponseItemCreateParam`
 
         - `input_fidelity: optional "high" or "low" or null`
 
-          Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+          Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
           - `"high"`
 
@@ -4780,41 +4775,19 @@ Schema name: `LiveResponseItemCreateParam`
 
             Base64-encoded mask image.
 
-        - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+        - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-          The image generation model to use. One of `gpt-image-1-mini`,
-          `gpt-image-1.5`, `gpt-image-2`,
-          `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-          `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-          `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-          `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-          `gpt-image-2.6-sunburst`.
-
-          `gpt-image-1` was shut down on October 23, 2026. Use
-          `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+          Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+          The default is `gpt-image-2.6-sunburst`.
 
           - `string`
 
-          - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+          - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-            The image generation model to use. One of `gpt-image-1-mini`,
-            `gpt-image-1.5`, `gpt-image-2`,
-            `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-            `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-            `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-            `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-            `gpt-image-2.6-sunburst`.
+            Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+            The default is `gpt-image-2.6-sunburst`.
 
-            `gpt-image-1` was shut down on October 23, 2026. Use
-            `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-            - `"gpt-image-1"`
-
-            - `"gpt-image-1-mini"`
-
-            - `"gpt-image-2"`
-
-            - `"gpt-image-2-2026-04-21"`
+            - `"gpt-image-2.6-sunburst"`
 
             - `"gpt-image-2.5-sunburst"`
 
@@ -4824,13 +4797,7 @@ Schema name: `LiveResponseItemCreateParam`
 
             - `"gpt-image-2.5-flare-2026-09-08"`
 
-            - `"gpt-image-2.6-sunburst"`
-
             - `"gpt-image-2.6-flare"`
-
-            - `"gpt-image-1.5"`
-
-            - `"chatgpt-image-latest"`
 
         - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -4873,10 +4840,8 @@ Schema name: `LiveResponseItemCreateParam`
 
         - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-          The quality of the generated image. The GPT image models support `low`,
-          `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-          including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-          Default: `auto`.
+          Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+          GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
           - `"low"`
 
@@ -4892,13 +4857,25 @@ Schema name: `LiveResponseItemCreateParam`
 
         - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-          The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+          Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+          Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+          The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+          until their scheduled shutdown on February 10, 2027.
+          Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+          between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+          resolutions above `2560x1440` are experimental.
 
           - `string`
 
           - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-            The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+            Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+            Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+            The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+            until their scheduled shutdown on February 10, 2027.
+            Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+            between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+            resolutions above `2560x1440` are experimental.
 
             - `"1024x1024"`
 
@@ -5920,13 +5897,8 @@ Schema name: `LiveResponseItemCreateParam`
 
         - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-          Set the background of the generated image. One of `transparent`, `opaque`,
-          or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-          their `2026-09-08` snapshots, support `opaque` and `transparent`
-          backgrounds. Transparent backgrounds are available for supported GPT Image
-          models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-          preview. When using `transparent`, set the output format to `png` or `webp`.
-          Default: `auto`.
+          Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+          use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
           - `"transparent"`
 
@@ -5964,7 +5936,7 @@ Schema name: `LiveResponseItemCreateParam`
 
         - `input_fidelity: optional "high" or "low" or null`
 
-          Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+          Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
           - `"high"`
 
@@ -5983,41 +5955,19 @@ Schema name: `LiveResponseItemCreateParam`
 
             Base64-encoded mask image.
 
-        - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+        - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-          The image generation model to use. One of `gpt-image-1-mini`,
-          `gpt-image-1.5`, `gpt-image-2`,
-          `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-          `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-          `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-          `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-          `gpt-image-2.6-sunburst`.
-
-          `gpt-image-1` was shut down on October 23, 2026. Use
-          `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+          Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+          The default is `gpt-image-2.6-sunburst`.
 
           - `string`
 
-          - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+          - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-            The image generation model to use. One of `gpt-image-1-mini`,
-            `gpt-image-1.5`, `gpt-image-2`,
-            `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-            `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-            `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-            `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-            `gpt-image-2.6-sunburst`.
+            Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+            The default is `gpt-image-2.6-sunburst`.
 
-            `gpt-image-1` was shut down on October 23, 2026. Use
-            `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-            - `"gpt-image-1"`
-
-            - `"gpt-image-1-mini"`
-
-            - `"gpt-image-2"`
-
-            - `"gpt-image-2-2026-04-21"`
+            - `"gpt-image-2.6-sunburst"`
 
             - `"gpt-image-2.5-sunburst"`
 
@@ -6027,13 +5977,7 @@ Schema name: `LiveResponseItemCreateParam`
 
             - `"gpt-image-2.5-flare-2026-09-08"`
 
-            - `"gpt-image-2.6-sunburst"`
-
             - `"gpt-image-2.6-flare"`
-
-            - `"gpt-image-1.5"`
-
-            - `"chatgpt-image-latest"`
 
         - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -6076,10 +6020,8 @@ Schema name: `LiveResponseItemCreateParam`
 
         - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-          The quality of the generated image. The GPT image models support `low`,
-          `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-          including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-          Default: `auto`.
+          Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+          GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
           - `"low"`
 
@@ -6095,13 +6037,25 @@ Schema name: `LiveResponseItemCreateParam`
 
         - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-          The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+          Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+          Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+          The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+          until their scheduled shutdown on February 10, 2027.
+          Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+          between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+          resolutions above `2560x1440` are experimental.
 
           - `string`
 
           - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-            The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+            Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+            Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+            The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+            until their scheduled shutdown on February 10, 2027.
+            Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+            between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+            resolutions above `2560x1440` are experimental.
 
             - `"1024x1024"`
 
@@ -7054,13 +7008,8 @@ Schema name: `LiveResponseItemCreateParam`
 
                 - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-                  Set the background of the generated image. One of `transparent`, `opaque`,
-                  or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-                  their `2026-09-08` snapshots, support `opaque` and `transparent`
-                  backgrounds. Transparent backgrounds are available for supported GPT Image
-                  models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-                  preview. When using `transparent`, set the output format to `png` or `webp`.
-                  Default: `auto`.
+                  Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+                  use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
                   - `"transparent"`
 
@@ -7098,7 +7047,7 @@ Schema name: `LiveResponseItemCreateParam`
 
                 - `input_fidelity: optional "high" or "low" or null`
 
-                  Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+                  Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
                   - `"high"`
 
@@ -7117,41 +7066,19 @@ Schema name: `LiveResponseItemCreateParam`
 
                     Base64-encoded mask image.
 
-                - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                  The image generation model to use. One of `gpt-image-1-mini`,
-                  `gpt-image-1.5`, `gpt-image-2`,
-                  `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                  `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                  `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                  `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                  `gpt-image-2.6-sunburst`.
-
-                  `gpt-image-1` was shut down on October 23, 2026. Use
-                  `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+                  Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                  The default is `gpt-image-2.6-sunburst`.
 
                   - `string`
 
-                  - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                  - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                    The image generation model to use. One of `gpt-image-1-mini`,
-                    `gpt-image-1.5`, `gpt-image-2`,
-                    `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                    `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                    `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                    `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                    `gpt-image-2.6-sunburst`.
+                    Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                    The default is `gpt-image-2.6-sunburst`.
 
-                    `gpt-image-1` was shut down on October 23, 2026. Use
-                    `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                    - `"gpt-image-1"`
-
-                    - `"gpt-image-1-mini"`
-
-                    - `"gpt-image-2"`
-
-                    - `"gpt-image-2-2026-04-21"`
+                    - `"gpt-image-2.6-sunburst"`
 
                     - `"gpt-image-2.5-sunburst"`
 
@@ -7161,13 +7088,7 @@ Schema name: `LiveResponseItemCreateParam`
 
                     - `"gpt-image-2.5-flare-2026-09-08"`
 
-                    - `"gpt-image-2.6-sunburst"`
-
                     - `"gpt-image-2.6-flare"`
-
-                    - `"gpt-image-1.5"`
-
-                    - `"chatgpt-image-latest"`
 
                 - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -7210,10 +7131,8 @@ Schema name: `LiveResponseItemCreateParam`
 
                 - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-                  The quality of the generated image. The GPT image models support `low`,
-                  `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-                  including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-                  Default: `auto`.
+                  Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+                  GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
                   - `"low"`
 
@@ -7229,13 +7148,25 @@ Schema name: `LiveResponseItemCreateParam`
 
                 - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-                  The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                  Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                  Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                  The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                  until their scheduled shutdown on February 10, 2027.
+                  Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                  between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                  resolutions above `2560x1440` are experimental.
 
                   - `string`
 
                   - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                    The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                    Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                    Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                    The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                    until their scheduled shutdown on February 10, 2027.
+                    Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                    between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                    resolutions above `2560x1440` are experimental.
 
                     - `"1024x1024"`
 
@@ -8605,18 +8536,21 @@ Schema name: `LiveResponseItemCreateParam`
 
       The call ID, used to map this custom tool call output to a custom tool call.
 
-    - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+    - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
       The output from the custom tool call generated by your code.
-      Can be a string or an list of output content.
+      Can be a string or a list of text, image, file, or audio parts.
+      Each audio part contains exactly one file ID or base64 data URL.
+      Submit audio when creating a response over HTTP or WebSocket, counting input
+      tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
       - `StringOutput = string`
 
         A string of the output of the custom tool call.
 
-      - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-        Text, image, or file output of the custom tool call.
+        Text, image, file, or audio output of the custom tool call.
 
         - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -8629,6 +8563,54 @@ Schema name: `LiveResponseItemCreateParam`
         - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
           A file input to the model.
+
+        - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+          Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
+
+          - `type: "input_audio" (default: "input_audio")`
+
+            The type of the input item. Always `input_audio`.
+
+            - `"input_audio"`
+
+          - `audio_url: optional string`
+
+            The base64-encoded audio data URL.
+
+            `format: uri`
+
+          - `file_id: optional string`
+
+            The ID of the uploaded audio file.
+
+          - `format: optional object { type, sample_rate }`
+
+            - `type: string`
+
+              The source encoding, such as audio/pcm or audio/wav.
+
+            - `sample_rate: optional integer`
+
+              The source sample rate in Hz for raw audio.
+
+          - `prompt_cache_breakpoint: optional object { mode, ttl }  or null`
+
+            Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+
+            - `mode: "explicit" (default: "explicit")`
+
+              The breakpoint mode. Always `explicit`.
+
+              - `"explicit"`
+
+            - `ttl: optional "30m" or "12h"`
+
+              The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
+
+              - `"30m"`
+
+              - `"12h"`
 
     - `type: "custom_tool_call_output"`
 
@@ -9045,7 +9027,7 @@ Schema name: `LiveSessionStarted`
 
     The Unix timestamp, in seconds, at which the Live session expires.
 
-  - `model: string or "gpt-live-1" or "gpt-live-1.1"`
+  - `model: string or "gpt-live-1.1"`
 
     The Live model. Required in the session configuration for every transport; do not pass it as a URL query parameter.
 
@@ -9053,11 +9035,9 @@ Schema name: `LiveSessionStarted`
 
       `minLength: 1`
 
-    - `"gpt-live-1" or "gpt-live-1.1"`
+    - `"gpt-live-1.1"`
 
       The Live model. Required in the session configuration for every transport; do not pass it as a URL query parameter.
-
-      - `"gpt-live-1"`
 
       - `"gpt-live-1.1"`
 
@@ -9131,19 +9111,23 @@ Schema name: `LiveSessionStarted`
 
       The voice used for speech generated by the Live model.
 
-      - `voice: optional string or "alloy" or "ash" or "ballad" or 35 more or CustomVoice`
+      - `voice: optional string or "aabha" or "alloy" or "ash" or 43 more or CustomVoice`
 
         The voice used for Live speech, as a built-in voice name or a custom voice object containing its ID. Defaults to `marin` and cannot change after startup.
 
         - `string`
 
-        - `"alloy" or "ash" or "ballad" or 35 more`
+        - `"aabha" or "alloy" or "ash" or 43 more`
 
           The voice used for Live speech, as a built-in voice name or a custom voice object containing its ID. Defaults to `marin` and cannot change after startup.
+
+          - `"aabha"`
 
           - `"alloy"`
 
           - `"ash"`
+
+          - `"bailin"`
 
           - `"ballad"`
 
@@ -9181,6 +9165,8 @@ Schema name: `LiveSessionStarted`
 
           - `"juni"`
 
+          - `"lino"`
+
           - `"luciernaga"`
 
           - `"marin"`
@@ -9193,6 +9179,8 @@ Schema name: `LiveSessionStarted`
 
           - `"nuri"`
 
+          - `"orkun"`
+
           - `"pearl"`
 
           - `"quartz"`
@@ -9200,6 +9188,10 @@ Schema name: `LiveSessionStarted`
           - `"ripple"`
 
           - `"sage"`
+
+          - `"sandeul"`
+
+          - `"senda"`
 
           - `"shida"`
 
@@ -9209,6 +9201,8 @@ Schema name: `LiveSessionStarted`
 
           - `"stone"`
 
+          - `"tanyang"`
+
           - `"tempo"`
 
           - `"verse"`
@@ -9216,6 +9210,8 @@ Schema name: `LiveSessionStarted`
           - `"vesper"`
 
           - `"willow"`
+
+          - `"yaz"`
 
         - `CustomVoice object { id }`
 
@@ -10505,7 +10501,7 @@ Schema name: `LiveSessionUpdated`
 
     The Unix timestamp, in seconds, at which the Live session expires.
 
-  - `model: string or "gpt-live-1" or "gpt-live-1.1"`
+  - `model: string or "gpt-live-1.1"`
 
     The Live model. Required in the session configuration for every transport; do not pass it as a URL query parameter.
 
@@ -10513,11 +10509,9 @@ Schema name: `LiveSessionUpdated`
 
       `minLength: 1`
 
-    - `"gpt-live-1" or "gpt-live-1.1"`
+    - `"gpt-live-1.1"`
 
       The Live model. Required in the session configuration for every transport; do not pass it as a URL query parameter.
-
-      - `"gpt-live-1"`
 
       - `"gpt-live-1.1"`
 
@@ -10591,19 +10585,23 @@ Schema name: `LiveSessionUpdated`
 
       The voice used for speech generated by the Live model.
 
-      - `voice: optional string or "alloy" or "ash" or "ballad" or 35 more or CustomVoice`
+      - `voice: optional string or "aabha" or "alloy" or "ash" or 43 more or CustomVoice`
 
         The voice used for Live speech, as a built-in voice name or a custom voice object containing its ID. Defaults to `marin` and cannot change after startup.
 
         - `string`
 
-        - `"alloy" or "ash" or "ballad" or 35 more`
+        - `"aabha" or "alloy" or "ash" or 43 more`
 
           The voice used for Live speech, as a built-in voice name or a custom voice object containing its ID. Defaults to `marin` and cannot change after startup.
+
+          - `"aabha"`
 
           - `"alloy"`
 
           - `"ash"`
+
+          - `"bailin"`
 
           - `"ballad"`
 
@@ -10641,6 +10639,8 @@ Schema name: `LiveSessionUpdated`
 
           - `"juni"`
 
+          - `"lino"`
+
           - `"luciernaga"`
 
           - `"marin"`
@@ -10653,6 +10653,8 @@ Schema name: `LiveSessionUpdated`
 
           - `"nuri"`
 
+          - `"orkun"`
+
           - `"pearl"`
 
           - `"quartz"`
@@ -10660,6 +10662,10 @@ Schema name: `LiveSessionUpdated`
           - `"ripple"`
 
           - `"sage"`
+
+          - `"sandeul"`
+
+          - `"senda"`
 
           - `"shida"`
 
@@ -10669,6 +10675,8 @@ Schema name: `LiveSessionUpdated`
 
           - `"stone"`
 
+          - `"tanyang"`
+
           - `"tempo"`
 
           - `"verse"`
@@ -10676,6 +10684,8 @@ Schema name: `LiveSessionUpdated`
           - `"vesper"`
 
           - `"willow"`
+
+          - `"yaz"`
 
         - `CustomVoice object { id }`
 
@@ -12354,7 +12364,7 @@ Returned when the Live model delegates work to your application, Responses, or D
 
 Schema name: `LiveDelegationCreated`
 
-- `delegation: object { id, target, type, response_id }`
+- `delegation: object { id, target, type, 2 more }`
 
   The delegated work identifier and destination. This object contains metadata, not the task text.
 
@@ -12385,6 +12395,10 @@ Schema name: `LiveDelegationCreated`
   - `response_id: optional string`
 
     The ID of the Responses API response associated with a Responses delegation. Omitted for client delegations.
+
+  - `video_frame_count: optional integer`
+
+    Number of camera frames sent in session.delegation.video.delta events for this client delegation. Omitted when there are no frames.
 
 - `event_id: string`
 
@@ -12849,7 +12863,7 @@ Schema name: `LiveDecisionItemCreated`
 
     - `phase: optional "commentary" or "final_answer" or null`
 
-      Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`). For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+      Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`). When sending follow-up requests, preserve the phase of each assistant message that includes one. Omit it for user messages.
 
       - `"commentary"`
 
@@ -13289,7 +13303,7 @@ Schema name: `LiveSessionClosed`
 
     The Unix timestamp, in seconds, at which the Live session expires.
 
-  - `model: string or "gpt-live-1" or "gpt-live-1.1"`
+  - `model: string or "gpt-live-1.1"`
 
     The Live model. Required in the session configuration for every transport; do not pass it as a URL query parameter.
 
@@ -13297,11 +13311,9 @@ Schema name: `LiveSessionClosed`
 
       `minLength: 1`
 
-    - `"gpt-live-1" or "gpt-live-1.1"`
+    - `"gpt-live-1.1"`
 
       The Live model. Required in the session configuration for every transport; do not pass it as a URL query parameter.
-
-      - `"gpt-live-1"`
 
       - `"gpt-live-1.1"`
 
@@ -13375,19 +13387,23 @@ Schema name: `LiveSessionClosed`
 
       The voice used for speech generated by the Live model.
 
-      - `voice: optional string or "alloy" or "ash" or "ballad" or 35 more or CustomVoice`
+      - `voice: optional string or "aabha" or "alloy" or "ash" or 43 more or CustomVoice`
 
         The voice used for Live speech, as a built-in voice name or a custom voice object containing its ID. Defaults to `marin` and cannot change after startup.
 
         - `string`
 
-        - `"alloy" or "ash" or "ballad" or 35 more`
+        - `"aabha" or "alloy" or "ash" or 43 more`
 
           The voice used for Live speech, as a built-in voice name or a custom voice object containing its ID. Defaults to `marin` and cannot change after startup.
+
+          - `"aabha"`
 
           - `"alloy"`
 
           - `"ash"`
+
+          - `"bailin"`
 
           - `"ballad"`
 
@@ -13425,6 +13441,8 @@ Schema name: `LiveSessionClosed`
 
           - `"juni"`
 
+          - `"lino"`
+
           - `"luciernaga"`
 
           - `"marin"`
@@ -13437,6 +13455,8 @@ Schema name: `LiveSessionClosed`
 
           - `"nuri"`
 
+          - `"orkun"`
+
           - `"pearl"`
 
           - `"quartz"`
@@ -13444,6 +13464,10 @@ Schema name: `LiveSessionClosed`
           - `"ripple"`
 
           - `"sage"`
+
+          - `"sandeul"`
+
+          - `"senda"`
 
           - `"shida"`
 
@@ -13453,6 +13477,8 @@ Schema name: `LiveSessionClosed`
 
           - `"stone"`
 
+          - `"tanyang"`
+
           - `"tempo"`
 
           - `"verse"`
@@ -13460,6 +13486,8 @@ Schema name: `LiveSessionClosed`
           - `"vesper"`
 
           - `"willow"`
+
+          - `"yaz"`
 
         - `CustomVoice object { id }`
 
@@ -14938,6 +14966,72 @@ Schema name: `LiveInputAudioAppend`
 {
   "type": "session.input_audio.append",
   "audio": "AACAAIAAAIAAAP9/AIAAgA=="
+}
+```
+
+<a id="session.delegation.video.delta"></a>
+
+### session.delegation.video.delta
+
+A chunk of a camera frame for client-owned work. Follows session.delegation.created. Concatenate the deltas for each frame in chunk order and decode as base64.
+
+#### Schema
+
+Schema name: `LiveDelegationVideoDelta`
+
+- `chunk_count: integer`
+
+  Total chunks in this frame.
+
+- `chunk_index: integer`
+
+  Zero-based chunk index within this frame.
+
+- `delegation_id: string`
+
+  The client delegation ID.
+
+- `delta: string`
+
+  Chunk of the base64-encoded image.
+
+- `event_id: string`
+
+  The unique ID of the Live server event.
+
+- `frame_index: integer`
+
+  Zero-based frame index in this delegation.
+
+- `mime_type: string`
+
+  Image media type, image/jpeg or image/png.
+
+- `offset_ms: integer`
+
+  Frame time in milliseconds on the media timeline.
+
+- `type: "session.delegation.video.delta" (default: "session.delegation.video.delta")`
+
+  - `"session.delegation.video.delta"`
+
+- `client_event_id: optional string`
+
+  The event_id of the client command associated with this server event, when supplied.
+
+#### Example
+
+```json
+{
+  "type": "session.delegation.video.delta",
+  "event_id": "evt_video_001",
+  "delegation_id": "del_abc123",
+  "frame_index": 0,
+  "offset_ms": 3400,
+  "mime_type": "image/jpeg",
+  "chunk_index": 0,
+  "chunk_count": 1,
+  "delta": "/9j/2Q=="
 }
 ```
 

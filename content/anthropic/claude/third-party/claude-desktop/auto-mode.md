@@ -59,6 +59,7 @@ For example, describe an internal service, add one allow rule, and add one block
 
 * **Start each list with `"$defaults"`** to keep the built-in rules. An `environment`, `allow`, or `hard_deny` list without it can [replace them](https://code.claude.com/docs/en/auto-mode-config#override-the-block-and-allow-rules).
 * **Use [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools) to block a tool for certain.** A model applies these rules, and an `allow` rule can overrule a `soft_deny` rule.
+* **Use `hard_deny` for what a user shouldn't allow after one block.** In Claude Desktop 19.39161.1 or later, after the classifier blocks a command in a Code session, Claude Code usually asks the user, who can allow it, also where your `soft_deny` rule blocked it. It doesn't ask about a command that your `hard_deny` rule blocked, except after [repeated blocks](https://code.claude.com/docs/en/permission-modes#repeated-block-thresholds), when it asks about any blocked call.
 * **A value that Claude Desktop can't read turns Auto mode off** until you correct it, for example one with a misspelled member or more than 16,384 characters of JSON.
 
 **2. Set the key**

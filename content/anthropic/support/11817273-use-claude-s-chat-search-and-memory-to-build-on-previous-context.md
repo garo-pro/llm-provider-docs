@@ -216,7 +216,7 @@ You have several mechanisms for managing and overseeing Claude's memory.
 
 ### View and manage your memory
 
-See exactly what Claude remembers about you in **Settings > Your Claude** by selecting "Manage" next to **Your memory** (or in **Settings > Memory** in the older Settings layout). Everything Claude remembers is listed under **Topics**. Select any topic to read it, then use the edit icon to change it or select "Delete" to remove it. Fix something in one topic and the change applies to every conversation from then on.
+See exactly what Claude remembers about you in **Settings > Your Claude** by selecting "Open" next to **Claude's memory** (or in **Settings > Memory** in the older Settings layout). Everything Claude remembers is listed under **Topics**. Select any topic to read it, then use the edit icon to change it or select "Delete" to remove it. Fix something in one topic and the change applies to every conversation from then on.
 
 You can also update memory directly from a chat. Tell Claude what you'd like it to remember, change, or forget, and the update applies to your next conversation. Text already used in a chat stays in that chat.
 
@@ -394,7 +394,7 @@ You have several mechanisms for managing and overseeing Claude's memory.
 
 **View and manage your memory summary**
 
-See exactly what Claude remembers about you by navigating to **Settings > Your Claude** and selecting "Manage" next to **Your memory** (or, in the older Settings layout, **Settings > Capabilities** and clicking "View and manage memory"). The **Manage memory** modal displays everything Claude remembers about you. In addition to asking Claude to edit the existing summary, you can also tell Claude what you want it to remember. To add custom instructions to Claude’s memory, click the pencil icon in the lower left corner of the summary.
+See exactly what Claude remembers about you by navigating to **Settings > Your Claude** and selecting "Open" or "Manage" next to **Claude's memory** (or, in the older Settings layout, **Settings > Capabilities** and clicking "View and manage memory"). The **Manage memory** modal displays everything Claude remembers about you. In addition to asking Claude to edit the existing summary, you can also tell Claude what you want it to remember. To add custom instructions to Claude’s memory, click the pencil icon in the lower left corner of the summary.
 
 You can also update your memory summary directly from your chats. Simply tell Claude what you'd like it to remember, and it will update your memory summary without needing to leave the conversation. Any edits made in this way will immediately apply to your next conversation, so you don’t need to wait for the daily synthesis to run.
 

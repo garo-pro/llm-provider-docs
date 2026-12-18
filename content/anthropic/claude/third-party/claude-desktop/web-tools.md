@@ -31,30 +31,29 @@ Web Search is a **server-side tool** executed by your inference provider, not by
 | Microsoft Foundry | Available on both [hosting options](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options) |
 | Amazon Bedrock | Not available natively; use the [built-in web search](#built-in-web-search) below |
 | Anthropic API | Available |
+| Claude Platform on AWS | Available |
+| Claude Models on Google Cloud (Anthropic managed) | Available |
 | Gateway | Available if your gateway implements Anthropic's `web_search` server tool, passes it through to a provider that does, or runs the search itself; see [Gateway-side search](#gateway-side-search) |
 
 On any provider you can configure the [built-in web search](#built-in-web-search) to choose the search backend yourself. Once it is configured, the app stops offering provider-side search and routes the model's search calls to the built-in server. If you want no web search at all, add `"WebSearch"` to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools) instead. That entry also blocks the built-in web search tool, so do not combine the two.
 
-The [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) passes the `web_search` tool through to its upstream provider, so Web Search works in Claude Desktop behind that gateway when the upstream is Google Cloud's Agent Platform, Microsoft Foundry, or the Anthropic API. The exception is a gateway policy that holds settings under [`code`](https://code.claude.com/docs/en/claude-apps-gateway-config#apply-code-settings-in-the-code-tab), which turns Web Search off in the Claude and Code tabs. Claude Desktop can't see which upstream the gateway routes to, so if the gateway routes any model to Amazon Bedrock, configure the [built-in web search](#built-in-web-search), which replaces provider-side search on every route. To turn web search off instead, add `"WebSearch"` to `disabledBuiltinTools` in the gateway's [Claude Desktop overlay](https://code.claude.com/docs/en/claude-apps-gateway-config#claude-desktop-overlay).
+With the [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), Web Search depends on the gateway's upstream provider and settings:
 
-Provider-side search needs no additional firewall rules beyond the inference endpoint itself.
+* **Google Cloud's Agent Platform, Microsoft Foundry, or the Anthropic API**: Web Search works, unless a gateway policy holds settings under [`code`](https://code.claude.com/docs/en/claude-apps-gateway-config#apply-code-settings-in-the-code-tab). Such a policy turns Web Search off in the Claude and Code tabs.
+* **Amazon Bedrock for any model**: configure the [built-in web search](#built-in-web-search), because Claude Desktop can't see which upstream the gateway routes to. To turn web search off instead, add `"WebSearch"` to `disabledBuiltinTools` in the gateway's [Claude Desktop overlay](https://code.claude.com/docs/en/claude-apps-gateway-config#claude-desktop-overlay).
 
 > [!NOTE]
 >
-> `coworkEgressAllowedHosts` governs client-side egress (Web Fetch and in-sandbox shell network activity). Provider-side Web Search executes at your inference provider, so the allowlist does not apply to it. The built-in `websearch` server under [Web search options](#web-search-options) runs in the desktop app itself, outside the sandbox, and `coworkEgressAllowedHosts` does not apply to it either. Its search provider's host (`api.search.brave.com`, `api.tavily.com`, `api.exa.ai`, or the host of your `customUrl`) does need to be reachable through your perimeter firewall and proxy, and the **Egress** section of the in-app configuration window lists that host. To let the agent fetch pages it finds via search, add the relevant hosts to `coworkEgressAllowedHosts` or set it to `["*"]`.
+> `coworkEgressAllowedHosts` doesn't limit web search, whether your provider runs it or the built-in `websearch` server does. To let the agent fetch pages that it finds, add their hosts to `coworkEgressAllowedHosts` or set it to `["*"]`. In your perimeter firewall and proxy, provider-side search needs no host beyond the inference endpoint. The built-in server needs its search provider's host: `api.search.brave.com`, `api.tavily.com`, `api.exa.ai`, or the host of your `customUrl`. The **Egress** section of the in-app configuration window lists that host.
 
 ### Web search options
 
 | Option | Best for | Where you configure it | Search backend |
 | - | - | - | - |
-| [Provider-native](#provider-native-search) | Google Cloud's Agent Platform, Microsoft Foundry | Your cloud provider's console | The provider's |
+| Provider-native | Google Cloud's Agent Platform, Microsoft Foundry, the Anthropic API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) | With your provider, if it needs setup. Claude Desktop needs no setting | The provider's |
 | [Built-in](#built-in-web-search) | Amazon Bedrock or a custom gateway; or any provider when you want to choose the search backend | `managedMcpServers` | Brave, Tavily, Exa, or your own server |
 | [Gateway-side](#gateway-side-search) | A custom gateway you already run | Your gateway's configuration | Whatever your gateway is wired to |
 | [Remote search MCP](#remote-search-mcp) | A search MCP you already run, or Amazon Bedrock AgentCore | `managedMcpServers` | Whatever that MCP exposes |
-
-#### Provider-native search
-
-Google Cloud's Agent Platform grounding and Microsoft Foundry both execute search inside the model call. There's nothing to configure in Claude Desktop. Any setup happens on the cloud provider's side.
 
 #### Built-in web search
 
@@ -86,7 +85,7 @@ Hosted vendor:
 
 > [!NOTE]
 >
-> A hosted-vendor key configured in `headers` or returned by `headersHelper` is the same key on every device, and a local user can extract it. Use a key from a vendor account or team that you keep for Claude Desktop alone, so that the exposure is limited to billing abuse on that key. For regulated environments, set spend caps and rotate the key on a schedule, or have `headersHelper` fetch a per-user key: Tavily and Exa support per-user or per-team keys; see their key-management docs.
+> If `headersHelper` returns one shared hosted-vendor key, the same key is on every device, and a local user can extract it. Use a key from a vendor account or team that you keep for Claude Desktop alone, so that the exposure is limited to billing abuse on that key. For regulated environments, set spend caps and rotate the key on a schedule, or have `headersHelper` fetch a per-user key: Tavily and Exa support per-user or per-team keys; see their key-management docs.
 
 Your own server:
 
@@ -105,6 +104,8 @@ Your own server:
 }
 ```
 
+The `headersHelper` paths in these examples are for macOS and Linux. [Short-lived credentials with a headers helper](https://claude.com/docs/third-party/claude-desktop/managed-mcp-servers.md#short-lived-credentials-with-a-headers-helper) says where to install the helper and how to write the path for Windows devices. The same steps apply to a `websearch` entry.
+
 In the Claude tab, Claude runs each search without an approval prompt, so the entry needs no `toolPolicy` for that. To have Claude Desktop ask the user before every search, in Auto mode too, set `web_search` to `"ask"` in the entry's `toolPolicy`, or `WebSearch` to `"ask"` in [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy). Do so if your users must read each query before the query leaves the device.
 
 Outside Auto mode, Claude Desktop also asks in these cases, unless the entry's `toolPolicy` sets `web_search` to `"allow"`:
@@ -114,7 +115,7 @@ Outside Auto mode, Claude Desktop also asks in these cases, unless the entry's `
 
 Before Claude Desktop 19.9903.0, users are prompted to approve each search unless the entry's `toolPolicy` sets `web_search` to `"allow"`. For Code sessions, see [Tool permissions for managed MCP servers](https://claude.com/docs/third-party/claude-desktop/configuration.md#tool-permissions-for-managed-mcp-servers).
 
-`headersHelper` is an executable that prints the auth header as a JSON object to stdout; it follows the same execution model as [`inferenceCredentialHelper`](https://claude.com/docs/third-party/claude-desktop/credential-helper) (exit 0, stdout read as JSON), but the output here is a flat header map, not the `{token, headers}` shape `inferenceCredentialHelper` uses.
+`headersHelper` is an executable that prints the auth header as a flat JSON object to stdout, as described under [Short-lived credentials with a headers helper](https://claude.com/docs/third-party/claude-desktop/managed-mcp-servers.md#short-lived-credentials-with-a-headers-helper).
 
 | Provider | Header your script should output |
 | - | - |
@@ -141,7 +142,7 @@ Connect a search MCP server as a remote `managedMcpServers` entry: either one yo
 
 #### Data handling
 
-Search queries go to whichever backend you configure. In every option, the query is also visible to your inference provider as part of the conversation, because the model emits the search call. For Amazon Bedrock, Anthropic does not receive search queries in any of these options. For provider-side search on Google Cloud's Agent Platform, see [Google's web search page](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/web-search). For Microsoft Foundry, the Anthropic API, or a gateway, the query is part of the conversation content covered under [Data handling by provider](https://claude.com/docs/third-party/claude-desktop/overview.md#data-handling-by-provider). To keep the search backend itself inside your network, use `provider: "custom"` (or a self-hosted MCP) pointed at a search index that runs inside your boundary.
+Search queries go to whichever backend you configure. In every option, the query is also visible to your inference provider as part of the conversation, because the model emits the search call. For Amazon Bedrock, Anthropic does not receive search queries in any of these options. For provider-side search on Google Cloud's Agent Platform, see [Google's web search page](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/web-search). For Microsoft Foundry, the Anthropic API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), or a gateway, the query is part of the conversation content covered under [Data handling by provider](https://claude.com/docs/third-party/claude-desktop/overview.md#data-handling-by-provider). To keep the search backend itself inside your network, use `provider: "custom"` (or a self-hosted MCP) pointed at a search index that runs inside your boundary.
 
 For audit, each search the model runs is recorded in the task or Code session telemetry sent to your [OTLP collector](https://claude.com/docs/third-party/claude-desktop/telemetry-export.md) as a `tool_result` event, whichever option you choose (a `WebSearch` event for provider-side or gateway-side search, an MCP tool event for the built-in or a remote search server). Add `toolDetails` to [`otlpContentCapture`](https://claude.com/docs/third-party/claude-desktop/telemetry-export#content-capture) to include the tool input, which carries the query text (long values are truncated). The built-in `websearch` server also emits a `builtin_websearch_call` event on the desktop application's own stream with the search provider, query length, result count, duration, and status, never the query text. The app exports that event only when [`otlpDesktopLogLevel`](https://claude.com/docs/third-party/claude-desktop/configuration#otlpdesktoploglevel) is `info` or `debug`, not at the default `error` level.
 
@@ -165,7 +166,7 @@ Wildcards match one or more leading subdomain labels (`*.example.com` matches `a
 
 The same allowlist governs other in-sandbox network activity (for example, `curl` or `pip install` from the agent's shell), not just the Web Fetch tool. A command-line tool that a [plugin](https://claude.com/docs/third-party/claude-desktop/extensions.md#controlling-user-extensions) adds to the sandbox of Claude's virtual machine can also reach the hosts its plugin declares, whatever the list holds. The list doesn't limit the sandbox virtual machine's [own update checks](https://claude.com/docs/third-party/claude-desktop/firewall.md#updates-inside-the-virtual-machine) either. Claude Desktop's own connections for inference, sign-in, model discovery, telemetry export, and MCP servers aren't checked against it and need no entry.
 
-If a shell command or a Claude Code [HTTP hook](https://code.claude.com/docs/en/hooks#http-hook-fields) calls your gateway, inference provider, OTLP collector, or `api.anthropic.com`, add that host to `coworkEgressAllowedHosts`. Earlier versions of Claude Desktop added some of these hosts automatically, so when you update, add the hosts that the agent calls.
+If a shell command or a Claude Code [HTTP hook](https://code.claude.com/docs/en/hooks#http-hook-fields) calls your gateway, inference provider, OTLP collector, or `api.anthropic.com`, add that host to `coworkEgressAllowedHosts`.
 
 In [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions, Claude Code's Web Fetch tool also asks `api.anthropic.com` whether each domain is on Anthropic's blocklist before fetching, and refuses the fetch if that lookup cannot complete. If your devices cannot reach `api.anthropic.com`, or you do not want fetched hostnames sent there, set [`skipWebFetchPreflight`](https://claude.com/docs/third-party/claude-desktop/configuration#skipwebfetchpreflight) to `true`. The key requires Claude Desktop 1.37937.0 or later. Tasks do not perform this lookup.
 
@@ -195,7 +196,7 @@ In [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions, 
 
 #### Unset allowlist in Code sessions
 
-The [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md) shows `coworkEgressAllowedHosts` as **Allowed egress hosts**, an unset key as **Not set**, and an empty list (`[]`) as **None, except plugins’ hosts**. Before Claude Desktop 19.9903.0, the window shows an empty list as **Allow none**. Where [Claude Code's sandbox](https://claude.com/docs/third-party/claude-desktop/code.md#applied-as-managed-policy) doesn't run, such as a Code session on Windows, shell commands run unsandboxed and can reach any host your network allows, whatever the key holds. To keep Code off those devices, see [Disabling Code](https://claude.com/docs/third-party/claude-desktop/code.md#disabling-code).
+An unset `coworkEgressAllowedHosts` can act differently from an empty list (`[]`). Neither limits shell commands where [Claude Code's sandbox doesn't run](#how-the-egress-allowlist-applies-in-code-sessions), such as on Windows.
 
 When you deliver configuration through the Enterprise Admin Console, a bootstrap server, or a [managed source](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#where-claude-desktop-reads-configuration-on-a-device) such as an MDM profile, an unset key turns on Claude Code's sandbox. Where the sandbox runs, shell commands in it reach no host, and the **Local sandbox** and **Strict sandbox mode** toggles under **Settings > Code** are on and locked. To let shell commands reach a host, add it to `coworkEgressAllowedHosts` in your configuration.
 
@@ -205,7 +206,7 @@ When you deliver configuration through the Enterprise Admin Console, a bootstrap
 >
 > To turn the sandbox on with no host allowed, set `coworkEgressAllowedHosts` to `[]` in the file. The device's user can edit the file, so to keep the user from changing the setting, deliver the configuration from a managed source.
 
-For what a list of hosts does, see [How the egress allowlist applies in Code sessions](#how-the-egress-allowlist-applies-in-code-sessions). To change the list, open the in-app configuration window, go to **Capabilities**, edit **Allowed egress hosts**, click **Apply Changes**, and then click **Save & Restart**. Removing the last host leaves **None, except plugins’ hosts** selected, which allows no host. The label's exception is a command-line tool that a plugin adds to the sandbox of Claude's virtual machine: as [Web Fetch](#web-fetch) says, the tool can still reach the hosts that its plugin declares. To unset the key again, select **Not set** once the list is empty.
+To change the list in the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md), go to **Capabilities**, edit **Allowed egress hosts**, click **Apply Changes**, and then click **Save & Restart**. Removing the last host leaves an empty list, which allows no host except those that a plugin declares for [its command-line tool in the sandbox of Claude's virtual machine](#web-fetch). The window shows an empty list as **None, except plugins’ hosts** (**Allow none** before Claude Desktop 19.9903.0). To unset the key again, select **Not set** once the list is empty.
 
 ## Disabling web tools
 

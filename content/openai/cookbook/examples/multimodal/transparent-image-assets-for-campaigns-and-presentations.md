@@ -13,11 +13,13 @@ This cookbook covers four customer use cases:
 
 ## Set up
 
-Install the Python packages with `pip install openai pillow`, and set `OPENAI_API_KEY` in your environment. You will also need access to a transparency-capable image model and Codex to build the website.
+Use Python 3.11 or later and install the packages with `python -m pip install "openai>=3.72.0" "pillow>=13.0.0" "ipython>=9.19.1"`. Start the notebook in `examples/multimodal`. The default run uses the bundled PNGs and requires no API key. The website walkthrough also uses Codex.
+
+To generate new images, set `RUN_IMAGE_GENERATION=1` and `OPENAI_API_KEY` before starting the kernel. Running all four generation cells makes billable API calls. You can disable individual groups by setting their generation flags to `False`.
 
 This example uses `gpt-image-2.5-flare` and requests PNG output with `background="transparent"`. To compare a model optimized for demanding quality requirements, set `IMAGE_MODEL` to `"gpt-image-2.5-sunburst"`. Both models support transparent backgrounds. Keep the prompts, sizes, and `quality="high"` unchanged for the first comparison, then inspect transparency, fine edges, and text before tuning quality or latency.
 
-The images and screenshots below are retained from the original GPT Image 2 version of this cookbook. They illustrate the workflows, not measured GPT Image 2.5 results. Save a copy of those assets before rerunning the generation cells, which write to the same filenames.
+The images and screenshots below are retained from the original GPT Image 2 version of this cookbook. They illustrate the workflows, not measured GPT Image 2.5 results. Live generation writes to the same filenames, so save a copy of the images first. The final code cell saves the preview in the current directory and displays it inline.
 
 For more background, see the [image prompting guide](https://developers.openai.com/api/docs/guides/image-prompting), the [OpenAI models page](https://developers.openai.com/api/docs/models), and the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation).
 
@@ -29,14 +31,27 @@ from pathlib import Path
 from openai import OpenAI
 from PIL import Image
 
-if not os.getenv("OPENAI_API_KEY"):
-    raise RuntimeError("Set OPENAI_API_KEY before running this notebook.")
+generate = os.getenv("RUN_IMAGE_GENERATION") == "1"
+if generate and not os.getenv("OPENAI_API_KEY"):
+    raise RuntimeError("Set OPENAI_API_KEY to generate new images.")
 
 IMAGE_MODEL = "gpt-image-2.5-flare"
 
-client = OpenAI()
+client = OpenAI() if generate else None
 asset_dir = Path("images/transparent-image-assets")
 asset_dir.mkdir(parents=True, exist_ok=True)
+
+
+def check_transparency(image, filename):
+    if image.mode != "RGBA":
+        raise ValueError(f"{filename}.png does not have an alpha channel.")
+    transparent_pixels = image.getchannel("A").histogram()[0]
+    total_pixels = image.width * image.height
+    if transparent_pixels == 0:
+        raise ValueError(f"{filename}.png has no fully transparent pixels.")
+    if transparent_pixels == total_pixels:
+        raise ValueError(f"{filename}.png has no visible artwork.")
+    return 100 * transparent_pixels / total_pixels
 ```
 
 ## Use case 1: Seasonal e-commerce campaigns
@@ -101,9 +116,9 @@ products = {
 ### 1.2 Generate high-quality transparent PNGs
 
 ```python
-generate_images = True
+generate_images = generate
 
-if generate_images:
+if generate_images and client is not None:
     for filename, product_prompt in products.items():
         result = client.images.generate(
             model=IMAGE_MODEL,
@@ -133,12 +148,7 @@ The next cell confirms that every file contains an alpha channel and reports how
 ```python
 for filename in products:
     with Image.open(asset_dir / f"{filename}.png") as image:
-        if image.mode != "RGBA":
-            raise ValueError(f"{filename}.png does not have an alpha channel.")
-
-        transparent_pixels = image.getchannel("A").histogram()[0]
-        total_pixels = image.width * image.height
-        transparent_percentage = 100 * transparent_pixels / total_pixels
+        transparent_percentage = check_transparency(image, filename)
 
         print(
             f"{filename}.png: {image.width}x{image.height}, "
@@ -271,9 +281,9 @@ As in the product example, request `background="transparent"` and `output_format
 
 
 ```python
-generate_charts = True
+generate_charts = generate
 
-if generate_charts:
+if generate_charts and client is not None:
     for filename, prompt in chart_prompts.items():
         result = client.images.generate(
             model=IMAGE_MODEL,
@@ -302,15 +312,7 @@ The next cell checks that both files contain real alpha channels and reports how
 ```python
 for filename in chart_prompts:
     with Image.open(asset_dir / f"{filename}.png") as image:
-        if image.mode != "RGBA":
-            raise ValueError(f"{filename}.png does not have an alpha channel.")
-
-        transparent_pixels = image.getchannel("A").histogram()[0]
-        total_pixels = image.width * image.height
-        transparent_percentage = 100 * transparent_pixels / total_pixels
-
-        if transparent_pixels == 0:
-            raise ValueError(f"{filename}.png has no fully transparent pixels.")
+        transparent_percentage = check_transparency(image, filename)
 
         print(
             f"{filename}.png: {image.width}x{image.height}, "
@@ -393,9 +395,9 @@ design_prompts = {
     ),
 }
 
-generate_design_assets = True
+generate_design_assets = generate
 
-if generate_design_assets:
+if generate_design_assets and client is not None:
     for filename, prompt in design_prompts.items():
         result = client.images.generate(
             model=IMAGE_MODEL,
@@ -455,9 +457,9 @@ merchandise_prompts = {
     ),
 }
 
-generate_merchandise_assets = True
+generate_merchandise_assets = generate
 
-if generate_merchandise_assets:
+if generate_merchandise_assets and client is not None:
     for filename, prompt in merchandise_prompts.items():
         result = client.images.generate(
             model=IMAGE_MODEL,
@@ -483,6 +485,7 @@ The print artwork and both blank garments are separate transparent images. Keepi
 Use Pillow to trim empty transparent margins, place the same artwork over each garment, and create a simple two-product catalog preview.
 
 ```python
+from IPython.display import Image as NotebookImage, display
 from PIL import ImageDraw, ImageFont
 
 
@@ -551,12 +554,13 @@ for index, (filename, title, color) in enumerate(garments):
     draw.text((card_x + 41, card_y + 578), title, font=label_font, fill="#202a27")
     draw.text((card_x + 41, card_y + 620), color, font=small_font, fill="#68726d")
 
-output_path = asset_dir / "merchandise-print-mockups.png"
+output_path = Path("merchandise-print-mockups.png")
 canvas.convert("RGB").save(output_path, optimize=True)
 print(f"Saved merchandise preview to {output_path}")
+display(NotebookImage(filename=str(output_path)))
 ```
 
-The same transparent design blends naturally into both garment colors while the blank products remain available for other designs.
+**Bundled reference.** Compare the preview from your run above with the original example below. Both garments use the same print design.
 
 ![Print-on-demand catalog showing the same transparent outdoor illustration printed on an ivory T-shirt and a forest-green sweatshirt](https://developers.openai.com/cookbook/assets/examples/multimodal/images/transparent-image-assets/merchandise-print-mockups.png)
 

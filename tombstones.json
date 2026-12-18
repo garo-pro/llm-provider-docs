@@ -1,7 +1,7 @@
 {
   "version": 1,
   "note": "URLs confirmed gone upstream. Kept so a page that died once does not report as a fresh failure on every later run, which would bury the failure that is actually new. An entry clears itself if the URL answers again -- but only while something still probes it. Entries whose local file was removed are no longer fetched, so they stay as a record of the restructure rather than a live check.",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "urls": {
     "https://alignment.openai.com/about": {
       "since": "2026-11-21",
@@ -422,6 +422,10 @@
     "https://code.claude.com/docs/en/agent-sdk/slash-commands": {
       "since": "2026-11-23",
       "reason": "moved -> https://code.claude.com/docs/en/agent-sdk/skills"
+    },
+    "https://code.claude.com/docs/en/champion-kit": {
+      "since": "2026-12-18",
+      "reason": "moved -> https://claude.dev/champion-kit"
     },
     "https://code.claude.com/docs/en/claude-tag": {
       "since": "2026-09-30",
@@ -979,6 +983,10 @@
       "since": "2026-09-17",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/showcase/a-river-of-light": {
+      "since": "2026-12-18",
+      "reason": "HTTP 404"
+    },
     "https://developers.openai.com/showcase/abyss": {
       "since": "2026-12-12",
       "reason": "HTTP 404"
@@ -1167,6 +1175,10 @@
       "since": "2026-09-17",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/showcase/lab-pocket-computer": {
+      "since": "2026-12-18",
+      "reason": "HTTP 404"
+    },
     "https://developers.openai.com/showcase/launch-cal": {
       "since": "2026-09-17",
       "reason": "HTTP 404"
@@ -1177,6 +1189,10 @@
     },
     "https://developers.openai.com/showcase/light-and-matter": {
       "since": "2026-11-17",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/linea-gt": {
+      "since": "2026-12-18",
       "reason": "HTTP 404"
     },
     "https://developers.openai.com/showcase/little-ritual": {
@@ -1263,6 +1279,10 @@
       "since": "2026-11-17",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/showcase/parkbound": {
+      "since": "2026-12-18",
+      "reason": "HTTP 404"
+    },
     "https://developers.openai.com/showcase/pattern-studio": {
       "since": "2026-09-17",
       "reason": "HTTP 404"
@@ -1323,6 +1343,14 @@
       "since": "2026-10-20",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/showcase/silk": {
+      "since": "2026-12-18",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/slopwater": {
+      "since": "2026-12-18",
+      "reason": "HTTP 404"
+    },
     "https://developers.openai.com/showcase/solar-system-demo": {
       "since": "2026-09-17",
       "reason": "HTTP 404"
@@ -1371,6 +1399,10 @@
       "since": "2026-11-17",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/showcase/the-bell-fishers": {
+      "since": "2026-12-18",
+      "reason": "HTTP 404"
+    },
     "https://developers.openai.com/showcase/the-bell-pond": {
       "since": "2026-12-12",
       "reason": "HTTP 404"
@@ -1413,6 +1445,10 @@
     },
     "https://developers.openai.com/showcase/turn-based-rpg": {
       "since": "2026-09-17",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/twelve-steps-from-the-sea": {
+      "since": "2026-12-18",
       "reason": "HTTP 404"
     },
     "https://developers.openai.com/showcase/two-taps": {
@@ -1469,6 +1505,10 @@
     },
     "https://developers.openai.com/showcase/websites": {
       "since": "2026-09-17",
+      "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/showcase/yule-studio": {
+      "since": "2026-12-18",
       "reason": "HTTP 404"
     },
     "https://developers.openai.com/showcase/zupp": {
@@ -3191,6 +3231,14 @@
       "since": "2026-12-04",
       "reason": "moved -> https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list"
     },
+    "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list": {
+      "since": "2026-12-18",
+      "reason": "moved -> https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-was-removed-from-the-model-selector-and-model-list"
+    },
+    "https://support.claude.com/en/articles/18938217-set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers": {
+      "since": "2026-12-18",
+      "reason": "moved -> https://support.claude.com/en/articles/18938217-set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers-on-covered-models"
+    },
     "https://support.claude.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude": {
       "since": "2026-08-25",
       "reason": "moved -> https://support.claude.com/en/articles/7996906-report-block-and-remove-content-from-claude"
@@ -3406,6 +3454,10 @@
     "https://www.anthropic.com/news/how-people-use-claude-for-support-advice-and-companionship": {
       "since": "2026-10-20",
       "reason": "moved -> https://www.anthropic.com/research/how-people-use-claude-for-support-advice-and-companionship"
+    },
+    "https://www.anthropic.com/news/physical-ai": {
+      "since": "2026-12-18",
+      "reason": "moved -> https://www.anthropic.com/physical-ai"
     },
     "https://www.anthropic.com/news/political-even-handedness": {
       "since": "2026-10-20",

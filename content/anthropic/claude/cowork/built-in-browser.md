@@ -88,13 +88,13 @@ Import isn't available from Safari. To bring your sites over:
 2. Choose a browser to import from.
 3. Clear any site you don't want, then confirm. Every site starts selected, with banking, email, and sign-in providers labeled and listed first.
 
-To remove saved logins, open the same **⋮** menu and select **Clear browsing data**. You'll need to sign in to your sites again. The browser in Claude Code may be signed out too.
+To sign out of your sites, open the same **⋮** menu and select **Clear browsing data**. You'll need to sign in to your sites again. The browser in Claude Code may be signed out too.
 
 On Team and Enterprise plans, an owner can turn off cookie import. You won't see the option then, but you can still sign in to sites directly.
 
 ## What Claude can see
 
-The built-in browser is separate from your own browser. Claude doesn't see your saved logins unless you choose to import them.
+The built-in browser is separate from your own browser. In the built-in browser, Claude doesn't see logins from your own browser unless you choose to import them.
 
 When you type into a page in the built-in browser, Claude is designed not to see:
 

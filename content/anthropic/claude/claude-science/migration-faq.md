@@ -239,6 +239,10 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 >
 > Not yet. You can use Claude Science in chats in Claude on the web and in the Claude desktop app.
 
+> [accordion] How do I download a file after I add it to Claude?
+>
+> Open the project on claude.ai or in the Claude desktop app, and select **Files** or **Context**, whichever you see. Open the file, then select the **Download** icon. Some file types, like `.exe` and `.js`, can't be downloaded.
+
 > [accordion] Who can see my work after I add it?
 >
 > Projects you add are private to you until you share them. On Team and Enterprise, they're stored in your organization's account, and your organization may be able to access them, like through data exports.

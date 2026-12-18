@@ -20,7 +20,9 @@ The remote connector gives Claude access to your organization's Outlook, OneDriv
 >
 > The remote connector is hosted by Anthropic. Data in transit passes through Anthropic's infrastructure, which is based in the United States. Anthropic does not collect or store any data that transits through the server. To keep all Microsoft 365 traffic between the user's device and Microsoft instead, use the [local connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local.md).
 >
-> The hosted Microsoft 365 server has not been evaluated for HIPAA compliance. If your organization follows HIPAA compliance, use the [local connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local.md) instead.
+> What Claude reads becomes part of the conversation, which goes to your inference provider. See [Data handling by provider](https://claude.com/docs/third-party/claude-desktop/overview.md#data-handling-by-provider).
+>
+> The hosted Microsoft 365 server has not been evaluated for HIPAA compliance. If your organization follows HIPAA compliance, use the [local connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local.md) instead. Anthropic's [BAA](https://claude.com/docs/third-party/claude-desktop/overview.md#hipaa) doesn't cover Claude Desktop on Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed), even with HIPAA readiness enabled. Keep PHI out of sessions that use these providers.
 
 ## Set up the remote connector
 

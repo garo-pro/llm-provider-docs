@@ -57,10 +57,29 @@ Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Claude" -Name "isClaudeCodeForDe
 | `coworkEDRIntegration`               | string          | Not set      | Full path of your EDR vendor's signed sensor package on the user's computer (beta). If it isn't set, no package is installed. On Windows, set this under `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude`.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `coworkEDRIntegrationVendor`         | string          | Not set      | Your EDR vendor's ID, in lowercase. On Windows, set this under `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude`. Learn more about **[running your EDR sensor in Claude Cowork](https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork)**.                                                                                                                                                                                                                                                                                                                                     |
 | `computerUseEnabled`                 | Boolean         | Not set      | Set to false to turn off computer use on this computer, for every account. True doesn't turn it on. Requires Claude Desktop version 5.1231.0 or later. On Windows, set it as a `DWORD` value of `0` under `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude`. While `HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Claude` holds any value, Claude Desktop doesn't read `HKEY_CURRENT_USER\SOFTWARE\Policies\Claude`. Before you deploy it, see **Keep computer use off on a computer** in **[Set up computer use for Team and Enterprise plans](https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans)**. |
+| `quickWriteEnabled`                  | Boolean         | Not set      | Set to true to allow quick write on this computer, or false to turn it off. True doesn't turn it on for anyone. If the computer has any Claude Desktop device policy and this key isn't set, quick write is off. See **[Control quick write](#h_4097e36d61)** below. Requires Claude Desktop 19.28495.0 or later.                                                                                                                                                                                                                                                                                                                        |
 
 Setting any Claude Desktop policy key hides the **Release channel** setting, and that device follows Stable. A device already on Latest keeps its version until a newer Stable version comes out. Learn more about **[choosing a release channel](https://support.claude.com/en/articles/10065433-install-claude-desktop#h_ac219b3bde)**.
 
 **Note:** If your policy template doesn't list `disableConnectorSignInInApp`, add the key by hand. If your MDM profile holds only app-behavior keys like this one, a user's or bootstrap server's value for another one (such as `disableAutoUpdates`) is ignored. Put all the keys you use in the profile.
+
+---
+
+## Control quick write (beta)
+
+Quick write lets people on Free, Pro, Max, and Ultra plans hold a key to dictate in almost any app, or ask Claude to write for them. This policy covers people who use a personal Free, Pro, Max, or Ultra account on a managed computer.
+
+On a computer with a Claude Desktop device policy, quick write is off unless that policy sets quickWriteEnabled to true. On other computers, it's available to people on the Free, Pro, Max, and Ultra plans. A value of false from any source turns it off. Setting true doesn't turn it on for anyone, and doesn't make it available on the Team or Enterprise plans.
+
+- **macOS:** Add `quickWriteEnabled` as a Boolean in a configuration profile for `com.anthropic.claudefordesktop`.
+
+- **Windows:** Set `quickWriteEnabled` as a `REG_DWORD` (`1` for true, `0` for false) under `HKLM\SOFTWARE\Policies\Claude`.
+
+- **Linux:** Set `quickWriteEnabled` in `/etc/claude-desktop/managed-settings.json`.
+
+The change takes effect the next time Claude Desktop starts. A policy that Claude Desktop can't read also leaves quick write off.
+
+When quick write is off, its section in Settings is hidden, the keys stop working, and no requests are sent. Other voice features in Claude Desktop are unaffected. Nothing saved is deleted. If the policy later allows quick write, the person's **Dictate anywhere** setting and "Always" answers apply again without a new prompt.
 
 ---
 

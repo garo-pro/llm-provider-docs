@@ -228,11 +228,11 @@ Content type: `application/json`
 
     - `SkillReference object { skill_id, type, version }`
 
-      References a skill uploaded through the Skills API.
+      References a skill by ID.
 
       - `skill_id: string`
 
-        The ID of the skill created through `/v1/skills`.
+        A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
         `minLength: 1`, `maxLength: 64`
 
@@ -398,7 +398,7 @@ Content type: `application/json`
 
     - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-      A skill installed from the Skills API.
+      A skill installed by reference.
 
       - `description: string`
 
@@ -690,7 +690,7 @@ Lists OpenAI-hosted environments owned by the authenticated principal. Requires 
 
     - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-      A skill installed from the Skills API.
+      A skill installed by reference.
 
       - `description: string`
 
@@ -980,7 +980,7 @@ Retrieves an execution environment's connection status and safe installed metada
 
     - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-      A skill installed from the Skills API.
+      A skill installed by reference.
 
       - `description: string`
 
@@ -1228,7 +1228,7 @@ curl https://api.openai.com/v1/agents/environments/$ENVIRONMENT_ID \
 
     - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-      A skill installed from the Skills API.
+      A skill installed by reference.
 
       - `description: string`
 
@@ -1794,11 +1794,11 @@ Content type: `application/json`
 
   - `SkillReference object { skill_id, type, version }`
 
-    References a skill uploaded through the Skills API.
+    References a skill by ID.
 
     - `skill_id: string`
 
-      The ID of the skill created through `/v1/skills`.
+      A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
       `minLength: 1`, `maxLength: 64`
 
@@ -3050,11 +3050,11 @@ Content type: `application/json`
 
   - `SkillReference object { skill_id, type, version }`
 
-    References a skill uploaded through the Skills API.
+    References a skill by ID.
 
     - `skill_id: string`
 
-      The ID of the skill created through `/v1/skills`.
+      A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
 
       `minLength: 1`, `maxLength: 64`
 

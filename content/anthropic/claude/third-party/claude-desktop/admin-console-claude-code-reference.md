@@ -26,7 +26,7 @@ This table shows the fields under **Organization settings > Desktop 3P** that Cl
 
 | Page | Field | Effect in the terminal |
 | - | - | - |
-| **Connection** | **Inference provider**, and the fields for that provider | Sends model requests to that provider or gateway |
+| **Connection** | **Inference provider**, and the fields for that provider | Sends model requests to that provider or gateway, unless the provider is [Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed)](https://claude.com/docs/third-party/claude-desktop/admin-console.md#limitations) |
 | **Connection** | **Model list** | `/model` in Claude Code lists your models. Developers can pick only the models on your list. |
 | **Connection** | **Tier alias** and **Max effort**, on an entry in the **Model list** | Uses that model for the tier, as with `--model haiku`. Developers can't raise that model's effort above the level that you set. |
 | **Capabilities** | **Disabled built-in tools** | Claude can't use the [tools](https://code.claude.com/docs/en/tools-reference) you list |
@@ -177,7 +177,7 @@ Developers can see these messages with in-app sign-in. For other messages, see [
 
   The developer selects **Yes, continue** only if the account is the developer's own, or, where Claude Code shows no account, only if the developer entered the code themselves. Otherwise, the developer selects **No, cancel**. **No, cancel** is preselected, so Enter alone cancels the sign-in. In `claude auth login --organization-gateway`, the developer types `y` and presses Enter in place of **Yes, continue**, and presses Enter alone in place of **No, cancel**. Claude Code saves nothing before the developer confirms.
 * **`one of these is missing, too long, or can't be used`**: after the colon, the message names the settings to check. Correct the matching fields on the **Connection** page. Until you correct the fields, Claude Code refuses each prompt. Claude Code accepts a client ID of up to 512 characters, and scopes of up to 512 characters each. Versions before 2.1.345 accept a client ID of up to 128 characters and scopes of up to 512 characters in total.
-  * **`clientId, clientSecret, scopes`**: fill in **Vertex OAuth client ID** and **Vertex OAuth client secret**, and check **Vertex OAuth scopes**
+  * **`clientId, clientSecret, scopes`**: fill in **Google OAuth client ID** and **Google OAuth client secret**, and check **Google OAuth scopes**
   * **`audience, userProject, authFlow, oidc`**: fill in **Workforce Identity audience**, in the form `//iam.googleapis.com/locations/global/workforcePools/POOL/providers/PROVIDER`. In **Workforce Identity IdP (OIDC)**, fill in **Client ID**, and either **Issuer URL** or both **Authorization URL** and **Token URL**. Each address starts with `https://`. If you filled in **Workforce Identity billing project**, check that it's a Google Cloud project ID or project number.
   * **`tenantId, clientId, authFlow`**: fill in **Entra ID tenant ID** and **Entra ID client ID**. The tenant ID is the **Directory (tenant) ID** of your app registration.
 * **`Google Cloud refused this sign-in. Ask your admin to check the Workforce Identity settings.`**: the developer signed in at your identity provider, but Google Cloud refused to exchange the identity provider's ID token for a Google Cloud token. Check **Workforce Identity audience** and **Workforce Identity billing project** on the **Connection** page against your workforce pool and its provider in Google Cloud. Also check that the provider in Google Cloud has the same client ID as **Client ID** in **Workforce Identity IdP (OIDC)**.
@@ -187,7 +187,7 @@ Developers can see these messages with in-app sign-in. For other messages, see [
 
 To confirm an in-app sign-in, ask a developer to run `/status` in Claude Code, and check these rows:
 
-* **Google Cloud sign-in**, if you use in-app Google sign-in: the row shows `signed in`, `accounts.google.com`, and the developer's Google account. If you filled in **Vertex OAuth scopes**, the row shows the account if your scopes include `openid` and `email`.
+* **Google Cloud sign-in**, if you use in-app Google sign-in: the row shows `signed in`, `accounts.google.com`, and the developer's Google account. If you filled in **Google OAuth scopes**, the row shows the account if your scopes include `openid` and `email`.
 * **Google Cloud sign-in**, if Claude Code signs developers in with in-app Workforce Identity sign-in: the row shows `signed in` and your identity provider's host. The row also shows the developer's sign-in name, if the ID token from your identity provider has an `email`, `preferred_username`, `upn`, or `unique_name` claim.
 * **Microsoft Foundry sign-in**, if Claude Code signs developers in with in-app Entra ID sign-in: the row shows `signed in` and `login.microsoftonline.com`. The row also shows the developer's Microsoft Entra ID account, if Microsoft's access token names the account.
 * **No Google Cloud sign-in or Microsoft Foundry sign-in row**, if the sign-in flow of in-app Workforce Identity or Entra ID sign-in is `broker` and you haven't allowed browser sign-in in place of the broker: the developer's own credentials sign model requests, and the **Managed settings (remote)** row says `your admin can allow browser sign-in on the admin console's Claude Code page`
@@ -320,7 +320,7 @@ While a terminal uses your connection, model requests and their content go from 
 * **At each download**: Claude Code sends that token to `api.anthropic.com` and receives the settings for that developer. While [usage analytics](https://claude.com/docs/third-party/claude-desktop/admin-console-analytics.md#claude-code-settings-downloads) is on, Anthropic records these downloads. A record includes the developer's Claude account ID, the time, and the Claude Code version.
 * **To complete, renew, or end the sign-in**: Claude Code sends the sign-in's own tokens to `platform.claude.com`
 
-With in-app Google sign-in, Claude Code also sends the authorization code and tokens of that Google sign-in, and your **Vertex OAuth client secret**, to Google at `oauth2.googleapis.com`.
+With in-app Google sign-in, Claude Code also sends the authorization code and tokens of that Google sign-in, and your **Google OAuth client secret**, to Google at `oauth2.googleapis.com`.
 
 In Claude Code 2.1.345 and later, in-app Workforce Identity sign-in and in-app Entra ID sign-in send the following:
 

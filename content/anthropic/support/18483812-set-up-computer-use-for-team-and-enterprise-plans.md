@@ -76,7 +76,7 @@ Computer use is a capability in custom roles, like other features. Team plans ha
 
 ### Users with a built-in role
 
-Users whose role is User, Admin, Owner, or Primary Owner get computer use as soon as you turn it on. To keep it from a user, set their role to "Custom," and wait 15 minutes before you turn it on.
+Users whose role is User, Admin, Owner, or Primary Owner get computer use as soon as you turn it on. To keep it from a user, set their role to "Custom," and wait 15 minutes before you turn it on. A user that doesn't have a custom role loses all access, including chat, so add them to a group with a custom role first.
 
 ### Users with a custom role
 
@@ -106,7 +106,7 @@ The **App access** setting has two lists of apps. Only an Owner or Primary Owner
 
 - **Allow only these apps:** Every app is denied except the ones on your allow list. Users still approve each app.
 
-Claude can't use a denied app through computer use, except as described in **Enter an app's ID** and **What the block and allow lists don’t cover**. Choosing a list in the dropdown puts it in use, and the other list stays saved. An empty allow list goes into use when you add its first app. The apps you list are sent to your users' computers. Claude Desktop doesn't show users the list, but someone could find it, so don't include anything confidential.
+Claude can't use a denied app through computer use, except as described in **Enter an app's ID** and **What the block and allow lists don’t cover**. Choosing a list in the dropdown puts it in use, and the other list stays saved. An empty allow list goes into use when you add its first app. The apps you list are sent to your users' computers, where users can see or find them, so don't include anything confidential.
 
 While an allow list is in use, users who aren't on the latest Claude Desktop lose computer use until they update.
 
@@ -146,7 +146,7 @@ A new version of an app can change its ID.
 
 - **Mac:** Enter the bundle ID, such as `com.microsoft.Excel`.
 
-- **Windows:** Enter the program's file name, such as `excel.exe`, or a Microsoft Store app's Application User Model ID (AUMID).
+- **Windows:** Enter the program's file name, such as `excel.exe`. For an app installed as a package, such as a Microsoft Store app, enter its Application User Model ID (AUMID) instead because its file name won't match. If your users could have either kind, enter both.
 
 Nothing checks that a typed ID names a real app.
 
@@ -221,7 +221,7 @@ To keep computer use on in chats but off in Claude Code:
 2. Navigate to **[Organization settings > Claude Code](https://claude.ai/admin-settings/claude-code)** and find **Managed settings**.
 
 3. Add the following, along with any settings you already have there:
-`{"permissions": {"deny": ["mcp__computer-use"]}, "deniedMcpServers": [{"serverName": "computer-use"}]}`
+​`{"permissions": {"deny": ["mcp__computer-use"]}, "deniedMcpServers": [{"serverName": "computer-use"}]}`
 
 The change can take about an hour to reach each user.
 
@@ -276,7 +276,7 @@ Like any Claude Desktop policy key, `computerUseEnabled` makes Claude Desktop tr
 
 ### Prepare macOS permissions
 
-On macOS, the two permissions that computer use needs, Accessibility and Screen Recording, are granted to Claude Desktop itself, not to a Claude account. Claude Desktop's quick entry feature uses them too. See **What your users need** above.
+On macOS, the two permissions that computer use needs, Accessibility and Screen Recording, are granted to Claude Desktop itself, not to a Claude account. Claude Desktop's quick entry feature uses them too, and quick write (beta) uses Accessibility. See **What your users need** above.
 
 You can prepare both with a Privacy Preferences Policy Control (PPPC) payload. It needs user-approved MDM enrollment, and it can't be installed by hand. Add one entry for Claude Desktop. The helper tools inside the app use its permissions.
 
@@ -305,7 +305,7 @@ Keep the following in mind:
 
 - If a profile that you already deploy denies Accessibility or Screen Recording to Claude Desktop, computer use fails on those Macs. Claude Desktop can't say why. It only shows the permission as not granted.
 
-A Deny also takes the permission away from Claude Desktop's quick entry feature, so it isn't a good way to keep computer use off. Set `computerUseEnabled` to false instead.
+A Deny also takes the permission away from Claude Desktop's quick entry feature (and from quick write, if you deny Accessibility), so it isn't a good way to keep computer use off. Set `computerUseEnabled` to false instead.
 
 Preparing these permissions doesn't turn computer use on.
 

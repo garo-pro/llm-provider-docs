@@ -368,8 +368,8 @@ Schema name: `ResponseCreatedEvent`
         - `phase: optional "commentary" or "final_answer" or null`
 
           Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-          For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-          phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+          When sending follow-up requests, preserve the phase of every assistant message that includes it.
+          Dropping the phase can degrade performance. User messages do not use this field.
 
           - `"commentary"`
 
@@ -603,8 +603,8 @@ Schema name: `ResponseCreatedEvent`
         - `phase: optional "commentary" or "final_answer" or null`
 
           Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-          For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-          phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+          When sending follow-up requests, preserve the phase of every assistant message that includes it.
+          Dropping the phase can degrade performance. User messages do not use this field.
 
           - `"commentary"`
 
@@ -2137,13 +2137,8 @@ Schema name: `ResponseCreatedEvent`
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -2181,7 +2176,7 @@ Schema name: `ResponseCreatedEvent`
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -2200,41 +2195,19 @@ Schema name: `ResponseCreatedEvent`
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -2244,13 +2217,7 @@ Schema name: `ResponseCreatedEvent`
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -2293,10 +2260,8 @@ Schema name: `ResponseCreatedEvent`
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -2312,13 +2277,25 @@ Schema name: `ResponseCreatedEvent`
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -3340,13 +3317,8 @@ Schema name: `ResponseCreatedEvent`
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -3384,7 +3356,7 @@ Schema name: `ResponseCreatedEvent`
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -3403,41 +3375,19 @@ Schema name: `ResponseCreatedEvent`
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -3447,13 +3397,7 @@ Schema name: `ResponseCreatedEvent`
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -3496,10 +3440,8 @@ Schema name: `ResponseCreatedEvent`
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -3515,13 +3457,25 @@ Schema name: `ResponseCreatedEvent`
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -4474,13 +4428,8 @@ Schema name: `ResponseCreatedEvent`
 
                     - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-                      Set the background of the generated image. One of `transparent`, `opaque`,
-                      or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-                      their `2026-09-08` snapshots, support `opaque` and `transparent`
-                      backgrounds. Transparent backgrounds are available for supported GPT Image
-                      models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-                      preview. When using `transparent`, set the output format to `png` or `webp`.
-                      Default: `auto`.
+                      Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+                      use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
                       - `"transparent"`
 
@@ -4518,7 +4467,7 @@ Schema name: `ResponseCreatedEvent`
 
                     - `input_fidelity: optional "high" or "low" or null`
 
-                      Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+                      Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
                       - `"high"`
 
@@ -4537,41 +4486,19 @@ Schema name: `ResponseCreatedEvent`
 
                         Base64-encoded mask image.
 
-                    - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                    - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                      The image generation model to use. One of `gpt-image-1-mini`,
-                      `gpt-image-1.5`, `gpt-image-2`,
-                      `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                      `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                      `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                      `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                      `gpt-image-2.6-sunburst`.
-
-                      `gpt-image-1` was shut down on October 23, 2026. Use
-                      `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+                      Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                      The default is `gpt-image-2.6-sunburst`.
 
                       - `string`
 
-                      - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                      - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                        The image generation model to use. One of `gpt-image-1-mini`,
-                        `gpt-image-1.5`, `gpt-image-2`,
-                        `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                        `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                        `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                        `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                        `gpt-image-2.6-sunburst`.
+                        Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                        The default is `gpt-image-2.6-sunburst`.
 
-                        `gpt-image-1` was shut down on October 23, 2026. Use
-                        `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                        - `"gpt-image-1"`
-
-                        - `"gpt-image-1-mini"`
-
-                        - `"gpt-image-2"`
-
-                        - `"gpt-image-2-2026-04-21"`
+                        - `"gpt-image-2.6-sunburst"`
 
                         - `"gpt-image-2.5-sunburst"`
 
@@ -4581,13 +4508,7 @@ Schema name: `ResponseCreatedEvent`
 
                         - `"gpt-image-2.5-flare-2026-09-08"`
 
-                        - `"gpt-image-2.6-sunburst"`
-
                         - `"gpt-image-2.6-flare"`
-
-                        - `"gpt-image-1.5"`
-
-                        - `"chatgpt-image-latest"`
 
                     - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -4630,10 +4551,8 @@ Schema name: `ResponseCreatedEvent`
 
                     - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-                      The quality of the generated image. The GPT image models support `low`,
-                      `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-                      including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-                      Default: `auto`.
+                      Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+                      GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
                       - `"low"`
 
@@ -4649,13 +4568,25 @@ Schema name: `ResponseCreatedEvent`
 
                     - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-                      The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                      Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                      Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                      The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                      until their scheduled shutdown on February 10, 2027.
+                      Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                      between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                      resolutions above `2560x1440` are experimental.
 
                       - `string`
 
                       - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                        The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                        Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                        Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                        The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                        until their scheduled shutdown on February 10, 2027.
+                        Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                        between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                        resolutions above `2560x1440` are experimental.
 
                         - `"1024x1024"`
 
@@ -6025,18 +5956,21 @@ Schema name: `ResponseCreatedEvent`
 
           The call ID, used to map this custom tool call output to a custom tool call.
 
-        - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
           The output from the custom tool call generated by your code.
-          Can be a string or an list of output content.
+          Can be a string or a list of text, image, file, or audio parts.
+          Each audio part contains exactly one file ID or base64 data URL.
+          Submit audio when creating a response over HTTP or WebSocket, counting input
+          tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
           - `StringOutput = string`
 
             A string of the output of the custom tool call.
 
-          - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+          - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-            Text, image, or file output of the custom tool call.
+            Text, image, file, or audio output of the custom tool call.
 
             - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -6049,6 +5983,54 @@ Schema name: `ResponseCreatedEvent`
             - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
               A file input to the model.
+
+            - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+              Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
+
+              - `type: "input_audio" (default: "input_audio")`
+
+                The type of the input item. Always `input_audio`.
+
+                - `"input_audio"`
+
+              - `audio_url: optional string`
+
+                The base64-encoded audio data URL.
+
+                `format: uri`
+
+              - `file_id: optional string`
+
+                The ID of the uploaded audio file.
+
+              - `format: optional object { type, sample_rate }`
+
+                - `type: string`
+
+                  The source encoding, such as audio/pcm or audio/wav.
+
+                - `sample_rate: optional integer`
+
+                  The source sample rate in Hz for raw audio.
+
+              - `prompt_cache_breakpoint: optional object { mode, ttl }  or null`
+
+                Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+
+                - `mode: "explicit" (default: "explicit")`
+
+                  The breakpoint mode. Always `explicit`.
+
+                  - `"explicit"`
+
+                - `ttl: optional "30m" or "12h"`
+
+                  The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
+
+                  - `"30m"`
+
+                  - `"12h"`
 
         - `type: "custom_tool_call_output"`
 
@@ -6246,21 +6228,17 @@ Schema name: `ResponseCreatedEvent`
     characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
     to browse and compare available models.
 
-    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
-    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
-    supported explicit model ID available to your project. For response creation requests,
-    choose an access_programs.cyber value compatible with the model and your approved access.
-    See https://developers.openai.com/api/docs/guides/daybreak.
+    For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
     - `string`
 
-    - `"gpt-6-astra" or "gpt-6.2-astra" or "gpt-6.3-astra" or 90 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 17 more`
+
+      - `"gpt-6.3-astra"`
 
       - `"gpt-6-astra"`
 
       - `"gpt-6.2-astra"`
-
-      - `"gpt-6.3-astra"`
 
       - `"gpt-6.1-sol"`
 
@@ -6286,199 +6264,21 @@ Schema name: `ResponseCreatedEvent`
 
       - `"gpt-5.4-mini"`
 
-      - `"gpt-5.4-nano"`
-
       - `"gpt-5.4-mini-2026-03-17"`
-
-      - `"gpt-5.4-nano-2026-03-17"`
-
-      - `"gpt-5.3-chat-latest"`
 
       - `"gpt-5.2"`
 
       - `"gpt-5.2-2025-12-11"`
 
-      - `"gpt-5.2-chat-latest"`
-
       - `"gpt-5.2-pro"`
 
       - `"gpt-5.2-pro-2025-12-11"`
 
-      - `"gpt-5.1"`
-
-      - `"gpt-5.1-2025-11-13"`
-
-      - `"gpt-5.1-codex"`
-
-      - `"gpt-5.1-mini"`
-
-      - `"gpt-5.1-chat-latest"`
-
-      - `"gpt-5"`
-
-      - `"gpt-5-mini"`
-
-      - `"gpt-5-nano"`
-
-      - `"gpt-5-2025-08-07"`
-
-      - `"gpt-5-mini-2025-08-07"`
-
-      - `"gpt-5-nano-2025-08-07"`
-
-      - `"gpt-5-chat-latest"`
-
-      - `"gpt-4.1"`
-
-      - `"gpt-4.1-mini"`
-
-      - `"gpt-4.1-nano"`
-
-      - `"gpt-4.1-2025-04-14"`
-
-      - `"gpt-4.1-mini-2025-04-14"`
-
-      - `"gpt-4.1-nano-2025-04-14"`
-
-      - `"o4-mini"`
-
-      - `"o4-mini-2025-04-16"`
-
-      - `"o3"`
-
-      - `"o3-2025-04-16"`
-
-      - `"o3-mini"`
-
-      - `"o3-mini-2025-01-31"`
-
-      - `"o1"`
-
-      - `"o1-2024-12-17"`
-
-      - `"o1-preview"`
-
-      - `"o1-preview-2024-09-12"`
-
-      - `"o1-mini"`
-
-      - `"o1-mini-2024-09-12"`
-
-      - `"gpt-4o"`
-
-      - `"gpt-4o-2024-11-20"`
-
-      - `"gpt-4o-2024-08-06"`
-
-      - `"gpt-4o-2024-05-13"`
-
-      - `"gpt-audio-mini"`
-
-      - `"gpt-audio-mini-2025-12-15"`
-
-      - `"gpt-4o-audio-preview"`
-
-      - `"gpt-4o-audio-preview-2024-10-01"`
-
-      - `"gpt-4o-audio-preview-2024-12-17"`
-
-      - `"gpt-4o-audio-preview-2025-06-03"`
-
-      - `"gpt-4o-mini-audio-preview"`
-
-      - `"gpt-4o-mini-audio-preview-2024-12-17"`
-
-      - `"gpt-4o-search-preview"`
-
-      - `"gpt-4o-mini-search-preview"`
-
-      - `"gpt-4o-search-preview-2025-03-11"`
-
-      - `"gpt-4o-mini-search-preview-2025-03-11"`
-
-      - `"chatgpt-4o-latest"`
-
-      - `"codex-mini-latest"`
-
-      - `"gpt-4o-mini"`
-
-      - `"gpt-4o-mini-2024-07-18"`
-
-      - `"gpt-4-turbo"`
-
-      - `"gpt-4-turbo-2024-04-09"`
-
-      - `"gpt-4-0125-preview"`
-
-      - `"gpt-4-turbo-preview"`
-
-      - `"gpt-4-1106-preview"`
-
-      - `"gpt-4-vision-preview"`
-
-      - `"gpt-4"`
-
-      - `"gpt-4-0314"`
-
-      - `"gpt-4-0613"`
-
-      - `"gpt-4-32k"`
-
-      - `"gpt-4-32k-0314"`
-
-      - `"gpt-4-32k-0613"`
-
-      - `"gpt-3.5-turbo"`
-
-      - `"gpt-3.5-turbo-16k"`
-
-      - `"gpt-3.5-turbo-0301"`
-
-      - `"gpt-3.5-turbo-0613"`
-
-      - `"gpt-3.5-turbo-1106"`
-
-      - `"gpt-3.5-turbo-0125"`
-
-      - `"gpt-3.5-turbo-16k-0613"`
-
-    - `ResponsesOnlyModel = "o1-pro" or "o1-pro-2025-03-19" or "o3-pro" or 28 more`
-
-      - `"o1-pro"`
-
-      - `"o1-pro-2025-03-19"`
-
-      - `"o3-pro"`
-
-      - `"o3-pro-2025-06-10"`
-
-      - `"o3-deep-research"`
-
-      - `"o3-deep-research-2025-06-26"`
-
-      - `"o4-mini-deep-research"`
-
-      - `"o4-mini-deep-research-2025-06-26"`
-
-      - `"computer-use-preview"`
-
-      - `"computer-use-preview-2025-03-11"`
+    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
 
       - `"gpt-5.5-pro"`
 
       - `"gpt-5.5-pro-2026-04-23"`
-
-      - `"gpt-5-codex"`
-
-      - `"gpt-5-pro"`
-
-      - `"gpt-5-pro-2025-10-06"`
-
-      - `"gpt-5.1-codex-max"`
-
-      - `"gpt-daybreak-blue-latest"`
-
-      - `"gpt-daybreak-red-latest"`
 
       - `"gpt-5.6-cyber"`
 
@@ -6671,18 +6471,21 @@ Schema name: `ResponseCreatedEvent`
 
         The unique ID of the function call tool output.
 
-      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
         The output from the function call generated by your code.
-        Can be a string or an list of output content.
+        Can be a string or a list of text, image, file, or audio parts.
+        Each audio part contains exactly one file ID or base64 data URL.
+        Submit audio when creating a response over HTTP or WebSocket, counting input
+        tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
         - `StringOutput = string`
 
           A string of the output of the function call.
 
-        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-          Text, image, or file output of the function call.
+          Text, image, file, or audio output of the function call.
 
           - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -6695,6 +6498,10 @@ Schema name: `ResponseCreatedEvent`
           - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
             A file input to the model.
+
+          - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+            Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
 
       - `status: "in_progress" or "completed" or "incomplete"`
 
@@ -8270,18 +8077,21 @@ Schema name: `ResponseCreatedEvent`
 
         The call ID, used to map this custom tool call output to a custom tool call.
 
-      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
         The output from the custom tool call generated by your code.
-        Can be a string or an list of output content.
+        Can be a string or a list of text, image, file, or audio parts.
+        Each audio part contains exactly one file ID or base64 data URL.
+        Submit audio when creating a response over HTTP or WebSocket, counting input
+        tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
         - `StringOutput = string`
 
           A string of the output of the custom tool call.
 
-        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-          Text, image, or file output of the custom tool call.
+          Text, image, file, or audio output of the custom tool call.
 
           - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -8294,6 +8104,10 @@ Schema name: `ResponseCreatedEvent`
           - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
             A file input to the model.
+
+          - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+            Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
 
       - `status: "in_progress" or "completed" or "incomplete"`
 
@@ -9295,13 +9109,8 @@ Schema name: `ResponseCreatedEvent`
 
       - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-        Set the background of the generated image. One of `transparent`, `opaque`,
-        or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-        their `2026-09-08` snapshots, support `opaque` and `transparent`
-        backgrounds. Transparent backgrounds are available for supported GPT Image
-        models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-        preview. When using `transparent`, set the output format to `png` or `webp`.
-        Default: `auto`.
+        Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+        use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
         - `"transparent"`
 
@@ -9339,7 +9148,7 @@ Schema name: `ResponseCreatedEvent`
 
       - `input_fidelity: optional "high" or "low" or null`
 
-        Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+        Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
         - `"high"`
 
@@ -9358,41 +9167,19 @@ Schema name: `ResponseCreatedEvent`
 
           Base64-encoded mask image.
 
-      - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+      - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-        The image generation model to use. One of `gpt-image-1-mini`,
-        `gpt-image-1.5`, `gpt-image-2`,
-        `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-        `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-        `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-        `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-        `gpt-image-2.6-sunburst`.
-
-        `gpt-image-1` was shut down on October 23, 2026. Use
-        `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+        Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+        The default is `gpt-image-2.6-sunburst`.
 
         - `string`
 
-        - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+        - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-          The image generation model to use. One of `gpt-image-1-mini`,
-          `gpt-image-1.5`, `gpt-image-2`,
-          `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-          `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-          `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-          `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-          `gpt-image-2.6-sunburst`.
+          Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+          The default is `gpt-image-2.6-sunburst`.
 
-          `gpt-image-1` was shut down on October 23, 2026. Use
-          `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-          - `"gpt-image-1"`
-
-          - `"gpt-image-1-mini"`
-
-          - `"gpt-image-2"`
-
-          - `"gpt-image-2-2026-04-21"`
+          - `"gpt-image-2.6-sunburst"`
 
           - `"gpt-image-2.5-sunburst"`
 
@@ -9402,13 +9189,7 @@ Schema name: `ResponseCreatedEvent`
 
           - `"gpt-image-2.5-flare-2026-09-08"`
 
-          - `"gpt-image-2.6-sunburst"`
-
           - `"gpt-image-2.6-flare"`
-
-          - `"gpt-image-1.5"`
-
-          - `"chatgpt-image-latest"`
 
       - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -9451,10 +9232,8 @@ Schema name: `ResponseCreatedEvent`
 
       - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-        The quality of the generated image. The GPT image models support `low`,
-        `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-        including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-        Default: `auto`.
+        Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+        GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
         - `"low"`
 
@@ -9470,13 +9249,25 @@ Schema name: `ResponseCreatedEvent`
 
       - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-        The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+        Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+        Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+        The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+        until their scheduled shutdown on February 10, 2027.
+        Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+        between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+        resolutions above `2560x1440` are experimental.
 
         - `string`
 
         - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-          The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+          Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+          Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+          The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+          until their scheduled shutdown on February 10, 2027.
+          Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+          between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+          resolutions above `2560x1440` are experimental.
 
           - `"1024x1024"`
 
@@ -10243,7 +10034,7 @@ Schema name: `ResponseCreatedEvent`
     - If set to 'default', then the request will be processed with the standard pricing and performance for the selected model.
     - If set to '[flex](https://developers.openai.com/api/docs/guides/flex-processing)', then the request will be processed with the Flex Processing service tier.
     - To opt-in to [Fast mode](https://developers.openai.com/api/docs/guides/fast-mode) at the request level, include the `service_tier=fast` or `service_tier=priority` parameter for Responses or Chat Completions. The response will show `service_tier=priority` regardless of if you specify `service_tier=fast` or `priority` in your request.
-    - If set to 'ultrafast', then the request will be processed with the access-controlled Ultrafast Processing service tier. This tier is currently available for `gpt-5.6-sol`; a response served through it will show `service_tier=ultrafast`.
+    - If set to 'ultrafast', then the request will be processed with the access-controlled Ultrafast Processing service tier. Check [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for eligible models and access requirements. A response served through this tier shows `service_tier=ultrafast`.
     - When not set, the default behavior is 'auto'.
 
     When the `service_tier` parameter is set, the response body will include the `service_tier` value based on the processing mode actually used to serve the request. This response value may be different from the value set in the parameter.
@@ -10296,8 +10087,6 @@ Schema name: `ResponseCreatedEvent`
       [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).
 
       The default format is `{ "type": "text" }` with no additional options.
-
-      **Not recommended for gpt-4o and newer models:**
 
       Setting to `{ "type": "json_object" }` enables the older JSON mode, which
       ensures the message the model generates is valid JSON. Using `json_schema`
@@ -10892,8 +10681,8 @@ Schema name: `ResponseInProgressEvent`
         - `phase: optional "commentary" or "final_answer" or null`
 
           Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-          For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-          phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+          When sending follow-up requests, preserve the phase of every assistant message that includes it.
+          Dropping the phase can degrade performance. User messages do not use this field.
 
           - `"commentary"`
 
@@ -11127,8 +10916,8 @@ Schema name: `ResponseInProgressEvent`
         - `phase: optional "commentary" or "final_answer" or null`
 
           Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-          For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-          phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+          When sending follow-up requests, preserve the phase of every assistant message that includes it.
+          Dropping the phase can degrade performance. User messages do not use this field.
 
           - `"commentary"`
 
@@ -12661,13 +12450,8 @@ Schema name: `ResponseInProgressEvent`
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -12705,7 +12489,7 @@ Schema name: `ResponseInProgressEvent`
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -12724,41 +12508,19 @@ Schema name: `ResponseInProgressEvent`
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -12768,13 +12530,7 @@ Schema name: `ResponseInProgressEvent`
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -12817,10 +12573,8 @@ Schema name: `ResponseInProgressEvent`
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -12836,13 +12590,25 @@ Schema name: `ResponseInProgressEvent`
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -13864,13 +13630,8 @@ Schema name: `ResponseInProgressEvent`
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -13908,7 +13669,7 @@ Schema name: `ResponseInProgressEvent`
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -13927,41 +13688,19 @@ Schema name: `ResponseInProgressEvent`
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -13971,13 +13710,7 @@ Schema name: `ResponseInProgressEvent`
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -14020,10 +13753,8 @@ Schema name: `ResponseInProgressEvent`
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -14039,13 +13770,25 @@ Schema name: `ResponseInProgressEvent`
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -14998,13 +14741,8 @@ Schema name: `ResponseInProgressEvent`
 
                     - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-                      Set the background of the generated image. One of `transparent`, `opaque`,
-                      or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-                      their `2026-09-08` snapshots, support `opaque` and `transparent`
-                      backgrounds. Transparent backgrounds are available for supported GPT Image
-                      models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-                      preview. When using `transparent`, set the output format to `png` or `webp`.
-                      Default: `auto`.
+                      Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+                      use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
                       - `"transparent"`
 
@@ -15042,7 +14780,7 @@ Schema name: `ResponseInProgressEvent`
 
                     - `input_fidelity: optional "high" or "low" or null`
 
-                      Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+                      Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
                       - `"high"`
 
@@ -15061,41 +14799,19 @@ Schema name: `ResponseInProgressEvent`
 
                         Base64-encoded mask image.
 
-                    - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                    - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                      The image generation model to use. One of `gpt-image-1-mini`,
-                      `gpt-image-1.5`, `gpt-image-2`,
-                      `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                      `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                      `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                      `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                      `gpt-image-2.6-sunburst`.
-
-                      `gpt-image-1` was shut down on October 23, 2026. Use
-                      `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+                      Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                      The default is `gpt-image-2.6-sunburst`.
 
                       - `string`
 
-                      - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                      - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                        The image generation model to use. One of `gpt-image-1-mini`,
-                        `gpt-image-1.5`, `gpt-image-2`,
-                        `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                        `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                        `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                        `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                        `gpt-image-2.6-sunburst`.
+                        Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                        The default is `gpt-image-2.6-sunburst`.
 
-                        `gpt-image-1` was shut down on October 23, 2026. Use
-                        `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                        - `"gpt-image-1"`
-
-                        - `"gpt-image-1-mini"`
-
-                        - `"gpt-image-2"`
-
-                        - `"gpt-image-2-2026-04-21"`
+                        - `"gpt-image-2.6-sunburst"`
 
                         - `"gpt-image-2.5-sunburst"`
 
@@ -15105,13 +14821,7 @@ Schema name: `ResponseInProgressEvent`
 
                         - `"gpt-image-2.5-flare-2026-09-08"`
 
-                        - `"gpt-image-2.6-sunburst"`
-
                         - `"gpt-image-2.6-flare"`
-
-                        - `"gpt-image-1.5"`
-
-                        - `"chatgpt-image-latest"`
 
                     - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -15154,10 +14864,8 @@ Schema name: `ResponseInProgressEvent`
 
                     - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-                      The quality of the generated image. The GPT image models support `low`,
-                      `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-                      including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-                      Default: `auto`.
+                      Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+                      GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
                       - `"low"`
 
@@ -15173,13 +14881,25 @@ Schema name: `ResponseInProgressEvent`
 
                     - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-                      The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                      Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                      Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                      The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                      until their scheduled shutdown on February 10, 2027.
+                      Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                      between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                      resolutions above `2560x1440` are experimental.
 
                       - `string`
 
                       - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                        The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                        Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                        Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                        The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                        until their scheduled shutdown on February 10, 2027.
+                        Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                        between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                        resolutions above `2560x1440` are experimental.
 
                         - `"1024x1024"`
 
@@ -16549,18 +16269,21 @@ Schema name: `ResponseInProgressEvent`
 
           The call ID, used to map this custom tool call output to a custom tool call.
 
-        - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
           The output from the custom tool call generated by your code.
-          Can be a string or an list of output content.
+          Can be a string or a list of text, image, file, or audio parts.
+          Each audio part contains exactly one file ID or base64 data URL.
+          Submit audio when creating a response over HTTP or WebSocket, counting input
+          tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
           - `StringOutput = string`
 
             A string of the output of the custom tool call.
 
-          - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+          - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-            Text, image, or file output of the custom tool call.
+            Text, image, file, or audio output of the custom tool call.
 
             - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -16573,6 +16296,54 @@ Schema name: `ResponseInProgressEvent`
             - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
               A file input to the model.
+
+            - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+              Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
+
+              - `type: "input_audio" (default: "input_audio")`
+
+                The type of the input item. Always `input_audio`.
+
+                - `"input_audio"`
+
+              - `audio_url: optional string`
+
+                The base64-encoded audio data URL.
+
+                `format: uri`
+
+              - `file_id: optional string`
+
+                The ID of the uploaded audio file.
+
+              - `format: optional object { type, sample_rate }`
+
+                - `type: string`
+
+                  The source encoding, such as audio/pcm or audio/wav.
+
+                - `sample_rate: optional integer`
+
+                  The source sample rate in Hz for raw audio.
+
+              - `prompt_cache_breakpoint: optional object { mode, ttl }  or null`
+
+                Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+
+                - `mode: "explicit" (default: "explicit")`
+
+                  The breakpoint mode. Always `explicit`.
+
+                  - `"explicit"`
+
+                - `ttl: optional "30m" or "12h"`
+
+                  The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
+
+                  - `"30m"`
+
+                  - `"12h"`
 
         - `type: "custom_tool_call_output"`
 
@@ -16770,21 +16541,17 @@ Schema name: `ResponseInProgressEvent`
     characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
     to browse and compare available models.
 
-    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
-    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
-    supported explicit model ID available to your project. For response creation requests,
-    choose an access_programs.cyber value compatible with the model and your approved access.
-    See https://developers.openai.com/api/docs/guides/daybreak.
+    For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
     - `string`
 
-    - `"gpt-6-astra" or "gpt-6.2-astra" or "gpt-6.3-astra" or 90 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 17 more`
+
+      - `"gpt-6.3-astra"`
 
       - `"gpt-6-astra"`
 
       - `"gpt-6.2-astra"`
-
-      - `"gpt-6.3-astra"`
 
       - `"gpt-6.1-sol"`
 
@@ -16810,199 +16577,21 @@ Schema name: `ResponseInProgressEvent`
 
       - `"gpt-5.4-mini"`
 
-      - `"gpt-5.4-nano"`
-
       - `"gpt-5.4-mini-2026-03-17"`
-
-      - `"gpt-5.4-nano-2026-03-17"`
-
-      - `"gpt-5.3-chat-latest"`
 
       - `"gpt-5.2"`
 
       - `"gpt-5.2-2025-12-11"`
 
-      - `"gpt-5.2-chat-latest"`
-
       - `"gpt-5.2-pro"`
 
       - `"gpt-5.2-pro-2025-12-11"`
 
-      - `"gpt-5.1"`
-
-      - `"gpt-5.1-2025-11-13"`
-
-      - `"gpt-5.1-codex"`
-
-      - `"gpt-5.1-mini"`
-
-      - `"gpt-5.1-chat-latest"`
-
-      - `"gpt-5"`
-
-      - `"gpt-5-mini"`
-
-      - `"gpt-5-nano"`
-
-      - `"gpt-5-2025-08-07"`
-
-      - `"gpt-5-mini-2025-08-07"`
-
-      - `"gpt-5-nano-2025-08-07"`
-
-      - `"gpt-5-chat-latest"`
-
-      - `"gpt-4.1"`
-
-      - `"gpt-4.1-mini"`
-
-      - `"gpt-4.1-nano"`
-
-      - `"gpt-4.1-2025-04-14"`
-
-      - `"gpt-4.1-mini-2025-04-14"`
-
-      - `"gpt-4.1-nano-2025-04-14"`
-
-      - `"o4-mini"`
-
-      - `"o4-mini-2025-04-16"`
-
-      - `"o3"`
-
-      - `"o3-2025-04-16"`
-
-      - `"o3-mini"`
-
-      - `"o3-mini-2025-01-31"`
-
-      - `"o1"`
-
-      - `"o1-2024-12-17"`
-
-      - `"o1-preview"`
-
-      - `"o1-preview-2024-09-12"`
-
-      - `"o1-mini"`
-
-      - `"o1-mini-2024-09-12"`
-
-      - `"gpt-4o"`
-
-      - `"gpt-4o-2024-11-20"`
-
-      - `"gpt-4o-2024-08-06"`
-
-      - `"gpt-4o-2024-05-13"`
-
-      - `"gpt-audio-mini"`
-
-      - `"gpt-audio-mini-2025-12-15"`
-
-      - `"gpt-4o-audio-preview"`
-
-      - `"gpt-4o-audio-preview-2024-10-01"`
-
-      - `"gpt-4o-audio-preview-2024-12-17"`
-
-      - `"gpt-4o-audio-preview-2025-06-03"`
-
-      - `"gpt-4o-mini-audio-preview"`
-
-      - `"gpt-4o-mini-audio-preview-2024-12-17"`
-
-      - `"gpt-4o-search-preview"`
-
-      - `"gpt-4o-mini-search-preview"`
-
-      - `"gpt-4o-search-preview-2025-03-11"`
-
-      - `"gpt-4o-mini-search-preview-2025-03-11"`
-
-      - `"chatgpt-4o-latest"`
-
-      - `"codex-mini-latest"`
-
-      - `"gpt-4o-mini"`
-
-      - `"gpt-4o-mini-2024-07-18"`
-
-      - `"gpt-4-turbo"`
-
-      - `"gpt-4-turbo-2024-04-09"`
-
-      - `"gpt-4-0125-preview"`
-
-      - `"gpt-4-turbo-preview"`
-
-      - `"gpt-4-1106-preview"`
-
-      - `"gpt-4-vision-preview"`
-
-      - `"gpt-4"`
-
-      - `"gpt-4-0314"`
-
-      - `"gpt-4-0613"`
-
-      - `"gpt-4-32k"`
-
-      - `"gpt-4-32k-0314"`
-
-      - `"gpt-4-32k-0613"`
-
-      - `"gpt-3.5-turbo"`
-
-      - `"gpt-3.5-turbo-16k"`
-
-      - `"gpt-3.5-turbo-0301"`
-
-      - `"gpt-3.5-turbo-0613"`
-
-      - `"gpt-3.5-turbo-1106"`
-
-      - `"gpt-3.5-turbo-0125"`
-
-      - `"gpt-3.5-turbo-16k-0613"`
-
-    - `ResponsesOnlyModel = "o1-pro" or "o1-pro-2025-03-19" or "o3-pro" or 28 more`
-
-      - `"o1-pro"`
-
-      - `"o1-pro-2025-03-19"`
-
-      - `"o3-pro"`
-
-      - `"o3-pro-2025-06-10"`
-
-      - `"o3-deep-research"`
-
-      - `"o3-deep-research-2025-06-26"`
-
-      - `"o4-mini-deep-research"`
-
-      - `"o4-mini-deep-research-2025-06-26"`
-
-      - `"computer-use-preview"`
-
-      - `"computer-use-preview-2025-03-11"`
+    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
 
       - `"gpt-5.5-pro"`
 
       - `"gpt-5.5-pro-2026-04-23"`
-
-      - `"gpt-5-codex"`
-
-      - `"gpt-5-pro"`
-
-      - `"gpt-5-pro-2025-10-06"`
-
-      - `"gpt-5.1-codex-max"`
-
-      - `"gpt-daybreak-blue-latest"`
-
-      - `"gpt-daybreak-red-latest"`
 
       - `"gpt-5.6-cyber"`
 
@@ -17195,18 +16784,21 @@ Schema name: `ResponseInProgressEvent`
 
         The unique ID of the function call tool output.
 
-      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
         The output from the function call generated by your code.
-        Can be a string or an list of output content.
+        Can be a string or a list of text, image, file, or audio parts.
+        Each audio part contains exactly one file ID or base64 data URL.
+        Submit audio when creating a response over HTTP or WebSocket, counting input
+        tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
         - `StringOutput = string`
 
           A string of the output of the function call.
 
-        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-          Text, image, or file output of the function call.
+          Text, image, file, or audio output of the function call.
 
           - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -17219,6 +16811,10 @@ Schema name: `ResponseInProgressEvent`
           - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
             A file input to the model.
+
+          - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+            Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
 
       - `status: "in_progress" or "completed" or "incomplete"`
 
@@ -18794,18 +18390,21 @@ Schema name: `ResponseInProgressEvent`
 
         The call ID, used to map this custom tool call output to a custom tool call.
 
-      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
         The output from the custom tool call generated by your code.
-        Can be a string or an list of output content.
+        Can be a string or a list of text, image, file, or audio parts.
+        Each audio part contains exactly one file ID or base64 data URL.
+        Submit audio when creating a response over HTTP or WebSocket, counting input
+        tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
         - `StringOutput = string`
 
           A string of the output of the custom tool call.
 
-        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-          Text, image, or file output of the custom tool call.
+          Text, image, file, or audio output of the custom tool call.
 
           - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -18818,6 +18417,10 @@ Schema name: `ResponseInProgressEvent`
           - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
             A file input to the model.
+
+          - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+            Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
 
       - `status: "in_progress" or "completed" or "incomplete"`
 
@@ -19819,13 +19422,8 @@ Schema name: `ResponseInProgressEvent`
 
       - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-        Set the background of the generated image. One of `transparent`, `opaque`,
-        or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-        their `2026-09-08` snapshots, support `opaque` and `transparent`
-        backgrounds. Transparent backgrounds are available for supported GPT Image
-        models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-        preview. When using `transparent`, set the output format to `png` or `webp`.
-        Default: `auto`.
+        Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+        use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
         - `"transparent"`
 
@@ -19863,7 +19461,7 @@ Schema name: `ResponseInProgressEvent`
 
       - `input_fidelity: optional "high" or "low" or null`
 
-        Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+        Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
         - `"high"`
 
@@ -19882,41 +19480,19 @@ Schema name: `ResponseInProgressEvent`
 
           Base64-encoded mask image.
 
-      - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+      - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-        The image generation model to use. One of `gpt-image-1-mini`,
-        `gpt-image-1.5`, `gpt-image-2`,
-        `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-        `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-        `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-        `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-        `gpt-image-2.6-sunburst`.
-
-        `gpt-image-1` was shut down on October 23, 2026. Use
-        `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+        Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+        The default is `gpt-image-2.6-sunburst`.
 
         - `string`
 
-        - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+        - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-          The image generation model to use. One of `gpt-image-1-mini`,
-          `gpt-image-1.5`, `gpt-image-2`,
-          `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-          `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-          `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-          `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-          `gpt-image-2.6-sunburst`.
+          Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+          The default is `gpt-image-2.6-sunburst`.
 
-          `gpt-image-1` was shut down on October 23, 2026. Use
-          `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-          - `"gpt-image-1"`
-
-          - `"gpt-image-1-mini"`
-
-          - `"gpt-image-2"`
-
-          - `"gpt-image-2-2026-04-21"`
+          - `"gpt-image-2.6-sunburst"`
 
           - `"gpt-image-2.5-sunburst"`
 
@@ -19926,13 +19502,7 @@ Schema name: `ResponseInProgressEvent`
 
           - `"gpt-image-2.5-flare-2026-09-08"`
 
-          - `"gpt-image-2.6-sunburst"`
-
           - `"gpt-image-2.6-flare"`
-
-          - `"gpt-image-1.5"`
-
-          - `"chatgpt-image-latest"`
 
       - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -19975,10 +19545,8 @@ Schema name: `ResponseInProgressEvent`
 
       - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-        The quality of the generated image. The GPT image models support `low`,
-        `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-        including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-        Default: `auto`.
+        Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+        GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
         - `"low"`
 
@@ -19994,13 +19562,25 @@ Schema name: `ResponseInProgressEvent`
 
       - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-        The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+        Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+        Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+        The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+        until their scheduled shutdown on February 10, 2027.
+        Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+        between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+        resolutions above `2560x1440` are experimental.
 
         - `string`
 
         - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-          The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+          Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+          Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+          The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+          until their scheduled shutdown on February 10, 2027.
+          Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+          between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+          resolutions above `2560x1440` are experimental.
 
           - `"1024x1024"`
 
@@ -20767,7 +20347,7 @@ Schema name: `ResponseInProgressEvent`
     - If set to 'default', then the request will be processed with the standard pricing and performance for the selected model.
     - If set to '[flex](https://developers.openai.com/api/docs/guides/flex-processing)', then the request will be processed with the Flex Processing service tier.
     - To opt-in to [Fast mode](https://developers.openai.com/api/docs/guides/fast-mode) at the request level, include the `service_tier=fast` or `service_tier=priority` parameter for Responses or Chat Completions. The response will show `service_tier=priority` regardless of if you specify `service_tier=fast` or `priority` in your request.
-    - If set to 'ultrafast', then the request will be processed with the access-controlled Ultrafast Processing service tier. This tier is currently available for `gpt-5.6-sol`; a response served through it will show `service_tier=ultrafast`.
+    - If set to 'ultrafast', then the request will be processed with the access-controlled Ultrafast Processing service tier. Check [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for eligible models and access requirements. A response served through this tier shows `service_tier=ultrafast`.
     - When not set, the default behavior is 'auto'.
 
     When the `service_tier` parameter is set, the response body will include the `service_tier` value based on the processing mode actually used to serve the request. This response value may be different from the value set in the parameter.
@@ -20820,8 +20400,6 @@ Schema name: `ResponseInProgressEvent`
       [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).
 
       The default format is `{ "type": "text" }` with no additional options.
-
-      **Not recommended for gpt-4o and newer models:**
 
       Setting to `{ "type": "json_object" }` enables the older JSON mode, which
       ensures the message the model generates is valid JSON. Using `json_schema`
@@ -21416,8 +20994,8 @@ Schema name: `ResponseCompletedEvent`
         - `phase: optional "commentary" or "final_answer" or null`
 
           Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-          For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-          phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+          When sending follow-up requests, preserve the phase of every assistant message that includes it.
+          Dropping the phase can degrade performance. User messages do not use this field.
 
           - `"commentary"`
 
@@ -21651,8 +21229,8 @@ Schema name: `ResponseCompletedEvent`
         - `phase: optional "commentary" or "final_answer" or null`
 
           Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-          For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-          phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+          When sending follow-up requests, preserve the phase of every assistant message that includes it.
+          Dropping the phase can degrade performance. User messages do not use this field.
 
           - `"commentary"`
 
@@ -23185,13 +22763,8 @@ Schema name: `ResponseCompletedEvent`
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -23229,7 +22802,7 @@ Schema name: `ResponseCompletedEvent`
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -23248,41 +22821,19 @@ Schema name: `ResponseCompletedEvent`
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -23292,13 +22843,7 @@ Schema name: `ResponseCompletedEvent`
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -23341,10 +22886,8 @@ Schema name: `ResponseCompletedEvent`
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -23360,13 +22903,25 @@ Schema name: `ResponseCompletedEvent`
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -24388,13 +23943,8 @@ Schema name: `ResponseCompletedEvent`
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -24432,7 +23982,7 @@ Schema name: `ResponseCompletedEvent`
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -24451,41 +24001,19 @@ Schema name: `ResponseCompletedEvent`
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -24495,13 +24023,7 @@ Schema name: `ResponseCompletedEvent`
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -24544,10 +24066,8 @@ Schema name: `ResponseCompletedEvent`
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -24563,13 +24083,25 @@ Schema name: `ResponseCompletedEvent`
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -25522,13 +25054,8 @@ Schema name: `ResponseCompletedEvent`
 
                     - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-                      Set the background of the generated image. One of `transparent`, `opaque`,
-                      or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-                      their `2026-09-08` snapshots, support `opaque` and `transparent`
-                      backgrounds. Transparent backgrounds are available for supported GPT Image
-                      models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-                      preview. When using `transparent`, set the output format to `png` or `webp`.
-                      Default: `auto`.
+                      Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+                      use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
                       - `"transparent"`
 
@@ -25566,7 +25093,7 @@ Schema name: `ResponseCompletedEvent`
 
                     - `input_fidelity: optional "high" or "low" or null`
 
-                      Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+                      Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
                       - `"high"`
 
@@ -25585,41 +25112,19 @@ Schema name: `ResponseCompletedEvent`
 
                         Base64-encoded mask image.
 
-                    - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                    - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                      The image generation model to use. One of `gpt-image-1-mini`,
-                      `gpt-image-1.5`, `gpt-image-2`,
-                      `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                      `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                      `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                      `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                      `gpt-image-2.6-sunburst`.
-
-                      `gpt-image-1` was shut down on October 23, 2026. Use
-                      `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+                      Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                      The default is `gpt-image-2.6-sunburst`.
 
                       - `string`
 
-                      - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                      - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                        The image generation model to use. One of `gpt-image-1-mini`,
-                        `gpt-image-1.5`, `gpt-image-2`,
-                        `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                        `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                        `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                        `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                        `gpt-image-2.6-sunburst`.
+                        Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                        The default is `gpt-image-2.6-sunburst`.
 
-                        `gpt-image-1` was shut down on October 23, 2026. Use
-                        `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                        - `"gpt-image-1"`
-
-                        - `"gpt-image-1-mini"`
-
-                        - `"gpt-image-2"`
-
-                        - `"gpt-image-2-2026-04-21"`
+                        - `"gpt-image-2.6-sunburst"`
 
                         - `"gpt-image-2.5-sunburst"`
 
@@ -25629,13 +25134,7 @@ Schema name: `ResponseCompletedEvent`
 
                         - `"gpt-image-2.5-flare-2026-09-08"`
 
-                        - `"gpt-image-2.6-sunburst"`
-
                         - `"gpt-image-2.6-flare"`
-
-                        - `"gpt-image-1.5"`
-
-                        - `"chatgpt-image-latest"`
 
                     - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -25678,10 +25177,8 @@ Schema name: `ResponseCompletedEvent`
 
                     - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-                      The quality of the generated image. The GPT image models support `low`,
-                      `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-                      including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-                      Default: `auto`.
+                      Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+                      GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
                       - `"low"`
 
@@ -25697,13 +25194,25 @@ Schema name: `ResponseCompletedEvent`
 
                     - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-                      The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                      Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                      Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                      The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                      until their scheduled shutdown on February 10, 2027.
+                      Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                      between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                      resolutions above `2560x1440` are experimental.
 
                       - `string`
 
                       - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                        The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                        Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                        Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                        The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                        until their scheduled shutdown on February 10, 2027.
+                        Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                        between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                        resolutions above `2560x1440` are experimental.
 
                         - `"1024x1024"`
 
@@ -27073,18 +26582,21 @@ Schema name: `ResponseCompletedEvent`
 
           The call ID, used to map this custom tool call output to a custom tool call.
 
-        - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
           The output from the custom tool call generated by your code.
-          Can be a string or an list of output content.
+          Can be a string or a list of text, image, file, or audio parts.
+          Each audio part contains exactly one file ID or base64 data URL.
+          Submit audio when creating a response over HTTP or WebSocket, counting input
+          tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
           - `StringOutput = string`
 
             A string of the output of the custom tool call.
 
-          - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+          - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-            Text, image, or file output of the custom tool call.
+            Text, image, file, or audio output of the custom tool call.
 
             - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -27097,6 +26609,54 @@ Schema name: `ResponseCompletedEvent`
             - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
               A file input to the model.
+
+            - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+              Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
+
+              - `type: "input_audio" (default: "input_audio")`
+
+                The type of the input item. Always `input_audio`.
+
+                - `"input_audio"`
+
+              - `audio_url: optional string`
+
+                The base64-encoded audio data URL.
+
+                `format: uri`
+
+              - `file_id: optional string`
+
+                The ID of the uploaded audio file.
+
+              - `format: optional object { type, sample_rate }`
+
+                - `type: string`
+
+                  The source encoding, such as audio/pcm or audio/wav.
+
+                - `sample_rate: optional integer`
+
+                  The source sample rate in Hz for raw audio.
+
+              - `prompt_cache_breakpoint: optional object { mode, ttl }  or null`
+
+                Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+
+                - `mode: "explicit" (default: "explicit")`
+
+                  The breakpoint mode. Always `explicit`.
+
+                  - `"explicit"`
+
+                - `ttl: optional "30m" or "12h"`
+
+                  The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
+
+                  - `"30m"`
+
+                  - `"12h"`
 
         - `type: "custom_tool_call_output"`
 
@@ -27294,21 +26854,17 @@ Schema name: `ResponseCompletedEvent`
     characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
     to browse and compare available models.
 
-    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
-    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
-    supported explicit model ID available to your project. For response creation requests,
-    choose an access_programs.cyber value compatible with the model and your approved access.
-    See https://developers.openai.com/api/docs/guides/daybreak.
+    For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
     - `string`
 
-    - `"gpt-6-astra" or "gpt-6.2-astra" or "gpt-6.3-astra" or 90 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 17 more`
+
+      - `"gpt-6.3-astra"`
 
       - `"gpt-6-astra"`
 
       - `"gpt-6.2-astra"`
-
-      - `"gpt-6.3-astra"`
 
       - `"gpt-6.1-sol"`
 
@@ -27334,199 +26890,21 @@ Schema name: `ResponseCompletedEvent`
 
       - `"gpt-5.4-mini"`
 
-      - `"gpt-5.4-nano"`
-
       - `"gpt-5.4-mini-2026-03-17"`
-
-      - `"gpt-5.4-nano-2026-03-17"`
-
-      - `"gpt-5.3-chat-latest"`
 
       - `"gpt-5.2"`
 
       - `"gpt-5.2-2025-12-11"`
 
-      - `"gpt-5.2-chat-latest"`
-
       - `"gpt-5.2-pro"`
 
       - `"gpt-5.2-pro-2025-12-11"`
 
-      - `"gpt-5.1"`
-
-      - `"gpt-5.1-2025-11-13"`
-
-      - `"gpt-5.1-codex"`
-
-      - `"gpt-5.1-mini"`
-
-      - `"gpt-5.1-chat-latest"`
-
-      - `"gpt-5"`
-
-      - `"gpt-5-mini"`
-
-      - `"gpt-5-nano"`
-
-      - `"gpt-5-2025-08-07"`
-
-      - `"gpt-5-mini-2025-08-07"`
-
-      - `"gpt-5-nano-2025-08-07"`
-
-      - `"gpt-5-chat-latest"`
-
-      - `"gpt-4.1"`
-
-      - `"gpt-4.1-mini"`
-
-      - `"gpt-4.1-nano"`
-
-      - `"gpt-4.1-2025-04-14"`
-
-      - `"gpt-4.1-mini-2025-04-14"`
-
-      - `"gpt-4.1-nano-2025-04-14"`
-
-      - `"o4-mini"`
-
-      - `"o4-mini-2025-04-16"`
-
-      - `"o3"`
-
-      - `"o3-2025-04-16"`
-
-      - `"o3-mini"`
-
-      - `"o3-mini-2025-01-31"`
-
-      - `"o1"`
-
-      - `"o1-2024-12-17"`
-
-      - `"o1-preview"`
-
-      - `"o1-preview-2024-09-12"`
-
-      - `"o1-mini"`
-
-      - `"o1-mini-2024-09-12"`
-
-      - `"gpt-4o"`
-
-      - `"gpt-4o-2024-11-20"`
-
-      - `"gpt-4o-2024-08-06"`
-
-      - `"gpt-4o-2024-05-13"`
-
-      - `"gpt-audio-mini"`
-
-      - `"gpt-audio-mini-2025-12-15"`
-
-      - `"gpt-4o-audio-preview"`
-
-      - `"gpt-4o-audio-preview-2024-10-01"`
-
-      - `"gpt-4o-audio-preview-2024-12-17"`
-
-      - `"gpt-4o-audio-preview-2025-06-03"`
-
-      - `"gpt-4o-mini-audio-preview"`
-
-      - `"gpt-4o-mini-audio-preview-2024-12-17"`
-
-      - `"gpt-4o-search-preview"`
-
-      - `"gpt-4o-mini-search-preview"`
-
-      - `"gpt-4o-search-preview-2025-03-11"`
-
-      - `"gpt-4o-mini-search-preview-2025-03-11"`
-
-      - `"chatgpt-4o-latest"`
-
-      - `"codex-mini-latest"`
-
-      - `"gpt-4o-mini"`
-
-      - `"gpt-4o-mini-2024-07-18"`
-
-      - `"gpt-4-turbo"`
-
-      - `"gpt-4-turbo-2024-04-09"`
-
-      - `"gpt-4-0125-preview"`
-
-      - `"gpt-4-turbo-preview"`
-
-      - `"gpt-4-1106-preview"`
-
-      - `"gpt-4-vision-preview"`
-
-      - `"gpt-4"`
-
-      - `"gpt-4-0314"`
-
-      - `"gpt-4-0613"`
-
-      - `"gpt-4-32k"`
-
-      - `"gpt-4-32k-0314"`
-
-      - `"gpt-4-32k-0613"`
-
-      - `"gpt-3.5-turbo"`
-
-      - `"gpt-3.5-turbo-16k"`
-
-      - `"gpt-3.5-turbo-0301"`
-
-      - `"gpt-3.5-turbo-0613"`
-
-      - `"gpt-3.5-turbo-1106"`
-
-      - `"gpt-3.5-turbo-0125"`
-
-      - `"gpt-3.5-turbo-16k-0613"`
-
-    - `ResponsesOnlyModel = "o1-pro" or "o1-pro-2025-03-19" or "o3-pro" or 28 more`
-
-      - `"o1-pro"`
-
-      - `"o1-pro-2025-03-19"`
-
-      - `"o3-pro"`
-
-      - `"o3-pro-2025-06-10"`
-
-      - `"o3-deep-research"`
-
-      - `"o3-deep-research-2025-06-26"`
-
-      - `"o4-mini-deep-research"`
-
-      - `"o4-mini-deep-research-2025-06-26"`
-
-      - `"computer-use-preview"`
-
-      - `"computer-use-preview-2025-03-11"`
+    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
 
       - `"gpt-5.5-pro"`
 
       - `"gpt-5.5-pro-2026-04-23"`
-
-      - `"gpt-5-codex"`
-
-      - `"gpt-5-pro"`
-
-      - `"gpt-5-pro-2025-10-06"`
-
-      - `"gpt-5.1-codex-max"`
-
-      - `"gpt-daybreak-blue-latest"`
-
-      - `"gpt-daybreak-red-latest"`
 
       - `"gpt-5.6-cyber"`
 
@@ -27719,18 +27097,21 @@ Schema name: `ResponseCompletedEvent`
 
         The unique ID of the function call tool output.
 
-      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
         The output from the function call generated by your code.
-        Can be a string or an list of output content.
+        Can be a string or a list of text, image, file, or audio parts.
+        Each audio part contains exactly one file ID or base64 data URL.
+        Submit audio when creating a response over HTTP or WebSocket, counting input
+        tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
         - `StringOutput = string`
 
           A string of the output of the function call.
 
-        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-          Text, image, or file output of the function call.
+          Text, image, file, or audio output of the function call.
 
           - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -27743,6 +27124,10 @@ Schema name: `ResponseCompletedEvent`
           - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
             A file input to the model.
+
+          - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+            Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
 
       - `status: "in_progress" or "completed" or "incomplete"`
 
@@ -29318,18 +28703,21 @@ Schema name: `ResponseCompletedEvent`
 
         The call ID, used to map this custom tool call output to a custom tool call.
 
-      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
         The output from the custom tool call generated by your code.
-        Can be a string or an list of output content.
+        Can be a string or a list of text, image, file, or audio parts.
+        Each audio part contains exactly one file ID or base64 data URL.
+        Submit audio when creating a response over HTTP or WebSocket, counting input
+        tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
         - `StringOutput = string`
 
           A string of the output of the custom tool call.
 
-        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-          Text, image, or file output of the custom tool call.
+          Text, image, file, or audio output of the custom tool call.
 
           - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -29342,6 +28730,10 @@ Schema name: `ResponseCompletedEvent`
           - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
             A file input to the model.
+
+          - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+            Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
 
       - `status: "in_progress" or "completed" or "incomplete"`
 
@@ -30343,13 +29735,8 @@ Schema name: `ResponseCompletedEvent`
 
       - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-        Set the background of the generated image. One of `transparent`, `opaque`,
-        or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-        their `2026-09-08` snapshots, support `opaque` and `transparent`
-        backgrounds. Transparent backgrounds are available for supported GPT Image
-        models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-        preview. When using `transparent`, set the output format to `png` or `webp`.
-        Default: `auto`.
+        Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+        use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
         - `"transparent"`
 
@@ -30387,7 +29774,7 @@ Schema name: `ResponseCompletedEvent`
 
       - `input_fidelity: optional "high" or "low" or null`
 
-        Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+        Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
         - `"high"`
 
@@ -30406,41 +29793,19 @@ Schema name: `ResponseCompletedEvent`
 
           Base64-encoded mask image.
 
-      - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+      - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-        The image generation model to use. One of `gpt-image-1-mini`,
-        `gpt-image-1.5`, `gpt-image-2`,
-        `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-        `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-        `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-        `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-        `gpt-image-2.6-sunburst`.
-
-        `gpt-image-1` was shut down on October 23, 2026. Use
-        `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+        Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+        The default is `gpt-image-2.6-sunburst`.
 
         - `string`
 
-        - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+        - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-          The image generation model to use. One of `gpt-image-1-mini`,
-          `gpt-image-1.5`, `gpt-image-2`,
-          `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-          `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-          `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-          `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-          `gpt-image-2.6-sunburst`.
+          Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+          The default is `gpt-image-2.6-sunburst`.
 
-          `gpt-image-1` was shut down on October 23, 2026. Use
-          `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-          - `"gpt-image-1"`
-
-          - `"gpt-image-1-mini"`
-
-          - `"gpt-image-2"`
-
-          - `"gpt-image-2-2026-04-21"`
+          - `"gpt-image-2.6-sunburst"`
 
           - `"gpt-image-2.5-sunburst"`
 
@@ -30450,13 +29815,7 @@ Schema name: `ResponseCompletedEvent`
 
           - `"gpt-image-2.5-flare-2026-09-08"`
 
-          - `"gpt-image-2.6-sunburst"`
-
           - `"gpt-image-2.6-flare"`
-
-          - `"gpt-image-1.5"`
-
-          - `"chatgpt-image-latest"`
 
       - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -30499,10 +29858,8 @@ Schema name: `ResponseCompletedEvent`
 
       - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-        The quality of the generated image. The GPT image models support `low`,
-        `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-        including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-        Default: `auto`.
+        Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+        GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
         - `"low"`
 
@@ -30518,13 +29875,25 @@ Schema name: `ResponseCompletedEvent`
 
       - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-        The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+        Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+        Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+        The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+        until their scheduled shutdown on February 10, 2027.
+        Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+        between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+        resolutions above `2560x1440` are experimental.
 
         - `string`
 
         - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-          The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+          Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+          Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+          The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+          until their scheduled shutdown on February 10, 2027.
+          Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+          between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+          resolutions above `2560x1440` are experimental.
 
           - `"1024x1024"`
 
@@ -31291,7 +30660,7 @@ Schema name: `ResponseCompletedEvent`
     - If set to 'default', then the request will be processed with the standard pricing and performance for the selected model.
     - If set to '[flex](https://developers.openai.com/api/docs/guides/flex-processing)', then the request will be processed with the Flex Processing service tier.
     - To opt-in to [Fast mode](https://developers.openai.com/api/docs/guides/fast-mode) at the request level, include the `service_tier=fast` or `service_tier=priority` parameter for Responses or Chat Completions. The response will show `service_tier=priority` regardless of if you specify `service_tier=fast` or `priority` in your request.
-    - If set to 'ultrafast', then the request will be processed with the access-controlled Ultrafast Processing service tier. This tier is currently available for `gpt-5.6-sol`; a response served through it will show `service_tier=ultrafast`.
+    - If set to 'ultrafast', then the request will be processed with the access-controlled Ultrafast Processing service tier. Check [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for eligible models and access requirements. A response served through this tier shows `service_tier=ultrafast`.
     - When not set, the default behavior is 'auto'.
 
     When the `service_tier` parameter is set, the response body will include the `service_tier` value based on the processing mode actually used to serve the request. This response value may be different from the value set in the parameter.
@@ -31344,8 +30713,6 @@ Schema name: `ResponseCompletedEvent`
       [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).
 
       The default format is `{ "type": "text" }` with no additional options.
-
-      **Not recommended for gpt-4o and newer models:**
 
       Setting to `{ "type": "json_object" }` enables the older JSON mode, which
       ensures the message the model generates is valid JSON. Using `json_schema`
@@ -31964,8 +31331,8 @@ Schema name: `ResponseFailedEvent`
         - `phase: optional "commentary" or "final_answer" or null`
 
           Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-          For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-          phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+          When sending follow-up requests, preserve the phase of every assistant message that includes it.
+          Dropping the phase can degrade performance. User messages do not use this field.
 
           - `"commentary"`
 
@@ -32199,8 +31566,8 @@ Schema name: `ResponseFailedEvent`
         - `phase: optional "commentary" or "final_answer" or null`
 
           Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-          For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-          phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+          When sending follow-up requests, preserve the phase of every assistant message that includes it.
+          Dropping the phase can degrade performance. User messages do not use this field.
 
           - `"commentary"`
 
@@ -33733,13 +33100,8 @@ Schema name: `ResponseFailedEvent`
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -33777,7 +33139,7 @@ Schema name: `ResponseFailedEvent`
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -33796,41 +33158,19 @@ Schema name: `ResponseFailedEvent`
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -33840,13 +33180,7 @@ Schema name: `ResponseFailedEvent`
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -33889,10 +33223,8 @@ Schema name: `ResponseFailedEvent`
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -33908,13 +33240,25 @@ Schema name: `ResponseFailedEvent`
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -34936,13 +34280,8 @@ Schema name: `ResponseFailedEvent`
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -34980,7 +34319,7 @@ Schema name: `ResponseFailedEvent`
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -34999,41 +34338,19 @@ Schema name: `ResponseFailedEvent`
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -35043,13 +34360,7 @@ Schema name: `ResponseFailedEvent`
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -35092,10 +34403,8 @@ Schema name: `ResponseFailedEvent`
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -35111,13 +34420,25 @@ Schema name: `ResponseFailedEvent`
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -36070,13 +35391,8 @@ Schema name: `ResponseFailedEvent`
 
                     - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-                      Set the background of the generated image. One of `transparent`, `opaque`,
-                      or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-                      their `2026-09-08` snapshots, support `opaque` and `transparent`
-                      backgrounds. Transparent backgrounds are available for supported GPT Image
-                      models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-                      preview. When using `transparent`, set the output format to `png` or `webp`.
-                      Default: `auto`.
+                      Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+                      use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
                       - `"transparent"`
 
@@ -36114,7 +35430,7 @@ Schema name: `ResponseFailedEvent`
 
                     - `input_fidelity: optional "high" or "low" or null`
 
-                      Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+                      Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
                       - `"high"`
 
@@ -36133,41 +35449,19 @@ Schema name: `ResponseFailedEvent`
 
                         Base64-encoded mask image.
 
-                    - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                    - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                      The image generation model to use. One of `gpt-image-1-mini`,
-                      `gpt-image-1.5`, `gpt-image-2`,
-                      `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                      `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                      `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                      `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                      `gpt-image-2.6-sunburst`.
-
-                      `gpt-image-1` was shut down on October 23, 2026. Use
-                      `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+                      Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                      The default is `gpt-image-2.6-sunburst`.
 
                       - `string`
 
-                      - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                      - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                        The image generation model to use. One of `gpt-image-1-mini`,
-                        `gpt-image-1.5`, `gpt-image-2`,
-                        `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                        `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                        `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                        `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                        `gpt-image-2.6-sunburst`.
+                        Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                        The default is `gpt-image-2.6-sunburst`.
 
-                        `gpt-image-1` was shut down on October 23, 2026. Use
-                        `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                        - `"gpt-image-1"`
-
-                        - `"gpt-image-1-mini"`
-
-                        - `"gpt-image-2"`
-
-                        - `"gpt-image-2-2026-04-21"`
+                        - `"gpt-image-2.6-sunburst"`
 
                         - `"gpt-image-2.5-sunburst"`
 
@@ -36177,13 +35471,7 @@ Schema name: `ResponseFailedEvent`
 
                         - `"gpt-image-2.5-flare-2026-09-08"`
 
-                        - `"gpt-image-2.6-sunburst"`
-
                         - `"gpt-image-2.6-flare"`
-
-                        - `"gpt-image-1.5"`
-
-                        - `"chatgpt-image-latest"`
 
                     - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -36226,10 +35514,8 @@ Schema name: `ResponseFailedEvent`
 
                     - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-                      The quality of the generated image. The GPT image models support `low`,
-                      `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-                      including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-                      Default: `auto`.
+                      Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+                      GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
                       - `"low"`
 
@@ -36245,13 +35531,25 @@ Schema name: `ResponseFailedEvent`
 
                     - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-                      The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                      Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                      Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                      The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                      until their scheduled shutdown on February 10, 2027.
+                      Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                      between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                      resolutions above `2560x1440` are experimental.
 
                       - `string`
 
                       - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                        The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                        Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                        Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                        The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                        until their scheduled shutdown on February 10, 2027.
+                        Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                        between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                        resolutions above `2560x1440` are experimental.
 
                         - `"1024x1024"`
 
@@ -37621,18 +36919,21 @@ Schema name: `ResponseFailedEvent`
 
           The call ID, used to map this custom tool call output to a custom tool call.
 
-        - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
           The output from the custom tool call generated by your code.
-          Can be a string or an list of output content.
+          Can be a string or a list of text, image, file, or audio parts.
+          Each audio part contains exactly one file ID or base64 data URL.
+          Submit audio when creating a response over HTTP or WebSocket, counting input
+          tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
           - `StringOutput = string`
 
             A string of the output of the custom tool call.
 
-          - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+          - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-            Text, image, or file output of the custom tool call.
+            Text, image, file, or audio output of the custom tool call.
 
             - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -37645,6 +36946,54 @@ Schema name: `ResponseFailedEvent`
             - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
               A file input to the model.
+
+            - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+              Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
+
+              - `type: "input_audio" (default: "input_audio")`
+
+                The type of the input item. Always `input_audio`.
+
+                - `"input_audio"`
+
+              - `audio_url: optional string`
+
+                The base64-encoded audio data URL.
+
+                `format: uri`
+
+              - `file_id: optional string`
+
+                The ID of the uploaded audio file.
+
+              - `format: optional object { type, sample_rate }`
+
+                - `type: string`
+
+                  The source encoding, such as audio/pcm or audio/wav.
+
+                - `sample_rate: optional integer`
+
+                  The source sample rate in Hz for raw audio.
+
+              - `prompt_cache_breakpoint: optional object { mode, ttl }  or null`
+
+                Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+
+                - `mode: "explicit" (default: "explicit")`
+
+                  The breakpoint mode. Always `explicit`.
+
+                  - `"explicit"`
+
+                - `ttl: optional "30m" or "12h"`
+
+                  The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
+
+                  - `"30m"`
+
+                  - `"12h"`
 
         - `type: "custom_tool_call_output"`
 
@@ -37842,21 +37191,17 @@ Schema name: `ResponseFailedEvent`
     characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
     to browse and compare available models.
 
-    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
-    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
-    supported explicit model ID available to your project. For response creation requests,
-    choose an access_programs.cyber value compatible with the model and your approved access.
-    See https://developers.openai.com/api/docs/guides/daybreak.
+    For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
     - `string`
 
-    - `"gpt-6-astra" or "gpt-6.2-astra" or "gpt-6.3-astra" or 90 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 17 more`
+
+      - `"gpt-6.3-astra"`
 
       - `"gpt-6-astra"`
 
       - `"gpt-6.2-astra"`
-
-      - `"gpt-6.3-astra"`
 
       - `"gpt-6.1-sol"`
 
@@ -37882,199 +37227,21 @@ Schema name: `ResponseFailedEvent`
 
       - `"gpt-5.4-mini"`
 
-      - `"gpt-5.4-nano"`
-
       - `"gpt-5.4-mini-2026-03-17"`
-
-      - `"gpt-5.4-nano-2026-03-17"`
-
-      - `"gpt-5.3-chat-latest"`
 
       - `"gpt-5.2"`
 
       - `"gpt-5.2-2025-12-11"`
 
-      - `"gpt-5.2-chat-latest"`
-
       - `"gpt-5.2-pro"`
 
       - `"gpt-5.2-pro-2025-12-11"`
 
-      - `"gpt-5.1"`
-
-      - `"gpt-5.1-2025-11-13"`
-
-      - `"gpt-5.1-codex"`
-
-      - `"gpt-5.1-mini"`
-
-      - `"gpt-5.1-chat-latest"`
-
-      - `"gpt-5"`
-
-      - `"gpt-5-mini"`
-
-      - `"gpt-5-nano"`
-
-      - `"gpt-5-2025-08-07"`
-
-      - `"gpt-5-mini-2025-08-07"`
-
-      - `"gpt-5-nano-2025-08-07"`
-
-      - `"gpt-5-chat-latest"`
-
-      - `"gpt-4.1"`
-
-      - `"gpt-4.1-mini"`
-
-      - `"gpt-4.1-nano"`
-
-      - `"gpt-4.1-2025-04-14"`
-
-      - `"gpt-4.1-mini-2025-04-14"`
-
-      - `"gpt-4.1-nano-2025-04-14"`
-
-      - `"o4-mini"`
-
-      - `"o4-mini-2025-04-16"`
-
-      - `"o3"`
-
-      - `"o3-2025-04-16"`
-
-      - `"o3-mini"`
-
-      - `"o3-mini-2025-01-31"`
-
-      - `"o1"`
-
-      - `"o1-2024-12-17"`
-
-      - `"o1-preview"`
-
-      - `"o1-preview-2024-09-12"`
-
-      - `"o1-mini"`
-
-      - `"o1-mini-2024-09-12"`
-
-      - `"gpt-4o"`
-
-      - `"gpt-4o-2024-11-20"`
-
-      - `"gpt-4o-2024-08-06"`
-
-      - `"gpt-4o-2024-05-13"`
-
-      - `"gpt-audio-mini"`
-
-      - `"gpt-audio-mini-2025-12-15"`
-
-      - `"gpt-4o-audio-preview"`
-
-      - `"gpt-4o-audio-preview-2024-10-01"`
-
-      - `"gpt-4o-audio-preview-2024-12-17"`
-
-      - `"gpt-4o-audio-preview-2025-06-03"`
-
-      - `"gpt-4o-mini-audio-preview"`
-
-      - `"gpt-4o-mini-audio-preview-2024-12-17"`
-
-      - `"gpt-4o-search-preview"`
-
-      - `"gpt-4o-mini-search-preview"`
-
-      - `"gpt-4o-search-preview-2025-03-11"`
-
-      - `"gpt-4o-mini-search-preview-2025-03-11"`
-
-      - `"chatgpt-4o-latest"`
-
-      - `"codex-mini-latest"`
-
-      - `"gpt-4o-mini"`
-
-      - `"gpt-4o-mini-2024-07-18"`
-
-      - `"gpt-4-turbo"`
-
-      - `"gpt-4-turbo-2024-04-09"`
-
-      - `"gpt-4-0125-preview"`
-
-      - `"gpt-4-turbo-preview"`
-
-      - `"gpt-4-1106-preview"`
-
-      - `"gpt-4-vision-preview"`
-
-      - `"gpt-4"`
-
-      - `"gpt-4-0314"`
-
-      - `"gpt-4-0613"`
-
-      - `"gpt-4-32k"`
-
-      - `"gpt-4-32k-0314"`
-
-      - `"gpt-4-32k-0613"`
-
-      - `"gpt-3.5-turbo"`
-
-      - `"gpt-3.5-turbo-16k"`
-
-      - `"gpt-3.5-turbo-0301"`
-
-      - `"gpt-3.5-turbo-0613"`
-
-      - `"gpt-3.5-turbo-1106"`
-
-      - `"gpt-3.5-turbo-0125"`
-
-      - `"gpt-3.5-turbo-16k-0613"`
-
-    - `ResponsesOnlyModel = "o1-pro" or "o1-pro-2025-03-19" or "o3-pro" or 28 more`
-
-      - `"o1-pro"`
-
-      - `"o1-pro-2025-03-19"`
-
-      - `"o3-pro"`
-
-      - `"o3-pro-2025-06-10"`
-
-      - `"o3-deep-research"`
-
-      - `"o3-deep-research-2025-06-26"`
-
-      - `"o4-mini-deep-research"`
-
-      - `"o4-mini-deep-research-2025-06-26"`
-
-      - `"computer-use-preview"`
-
-      - `"computer-use-preview-2025-03-11"`
+    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
 
       - `"gpt-5.5-pro"`
 
       - `"gpt-5.5-pro-2026-04-23"`
-
-      - `"gpt-5-codex"`
-
-      - `"gpt-5-pro"`
-
-      - `"gpt-5-pro-2025-10-06"`
-
-      - `"gpt-5.1-codex-max"`
-
-      - `"gpt-daybreak-blue-latest"`
-
-      - `"gpt-daybreak-red-latest"`
 
       - `"gpt-5.6-cyber"`
 
@@ -38267,18 +37434,21 @@ Schema name: `ResponseFailedEvent`
 
         The unique ID of the function call tool output.
 
-      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
         The output from the function call generated by your code.
-        Can be a string or an list of output content.
+        Can be a string or a list of text, image, file, or audio parts.
+        Each audio part contains exactly one file ID or base64 data URL.
+        Submit audio when creating a response over HTTP or WebSocket, counting input
+        tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
         - `StringOutput = string`
 
           A string of the output of the function call.
 
-        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-          Text, image, or file output of the function call.
+          Text, image, file, or audio output of the function call.
 
           - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -38291,6 +37461,10 @@ Schema name: `ResponseFailedEvent`
           - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
             A file input to the model.
+
+          - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+            Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
 
       - `status: "in_progress" or "completed" or "incomplete"`
 
@@ -39866,18 +39040,21 @@ Schema name: `ResponseFailedEvent`
 
         The call ID, used to map this custom tool call output to a custom tool call.
 
-      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
         The output from the custom tool call generated by your code.
-        Can be a string or an list of output content.
+        Can be a string or a list of text, image, file, or audio parts.
+        Each audio part contains exactly one file ID or base64 data URL.
+        Submit audio when creating a response over HTTP or WebSocket, counting input
+        tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
         - `StringOutput = string`
 
           A string of the output of the custom tool call.
 
-        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-          Text, image, or file output of the custom tool call.
+          Text, image, file, or audio output of the custom tool call.
 
           - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -39890,6 +39067,10 @@ Schema name: `ResponseFailedEvent`
           - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
             A file input to the model.
+
+          - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+            Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
 
       - `status: "in_progress" or "completed" or "incomplete"`
 
@@ -40891,13 +40072,8 @@ Schema name: `ResponseFailedEvent`
 
       - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-        Set the background of the generated image. One of `transparent`, `opaque`,
-        or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-        their `2026-09-08` snapshots, support `opaque` and `transparent`
-        backgrounds. Transparent backgrounds are available for supported GPT Image
-        models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-        preview. When using `transparent`, set the output format to `png` or `webp`.
-        Default: `auto`.
+        Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+        use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
         - `"transparent"`
 
@@ -40935,7 +40111,7 @@ Schema name: `ResponseFailedEvent`
 
       - `input_fidelity: optional "high" or "low" or null`
 
-        Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+        Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
         - `"high"`
 
@@ -40954,41 +40130,19 @@ Schema name: `ResponseFailedEvent`
 
           Base64-encoded mask image.
 
-      - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+      - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-        The image generation model to use. One of `gpt-image-1-mini`,
-        `gpt-image-1.5`, `gpt-image-2`,
-        `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-        `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-        `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-        `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-        `gpt-image-2.6-sunburst`.
-
-        `gpt-image-1` was shut down on October 23, 2026. Use
-        `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+        Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+        The default is `gpt-image-2.6-sunburst`.
 
         - `string`
 
-        - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+        - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-          The image generation model to use. One of `gpt-image-1-mini`,
-          `gpt-image-1.5`, `gpt-image-2`,
-          `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-          `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-          `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-          `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-          `gpt-image-2.6-sunburst`.
+          Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+          The default is `gpt-image-2.6-sunburst`.
 
-          `gpt-image-1` was shut down on October 23, 2026. Use
-          `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-          - `"gpt-image-1"`
-
-          - `"gpt-image-1-mini"`
-
-          - `"gpt-image-2"`
-
-          - `"gpt-image-2-2026-04-21"`
+          - `"gpt-image-2.6-sunburst"`
 
           - `"gpt-image-2.5-sunburst"`
 
@@ -40998,13 +40152,7 @@ Schema name: `ResponseFailedEvent`
 
           - `"gpt-image-2.5-flare-2026-09-08"`
 
-          - `"gpt-image-2.6-sunburst"`
-
           - `"gpt-image-2.6-flare"`
-
-          - `"gpt-image-1.5"`
-
-          - `"chatgpt-image-latest"`
 
       - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -41047,10 +40195,8 @@ Schema name: `ResponseFailedEvent`
 
       - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-        The quality of the generated image. The GPT image models support `low`,
-        `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-        including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-        Default: `auto`.
+        Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+        GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
         - `"low"`
 
@@ -41066,13 +40212,25 @@ Schema name: `ResponseFailedEvent`
 
       - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-        The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+        Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+        Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+        The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+        until their scheduled shutdown on February 10, 2027.
+        Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+        between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+        resolutions above `2560x1440` are experimental.
 
         - `string`
 
         - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-          The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+          Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+          Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+          The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+          until their scheduled shutdown on February 10, 2027.
+          Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+          between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+          resolutions above `2560x1440` are experimental.
 
           - `"1024x1024"`
 
@@ -41839,7 +40997,7 @@ Schema name: `ResponseFailedEvent`
     - If set to 'default', then the request will be processed with the standard pricing and performance for the selected model.
     - If set to '[flex](https://developers.openai.com/api/docs/guides/flex-processing)', then the request will be processed with the Flex Processing service tier.
     - To opt-in to [Fast mode](https://developers.openai.com/api/docs/guides/fast-mode) at the request level, include the `service_tier=fast` or `service_tier=priority` parameter for Responses or Chat Completions. The response will show `service_tier=priority` regardless of if you specify `service_tier=fast` or `priority` in your request.
-    - If set to 'ultrafast', then the request will be processed with the access-controlled Ultrafast Processing service tier. This tier is currently available for `gpt-5.6-sol`; a response served through it will show `service_tier=ultrafast`.
+    - If set to 'ultrafast', then the request will be processed with the access-controlled Ultrafast Processing service tier. Check [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for eligible models and access requirements. A response served through this tier shows `service_tier=ultrafast`.
     - When not set, the default behavior is 'auto'.
 
     When the `service_tier` parameter is set, the response body will include the `service_tier` value based on the processing mode actually used to serve the request. This response value may be different from the value set in the parameter.
@@ -41892,8 +41050,6 @@ Schema name: `ResponseFailedEvent`
       [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).
 
       The default format is `{ "type": "text" }` with no additional options.
-
-      **Not recommended for gpt-4o and newer models:**
 
       Setting to `{ "type": "json_object" }` enables the older JSON mode, which
       ensures the message the model generates is valid JSON. Using `json_schema`
@@ -42492,8 +41648,8 @@ Schema name: `ResponseIncompleteEvent`
         - `phase: optional "commentary" or "final_answer" or null`
 
           Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-          For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-          phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+          When sending follow-up requests, preserve the phase of every assistant message that includes it.
+          Dropping the phase can degrade performance. User messages do not use this field.
 
           - `"commentary"`
 
@@ -42727,8 +41883,8 @@ Schema name: `ResponseIncompleteEvent`
         - `phase: optional "commentary" or "final_answer" or null`
 
           Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-          For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-          phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+          When sending follow-up requests, preserve the phase of every assistant message that includes it.
+          Dropping the phase can degrade performance. User messages do not use this field.
 
           - `"commentary"`
 
@@ -44261,13 +43417,8 @@ Schema name: `ResponseIncompleteEvent`
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -44305,7 +43456,7 @@ Schema name: `ResponseIncompleteEvent`
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -44324,41 +43475,19 @@ Schema name: `ResponseIncompleteEvent`
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -44368,13 +43497,7 @@ Schema name: `ResponseIncompleteEvent`
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -44417,10 +43540,8 @@ Schema name: `ResponseIncompleteEvent`
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -44436,13 +43557,25 @@ Schema name: `ResponseIncompleteEvent`
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -45464,13 +44597,8 @@ Schema name: `ResponseIncompleteEvent`
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -45508,7 +44636,7 @@ Schema name: `ResponseIncompleteEvent`
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -45527,41 +44655,19 @@ Schema name: `ResponseIncompleteEvent`
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -45571,13 +44677,7 @@ Schema name: `ResponseIncompleteEvent`
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -45620,10 +44720,8 @@ Schema name: `ResponseIncompleteEvent`
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -45639,13 +44737,25 @@ Schema name: `ResponseIncompleteEvent`
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -46598,13 +45708,8 @@ Schema name: `ResponseIncompleteEvent`
 
                     - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-                      Set the background of the generated image. One of `transparent`, `opaque`,
-                      or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-                      their `2026-09-08` snapshots, support `opaque` and `transparent`
-                      backgrounds. Transparent backgrounds are available for supported GPT Image
-                      models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-                      preview. When using `transparent`, set the output format to `png` or `webp`.
-                      Default: `auto`.
+                      Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+                      use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
                       - `"transparent"`
 
@@ -46642,7 +45747,7 @@ Schema name: `ResponseIncompleteEvent`
 
                     - `input_fidelity: optional "high" or "low" or null`
 
-                      Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+                      Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
                       - `"high"`
 
@@ -46661,41 +45766,19 @@ Schema name: `ResponseIncompleteEvent`
 
                         Base64-encoded mask image.
 
-                    - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                    - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                      The image generation model to use. One of `gpt-image-1-mini`,
-                      `gpt-image-1.5`, `gpt-image-2`,
-                      `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                      `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                      `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                      `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                      `gpt-image-2.6-sunburst`.
-
-                      `gpt-image-1` was shut down on October 23, 2026. Use
-                      `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+                      Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                      The default is `gpt-image-2.6-sunburst`.
 
                       - `string`
 
-                      - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                      - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                        The image generation model to use. One of `gpt-image-1-mini`,
-                        `gpt-image-1.5`, `gpt-image-2`,
-                        `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                        `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                        `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                        `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                        `gpt-image-2.6-sunburst`.
+                        Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                        The default is `gpt-image-2.6-sunburst`.
 
-                        `gpt-image-1` was shut down on October 23, 2026. Use
-                        `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                        - `"gpt-image-1"`
-
-                        - `"gpt-image-1-mini"`
-
-                        - `"gpt-image-2"`
-
-                        - `"gpt-image-2-2026-04-21"`
+                        - `"gpt-image-2.6-sunburst"`
 
                         - `"gpt-image-2.5-sunburst"`
 
@@ -46705,13 +45788,7 @@ Schema name: `ResponseIncompleteEvent`
 
                         - `"gpt-image-2.5-flare-2026-09-08"`
 
-                        - `"gpt-image-2.6-sunburst"`
-
                         - `"gpt-image-2.6-flare"`
-
-                        - `"gpt-image-1.5"`
-
-                        - `"chatgpt-image-latest"`
 
                     - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -46754,10 +45831,8 @@ Schema name: `ResponseIncompleteEvent`
 
                     - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-                      The quality of the generated image. The GPT image models support `low`,
-                      `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-                      including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-                      Default: `auto`.
+                      Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+                      GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
                       - `"low"`
 
@@ -46773,13 +45848,25 @@ Schema name: `ResponseIncompleteEvent`
 
                     - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-                      The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                      Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                      Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                      The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                      until their scheduled shutdown on February 10, 2027.
+                      Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                      between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                      resolutions above `2560x1440` are experimental.
 
                       - `string`
 
                       - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                        The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                        Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                        Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                        The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                        until their scheduled shutdown on February 10, 2027.
+                        Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                        between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                        resolutions above `2560x1440` are experimental.
 
                         - `"1024x1024"`
 
@@ -48149,18 +47236,21 @@ Schema name: `ResponseIncompleteEvent`
 
           The call ID, used to map this custom tool call output to a custom tool call.
 
-        - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
           The output from the custom tool call generated by your code.
-          Can be a string or an list of output content.
+          Can be a string or a list of text, image, file, or audio parts.
+          Each audio part contains exactly one file ID or base64 data URL.
+          Submit audio when creating a response over HTTP or WebSocket, counting input
+          tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
           - `StringOutput = string`
 
             A string of the output of the custom tool call.
 
-          - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+          - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-            Text, image, or file output of the custom tool call.
+            Text, image, file, or audio output of the custom tool call.
 
             - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -48173,6 +47263,54 @@ Schema name: `ResponseIncompleteEvent`
             - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
               A file input to the model.
+
+            - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+              Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
+
+              - `type: "input_audio" (default: "input_audio")`
+
+                The type of the input item. Always `input_audio`.
+
+                - `"input_audio"`
+
+              - `audio_url: optional string`
+
+                The base64-encoded audio data URL.
+
+                `format: uri`
+
+              - `file_id: optional string`
+
+                The ID of the uploaded audio file.
+
+              - `format: optional object { type, sample_rate }`
+
+                - `type: string`
+
+                  The source encoding, such as audio/pcm or audio/wav.
+
+                - `sample_rate: optional integer`
+
+                  The source sample rate in Hz for raw audio.
+
+              - `prompt_cache_breakpoint: optional object { mode, ttl }  or null`
+
+                Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+
+                - `mode: "explicit" (default: "explicit")`
+
+                  The breakpoint mode. Always `explicit`.
+
+                  - `"explicit"`
+
+                - `ttl: optional "30m" or "12h"`
+
+                  The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
+
+                  - `"30m"`
+
+                  - `"12h"`
 
         - `type: "custom_tool_call_output"`
 
@@ -48370,21 +47508,17 @@ Schema name: `ResponseIncompleteEvent`
     characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
     to browse and compare available models.
 
-    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
-    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
-    supported explicit model ID available to your project. For response creation requests,
-    choose an access_programs.cyber value compatible with the model and your approved access.
-    See https://developers.openai.com/api/docs/guides/daybreak.
+    For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
     - `string`
 
-    - `"gpt-6-astra" or "gpt-6.2-astra" or "gpt-6.3-astra" or 90 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 17 more`
+
+      - `"gpt-6.3-astra"`
 
       - `"gpt-6-astra"`
 
       - `"gpt-6.2-astra"`
-
-      - `"gpt-6.3-astra"`
 
       - `"gpt-6.1-sol"`
 
@@ -48410,199 +47544,21 @@ Schema name: `ResponseIncompleteEvent`
 
       - `"gpt-5.4-mini"`
 
-      - `"gpt-5.4-nano"`
-
       - `"gpt-5.4-mini-2026-03-17"`
-
-      - `"gpt-5.4-nano-2026-03-17"`
-
-      - `"gpt-5.3-chat-latest"`
 
       - `"gpt-5.2"`
 
       - `"gpt-5.2-2025-12-11"`
 
-      - `"gpt-5.2-chat-latest"`
-
       - `"gpt-5.2-pro"`
 
       - `"gpt-5.2-pro-2025-12-11"`
 
-      - `"gpt-5.1"`
-
-      - `"gpt-5.1-2025-11-13"`
-
-      - `"gpt-5.1-codex"`
-
-      - `"gpt-5.1-mini"`
-
-      - `"gpt-5.1-chat-latest"`
-
-      - `"gpt-5"`
-
-      - `"gpt-5-mini"`
-
-      - `"gpt-5-nano"`
-
-      - `"gpt-5-2025-08-07"`
-
-      - `"gpt-5-mini-2025-08-07"`
-
-      - `"gpt-5-nano-2025-08-07"`
-
-      - `"gpt-5-chat-latest"`
-
-      - `"gpt-4.1"`
-
-      - `"gpt-4.1-mini"`
-
-      - `"gpt-4.1-nano"`
-
-      - `"gpt-4.1-2025-04-14"`
-
-      - `"gpt-4.1-mini-2025-04-14"`
-
-      - `"gpt-4.1-nano-2025-04-14"`
-
-      - `"o4-mini"`
-
-      - `"o4-mini-2025-04-16"`
-
-      - `"o3"`
-
-      - `"o3-2025-04-16"`
-
-      - `"o3-mini"`
-
-      - `"o3-mini-2025-01-31"`
-
-      - `"o1"`
-
-      - `"o1-2024-12-17"`
-
-      - `"o1-preview"`
-
-      - `"o1-preview-2024-09-12"`
-
-      - `"o1-mini"`
-
-      - `"o1-mini-2024-09-12"`
-
-      - `"gpt-4o"`
-
-      - `"gpt-4o-2024-11-20"`
-
-      - `"gpt-4o-2024-08-06"`
-
-      - `"gpt-4o-2024-05-13"`
-
-      - `"gpt-audio-mini"`
-
-      - `"gpt-audio-mini-2025-12-15"`
-
-      - `"gpt-4o-audio-preview"`
-
-      - `"gpt-4o-audio-preview-2024-10-01"`
-
-      - `"gpt-4o-audio-preview-2024-12-17"`
-
-      - `"gpt-4o-audio-preview-2025-06-03"`
-
-      - `"gpt-4o-mini-audio-preview"`
-
-      - `"gpt-4o-mini-audio-preview-2024-12-17"`
-
-      - `"gpt-4o-search-preview"`
-
-      - `"gpt-4o-mini-search-preview"`
-
-      - `"gpt-4o-search-preview-2025-03-11"`
-
-      - `"gpt-4o-mini-search-preview-2025-03-11"`
-
-      - `"chatgpt-4o-latest"`
-
-      - `"codex-mini-latest"`
-
-      - `"gpt-4o-mini"`
-
-      - `"gpt-4o-mini-2024-07-18"`
-
-      - `"gpt-4-turbo"`
-
-      - `"gpt-4-turbo-2024-04-09"`
-
-      - `"gpt-4-0125-preview"`
-
-      - `"gpt-4-turbo-preview"`
-
-      - `"gpt-4-1106-preview"`
-
-      - `"gpt-4-vision-preview"`
-
-      - `"gpt-4"`
-
-      - `"gpt-4-0314"`
-
-      - `"gpt-4-0613"`
-
-      - `"gpt-4-32k"`
-
-      - `"gpt-4-32k-0314"`
-
-      - `"gpt-4-32k-0613"`
-
-      - `"gpt-3.5-turbo"`
-
-      - `"gpt-3.5-turbo-16k"`
-
-      - `"gpt-3.5-turbo-0301"`
-
-      - `"gpt-3.5-turbo-0613"`
-
-      - `"gpt-3.5-turbo-1106"`
-
-      - `"gpt-3.5-turbo-0125"`
-
-      - `"gpt-3.5-turbo-16k-0613"`
-
-    - `ResponsesOnlyModel = "o1-pro" or "o1-pro-2025-03-19" or "o3-pro" or 28 more`
-
-      - `"o1-pro"`
-
-      - `"o1-pro-2025-03-19"`
-
-      - `"o3-pro"`
-
-      - `"o3-pro-2025-06-10"`
-
-      - `"o3-deep-research"`
-
-      - `"o3-deep-research-2025-06-26"`
-
-      - `"o4-mini-deep-research"`
-
-      - `"o4-mini-deep-research-2025-06-26"`
-
-      - `"computer-use-preview"`
-
-      - `"computer-use-preview-2025-03-11"`
+    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
 
       - `"gpt-5.5-pro"`
 
       - `"gpt-5.5-pro-2026-04-23"`
-
-      - `"gpt-5-codex"`
-
-      - `"gpt-5-pro"`
-
-      - `"gpt-5-pro-2025-10-06"`
-
-      - `"gpt-5.1-codex-max"`
-
-      - `"gpt-daybreak-blue-latest"`
-
-      - `"gpt-daybreak-red-latest"`
 
       - `"gpt-5.6-cyber"`
 
@@ -48795,18 +47751,21 @@ Schema name: `ResponseIncompleteEvent`
 
         The unique ID of the function call tool output.
 
-      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
         The output from the function call generated by your code.
-        Can be a string or an list of output content.
+        Can be a string or a list of text, image, file, or audio parts.
+        Each audio part contains exactly one file ID or base64 data URL.
+        Submit audio when creating a response over HTTP or WebSocket, counting input
+        tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
         - `StringOutput = string`
 
           A string of the output of the function call.
 
-        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-          Text, image, or file output of the function call.
+          Text, image, file, or audio output of the function call.
 
           - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -48819,6 +47778,10 @@ Schema name: `ResponseIncompleteEvent`
           - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
             A file input to the model.
+
+          - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+            Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
 
       - `status: "in_progress" or "completed" or "incomplete"`
 
@@ -50394,18 +49357,21 @@ Schema name: `ResponseIncompleteEvent`
 
         The call ID, used to map this custom tool call output to a custom tool call.
 
-      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
         The output from the custom tool call generated by your code.
-        Can be a string or an list of output content.
+        Can be a string or a list of text, image, file, or audio parts.
+        Each audio part contains exactly one file ID or base64 data URL.
+        Submit audio when creating a response over HTTP or WebSocket, counting input
+        tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
         - `StringOutput = string`
 
           A string of the output of the custom tool call.
 
-        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-          Text, image, or file output of the custom tool call.
+          Text, image, file, or audio output of the custom tool call.
 
           - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -50418,6 +49384,10 @@ Schema name: `ResponseIncompleteEvent`
           - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
             A file input to the model.
+
+          - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+            Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
 
       - `status: "in_progress" or "completed" or "incomplete"`
 
@@ -51419,13 +50389,8 @@ Schema name: `ResponseIncompleteEvent`
 
       - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-        Set the background of the generated image. One of `transparent`, `opaque`,
-        or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-        their `2026-09-08` snapshots, support `opaque` and `transparent`
-        backgrounds. Transparent backgrounds are available for supported GPT Image
-        models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-        preview. When using `transparent`, set the output format to `png` or `webp`.
-        Default: `auto`.
+        Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+        use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
         - `"transparent"`
 
@@ -51463,7 +50428,7 @@ Schema name: `ResponseIncompleteEvent`
 
       - `input_fidelity: optional "high" or "low" or null`
 
-        Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+        Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
         - `"high"`
 
@@ -51482,41 +50447,19 @@ Schema name: `ResponseIncompleteEvent`
 
           Base64-encoded mask image.
 
-      - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+      - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-        The image generation model to use. One of `gpt-image-1-mini`,
-        `gpt-image-1.5`, `gpt-image-2`,
-        `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-        `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-        `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-        `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-        `gpt-image-2.6-sunburst`.
-
-        `gpt-image-1` was shut down on October 23, 2026. Use
-        `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+        Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+        The default is `gpt-image-2.6-sunburst`.
 
         - `string`
 
-        - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+        - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-          The image generation model to use. One of `gpt-image-1-mini`,
-          `gpt-image-1.5`, `gpt-image-2`,
-          `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-          `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-          `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-          `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-          `gpt-image-2.6-sunburst`.
+          Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+          The default is `gpt-image-2.6-sunburst`.
 
-          `gpt-image-1` was shut down on October 23, 2026. Use
-          `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-          - `"gpt-image-1"`
-
-          - `"gpt-image-1-mini"`
-
-          - `"gpt-image-2"`
-
-          - `"gpt-image-2-2026-04-21"`
+          - `"gpt-image-2.6-sunburst"`
 
           - `"gpt-image-2.5-sunburst"`
 
@@ -51526,13 +50469,7 @@ Schema name: `ResponseIncompleteEvent`
 
           - `"gpt-image-2.5-flare-2026-09-08"`
 
-          - `"gpt-image-2.6-sunburst"`
-
           - `"gpt-image-2.6-flare"`
-
-          - `"gpt-image-1.5"`
-
-          - `"chatgpt-image-latest"`
 
       - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -51575,10 +50512,8 @@ Schema name: `ResponseIncompleteEvent`
 
       - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-        The quality of the generated image. The GPT image models support `low`,
-        `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-        including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-        Default: `auto`.
+        Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+        GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
         - `"low"`
 
@@ -51594,13 +50529,25 @@ Schema name: `ResponseIncompleteEvent`
 
       - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-        The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+        Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+        Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+        The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+        until their scheduled shutdown on February 10, 2027.
+        Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+        between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+        resolutions above `2560x1440` are experimental.
 
         - `string`
 
         - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-          The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+          Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+          Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+          The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+          until their scheduled shutdown on February 10, 2027.
+          Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+          between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+          resolutions above `2560x1440` are experimental.
 
           - `"1024x1024"`
 
@@ -52367,7 +51314,7 @@ Schema name: `ResponseIncompleteEvent`
     - If set to 'default', then the request will be processed with the standard pricing and performance for the selected model.
     - If set to '[flex](https://developers.openai.com/api/docs/guides/flex-processing)', then the request will be processed with the Flex Processing service tier.
     - To opt-in to [Fast mode](https://developers.openai.com/api/docs/guides/fast-mode) at the request level, include the `service_tier=fast` or `service_tier=priority` parameter for Responses or Chat Completions. The response will show `service_tier=priority` regardless of if you specify `service_tier=fast` or `priority` in your request.
-    - If set to 'ultrafast', then the request will be processed with the access-controlled Ultrafast Processing service tier. This tier is currently available for `gpt-5.6-sol`; a response served through it will show `service_tier=ultrafast`.
+    - If set to 'ultrafast', then the request will be processed with the access-controlled Ultrafast Processing service tier. Check [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for eligible models and access requirements. A response served through this tier shows `service_tier=ultrafast`.
     - When not set, the default behavior is 'auto'.
 
     When the `service_tier` parameter is set, the response body will include the `service_tier` value based on the processing mode actually used to serve the request. This response value may be different from the value set in the parameter.
@@ -52420,8 +51367,6 @@ Schema name: `ResponseIncompleteEvent`
       [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).
 
       The default format is `{ "type": "text" }` with no additional options.
-
-      **Not recommended for gpt-4o and newer models:**
 
       Setting to `{ "type": "json_object" }` enables the older JSON mode, which
       ensures the message the model generates is valid JSON. Using `json_schema`
@@ -52865,8 +51810,8 @@ Schema name: `ResponseOutputItemAddedEvent`
     - `phase: optional "commentary" or "final_answer" or null`
 
       Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-      For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-      phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+      When sending follow-up requests, preserve the phase of every assistant message that includes it.
+      Dropping the phase can degrade performance. User messages do not use this field.
 
       - `"commentary"`
 
@@ -53016,18 +51961,21 @@ Schema name: `ResponseOutputItemAddedEvent`
 
       The unique ID of the function call tool output.
 
-    - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+    - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
       The output from the function call generated by your code.
-      Can be a string or an list of output content.
+      Can be a string or a list of text, image, file, or audio parts.
+      Each audio part contains exactly one file ID or base64 data URL.
+      Submit audio when creating a response over HTTP or WebSocket, counting input
+      tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
       - `StringOutput = string`
 
         A string of the output of the function call.
 
-      - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-        Text, image, or file output of the function call.
+        Text, image, file, or audio output of the function call.
 
         - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -53150,6 +52098,54 @@ Schema name: `ResponseOutputItemAddedEvent`
             The name of the file to be sent to the model.
 
           - `prompt_cache_breakpoint: optional object { mode, ttl }`
+
+            Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+
+            - `mode: "explicit" (default: "explicit")`
+
+              The breakpoint mode. Always `explicit`.
+
+              - `"explicit"`
+
+            - `ttl: optional "30m" or "12h"`
+
+              The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
+
+              - `"30m"`
+
+              - `"12h"`
+
+        - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+          Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
+
+          - `type: "input_audio" (default: "input_audio")`
+
+            The type of the input item. Always `input_audio`.
+
+            - `"input_audio"`
+
+          - `audio_url: optional string`
+
+            The base64-encoded audio data URL.
+
+            `format: uri`
+
+          - `file_id: optional string`
+
+            The ID of the uploaded audio file.
+
+          - `format: optional object { type, sample_rate }`
+
+            - `type: string`
+
+              The source encoding, such as audio/pcm or audio/wav.
+
+            - `sample_rate: optional integer`
+
+              The source sample rate in Hz for raw audio.
+
+          - `prompt_cache_breakpoint: optional object { mode, ttl }  or null`
 
             Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
 
@@ -54623,13 +53619,8 @@ Schema name: `ResponseOutputItemAddedEvent`
 
         - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-          Set the background of the generated image. One of `transparent`, `opaque`,
-          or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-          their `2026-09-08` snapshots, support `opaque` and `transparent`
-          backgrounds. Transparent backgrounds are available for supported GPT Image
-          models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-          preview. When using `transparent`, set the output format to `png` or `webp`.
-          Default: `auto`.
+          Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+          use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
           - `"transparent"`
 
@@ -54667,7 +53658,7 @@ Schema name: `ResponseOutputItemAddedEvent`
 
         - `input_fidelity: optional "high" or "low" or null`
 
-          Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+          Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
           - `"high"`
 
@@ -54686,41 +53677,19 @@ Schema name: `ResponseOutputItemAddedEvent`
 
             Base64-encoded mask image.
 
-        - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+        - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-          The image generation model to use. One of `gpt-image-1-mini`,
-          `gpt-image-1.5`, `gpt-image-2`,
-          `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-          `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-          `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-          `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-          `gpt-image-2.6-sunburst`.
-
-          `gpt-image-1` was shut down on October 23, 2026. Use
-          `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+          Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+          The default is `gpt-image-2.6-sunburst`.
 
           - `string`
 
-          - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+          - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-            The image generation model to use. One of `gpt-image-1-mini`,
-            `gpt-image-1.5`, `gpt-image-2`,
-            `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-            `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-            `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-            `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-            `gpt-image-2.6-sunburst`.
+            Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+            The default is `gpt-image-2.6-sunburst`.
 
-            `gpt-image-1` was shut down on October 23, 2026. Use
-            `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-            - `"gpt-image-1"`
-
-            - `"gpt-image-1-mini"`
-
-            - `"gpt-image-2"`
-
-            - `"gpt-image-2-2026-04-21"`
+            - `"gpt-image-2.6-sunburst"`
 
             - `"gpt-image-2.5-sunburst"`
 
@@ -54730,13 +53699,7 @@ Schema name: `ResponseOutputItemAddedEvent`
 
             - `"gpt-image-2.5-flare-2026-09-08"`
 
-            - `"gpt-image-2.6-sunburst"`
-
             - `"gpt-image-2.6-flare"`
-
-            - `"gpt-image-1.5"`
-
-            - `"chatgpt-image-latest"`
 
         - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -54779,10 +53742,8 @@ Schema name: `ResponseOutputItemAddedEvent`
 
         - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-          The quality of the generated image. The GPT image models support `low`,
-          `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-          including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-          Default: `auto`.
+          Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+          GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
           - `"low"`
 
@@ -54798,13 +53759,25 @@ Schema name: `ResponseOutputItemAddedEvent`
 
         - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-          The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+          Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+          Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+          The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+          until their scheduled shutdown on February 10, 2027.
+          Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+          between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+          resolutions above `2560x1440` are experimental.
 
           - `string`
 
           - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-            The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+            Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+            Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+            The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+            until their scheduled shutdown on February 10, 2027.
+            Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+            between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+            resolutions above `2560x1440` are experimental.
 
             - `"1024x1024"`
 
@@ -56221,18 +55194,21 @@ Schema name: `ResponseOutputItemAddedEvent`
 
       The call ID, used to map this custom tool call output to a custom tool call.
 
-    - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+    - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
       The output from the custom tool call generated by your code.
-      Can be a string or an list of output content.
+      Can be a string or a list of text, image, file, or audio parts.
+      Each audio part contains exactly one file ID or base64 data URL.
+      Submit audio when creating a response over HTTP or WebSocket, counting input
+      tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
       - `StringOutput = string`
 
         A string of the output of the custom tool call.
 
-      - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-        Text, image, or file output of the custom tool call.
+        Text, image, file, or audio output of the custom tool call.
 
         - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -56245,6 +55221,10 @@ Schema name: `ResponseOutputItemAddedEvent`
         - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
           A file input to the model.
+
+        - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+          Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
 
     - `status: "in_progress" or "completed" or "incomplete"`
 
@@ -57102,13 +56082,8 @@ Schema name: `ResponseOutputItemAddedEvent`
 
                 - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-                  Set the background of the generated image. One of `transparent`, `opaque`,
-                  or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-                  their `2026-09-08` snapshots, support `opaque` and `transparent`
-                  backgrounds. Transparent backgrounds are available for supported GPT Image
-                  models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-                  preview. When using `transparent`, set the output format to `png` or `webp`.
-                  Default: `auto`.
+                  Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+                  use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
                   - `"transparent"`
 
@@ -57146,7 +56121,7 @@ Schema name: `ResponseOutputItemAddedEvent`
 
                 - `input_fidelity: optional "high" or "low" or null`
 
-                  Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+                  Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
                   - `"high"`
 
@@ -57165,41 +56140,19 @@ Schema name: `ResponseOutputItemAddedEvent`
 
                     Base64-encoded mask image.
 
-                - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                  The image generation model to use. One of `gpt-image-1-mini`,
-                  `gpt-image-1.5`, `gpt-image-2`,
-                  `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                  `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                  `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                  `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                  `gpt-image-2.6-sunburst`.
-
-                  `gpt-image-1` was shut down on October 23, 2026. Use
-                  `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+                  Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                  The default is `gpt-image-2.6-sunburst`.
 
                   - `string`
 
-                  - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                  - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                    The image generation model to use. One of `gpt-image-1-mini`,
-                    `gpt-image-1.5`, `gpt-image-2`,
-                    `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                    `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                    `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                    `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                    `gpt-image-2.6-sunburst`.
+                    Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                    The default is `gpt-image-2.6-sunburst`.
 
-                    `gpt-image-1` was shut down on October 23, 2026. Use
-                    `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                    - `"gpt-image-1"`
-
-                    - `"gpt-image-1-mini"`
-
-                    - `"gpt-image-2"`
-
-                    - `"gpt-image-2-2026-04-21"`
+                    - `"gpt-image-2.6-sunburst"`
 
                     - `"gpt-image-2.5-sunburst"`
 
@@ -57209,13 +56162,7 @@ Schema name: `ResponseOutputItemAddedEvent`
 
                     - `"gpt-image-2.5-flare-2026-09-08"`
 
-                    - `"gpt-image-2.6-sunburst"`
-
                     - `"gpt-image-2.6-flare"`
-
-                    - `"gpt-image-1.5"`
-
-                    - `"chatgpt-image-latest"`
 
                 - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -57258,10 +56205,8 @@ Schema name: `ResponseOutputItemAddedEvent`
 
                 - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-                  The quality of the generated image. The GPT image models support `low`,
-                  `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-                  including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-                  Default: `auto`.
+                  Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+                  GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
                   - `"low"`
 
@@ -57277,13 +56222,25 @@ Schema name: `ResponseOutputItemAddedEvent`
 
                 - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-                  The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                  Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                  Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                  The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                  until their scheduled shutdown on February 10, 2027.
+                  Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                  between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                  resolutions above `2560x1440` are experimental.
 
                   - `string`
 
                   - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                    The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                    Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                    Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                    The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                    until their scheduled shutdown on February 10, 2027.
+                    Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                    between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                    resolutions above `2560x1440` are experimental.
 
                     - `"1024x1024"`
 
@@ -57966,8 +56923,8 @@ Schema name: `ResponseOutputItemDoneEvent`
     - `phase: optional "commentary" or "final_answer" or null`
 
       Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-      For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-      phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+      When sending follow-up requests, preserve the phase of every assistant message that includes it.
+      Dropping the phase can degrade performance. User messages do not use this field.
 
       - `"commentary"`
 
@@ -58117,18 +57074,21 @@ Schema name: `ResponseOutputItemDoneEvent`
 
       The unique ID of the function call tool output.
 
-    - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+    - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
       The output from the function call generated by your code.
-      Can be a string or an list of output content.
+      Can be a string or a list of text, image, file, or audio parts.
+      Each audio part contains exactly one file ID or base64 data URL.
+      Submit audio when creating a response over HTTP or WebSocket, counting input
+      tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
       - `StringOutput = string`
 
         A string of the output of the function call.
 
-      - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-        Text, image, or file output of the function call.
+        Text, image, file, or audio output of the function call.
 
         - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -58251,6 +57211,54 @@ Schema name: `ResponseOutputItemDoneEvent`
             The name of the file to be sent to the model.
 
           - `prompt_cache_breakpoint: optional object { mode, ttl }`
+
+            Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+
+            - `mode: "explicit" (default: "explicit")`
+
+              The breakpoint mode. Always `explicit`.
+
+              - `"explicit"`
+
+            - `ttl: optional "30m" or "12h"`
+
+              The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
+
+              - `"30m"`
+
+              - `"12h"`
+
+        - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+          Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
+
+          - `type: "input_audio" (default: "input_audio")`
+
+            The type of the input item. Always `input_audio`.
+
+            - `"input_audio"`
+
+          - `audio_url: optional string`
+
+            The base64-encoded audio data URL.
+
+            `format: uri`
+
+          - `file_id: optional string`
+
+            The ID of the uploaded audio file.
+
+          - `format: optional object { type, sample_rate }`
+
+            - `type: string`
+
+              The source encoding, such as audio/pcm or audio/wav.
+
+            - `sample_rate: optional integer`
+
+              The source sample rate in Hz for raw audio.
+
+          - `prompt_cache_breakpoint: optional object { mode, ttl }  or null`
 
             Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
 
@@ -59724,13 +58732,8 @@ Schema name: `ResponseOutputItemDoneEvent`
 
         - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-          Set the background of the generated image. One of `transparent`, `opaque`,
-          or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-          their `2026-09-08` snapshots, support `opaque` and `transparent`
-          backgrounds. Transparent backgrounds are available for supported GPT Image
-          models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-          preview. When using `transparent`, set the output format to `png` or `webp`.
-          Default: `auto`.
+          Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+          use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
           - `"transparent"`
 
@@ -59768,7 +58771,7 @@ Schema name: `ResponseOutputItemDoneEvent`
 
         - `input_fidelity: optional "high" or "low" or null`
 
-          Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+          Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
           - `"high"`
 
@@ -59787,41 +58790,19 @@ Schema name: `ResponseOutputItemDoneEvent`
 
             Base64-encoded mask image.
 
-        - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+        - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-          The image generation model to use. One of `gpt-image-1-mini`,
-          `gpt-image-1.5`, `gpt-image-2`,
-          `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-          `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-          `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-          `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-          `gpt-image-2.6-sunburst`.
-
-          `gpt-image-1` was shut down on October 23, 2026. Use
-          `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+          Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+          The default is `gpt-image-2.6-sunburst`.
 
           - `string`
 
-          - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+          - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-            The image generation model to use. One of `gpt-image-1-mini`,
-            `gpt-image-1.5`, `gpt-image-2`,
-            `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-            `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-            `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-            `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-            `gpt-image-2.6-sunburst`.
+            Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+            The default is `gpt-image-2.6-sunburst`.
 
-            `gpt-image-1` was shut down on October 23, 2026. Use
-            `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-            - `"gpt-image-1"`
-
-            - `"gpt-image-1-mini"`
-
-            - `"gpt-image-2"`
-
-            - `"gpt-image-2-2026-04-21"`
+            - `"gpt-image-2.6-sunburst"`
 
             - `"gpt-image-2.5-sunburst"`
 
@@ -59831,13 +58812,7 @@ Schema name: `ResponseOutputItemDoneEvent`
 
             - `"gpt-image-2.5-flare-2026-09-08"`
 
-            - `"gpt-image-2.6-sunburst"`
-
             - `"gpt-image-2.6-flare"`
-
-            - `"gpt-image-1.5"`
-
-            - `"chatgpt-image-latest"`
 
         - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -59880,10 +58855,8 @@ Schema name: `ResponseOutputItemDoneEvent`
 
         - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-          The quality of the generated image. The GPT image models support `low`,
-          `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-          including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-          Default: `auto`.
+          Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+          GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
           - `"low"`
 
@@ -59899,13 +58872,25 @@ Schema name: `ResponseOutputItemDoneEvent`
 
         - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-          The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+          Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+          Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+          The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+          until their scheduled shutdown on February 10, 2027.
+          Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+          between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+          resolutions above `2560x1440` are experimental.
 
           - `string`
 
           - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-            The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+            Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+            Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+            The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+            until their scheduled shutdown on February 10, 2027.
+            Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+            between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+            resolutions above `2560x1440` are experimental.
 
             - `"1024x1024"`
 
@@ -61322,18 +60307,21 @@ Schema name: `ResponseOutputItemDoneEvent`
 
       The call ID, used to map this custom tool call output to a custom tool call.
 
-    - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+    - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
       The output from the custom tool call generated by your code.
-      Can be a string or an list of output content.
+      Can be a string or a list of text, image, file, or audio parts.
+      Each audio part contains exactly one file ID or base64 data URL.
+      Submit audio when creating a response over HTTP or WebSocket, counting input
+      tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
       - `StringOutput = string`
 
         A string of the output of the custom tool call.
 
-      - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-        Text, image, or file output of the custom tool call.
+        Text, image, file, or audio output of the custom tool call.
 
         - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -61346,6 +60334,10 @@ Schema name: `ResponseOutputItemDoneEvent`
         - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
           A file input to the model.
+
+        - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+          Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
 
     - `status: "in_progress" or "completed" or "incomplete"`
 
@@ -62203,13 +61195,8 @@ Schema name: `ResponseOutputItemDoneEvent`
 
                 - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-                  Set the background of the generated image. One of `transparent`, `opaque`,
-                  or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-                  their `2026-09-08` snapshots, support `opaque` and `transparent`
-                  backgrounds. Transparent backgrounds are available for supported GPT Image
-                  models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-                  preview. When using `transparent`, set the output format to `png` or `webp`.
-                  Default: `auto`.
+                  Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+                  use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
                   - `"transparent"`
 
@@ -62247,7 +61234,7 @@ Schema name: `ResponseOutputItemDoneEvent`
 
                 - `input_fidelity: optional "high" or "low" or null`
 
-                  Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+                  Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
                   - `"high"`
 
@@ -62266,41 +61253,19 @@ Schema name: `ResponseOutputItemDoneEvent`
 
                     Base64-encoded mask image.
 
-                - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                  The image generation model to use. One of `gpt-image-1-mini`,
-                  `gpt-image-1.5`, `gpt-image-2`,
-                  `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                  `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                  `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                  `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                  `gpt-image-2.6-sunburst`.
-
-                  `gpt-image-1` was shut down on October 23, 2026. Use
-                  `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+                  Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                  The default is `gpt-image-2.6-sunburst`.
 
                   - `string`
 
-                  - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                  - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                    The image generation model to use. One of `gpt-image-1-mini`,
-                    `gpt-image-1.5`, `gpt-image-2`,
-                    `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                    `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                    `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                    `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                    `gpt-image-2.6-sunburst`.
+                    Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                    The default is `gpt-image-2.6-sunburst`.
 
-                    `gpt-image-1` was shut down on October 23, 2026. Use
-                    `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                    - `"gpt-image-1"`
-
-                    - `"gpt-image-1-mini"`
-
-                    - `"gpt-image-2"`
-
-                    - `"gpt-image-2-2026-04-21"`
+                    - `"gpt-image-2.6-sunburst"`
 
                     - `"gpt-image-2.5-sunburst"`
 
@@ -62310,13 +61275,7 @@ Schema name: `ResponseOutputItemDoneEvent`
 
                     - `"gpt-image-2.5-flare-2026-09-08"`
 
-                    - `"gpt-image-2.6-sunburst"`
-
                     - `"gpt-image-2.6-flare"`
-
-                    - `"gpt-image-1.5"`
-
-                    - `"chatgpt-image-latest"`
 
                 - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -62359,10 +61318,8 @@ Schema name: `ResponseOutputItemDoneEvent`
 
                 - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-                  The quality of the generated image. The GPT image models support `low`,
-                  `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-                  including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-                  Default: `auto`.
+                  Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+                  GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
                   - `"low"`
 
@@ -62378,13 +61335,25 @@ Schema name: `ResponseOutputItemDoneEvent`
 
                 - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-                  The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                  Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                  Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                  The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                  until their scheduled shutdown on February 10, 2027.
+                  Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                  between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                  resolutions above `2560x1440` are experimental.
 
                   - `string`
 
                   - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                    The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                    Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                    Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                    The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                    until their scheduled shutdown on February 10, 2027.
+                    Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                    between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                    resolutions above `2560x1440` are experimental.
 
                     - `"1024x1024"`
 
@@ -65414,8 +64383,8 @@ Schema name: `ResponseQueuedEvent`
         - `phase: optional "commentary" or "final_answer" or null`
 
           Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-          For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-          phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+          When sending follow-up requests, preserve the phase of every assistant message that includes it.
+          Dropping the phase can degrade performance. User messages do not use this field.
 
           - `"commentary"`
 
@@ -65649,8 +64618,8 @@ Schema name: `ResponseQueuedEvent`
         - `phase: optional "commentary" or "final_answer" or null`
 
           Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-          For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-          phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+          When sending follow-up requests, preserve the phase of every assistant message that includes it.
+          Dropping the phase can degrade performance. User messages do not use this field.
 
           - `"commentary"`
 
@@ -67183,13 +66152,8 @@ Schema name: `ResponseQueuedEvent`
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -67227,7 +66191,7 @@ Schema name: `ResponseQueuedEvent`
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -67246,41 +66210,19 @@ Schema name: `ResponseQueuedEvent`
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -67290,13 +66232,7 @@ Schema name: `ResponseQueuedEvent`
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -67339,10 +66275,8 @@ Schema name: `ResponseQueuedEvent`
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -67358,13 +66292,25 @@ Schema name: `ResponseQueuedEvent`
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -68386,13 +67332,8 @@ Schema name: `ResponseQueuedEvent`
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -68430,7 +67371,7 @@ Schema name: `ResponseQueuedEvent`
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -68449,41 +67390,19 @@ Schema name: `ResponseQueuedEvent`
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -68493,13 +67412,7 @@ Schema name: `ResponseQueuedEvent`
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -68542,10 +67455,8 @@ Schema name: `ResponseQueuedEvent`
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -68561,13 +67472,25 @@ Schema name: `ResponseQueuedEvent`
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -69520,13 +68443,8 @@ Schema name: `ResponseQueuedEvent`
 
                     - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-                      Set the background of the generated image. One of `transparent`, `opaque`,
-                      or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-                      their `2026-09-08` snapshots, support `opaque` and `transparent`
-                      backgrounds. Transparent backgrounds are available for supported GPT Image
-                      models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-                      preview. When using `transparent`, set the output format to `png` or `webp`.
-                      Default: `auto`.
+                      Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+                      use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
                       - `"transparent"`
 
@@ -69564,7 +68482,7 @@ Schema name: `ResponseQueuedEvent`
 
                     - `input_fidelity: optional "high" or "low" or null`
 
-                      Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+                      Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
                       - `"high"`
 
@@ -69583,41 +68501,19 @@ Schema name: `ResponseQueuedEvent`
 
                         Base64-encoded mask image.
 
-                    - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                    - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                      The image generation model to use. One of `gpt-image-1-mini`,
-                      `gpt-image-1.5`, `gpt-image-2`,
-                      `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                      `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                      `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                      `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                      `gpt-image-2.6-sunburst`.
-
-                      `gpt-image-1` was shut down on October 23, 2026. Use
-                      `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+                      Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                      The default is `gpt-image-2.6-sunburst`.
 
                       - `string`
 
-                      - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+                      - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                        The image generation model to use. One of `gpt-image-1-mini`,
-                        `gpt-image-1.5`, `gpt-image-2`,
-                        `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                        `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                        `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                        `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                        `gpt-image-2.6-sunburst`.
+                        Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                        The default is `gpt-image-2.6-sunburst`.
 
-                        `gpt-image-1` was shut down on October 23, 2026. Use
-                        `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                        - `"gpt-image-1"`
-
-                        - `"gpt-image-1-mini"`
-
-                        - `"gpt-image-2"`
-
-                        - `"gpt-image-2-2026-04-21"`
+                        - `"gpt-image-2.6-sunburst"`
 
                         - `"gpt-image-2.5-sunburst"`
 
@@ -69627,13 +68523,7 @@ Schema name: `ResponseQueuedEvent`
 
                         - `"gpt-image-2.5-flare-2026-09-08"`
 
-                        - `"gpt-image-2.6-sunburst"`
-
                         - `"gpt-image-2.6-flare"`
-
-                        - `"gpt-image-1.5"`
-
-                        - `"chatgpt-image-latest"`
 
                     - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -69676,10 +68566,8 @@ Schema name: `ResponseQueuedEvent`
 
                     - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-                      The quality of the generated image. The GPT image models support `low`,
-                      `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-                      including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-                      Default: `auto`.
+                      Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+                      GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
                       - `"low"`
 
@@ -69695,13 +68583,25 @@ Schema name: `ResponseQueuedEvent`
 
                     - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-                      The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                      Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                      Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                      The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                      until their scheduled shutdown on February 10, 2027.
+                      Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                      between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                      resolutions above `2560x1440` are experimental.
 
                       - `string`
 
                       - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                        The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                        Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                        Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                        The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                        until their scheduled shutdown on February 10, 2027.
+                        Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                        between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                        resolutions above `2560x1440` are experimental.
 
                         - `"1024x1024"`
 
@@ -71071,18 +69971,21 @@ Schema name: `ResponseQueuedEvent`
 
           The call ID, used to map this custom tool call output to a custom tool call.
 
-        - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
           The output from the custom tool call generated by your code.
-          Can be a string or an list of output content.
+          Can be a string or a list of text, image, file, or audio parts.
+          Each audio part contains exactly one file ID or base64 data URL.
+          Submit audio when creating a response over HTTP or WebSocket, counting input
+          tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
           - `StringOutput = string`
 
             A string of the output of the custom tool call.
 
-          - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+          - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-            Text, image, or file output of the custom tool call.
+            Text, image, file, or audio output of the custom tool call.
 
             - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -71095,6 +69998,54 @@ Schema name: `ResponseQueuedEvent`
             - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
               A file input to the model.
+
+            - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+              Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
+
+              - `type: "input_audio" (default: "input_audio")`
+
+                The type of the input item. Always `input_audio`.
+
+                - `"input_audio"`
+
+              - `audio_url: optional string`
+
+                The base64-encoded audio data URL.
+
+                `format: uri`
+
+              - `file_id: optional string`
+
+                The ID of the uploaded audio file.
+
+              - `format: optional object { type, sample_rate }`
+
+                - `type: string`
+
+                  The source encoding, such as audio/pcm or audio/wav.
+
+                - `sample_rate: optional integer`
+
+                  The source sample rate in Hz for raw audio.
+
+              - `prompt_cache_breakpoint: optional object { mode, ttl }  or null`
+
+                Marks the exact end of a reusable prompt prefix. When `ttl` is omitted, the breakpoint inherits the request's `prompt_cache_options.ttl`; the boundary is not rounded to a token block.
+
+                - `mode: "explicit" (default: "explicit")`
+
+                  The breakpoint mode. Always `explicit`.
+
+                  - `"explicit"`
+
+                - `ttl: optional "30m" or "12h"`
+
+                  The minimum lifetime of this cache breakpoint. Defaults to the request TTL.
+
+                  - `"30m"`
+
+                  - `"12h"`
 
         - `type: "custom_tool_call_output"`
 
@@ -71292,21 +70243,17 @@ Schema name: `ResponseQueuedEvent`
     characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)
     to browse and compare available models.
 
-    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
-    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
-    supported explicit model ID available to your project. For response creation requests,
-    choose an access_programs.cyber value compatible with the model and your approved access.
-    See https://developers.openai.com/api/docs/guides/daybreak.
+    For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
     - `string`
 
-    - `"gpt-6-astra" or "gpt-6.2-astra" or "gpt-6.3-astra" or 90 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 17 more`
+
+      - `"gpt-6.3-astra"`
 
       - `"gpt-6-astra"`
 
       - `"gpt-6.2-astra"`
-
-      - `"gpt-6.3-astra"`
 
       - `"gpt-6.1-sol"`
 
@@ -71332,199 +70279,21 @@ Schema name: `ResponseQueuedEvent`
 
       - `"gpt-5.4-mini"`
 
-      - `"gpt-5.4-nano"`
-
       - `"gpt-5.4-mini-2026-03-17"`
-
-      - `"gpt-5.4-nano-2026-03-17"`
-
-      - `"gpt-5.3-chat-latest"`
 
       - `"gpt-5.2"`
 
       - `"gpt-5.2-2025-12-11"`
 
-      - `"gpt-5.2-chat-latest"`
-
       - `"gpt-5.2-pro"`
 
       - `"gpt-5.2-pro-2025-12-11"`
 
-      - `"gpt-5.1"`
-
-      - `"gpt-5.1-2025-11-13"`
-
-      - `"gpt-5.1-codex"`
-
-      - `"gpt-5.1-mini"`
-
-      - `"gpt-5.1-chat-latest"`
-
-      - `"gpt-5"`
-
-      - `"gpt-5-mini"`
-
-      - `"gpt-5-nano"`
-
-      - `"gpt-5-2025-08-07"`
-
-      - `"gpt-5-mini-2025-08-07"`
-
-      - `"gpt-5-nano-2025-08-07"`
-
-      - `"gpt-5-chat-latest"`
-
-      - `"gpt-4.1"`
-
-      - `"gpt-4.1-mini"`
-
-      - `"gpt-4.1-nano"`
-
-      - `"gpt-4.1-2025-04-14"`
-
-      - `"gpt-4.1-mini-2025-04-14"`
-
-      - `"gpt-4.1-nano-2025-04-14"`
-
-      - `"o4-mini"`
-
-      - `"o4-mini-2025-04-16"`
-
-      - `"o3"`
-
-      - `"o3-2025-04-16"`
-
-      - `"o3-mini"`
-
-      - `"o3-mini-2025-01-31"`
-
-      - `"o1"`
-
-      - `"o1-2024-12-17"`
-
-      - `"o1-preview"`
-
-      - `"o1-preview-2024-09-12"`
-
-      - `"o1-mini"`
-
-      - `"o1-mini-2024-09-12"`
-
-      - `"gpt-4o"`
-
-      - `"gpt-4o-2024-11-20"`
-
-      - `"gpt-4o-2024-08-06"`
-
-      - `"gpt-4o-2024-05-13"`
-
-      - `"gpt-audio-mini"`
-
-      - `"gpt-audio-mini-2025-12-15"`
-
-      - `"gpt-4o-audio-preview"`
-
-      - `"gpt-4o-audio-preview-2024-10-01"`
-
-      - `"gpt-4o-audio-preview-2024-12-17"`
-
-      - `"gpt-4o-audio-preview-2025-06-03"`
-
-      - `"gpt-4o-mini-audio-preview"`
-
-      - `"gpt-4o-mini-audio-preview-2024-12-17"`
-
-      - `"gpt-4o-search-preview"`
-
-      - `"gpt-4o-mini-search-preview"`
-
-      - `"gpt-4o-search-preview-2025-03-11"`
-
-      - `"gpt-4o-mini-search-preview-2025-03-11"`
-
-      - `"chatgpt-4o-latest"`
-
-      - `"codex-mini-latest"`
-
-      - `"gpt-4o-mini"`
-
-      - `"gpt-4o-mini-2024-07-18"`
-
-      - `"gpt-4-turbo"`
-
-      - `"gpt-4-turbo-2024-04-09"`
-
-      - `"gpt-4-0125-preview"`
-
-      - `"gpt-4-turbo-preview"`
-
-      - `"gpt-4-1106-preview"`
-
-      - `"gpt-4-vision-preview"`
-
-      - `"gpt-4"`
-
-      - `"gpt-4-0314"`
-
-      - `"gpt-4-0613"`
-
-      - `"gpt-4-32k"`
-
-      - `"gpt-4-32k-0314"`
-
-      - `"gpt-4-32k-0613"`
-
-      - `"gpt-3.5-turbo"`
-
-      - `"gpt-3.5-turbo-16k"`
-
-      - `"gpt-3.5-turbo-0301"`
-
-      - `"gpt-3.5-turbo-0613"`
-
-      - `"gpt-3.5-turbo-1106"`
-
-      - `"gpt-3.5-turbo-0125"`
-
-      - `"gpt-3.5-turbo-16k-0613"`
-
-    - `ResponsesOnlyModel = "o1-pro" or "o1-pro-2025-03-19" or "o3-pro" or 28 more`
-
-      - `"o1-pro"`
-
-      - `"o1-pro-2025-03-19"`
-
-      - `"o3-pro"`
-
-      - `"o3-pro-2025-06-10"`
-
-      - `"o3-deep-research"`
-
-      - `"o3-deep-research-2025-06-26"`
-
-      - `"o4-mini-deep-research"`
-
-      - `"o4-mini-deep-research-2025-06-26"`
-
-      - `"computer-use-preview"`
-
-      - `"computer-use-preview-2025-03-11"`
+    - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
 
       - `"gpt-5.5-pro"`
 
       - `"gpt-5.5-pro-2026-04-23"`
-
-      - `"gpt-5-codex"`
-
-      - `"gpt-5-pro"`
-
-      - `"gpt-5-pro-2025-10-06"`
-
-      - `"gpt-5.1-codex-max"`
-
-      - `"gpt-daybreak-blue-latest"`
-
-      - `"gpt-daybreak-red-latest"`
 
       - `"gpt-5.6-cyber"`
 
@@ -71717,18 +70486,21 @@ Schema name: `ResponseQueuedEvent`
 
         The unique ID of the function call tool output.
 
-      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
         The output from the function call generated by your code.
-        Can be a string or an list of output content.
+        Can be a string or a list of text, image, file, or audio parts.
+        Each audio part contains exactly one file ID or base64 data URL.
+        Submit audio when creating a response over HTTP or WebSocket, counting input
+        tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
         - `StringOutput = string`
 
           A string of the output of the function call.
 
-        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-          Text, image, or file output of the function call.
+          Text, image, file, or audio output of the function call.
 
           - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -71741,6 +70513,10 @@ Schema name: `ResponseQueuedEvent`
           - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
             A file input to the model.
+
+          - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+            Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
 
       - `status: "in_progress" or "completed" or "incomplete"`
 
@@ -73316,18 +72092,21 @@ Schema name: `ResponseQueuedEvent`
 
         The call ID, used to map this custom tool call output to a custom tool call.
 
-      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+      - `output: string or array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
         The output from the custom tool call generated by your code.
-        Can be a string or an list of output content.
+        Can be a string or a list of text, image, file, or audio parts.
+        Each audio part contains exactly one file ID or base64 data URL.
+        Submit audio when creating a response over HTTP or WebSocket, counting input
+        tokens, or compacting. Steering and direct Conversations writes do not support tool audio.
 
         - `StringOutput = string`
 
           A string of the output of the custom tool call.
 
-        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile`
+        - `OutputContentList = array of ResponseInputText or ResponseInputImage or ResponseInputFile or ResponseToolAudio`
 
-          Text, image, or file output of the custom tool call.
+          Text, image, file, or audio output of the custom tool call.
 
           - `ResponseInputText object { text, type, prompt_cache_breakpoint }`
 
@@ -73340,6 +72119,10 @@ Schema name: `ResponseQueuedEvent`
           - `ResponseInputFile object { type, detail, file_data, 4 more }`
 
             A file input to the model.
+
+          - `ResponseToolAudio object { type, audio_url, file_id, 2 more }`
+
+            Each recording has exactly one uploaded file ID or base64 data URL. Submit tool audio when creating a response over HTTP or WebSocket (`response.create`), counting input tokens, or compacting. `response.steer` and direct Conversations writes do not support tool audio.
 
       - `status: "in_progress" or "completed" or "incomplete"`
 
@@ -74341,13 +73124,8 @@ Schema name: `ResponseQueuedEvent`
 
       - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-        Set the background of the generated image. One of `transparent`, `opaque`,
-        or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-        their `2026-09-08` snapshots, support `opaque` and `transparent`
-        backgrounds. Transparent backgrounds are available for supported GPT Image
-        models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-        preview. When using `transparent`, set the output format to `png` or `webp`.
-        Default: `auto`.
+        Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+        use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
         - `"transparent"`
 
@@ -74385,7 +73163,7 @@ Schema name: `ResponseQueuedEvent`
 
       - `input_fidelity: optional "high" or "low" or null`
 
-        Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+        Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
         - `"high"`
 
@@ -74404,41 +73182,19 @@ Schema name: `ResponseQueuedEvent`
 
           Base64-encoded mask image.
 
-      - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+      - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-        The image generation model to use. One of `gpt-image-1-mini`,
-        `gpt-image-1.5`, `gpt-image-2`,
-        `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-        `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-        `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-        `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-        `gpt-image-2.6-sunburst`.
-
-        `gpt-image-1` was shut down on October 23, 2026. Use
-        `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+        Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+        The default is `gpt-image-2.6-sunburst`.
 
         - `string`
 
-        - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+        - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-          The image generation model to use. One of `gpt-image-1-mini`,
-          `gpt-image-1.5`, `gpt-image-2`,
-          `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-          `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-          `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-          `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-          `gpt-image-2.6-sunburst`.
+          Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+          The default is `gpt-image-2.6-sunburst`.
 
-          `gpt-image-1` was shut down on October 23, 2026. Use
-          `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-          - `"gpt-image-1"`
-
-          - `"gpt-image-1-mini"`
-
-          - `"gpt-image-2"`
-
-          - `"gpt-image-2-2026-04-21"`
+          - `"gpt-image-2.6-sunburst"`
 
           - `"gpt-image-2.5-sunburst"`
 
@@ -74448,13 +73204,7 @@ Schema name: `ResponseQueuedEvent`
 
           - `"gpt-image-2.5-flare-2026-09-08"`
 
-          - `"gpt-image-2.6-sunburst"`
-
           - `"gpt-image-2.6-flare"`
-
-          - `"gpt-image-1.5"`
-
-          - `"chatgpt-image-latest"`
 
       - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -74497,10 +73247,8 @@ Schema name: `ResponseQueuedEvent`
 
       - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-        The quality of the generated image. The GPT image models support `low`,
-        `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-        including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-        Default: `auto`.
+        Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+        GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
         - `"low"`
 
@@ -74516,13 +73264,25 @@ Schema name: `ResponseQueuedEvent`
 
       - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-        The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+        Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+        Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+        The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+        until their scheduled shutdown on February 10, 2027.
+        Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+        between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+        resolutions above `2560x1440` are experimental.
 
         - `string`
 
         - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-          The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+          Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+          Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+          The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+          until their scheduled shutdown on February 10, 2027.
+          Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+          between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+          resolutions above `2560x1440` are experimental.
 
           - `"1024x1024"`
 
@@ -75289,7 +74049,7 @@ Schema name: `ResponseQueuedEvent`
     - If set to 'default', then the request will be processed with the standard pricing and performance for the selected model.
     - If set to '[flex](https://developers.openai.com/api/docs/guides/flex-processing)', then the request will be processed with the Flex Processing service tier.
     - To opt-in to [Fast mode](https://developers.openai.com/api/docs/guides/fast-mode) at the request level, include the `service_tier=fast` or `service_tier=priority` parameter for Responses or Chat Completions. The response will show `service_tier=priority` regardless of if you specify `service_tier=fast` or `priority` in your request.
-    - If set to 'ultrafast', then the request will be processed with the access-controlled Ultrafast Processing service tier. This tier is currently available for `gpt-5.6-sol`; a response served through it will show `service_tier=ultrafast`.
+    - If set to 'ultrafast', then the request will be processed with the access-controlled Ultrafast Processing service tier. Check [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for eligible models and access requirements. A response served through this tier shows `service_tier=ultrafast`.
     - When not set, the default behavior is 'auto'.
 
     When the `service_tier` parameter is set, the response body will include the `service_tier` value based on the processing mode actually used to serve the request. This response value may be different from the value set in the parameter.
@@ -75342,8 +74102,6 @@ Schema name: `ResponseQueuedEvent`
       [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).
 
       The default format is `{ "type": "text" }` with no additional options.
-
-      **Not recommended for gpt-4o and newer models:**
 
       Setting to `{ "type": "json_object" }` enables the older JSON mode, which
       ensures the message the model generates is valid JSON. Using `json_schema`

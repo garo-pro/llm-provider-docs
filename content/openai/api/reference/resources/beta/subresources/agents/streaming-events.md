@@ -2029,7 +2029,7 @@ Schema name: `SessionEventAgentSessionCreated`
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 
@@ -6177,7 +6177,7 @@ Schema name: `SessionEventAgentSessionExpired`
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 
@@ -7510,7 +7510,7 @@ Schema name: `SessionEventAgentSessionIdle`
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 
@@ -8843,7 +8843,7 @@ Schema name: `SessionEventAgentSessionBudgetReached`
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 
@@ -10176,7 +10176,7 @@ Schema name: `SessionEventAgentSessionInProgress`
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 
@@ -11509,7 +11509,7 @@ Schema name: `SessionEventAgentSessionRequiresAction`
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 
@@ -12842,7 +12842,7 @@ Schema name: `SessionEventAgentSessionFailed`
 
         - `HostedSkillReference object { description, name, skill_id, 2 more }`
 
-          A skill installed from the Skills API.
+          A skill installed by reference.
 
           - `description: string`
 

@@ -97,11 +97,15 @@ The sign-in flow reaches `login.microsoftonline.com` in addition to your Microso
 
 ### Route requests through a gateway
 
-To send Microsoft Foundry traffic through a gateway or proxy you operate, such as Azure API Management in front of the resource, set `inferenceFoundryBaseUrl` (**Azure AI Foundry base URL**) to the gateway's base URL including any path, for example `https://llm-gateway.example.com/foundry`. The gateway's base URL replaces the default `https://<resource-name>.services.ai.azure.com/anthropic` endpoint in the Claude and Code tabs. `inferenceFoundryBaseUrl` takes the same value as Claude Code's `ANTHROPIC_FOUNDRY_BASE_URL`, so you can use one value for both settings. `inferenceFoundryResource` is still required. The value must use `https`, except that a value from an MDM profile or the local configuration file may use `http` for a proxy that listens on the device's own loopback address. A bootstrap server response cannot deliver a loopback value.
+To send Microsoft Foundry traffic through a gateway or proxy you operate, such as Azure API Management in front of the resource, set `inferenceFoundryBaseUrl` (**Azure AI Foundry base URL**) to the gateway's base URL including any path, for example `https://llm-gateway.example.com/foundry`. `inferenceFoundryResource` is still required.
+
+* **Effect**: the gateway's base URL replaces the default `https://<resource-name>.services.ai.azure.com/anthropic` endpoint in the Claude and Code tabs.
+* **Value**: `inferenceFoundryBaseUrl` takes the same value as Claude Code's `ANTHROPIC_FOUNDRY_BASE_URL`, so you can use one value for both settings. The value must use `https`, except that a value from an MDM profile or the local configuration file may use `http` for a proxy that listens on the device's own loopback address. A bootstrap server response cannot deliver a loopback value.
+* **Delivery**: you can set `inferenceFoundryBaseUrl` in an MDM profile, in the local configuration file, or from a [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md). From a bootstrap server, `inferenceFoundryBaseUrl` is one of the [keys that require user consent](https://claude.com/docs/third-party/claude-desktop/bootstrap.md#keys-that-require-user-consent).
 
 The app sends the gateway the same credential it would send Microsoft Foundry: the API key, the credential helper's output, or, with in-app sign-in, each user's Entra ID token issued for the Azure Cognitive Services audience. A gateway that validates tokens must therefore accept that audience. If you want users to sign in against your own API's app registration instead, for example to map app roles to gateway policy, use the [gateway provider](https://claude.com/docs/third-party/claude-desktop/gateway.md) with its [Entra ID sign-in](https://claude.com/docs/third-party/claude-desktop/gateway-sso.md) rather than the Microsoft Foundry provider.
 
-You can set `inferenceFoundryBaseUrl` in an MDM profile, in the local configuration file, or from a [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md). From a bootstrap server, `inferenceFoundryBaseUrl` is one of the [keys that require user consent](https://claude.com/docs/third-party/claude-desktop/bootstrap.md#keys-that-require-user-consent). The Claude add-in for Microsoft 365 does not apply `inferenceFoundryBaseUrl` yet and keeps calling the resource endpoint directly; if the add-in must also go through your gateway, configure the add-in's own gateway mode.
+The Claude add-in for Microsoft 365 does not apply `inferenceFoundryBaseUrl` yet and keeps calling the resource endpoint directly. If the add-in must also go through your gateway, see [Route Foundry direct through your own gateway](https://claude.com/docs/office-agents/third-party-platforms.md#route-foundry-direct-through-your-own-gateway) in the add-in's setup guide.
 
 ## Configure the app
 
@@ -211,20 +215,28 @@ One of: `device-code`, `browser`, `broker`
 
 You must also set `inferenceModels` to a list of Microsoft Foundry deployment names. See the [Configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencemodels).
 
+### Review of shell commands in Manual mode
+
+In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual** mode asks your cloud provider to review Claude's shell commands and the sub-agents that Claude starts, even where [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `false`. That includes a scheduled task's runs, and a chat where [advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis) is on. No Claude Desktop setting turns this review off.
+
+* **What the provider receives**: each request of such a session describes the session, with details such as folder paths and a user name.
+* **If the review flags a command**: the command doesn't run, and Claude doesn't ask the user.
+* **If a command gets no verdict**: your [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy) decides. By default, the command runs. With `Bash` set to `"ask"`, Claude asks the user first.
+* **If you send requests through your own proxy**: have the proxy pass each request through unchanged. If the proxy refuses requests that ask for the review, turns in the Claude tab can fail.
+
 ## Troubleshoot
 
 To check each key's value and whether the provider settings are valid, see [Verifying the deployment](https://claude.com/docs/third-party/claude-desktop/installation.md#verifying-the-deployment). To find out why the app doesn't enter 3P mode, see [Troubleshoot installation and setup](https://claude.com/docs/third-party/claude-desktop/installation-troubleshooting.md#the-app-shows-the-claude-ai-sign-in-screen). Application log locations are listed in [User identity and local data](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives).
 
-If sign-in fails at the token step, confirm the **Azure Cognitive Services** permission is granted and consented on the app registration. For the device-code flow, also confirm **Allow public client flows** is enabled.
+### Entra ID sign-in fails
 
-If sign-in fails with error code `AADSTS650057`, the **user\_impersonation** permission is missing from the app registration. Add it under **API permissions**.
+Find the error in this list. To change the app registration, open it under **App registrations** in the [Microsoft Entra admin center](https://entra.microsoft.com).
 
-If sign-in fails with error code `AADSTS65001`, neither an administrator nor the user has consented to the **user\_impersonation** permission. Select **Grant admin consent** on the **API permissions** page, or have the user accept the consent prompt if your tenant allows user consent.
-
-If browser-flow sign-in fails in the browser with error code `AADSTS50011`, the redirect URI is missing from the app registration or does not match. Add `http://127.0.0.1/callback` under **Authentication → Mobile and desktop applications**, using the literal address `127.0.0.1`, not `localhost`.
-
-If the browser shows the confirmation page but in-app sign-in still fails, with error code `AADSTS7000218` in the application logs, the redirect URI is registered under the **Web** platform. Move it under **Mobile and desktop applications**.
-
-For broker-flow sign-in failures (error codes `AADSTS50011`, `AADSTS900971`, `AADSTS7000218`, or a message that the OS identity broker is unavailable), see [Troubleshoot](https://claude.com/docs/third-party/claude-desktop/entra-broker.md#troubleshoot) on the OS identity broker page. To unblock a device that cannot meet the broker requirements, set `inferenceFoundryAuthFlow` to `browser` for that device instead.
+* **A failure at the token step**: confirm the **Azure Cognitive Services** permission is granted and consented on the app registration. For the device-code flow, also confirm **Allow public client flows** is enabled.
+* **`AADSTS650057`**: the **user\_impersonation** permission is missing from the app registration. Add it under **API permissions**.
+* **`AADSTS65001`**: neither an administrator nor the user has consented to the **user\_impersonation** permission. Select **Grant admin consent** on the **API permissions** page, or have the user accept the consent prompt if your tenant allows user consent.
+* **`AADSTS50011` in the browser, with the browser flow**: the redirect URI is missing from the app registration or does not match. Add `http://127.0.0.1/callback` under **Authentication > Mobile and desktop applications**, using the literal address `127.0.0.1`, not `localhost`.
+* **`AADSTS7000218` in the application logs, after the browser shows the confirmation page**: the redirect URI is registered under the **Web** platform. Move it under **Mobile and desktop applications**.
+* **A failure with the broker flow**: for `AADSTS50011`, `AADSTS900971`, `AADSTS7000218`, or a message that the OS identity broker is unavailable, see [Troubleshoot](https://claude.com/docs/third-party/claude-desktop/entra-broker.md#troubleshoot) on the OS identity broker page. To unblock a device that cannot meet the broker requirements, set `inferenceFoundryAuthFlow` to `browser` for that device instead.
 
 Each sign-in attempt has a time limit: five minutes for the device-code and broker flows and ten minutes for the browser flow. If the user does not finish within the limit, the attempt fails and the user can click **Sign in with Microsoft** to start again.

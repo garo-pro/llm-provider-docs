@@ -175,6 +175,20 @@ HTTP status 403, error code `ip_not_in_allowed_range`
 
     - `error_code: "ip_not_in_allowed_range"`
 
+### BetaOrganizationMCPServersDisabledError
+
+HTTP status 403, error code `organization_mcp_servers_disabled`
+
+- `class BetaOrganizationMCPServersDisabledError extends PermissionDeniedError`
+
+  An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
+
+  - `errorCode: "organization_mcp_servers_disabled"`
+
+  - `details: BetaOrganizationMCPServersDisabledErrorDetails`
+
+    - `error_code: "organization_mcp_servers_disabled"`
+
 ### BetaRemoteSessionsNotEnabledError
 
 HTTP status 403, error code `remote_sessions_not_enabled`
@@ -430,82 +444,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 ```ts
 /** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers?sdk_languages=typescript) for how to send them and where to find the name a feature needs. */
-type AnthropicBeta =
-  | (string & {})
-  | "computer-use-2024-10-22"
-  | "computer-use-2025-01-24"
-  | "output-128k-2025-02-19"
-  | "mcp-client-2025-04-04"
-  | "mcp-client-2025-11-20"
-  | "dev-full-thinking-2025-05-14"
-  | "interleaved-thinking-2025-05-14"
-  | "code-execution-2025-05-22"
-  | "context-1m-2025-08-07"
-  | "context-management-2025-06-27"
-  | "model-context-window-exceeded-2025-08-26"
-  | "fast-mode-2026-02-01"
-  | "output-300k-2026-03-24"
-  | "user-profiles-2026-03-24"
-  | "user-profiles-2026-08-18"
-  | "user-profiles-2026-09-04"
-  | "advisor-tool-2026-03-01"
-  | "managed-agents-2026-04-01"
-  | "dreaming-2026-04-21"
-  | "thinking-token-count-2026-05-13"
-  | "server-side-fallback-2026-06-01"
-  | "server-side-fallback-2026-07-01"
-  | "fallback-credit-2026-06-01"
-  | "fallback-credit-2026-07-01"
-  | "agent-memory-2026-07-22"
-  | "mid-conversation-tool-changes-2026-07-01"
-  | "compact-2026-01-12"
-  | "computer-use-2025-11-24"
-  | "mcp-tunnels-2026-06-22"
-  | "structured-outputs-2025-11-13"
-  | "task-budgets-2026-03-13"
-  | "thinking-display-updates-2026-08-18"
-  | "mid-conversation-output-config-2026-07-01"
-  | "thinking-binding-controls-2026-08-01"
-  | "mid-conversation-system-clear-at-2026-08-21"
-  | "compact-2026-09-04"
-  | "inline-tools-2026-09-15"
-  | "mcp-client-2026-09-15"
-  | "ce-plugins-2026-09-01"
-  | "spend-limit-reads-2026-09-26"
-  | "telemetry-destinations-2026-08-11"
-  | "webhooks-2026-10-07"
-  | "admin-user-sign-out-2026-10-08"
-  | "message-threads-2026-08-12"
-  | "analytics-usage-cost-2026-08-24"
-  | "experimental-claude-tag-2026-10-21"
-  | "admin-ip-allowlist-2026-10-22"
-  | "ce-claude-code-managed-settings-2026-10-06"
-  | "ce-connectors-2026-09-16"
-  | "ce-project-tags-2026-10-09"
-  | "efs-2026-10-01"
-  | "google-managed-data-controls-2026-09-01"
-  | "platform-efs-attestation-2026-11-05"
-  | "user-profiles-billing-2026-10-01"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "message-batches-2024-09-24"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "prompt-caching-2024-07-31"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "pdfs-2024-09-25"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "token-counting-2024-11-01"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "token-efficient-tools-2025-02-19"
-  /** @deprecated Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14 */
-  | "files-api-2025-04-14"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "extended-cache-ttl-2025-04-11"
-  /** @deprecated Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02 */
-  | "skills-2025-10-02"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "cache-diagnosis-2026-04-07"
-  /** @deprecated This value is no longer needed. Remove it from your requests. */
-  | "ce-user-management-2026-07-13";
+type AnthropicBeta = (string & {}) | "computer-use-2024-10-22" | "computer-use-2025-01-24" | "output-128k-2025-02-19" | "mcp-client-2025-04-04" | "mcp-client-2025-11-20" | "dev-full-thinking-2025-05-14" | "interleaved-thinking-2025-05-14" | "code-execution-2025-05-22" | "context-1m-2025-08-07" | "context-management-2025-06-27" | "model-context-window-exceeded-2025-08-26" | "fast-mode-2026-02-01" | "output-300k-2026-03-24" | "user-profiles-2026-03-24" | "user-profiles-2026-08-18" | "user-profiles-2026-09-04" | "advisor-tool-2026-03-01" | "managed-agents-2026-04-01" | "dreaming-2026-04-21" | "thinking-token-count-2026-05-13" | "server-side-fallback-2026-06-01" | "server-side-fallback-2026-07-01" | "fallback-credit-2026-06-01" | "fallback-credit-2026-07-01" | "agent-memory-2026-07-22" | "mid-conversation-tool-changes-2026-07-01" | "compact-2026-01-12" | "computer-use-2025-11-24" | "mcp-tunnels-2026-06-22" | "structured-outputs-2025-11-13" | "task-budgets-2026-03-13" | "thinking-display-updates-2026-08-18" | "mid-conversation-output-config-2026-07-01" | "thinking-binding-controls-2026-08-01" | "mid-conversation-system-clear-at-2026-08-21" | "compact-2026-09-04" | "inline-tools-2026-09-15" | "mcp-client-2026-09-15" | "ce-plugins-2026-09-01" | "spend-limit-reads-2026-09-26" | "telemetry-destinations-2026-08-11" | "webhooks-2026-10-07" | "admin-user-sign-out-2026-10-08" | "message-threads-2026-08-12" | "analytics-usage-cost-2026-08-24" | "experimental-claude-tag-2026-10-21" | "admin-ip-allowlist-2026-10-22" | "ce-claude-code-managed-settings-2026-10-06" | "ce-connectors-2026-09-16" | "ce-project-tags-2026-10-09" | "efs-2026-10-01" | "google-managed-data-controls-2026-09-01" | "platform-efs-attestation-2026-11-05" | "user-profiles-billing-2026-10-01";
 
 interface BetaModelCapabilities {
   /** Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model. */
@@ -1278,6 +1217,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `LinkedBillingRequiredError` (HTTP status 403, error code `linked_billing_required`)
 
   The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+
+- `BetaOrganizationMCPServersDisabledError` (HTTP status 403, error code `organization_mcp_servers_disabled`)
+
+  An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
+
+- `OrganizationMediaURLsDisabledError` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
 
 - `UserProfileBillingNotAuthorizedError` (HTTP status 403, error code `user_profile_billing_not_authorized`)
 
@@ -4553,6 +4500,14 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `ToolReferenceUnresolvedError` (HTTP status 400, error code `tool_reference_unresolved`)
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
+
+- `BetaOrganizationMCPServersDisabledError` (HTTP status 403, error code `organization_mcp_servers_disabled`)
+
+  An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`.
+
+- `OrganizationMediaURLsDisabledError` (HTTP status 403, error code `organization_media_urls_disabled`)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
 
 - `RequestBodyTooLargeAfterDecodingError` (HTTP status 413, error code `request_body_too_large_after_decoding`)
 
@@ -24917,7 +24872,7 @@ interface BetaDataResidency {
 interface BetaInferenceDataPrivacy {
   /** The Workspace's human review setting. Human review is off only while this is `disabled` and Anthropic's approval stands. */
   human_review?: BetaAnthropicHumanReview;
-  /** Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. A recent change may not have taken effect yet. */
+  /** Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet. */
   safeguards_storage?: BetaStorageMember;
   /** Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. `external` sends them to the External Storage that `external_storage_id` names. `internal` means no External Storage, so no copies are made. A recent change may not have taken effect yet. */
   transcripts_storage?: BetaStorageMember;
@@ -24929,7 +24884,7 @@ interface BetaAnthropicHumanReview {
   type: "disabled" | "enabled";
 }
 
-type BetaStorageMember = BetaInternalStorage | BetaExternalStorageMember;
+type BetaStorageMember = BetaInternalStorage | BetaExternalStorageMember | BetaNoStorage;
 
 /** No External Storage for this purpose. */
 interface BetaInternalStorage {
@@ -24941,6 +24896,11 @@ interface BetaExternalStorageMember {
   type: "external";
   /** The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region. */
   external_storage_id: string;
+}
+
+/** The organization's zero data retention applies. For `safeguards_storage` only. */
+interface BetaNoStorage {
+  type: "none";
 }
 ```
 
@@ -25013,7 +24973,7 @@ interface WorkspaceCreateParams {
   display_color?: string | null; // maxLength: 7, pattern: ^#[0-9A-Fa-f]{6}$
   /** ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the `external_key_id` stays the same. */
   external_key_id?: string | null;
-  /** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. When omitted, `safeguards_storage` and `transcripts_storage` are `internal` and `human_review` is `enabled`. Cannot be null. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token. */
+  /** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires `efs-2026-10-01` in the `anthropic-beta` header. The field can't be null. If you omit it, `human_review` defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage` default to `internal`. With zero data retention, `safeguards_storage` defaults to `none` instead. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token. */
   inference_data_privacy?: BetaInferenceDataPrivacyCreateParam | null; // beta header: efs-2026-10-01
   /** User-defined tags as string key-value pairs. Keys may not begin with `anthropic`. */
   tags?: Record<string, string> | null;
@@ -25090,7 +25050,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaTranscriptsStorageRequiredError` (HTTP status 400, error code `transcripts_storage_required`)
 
-  In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
+  The request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and for this Workspace it can receive them only in that storage.
 
 - `UserProfileNotFoundError` (HTTP status 400, error code `user_profile_not_found`)
 
@@ -25131,7 +25091,7 @@ interface BetaDataResidencyCreateConfig {
 interface BetaInferenceDataPrivacyCreateParam {
   /** Whether Anthropic's human review applies to the Workspace. `disabled` needs Anthropic's approval. When omitted, `enabled`. Cannot be null. */
   human_review?: BetaAnthropicHumanReviewParam;
-  /** Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. When omitted, `internal`. Cannot be null. */
+  /** Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. Organizations with zero data retention must use the Console to change to `internal`. For these organizations, `none` turns retention off and detaches this field's External Storage, while changing to `external` turns retention on. If an existing Workspace can't change to `external`, create a new one with that storage. When omitted, `internal`, or `none` with zero data retention. Cannot be null. */
   safeguards_storage?: BetaStorageMemberParam;
   /** Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. `external` sends them, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal` means no External Storage, so no copies are made. When omitted, `internal`. Cannot be null. */
   transcripts_storage?: BetaStorageMemberParam;
@@ -25141,7 +25101,7 @@ interface BetaAnthropicHumanReviewParam {
   type: "disabled" | "enabled";
 }
 
-type BetaStorageMemberParam = BetaInternalStorageParam | BetaExternalStorageMemberParam;
+type BetaStorageMemberParam = BetaInternalStorageParam | BetaExternalStorageMemberParam | BetaNoStorageParam;
 
 /** No External Storage for this purpose. */
 interface BetaInternalStorageParam {
@@ -25153,6 +25113,11 @@ interface BetaExternalStorageMemberParam {
   type: "external";
   /** The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region. */
   external_storage_id: string;
+}
+
+/** The organization's zero data retention applies. For `safeguards_storage` only. */
+interface BetaNoStorageParam {
+  type: "none";
 }
 ```
 
@@ -25377,7 +25342,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 - `BetaTranscriptsStorageRequiredError` (HTTP status 400, error code `transcripts_storage_required`)
 
-  In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
+  The request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and for this Workspace it can receive them only in that storage.
 
 - `UserProfileClearedError` (HTTP status 400, error code `user_profile_cleared`)
 
@@ -25428,7 +25393,7 @@ interface BetaDataResidencyUpdateConfig {
 interface BetaInferenceDataPrivacyUpdateParam {
   /** Whether Anthropic's human review applies to the Workspace from now on. `disabled` needs Anthropic's approval. When omitted, unchanged. Cannot be null. */
   human_review?: BetaAnthropicHumanReviewParam;
-  /** Where the data Anthropic's safeguards systems retain for the Workspace goes once the change takes effect. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. When omitted, unchanged. Cannot be null. */
+  /** Where the data Anthropic's safeguards systems retain for the Workspace goes once the change takes effect. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. Organizations with zero data retention must use the Console to change to `internal`. For these organizations, `none` turns retention off and detaches this field's External Storage, while changing to `external` turns retention on. If an existing Workspace can't change to `external`, create a new one with that storage. When omitted, unchanged. Cannot be null. */
   safeguards_storage?: BetaStorageMemberParam;
   /** Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go once the change takes effect. `external` sends them to the External Storage that `external_storage_id` names. `internal` means no External Storage, so no more copies are made. When omitted, unchanged. Cannot be null. */
   transcripts_storage?: BetaStorageMemberParam;
@@ -27178,6 +27143,7 @@ for await (const betaAnalyticsUserActivity of client.beta.organization.analytics
         "shared_conversations_viewed_count": 0,
         "thinking_message_count": 0
       },
+      "claude_apps_tagged_request_count": 0,
       "claude_code_metrics": {
         "core_metrics": {
           "artifacts_created_count": 0,
@@ -27208,6 +27174,8 @@ for await (const betaAnalyticsUserActivity of client.beta.organization.analytics
           }
         }
       },
+      "connector_file_download_count": 0,
+      "connector_file_upload_count": 0,
       "cowork_metrics": {
         "action_count": 0,
         "artifacts_created_count": 0,
@@ -27361,8 +27329,14 @@ interface UserListParams {
 interface BetaAnalyticsUserActivity {
   /** Claude.ai activity metrics for a single user on a given day. */
   chat_metrics: BetaAnalyticsChatMetrics;
+  /** Number of the user's requests to Claude models that ran under a tag, across all products. A request in a project counts if the project has a tag. Any other request counts if its chat or session has one. A recent day's count can still grow. Null if tags aren't available to the organization, the date range is over 31 days, rows are grouped, the request filters by `rbac_group_id` or `project_id`, or the counts can't be read. */
+  claude_apps_tagged_request_count: number | null;
   /** Claude Code activity metrics for a single user on a given day. */
   claude_code_metrics: BetaAnalyticsClaudeCodeMetrics;
+  /** Number of completed connector file downloads by the user, into any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since. */
+  connector_file_download_count: number | null;
+  /** Number of completed connector file uploads by the user, from any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since. */
+  connector_file_upload_count: number | null;
   /** Cowork activity metrics for a single user on a given day. */
   cowork_metrics: BetaAnalyticsCoworkMetrics;
   /** Claude Design activity metrics for a single user on a given day. */
@@ -39965,7 +39939,7 @@ interface BetaManagedAgentsSandboxPathSkillParams {
   path: string; // minLength: 1, maxLength: 1024, pattern: ^/[\x20-\x7E]*$
 }
 
-/** An S3 folder that contains skills. It is mounted read-only at `mount_path` each time the session's sandbox starts. S3 folders and files must be turned on for your account (ask your AWS contact), or any request that names this entry fails with a 400 error. The session's `environment_id` must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with `s3_mount_error`. The session's agent must have the `read` tool enabled. The runtime's execution role must be able to list and read the folder. That role is not the one in `execution_identity`. */
+/** An S3 folder that contains skills. It is mounted read-only at `mount_path` each time the session's sandbox starts. If S3 folders and files are not turned on for your account, any request that names this entry fails with a 400 error: ask your AWS contact. The session's `environment_id` must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with `s3_mount_error`. The session's agent must have the `read` tool enabled. The sandbox's execution role must be able to list and read the folder. That role is not the one in `execution_identity`. */
 interface BetaManagedAgentsS3MountSkillParams {
   type: "s3_mount";
   /** Where the folder is mounted in the sandbox: a path under `/mnt/` of letters, digits, `.`, `_`, `-` and `/`, with no empty, "." or ".." segment and no trailing `/`. Up to 1024 characters, and up to 255 characters in each segment. A segment is the text between two `/`, or the text after the last `/`. Not `/mnt/workspace`, `/mnt/memory`, or anything under either. */
@@ -40578,7 +40552,7 @@ To set up the client, see [Claude Managed Agents for Amazon Bedrock](https://pla
 - Endpoint: `POST /anthropic/v1/sessions`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
 
-Creates a session. In a session that has an `s3_mount` or `s3_object` resource, `initial_events` start the sandbox, and the request does not wait for it: if the sandbox does not start, the session is still created. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted in `initial_events` are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, a request with `initial_events` can wait for the sandbox and fail if it does not start.
+Creates a session. In a session that has an `s3_mount` or `s3_object` resource, a request with `initial_events` tries to start the sandbox and does not wait for it: if the sandbox does not start, the session is still created. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted in `initial_events` are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, a request with `initial_events` can wait for the sandbox and fail if it does not start.
 
 #### Example request
 
@@ -40859,7 +40833,7 @@ interface BetaManagedAgentsBedrockDocumentBlock {
 
 type BetaManagedAgentsBedrockDocumentSource = BetaManagedAgentsBase64DocumentSource | BetaManagedAgentsPlainTextDocumentSource;
 
-/** An S3 folder to mount into the session's sandbox. It is mounted each time the sandbox starts. S3 folders and files must be turned on for your account (ask your AWS contact), or the create-session request fails with a 400 error. The session's `environment_id` must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with `s3_mount_error`. The session's agent must have the `read` tool enabled. */
+/** An S3 folder to mount into the session's sandbox. It is mounted each time the sandbox starts. If S3 folders and files are not turned on for your account, the create-session request fails with a 400 error: ask your AWS contact. The session's `environment_id` must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with `s3_mount_error`. The session's agent must have the `read` tool enabled. */
 interface BetaManagedAgentsS3MountResourceParams {
   type: "s3_mount";
   /** The mode the folder is mounted in each time the sandbox starts. Required, so no folder starts writable unless you ask for it. In a `read_write` folder a tool can create, replace and delete files, but cannot append to or rename them. A save that appends, renames or changes a file in place fails and can leave the file empty, so a tool should build the file elsewhere and copy it in. This is only the starting mode. Code in the sandbox may be able to mount the folder again in the other mode, and can call S3 directly as the execution role of the sandbox that `environment_id` names. That role is not the one in `execution_identity`. To keep a folder read-only, give the sandbox's execution role no write access to it. In either mode, the sandbox's execution role must be able to list and read the folder. A folder that it can write but not read can mount while it is empty, and then fail at every start with `s3_access_denied_error` once it holds a file. */
@@ -40878,14 +40852,14 @@ interface BetaManagedAgentsS3MountResourceParams {
   is_output?: boolean | null;
 }
 
-/** One S3 object to copy into the session's sandbox. It is copied when the sandbox first starts, and again at a later start only if the copy is gone. To keep a changed file, have the agent save it in an `s3_mount` folder mounted `read_write`. An object can be up to 100 MB, and the objects of one session up to 250 MB in all, where 1 MB is 1,000,000 bytes. S3 folders and files must be turned on for your account (ask your AWS contact), or the create-session request fails with a 400 error. The session's `environment_id` must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must be able to mount S3 folders (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with `s3_copy_error`. The session's agent must have the `read` tool enabled. The runtime's execution role must be able to read the object. That role is not the one in `execution_identity`. */
+/** One S3 object to copy into the session's sandbox. It is copied when the sandbox first starts, and again at a later start only if the copy is gone. To keep a changed file, have the agent save it in an `s3_mount` folder mounted `read_write`. An object can be up to 100 MB, and the objects of one session up to 250 MB in all, where 1 MB is 1,000,000 bytes. If S3 folders and files are not turned on for your account, the create-session request fails with a 400 error: ask your AWS contact. The session's `environment_id` must name an AgentCore Runtime on platform version V2, or an endpoint of one, and that runtime's image must support S3 folders and files (the Claude Managed Agents for Amazon Bedrock guide shows how to build one). Otherwise the create-session request fails with a 400 error, or every start of the sandbox fails with `s3_copy_error`. The session's agent must have the `read` tool enabled. The sandbox's execution role must be able to read the object. That role is not the one in `execution_identity`. */
 interface BetaManagedAgentsS3ObjectResourceParams {
   type: "s3_object";
   /** Full path of the copied file, its name included: a path under `/mnt/` of letters, digits, `.`, `_`, `-` and `/`, with no empty, "." or ".." segment and no trailing `/`. Up to 1024 characters, and up to 255 characters in each segment. A segment is the text between two `/`, or the text after the last `/`. Not `/mnt/workspace` itself; a path under it is accepted. The copy fails with `s3_copy_error` if the session's tools cannot write there, so use a path they can write to, such as one under `/mnt/workspace`. It fails with `mount_path_conflict_error` if the path is on storage shared between sessions. */
   mount_path: string; // maxLength: 1024, pattern: ^/mnt(/[A-Za-z0-9._-]+)+$
   /** AWS Region of the bucket, such as `us-east-1`. */
   region: string; // minLength: 1, maxLength: 32, pattern: ^[a-z]{2}(-[a-z]+)+-[0-9]+$
-  /** The S3 object, as `s3://bucket/name` or `s3://bucket/folder/name`, with no trailing `/`. Up to 1024 bytes in total, with any `{session_id}` filled in, and up to 255 bytes in each name after the bucket. The bucket must be a general purpose bucket. Use the bucket's name, not an access point alias. Each folder name must begin with an ASCII letter or digit and hold only ASCII letters, digits, `.`, `_` and `-`. The object's own name can hold spaces and letters of any script, as in `Q3 report.xlsx`. It cannot hold a control character, a double quote, a backtick, a backslash, braces, square or angle brackets, or any of `#`, `$`, `%`, `*`, `?`, `^`, `|` and `~`. It cannot begin with `-`, begin or end with a space, or be `.` or `..`. Some invisible or unassigned characters also fail with a 400 error. Write the name as S3 stores it: a space stays a space, not `%20`. If the service does not support spaces or other such characters in the object's name, the request fails with a 400 error, and a retry does not help. Copy the object to a name that begins with an ASCII letter or digit and holds only ASCII letters, digits, `.`, `_` and `-`, and send that name. Any name after the bucket can be exactly the template variable `{session_id}`, with no other text in that name. Send those characters as written: the service replaces them with the session's ID when the session is created. */
+  /** The S3 object, as `s3://bucket/name` or `s3://bucket/folder/name`, with no trailing `/`. Up to 1024 bytes in total, with any `{session_id}` filled in, and up to 255 bytes in each name after the bucket. The bucket must be a general purpose bucket. Use the bucket's name, not an access point alias. Each folder name must begin with an ASCII letter or digit and hold only ASCII letters, digits, `.`, `_` and `-`. The object's own name is accepted if it follows the same rule. Other names can fail with a 400 error, as `Q3 report.xlsx` does, and a retry does not help. Copy the object to a name that follows the rule, and send that name. For more on object names, see the Claude Managed Agents for Amazon Bedrock guide. Any name after the bucket can instead be exactly the template variable `{session_id}`, with no other text in that name. Send those characters as written: the service replaces them with the session's ID when the session is created. */
   s3_uri: string; // maxLength: 1024, pattern: ^s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/((\{session_id\}|[A-Za-z0-9][A-Za-z0-9._-]{0,254})/)*(\{session_id\}|[^\x00-\x20\x22-\x25\x2A\x2D\x2F\x3C\x3E\x3F\x5B-\x5E\x60\x7B-\x9F][^\x00-\x1F\x22-\x25\x2A\x2F\x3C\x3E\x3F\x5B-\x5E\x60\x7B-\x9F]{0,254})$
   /** What the file holds. Given to the model as context. Up to 1024 characters. */
   description?: string | null; // maxLength: 1024
@@ -41658,6 +41632,8 @@ interface BedrockSessionArchiveParams {
 - Endpoint: `GET /anthropic/v1/sessions/{session_id}/events`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
 
+Lists the session's events. The result of a built-in tool call can be a `user.tool_result` event or an `agent.tool_result` event, so handle both.
+
 #### Example request
 
 ```ts
@@ -41850,7 +41826,7 @@ interface BetaManagedAgentsBedrockAgentMCPToolResultEvent {
   processed_at: string | null; // format: date-time
 }
 
-/** Event representing the result of an agent tool execution. */
+/** The result of a tool call that the service ran or ended itself, such as a memory tool call, or a built-in tool call that was interrupted or denied. A call that goes to the sandbox normally gets a `user.tool_result` event instead, even when the sandbox does not start or stops answering. Clients cannot send either event. */
 interface BetaManagedAgentsBedrockAgentToolResultEvent {
   type: "agent.tool_result";
   /** Unique identifier for this event. */
@@ -41982,7 +41958,7 @@ interface BetaManagedAgentsS3MountErrorObject {
   message: string;
   /** The `mount_path` of the entry that failed. Null when it could not be identified. */
   path: string | null;
-  /** What the client should do next. Always `exhausted`. Fix the cause, if there is one, before trying again. This error can end a running turn with the stop reason `retries_exhausted`. To retry, send a new message, which tries the mounts and copies again. Messages the session already accepted are kept, so do not send them again. If the session is already idle, it keeps its stop reason, and no `session.status_idle` event follows. */
+  /** What the client should do next. Always `exhausted`. Fix the cause, if there is one, before trying again. This error can end a running turn with the stop reason `retries_exhausted`. To retry, send a new message, which tries the mounts and copies again. Messages the session already accepted are kept, so do not send them again. If the session is already idle, it keeps its stop reason, and no `session.status_idle` event follows. If the sandbox stopped while a tool call was running and the retry fails too, create a new session. */
   retry_status: BetaManagedAgentsRetryStatusRetrying | BetaManagedAgentsRetryStatusExhausted | BetaManagedAgentsRetryStatusTerminal;
 }
 
@@ -42026,7 +42002,7 @@ interface BetaManagedAgentsWorkingDirectoryErrorObject {
 - Endpoint: `POST /anthropic/v1/sessions/{session_id}/events`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
 
-Sends events to the session. Unless it holds only `user.interrupt` events, the request starts the session's sandbox if none is running. In a session that has an `s3_mount` or `s3_object` resource, the request does not wait for the sandbox: if the sandbox does not start, the request still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, the request can wait for the sandbox and fail if it does not start.
+Sends events to the session. Unless it holds only `user.interrupt` events, the request tries to start the session's sandbox if none is running. In a session that has an `s3_mount` or `s3_object` resource, the request does not wait for the sandbox: if the sandbox does not start, the request still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, the request can wait for the sandbox and fail if it does not start.
 
 #### Example request
 
@@ -42118,6 +42094,8 @@ interface BetaManagedAgentsBedrockUserMCPElicitationResponseEventParams {
 - Signature: `client.beta.sessions.events.stream(sessionID: string, params?: BedrockEventStreamParams, options?: RequestOptions): Stream<BetaManagedAgentsStreamBedrockSessionEvents>`
 - Endpoint: `GET /anthropic/v1/sessions/{session_id}/events/stream`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
+
+Streams the session's events. The result of a built-in tool call can be a `user.tool_result` event or an `agent.tool_result` event, so handle both.
 
 #### Example request
 
@@ -42535,6 +42513,8 @@ interface BedrockThreadArchiveParams {
 - Endpoint: `GET /anthropic/v1/sessions/{session_id}/threads/{thread_id}/events`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
 
+Lists the thread's events. The result of a built-in tool call can be a `user.tool_result` event or an `agent.tool_result` event, so handle both.
+
 #### Example request
 
 ```ts
@@ -42600,6 +42580,8 @@ interface BedrockEventListParams {
 - Signature: `client.beta.sessions.threads.events.stream(threadID: string, params: BedrockEventStreamParams, options?: RequestOptions): Stream<BetaManagedAgentsStreamBedrockSessionThreadEvents>`
 - Endpoint: `GET /anthropic/v1/sessions/{session_id}/threads/{thread_id}/stream`
 - Beta header: `anthropic-beta: managed-agents-2026-04-01`
+
+Streams the thread's events. The result of a built-in tool call can be a `user.tool_result` event or an `agent.tool_result` event, so handle both.
 
 #### Example request
 
@@ -43650,6 +43632,11 @@ interface BetaIPNotInAllowedRangeErrorDetails {
 /** The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry. */
 interface BetaMCPServerNameInvalidErrorDetails {
   error_code: "mcp_server_name_invalid";
+}
+
+/** An admin of the organization has turned off MCP servers in the Console, so the request cannot use `mcp_servers`. */
+interface BetaOrganizationMCPServersDisabledErrorDetails {
+  error_code: "organization_mcp_servers_disabled";
 }
 
 /** The beta that the endpoint requires is not enabled for the organization. The message names the beta value. */

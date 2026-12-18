@@ -83,9 +83,11 @@ To learn more, refer to the following articles:
 
 ## Usage analytics (Enterprise plans)
 
-|                      | User | Admin | Owner | Primary Owner |
-| -------------------- | ---- | ----- | ----- | ------------- |
-| View usage analytics |      | ✅     | ✅     | ✅             |
+|                                                                | User | Admin | Owner | Primary Owner |
+| -------------------------------------------------------------- | ---- | ----- | ----- | ------------- |
+| View usage analytics                                           |      | ✅     | ✅     | ✅             |
+| Use smart reports and Smart Reports MCP (beta), when turned on |      | ✅     | ✅     | ✅             |
+| Turn smart reports and Smart Reports MCP (beta) on or off      |      |       | ✅     | ✅             |
 
 ## Usage analytics (Team plans)
 

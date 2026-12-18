@@ -100,7 +100,7 @@ Claude Duet also works with a few partner services:
 
 - **Shop Pay:** Pay for purchases you approve with Shop Pay, Shopify's wallet. Learn more about **[how to use Shop Pay with Claude Duet](https://support.claude.com/en/articles/17666489)**.
 
-Claude Duet is designed to ask before each purchase, and each purchase uses a one-time card that works once, up to the amount you approved. Link and Shop Pay are available only in Claude Duet for now, on Pro, Max, and Ultra plans in the US. You connect them in Claude Duet, not in the connectors directory.
+Claude Duet is designed to ask before each purchase, and each purchase uses a one-time card that works once, up to the amount you approved. Link and Shop Pay are available only in Claude Duet for now, on Pro, Max, and Ultra plans. Link is available in the US, Brazil, Canada, Japan, Mexico, and Singapore. Shop Pay is available in the US. You connect them in Claude Duet, not in the connectors directory.
 
 ---
 
@@ -188,7 +188,7 @@ Claude Duet may make small changes without asking, like saving an email draft or
 
 ## What Claude can see when you take control of the cloud browser
 
-You can take control of Claude Duet's browser when Claude asks you to, or when it's open on a website. Then you can type, click, or finish a step yourself. While you're in control, Claude isn't watching.
+You can take control of Claude Duet's browser when Claude asks you to, or when it's open on a website. Then you can type, click, or finish a step yourself. If you use a screen reader, we recommend taking control in Claude Duet on the web. While you're in control, Claude isn't watching.
 
 When you hand back control of its cloud browser, Claude picks up where you left off. It can read what's on the page, including anything you typed but didn't submit, and it can use the cookies and site data saved while you were in control, like sign-ins, carts, and drafts. The browser tries to hide fields it recognizes as passwords, card numbers, security codes, and one-time codes, but websites build these fields differently, so it may not catch every one.
 

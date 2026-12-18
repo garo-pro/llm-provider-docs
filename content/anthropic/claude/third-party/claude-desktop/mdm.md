@@ -64,13 +64,7 @@ In your MDM, scope each exported profile to the corresponding device or user gro
 
 ## 3. Allow required network egress
 
-The hosts the app needs to reach depend on the configuration you built: your inference provider's endpoint is always required, and each telemetry, update, and service setting you leave enabled adds its own hosts. The configuration window shows the exact allowlist for your settings and can export it as a text file for your network team.
-
-> [!WARNING]
->
-> `downloads.claude.ai` is required to run the app regardless of your configuration: it serves the VM workspace bundle and the Claude Code binary. Without it, chats, tasks, and Code sessions cannot start on a device that has not yet downloaded these components. App updates often change one or both of these components, and the app then downloads the new versions from the same host. The [offline installer variant](https://claude.com/docs/third-party/claude-desktop/offline-installation.md) builds both components into the installer package, so chats, tasks, and Code sessions on the device start without this host. The app still requests the model catalog from `downloads.claude.ai` unless [`modelCatalogEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#modelcatalogenabled) is `false` or [`modelCatalogUrl`](https://claude.com/docs/third-party/claude-desktop/configuration#modelcatalogurl) names a mirror inside your network, and sessions start whether or not that request succeeds.
-
-Open these hosts on your perimeter firewall before rolling out to devices. See [Telemetry and egress](https://claude.com/docs/third-party/claude-desktop/telemetry.md#required-egress-paths) for the full list of hosts grouped by the setting that controls each one, and for the distinction between the perimeter firewall and the in-app sandbox allowlist.
+The hosts that the app needs depend on the configuration you built. Before rolling out to devices, export the allowlist from the **Egress** section of the configuration window, and open those hosts on your perimeter firewall. For the features that you turn on, also open the [hosts that the list can leave out](https://claude.com/docs/third-party/claude-desktop/firewall.md#hosts-that-the-egress-list-can-leave-out). Whatever your configuration, the app requires `downloads.claude.ai`, except on devices that you install with the [offline installer variant](https://claude.com/docs/third-party/claude-desktop/offline-installation.md). See [Firewall rules](https://claude.com/docs/third-party/claude-desktop/firewall.md) for each host and the setting that controls it, and for the distinction between the perimeter firewall and the in-app sandbox allowlist.
 
 ## 4. Deploy the configuration
 
@@ -97,11 +91,11 @@ Push the exported configuration through your MDM. On macOS and Windows, put all 
 > | User policy | `HKCU\SOFTWARE\Policies\Claude` | |
 > | Local (user) | `%LOCALAPPDATA%\Claude-3p\configLibrary\` | Lowest |
 >
-> A Group Policy Object or Intune configuration profile writes to the registry policy paths. The hives are not merged: when machine policy is present (any `REG_SZ`, `REG_EXPAND_SZ`, or `REG_DWORD` value directly under `HKLM\SOFTWARE\Policies\Claude`, including an empty string, and the key's unnamed default value when set), the app ignores `HKCU\SOFTWARE\Policies\Claude` entirely. Deploy the complete configuration to one hive; machine policy (`HKLM`) is the recommended location.
+> A Group Policy Object or Intune configuration profile writes to the registry policy paths. The hives are not merged: when machine policy is present (any `REG_SZ`, `REG_EXPAND_SZ`, or `REG_DWORD` value directly under `HKLM\SOFTWARE\Policies\Claude`, including an empty string, and the key's unnamed default value when set), the app ignores `HKCU\SOFTWARE\Policies\Claude` entirely.
 >
 > > [!WARNING]
 > >
-> > Values must sit directly under `HKLM\SOFTWARE\Policies\Claude` or `HKCU\SOFTWARE\Policies\Claude`. The app never reads values nested in a subkey, as some ADMX-based and Policy CSP tooling writes them. Write values as `REG_SZ`, or as `REG_DWORD` for boolean and integer keys. The app doesn't read `REG_QWORD`, `REG_MULTI_SZ`, or `REG_BINARY` values, and a configuration key written as one of those value types counts as unset. The app's log and `managed-config.txt` in the [diagnostic report](https://claude.com/docs/third-party/claude-desktop/installation.md#verifying-the-deployment) warn of each such value that has the name of a configuration key. Avoid `REG_EXPAND_SZ`: a single value of that type under `HKLM` disables user policy without supplying any configuration. For more on value types, see [Value types in a profile or registry policy](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#value-types-in-a-profile-or-registry-policy).
+> > Values must sit directly under `HKLM\SOFTWARE\Policies\Claude` or `HKCU\SOFTWARE\Policies\Claude`. The app never reads values nested in a subkey, as some ADMX-based and Policy CSP tooling writes them. Write values in the [registry value types that the app reads](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#value-types-in-a-profile-or-registry-policy). The app's log and `managed-config.txt` in the [diagnostic report](https://claude.com/docs/third-party/claude-desktop/installation.md#verifying-the-deployment) warn of each configuration key written as `REG_QWORD`, `REG_MULTI_SZ`, or `REG_BINARY`. Avoid `REG_EXPAND_SZ`: a single value of that type under `HKLM` disables user policy without supplying any configuration.
 
 > [tab] Linux
 >
@@ -153,10 +147,15 @@ A key that Claude Desktop takes from the profile alone, and that the profile doe
 
 With a profile that sets only app-behavior keys, what the device connects to is still set in the local configuration, which a user can edit. If a user names a server there to run sessions, Claude Desktop refuses that server and can't start a session. Most app-behavior keys then stop applying, including the update, restart, and re-check timing keys and the network proxy keys. The keys `disableAutoUpdates`, `updateViaUpdatesHost`, and `releaseChannel` still apply. To prevent this, set the connection in the profile, or set [`deploymentMode`](#restrict-a-device-to-one-deployment-mode) to `1p` on a device that only signs in to claude.ai.
 
-Before Claude Desktop 18.19841.0, most app-behavior keys formed one group, and a profile that set any of them made Claude Desktop ignore other sources' values for the whole group. On those versions, put every app-behavior key that you use in the profile (see [Keys that an earlier version does not recognize](#keys-that-an-earlier-version-does-not-recognize)). From Claude Desktop 18.19841.0, Claude Desktop applies other sources' values for the keys that it no longer takes from the profile alone. A value that another source already holds, and that earlier versions ignored, applies from the first launch after the update. Before you update a device whose profile sets only app-behavior keys, check what the [local configuration](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#where-claude-desktop-reads-configuration-on-a-device), your bootstrap server, and the Enterprise Admin Console set for the app-behavior keys that the profile leaves out. To stop every other source from changing a key, set that key in the profile. Two examples:
+Before Claude Desktop 18.19841.0, most app-behavior keys formed one group, and a profile that set any of them made Claude Desktop ignore other sources' values for the whole group. Plan for that difference:
 
-* **Updates**: on a device whose profile sets neither `disableAutoUpdates` nor a key whose row lists `disableAutoUpdates`, a user can turn off updates in the local configuration.
-* **Network proxy**: on a device whose profile sets neither `egressProxyUrl` nor a key whose row lists `egressProxyUrl`, `egressProxyUrl` in a user's local configuration applies, and a proxy that no longer works stops Claude Desktop from reaching your inference provider. To fix this, remove `egressProxyUrl` from the local configuration, or set the proxy in the profile.
+* **On those versions**: put every app-behavior key that you use in the profile (see [Keys that an earlier version does not recognize](#keys-that-an-earlier-version-does-not-recognize)).
+* **Before you update a device whose profile sets only app-behavior keys**: check what the [local configuration](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#where-claude-desktop-reads-configuration-on-a-device), your bootstrap server, and the Enterprise Admin Console set for the app-behavior keys that the profile leaves out. A value there that earlier versions ignored can apply from the first launch after the update. To stop every other source from changing a key, set that key in the profile.
+
+For example, these values in a user's local configuration then apply:
+
+* **`disableAutoUpdates`**, on a device whose profile sets neither that key nor a key whose row lists it: the user can turn off updates.
+* **`egressProxyUrl`**, on a device whose profile sets neither that key nor a key whose row lists it: a proxy that no longer works stops Claude Desktop from reaching your inference provider. To fix this, remove `egressProxyUrl` from the local configuration, or set the proxy in the profile.
 
 ### What a profile or policy changes on a device
 

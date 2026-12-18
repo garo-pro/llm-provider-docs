@@ -72,7 +72,7 @@ If your devices use a [bootstrap server](https://claude.com/docs/third-party/cla
 
 ### Restrict which sites Claude can open
 
-[`builtinBrowserDefaultDomainPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtinbrowserdefaultdomainpolicy) decides whether Claude can open every site except the ones you block, or only the sites you allow. Under either value, a site that Anthropic's [site safety check](#site-safety-check) blocks stays blocked to Claude, even when `builtinBrowserAllowedDomains` lists it.
+[`builtinBrowserDefaultDomainPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtinbrowserdefaultdomainpolicy) decides whether Claude can open every site except the ones you block, or only the sites you allow. Under either value, a site that Anthropic's [site safety check](#site-safety-check) blocks stays blocked to Claude, even when `builtinBrowserAllowedDomains` lists it. The site policy and its lists don't apply to `localhost` or other loopback addresses.
 
 | Value | Behavior |
 | - | - |
@@ -104,6 +104,21 @@ The example configuration in this section is plain JSON, which is the form a [bo
 If you manage the app from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md), you control the built-in browser from the console instead of with these keys. In **Organization settings** on claude.ai, open the **Capabilities** page in the **Desktop 3P** section. Under **Built-in browser**, turn on the **Allow the built-in browser** switch. The change takes effect when users restart Claude Desktop. Also allow `releases.claude.com` through your firewall, because Claude Desktop contacts it for the [site safety check](#site-safety-check).
 
 Once the switch is on, **Browser site permissions** appears below it. Click the **Manage site permissions** button to choose whether Claude can act on every site except the ones you block, or only on the sites you allow, and add those sites in the same dialog. These are the same site permissions [Claude in Chrome](#claude-in-chrome) uses, and changes to them apply without a restart.
+
+### File uploads from Code sessions
+
+In Claude Desktop 19.39161.0 or later, Claude can upload a file from the device to a page in the built-in browser during a local Code session. If you use the Enterprise Admin Console, uploads might not be available to your users.
+
+> [!WARNING]
+>
+> In **Auto mode** and bypass permissions mode, most uploads from the session's folders go ahead without the user's approval. In these modes, an upload from outside those folders needs the user's approval unless the safety classifier reviewed and allowed it.
+>
+> In every permission mode, most uploads from the session's folders to a `localhost` page go ahead without the user's approval.
+
+You can limit uploads in these ways:
+
+* **Which files**: set [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders). Claude Desktop then refuses a file that is outside both the listed folders and the session's own folder, in every permission mode
+* **Which sites**: [restrict which sites Claude can open](#restrict-which-sites-claude-can-open). The site lists don't limit uploads to `localhost`
 
 ## Site safety check
 

@@ -16,6 +16,8 @@ agent:
 
 The local connector is a Microsoft 365 server that Claude Desktop runs as a local process on each user's device. The user signs in to Microsoft Entra on the device, and the server calls Microsoft Graph directly from the device. No Microsoft 365 data or tokens pass through Anthropic's infrastructure.
 
+What Claude reads becomes part of the conversation, which goes to your inference provider. See [Data handling by provider](https://claude.com/docs/third-party/claude-desktop/overview.md#data-handling-by-provider).
+
 The server is part of the app, so nothing else needs to be installed on the device, and it activates only from managed configuration; users cannot add it themselves. To compare the local and remote connectors, see [Choose a connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365.md#choose-a-connector).
 
 ## Set up the local connector

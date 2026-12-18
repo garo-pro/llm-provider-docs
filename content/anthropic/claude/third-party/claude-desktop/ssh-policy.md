@@ -76,7 +76,7 @@ Check your hosts and entries for these cases:
 
 ### Reads outside working directories on the remote host
 
-[`blockReadsOutsideWorkingDirectories`](https://claude.com/docs/third-party/claude-desktop/configuration#blockreadsoutsideworkingdirectories) needs the host's sandbox dependencies to hide files from shell commands. On a host without them, or a Windows host, the key still confines Claude's file tools. For shell commands there, the key can only ask the user to approve those that Claude Code recognizes as reading outside the working directories, or whose command lines it can't analyze.
+[`blockReadsOutsideWorkingDirectories`](https://claude.com/docs/third-party/claude-desktop/configuration#blockreadsoutsideworkingdirectories) needs the host's sandbox dependencies to hide files from shell commands. On a host without them, or a Windows host, the key still confines Claude's file tools. Shell commands on those hosts can read outside the working directories, and [only some commands need approval](https://claude.com/docs/third-party/claude-desktop/code-sandbox.md#reads-outside-the-working-directories).
 
 Files that a user attaches stay readable, except on a Windows host, where this key keeps the session's plugin files and attachments outside the file tools' reach.
 

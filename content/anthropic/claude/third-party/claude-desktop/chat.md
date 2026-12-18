@@ -18,9 +18,9 @@ agent:
 >
 > [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md) is [on by default](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#enabling-unified-claude) in current versions of Claude Desktop, and tasks are on with it, even where `coworkTabEnabled` is `false`. With Unified Claude on, a message sent from the home screen starts a task on a device that can run Claude's virtual machine. On a device that can't run Claude's virtual machine, the message starts a Chat conversation.
 
-Chat in Claude Desktop on third-party (3P) is a conversational surface for quick questions and drafting. Unlike [tasks](https://claude.com/docs/cowork/overview.md) and [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions, which have access to folders you grant and a code-execution environment, a Chat conversation runs with a deliberately small tool surface: Claude can search and fetch the web under your admin configuration, read files attached to the conversation, read and update the project's memory and read the files in the project's folders when the conversation is inside a project, write files into the conversation's scratch space, and use skills, including user-created ones, and nothing else on the machine.
+Chat in Claude Desktop on third-party (3P) is a conversational surface for quick questions and drafting. Unlike [tasks](https://claude.com/docs/cowork/overview.md) and [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions, which have access to folders you grant and a code-execution environment, a Chat conversation gives Claude a deliberately small set of tools. Claude can use what [What a Chat conversation can reach](#what-a-chat-conversation-can-reach) lists, and nothing else on the machine.
 
-Chat conversations run against your configured inference provider, and their history is stored on the user's device. See [User identity and local data](https://claude.com/docs/third-party/claude-desktop/data-storage.md#chat-conversations) for exactly what is written where and what can leave the device.
+Chat conversations run against your configured inference provider, and their history is stored on the user's device. What Claude reads becomes part of the conversation, which goes to your inference provider. See [Data handling by provider](https://claude.com/docs/third-party/claude-desktop/overview.md#data-handling-by-provider). Nothing is synced to a server, and there is no server-side index of past conversations. See [User identity and local data](https://claude.com/docs/third-party/claude-desktop/data-storage.md#chat-conversations) for exactly what is written where and what can leave the device.
 
 ## What a Chat conversation can reach
 
@@ -69,13 +69,11 @@ On a device that can run Claude's virtual machine, [Unified Claude](https://clau
 
 The execution environment is intentionally narrower than a task's sandbox:
 
-* Code runs in the same isolated local VM that tasks use. For Chat, the VM starts only on the first analysis call, or at the start of a turn with files attached.
-* Commands in the sandbox can reach the hosts in `coworkEgressAllowedHosts`. See [Sandbox network access](#sandbox-network-access).
+* Code runs in the same isolated local VM that tasks use, and each command runs independently. For Chat, the VM starts only on the first analysis call, or at the start of a turn with files attached.
 * The only conversation data the sandbox sees is the conversation's attached files (read-only), its scratch directory (writable), its own transcript and saved tool results, such as connector results (read-only), and, for a conversation inside a project, that project's memory (read-only), plus read-only reference material bundled by the app. The sandbox sees no user folders except, for a conversation inside a project, [the project's folders](#project-folders-in-chat) (read-only), and no other sessions' working directories or transcripts.
 * The sandbox doesn't see project folders in a conversation that starts while a rule for `"Read"`, `"Grep"`, or `"Glob"` is set in `disabledBuiltinTools`, in `builtinToolPolicy` with a value other than `"allow"`, or as a deny or ask rule in Claude Code's own managed settings on the device.
-* Each command runs independently; results are written to the scratch directory, where Claude can offer them to the user as downloads or artifacts.
 
-An attached file is copied into the conversation's local uploads directory, and mounted read-only into the sandbox when analysis runs. Any outputs are written to the conversation's scratch directory on local disk. File content leaves the device by the same routes as the rest of the conversation, listed under [Chat conversations](https://claude.com/docs/third-party/claude-desktop/data-storage.md#chat-conversations).
+File content leaves the device by the same routes as the rest of the conversation, listed under [Chat conversations](https://claude.com/docs/third-party/claude-desktop/data-storage.md#chat-conversations).
 
 ### Sandbox network access
 
@@ -91,9 +89,7 @@ Commands that Claude runs in the advanced file analysis sandbox can reach the ho
 > * **To have Claude ask before each command**, set `"Bash"` to `"ask"` in [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy). That policy also applies to tasks and Code sessions.
 > * **To keep web fetch but turn off sandbox commands**, add `"Bash"` to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools). With that entry, Claude also can't run commands with its shell tool in tasks or Code sessions, including the tasks that users start from the [home screen](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#what-users-see-with-unified-claude).
 
-> [!NOTE]
->
-> Sandbox network access requires Claude Desktop 2.42304.0 or later. On earlier versions, requests to listed hosts get a `403 Forbidden` response. After a device updates, commands can reach the listed hosts with no change to your configuration, in existing conversations too. If Claude says in an existing conversation that the sandbox has no network access, ask the user to start a new conversation.
+Sandbox network access requires Claude Desktop 2.42304.0 or later. After a device updates from an earlier version, commands can reach the listed hosts with no change to your configuration, in existing conversations too. If Claude says in an existing conversation that the sandbox has no network access, ask the user to start a new conversation.
 
 ## Configuration
 
@@ -108,11 +104,10 @@ Where `desktopHome` is unset and Unified Claude is off, for example in some earl
 
 | Key | Default | Effect |
 | - | - | - |
-| [`chatTabEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#chattabenabled) | off | Makes Chat available. Chat is opt-in: it appears in the app only when this key is explicitly `true`. |
+| [`chatTabEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#chattabenabled) | off | Makes Chat available. |
 | [`chatAdvancedFileAnalysisEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#chatadvancedfileanalysisenabled) | off | Allows code execution in the sandbox described under [Advanced file analysis](#advanced-file-analysis), on attached files and, inside a project, on files in the project's folders. Has no effect unless Chat is enabled. |
 
-While `desktopHome` is unset and Unified Claude is off, the app's main process enforces `chatTabEnabled`. Unless the key is `true`, the app refuses to start or continue a Chat conversation, including conversations created before an admin turned the key off. If a configuration leaves `chatTabEnabled`, `coworkTabEnabled`, and `isClaudeCodeForDesktopEnabled` all off while `desktopHome` is unset and Unified Claude is off, Claude Desktop ignores the `false` in `coworkTabEnabled` and shows a validation warning.
+While `desktopHome` is unset and Unified Claude is off:
 
-## Where Chat data lives
-
-Chats are stored on the local device, in the same per-session layout as tasks: conversation history, attachment copies, scratch outputs, and an [audit log](https://claude.com/docs/third-party/claude-desktop/data-storage.md#session-audit-log), all under the application-data directory. Nothing is synced to a server, and there is no server-side index of past conversations. See [Chat conversations](https://claude.com/docs/third-party/claude-desktop/data-storage.md#chat-conversations) on the data-storage page for the breakdown.
+* The app refuses to start or continue a Chat conversation unless `chatTabEnabled` is `true`. This includes conversations created before an admin turned the key off.
+* If a configuration leaves `chatTabEnabled`, `coworkTabEnabled`, and `isClaudeCodeForDesktopEnabled` all off, Claude Desktop ignores the `false` in `coworkTabEnabled` and shows a validation warning.

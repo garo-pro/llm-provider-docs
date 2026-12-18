@@ -29,21 +29,3 @@ Permanently delete a completed or failed video and its stored assets.
   The object type that signals the deletion response.
 
   - `"video.deleted"`
-
-### Example
-
-```http
-curl https://api.openai.com/v1/videos/$VIDEO_ID \
-    -X DELETE \
-    -H "Authorization: Bearer $OPENAI_API_KEY"
-```
-
-#### Response example
-
-```json
-{
-  "id": "video_123",
-  "object": "video.deleted",
-  "deleted": true
-}
-```

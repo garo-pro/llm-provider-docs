@@ -27,7 +27,7 @@ Delete a fine-tuned model. You must have the Owner role in your organization to 
 ### Example
 
 ```http
-curl https://api.openai.com/v1/models/ft:gpt-4.1-mini-2025-04-14:acemeco:suffix:abc123 \
+curl https://api.openai.com/v1/models/YOUR_FINE_TUNED_MODEL_ID \
   -X DELETE \
   -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
@@ -36,7 +36,7 @@ curl https://api.openai.com/v1/models/ft:gpt-4.1-mini-2025-04-14:acemeco:suffix:
 
 ```json
 {
-  "id": "ft:gpt-4.1-mini-2025-04-14:acemeco:suffix:abc123",
+  "id": "YOUR_FINE_TUNED_MODEL_ID",
   "object": "model",
   "deleted": true
 }
@@ -96,25 +96,25 @@ curl https://api.openai.com/v1/models \
   "object": "list",
   "data": [
     {
-      "id": "model-id-0",
-      "object": "model",
-      "created": 1686935002,
-      "owned_by": "organization-owner",
-      "shutdown_date": null
-    },
-    {
-      "id": "model-id-1",
-      "object": "model",
-      "created": 1686935002,
-      "owned_by": "organization-owner",
-      "shutdown_date": null
-    },
-    {
-      "id": "model-id-2",
+      "id": "gpt-6.3-astra",
       "object": "model",
       "created": 1686935002,
       "owned_by": "openai",
-      "shutdown_date": "2026-10-23"
+      "shutdown_date": null
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "object": "model",
+      "created": 1686935002,
+      "owned_by": "openai",
+      "shutdown_date": null
+    },
+    {
+      "id": "gpt-6-luna",
+      "object": "model",
+      "created": 1686935002,
+      "owned_by": "openai",
+      "shutdown_date": null
     }
   ]
 }

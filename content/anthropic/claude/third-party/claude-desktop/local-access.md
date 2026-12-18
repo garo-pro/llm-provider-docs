@@ -18,7 +18,7 @@ Like [standard Claude Desktop](https://claude.com/docs/cowork/overview.md), Clau
 
 ## Workspace folder allowlist
 
-Set [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders) in the managed configuration to restrict which paths users may attach as workspace folders. The [Configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md) covers where the managed configuration lives on each platform and how to deploy it.
+Set [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders) in the managed configuration to restrict which paths users may attach as workspace folders.
 
 | Value | Behavior |
 | - | - |
@@ -46,9 +46,7 @@ For example, `[{"path": "~/Documents/Claude"}, {"path": "/Volumes/Shared/Referen
 >
 > The allowlist controls what users can **attach**. In a task in the Claude tab, Claude can also read the listed folders without the user attaching them. In [**Auto**](https://claude.com/docs/third-party/claude-desktop/configuration.md#automodeenabled) mode, Claude can also change files there, unless the entry's `mode` is `ro`. The allowlist doesn't limit [local MCP servers](https://claude.com/docs/third-party/claude-desktop/extensions.md#user-extensions), which run as the user. Within an attached read/write folder, the agent can read and write every file the user's OS account can reach. Folders outside the allowed roots can't be attached in the Claude tab. In Code sessions, Claude's file tools can't open files there, apart from [plugin files](https://claude.com/docs/third-party/claude-desktop/code-sandbox.md#plugin-files-under-allowedworkspacefolders) and, in a local session, Claude Code's own plan files.
 >
-> A Code session's shell commands are confined only by the sandbox described under [Code](https://claude.com/docs/third-party/claude-desktop/code.md#applied-as-managed-policy). Where it applies, they can't change most files outside the roots. They can still read files outside the roots, except in the locations that [`blockReadsOutsideWorkingDirectories`](https://claude.com/docs/third-party/claude-desktop/configuration#blockreadsoutsideworkingdirectories) hides if you set it. Where it does not apply (Windows devices, hosts without the sandbox dependencies), the allowlist does not confine them. There, `blockReadsOutsideWorkingDirectories` can only ask the user to approve shell commands that Claude Code recognizes as reading outside the working directories, or whose command lines it can't analyze.
->
-> To let the agent read data in tasks in the Claude tab without changing it, list the folder with `mode` set to `ro`.
+> A Code session's shell commands are confined only by the sandbox described under [Code](https://claude.com/docs/third-party/claude-desktop/code.md#applied-as-managed-policy). Where it applies, they can't change most files outside the roots. They can still read files outside the roots, except in the locations that [`blockReadsOutsideWorkingDirectories`](https://claude.com/docs/third-party/claude-desktop/configuration#blockreadsoutsideworkingdirectories) hides if you set it. Where it does not apply (Windows devices, hosts without the sandbox dependencies), the allowlist does not confine them. There, `blockReadsOutsideWorkingDirectories` hides no files from shell commands, and [only some commands need approval](https://claude.com/docs/third-party/claude-desktop/code-sandbox.md#reads-outside-the-working-directories).
 
 ## Network drives on Windows
 
@@ -59,7 +57,7 @@ What the agent can do on the network drive depends on whether the drive was mapp
 * **Mapped and reachable at sandbox start:** the sandbox mounts the attached folder alongside local folders. File tools and shell commands both work.
 * **Mapped later, or unreachable at sandbox start:** file tools still work, but shell commands cannot reach the drive. Copy the relevant files to a local folder before running a script or build against them.
 
-The sandbox can stay running between sessions. A drive the user maps while the sandbox is already up falls into the second case until the sandbox next restarts. For an attached folder below a DFS link, file tools still work but shell commands can't reach the folder, even if the drive was mapped before the sandbox started. Copy the relevant files to a local folder before running a script or build against them.
+The sandbox can stay running between sessions. A drive the user maps while the sandbox is already up falls into the second case until the sandbox next restarts. An attached folder below a DFS link is always in the second case.
 
 > [!WARNING]
 >
@@ -79,6 +77,6 @@ Users can attach a folder on a removable drive, such as a USB stick or an SD car
 
 ## WSL
 
-You do not need Windows Subsystem for Linux (WSL) to run Claude Desktop. On Windows, the sandbox for tasks runs on the operating system's built-in virtualization, which the [readiness check](https://claude.com/docs/third-party/claude-desktop/installation.md#check-device-readiness) verifies. There is no installation path inside WSL, so run the Windows app and work with WSL files from the Windows app.
+You do not need Windows Subsystem for Linux (WSL) to run Claude Desktop, and there is no installation path inside WSL. Run the Windows app. Its sandbox for tasks uses the operating system's built-in virtualization, which the [readiness check](https://claude.com/docs/third-party/claude-desktop/installation.md#check-device-readiness) verifies.
 
-Windows exposes a WSL distribution's filesystem as a UNC path (`\\wsl$\<distro>` or `\\wsl.localhost\<distro>`). Like any other raw UNC path, these cannot be attached as workspace folders directly. To attach files that live inside WSL as a workspace folder, map the share to a drive letter and attach the mapped drive, or copy the files to a local Windows folder. [Network drives on Windows](#network-drives-on-windows) describes what the agent can do on a mapped drive.
+To attach files that live inside WSL as a workspace folder, map the distribution's UNC path (`\\wsl$\<distro>` or `\\wsl.localhost\<distro>`) to a drive letter and attach the [mapped drive](#network-drives-on-windows), or copy the files to a local Windows folder.

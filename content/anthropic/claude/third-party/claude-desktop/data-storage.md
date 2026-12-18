@@ -40,7 +40,7 @@ User accounts vary by deployment:
 
 When the app first launches in 3P mode, it generates a random identifier for the device and OS user account and writes it to the `ant-did` file in the application-data directory. The identifier is random and holds no name or email address. If a person signs in to Claude or Claude Console from the app, Anthropic can link the identifier to that account or its organization.
 
-While [essential or non-essential telemetry](https://claude.com/docs/third-party/claude-desktop/telemetry.md#telemetry-categories) is on, the app sends this identifier to Anthropic with an [organization ID](https://claude.com/docs/third-party/claude-desktop/configuration.md#deploymentorganizationuuid). On macOS and Windows, update checks also send the identifier until you [turn off auto-updates](https://claude.com/docs/third-party/claude-desktop/telemetry.md#auto-updates). With the Enterprise Admin Console, [usage analytics](https://claude.com/docs/third-party/claude-desktop/admin-console-analytics.md#usage-analytics) reports carry it too.
+While [essential or non-essential telemetry](https://claude.com/docs/third-party/claude-desktop/telemetry.md#telemetry-categories) is on, the app sends this identifier to Anthropic with an [organization ID](https://claude.com/docs/third-party/claude-desktop/configuration.md#deploymentorganizationuuid). On Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed), Anthropic can link usage metrics to your organization's workspace. On macOS and Windows, update checks also send the identifier until you [turn off auto-updates](https://claude.com/docs/third-party/claude-desktop/telemetry.md#auto-updates). With the Enterprise Admin Console, [usage analytics](https://claude.com/docs/third-party/claude-desktop/admin-console-analytics.md#usage-analytics) reports carry it too.
 
 The OpenTelemetry export goes to your own collector, not to Anthropic, and the export identifies the user directly. [User attribution](https://claude.com/docs/third-party/claude-desktop/telemetry-export.md#user-attribution) says which attributes identify the user, where the identity comes from, and what the `endUserAttribution` key controls.
 
@@ -102,6 +102,10 @@ Within the application-data directory:
 Other standard OS accounts on the same machine can't read the files in the [application-data directory](#where-data-lives), but administrators can. On macOS and Linux, the app creates the directory with owner-only permissions. On Windows, the directory takes the permissions of the user's profile.
 
 The app doesn't encrypt conversations, settings, or the locally applied configuration other than its API keys. On Windows and Linux, it also doesn't encrypt the user's sign-ins to plugin servers or secret plugin settings entered in **Code**. Protection at rest for those files depends on the device's full-disk encryption, such as FileVault or BitLocker. The app encrypts some credentials with the operating system's secure storage, such as API keys saved from the in-app configuration window and the OAuth tokens of managed MCP servers (see [Credentials](#credentials)).
+
+### Crash files
+
+When Claude Desktop crashes, the app can write a crash dump to `Crashpad/`, `Crashpad-local/`, or `Crashpad-log/` in the [application-data directory](#where-data-lives). A dump isn't encrypted and can hold conversation text or a credential. Leave those folders out of backups, along with `sentry/queue/`, which holds unsent crash reports. To clear the dumps and reports, quit Claude Desktop, then delete `sentry/queue/` and the `.dmp` files under the other three folders.
 
 ### Entries in the operating system
 
@@ -263,7 +267,7 @@ Processes that cannot receive credentials through an in-memory channel read them
 
 | Path (within the application-data directory) | Contents | Lifecycle |
 | - | - | - |
-| `ccd-session-secrets/<session-id>/` | The short-lived AWS credentials files of a session on Amazon Bedrock with [in-app AWS sign-in](https://claude.com/docs/third-party/claude-desktop/bedrock.md#in-app-aws-sign-in). A session on Google Cloud's Agent Platform writes no file here. The directory is created with owner-only permissions (mode `0700` on macOS; per-user ACLs on Windows). | Created when the session starts; removed when the session ends; the whole directory is swept at each launch, at each quit, and when the user signs out of the inference provider. |
+| `ccd-session-secrets/<session-id>/` | The short-lived AWS credentials files of a session on Amazon Bedrock or Claude Platform on AWS with [in-app AWS sign-in](https://claude.com/docs/third-party/claude-desktop/bedrock.md#in-app-aws-sign-in). A session on Google Cloud's Agent Platform writes no file here. The directory is created with owner-only permissions (mode `0700` on macOS; per-user ACLs on Windows). | Created when the session starts; removed when the session ends; the whole directory is swept at each launch, at each quit, and when the user signs out of the inference provider. |
 
 ### Unreadable saved API keys
 

@@ -92,7 +92,7 @@ Where you set the key differs for [server-managed settings](#server-managed-sett
 >
 > With `"merge"`, two Claude Code policy keys weaken [`blockReadsOutsideWorkingDirectories`](https://claude.com/docs/third-party/claude-desktop/code-sandbox#reads-outside-the-working-directories). Leave both out of your Claude Code policy if you rely on the block.
 >
-> * **`sandbox.filesystem.allowManagedReadPathsOnly`**: limits the block to Claude's file tools, so a shell command that Claude Code recognizes as reading outside the working directories asks for approval instead of failing
+> * **`sandbox.filesystem.allowManagedReadPathsOnly`**: limits the block to Claude's file tools, so a shell command that Claude Code recognizes as reading outside the working directories [needs approval](https://claude.com/docs/third-party/claude-desktop/code-sandbox.md#reads-outside-the-working-directories) instead of failing
 > * **`allowManagedPermissionRulesOnly`**: removes the session's read access to its plugin and attachment folders, so skills that read their own files stop working
 
 To check the result, see [Policy status on the device](https://claude.com/docs/third-party/claude-desktop/code-policy-status.md).
@@ -139,12 +139,23 @@ Users can turn it on where Claude Desktop connects directly to Amazon Bedrock, A
 
 To keep Code Mode off, add `REPL` to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools). On a device that gets its configuration from a bootstrap server or from a [managed source](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#where-claude-desktop-reads-configuration-on-a-device) such as an MDM profile, Code Mode also stays off while any of these is true:
 
-* [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts) doesn't contain `*`
+* [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts) doesn't contain `*`, unless you [allow Code Mode where you require the sandbox](#allow-code-mode-where-you-require-the-sandbox)
 * [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders) is set
 * `disabledBuiltinTools` removes a tool from Code sessions
 * [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy) sets a tool or a rule to `"ask"`
 
 Whichever of these settings you use, a session that already runs in Code Mode on an SSH host can stay in Code Mode until the user archives or deletes the session.
+
+#### Allow Code Mode where you require the sandbox
+
+In Claude Desktop 19.39161.0 or later, you can let users turn on Code Mode in sessions that use [the sandbox](https://claude.com/docs/third-party/claude-desktop/code-sandbox.md). Code Mode still stays off under `allowedWorkspaceFolders` and the [limits on built-in tools](#code-mode).
+
+> [!WARNING]
+>
+> Claude's scripts run outside the sandbox. If a web page or a file misleads Claude, a script can act with the user's full access and reach hosts outside `coworkEgressAllowedHosts`.
+
+1. In Claude Desktop's configuration, set [`codeModeWithSandboxEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#codemodewithsandboxenabled) to `true`.
+2. If [Claude Code managed settings](https://code.claude.com/docs/en/managed-settings) on the device or on an SSH host also require the sandbox, set `sandbox.allowCodeMode` to `true` in each file or profile that requires it.
 
 ### Nested sessions
 

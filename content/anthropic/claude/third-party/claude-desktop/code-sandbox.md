@@ -33,7 +33,7 @@ Your configuration can also leave both sandboxes off:
 * **`coworkEgressAllowedHosts` contains `*` and `allowedWorkspaceFolders` is unset**: Claude Desktop turns on neither sandbox
 * **The local configuration file is the device's only configuration**: an unset `coworkEgressAllowedHosts` can leave both sandboxes off. See [Unset allowlist in Code sessions](https://claude.com/docs/third-party/claude-desktop/web-tools.md#unset-allowlist-in-code-sessions).
 
-On Windows, on Linux without the packages, and with the `*` configuration, [`blockReadsOutsideWorkingDirectories`](#reads-outside-the-working-directories) still confines Claude's file tools. For shell commands, the key can only ask the user to approve those that Claude Code recognizes as reading outside the working directories, or whose command lines it can't analyze.
+On Windows, on Linux without the packages, and with the `*` configuration, [`blockReadsOutsideWorkingDirectories`](#reads-outside-the-working-directories) still confines Claude's file tools. The key hides no files from shell commands there, and [only some commands need approval](#reads-outside-the-working-directories).
 
 > [!WARNING]
 >
@@ -122,6 +122,8 @@ Even where the sandbox runs, these run outside it:
 >
 > Where the sandbox runs, a command that matches [`sandbox.excludedCommands`](https://code.claude.com/docs/en/sandbox-setup#run-commands-outside-the-sandbox-with-excludedcommands) in the user's own Claude Code settings also runs [unsandboxed](#where-the-sandbox-runs), after Claude Code's regular permission flow.
 
+If you [allow Code Mode where you require the sandbox](https://claude.com/docs/third-party/claude-desktop/code.md#allow-code-mode-where-you-require-the-sandbox), Claude's scripts also run outside the sandbox.
+
 Claude Code's own inference, telemetry, and plugin update connections run outside the sandbox. If you turn on the [iOS Simulator](https://claude.com/docs/third-party/claude-desktop/code.md#ios-simulator), Claude's simulator tools do too.
 
 ![Diagram of a Code session where the sandbox runs. Shell commands run inside the sandbox, which limits the hosts they reach and the files they change. Outside the sandbox are hooks that run a command, local MCP servers, mods, other processes that Claude Code starts, excluded commands, and Claude Code's own connections.](https://mintcdn.com/claude-ai/a6BdppoXz6Wm4vdx/images/third-party/diagrams/code-sandbox-boundary.svg?fit=max\&auto=format\&n=a6BdppoXz6Wm4vdx\&q=85\&s=67fb364b98d6ac42e607cc1aa8a1152b)
@@ -158,7 +160,9 @@ The key requires Claude Desktop 1.46388.1 or later. The block takes effect only 
 
 * **Claude's file tools**: they refuse to read outside the working directories in every permission mode. In a local session Claude also cannot read a file attached or `@`-mentioned from outside the working directories, so users should move such files into the session's folder or an allowed folder first.
 * **Shell commands where the sandbox from `allowedWorkspaceFolders` or `coworkEgressAllowedHosts` is running**: the key also hides the user's home directory and similar locations, such as other users' home folders and mounted volumes. A sandboxed command can't read a hidden location, even after the user approves the command.
-* **Shell commands without a running sandbox**: a shell command that Claude Code recognizes as reading outside the working directories, or whose command line it can't analyze, asks the user for approval first, even in bypass permissions mode.
+* **Shell commands without a running sandbox**: a shell command needs approval if Claude Code recognizes it as reading outside the working directories, or can't analyze its command line.
+  * **In Auto mode with the [Claude API](https://claude.com/docs/third-party/claude-desktop/claude-api.md) as your provider**: in Claude Desktop 19.39161.0 or later, the safety classifier can approve the command without asking the user. The classifier can also do so in **Plan** mode. To have Claude Code ask the user, [turn off Auto mode](https://claude.com/docs/third-party/claude-desktop/auto-mode.md#turn-auto-mode-on-or-off).
+  * **Otherwise**: Claude Code asks the user first, even in bypass permissions mode.
 
 > [!WARNING]
 >

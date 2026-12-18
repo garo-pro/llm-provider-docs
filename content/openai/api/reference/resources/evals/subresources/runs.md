@@ -8,7 +8,7 @@
 
 Cancel an ongoing evaluation run.
 
-Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+The Evals API shut down on November 30, 2026.
 [Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
 ### Path Parameters
@@ -342,8 +342,8 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
             - `phase: optional "commentary" or "final_answer" or null`
 
               Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-              For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-              phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+              When sending follow-up requests, preserve the phase of every assistant message that includes it.
+              Dropping the phase can degrade performance. User messages do not use this field.
 
               - `"commentary"`
 
@@ -939,8 +939,6 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
           [Structured Outputs guide](/api/docs/guides/structured-outputs).
 
           The default format is `{ "type": "text" }` with no additional options.
-
-          **Not recommended for gpt-4o and newer models:**
 
           Setting to `{ "type": "json_object" }` enables the older JSON mode, which
           ensures the message the model generates is valid JSON. Using `json_schema`
@@ -1620,13 +1618,8 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
           - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-            Set the background of the generated image. One of `transparent`, `opaque`,
-            or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-            their `2026-09-08` snapshots, support `opaque` and `transparent`
-            backgrounds. Transparent backgrounds are available for supported GPT Image
-            models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-            preview. When using `transparent`, set the output format to `png` or `webp`.
-            Default: `auto`.
+            Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+            use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
             - `"transparent"`
 
@@ -1664,7 +1657,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
           - `input_fidelity: optional "high" or "low" or null`
 
-            Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+            Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
             - `"high"`
 
@@ -1683,41 +1676,19 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
               Base64-encoded mask image.
 
-          - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+          - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-            The image generation model to use. One of `gpt-image-1-mini`,
-            `gpt-image-1.5`, `gpt-image-2`,
-            `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-            `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-            `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-            `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-            `gpt-image-2.6-sunburst`.
-
-            `gpt-image-1` was shut down on October 23, 2026. Use
-            `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+            Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+            The default is `gpt-image-2.6-sunburst`.
 
             - `string`
 
-            - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-              - `"gpt-image-1"`
-
-              - `"gpt-image-1-mini"`
-
-              - `"gpt-image-2"`
-
-              - `"gpt-image-2-2026-04-21"`
+              - `"gpt-image-2.6-sunburst"`
 
               - `"gpt-image-2.5-sunburst"`
 
@@ -1727,13 +1698,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
               - `"gpt-image-2.5-flare-2026-09-08"`
 
-              - `"gpt-image-2.6-sunburst"`
-
               - `"gpt-image-2.6-flare"`
-
-              - `"gpt-image-1.5"`
-
-              - `"chatgpt-image-latest"`
 
           - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -1776,10 +1741,8 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
           - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-            The quality of the generated image. The GPT image models support `low`,
-            `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-            including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-            Default: `auto`.
+            Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+            GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
             - `"low"`
 
@@ -1795,13 +1758,25 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
           - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-            The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+            Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+            Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+            The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+            until their scheduled shutdown on February 10, 2027.
+            Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+            between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+            resolutions above `2560x1440` are experimental.
 
             - `string`
 
             - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `"1024x1024"`
 
@@ -2418,170 +2393,13 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
   The status of the evaluation run.
 
-### Example
-
-```http
-curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/evalrun_67abd54d60ec8190832b46859da808f7/cancel \
-  -X POST \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json"
-```
-
-#### Response example
-
-```json
-{
-  "object": "eval.run",
-  "id": "evalrun_67abd54d60ec8190832b46859da808f7",
-  "eval_id": "eval_67abd54d9b0081909a86353f6fb9317a",
-  "report_url": "https://platform.openai.com/evaluations/eval_67abd54d9b0081909a86353f6fb9317a?run_id=evalrun_67abd54d60ec8190832b46859da808f7",
-  "status": "canceled",
-  "model": "gpt-4.1-mini-2025-04-14",
-  "name": "gpt-4.1-mini-2025-04-14",
-  "created_at": 1743092069,
-  "result_counts": {
-    "total": 0,
-    "errored": 0,
-    "failed": 0,
-    "passed": 0
-  },
-  "per_model_usage": null,
-  "per_testing_criteria_results": null,
-  "data_source": {
-    "type": "completions",
-    "source": {
-      "type": "file_content",
-      "content": [
-        {
-          "item": {
-            "input": "Tech Company Launches Advanced Artificial Intelligence Platform",
-            "ground_truth": "Technology"
-          }
-        },
-        {
-          "item": {
-            "input": "Central Bank Increases Interest Rates Amid Inflation Concerns",
-            "ground_truth": "Markets"
-          }
-        },
-        {
-          "item": {
-            "input": "International Summit Addresses Climate Change Strategies",
-            "ground_truth": "World"
-          }
-        },
-        {
-          "item": {
-            "input": "Major Retailer Reports Record-Breaking Holiday Sales",
-            "ground_truth": "Business"
-          }
-        },
-        {
-          "item": {
-            "input": "National Team Qualifies for World Championship Finals",
-            "ground_truth": "Sports"
-          }
-        },
-        {
-          "item": {
-            "input": "Stock Markets Rally After Positive Economic Data Released",
-            "ground_truth": "Markets"
-          }
-        },
-        {
-          "item": {
-            "input": "Global Manufacturer Announces Merger with Competitor",
-            "ground_truth": "Business"
-          }
-        },
-        {
-          "item": {
-            "input": "Breakthrough in Renewable Energy Technology Unveiled",
-            "ground_truth": "Technology"
-          }
-        },
-        {
-          "item": {
-            "input": "World Leaders Sign Historic Climate Agreement",
-            "ground_truth": "World"
-          }
-        },
-        {
-          "item": {
-            "input": "Professional Athlete Sets New Record in Championship Event",
-            "ground_truth": "Sports"
-          }
-        },
-        {
-          "item": {
-            "input": "Financial Institutions Adapt to New Regulatory Requirements",
-            "ground_truth": "Business"
-          }
-        },
-        {
-          "item": {
-            "input": "Tech Conference Showcases Advances in Artificial Intelligence",
-            "ground_truth": "Technology"
-          }
-        },
-        {
-          "item": {
-            "input": "Global Markets Respond to Oil Price Fluctuations",
-            "ground_truth": "Markets"
-          }
-        },
-        {
-          "item": {
-            "input": "International Cooperation Strengthened Through New Treaty",
-            "ground_truth": "World"
-          }
-        },
-        {
-          "item": {
-            "input": "Sports League Announces Revised Schedule for Upcoming Season",
-            "ground_truth": "Sports"
-          }
-        }
-      ]
-    },
-    "input_messages": {
-      "type": "template",
-      "template": [
-        {
-          "type": "message",
-          "role": "developer",
-          "content": {
-            "type": "input_text",
-            "text": "Categorize a given news headline into one of the following topics: Technology, Markets, World, Business, or Sports.\n\n# Steps\n\n1. Analyze the content of the news headline to understand its primary focus.\n2. Extract the subject matter, identifying any key indicators or keywords.\n3. Use the identified indicators to determine the most suitable category out of the five options: Technology, Markets, World, Business, or Sports.\n4. Ensure only one category is selected per headline.\n\n# Output Format\n\nRespond with the chosen category as a single word. For instance: \"Technology\", \"Markets\", \"World\", \"Business\", or \"Sports\".\n\n# Examples\n\n**Input**: \"Apple Unveils New iPhone Model, Featuring Advanced AI Features\"  \n**Output**: \"Technology\"\n\n**Input**: \"Global Stocks Mixed as Investors Await Central Bank Decisions\"  \n**Output**: \"Markets\"\n\n**Input**: \"War in Ukraine: Latest Updates on Negotiation Status\"  \n**Output**: \"World\"\n\n**Input**: \"Microsoft in Talks to Acquire Gaming Company for $2 Billion\"  \n**Output**: \"Business\"\n\n**Input**: \"Manchester United Secures Win in Premier League Football Match\"  \n**Output**: \"Sports\" \n\n# Notes\n\n- If the headline appears to fit into more than one category, choose the most dominant theme.\n- Keywords or phrases such as \"stocks\", \"company acquisition\", \"match\", or technological brands can be good indicators for classification.\n"
-          }
-        },
-        {
-          "type": "message",
-          "role": "user",
-          "content": {
-            "type": "input_text",
-            "text": "{{item.input}}"
-          }
-        }
-      ]
-    },
-    "model": "gpt-4.1-mini-2025-04-14",
-    "sampling_params": {
-      "max_completions_tokens": 2048
-    }
-  },
-  "error": null,
-  "metadata": {}
-}
-```
-
 ## Create eval run
 
 **post** `/evals/{eval_id}/runs`
 
 Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to test. The datasource will be validated against the schema specified in the config of the evaluation.
 
-Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+The Evals API shut down on November 30, 2026.
 [Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
 ### Path Parameters
@@ -2903,8 +2721,8 @@ Content type: `application/json`
             - `phase: optional "commentary" or "final_answer" or null`
 
               Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-              For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-              phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+              When sending follow-up requests, preserve the phase of every assistant message that includes it.
+              Dropping the phase can degrade performance. User messages do not use this field.
 
               - `"commentary"`
 
@@ -3500,8 +3318,6 @@ Content type: `application/json`
           [Structured Outputs guide](/api/docs/guides/structured-outputs).
 
           The default format is `{ "type": "text" }` with no additional options.
-
-          **Not recommended for gpt-4o and newer models:**
 
           Setting to `{ "type": "json_object" }` enables the older JSON mode, which
           ensures the message the model generates is valid JSON. Using `json_schema`
@@ -4181,13 +3997,8 @@ Content type: `application/json`
 
           - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-            Set the background of the generated image. One of `transparent`, `opaque`,
-            or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-            their `2026-09-08` snapshots, support `opaque` and `transparent`
-            backgrounds. Transparent backgrounds are available for supported GPT Image
-            models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-            preview. When using `transparent`, set the output format to `png` or `webp`.
-            Default: `auto`.
+            Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+            use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
             - `"transparent"`
 
@@ -4225,7 +4036,7 @@ Content type: `application/json`
 
           - `input_fidelity: optional "high" or "low" or null`
 
-            Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+            Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
             - `"high"`
 
@@ -4244,41 +4055,19 @@ Content type: `application/json`
 
               Base64-encoded mask image.
 
-          - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+          - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-            The image generation model to use. One of `gpt-image-1-mini`,
-            `gpt-image-1.5`, `gpt-image-2`,
-            `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-            `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-            `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-            `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-            `gpt-image-2.6-sunburst`.
-
-            `gpt-image-1` was shut down on October 23, 2026. Use
-            `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+            Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+            The default is `gpt-image-2.6-sunburst`.
 
             - `string`
 
-            - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-              - `"gpt-image-1"`
-
-              - `"gpt-image-1-mini"`
-
-              - `"gpt-image-2"`
-
-              - `"gpt-image-2-2026-04-21"`
+              - `"gpt-image-2.6-sunburst"`
 
               - `"gpt-image-2.5-sunburst"`
 
@@ -4288,13 +4077,7 @@ Content type: `application/json`
 
               - `"gpt-image-2.5-flare-2026-09-08"`
 
-              - `"gpt-image-2.6-sunburst"`
-
               - `"gpt-image-2.6-flare"`
-
-              - `"gpt-image-1.5"`
-
-              - `"chatgpt-image-latest"`
 
           - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -4337,10 +4120,8 @@ Content type: `application/json`
 
           - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-            The quality of the generated image. The GPT image models support `low`,
-            `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-            including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-            Default: `auto`.
+            Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+            GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
             - `"low"`
 
@@ -4356,13 +4137,25 @@ Content type: `application/json`
 
           - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-            The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+            Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+            Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+            The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+            until their scheduled shutdown on February 10, 2027.
+            Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+            between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+            resolutions above `2560x1440` are experimental.
 
             - `string`
 
             - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `"1024x1024"`
 
@@ -5200,8 +4993,8 @@ Content type: `application/json`
             - `phase: optional "commentary" or "final_answer" or null`
 
               Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-              For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-              phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+              When sending follow-up requests, preserve the phase of every assistant message that includes it.
+              Dropping the phase can degrade performance. User messages do not use this field.
 
               - `"commentary"`
 
@@ -5797,8 +5590,6 @@ Content type: `application/json`
           [Structured Outputs guide](/api/docs/guides/structured-outputs).
 
           The default format is `{ "type": "text" }` with no additional options.
-
-          **Not recommended for gpt-4o and newer models:**
 
           Setting to `{ "type": "json_object" }` enables the older JSON mode, which
           ensures the message the model generates is valid JSON. Using `json_schema`
@@ -6478,13 +6269,8 @@ Content type: `application/json`
 
           - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-            Set the background of the generated image. One of `transparent`, `opaque`,
-            or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-            their `2026-09-08` snapshots, support `opaque` and `transparent`
-            backgrounds. Transparent backgrounds are available for supported GPT Image
-            models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-            preview. When using `transparent`, set the output format to `png` or `webp`.
-            Default: `auto`.
+            Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+            use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
             - `"transparent"`
 
@@ -6522,7 +6308,7 @@ Content type: `application/json`
 
           - `input_fidelity: optional "high" or "low" or null`
 
-            Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+            Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
             - `"high"`
 
@@ -6541,41 +6327,19 @@ Content type: `application/json`
 
               Base64-encoded mask image.
 
-          - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+          - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-            The image generation model to use. One of `gpt-image-1-mini`,
-            `gpt-image-1.5`, `gpt-image-2`,
-            `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-            `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-            `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-            `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-            `gpt-image-2.6-sunburst`.
-
-            `gpt-image-1` was shut down on October 23, 2026. Use
-            `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+            Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+            The default is `gpt-image-2.6-sunburst`.
 
             - `string`
 
-            - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-              - `"gpt-image-1"`
-
-              - `"gpt-image-1-mini"`
-
-              - `"gpt-image-2"`
-
-              - `"gpt-image-2-2026-04-21"`
+              - `"gpt-image-2.6-sunburst"`
 
               - `"gpt-image-2.5-sunburst"`
 
@@ -6585,13 +6349,7 @@ Content type: `application/json`
 
               - `"gpt-image-2.5-flare-2026-09-08"`
 
-              - `"gpt-image-2.6-sunburst"`
-
               - `"gpt-image-2.6-flare"`
-
-              - `"gpt-image-1.5"`
-
-              - `"chatgpt-image-latest"`
 
           - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -6634,10 +6392,8 @@ Content type: `application/json`
 
           - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-            The quality of the generated image. The GPT image models support `low`,
-            `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-            including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-            Default: `auto`.
+            Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+            GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
             - `"low"`
 
@@ -6653,13 +6409,25 @@ Content type: `application/json`
 
           - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-            The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+            Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+            Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+            The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+            until their scheduled shutdown on February 10, 2027.
+            Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+            between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+            resolutions above `2560x1440` are experimental.
 
             - `string`
 
             - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `"1024x1024"`
 
@@ -7276,87 +7044,13 @@ Content type: `application/json`
 
   The status of the evaluation run.
 
-### Example
-
-```http
-curl https://api.openai.com/v1/evals/eval_67e579652b548190aaa83ada4b125f47/runs \
-  -X POST \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"gpt-4.1-mini-2025-04-14","data_source":{"type":"completions","input_messages":{"type":"template","template":[{"role":"developer","content":"Categorize a given news headline into one of the following topics: Technology, Markets, World, Business, or Sports.\n\n# Steps\n\n1. Analyze the content of the news headline to understand its primary focus.\n2. Extract the subject matter, identifying any key indicators or keywords.\n3. Use the identified indicators to determine the most suitable category out of the five options: Technology, Markets, World, Business, or Sports.\n4. Ensure only one category is selected per headline.\n\n# Output Format\n\nRespond with the chosen category as a single word. For instance: \"Technology\", \"Markets\", \"World\", \"Business\", or \"Sports\".\n\n# Examples\n\n**Input**: \"Apple Unveils New iPhone Model, Featuring Advanced AI Features\"  \n**Output**: \"Technology\"\n\n**Input**: \"Global Stocks Mixed as Investors Await Central Bank Decisions\"  \n**Output**: \"Markets\"\n\n**Input**: \"War in Ukraine: Latest Updates on Negotiation Status\"  \n**Output**: \"World\"\n\n**Input**: \"Microsoft in Talks to Acquire Gaming Company for $2 Billion\"  \n**Output**: \"Business\"\n\n**Input**: \"Manchester United Secures Win in Premier League Football Match\"  \n**Output**: \"Sports\" \n\n# Notes\n\n- If the headline appears to fit into more than one category, choose the most dominant theme.\n- Keywords or phrases such as \"stocks\", \"company acquisition\", \"match\", or technological brands can be good indicators for classification.\n"} , {"role":"user","content":"{{item.input}}"}]} ,"sampling_params":{"max_completions_tokens":2048},"model":"gpt-4.1-mini-2025-04-14","source":{"type":"file_content","content":[{"item":{"input":"Tech Company Launches Advanced Artificial Intelligence Platform","ground_truth":"Technology"}}]}}}'
-```
-
-#### Response example
-
-```json
-{
-  "object": "eval.run",
-  "id": "evalrun_67e57965b480819094274e3a32235e4c",
-  "eval_id": "eval_67e579652b548190aaa83ada4b125f47",
-  "report_url": "https://platform.openai.com/evaluations/eval_67e579652b548190aaa83ada4b125f47&run_id=evalrun_67e57965b480819094274e3a32235e4c",
-  "status": "queued",
-  "model": "gpt-4.1-mini-2025-04-14",
-  "name": "gpt-4.1-mini-2025-04-14",
-  "created_at": 1743092069,
-  "result_counts": {
-    "total": 0,
-    "errored": 0,
-    "failed": 0,
-    "passed": 0
-  },
-  "per_model_usage": null,
-  "per_testing_criteria_results": null,
-  "data_source": {
-    "type": "completions",
-    "source": {
-      "type": "file_content",
-      "content": [
-        {
-          "item": {
-            "input": "Tech Company Launches Advanced Artificial Intelligence Platform",
-            "ground_truth": "Technology"
-          }
-        }
-      ]
-    },
-    "input_messages": {
-      "type": "template",
-      "template": [
-        {
-          "type": "message",
-          "role": "developer",
-          "content": {
-            "type": "input_text",
-            "text": "Categorize a given news headline into one of the following topics: Technology, Markets, World, Business, or Sports.\n\n# Steps\n\n1. Analyze the content of the news headline to understand its primary focus.\n2. Extract the subject matter, identifying any key indicators or keywords.\n3. Use the identified indicators to determine the most suitable category out of the five options: Technology, Markets, World, Business, or Sports.\n4. Ensure only one category is selected per headline.\n\n# Output Format\n\nRespond with the chosen category as a single word. For instance: \"Technology\", \"Markets\", \"World\", \"Business\", or \"Sports\".\n\n# Examples\n\n**Input**: \"Apple Unveils New iPhone Model, Featuring Advanced AI Features\"  \n**Output**: \"Technology\"\n\n**Input**: \"Global Stocks Mixed as Investors Await Central Bank Decisions\"  \n**Output**: \"Markets\"\n\n**Input**: \"War in Ukraine: Latest Updates on Negotiation Status\"  \n**Output**: \"World\"\n\n**Input**: \"Microsoft in Talks to Acquire Gaming Company for $2 Billion\"  \n**Output**: \"Business\"\n\n**Input**: \"Manchester United Secures Win in Premier League Football Match\"  \n**Output**: \"Sports\" \n\n# Notes\n\n- If the headline appears to fit into more than one category, choose the most dominant theme.\n- Keywords or phrases such as \"stocks\", \"company acquisition\", \"match\", or technological brands can be good indicators for classification.\n"
-          }
-        },
-        {
-          "type": "message",
-          "role": "user",
-          "content": {
-            "type": "input_text",
-            "text": "{{item.input}}"
-          }
-        }
-      ]
-    },
-    "model": "gpt-4.1-mini-2025-04-14",
-    "sampling_params": {
-      "max_completions_tokens": 2048
-    }
-  },
-  "error": null,
-  "metadata": {}
-}
-```
-
 ## Delete eval run
 
 **delete** `/evals/{eval_id}/runs/{run_id}`
 
 Delete an eval run.
 
-Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+The Evals API shut down on November 30, 2026.
 [Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
 ### Path Parameters
@@ -7377,32 +7071,13 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
 - `run_id: optional string`
 
-### Example
-
-```http
-curl https://api.openai.com/v1/evals/eval_123abc/runs/evalrun_abc456 \
-  -X DELETE \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json"
-```
-
-#### Response example
-
-```json
-{
-  "object": "eval.run.deleted",
-  "deleted": true,
-  "run_id": "evalrun_abc456"
-}
-```
-
 ## Get eval runs
 
 **get** `/evals/{eval_id}/runs`
 
 Get a list of runs for an evaluation.
 
-Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+The Evals API shut down on November 30, 2026.
 [Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
 ### Path Parameters
@@ -7768,8 +7443,8 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
               - `phase: optional "commentary" or "final_answer" or null`
 
                 Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-                For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-                phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+                When sending follow-up requests, preserve the phase of every assistant message that includes it.
+                Dropping the phase can degrade performance. User messages do not use this field.
 
                 - `"commentary"`
 
@@ -8365,8 +8040,6 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
             [Structured Outputs guide](/api/docs/guides/structured-outputs).
 
             The default format is `{ "type": "text" }` with no additional options.
-
-            **Not recommended for gpt-4o and newer models:**
 
             Setting to `{ "type": "json_object" }` enables the older JSON mode, which
             ensures the message the model generates is valid JSON. Using `json_schema`
@@ -9046,13 +8719,8 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -9090,7 +8758,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -9109,41 +8777,19 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -9153,13 +8799,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -9202,10 +8842,8 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -9221,13 +8859,25 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -9862,104 +9512,13 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
   - `"list"`
 
-### Example
-
-```http
-curl https://api.openai.com/v1/evals/egroup_67abd54d9b0081909a86353f6fb9317a/runs \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json"
-```
-
-#### Response example
-
-```json
-{
-  "object": "list",
-  "data": [
-    {
-      "object": "eval.run",
-      "id": "evalrun_67e0c7d31560819090d60c0780591042",
-      "eval_id": "eval_67e0c726d560819083f19a957c4c640b",
-      "report_url": "https://platform.openai.com/evaluations/eval_67e0c726d560819083f19a957c4c640b",
-      "status": "completed",
-      "model": "gpt-4.1-mini-2025-04-14",
-      "name": "bulk_with_negative_examples_gpt-4.1-mini-2025-04-14",
-      "created_at": 1742784467,
-      "result_counts": {
-        "total": 1,
-        "errored": 0,
-        "failed": 0,
-        "passed": 1
-      },
-      "per_model_usage": [
-        {
-          "model_name": "gpt-4.1-mini-2025-04-14",
-          "invocation_count": 1,
-          "prompt_tokens": 563,
-          "completion_tokens": 874,
-          "total_tokens": 1437,
-          "cached_tokens": 0
-        }
-      ],
-      "per_testing_criteria_results": [
-        {
-          "testing_criteria": "Push Notification Summary Grader-1808cd0b-eeec-4e0b-a519-337e79f4f5d1",
-          "passed": 1,
-          "failed": 0
-        }
-      ],
-      "data_source": {
-        "type": "completions",
-        "source": {
-          "type": "file_content",
-          "content": [
-            {
-              "item": {
-                "notifications": "\n- New message from Sarah: \"Can you call me later?\"\n- Your package has been delivered!\n- Flash sale: 20% off electronics for the next 2 hours!\n"
-              }
-            }
-          ]
-        },
-        "input_messages": {
-          "type": "template",
-          "template": [
-            {
-              "type": "message",
-              "role": "developer",
-              "content": {
-                "type": "input_text",
-                "text": "\n\n\n\nYou are a helpful assistant that takes in an array of push notifications and returns a collapsed summary of them.\nThe push notification will be provided as follows:\n<push_notifications>\n...notificationlist...\n</push_notifications>\n\nYou should return just the summary and nothing else.\n\n\nYou should return a summary that is concise and snappy.\n\n\nHere is an example of a good summary:\n<push_notifications>\n- Traffic alert: Accident reported on Main Street.- Package out for delivery: Expected by 5 PM.- New friend suggestion: Connect with Emma.\n</push_notifications>\n<summary>\nTraffic alert, package expected by 5pm, suggestion for new friend (Emily).\n</summary>\n\n\nHere is an example of a bad summary:\n<push_notifications>\n- Traffic alert: Accident reported on Main Street.- Package out for delivery: Expected by 5 PM.- New friend suggestion: Connect with Emma.\n</push_notifications>\n<summary>\nTraffic alert reported on main street. You have a package that will arrive by 5pm, Emily is a new friend suggested for you.\n</summary>\n"
-              }
-            },
-            {
-              "type": "message",
-              "role": "user",
-              "content": {
-                "type": "input_text",
-                "text": "<push_notifications>{{item.notifications}}</push_notifications>"
-              }
-            }
-          ]
-        },
-        "model": "gpt-4.1-mini-2025-04-14"
-      },
-      "error": null,
-      "metadata": {}
-    }
-  ],
-  "first_id": "evalrun_67e0c7d31560819090d60c0780591042",
-  "last_id": "evalrun_67e0c7d31560819090d60c0780591042",
-  "has_more": true
-}
-```
-
 ## Get an eval run
 
 **get** `/evals/{eval_id}/runs/{run_id}`
 
 Get an evaluation run by ID.
 
-Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+The Evals API shut down on November 30, 2026.
 [Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
 ### Path Parameters
@@ -10293,8 +9852,8 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
             - `phase: optional "commentary" or "final_answer" or null`
 
               Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-              For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-              phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+              When sending follow-up requests, preserve the phase of every assistant message that includes it.
+              Dropping the phase can degrade performance. User messages do not use this field.
 
               - `"commentary"`
 
@@ -10890,8 +10449,6 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
           [Structured Outputs guide](/api/docs/guides/structured-outputs).
 
           The default format is `{ "type": "text" }` with no additional options.
-
-          **Not recommended for gpt-4o and newer models:**
 
           Setting to `{ "type": "json_object" }` enables the older JSON mode, which
           ensures the message the model generates is valid JSON. Using `json_schema`
@@ -11571,13 +11128,8 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
           - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-            Set the background of the generated image. One of `transparent`, `opaque`,
-            or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-            their `2026-09-08` snapshots, support `opaque` and `transparent`
-            backgrounds. Transparent backgrounds are available for supported GPT Image
-            models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-            preview. When using `transparent`, set the output format to `png` or `webp`.
-            Default: `auto`.
+            Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+            use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
             - `"transparent"`
 
@@ -11615,7 +11167,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
           - `input_fidelity: optional "high" or "low" or null`
 
-            Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+            Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
             - `"high"`
 
@@ -11634,41 +11186,19 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
               Base64-encoded mask image.
 
-          - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+          - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-            The image generation model to use. One of `gpt-image-1-mini`,
-            `gpt-image-1.5`, `gpt-image-2`,
-            `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-            `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-            `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-            `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-            `gpt-image-2.6-sunburst`.
-
-            `gpt-image-1` was shut down on October 23, 2026. Use
-            `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+            Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+            The default is `gpt-image-2.6-sunburst`.
 
             - `string`
 
-            - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-              - `"gpt-image-1"`
-
-              - `"gpt-image-1-mini"`
-
-              - `"gpt-image-2"`
-
-              - `"gpt-image-2-2026-04-21"`
+              - `"gpt-image-2.6-sunburst"`
 
               - `"gpt-image-2.5-sunburst"`
 
@@ -11678,13 +11208,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
               - `"gpt-image-2.5-flare-2026-09-08"`
 
-              - `"gpt-image-2.6-sunburst"`
-
               - `"gpt-image-2.6-flare"`
-
-              - `"gpt-image-1.5"`
-
-              - `"chatgpt-image-latest"`
 
           - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -11727,10 +11251,8 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
           - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-            The quality of the generated image. The GPT image models support `low`,
-            `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-            including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-            Default: `auto`.
+            Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+            GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
             - `"low"`
 
@@ -11746,13 +11268,25 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
           - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-            The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+            Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+            Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+            The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+            until their scheduled shutdown on February 10, 2027.
+            Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+            between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+            resolutions above `2560x1440` are experimental.
 
             - `string`
 
             - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `"1024x1024"`
 
@@ -12369,162 +11903,6 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
   The status of the evaluation run.
 
-### Example
-
-```http
-curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/evalrun_67abd54d60ec8190832b46859da808f7 \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json"
-```
-
-#### Response example
-
-```json
-{
-  "object": "eval.run",
-  "id": "evalrun_67abd54d60ec8190832b46859da808f7",
-  "eval_id": "eval_67abd54d9b0081909a86353f6fb9317a",
-  "report_url": "https://platform.openai.com/evaluations/eval_67abd54d9b0081909a86353f6fb9317a?run_id=evalrun_67abd54d60ec8190832b46859da808f7",
-  "status": "queued",
-  "model": "gpt-4.1-mini-2025-04-14",
-  "name": "gpt-4.1-mini-2025-04-14",
-  "created_at": 1743092069,
-  "result_counts": {
-    "total": 0,
-    "errored": 0,
-    "failed": 0,
-    "passed": 0
-  },
-  "per_model_usage": null,
-  "per_testing_criteria_results": null,
-  "data_source": {
-    "type": "completions",
-    "source": {
-      "type": "file_content",
-      "content": [
-        {
-          "item": {
-            "input": "Tech Company Launches Advanced Artificial Intelligence Platform",
-            "ground_truth": "Technology"
-          }
-        },
-        {
-          "item": {
-            "input": "Central Bank Increases Interest Rates Amid Inflation Concerns",
-            "ground_truth": "Markets"
-          }
-        },
-        {
-          "item": {
-            "input": "International Summit Addresses Climate Change Strategies",
-            "ground_truth": "World"
-          }
-        },
-        {
-          "item": {
-            "input": "Major Retailer Reports Record-Breaking Holiday Sales",
-            "ground_truth": "Business"
-          }
-        },
-        {
-          "item": {
-            "input": "National Team Qualifies for World Championship Finals",
-            "ground_truth": "Sports"
-          }
-        },
-        {
-          "item": {
-            "input": "Stock Markets Rally After Positive Economic Data Released",
-            "ground_truth": "Markets"
-          }
-        },
-        {
-          "item": {
-            "input": "Global Manufacturer Announces Merger with Competitor",
-            "ground_truth": "Business"
-          }
-        },
-        {
-          "item": {
-            "input": "Breakthrough in Renewable Energy Technology Unveiled",
-            "ground_truth": "Technology"
-          }
-        },
-        {
-          "item": {
-            "input": "World Leaders Sign Historic Climate Agreement",
-            "ground_truth": "World"
-          }
-        },
-        {
-          "item": {
-            "input": "Professional Athlete Sets New Record in Championship Event",
-            "ground_truth": "Sports"
-          }
-        },
-        {
-          "item": {
-            "input": "Financial Institutions Adapt to New Regulatory Requirements",
-            "ground_truth": "Business"
-          }
-        },
-        {
-          "item": {
-            "input": "Tech Conference Showcases Advances in Artificial Intelligence",
-            "ground_truth": "Technology"
-          }
-        },
-        {
-          "item": {
-            "input": "Global Markets Respond to Oil Price Fluctuations",
-            "ground_truth": "Markets"
-          }
-        },
-        {
-          "item": {
-            "input": "International Cooperation Strengthened Through New Treaty",
-            "ground_truth": "World"
-          }
-        },
-        {
-          "item": {
-            "input": "Sports League Announces Revised Schedule for Upcoming Season",
-            "ground_truth": "Sports"
-          }
-        }
-      ]
-    },
-    "input_messages": {
-      "type": "template",
-      "template": [
-        {
-          "type": "message",
-          "role": "developer",
-          "content": {
-            "type": "input_text",
-            "text": "Categorize a given news headline into one of the following topics: Technology, Markets, World, Business, or Sports.\n\n# Steps\n\n1. Analyze the content of the news headline to understand its primary focus.\n2. Extract the subject matter, identifying any key indicators or keywords.\n3. Use the identified indicators to determine the most suitable category out of the five options: Technology, Markets, World, Business, or Sports.\n4. Ensure only one category is selected per headline.\n\n# Output Format\n\nRespond with the chosen category as a single word. For instance: \"Technology\", \"Markets\", \"World\", \"Business\", or \"Sports\".\n\n# Examples\n\n**Input**: \"Apple Unveils New iPhone Model, Featuring Advanced AI Features\"  \n**Output**: \"Technology\"\n\n**Input**: \"Global Stocks Mixed as Investors Await Central Bank Decisions\"  \n**Output**: \"Markets\"\n\n**Input**: \"War in Ukraine: Latest Updates on Negotiation Status\"  \n**Output**: \"World\"\n\n**Input**: \"Microsoft in Talks to Acquire Gaming Company for $2 Billion\"  \n**Output**: \"Business\"\n\n**Input**: \"Manchester United Secures Win in Premier League Football Match\"  \n**Output**: \"Sports\" \n\n# Notes\n\n- If the headline appears to fit into more than one category, choose the most dominant theme.\n- Keywords or phrases such as \"stocks\", \"company acquisition\", \"match\", or technological brands can be good indicators for classification.\n"
-          }
-        },
-        {
-          "type": "message",
-          "role": "user",
-          "content": {
-            "type": "input_text",
-            "text": "{{item.input}}"
-          }
-        }
-      ]
-    },
-    "model": "gpt-4.1-mini-2025-04-14",
-    "sampling_params": {
-      "max_completions_tokens": 2048
-    }
-  },
-  "error": null,
-  "metadata": {}
-}
-```
-
 ## Domain Types
 
 ### Create Eval Completions Run Data Source
@@ -12792,8 +12170,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
           - `phase: optional "commentary" or "final_answer" or null`
 
             Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-            For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-            phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+            When sending follow-up requests, preserve the phase of every assistant message that includes it.
+            Dropping the phase can degrade performance. User messages do not use this field.
 
             - `"commentary"`
 
@@ -13505,8 +12883,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `phase: optional "commentary" or "final_answer" or null`
 
                 Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-                For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-                phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+                When sending follow-up requests, preserve the phase of every assistant message that includes it.
+                Dropping the phase can degrade performance. User messages do not use this field.
 
                 - `"commentary"`
 
@@ -14102,8 +13480,6 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
             [Structured Outputs guide](/api/docs/guides/structured-outputs).
 
             The default format is `{ "type": "text" }` with no additional options.
-
-            **Not recommended for gpt-4o and newer models:**
 
             Setting to `{ "type": "json_object" }` enables the older JSON mode, which
             ensures the message the model generates is valid JSON. Using `json_schema`
@@ -14783,13 +14159,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -14827,7 +14198,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -14846,41 +14217,19 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -14890,13 +14239,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -14939,10 +14282,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -14958,13 +14299,25 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -15906,8 +15259,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `phase: optional "commentary" or "final_answer" or null`
 
                 Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-                For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-                phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+                When sending follow-up requests, preserve the phase of every assistant message that includes it.
+                Dropping the phase can degrade performance. User messages do not use this field.
 
                 - `"commentary"`
 
@@ -16503,8 +15856,6 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
             [Structured Outputs guide](/api/docs/guides/structured-outputs).
 
             The default format is `{ "type": "text" }` with no additional options.
-
-            **Not recommended for gpt-4o and newer models:**
 
             Setting to `{ "type": "json_object" }` enables the older JSON mode, which
             ensures the message the model generates is valid JSON. Using `json_schema`
@@ -17184,13 +16535,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -17228,7 +16574,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -17247,41 +16593,19 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -17291,13 +16615,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -17340,10 +16658,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -17359,13 +16675,25 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -18317,8 +17645,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `phase: optional "commentary" or "final_answer" or null`
 
                 Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-                For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-                phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+                When sending follow-up requests, preserve the phase of every assistant message that includes it.
+                Dropping the phase can degrade performance. User messages do not use this field.
 
                 - `"commentary"`
 
@@ -18914,8 +18242,6 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
             [Structured Outputs guide](/api/docs/guides/structured-outputs).
 
             The default format is `{ "type": "text" }` with no additional options.
-
-            **Not recommended for gpt-4o and newer models:**
 
             Setting to `{ "type": "json_object" }` enables the older JSON mode, which
             ensures the message the model generates is valid JSON. Using `json_schema`
@@ -19595,13 +18921,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -19639,7 +18960,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -19658,41 +18979,19 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -19702,13 +19001,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -19751,10 +19044,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -19770,13 +19061,25 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -20718,8 +20021,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `phase: optional "commentary" or "final_answer" or null`
 
                 Labels an `assistant` message as intermediate commentary (`commentary`) or the final answer (`final_answer`).
-                For models like `gpt-5.3-codex` and beyond, when sending follow-up requests, preserve and resend
-                phase on all assistant messages — dropping it can degrade performance. Not used for user messages.
+                When sending follow-up requests, preserve the phase of every assistant message that includes it.
+                Dropping the phase can degrade performance. User messages do not use this field.
 
                 - `"commentary"`
 
@@ -21315,8 +20618,6 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
             [Structured Outputs guide](/api/docs/guides/structured-outputs).
 
             The default format is `{ "type": "text" }` with no additional options.
-
-            **Not recommended for gpt-4o and newer models:**
 
             Setting to `{ "type": "json_object" }` enables the older JSON mode, which
             ensures the message the model generates is valid JSON. Using `json_schema`
@@ -21996,13 +21297,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `background: optional "transparent" or "opaque" or "auto" (default: "auto")`
 
-              Set the background of the generated image. One of `transparent`, `opaque`,
-              or `auto`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including
-              their `2026-09-08` snapshots, support `opaque` and `transparent`
-              backgrounds. Transparent backgrounds are available for supported GPT Image
-              models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in
-              preview. When using `transparent`, set the output format to `png` or `webp`.
-              Default: `auto`.
+              Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds,
+              use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.
 
               - `"transparent"`
 
@@ -22040,7 +21336,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `input_fidelity: optional "high" or "low" or null`
 
-              Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+              Legacy control for matching the style and features of input images. Omit this parameter for GPT Image 2 and later.
 
               - `"high"`
 
@@ -22059,41 +21355,19 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
                 Base64-encoded mask image.
 
-            - `model: optional string or "gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+            - `model: optional string or "gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-              The image generation model to use. One of `gpt-image-1-mini`,
-              `gpt-image-1.5`, `gpt-image-2`,
-              `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-              `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-              `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-              `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-              `gpt-image-2.6-sunburst`.
-
-              `gpt-image-1` was shut down on October 23, 2026. Use
-              `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
+              Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+              The default is `gpt-image-2.6-sunburst`.
 
               - `string`
 
-              - `"gpt-image-1" or "gpt-image-1-mini" or "gpt-image-2" or 9 more`
+              - `"gpt-image-2.6-sunburst" or "gpt-image-2.5-sunburst" or "gpt-image-2.5-sunburst-2026-09-08" or 3 more`
 
-                The image generation model to use. One of `gpt-image-1-mini`,
-                `gpt-image-1.5`, `gpt-image-2`,
-                `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
-                `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
-                `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`,
-                `gpt-image-2.6-flare`, or `chatgpt-image-latest`. Default:
-                `gpt-image-2.6-sunburst`.
+                Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.
+                The default is `gpt-image-2.6-sunburst`.
 
-                `gpt-image-1` was shut down on October 23, 2026. Use
-                `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
-
-                - `"gpt-image-1"`
-
-                - `"gpt-image-1-mini"`
-
-                - `"gpt-image-2"`
-
-                - `"gpt-image-2-2026-04-21"`
+                - `"gpt-image-2.6-sunburst"`
 
                 - `"gpt-image-2.5-sunburst"`
 
@@ -22103,13 +21377,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
                 - `"gpt-image-2.5-flare-2026-09-08"`
 
-                - `"gpt-image-2.6-sunburst"`
-
                 - `"gpt-image-2.6-flare"`
-
-                - `"gpt-image-1.5"`
-
-                - `"chatgpt-image-latest"`
 
             - `moderation: optional "auto" or "low" (default: "auto")`
 
@@ -22152,10 +21420,8 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `quality: optional "low" or "medium" or "high" or 3 more (default: "auto")`
 
-              The quality of the generated image. The GPT image models support `low`,
-              `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`,
-              including their `2026-09-08` snapshots, also support `xhigh` and `max`.
-              Default: `auto`.
+              Output quality defaults to `auto`. Choose `low`, `medium`, or `high`.
+              GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.
 
               - `"low"`
 
@@ -22171,13 +21437,25 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
             - `size: optional string or "1024x1024" or "1024x1536" or "1536x1024" or "auto" (default: "auto")`
 
-              The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+              Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+              Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+              The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+              until their scheduled shutdown on February 10, 2027.
+              Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+              between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+              resolutions above `2560x1440` are experimental.
 
               - `string`
 
               - `"1024x1024" or "1024x1536" or "1536x1024" or "auto"`
 
-                The size of the generated images. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.
+                Use `auto` (default) or a standard size such as `1024x1024`, `1536x1024` or `1024x1536`.
+                Sunburst and Flare also support custom `WIDTHxHEIGHT` sizes such as `1536x864`.
+                The deprecated `gpt-image-2` and `gpt-image-2-2026-04-21` models support custom sizes
+                until their scheduled shutdown on February 10, 2027.
+                Both edges must be multiples of 16 and at most 3840 pixels. The aspect ratio must be
+                between 1:3 and 3:1, with 655,360 to 8,294,400 pixels in total. For GPT Image 2.5,
+                resolutions above `2560x1440` are experimental.
 
                 - `"1024x1024"`
 
@@ -22802,7 +22080,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
 Get a list of output items for an evaluation run.
 
-Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+The Evals API shut down on November 30, 2026.
 [Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
 ### Path Parameters
@@ -23010,95 +22288,13 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
   - `"list"`
 
-### Example
-
-```http
-curl https://api.openai.com/v1/evals/egroup_67abd54d9b0081909a86353f6fb9317a/runs/erun_67abd54d60ec8190832b46859da808f7/output_items \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json"
-```
-
-#### Response example
-
-```json
-{
-  "object": "list",
-  "data": [
-    {
-      "object": "eval.run.output_item",
-      "id": "outputitem_67e5796c28e081909917bf79f6e6214d",
-      "created_at": 1743092076,
-      "run_id": "evalrun_67abd54d60ec8190832b46859da808f7",
-      "eval_id": "eval_67abd54d9b0081909a86353f6fb9317a",
-      "status": "pass",
-      "datasource_item_id": 5,
-      "datasource_item": {
-        "input": "Stock Markets Rally After Positive Economic Data Released",
-        "ground_truth": "Markets"
-      },
-      "results": [
-        {
-          "name": "String check-a2486074-d803-4445-b431-ad2262e85d47",
-          "sample": null,
-          "passed": true,
-          "score": 1.0
-        }
-      ],
-      "sample": {
-        "input": [
-          {
-            "role": "developer",
-            "content": "Categorize a given news headline into one of the following topics: Technology, Markets, World, Business, or Sports.\n\n# Steps\n\n1. Analyze the content of the news headline to understand its primary focus.\n2. Extract the subject matter, identifying any key indicators or keywords.\n3. Use the identified indicators to determine the most suitable category out of the five options: Technology, Markets, World, Business, or Sports.\n4. Ensure only one category is selected per headline.\n\n# Output Format\n\nRespond with the chosen category as a single word. For instance: \"Technology\", \"Markets\", \"World\", \"Business\", or \"Sports\".\n\n# Examples\n\n**Input**: \"Apple Unveils New iPhone Model, Featuring Advanced AI Features\"  \n**Output**: \"Technology\"\n\n**Input**: \"Global Stocks Mixed as Investors Await Central Bank Decisions\"  \n**Output**: \"Markets\"\n\n**Input**: \"War in Ukraine: Latest Updates on Negotiation Status\"  \n**Output**: \"World\"\n\n**Input**: \"Microsoft in Talks to Acquire Gaming Company for $2 Billion\"  \n**Output**: \"Business\"\n\n**Input**: \"Manchester United Secures Win in Premier League Football Match\"  \n**Output**: \"Sports\" \n\n# Notes\n\n- If the headline appears to fit into more than one category, choose the most dominant theme.\n- Keywords or phrases such as \"stocks\", \"company acquisition\", \"match\", or technological brands can be good indicators for classification.\n",
-            "tool_call_id": null,
-            "tool_calls": null,
-            "function_call": null
-          },
-          {
-            "role": "user",
-            "content": "Stock Markets Rally After Positive Economic Data Released",
-            "tool_call_id": null,
-            "tool_calls": null,
-            "function_call": null
-          }
-        ],
-        "output": [
-          {
-            "role": "assistant",
-            "content": "Markets",
-            "tool_call_id": null,
-            "tool_calls": null,
-            "function_call": null
-          }
-        ],
-        "finish_reason": "stop",
-        "model": "gpt-4.1-mini-2025-04-14",
-        "usage": {
-          "total_tokens": 325,
-          "completion_tokens": 2,
-          "prompt_tokens": 323,
-          "cached_tokens": 0
-        },
-        "error": null,
-        "temperature": 1.0,
-        "max_completion_tokens": 2048,
-        "top_p": 1.0,
-        "seed": 42
-      }
-    }
-  ],
-  "first_id": "outputitem_67e5796c28e081909917bf79f6e6214d",
-  "last_id": "outputitem_67e5796c28e081909917bf79f6e6214d",
-  "has_more": true
-}
-```
-
 ## Get an output item of an eval run
 
 **get** `/evals/{eval_id}/runs/{run_id}/output_items/{output_item_id}`
 
 Get an evaluation run output item by ID.
 
-Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+The Evals API shut down on November 30, 2026.
 [Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
 ### Path Parameters
@@ -23260,80 +22456,6 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 - `status: string`
 
   The status of the evaluation run.
-
-### Example
-
-```http
-curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/evalrun_67abd54d60ec8190832b46859da808f7/output_items/outputitem_67abd55eb6548190bb580745d5644a33 \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json"
-```
-
-#### Response example
-
-```json
-{
-  "object": "eval.run.output_item",
-  "id": "outputitem_67e5796c28e081909917bf79f6e6214d",
-  "created_at": 1743092076,
-  "run_id": "evalrun_67abd54d60ec8190832b46859da808f7",
-  "eval_id": "eval_67abd54d9b0081909a86353f6fb9317a",
-  "status": "pass",
-  "datasource_item_id": 5,
-  "datasource_item": {
-    "input": "Stock Markets Rally After Positive Economic Data Released",
-    "ground_truth": "Markets"
-  },
-  "results": [
-    {
-      "name": "String check-a2486074-d803-4445-b431-ad2262e85d47",
-      "sample": null,
-      "passed": true,
-      "score": 1.0
-    }
-  ],
-  "sample": {
-    "input": [
-      {
-        "role": "developer",
-        "content": "Categorize a given news headline into one of the following topics: Technology, Markets, World, Business, or Sports.\n\n# Steps\n\n1. Analyze the content of the news headline to understand its primary focus.\n2. Extract the subject matter, identifying any key indicators or keywords.\n3. Use the identified indicators to determine the most suitable category out of the five options: Technology, Markets, World, Business, or Sports.\n4. Ensure only one category is selected per headline.\n\n# Output Format\n\nRespond with the chosen category as a single word. For instance: \"Technology\", \"Markets\", \"World\", \"Business\", or \"Sports\".\n\n# Examples\n\n**Input**: \"Apple Unveils New iPhone Model, Featuring Advanced AI Features\"  \n**Output**: \"Technology\"\n\n**Input**: \"Global Stocks Mixed as Investors Await Central Bank Decisions\"  \n**Output**: \"Markets\"\n\n**Input**: \"War in Ukraine: Latest Updates on Negotiation Status\"  \n**Output**: \"World\"\n\n**Input**: \"Microsoft in Talks to Acquire Gaming Company for $2 Billion\"  \n**Output**: \"Business\"\n\n**Input**: \"Manchester United Secures Win in Premier League Football Match\"  \n**Output**: \"Sports\" \n\n# Notes\n\n- If the headline appears to fit into more than one category, choose the most dominant theme.\n- Keywords or phrases such as \"stocks\", \"company acquisition\", \"match\", or technological brands can be good indicators for classification.\n",
-        "tool_call_id": null,
-        "tool_calls": null,
-        "function_call": null
-      },
-      {
-        "role": "user",
-        "content": "Stock Markets Rally After Positive Economic Data Released",
-        "tool_call_id": null,
-        "tool_calls": null,
-        "function_call": null
-      }
-    ],
-    "output": [
-      {
-        "role": "assistant",
-        "content": "Markets",
-        "tool_call_id": null,
-        "tool_calls": null,
-        "function_call": null
-      }
-    ],
-    "finish_reason": "stop",
-    "model": "gpt-4.1-mini-2025-04-14",
-    "usage": {
-      "total_tokens": 325,
-      "completion_tokens": 2,
-      "prompt_tokens": 323,
-      "cached_tokens": 0
-    },
-    "error": null,
-    "temperature": 1.0,
-    "max_completion_tokens": 2048,
-    "top_p": 1.0,
-    "seed": 42
-  }
-}
-```
 
 ## Domain Types
 

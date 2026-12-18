@@ -157,7 +157,7 @@ To use skills in the Responses API, attach them to the shell tool with `tools[].
 
 This walkthrough creates files on disk and then runs Python snippets; it is not a notebook to execute with **Run All**. Save the script below as `csv_insights_skill/run.py`.
 
-Prerequisites: Python 3.10 or later, `curl`, `zip`, and an `OPENAI_API_KEY` environment variable for a project with access to `gpt-6-astra` and hosted shell. Install the current Python SDK with `python -m pip install --upgrade openai`.
+Prerequisites: Python 3.11 or later, `curl`, `zip`, and an `OPENAI_API_KEY` environment variable for a project with access to `gpt-6.3-astra` and hosted shell. Install the current Python SDK with `python -m pip install --upgrade "openai>=3.72.0"`.
 
 The upload commands create a skill in your API project. Responses API calls incur [model and container charges](https://developers.openai.com/api/docs/pricing). The Python API examples are disabled unless you set `RUN_SKILLS_API=1`. Run the local checks first, then opt in when you are ready to make API requests.
 
@@ -181,9 +181,9 @@ csv_insights_skill/
 Save these dependencies as `csv_insights_skill/requirements.txt`. `tabulate` is required by pandas' `to_markdown()` method.
 
 ```text
-pandas
-matplotlib
-tabulate
+pandas>=3.1.2
+matplotlib>=3.11.2
+tabulate>=0.10.0
 ```
 
 Save this synthetic input as `csv_insights_skill/assets/example.csv`:
@@ -218,7 +218,7 @@ Use this skill when the user provides a CSV file and wants:
 
 ## Outputs
 - `output/report.md`
-- `output/plot.png` (when the CSV has a numeric column)
+- `output/plot.png` (when at least one numeric column contains data)
 
 ## How to run
 
@@ -229,7 +229,7 @@ report it rather than attempting an unapproved network install.
 python run.py --input assets/example.csv --outdir output
 
 Use the output directory requested by the user when one is provided.
-Check that report.md exists and that plot.png exists for numeric input.
+Check for report.md. Expect plot.png only when a numeric column contains data.
 
 ```
 
@@ -245,7 +245,7 @@ import matplotlib.pyplot as plt
 
 def write_report(df: pd.DataFrame, outpath: Path) -> None:
     lines = []
-    lines.append(f"# CSV Insights Report\n")
+    lines.append("# CSV Insights Report\n")
     lines.append(f"**Rows:** {len(df)}  \n**Columns:** {len(df.columns)}\n")
     lines.append("\n## Columns\n")
     lines.append("\n".join([f"- `{c}` ({df[c].dtype})" for c in df.columns]))
@@ -267,12 +267,11 @@ def write_report(df: pd.DataFrame, outpath: Path) -> None:
 
 
 def make_plot(df: pd.DataFrame, outpath: Path) -> None:
-    numeric = df.select_dtypes(include="number")
+    numeric = df.select_dtypes(include="number").dropna(axis="columns", how="all")
     if numeric.empty:
-        # No numeric columns → skip plotting
         return
 
-    # Plot the first numeric column as a simple histogram
+    # Plot the first numeric column that has observations.
     col = numeric.columns[0]
     plt.figure()
     df[col].dropna().hist(bins=30)
@@ -306,7 +305,7 @@ if __name__ == "__main__":
 
 **4) Test locally, then zip the skill.**
 
-From the directory containing `csv_insights_skill`, install dependencies and run the script:
+From the directory containing `csv_insights_skill`, install dependencies and run the script. Use a fresh output folder for each dataset so an old plot cannot be mistaken for a new one.
 
 ```bash
 python -m pip install -r csv_insights_skill/requirements.txt
@@ -315,7 +314,9 @@ python csv_insights_skill/run.py --input csv_insights_skill/assets/example.csv -
 
 `local-output/report.md` should report three rows, three columns, and one missing `quantity` value. `local-output/plot.png` should contain a histogram of `quantity`.
 
-Package only the skill files, not the generated output:
+To test the script directly from the notebook, run `uv run examples/test_skills_in_api.py` from the repository root. The tests use temporary files and make no API calls.
+
+Package only the skill files:
 
 ```bash
 zip -r csv_insights_skill.zip csv_insights_skill/SKILL.md csv_insights_skill/requirements.txt csv_insights_skill/run.py csv_insights_skill/assets
@@ -349,7 +350,7 @@ if os.environ.get("RUN_SKILLS_API") == "1":
     client = OpenAI()
     skill = json.loads(Path("skill.json").read_text())
     response = client.responses.create(
-        model="gpt-6-astra",
+        model="gpt-6.3-astra",
         tools=[
             {
                 "type": "shell",
@@ -392,7 +393,7 @@ if os.environ.get("RUN_SKILLS_API") == "1":
     client = OpenAI()
     skill_path = Path("csv_insights_skill").resolve()
     response = client.responses.create(
-        model="gpt-6-astra",
+        model="gpt-6.3-astra",
         tools=[
             {
                 "type": "shell",

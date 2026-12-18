@@ -69,7 +69,7 @@ To give every user of a Linux host the same skills, put each skill at `/etc/clau
 
 Claude Desktop copies a plugin's `hooks` directory to the host with the rest of the plugin, including for plugins that users add themselves. The plugin's [hooks](https://code.claude.com/docs/en/hooks), meaning those in that directory, then run on the host. Requires Claude Desktop 7.37095.0 or later, with macOS or Linux on both the device and the host.
 
-Copying hooks is on by default for deployments on Amazon Bedrock, Amazon Bedrock Mantle, Google Cloud's Agent Platform, Microsoft Foundry, or an [LLM gateway](https://claude.com/docs/third-party/claude-desktop/gateway.md). That includes a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) that serves Code sessions no `code` settings, for example because its policies use [`cli`](https://code.claude.com/docs/en/claude-apps-gateway-config#choose-cli-or-code).
+Copying hooks is on by default for deployments on Amazon Bedrock, Amazon Bedrock Mantle, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Google Cloud's Agent Platform, Microsoft Foundry, or an [LLM gateway](https://claude.com/docs/third-party/claude-desktop/gateway.md). That includes a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) that serves Code sessions no `code` settings, for example because its policies use [`cli`](https://code.claude.com/docs/en/claude-apps-gateway-config#choose-cli-or-code).
 
 > [!WARNING]
 >
@@ -148,6 +148,8 @@ Claude Desktop doesn't run the hook in cases such as these:
 ### WorktreeRemove hooks on the remote host
 
 In Claude Desktop 19.28495.1 or later, when a user deletes a session that works in a folder the `WorktreeCreate` hook created, Claude Desktop also runs the host's `WorktreeRemove` hook, which can delete that folder. Claude Desktop doesn't run the `WorktreeRemove` hook if the folder is a Git worktree with uncommitted changes.
+
+In Claude Desktop 19.39161.0 or later, on installs without the Enterprise Admin Console, a user can also run the `WorktreeRemove` hook for an archived session by clicking **Delete folder** and confirming.
 
 If the folder isn't under Git, only the hook can protect unsaved work, so have the hook stop with an error when it finds unsaved work. Automatic deletion doesn't run the hook. The settings that turn off the `WorktreeCreate` hook also turn off the `WorktreeRemove` hook.
 

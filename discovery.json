@@ -1,7 +1,7 @@
 {
   "version": 1,
   "note": "What the last full run could see outside sources.json. Written by the fetcher so a new source arrives as a diff a human reviews, not as a line in an Actions log nobody reads. Stable facts only: a change here is always news. `review` is the actionable list \u2014 domains we could archive today and do not.",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "domains": {
     "anthropic.com": {
       "status": "fetched",
@@ -91,6 +91,7 @@
   "redirect_targets": [
     "academy.claude.com",
     "claude.com",
+    "claude.dev",
     "code.claude.com",
     "platform.claude.com",
     "support.claude.com",
@@ -207,6 +208,7 @@
       "anthropics/torchtyping",
       "anthropics/triton",
       "anthropics/uplifting-biomolecular-modeling",
+      "anthropics/via-align",
       "anthropics/xls"
     ]
   },

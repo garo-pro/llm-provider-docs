@@ -44,9 +44,9 @@ A few limits apply to the agent regardless of how the proxy is chosen:
 On macOS and Windows, the sandboxed shell works from its own copy of the PAC script, which the app downloads from the address in the OS proxy settings when the sandbox starts. Without a copy, the shell's commands connect directly, or through a proxy server that the OS proxy settings also name.
 
 * **PAC script address on macOS.** macOS refuses the download of the sandboxed shell's copy from a plain `http://` address such as `http://pac.example.com/proxy.pac`. The app and the agent are then still proxied as the script directs, and the sandboxed shell gets no copy. macOS accepts plain `http://` only when the host is a name with no dot in it, a `.local` name, a loopback address, or a private-network IPv4 address such as `10.0.0.5`. Serve the script over `https://`.
-* **Failed downloads.** The download can fail when the sandbox starts, for example right after a VPN change. For the address in the OS proxy settings, the app retries for about a minute and then again when new commands start in the sandbox. When a retry succeeds, commands that start afterward use the script without an app restart. A failed download leaves in place a script the shell already has from the same address. A response that isn't a PAC script, such as a sign-in page, counts as a failed download.
+* **Failed downloads.** The download can fail when the sandbox starts, for example right after a VPN change. A response that isn't a PAC script, such as a sign-in page, counts as a failed download. For the address in the OS proxy settings, the app retries for about a minute and then again when new commands start in the sandbox. When a retry succeeds, commands that start afterward use the script without an app restart. A failed download leaves in place a script the shell already has from the same address.
 * **Host names with no dot.** Inside the sandbox, a host name with no dot in it is looked up under the device's DNS search domains when the name alone doesn't resolve. One example is a proxy that the PAC script names as `proxy-server`. A name with a dot in it is looked up as written.
-* **Rules that test the device's address.** Inside the sandbox, `myIpAddress()` returns the sandbox's internal address, not the device's, so a script that chooses a proxy by client subnet can give the shell a different answer than it gives the device.
+* **Rules that test the device's address.** Inside the sandbox, in the OS's PAC script or a [pinned one](#pin-a-proxy-from-managed-configuration), `myIpAddress()` returns the sandbox's internal address, not the device's, so a script that chooses a proxy by client subnet can give the shell a different answer than it gives the device.
 
 ## Pin a proxy from managed configuration
 
@@ -61,7 +61,7 @@ If you want the app, the agent, and (on macOS and Windows) the sandboxed shell t
 | `egressProxyUrl` | An `http://` or `https://` proxy URL, for example `http://proxy.example.com:8080` | The app sends its traffic through this proxy, and the agent receives it as `HTTPS_PROXY` and `HTTP_PROXY` in every session on the device. On macOS and Windows, commands in the sandboxed shell receive the same variables. Loopback and `.local` hosts still connect directly. |
 | `egressProxyPacUrl` | An `http://` or `https://` URL to a PAC script, for example `http://wpad.example.com/proxy.pac` | The app evaluates the script per request. The agent receives the single proxy the script returns for your inference endpoint. On macOS and Windows, the sandboxed shell is handed a copy of the script when the sandbox starts and evaluates it per request itself. If both keys are set, this one wins. |
 
-Both keys are read once at launch; a change takes effect the next time the app starts. While either key is set, the OS proxy settings are ignored for the app, the agent, and (on macOS and Windows) the sandboxed shell. SOCKS URLs and URLs with embedded credentials (`user:password@`) are rejected.
+Both keys are read once at launch; a change takes effect the next time the app starts. SOCKS URLs and URLs with embedded credentials (`user:password@`) are rejected.
 
 If you point `egressProxyUrl` at a local forwarding proxy on the device, write the proxy's address as `http://127.0.0.1:<port>`. An `https://` loopback proxy cannot pass TLS verification from inside the sandboxed shell, so the shell's commands fail to connect. The app logs a warning at sandbox start when it sees that combination.
 
@@ -81,8 +81,7 @@ Plan for these behaviors:
 
 * Start the address in `egressProxyUrl` with `http://` or `https://`, and leave out any user name and password. Otherwise, the app ignores the key and follows the OS proxy settings.
 * If the proxy in `egressProxyUrl` is unreachable, requests fail. The app does not fall back to a direct connection.
-* If a pinned PAC script cannot be downloaded, the app connects directly and the agent gets no proxy. The sandboxed shell gets its own copy of the script through a separate download when the sandbox starts. If that download fails or returns something other than a PAC script, such as a sign-in page, the shell connects directly. The download isn't tried again until the sandbox next starts, so quit and reopen Claude Desktop on the affected device once the script is reachable. Combine the key with network-layer egress rules if a silent fallback to direct is not acceptable (see the warning below).
-* Inside the sandboxed shell, a pinned PAC script's `myIpAddress()` returns the sandbox's internal address rather than the device's, so a script that chooses a proxy by client subnet can give the shell a different answer than it gives the device.
+* If a pinned PAC script cannot be downloaded, the app connects directly and the agent gets no proxy. The sandboxed shell gets its own copy of the script through a separate download when the sandbox starts. If that download fails or returns something other than a PAC script, such as a sign-in page, the shell connects directly. The download isn't tried again until the sandbox next starts, so quit and reopen Claude Desktop on the affected device once the script is reachable. Combine the key with network-layer egress rules if a silent fallback to direct is not acceptable.
 
 ## What is and is not routed
 
@@ -114,13 +113,13 @@ Plan for these behaviors:
 
 ## Traffic that bypasses the app proxy
 
-Some traffic doesn't follow the pinned key or the proxy the app resolved, or follows them only in some cases. Update downloads that the platform's updater makes, the sandbox virtual machine's own update checks, SSH remote Code sessions, brokered Microsoft Entra sign-in, pages in the system browser, and the inference, bootstrap, and MCP helper scripts don't follow them at all. [What is and is not routed](#what-is-and-is-not-routed) says what each follows instead.
+Some traffic doesn't follow the pinned key or the proxy the app resolved. [What is and is not routed](#what-is-and-is-not-routed) says what each kind of traffic follows instead. These kinds follow the proxy only in some cases:
 
 * **Commands in the sandboxed shell of tasks.** On Linux, these commands (`curl`, `pip`, `npm`, `git`, and the like) connect directly. On macOS and Windows, they follow a PAC script only while the sandbox has [its copy of the script](#pac-script-for-the-sandboxed-shell). On every platform, [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/web-tools) still applies inside the sandbox and sits in front of any proxy.
 * **SOCKS proxies in the sandboxed shell.** On macOS and Windows, the sandboxed shell skips SOCKS proxies. Its commands connect directly to a host for which a PAC script returns only SOCKS proxies, and to every host when the OS proxy settings name only a SOCKS proxy. Have the script return a `PROXY` or `HTTPS` entry for each host that must go through a proxy, or [pin a proxy from managed configuration](#pin-a-proxy-from-managed-configuration).
 * **The sandboxed shell when every host is allowed.** With a list of hosts in [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/web-tools), the shell's commands reach the network only through a filter inside the sandbox, and a program that ignores proxy variables has no route around it. When the list contains `*`, that filter is off and commands make their own connections. On macOS and Windows they get the proxy setting only as `HTTPS_PROXY`, `HTTP_PROXY`, and `NO_PROXY`, so a program that ignores those variables connects directly.
 * **Marketplace credential helpers.** Unless the environment that starts Claude Desktop already sets proxy variables, a plugin marketplace's [`credentialHelper`](https://claude.com/docs/third-party/claude-desktop/extensions#how-a-marketplace-credential-helper-runs) script gets `HTTPS_PROXY` and `HTTP_PROXY` for the marketplace's host. They're empty for a direct connection. When a proxy is set, `NO_PROXY` lists `localhost`, `127.0.0.1`, and `::1`. If that host's proxies are all SOCKS proxies, or Claude Desktop can't resolve a proxy, the script gets no proxy variables. The same variables apply to every host the script calls, so if the server that issues your token needs a different proxy, set it inside the script.
-* **Programs that ignore proxy variables.** The agent passes `HTTPS_PROXY`, `HTTP_PROXY`, and `NO_PROXY` to programs it launches on the device, such as hooks, but a program that does not honor those variables connects directly if the network allows it. The only complete control for this case is blocking direct egress at the network layer.
+* **Programs that ignore proxy variables.** The agent passes `HTTPS_PROXY`, `HTTP_PROXY`, and `NO_PROXY` to programs it launches on the device, such as hooks, but a program that does not honor those variables connects directly if the network allows it.
 
 > [!WARNING]
 >
@@ -172,7 +171,7 @@ The example also sets `parentSettingsBehavior` to `"merge"`. Without `"merge"`, 
 * `host:port` entries match that host on that port only.
 * `*` disables the proxy entirely, but only when `*` is the whole value. Inside a list, `*` is not a wildcard.
 
-The proxy variables in Claude Code managed settings reach the agent process only. The app itself and the sandboxed shell keep the proxy behavior described above, and the other paths listed under [Traffic that bypasses the app proxy](#traffic-that-bypasses-the-app-proxy) are likewise unaffected by Claude Code managed settings.
+The proxy variables in Claude Code managed settings reach the agent process only. They don't affect the app itself, the sandboxed shell, or the other [traffic that bypasses the app proxy](#traffic-that-bypasses-the-app-proxy).
 
 ## TLS-intercepting proxies
 
@@ -205,7 +204,12 @@ On macOS, if the agent's inference requests or remote MCP connections still fail
 
 In the Claude tab and in local Code sessions, the agent then trusts the CA certificates in that file. A `NODE_EXTRA_CA_CERTS` value set with `launchctl setenv` has no effect on Claude Desktop.
 
-On macOS, `curl` and `git` commands in a local Code session don't read `NODE_EXTRA_CA_CERTS`. If those commands fail certificate verification, create a separate PEM file that holds the contents of `/etc/ssl/cert.pem` followed by your private CA certificates. Include in that file every private CA that `git`, `pip`, and Python's `requests` library need, because the two variables that you set next make those tools use that file in place of a CA file named in git's `http.sslCAInfo` setting, in pip's own settings, or on a `requests` session. Store that file under `/Library/Application Support/ClaudeCode/`, as step 2 describes. Add `CURL_CA_BUNDLE` and `GIT_SSL_CAINFO` to the `env` block of Claude Code [managed settings](#interaction-with-claude-code-managed-settings), as step 3 shows, set both to that file's path, and then quit and reopen Claude Desktop.
+On macOS, `curl` and `git` commands in a local Code session don't read `NODE_EXTRA_CA_CERTS`. If those commands fail certificate verification, give them a separate PEM file:
+
+1. Create a file that holds the contents of `/etc/ssl/cert.pem` followed by every private CA certificate that `curl`, `git`, `pip`, and Python's `requests` library need. After step 3, those tools use this file in place of a CA file named in git's `http.sslCAInfo` setting, in pip's own settings, or on a `requests` session.
+2. Store the file under `/Library/Application Support/ClaudeCode/`, where every user of the device can read it and only administrators can change it.
+3. In the `env` block of Claude Code [managed settings](#interaction-with-claude-code-managed-settings), set both `CURL_CA_BUNDLE` and `GIT_SSL_CAINFO` to the file's path. If the device has no such settings yet, also set `parentSettingsBehavior` to `"merge"` in the settings that you create, as in the example above. Without it, Claude Code ignores Claude Desktop's sandbox limits and list of allowed MCP servers. If the settings exist already, leave `parentSettingsBehavior` as it is.
+4. Quit and reopen Claude Desktop.
 
 ## Troubleshoot
 

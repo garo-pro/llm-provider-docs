@@ -158,7 +158,7 @@ Yes. Claude Desktop needs to be running on your Mac, but it can run in the backg
 
 ### Can I use quick entry on Windows?
 
-No. Quick entry is currently only available for macOS users. Windows users can still access Claude Desktop, but without the quick entry features.
+No. Quick entry is currently only available for macOS users. Windows users can still access Claude Desktop, but without the quick entry features. On Free, Pro, Max, and Ultra plans, you can use quick write (beta) to dictate or ask Claude to write in almost any app. Learn more about **[using quick write in Claude Desktop](https://support.claude.com/en/articles/18981055)**.
 
 ### Is my voice recorded when I use dictation?
 

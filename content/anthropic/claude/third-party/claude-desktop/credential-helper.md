@@ -16,7 +16,9 @@ agent:
 
 A credential helper is an executable on the user's machine that prints an inference token to stdout. Claude Desktop on 3P runs the helper whenever the app needs a credential for the configured inference provider, caches the result for a configurable time, and re-runs the helper when the credential expires. Use a helper when your token comes from an internal secret broker, a CLI, or an SSO flow that the built-in interactive sign-in options don't cover.
 
-Configure the helper with the `inferenceCredentialHelper` key; see the [Configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencecredentialhelper) for the full list of helper-related keys.
+Configure the helper with the `inferenceCredentialHelper` key. The [Configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencecredentialhelper) lists every helper-related key.
+
+Install the helper on every device in a folder that only administrators can change, and set the key to the helper's full path. [Use a different helper path on Windows](#use-a-different-helper-path-on-windows) shows a Windows path, and how one configuration serves Windows devices and macOS or Linux devices.
 
 > [!NOTE]
 >

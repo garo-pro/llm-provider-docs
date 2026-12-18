@@ -226,35 +226,6 @@ Content type: `application/json`
 
     - `"failed"`
 
-### Example
-
-```http
-curl https://api.openai.com/v1/videos \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -F "model=sora-2" \
-  -F "prompt=A calico cat playing a piano on stage"
-```
-
-#### Response example
-
-```json
-{
-  "id": "video_123",
-  "object": "video",
-  "model": "sora-2",
-  "status": "queued",
-  "progress": 0,
-  "created_at": 1712697600,
-  "size": "1024x1792",
-  "seconds": "8",
-  "prompt": "A calico cat playing a piano on stage",
-  "completed_at": null,
-  "expires_at": null,
-  "error": null,
-  "remixed_from_video_id": null
-}
-```
-
 ## Create a character
 
 **post** `/videos/characters`
@@ -291,26 +262,6 @@ Content type: `multipart/form-data`
 
   Display name for the character.
 
-### Example
-
-```http
-curl https://api.openai.com/v1/videos/characters \
-    -H 'Content-Type: multipart/form-data' \
-    -H "Authorization: Bearer $OPENAI_API_KEY" \
-    -F name=x \
-    -F 'video=@/path/to/video'
-```
-
-#### 200 — Example
-
-```json
-{
-  "id": "id",
-  "created_at": 0,
-  "name": "name"
-}
-```
-
 ## Delete a video
 
 **delete** `/videos/{video_id}`
@@ -338,24 +289,6 @@ Permanently delete a completed or failed video and its stored assets.
   The object type that signals the deletion response.
 
   - `"video.deleted"`
-
-### Example
-
-```http
-curl https://api.openai.com/v1/videos/$VIDEO_ID \
-    -X DELETE \
-    -H "Authorization: Bearer $OPENAI_API_KEY"
-```
-
-#### Response example
-
-```json
-{
-  "id": "video_123",
-  "object": "video.deleted",
-  "deleted": true
-}
-```
 
 ## Download video content
 
@@ -386,13 +319,6 @@ Streams the rendered video content for the specified video job.
 ### Returns
 
 `file`
-
-### Example
-
-```http
-curl https://api.openai.com/v1/videos/$VIDEO_ID/content \
-    -H "Authorization: Bearer $OPENAI_API_KEY"
-```
 
 ## Create a video edit
 
@@ -571,56 +497,6 @@ Content type: `application/json`
     - `"completed"`
 
     - `"failed"`
-
-### Example
-
-```http
-curl https://api.openai.com/v1/videos/edits \
-    -H 'Content-Type: application/json' \
-    -H "Authorization: Bearer $OPENAI_API_KEY" \
-    -d '{
-          "prompt": "x",
-          "video": {
-            "id": "video_123"
-          }
-        }'
-```
-
-#### 200 — Example
-
-```json
-{
-  "id": "id",
-  "completed_at": 0,
-  "created_at": 0,
-  "error": {
-    "code": "code",
-    "message": "message",
-    "headers": {
-      "foo": "string"
-    },
-    "misalignment": {
-      "detailed_explanation": "detailed_explanation",
-      "error_type": "potentially_unintended_data_transfer",
-      "review_target": "review_target",
-      "steer": {
-        "message": "message"
-      }
-    },
-    "param": "param",
-    "type": "type"
-  },
-  "expires_at": 0,
-  "model": "sora-2",
-  "object": "video",
-  "progress": 0,
-  "prompt": "prompt",
-  "remixed_from_video_id": "remixed_from_video_id",
-  "seconds": "string",
-  "size": "720x1280",
-  "status": "queued"
-}
-```
 
 ## Create a video extension
 
@@ -810,57 +686,6 @@ Content type: `application/json`
 
     - `"failed"`
 
-### Example
-
-```http
-curl https://api.openai.com/v1/videos/extensions \
-    -H 'Content-Type: application/json' \
-    -H "Authorization: Bearer $OPENAI_API_KEY" \
-    -d '{
-          "prompt": "x",
-          "seconds": "4",
-          "video": {
-            "id": "video_123"
-          }
-        }'
-```
-
-#### 200 — Example
-
-```json
-{
-  "id": "id",
-  "completed_at": 0,
-  "created_at": 0,
-  "error": {
-    "code": "code",
-    "message": "message",
-    "headers": {
-      "foo": "string"
-    },
-    "misalignment": {
-      "detailed_explanation": "detailed_explanation",
-      "error_type": "potentially_unintended_data_transfer",
-      "review_target": "review_target",
-      "steer": {
-        "message": "message"
-      }
-    },
-    "param": "param",
-    "type": "type"
-  },
-  "expires_at": 0,
-  "model": "sora-2",
-  "object": "video",
-  "progress": 0,
-  "prompt": "prompt",
-  "remixed_from_video_id": "remixed_from_video_id",
-  "seconds": "string",
-  "size": "720x1280",
-  "status": "queued"
-}
-```
-
 ## Retrieve a character
 
 **get** `/videos/characters/{character_id}`
@@ -888,23 +713,6 @@ Fetch a character.
 - `name: string or null`
 
   Display name for the character.
-
-### Example
-
-```http
-curl https://api.openai.com/v1/videos/characters/$CHARACTER_ID \
-    -H "Authorization: Bearer $OPENAI_API_KEY"
-```
-
-#### 200 — Example
-
-```json
-{
-  "id": "id",
-  "created_at": 0,
-  "name": "name"
-}
-```
 
 ## List videos
 
@@ -1104,41 +912,6 @@ List recently generated videos for the current project.
 
   - `"list"`
 
-### Example
-
-```http
-curl https://api.openai.com/v1/videos \
-  -H "Authorization: Bearer $OPENAI_API_KEY"
-```
-
-#### Response example
-
-```json
-{
-  "data": [
-    {
-      "id": "video_123",
-      "object": "video",
-      "model": "sora-2",
-      "status": "completed",
-      "created_at": 1712697600,
-      "completed_at": 1712697840,
-      "progress": 100,
-      "expires_at": null,
-      "error": null,
-      "prompt": "A calico cat playing a piano on stage",
-      "size": "1024x1792",
-      "seconds": "8",
-      "remixed_from_video_id": null
-    }
-  ],
-  "object": "list",
-  "first_id": "video_123",
-  "last_id": "video_123",
-  "has_more": false
-}
-```
-
 ## Create a video remix
 
 **post** `/videos/{video_id}/remix`
@@ -1315,37 +1088,6 @@ Content type: `application/json`
 
     - `"failed"`
 
-### Example
-
-```http
-curl -X POST https://api.openai.com/v1/videos/video_123/remix \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "prompt": "Extend the scene with the cat taking a bow to the cheering audience"
-  }'
-```
-
-#### Response example
-
-```json
-{
-  "id": "video_456",
-  "object": "video",
-  "model": "sora-2",
-  "status": "queued",
-  "progress": 0,
-  "created_at": 1712698600,
-  "size": "720x1280",
-  "seconds": "8",
-  "remixed_from_video_id": "video_123",
-  "prompt": "Extend the scene with the cat taking a bow to the cheering audience",
-  "completed_at": null,
-  "expires_at": null,
-  "error": null
-}
-```
-
 ## Retrieve a video
 
 **get** `/videos/{video_id}`
@@ -1511,33 +1253,6 @@ Fetch the latest metadata for a generated video.
     - `"completed"`
 
     - `"failed"`
-
-### Example
-
-```http
-curl https://api.openai.com/v1/videos/$VIDEO_ID \
-    -H "Authorization: Bearer $OPENAI_API_KEY"
-```
-
-#### Response example
-
-```json
-{
-  "id": "video_123",
-  "object": "video",
-  "model": "sora-2",
-  "status": "queued",
-  "progress": 0,
-  "created_at": 1712697600,
-  "completed_at": null,
-  "error": null,
-  "expires_at": null,
-  "prompt": "A calico cat playing a piano on stage",
-  "remixed_from_video_id": null,
-  "size": "720x1280",
-  "seconds": "4"
-}
-```
 
 ## Domain Types
 
