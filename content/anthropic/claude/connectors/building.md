@@ -72,7 +72,7 @@ Claude doesn't yet support these MCP features, so don't build a feature that dep
 
 * Resource subscriptions
 * Sampling
-* Advanced or draft capabilities, apart from [file transfers](https://claude.com/docs/connectors/building/files.md) and [Skills over MCP](https://claude.com/docs/connectors/building/skills.md), which are in beta
+* Advanced or draft capabilities, apart from [Skills over MCP](https://claude.com/docs/connectors/building/skills.md) and [file transfers](https://claude.com/docs/connectors/building/files.md). File transfers are in beta.
 
 If you plan to list the server in the directory, [Design tools that pass review](https://claude.com/docs/connectors/building/review-criteria.md#design-tools-that-pass-review) covers how to name, describe, and annotate tools.
 

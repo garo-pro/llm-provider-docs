@@ -32,6 +32,8 @@ With the default startup behavior, creating a WebRTC session with `POST /v1/live
 
 For example, a 90-second active session already includes the 15 seconds billed at initialization. Account for session-creation charges when evaluating reconnects or applications that create sessions before the user is ready to speak.
 
+Preparing or refreshing an [Instant Connect ticket](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#use-instant-connect) doesn't incur voice duration charges. With automatic startup or a direct `session.start` from your server, the same 15-second charge applies during initialization. If your server [sends `session.warm` first](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#start-an-instant-connect-session-from-your-server), the charge applies at `session.started`. In both cases, those 15 seconds count toward the session's duration.
+
 ### Backend costs
 
 Backend calls are billed separately from the voice session, just as they are in

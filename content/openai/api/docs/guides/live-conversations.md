@@ -561,7 +561,7 @@ Save application task state alongside the source session ID. Before continuing, 
 ### Prepare a session for forking
 
 1. **Enable storage when you create the source.** Set `store: true` in its session configuration. Storage defaults to `false`, must be enabled for your project, and requires a data policy that permits persistence.
-2. **Save the source session ID.** Read it from `session.started` or the WebRTC creation response, and associate it with your application’s conversation record.
+2. **Save the source session ID.** Read `session.id` from `session.started` or from the response to `POST /v1/live/sessions`. With [Instant Connect](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#use-instant-connect), you can also use `data.session_id` from the `live.transport.connected` webhook if your project subscribes to the event. Associate the session ID with your application's conversation record.
 3. **Finish and close the source.** Complete required backend work, then follow [Usage and graceful close](https://developers.openai.com/api/docs/guides/live-conversations.md#usage-and-graceful-close). Keep the connection open until `session.closed` and handle any finalization error. Forking requires a completed stored recording; saving it can add time to finalization.
 4. **Start a fork on a new connection.** Use the source ID with the transport flow below, save the new session ID, and complete startup before continuing the conversation. Set the child’s `store` explicitly: `true` if you want to fork its continuation later, or `false` if you do not need to store that trial. Omitting it inherits the source setting.
 
@@ -1063,6 +1063,12 @@ A `session.closed` event confirms finalization even when the reason is a connect
 
 ### Recover from a failed connection
 
-An HTTP session-creation error means the session did not reach `session.started`. Handle startup errors separately from errors in a running session. If a running connection fails before `session.closed`, retain the latest observed usage and mark final usage as unconfirmed.
+When you create a WebRTC session with `POST /v1/live/sessions`, check the HTTP response for startup errors. With [Instant Connect](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#use-instant-connect), a successful ticket request prepares the connection. Startup can still fail when your application connects.
+
+- **Application.** Register a `message` handler when you create the data channel so you don't miss the first event. No messages arrive on the data channel until you apply the saved SDP answer with `setRemoteDescription` and the channel opens.
+
+  If OpenAI rejects startup, it tries to send a JSON message with `type` set to `"error"` before closing. Read `error.code` and `error.message`. For `invalid_model`, correct the model before retrying.
+
+- **Server.** If your [server starts the session](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#start-an-instant-connect-session-from-your-server), listen for errors and disconnects on the sideband before sending commands. If OpenAI rejects `session.start` after `session.warmed`, the error may go only to your server. Notify the application if startup fails.
 
 If a completed stored recording is available, [fork it](#store-and-fork-a-session) to continue in a new session. Otherwise, create a replacement session with relevant saved history. Before continuing, check unfinished actions with your backend, restore current task state, and update result routing so late results from the previous session cannot overwrite newer work.

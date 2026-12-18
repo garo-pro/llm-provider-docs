@@ -47,7 +47,7 @@ GPT-Live bills voice sessions by duration and charges separately for backend mod
 
 ## Choose a connection
 
-- **[WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live)** is recommended for audio connections in browser, mobile, and server applications. It carries audio on media tracks and JSON events on a data channel.
+- **[WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live)** is recommended for audio connections in browser, mobile, and server applications. It carries audio on media tracks and JSON events on a data channel. Use [Instant Connect](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live#use-instant-connect) to prepare the connection before the user starts a conversation.
 - **[WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=live)** are a supported alternative. One connection carries audio and control events.
 - **[Telephony and SIP](https://developers.openai.com/api/docs/guides/voice-sip.md?api=live)** for connecting phone calls.
 

@@ -10,7 +10,9 @@ Choose your API to see its connection steps and session events.
 
 We recommend WebRTC for GPT-Live audio connections in browser, mobile, and server applications. This guide walks through a browser example. Microphone input and generated speech travel on negotiated media tracks. A data channel carries JSON events for transcripts, session updates, and delegated work.
 
-Your browser creates a Session Description Protocol (SDP) offer. Your application server exchanges it for an answer with `POST /v1/live/sessions`, using the project API key. Keep the key and session configuration on your trusted server.
+Your browser creates a Session Description Protocol (SDP) offer. In this quickstart, your application server exchanges it for an answer with `POST /v1/live/sessions`, using the project API key. Keep the key and session configuration on your trusted server.
+
+If a user might start a conversation soon, [use Instant Connect](#use-instant-connect) to exchange the offer and answer ahead of time.
 
 **[Start the GPT-Live training](https://developers.openai.com/api/training/gpt-live)** to build a voice app, customize how it speaks, and connect it to backend tools.
 
@@ -32,7 +34,7 @@ The example delegates requests to `gpt-6-luna` with hosted web search through th
 4. Have your server post JSON containing `session` and `transport: { type: "webrtc", sdp: ... }` to OpenAI.
 5. Apply the returned SDP answer as the remote description. Wait for `session.started` on the data channel before sending application commands.
 
-The HTTP request starts the session. **Do not send `session.start` on the data channel.** The `oai-events` string in the example is the data-channel label. To wait for speech before starting inference, [configure standby](https://developers.openai.com/api/docs/guides/live-conversations.md#configure-standby).
+With `POST /v1/live/sessions`, the HTTP request starts the session. **Do not send `session.start` on the data channel.** The `oai-events` string in the example is the data-channel label. To wait for speech before starting inference, [configure standby](https://developers.openai.com/api/docs/guides/live-conversations.md#configure-standby).
 
 With the default startup behavior, creating a WebRTC session with `POST /v1/live/sessions` bills 15 seconds of voice duration during initialization. That amount is credited against duration charges once the session starts running; it is not an extra 15 seconds added to the running session. See [WebRTC initialization charges](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=live#webrtc-initialization-charges) for cost accounting.
 
@@ -640,7 +642,7 @@ Run your chosen server (`node --experimental-strip-types server.ts` or `python s
 
 ### Read the session response
 
-A successful request returns HTTP 201 with JSON containing the session ID and SDP answer:
+When `POST /v1/live/sessions` succeeds, it returns HTTP 201 with the session ID and SDP answer.
 
 ```json
 {
@@ -661,6 +663,67 @@ Send microphone audio and receive generated speech through the media tracks. Web
 Use the data channel for transcript deltas, session commands, and nested `response.event` messages. See [Managing sessions](https://developers.openai.com/api/docs/guides/live-conversations.md) for transcript handling and lifecycle events, and [Server-side controls](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live) if your server needs its own event connection.
 
 To end the conversation, send `session.close` and keep receiving until `session.closed` before closing the peer connection and microphone tracks. The example registers the final-event listener before sending the command. If the connection fails or times out first, final usage is unconfirmed. See [Usage and graceful close](https://developers.openai.com/api/docs/guides/live-conversations.md#usage-and-graceful-close) for final usage handling.
+
+## Use Instant Connect
+
+With Instant Connect, the application can prepare a WebRTC connection when the user might want to start a Live session. If they actually start the session, the browser applies the saved SDP answer without another HTTP request.
+
+- **Start automatically.** Include `session` to start when the client connects. By default, the client receives your instructions and input history in `session.started`. You don't need a webhook for this setup.
+- **[Start from your server](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#start-an-instant-connect-session-from-your-server).** Omit `session` to keep instructions and history off the client's data channel. You'll need a project API key, a webhook subscription, and a sideband WebSocket for server commands.
+
+### Prepare a connection
+
+1. Create a peer connection and data channel as in the [browser quickstart](#create-the-browser-client), but skip microphone access for now. Register [message and disconnect handlers](https://developers.openai.com/api/docs/guides/live-conversations.md#recover-from-a-failed-connection).
+2. Call `addTransceiver("audio")` on the peer connection to include audio in the offer without a microphone track. Save the returned transceiver's `sender`.
+3. Create the SDP offer, set the local description, and wait for ICE candidate gathering to finish. Send `localDescription.sdp` to your server. Keep the peer connection open.
+4. On your server, replace `POST /v1/live/sessions` with `POST /v1/live/connections` at `https://api.openai.com`. Use a key with Live API write access. Keep it on your server.
+
+Set `Authorization: Bearer $OPENAI_API_KEY` and `Content-Type: application/json`. Send one JSON object in the request body. Omit query parameters. For automatic startup, include `model` in your [session configuration](https://developers.openai.com/api/docs/guides/live-conversations.md#configure-a-session).
+
+```json
+{
+  "transport": { "type": "webrtc", "sdp": "<browser SDP offer>" },
+  "session": { "model": "gpt-live-1.1" }
+}
+```
+
+
+If your key belongs only to an organization, you must include `session`. Use the optional `app` object for [webhook metadata](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#start-an-instant-connect-session-from-your-server). For a pre-negotiated data channel, [include its ID in `transport`](https://developers.openai.com/api/docs/guides/realtime-webrtc-warp.md#connect-to-gpt-live) on creation and refresh.
+
+OpenAI returns `201 Created` with a **connection ticket**.
+
+```json
+{
+  "id": "<connection ID>",
+  "expires_at": 1800000000,
+  "transport": { "type": "webrtc", "sdp": "<server SDP answer>" }
+}
+```
+
+
+- **On your server**, save `id` and `expires_at` (Unix seconds) for refreshes. Return `transport.sdp` only to the client that made the offer. Set `Cache-Control: private, no-store` on the response.
+- **In the application**, save `result.transport.sdp` in memory. Skip the `result.session.id` lookup in the quickstart. The ticket has no session ID. If the user cancels, close the peer connection.
+
+### Start the conversation
+
+When the user selects **Start conversation**, call `setRemoteDescription` on the original peer connection with `type` set to `"answer"` and `sdp` set to the saved answer. ICE connectivity checks activate the ticket.
+
+At the same time, request microphone access with `getUserMedia`. As soon as you have the audio track, call `sender.replaceTrack(track)` to start sending audio. If the attempt has already ended or `replaceTrack` fails, call `track.stop()`.
+
+For automatic startup with the default event settings, wait for `session.started` on the data channel before sending commands. Read `session.id` from that event. Don't send `session.start`.
+
+### Refresh a ticket
+
+If the ticket is about to expire, refresh the ticket.
+
+Send `POST /v1/live/connections/{id}` using the ticket's `id` and a key from the same project. For a ticket owned directly by an organization, use a key scoped to that organization.
+
+Resend an SDP offer and all settings you want to keep. Omitting `app` clears its metadata. Omitting `session` on a project ticket switches to server startup.
+
+| Response      | What to do                                                                                                         |
+| ------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `200 OK`      | Keep the original peer connection, ticket ID, and answer. Save the new `expires_at`. OpenAI ignores the new offer. |
+| `201 Created` | Save the replacement ticket. Use its answer with the peer connection that made the refresh offer.                  |
 
   
 
