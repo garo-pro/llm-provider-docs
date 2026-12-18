@@ -25,7 +25,7 @@ In [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions, 
 Check each kind of machine that runs Code sessions:
 
 * **macOS**: the network and filesystem sandboxes apply
-* **Linux devices and Linux [SSH hosts](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#managed-configuration-on-the-remote-host)**: the sandboxes need [the `bubblewrap` and `socat` packages](#prepare-linux-devices-and-ssh-hosts). Without them, commands run unsandboxed.
+* **Linux devices and Linux [SSH hosts](https://claude.com/docs/third-party/claude-desktop/ssh-policy.md#managed-configuration-on-the-remote-host)**: the sandboxes need [the `bubblewrap` and `socat` packages](#prepare-linux-devices-and-ssh-hosts). Without them, commands run unsandboxed.
 * **Windows devices**: Claude Code doesn't sandbox shell commands. For WSL, see [WSL sessions under `allowedWorkspaceFolders`](#wsl-sessions-under-allowedworkspacefolders).
 
 Your configuration can also leave both sandboxes off:
@@ -39,7 +39,7 @@ On Windows, on Linux without the packages, and with the `*` configuration, [`blo
 >
 > Shell commands that run unsandboxed can reach hosts outside `coworkEgressAllowedHosts`, change files outside `allowedWorkspaceFolders`, and read files outside the working directories. To keep Code off devices where the sandbox can't run, [turn off Code](https://claude.com/docs/third-party/claude-desktop/code.md#turn-off-code) in the configuration you deploy to them.
 >
-> On SSH hosts, you can [refuse sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#refuse-sessions-on-a-host-without-a-working-sandbox) where the sandbox from your policy can't start. For what a remote session shows when it runs without the sandbox, see [Sandbox status on the remote host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#sandbox-status-on-the-remote-host).
+> On SSH hosts, you can [refuse sessions](https://claude.com/docs/third-party/claude-desktop/ssh-policy.md#refuse-sessions-on-a-host-without-a-working-sandbox) where the sandbox from your policy can't start. For what a remote session shows when it runs without the sandbox, see [Sandbox status on the remote host](https://claude.com/docs/third-party/claude-desktop/ssh-policy.md#sandbox-status-on-the-remote-host).
 
 ## Prepare Linux devices and SSH hosts
 
@@ -100,12 +100,12 @@ The entry for [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/cl
 
 ## Sandbox warning in local Code sessions
 
-In Claude Desktop 18.19841.1 and later, a local Code session shows a **Claude Code notice** when the sandbox is on but doesn't start on a macOS or Linux device. Shell commands then run without the sandbox's limits, and your [collector](https://claude.com/docs/third-party/claude-desktop/telemetry.md#sending-telemetry-to-your-own-collector) gets no event for it.
+In Claude Desktop 18.19841.1 and later, a local Code session shows a **Claude Code notice** when the sandbox is on but doesn't start on a macOS or Linux device. Shell commands then run without the sandbox's limits, and your [collector](https://claude.com/docs/third-party/claude-desktop/telemetry-export.md#sending-telemetry-to-your-own-collector) gets no event for it.
 
 * **The notice ends with `Cause:`**: fix that cause on the device. For missing packages, follow [Prepare Linux devices and SSH hosts](#prepare-linux-devices-and-ssh-hosts).
 * **The notice has no `Cause:`**: have the user start a new session. If the notice comes back, have them send you the error from the failed command above it.
 
-A session without the notice can still run commands unsandboxed, for example on Windows. The notice also doesn't appear where every shell command fails because `bubblewrap` can't start. For SSH hosts, see [Sandbox status on the remote host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#sandbox-status-on-the-remote-host).
+A session without the notice can still run commands unsandboxed, for example on Windows. The notice also doesn't appear where every shell command fails because `bubblewrap` can't start. For SSH hosts, see [Sandbox status on the remote host](https://claude.com/docs/third-party/claude-desktop/ssh-policy.md#sandbox-status-on-the-remote-host).
 
 ## What runs outside the sandbox
 
@@ -130,7 +130,7 @@ Claude Code's own inference, telemetry, and plugin update connections run outsid
 
 Take these steps to limit which hooks, local MCP servers, and mods run:
 
-* Follow [Turn off user hooks](https://claude.com/docs/third-party/claude-desktop/extensions.md#turn-off-user-hooks)
+* Follow [Turn off user hooks](https://claude.com/docs/third-party/claude-desktop/hooks.md#turn-off-user-hooks)
 * Follow [Stop user-installed mods from loading](https://claude.com/docs/third-party/claude-desktop/code-mods.md#stop-user-installed-mods-from-loading)
 * Set [`isLocalDevMcpEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#islocaldevmcpenabled) to `false`
 
@@ -213,7 +213,7 @@ Keep plugin folders out of `allowedWorkspaceFolders`, which is for the folders t
 Claude can report `Path is outside the workspace folders allowed by your administrator` in a local session when it tries to read a plugin's files under `~/.claude/plugins/cache`. If the Claude Code managed settings on the device set `disableSideloadFlags` to `true`, turn that plugin on for the device:
 
 1. In the managed-settings file, profile, or `HKLM` registry policy that sets `disableSideloadFlags`, add the plugin under `enabledPlugins` as `plugin-name@marketplace-name`, set to `true`. The marketplace's name is the `name` in its `marketplace.json` file. Claude Code then installs the plugin and keeps it on for everyone who receives those settings. Review the plugin first, because its hooks then run for those users even where [`allowManagedHooksOnly`](https://code.claude.com/docs/en/settings-reference#what-runs-under-allowmanagedhooksonly) is `true`.
-2. If those settings don't register the plugin's marketplace yet, add it under [`extraKnownMarketplaces`](https://code.claude.com/docs/en/settings-reference#extraknownmarketplaces). For an example of both keys, and for what to add if you restrict marketplaces, see [Turn off user hooks](https://claude.com/docs/third-party/claude-desktop/extensions.md#turn-off-user-hooks). The example also sets `allowManagedHooksOnly`, which stops users' own hooks; these steps don't need it.
+2. If those settings don't register the plugin's marketplace yet, add it under [`extraKnownMarketplaces`](https://code.claude.com/docs/en/settings-reference#extraknownmarketplaces). For an example of both keys, and for what to add if you restrict marketplaces, see [Turn off user hooks](https://claude.com/docs/third-party/claude-desktop/hooks.md#turn-off-user-hooks). The example also sets `allowManagedHooksOnly`, which stops users' own hooks; these steps don't need it.
 3. After the settings reach a device, ask the user to restart Claude Desktop and start a new session. If the first session still shows the message, start another.
 
 ## Saved SSH and cloud logins

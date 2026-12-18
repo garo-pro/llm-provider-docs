@@ -174,7 +174,7 @@ A policy can change most settings, with these limits:
   * **Selected**: the group gets the marketplaces in the policy and the marketplaces in the organization-wide list. When you add a marketplace to the organization-wide list later, the group gets that marketplace too. When you create a new list in a policy, the list is empty and the checkbox is selected.
   * **Cleared**: the group gets only the marketplaces in the policy. If the policy's list is empty when you clear the checkbox, the console copies the organization-wide marketplaces into the list. Remove the marketplaces that the group shouldn't get.
 
-If you copied the organization-wide marketplaces into a policy, and the group should get all of them, update that policy once. Select the **Also include the organization’s marketplaces** checkbox, remove the copies from the policy's list, and click **Save changes**. The group then gets those marketplaces from the organization-wide list, so you don't need to copy new marketplaces into the policy anymore.
+If you copied the organization-wide marketplaces into a policy, and the group should get all of them, update that policy once. Select the **Also include the organization’s marketplaces** checkbox, remove the copies from the policy's list, and click **Save changes**.
 
 If the same marketplace is in both lists, the group gets that marketplace with the settings from the policy's list. Keep a copy in the policy only if the group needs different settings for that marketplace.
 

@@ -724,6 +724,7 @@ request, it is a root span with a trace ID of its own. SpanKind
 | `input_tokens` | Input tokens billed |
 | `output_tokens` | Output tokens billed |
 | `cache_read_tokens` | Tokens served from prompt cache |
+| `cache_creation_tokens` | Tokens written to prompt cache |
 | `stop_reason` | As on `agent.stream` |
 | `error.name` | Exception class name, on failure |
 

@@ -8,7 +8,9 @@ Choose your API to see its connection steps and session events.
 
 ## Connect a browser to GPT-Live
 
-We recommend WebRTC for GPT-Live audio connections in browser, mobile, and server applications. This guide walks through a browser example. Microphone input and generated speech travel on negotiated media tracks. A data channel carries JSON events for transcripts, session updates, and delegated work.
+Use WebRTC to send audio and optional video to GPT-Live from a browser or mobile app. This guide walks through a browser example. Microphone input, optional video input, and generated speech travel on negotiated media tracks. A data channel carries JSON events for transcripts, session updates, and delegated work.
+
+If you already have a voice app, [add video to your existing WebRTC setup](#add-video-to-an-existing-app).
 
 Your browser creates a Session Description Protocol (SDP) offer. In this quickstart, your application server exchanges it for an answer with `POST /v1/live/sessions`, using the project API key. Keep the key and session configuration on your trusted server.
 
@@ -22,14 +24,14 @@ You need:
 
 - A project API key with access to GPT-Live.
 - A server runtime for your chosen SDK example. The Node.js example requires Node.js 22.6 or later.
-- A browser with microphone permission, running on HTTPS or localhost.
+- A browser with microphone permission, running on HTTPS or localhost. To try video, you also need a camera. The browser asks for camera permission when you choose to share it.
 
 The example delegates requests to `gpt-6-luna` with hosted web search through the Responses API. For backend instructions and application tools, see [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md). For voice and backend usage, see [Cost optimization](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=live).
 
 ### Understand the connection sequence
 
 1. Request microphone access from a user action and add its tracks to a peer connection.
-2. Create the data channel and register event listeners before creating the SDP offer.
+2. Add a send-only video transceiver if the caller can share video. Create the data channel and register event listeners before creating the SDP offer.
 3. Set the local description, wait for ICE candidate gathering, and send the offer to your server.
 4. Have your server post JSON containing `session` and `transport: { type: "webrtc", sdp: ... }` to OpenAI.
 5. Apply the returned SDP answer as the remote description. Wait for `session.started` on the data channel before sending application commands.
@@ -82,9 +84,9 @@ app.post("/api/session", async (request, response) => {
   try {
     const result = await client.live.create({
       session: {
-        model: "gpt-live-1.1",
+        model: "gpt-live-1.2",
         instructions:
-          "Be concise. Delegate requests needing current information to the backend, which can search the web.",
+          "Be concise. Answer questions about the camera view directly. If you cannot see a detail, ask for a closer look. Delegate requests that need web search to the backend.",
         delegation: {
           type: "responses",
           responses: {
@@ -170,8 +172,8 @@ class SessionHandler(BaseHTTPRequestHandler):
             self.reply(400, b'{"error":"An SDP offer is required"}')
             return
         session: MediaSessionConfigParam = {
-            "model": "gpt-live-1.1",
-            "instructions": "Be concise. Delegate requests needing current information to the backend, which can search the web.",
+            "model": "gpt-live-1.2",
+            "instructions": "Be concise. Answer questions about the camera view directly. If you cannot see a detail, ask for a closer look. Delegate requests that need web search to the backend.",
             "delegation": {
                 "type": "responses",
                 "responses": {
@@ -255,8 +257,8 @@ func main() {
 		}
 		result, err := client.Live.New(r.Context(), live.LiveNewParams{
 			Session: live.MediaSessionConfigParam{
-				Model:        "gpt-live-1.1",
-				Instructions: openai.String("Be concise. Delegate requests needing current information to the backend, which can search the web."),
+				Model:        "gpt-live-1.2",
+				Instructions: openai.String("Be concise. Answer questions about the camera view directly. If you cannot see a detail, ask for a closer look. Delegate requests that need web search to the backend."),
 				Delegation: live.MediaSessionConfigDelegationUnionParam{OfResponses: &live.MediaSessionConfigDelegationResponsesParam{Responses: live.ResponsesDelegationConfigParam{
 					Model:        "gpt-6-luna",
 					Instructions: openai.String("Use web search when current facts are needed. Return concise, grounded results for a spoken conversation."),
@@ -346,9 +348,9 @@ public final class LiveConnectionWebrtcExample {
                               LiveCreateParams.builder()
                                   .session(
                                       MediaSessionConfig.builder()
-                                          .model("gpt-live-1.1")
+                                          .model("gpt-live-1.2")
                                           .instructions(
-                                              "Be concise. Delegate requests needing current information to the backend, which can search the web.")
+                                              "Be concise. Answer questions about the camera view directly. If you cannot see a detail, ask for a closer look. Delegate requests that need web search to the backend.")
                                           .responsesDelegation(
                                               ResponsesDelegationConfig.builder()
                                                   .model("gpt-6-luna")
@@ -433,8 +435,8 @@ server.mount_proc "/" do |request, response|
     begin
       result = client.live.create(
         session: {
-          model: "gpt-live-1.1",
-          instructions: "Be concise. Delegate requests needing current information to the backend, which can search the web.",
+          model: "gpt-live-1.2",
+          instructions: "Be concise. Answer questions about the camera view directly. If you cannot see a detail, ask for a closer look. Delegate requests that need web search to the backend.",
           delegation: {
             type: :responses,
 
@@ -491,7 +493,7 @@ Create `index.html` in the directory where you run the server:
 ```
 
 
-Save the following TypeScript code as `browser.ts`. It adds start and end controls, connects the microphone and output audio, and handles session events. `/api/session` is a route on your application server.
+Save the following TypeScript code as `browser.ts`. It starts a voice conversation and lets the caller turn the camera on and off during the call. `/api/session` is a route on your application server.
 
 ```typescript
 const start = document.createElement("button");
@@ -499,17 +501,99 @@ start.textContent = "Start conversation";
 const stop = document.createElement("button");
 stop.textContent = "End conversation";
 stop.disabled = true;
+const camera = document.createElement("button");
+camera.textContent = "Share camera";
+camera.disabled = true;
+const cameraStatus = document.createElement("p");
+cameraStatus.setAttribute("role", "status");
 const status = document.createElement("p");
 const audio = new Audio();
 audio.autoplay = true;
 audio.controls = true;
-document.body.append(start, stop, status, audio);
+document.body.append(start, stop, camera, status, cameraStatus, audio);
 
 let peer: RTCPeerConnection;
 
 let events: RTCDataChannel | undefined;
 
 let microphone: MediaStream;
+let video: RTCRtpTransceiver | undefined;
+let cameraTrack: MediaStreamTrack | undefined;
+
+function releaseCamera() {
+  cameraTrack?.stop();
+  cameraTrack = undefined;
+  camera.textContent = "Share camera";
+}
+
+function reportCamera(content: string) {
+  if (events?.readyState !== "open") return;
+  events.send(
+    JSON.stringify({
+      type: "session.thinking.append",
+      event_id: crypto.randomUUID(),
+      delegation_id: null,
+      content,
+    })
+  );
+}
+
+async function stopSharing(current: RTCRtpTransceiver) {
+  if (current !== video) return;
+  camera.disabled = true;
+  releaseCamera();
+  try {
+    await current.sender.replaceTrack(null);
+  } catch {
+    // Capture has stopped even if the connection closed during detachment.
+  }
+  if (current !== video) return;
+  cameraStatus.textContent = "Camera off.";
+  camera.disabled = false;
+  reportCamera(
+    "The caller stopped sharing the camera. The last view may be out of date."
+  );
+}
+
+camera.addEventListener("click", async () => {
+  const current = video;
+  if (!current || !ready) return;
+  if (cameraTrack) return stopSharing(current);
+  camera.disabled = true;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    const [track] = stream.getVideoTracks();
+    // The call may have ended while the permission prompt was open.
+    if (current !== video) return track.stop();
+    cameraTrack = track;
+    await current.sender.replaceTrack(track);
+    if (current !== video) return;
+    if (track.readyState === "ended") {
+      await stopSharing(current);
+      return;
+    }
+    track.addEventListener("ended", () => {
+      if (track === cameraTrack) void stopSharing(current);
+    });
+    camera.textContent = "Stop sharing";
+    cameraStatus.textContent = "Sharing camera.";
+    reportCamera("The caller is sharing the camera.");
+  } catch {
+    if (current !== video) return;
+    releaseCamera();
+    cameraStatus.textContent =
+      "Couldn't share the camera. You can keep talking.";
+  } finally {
+    if (current === video) camera.disabled = false;
+  }
+});
+
+function closeCamera() {
+  camera.disabled = true;
+  video = undefined;
+  releaseCamera();
+  cameraStatus.textContent = "";
+}
 
 let closeTimeout: ReturnType<typeof setTimeout> | undefined;
 let ready = false;
@@ -517,6 +601,7 @@ let finalized = false;
 
 function cleanup() {
   clearTimeout(closeTimeout);
+  closeCamera();
   microphone?.getTracks().forEach((track) => track.stop());
   const closingEvents = events;
   events = undefined;
@@ -547,6 +632,9 @@ start.addEventListener("click", async () => {
       connection.addTrack(track, microphone);
     }
 
+    // Negotiate video now. Ask for camera permission only when sharing.
+    video = connection.addTransceiver("video", { direction: "sendonly" });
+
     // Create the event channel before creating the SDP offer.
     events = connection.createDataChannel("oai-events");
     events.addEventListener("message", ({ data }) => {
@@ -554,6 +642,11 @@ start.addEventListener("click", async () => {
       if (event.type === "session.started") {
         ready = true;
         stop.disabled = false;
+        camera.disabled = video?.currentDirection !== "sendonly";
+        if (camera.disabled) {
+          cameraStatus.textContent =
+            "Video unavailable. You can keep talking.";
+        }
         status.textContent = "Connected: " + event.session.id;
       } else if (event.type === "session.closed") {
         finalized = true;
@@ -618,6 +711,7 @@ start.addEventListener("click", async () => {
 stop.addEventListener("click", () => {
   if (!ready || !events || events.readyState !== "open") return;
   stop.disabled = true;
+  closeCamera();
   status.textContent = "Finishing the conversation…";
   // The session.closed handler is already registered. Keep media and events
   // alive while pending work drains; only clean up after the final event.
@@ -639,6 +733,51 @@ npx esbuild browser.ts --format=esm --outfile=browser.js
 
 
 Run your chosen server (`node --experimental-strip-types server.ts` or `python server.py`), open `http://localhost:3000`, and select **Start conversation**. After the status changes to **Connected**, ask a question that needs current information to exercise hosted search. Use the audio controls if your browser blocks autoplay.
+
+### Share video
+
+With `gpt-live-1.2`, you can send video and microphone audio over the same WebRTC connection.
+
+GPT-Live samples and resizes incoming video frames. It may miss brief movements or misread small text, even when you stream high-resolution video.
+
+Run the example in your own app. It starts with the camera off.
+
+1. Select **Share camera** and allow camera access. Show a sample order summary with a $20 item and free shipping. You can write it on paper.
+2. Change shipping to $5 and the total to $25. Ask, “Why did my total go up?” Check that GPT-Live identifies the shipping charge.
+3. Select **Stop sharing** and keep talking. Select **Share camera** again and show the original summary. Ask what changed. The session ID should stay the same.
+
+For a second test, write `Tu chante` on a whiteboard and ask `Est-ce que c’est correct ?` In French, `chante` and `chantes` sound the same. Check whether the assistant corrects `Tu chante` to `Tu chantes`.
+
+#### Add video to an existing app
+
+In the browser, call `connection.addTransceiver("video", { direction: "sendonly" })` **before** `createOffer()`. This negotiates video without opening the camera. On your server, set `session.model` to `gpt-live-1.2` and send the offer with microphone audio and H.264 video in `transport.sdp`. If the original offer included only audio and data, start a new session with video in the offer.
+
+After `session.started`, request camera access from a user action. Pass the video track to `sender.replaceTrack(videoTrack)`. To stop sharing, call `sender.replaceTrack(null)` and stop the local camera track. Leave the microphone track running. You can attach another video track to the same sender without exchanging another offer.
+
+#### Share a screen or canvas
+
+Use the same sender for other video sources. Replace the camera request in the click handler with one of these sources and update the button label and context messages to match.
+
+- **Screen or window.** Call `navigator.mediaDevices.getDisplayMedia({ video: true, audio: false })` from the click handler. Let the caller choose what to share. Handle the track’s `ended` event if they stop sharing from the browser.
+- **Canvas.** Call `canvas.captureStream()` and keep drawing as the view changes. For a dashboard, draw just the chart or readout the caller chooses to discuss.
+
+For small labels or numbers, ask the caller to zoom in. Confirm any value you need for a transaction against your application data.
+
+#### Keep the conversation in sync
+
+Calling `replaceTrack(null)` stops new frames. Earlier images remain part of the conversation. Shortly after sharing stops, GPT-Live can still send recent buffered frames to the Responses model during [delegation](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=responses#add-images-and-visual-context). The browser example uses [`session.thinking.append`](https://developers.openai.com/api/docs/guides/live-conversations.md#add-context-during-the-conversation) to report when sharing starts or stops.
+
+If you want to specify how GPT-Live should answer questions about the current view, send `session.instructions.append` over the data channel with `delegation_id: null` and a unique `event_id`. Use the following examples for `content`.
+
+- **When sharing stops.** “The camera is off. Treat earlier images as history. If asked what’s visible now, say you have no live view.”
+- **After `replaceTrack(videoTrack)` succeeds.** “Sharing has resumed. Use new frames to describe the current view.”
+
+Send these updates silently by adding “Don’t announce this change” to each
+  instruction. If sharing changes during
+  [standby](https://developers.openai.com/api/docs/guides/live-conversations.md#configure-standby), send the
+  current state when you receive `session.resumed`.
+
+If audio works but the camera doesn't, check that the SDP offer includes `m=video` and H.264, and that the answer accepts incoming video. Check that `sender.track` is live and that outbound video bytes increase in `sender.getStats()` while the scene changes. If the caller denies camera access, let them continue by voice.
 
 ### Read the session response
 
@@ -732,7 +871,7 @@ Resend an SDP offer and all settings you want to keep. Omitting `app` clears its
 
 [WebRTC](https://webrtc.org/) is a powerful set of standard interfaces for building real-time applications. The OpenAI Realtime API supports connecting to realtime models through a WebRTC peer connection.
 
-For browser-based speech-to-speech voice applications, we recommend starting with [Voice agents](https://developers.openai.com/api/docs/guides/voice-agents.md), which covers the Agents SDK's higher-level helpers and APIs for managing Realtime sessions. The WebRTC interface is powerful and flexible, but lower level than the Agents SDK.
+For browser-based speech-to-speech voice applications, we recommend starting with [Voice agents](https://developers.openai.com/api/docs/guides/voice-agents.md), which covers how to manage Realtime sessions with the higher-level helpers and APIs in the Agents SDK. The WebRTC interface is powerful and flexible, but lower level than the Agents SDK.
 
 When connecting to a Realtime model from the client (like a web browser or
   mobile device), we recommend using WebRTC rather than WebSockets for more

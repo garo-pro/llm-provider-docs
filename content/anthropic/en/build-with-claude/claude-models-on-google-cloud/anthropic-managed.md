@@ -229,8 +229,8 @@ Install the package that provides the client:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.24.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.24.0")
+        implementation("com.anthropic:anthropic-java:3.25.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.25.0")
         ```
       </Tab>
 
@@ -239,12 +239,12 @@ Install the package that provides the client:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         ```
       </Tab>
@@ -865,9 +865,9 @@ If you have a Google Cloud spend commitment, usage counts toward it the way othe
 
 Anthropic is the data processor for Claude Models on Google Cloud (Anthropic managed). Some supporting services, such as Anthropic’s trust and safety systems, process data outside Google Cloud.
 
-Claude Models on Google Cloud (Anthropic managed) follows the same data retention policy as the Claude API. See [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention). Zero data retention (ZDR) is available on request. Contact your Anthropic account representative.
+Claude Models on Google Cloud (Anthropic managed) follows the same [data retention policy](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) as the Claude API, including its model-specific requirements.
 
-A ZDR arrangement on another Anthropic organization doesn’t carry over to your organization for Claude Models on Google Cloud (Anthropic managed).
+To request zero data retention (ZDR), contact your Anthropic account representative. A ZDR arrangement on another Anthropic organization doesn’t carry over to your organization for Claude Models on Google Cloud (Anthropic managed).
 
 ### Monitoring and logging
 
@@ -926,7 +926,7 @@ To move to Claude Models on Google Cloud (Anthropic managed), complete the follo
         -d '{
           "anthropic_version": "2026-10-21",
           "messages": [{"role": "user", "content": "Hey Claude!"}],
-          "max_tokens": 100
+          "max_tokens": 1024
         }'
       ```
 

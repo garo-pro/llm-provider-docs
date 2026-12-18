@@ -672,12 +672,27 @@ Claude in a channel says a host isn't allowed, a network request was blocked, or
 
 **What it means**
 
-A channel session's outbound network access is deny-by-default. A host is reachable when a connector or an [allowed domain](https://claude.com/docs/claude-tag/admins/add-connections.md#allow-a-host-without-a-credential) that applies to the channel allows it, or when the network access setting of the environment the scope's sessions run on allows it; anything else is blocked. Web search is separate and works regardless, so Claude can answer from search while being unable to fetch the same page; enabling web search in claude.ai admin settings doesn't open network access for channels. See [Web search vs. network requests](https://claude.com/docs/claude-tag/concepts/agent-identity.md#web-search-vs-network-requests).
+A channel session's outbound network access is deny-by-default. For requests that go through [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy), a host is reachable when one of these allows it:
+
+* A connector or an [allowed domain](https://claude.com/docs/claude-tag/admins/add-connections.md#allow-a-host-without-a-credential) that applies to the channel
+* The network access setting of the environment the scope's sessions run on
+
+Agent Proxy blocks anything else. For commands Claude runs in the sandbox, a [blocked domain](https://claude.com/docs/claude-tag/admins/add-connections.md#block-a-domain) can refuse a request to a host that's otherwise allowed.
+
+Web search is separate and works regardless, so Claude can answer from search while being unable to fetch the same page. Enabling web search in claude.ai admin settings doesn't open network access for channels. See [Web search vs. network requests](https://claude.com/docs/claude-tag/concepts/agent-identity.md#web-search-vs-network-requests).
+
+In an Anthropic-hosted environment, the message "blocked by the network egress proxy" comes from Claude's built-in [fetch tool](https://claude.com/docs/claude-tag/concepts/agent-identity.md#web-search-vs-network-requests), and a domain entry or a connector doesn't clear it.
+
+> [!NOTE]
+>
+> For sessions behind a [self-hosted Agent Proxy](https://claude.com/docs/claude-tag/concepts/security-and-data.md#what-a-self-hosted-agent-proxy-sends-to-anthropic), see [Troubleshoot the self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-troubleshooting#troubleshoot-the-self-hosted-agent-proxy).
 
 **How to resolve**
 
-* For specific hosts, [add each one as a domain](https://claude.com/docs/claude-tag/admins/add-connections.md#add-a-domain) that applies to the channel, for example with **Add > Domain** on the page of a bundle that applies there. A credential-bearing service belongs in a connector instead.
+* For a page that Claude's fetch tool can't reach in an Anthropic-hosted environment, give the channel an [environment that allows the host](https://claude.com/docs/claude-tag/admins/add-connections.md#broad-web-access-through-the-environment).
+* For specific hosts that a command such as `curl` calls through Agent Proxy, [add each one as a domain](https://claude.com/docs/claude-tag/admins/add-connections.md#add-a-domain) that applies to the channel. For example, use **Add > Domain** on the page of a bundle that applies there. A credential-bearing service belongs in a connector instead.
 * For broad access, pin an organization-scoped environment whose network access level is Full access in the **Environment** setting on the **Advanced** tab of the channel's, workspace's, or **Slack** page; see [the environment entry below](#channel-sessions-use-the-wrong-environment-or-can%E2%80%99t-find-one).
+* For a command's request to a host that's already allowed, check the bundles that apply to the channel for a [blocked domain](https://claude.com/docs/claude-tag/admins/add-connections.md#block-a-domain). On the bundle's page, find the entry with the **Blocked** badge under **What's in it** and select **Edit** or **Remove** from its menu.
 
 Test in a new thread. If the fix worked, the fetch that failed succeeds there.
 

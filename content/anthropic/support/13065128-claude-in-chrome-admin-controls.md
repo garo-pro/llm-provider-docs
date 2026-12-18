@@ -44,6 +44,10 @@ The list applies to your whole organization, and it also limits which sites Clau
 
 **Note:** The allowlist and blocklist govern what URLs Claude can navigate to and act on. If a user manually types a blocked URL into the built-in browser, the page still loads with a "This site is blocked by your organization's policy" banner and Claude's tools are disabled on that page.
 
+## Control CAPTCHA attempts
+
+Owners can choose whether users can let Claude try CAPTCHAs. It's off by default. Learn more in **[Set up browser use in Claude Cowork for Team and Enterprise plans](https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans)**.
+
 ## Enable the Cowork side panel
 
 On Enterprise plans, the Claude in Chrome side panel can run as a Claude Cowork session once it’s enabled for your organization. Side panel sessions are saved to users' history, move with them across surfaces, and support their skills, plugins, and connectors. Until you enable it, users see the classic side panel.

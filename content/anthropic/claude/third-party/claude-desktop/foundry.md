@@ -14,7 +14,7 @@ agent:
 
 > Set up Microsoft Foundry, choose an authentication path for your organization, and configure Claude Desktop on 3P to use Claude models on Microsoft Foundry
 
-This page walks an IT administrator through a Microsoft Foundry deployment: creating the Microsoft Foundry resource, choosing the authentication path that fits your organization, and pushing the managed configuration. If you only need the list of configuration keys, skip to [Configure the app](#configure-the-app).
+This page is for IT administrators who deploy Claude Desktop on 3P with Microsoft Foundry. If you only need the list of configuration keys, skip to [Configuration keys](#configuration-keys).
 
 > [!NOTE]
 >
@@ -47,7 +47,7 @@ In the Microsoft Foundry portal for your resource, deploy the Claude models you 
 
 **3. Obtain an API key (API-key approach only)**
 
-If you chose the API-key approach, copy one of the resource's keys from the Azure portal. You will place it in the managed configuration in [Configure the app](#configure-the-app).
+If you chose the API-key approach, go to **Build > Models** in the Microsoft Foundry portal, with the **New Foundry** toggle on. Open your Claude deployment, and copy the **Key** from the **Details** tab. You will place the key in the managed configuration in [Configure the app](#configure-the-app).
 
 **4. Register an Entra ID application (in-app sign-in only)**
 
@@ -81,13 +81,11 @@ When the tenant and client IDs are set and `inferenceCredentialKind` is `interac
 * **Browser** (the key is `browser`): the app opens the Microsoft sign-in page in the default browser, where the user signs in and approves access. The browser shows a confirmation page and the user switches back to the app; there is no code to enter.
 * **Broker** (the key is `broker`): the app opens the operating system's native Microsoft account picker, where the user selects or signs in to a work account. The dialog closes and the app closes the sign-in page; nothing opens in the browser. Because the broker issues the token, sign-in satisfies Conditional Access policies that require a compliant or managed device or token protection, which the other two flows cannot satisfy on their own. See [Sign in through the OS identity broker](https://claude.com/docs/third-party/claude-desktop/entra-broker.md) for what the broker is and when to choose it.
 
-On success, the app closes the sign-in page. For the device-code and browser flows the app stores the refresh token encrypted with the operating system's secure storage (Keychain on macOS, DPAPI on Windows), and both flows store the same token against the same app registration, so switching between them later does not itself prompt users to sign in again. For the broker flow the operating system's broker holds the credential, and the app stores only a reference to the signed-in account.
+For where the app stores the credential, see [Entra ID token storage and renewal](#entra-id-token-storage-and-renewal).
 
 > [!NOTE]
 >
 > If you manage this configuration from the Enterprise Admin Console, and developers sign in to your organization from Claude Code in the terminal, Claude Code 2.1.345 and later also signs developers in with Entra ID, unless `inferenceFoundryAuthFlow` is `broker` and you haven't [allowed browser sign-in](https://claude.com/docs/third-party/claude-desktop/entra-broker.md#allow-browser-sign-in-where-your-gateway-uses-the-entra-broker). Where Claude Code signs developers in, their own Azure credentials and Microsoft Foundry keys don't sign model requests. See [Prepare in-app sign-in to your cloud provider](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code.md#prepare-in-app-sign-in-to-your-cloud-provider) before developers update.
-
-If the app can no longer renew the credential silently, it shows a **Sign in again** prompt; clicking it reopens the configured sign-in flow. For the device-code and browser flows this happens when the stored refresh token expires or is revoked. For the broker flow it happens when the broker can no longer renew the token silently.
 
 `inferenceFoundryTenantId`, `inferenceFoundryClientId`, and `inferenceFoundryAuthFlow` can be set through the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md#choose-how-users-authenticate-to-your-provider), an MDM profile, or a [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md). When a bootstrap server delivers `inferenceFoundryResource`, `inferenceFoundryTenantId`, or `inferenceFoundryClientId`, these keys are among the [keys that require user consent](https://claude.com/docs/third-party/claude-desktop/bootstrap.md#keys-that-require-user-consent), so users may see a one-time approval dialog depending on how `bootstrapUrl` reached the device.
 
@@ -95,21 +93,17 @@ If the app can no longer renew the credential silently, it shows a **Sign in aga
 
 The sign-in flow reaches `login.microsoftonline.com` in addition to your Microsoft Foundry endpoint. Both hosts are included automatically in the **Egress** section of the in-app configuration window when `inferenceFoundryResource` and `inferenceFoundryTenantId` are set. When you [route requests through a gateway](#route-requests-through-a-gateway), the gateway's host replaces the resource host in the **Egress** section.
 
-### Route requests through a gateway
-
-To send Microsoft Foundry traffic through a gateway or proxy you operate, such as Azure API Management in front of the resource, set `inferenceFoundryBaseUrl` (**Azure AI Foundry base URL**) to the gateway's base URL including any path, for example `https://llm-gateway.example.com/foundry`. `inferenceFoundryResource` is still required.
-
-* **Effect**: the gateway's base URL replaces the default `https://<resource-name>.services.ai.azure.com/anthropic` endpoint in the Claude and Code tabs.
-* **Value**: `inferenceFoundryBaseUrl` takes the same value as Claude Code's `ANTHROPIC_FOUNDRY_BASE_URL`, so you can use one value for both settings. The value must use `https`, except that a value from an MDM profile or the local configuration file may use `http` for a proxy that listens on the device's own loopback address. A bootstrap server response cannot deliver a loopback value.
-* **Delivery**: you can set `inferenceFoundryBaseUrl` in an MDM profile, in the local configuration file, or from a [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md). From a bootstrap server, `inferenceFoundryBaseUrl` is one of the [keys that require user consent](https://claude.com/docs/third-party/claude-desktop/bootstrap.md#keys-that-require-user-consent).
-
-The app sends the gateway the same credential it would send Microsoft Foundry: the API key, the credential helper's output, or, with in-app sign-in, each user's Entra ID token issued for the Azure Cognitive Services audience. A gateway that validates tokens must therefore accept that audience. If you want users to sign in against your own API's app registration instead, for example to map app roles to gateway policy, use the [gateway provider](https://claude.com/docs/third-party/claude-desktop/gateway.md) with its [Entra ID sign-in](https://claude.com/docs/third-party/claude-desktop/gateway-sso.md) rather than the Microsoft Foundry provider.
-
-The Claude add-in for Microsoft 365 does not apply `inferenceFoundryBaseUrl` yet and keeps calling the resource endpoint directly. If the add-in must also go through your gateway, see [Route Foundry direct through your own gateway](https://claude.com/docs/office-agents/third-party-platforms.md#route-foundry-direct-through-your-own-gateway) in the add-in's setup guide.
-
 ## Configure the app
 
-Open the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md#open-the-configuration-window) (**Developer → Configure Third-Party Inference…**). In the **Connection** section, set **Inference provider** to **Foundry**, then fill in the **Foundry credentials** card with the values for whichever authentication approach you chose:
+1. On an evaluation device, open the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md#open-the-configuration-window) (**Developer > Configure Third-Party Inference…**).
+2. In the **Connection** section, set **Inference provider** to **Foundry**.
+3. In the **Foundry credentials** card, fill in the [connection fields](#connection-fields).
+4. Under **Models**, add at least one **Model list** entry using the Microsoft Foundry deployment name.
+5. Click **Export** to produce a `.mobileconfig` (macOS) or `.reg` (Windows) file, and [deploy the file with MDM](https://claude.com/docs/third-party/claude-desktop/mdm.md).
+
+### Connection fields
+
+Enter the values for the authentication approach that you chose:
 
 | Field | API key | In-app Entra ID sign-in |
 | - | - | - |
@@ -122,10 +116,6 @@ Open the [in-app configuration window](https://claude.com/docs/third-party/claud
 | Azure AI Foundry base URL | *optional*, see [Route requests through a gateway](#route-requests-through-a-gateway) | *optional* |
 
 For a [credential helper](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencecredentialhelper), set **Credential kind** to **Helper script**.
-
-Under **Models**, add at least one **Model list** entry using the Microsoft Foundry deployment name.
-
-Then click **Export** to produce a `.mobileconfig` (macOS) or `.reg` (Windows) file for your MDM. See [Deploy with MDM](https://claude.com/docs/third-party/claude-desktop/mdm.md) for the export and deployment workflow.
 
 ### Configuration keys
 
@@ -217,12 +207,33 @@ You must also set `inferenceModels` to a list of Microsoft Foundry deployment na
 
 ### Review of shell commands in Manual mode
 
-In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual** mode asks your cloud provider to review Claude's shell commands and the sub-agents that Claude starts, even where [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `false`. That includes a scheduled task's runs, and a chat where [advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis) is on. No Claude Desktop setting turns this review off.
+In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual** mode asks your inference provider to review Claude's shell commands and the sub-agents that Claude starts, even where [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `false`. That includes a scheduled task's runs, and a chat where [advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis) is on. No Claude Desktop setting turns this review off.
 
 * **What the provider receives**: each request of such a session describes the session, with details such as folder paths and a user name.
 * **If the review flags a command**: the command doesn't run, and Claude doesn't ask the user.
 * **If a command gets no verdict**: your [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy) decides. By default, the command runs. With `Bash` set to `"ask"`, Claude asks the user first.
 * **If you send requests through your own proxy**: have the proxy pass each request through unchanged. If the proxy refuses requests that ask for the review, turns in the Claude tab can fail.
+
+## Route requests through a gateway
+
+To send Microsoft Foundry traffic through a gateway or proxy you operate, such as Azure API Management in front of the resource, set `inferenceFoundryBaseUrl` (**Azure AI Foundry base URL**) to the gateway's base URL including any path, for example `https://llm-gateway.example.com/foundry`. `inferenceFoundryResource` is still required.
+
+* **Effect**: the gateway's base URL replaces the default `https://<resource-name>.services.ai.azure.com/anthropic` endpoint in the Claude and Code tabs.
+* **Value**: `inferenceFoundryBaseUrl` takes the same value as Claude Code's `ANTHROPIC_FOUNDRY_BASE_URL`, so you can use one value for both settings. The value must use `https`, except that a value from an MDM profile or the local configuration file may use `http` for a proxy that listens on the device's own loopback address. A bootstrap server response cannot deliver a loopback value.
+* **Delivery**: you can set `inferenceFoundryBaseUrl` in an MDM profile, in the local configuration file, or from a [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md). From a bootstrap server, `inferenceFoundryBaseUrl` is one of the [keys that require user consent](https://claude.com/docs/third-party/claude-desktop/bootstrap.md#keys-that-require-user-consent).
+
+The app sends the gateway the same credential it would send Microsoft Foundry: the API key, the credential helper's output, or, with in-app sign-in, each user's Entra ID token issued for the Azure Cognitive Services audience. A gateway that validates tokens must therefore accept that audience. If you want users to sign in against your own API's app registration instead, for example to map app roles to gateway policy, use the [gateway provider](https://claude.com/docs/third-party/claude-desktop/gateway.md) with its [Entra ID sign-in](https://claude.com/docs/third-party/claude-desktop/gateway-sso.md) rather than the Microsoft Foundry provider.
+
+The Claude add-in for Microsoft 365 does not apply `inferenceFoundryBaseUrl` yet and keeps calling the resource endpoint directly. If the add-in must also go through your gateway, see [Route Foundry direct through your own gateway](https://claude.com/docs/office-agents/third-party-platforms.md#route-foundry-direct-through-your-own-gateway) in the add-in's setup guide.
+
+## Entra ID token storage and renewal
+
+After a user completes [in-app Entra ID sign-in](#in-app-entra-id-sign-in), the app closes the sign-in page and keeps the user signed in:
+
+* **Device-code and browser flows**: the app stores the refresh token encrypted with the operating system's secure storage (Keychain on macOS, DPAPI on Windows). Both flows store the same token against the same app registration, so switching between them later does not itself prompt users to sign in again.
+* **Broker flow**: the operating system's broker holds the credential, and the app stores only a reference to the signed-in account.
+
+If the app can no longer renew the credential silently, it shows a **Sign in again** prompt; clicking it reopens the configured sign-in flow. For the device-code and browser flows this happens when the stored refresh token expires or is revoked. For the broker flow it happens when the broker can no longer renew the token silently.
 
 ## Troubleshoot
 

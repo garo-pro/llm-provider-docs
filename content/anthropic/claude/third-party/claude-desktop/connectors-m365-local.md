@@ -55,7 +55,7 @@ Choose **Microsoft 365** under **Built-in servers**, and enter these values:
 | Access | Leave empty for standard read access, or list scopes explicitly (see [Configure scopes](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local-permissions.md#configure-scopes)) |
 | Sensitivity labels | Leave empty, or list the labels to block (see [Block content by sensitivity label](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local-permissions.md#block-content-by-sensitivity-label)) |
 
-In the admin console, select **Save changes**, which deploys the configuration. In the configuration window, select **Test this connection** to verify that the server starts and lists its tools, select **Save**, then deploy the configuration through your device-management tool.
+In the admin console, select **Save changes**, which deploys the configuration. In the configuration window, select **Test this connection** to verify that the server starts and lists its tools, select **Save Changes**, then deploy the configuration through your device-management tool.
 
 If you manage configuration through JSON or a plist directly, add an entry to [`managedMcpServers`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers) with the `server` field set to `microsoft365`:
 
@@ -107,7 +107,7 @@ After the configuration is deployed, the connector appears in **Plugins > Your p
 
 On Windows and macOS, sign-in goes through the [OS identity broker](https://claude.com/docs/third-party/claude-desktop/entra-broker.md) when the device is set up for it. Brokered sign-in shows a system account picker, and its tokens carry the device identity claim that device-based Conditional Access policies (such as *Require compliant device*) evaluate.
 
-When the broker is unavailable, sign-in opens the system browser instead. Browser sign-in works on tenants without device-based Conditional Access policies. Tokens from browser sign-in carry the device identity claim only when the [browser itself provides it](https://claude.com/docs/third-party/claude-desktop/entra-broker.md#why-use-the-broker). Device-based policies block tokens that lack the claim.
+When the broker is unavailable, sign-in opens the system browser instead. Device-based policies block a browser sign-in unless the [browser itself provides the device identity](https://claude.com/docs/third-party/claude-desktop/entra-broker.md#why-use-the-broker).
 
 ### Set up brokered sign-in
 
@@ -134,7 +134,7 @@ The connector's log file records a fallback as a `local_auth_broker_fallback` ev
 
 The connector's Entra tokens are stored on the device, encrypted by Claude Desktop using the operating system's secure storage. Each configured entry has its own token store, and tokens persist across app restarts so users are not asked to sign in again each session.
 
-Selecting **Disconnect** in the menu on the connector's row signs the user out and deletes its stored tokens. Where the user signed in through the broker, the device's work or school account itself is managed by the operating system and remains after Disconnect. In that case, to end access entirely, remove the account in Windows Settings (**Accounts → Access work or school**) or macOS Company Portal, or revoke the user's sessions in Entra.
+Selecting **Disconnect** in the menu on the connector's row signs the user out and deletes its stored tokens. Where the user signed in through the broker, the device's work or school account itself is managed by the operating system and remains after Disconnect. In that case, to end the user's sign-in, remove the account in Windows Settings (**Accounts → Access work or school**) or macOS Company Portal, or revoke the user's sessions in Entra.
 
 ### Token lifetime and revocation
 

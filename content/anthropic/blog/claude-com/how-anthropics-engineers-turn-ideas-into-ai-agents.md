@@ -292,7 +292,7 @@ We also help the owner bring the agent into the company's existing release proce
 
 Once the agent is live, the owners are responsible for two key things:
 
-- **Measuring the agent.** They should run sampled QA on live output and regression evals on every change, including model upgrades, and set alerts on drift and on cost per case. When reviewers find a case the agent got wrong, add it to the golden dataset so the next change is tested against it. With the eval suite in place, the team can treat a model upgrade as a routine change rather than a project.
+- **Measuring the agent.** They should run sampled QA on live output and[regression evals on every change, including model upgrades](https://claude.com/resources/articles/how-teams-evaluate-new-models) , and set alerts on drift and on cost per case. When reviewers find a case the agent got wrong, add it to the golden dataset so the next change is tested against it. With the eval suite in place, the team can treat a model upgrade as a routine change rather than a project.
 - **Keeping the agent and the SOP in step.** When a procedure changes, update the agent's instructions at the same time, so the agent is not working from old and new guidance side by side. The same applies in reverse: each decision SMEs make during the build goes back into the SOP, so the enterprise ends up with sharper procedures for its people as well as for its agent.
 
 ## A repeatable process is as valuable an output as the agent

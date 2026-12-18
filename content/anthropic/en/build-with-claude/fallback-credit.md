@@ -591,11 +591,23 @@ The following example makes a request that might be refused and redeems the cred
 
 Fallback credit is in beta on the Claude API and on some cloud platforms. For the models on each platform, see [Availability](https://platform.claude.com/docs/en/build-with-claude/fallback-credit#feature-availability).
 
-A Claude Haiku 5.5 refusal carries no fallback credit, so a retry after one pays the full cost of writing the fallback model’s prompt cache.
+A Claude Mythos 5 or Claude Haiku 5.5 refusal carries no fallback credit. A retry after one pays the full cost of writing the fallback model’s prompt cache.
 
 Refusals in [batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) don’t carry a credit token. Batch requests can’t redeem one either: only direct Messages API requests can. The API accepts a token on a batch request but ignores it.
 
-The retry model must be one of the refused model’s permitted fallback targets. For Claude Fable 5.1, Claude Fable 5, and Claude Opus 5.5, those are Claude Opus 4.8 (`claude-opus-4-8`) and Claude Opus 5 (`claude-opus-5`). For Claude Fable 5.2, they are Claude Fable 5.1 (`claude-fable-5-1`), Claude Opus 5, and Claude Opus 4.8. For Claude Opus 5, it is Claude Opus 4.8. For Claude Sonnet 5.5, it is Claude Sonnet 5 (`claude-sonnet-5`). On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, Claude Fable 5.1 accepts only the credit from a `"cryptanalysis"` refusal.
+### Permitted fallback targets
+
+To redeem the credit, retry on one of the refused model’s permitted fallback targets:
+
+| Refused model | Permitted fallback targets |
+| ----- | ----- |
+| Claude Fable 5.2 | Claude Fable 5.1 (`claude-fable-5-1`)<br />Claude Opus 5 (`claude-opus-5`)<br />Claude Opus 4.8 (`claude-opus-4-8`) |
+| Claude Fable 5.1, Claude Fable 5 | Claude Opus 5 (`claude-opus-5`)<br />Claude Opus 4.8 (`claude-opus-4-8`) |
+| Claude Opus 5.5 | Claude Opus 5 (`claude-opus-5`)<br />Claude Opus 4.8 (`claude-opus-4-8`) |
+| Claude Opus 5 | Claude Opus 4.8 (`claude-opus-4-8`) |
+| Claude Sonnet 5.5 | Claude Sonnet 5 (`claude-sonnet-5`) |
+
+On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, a retry on Claude Fable 5.1 can redeem only the credit from a [`"cryptanalysis"` refusal](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response).
 
 <Accordion title="Looking up permitted fallback targets programmatically">
   On the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed), the [Models API](https://platform.claude.com/docs/en/api/beta/models/list) lists each model’s permitted targets in the `allowed_fallback_models` field. To get this field, send the `server-side-fallback-2026-07-01` beta header on the Models API request. With only a `fallback-credit-*` header, the response leaves the field out.
@@ -642,7 +654,7 @@ The following sections cover edge cases and the complete redemption rules. Most 
 
   The continuation shape (`fallback_has_prefill_claim: true`) is the one exception to the `messages` match: it adds exactly one assistant message at the end of `messages`.
 
-  Do not strip `thinking` or `redacted_thinking` blocks from earlier turns on the retry, even though a plain retry without a token usually strips them. The body must match the refused request, and the server handles those blocks itself.
+  Do not strip `thinking` or `redacted_thinking` blocks from earlier turns on the retry. The body must match the refused request, and the server handles those blocks itself.
 </Accordion>
 
 <Accordion title="Beta headers must match too">
@@ -655,7 +667,7 @@ The following sections cover edge cases and the complete redemption rules. Most 
   * **`fast-mode-2026-02-01`:** on the Claude API, a retry can add or drop this header. On Claude Models on Google Cloud (Google managed), a retry must leave it out.
 
   <Note>
-    On models that include the 1M token context window by default, such as Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, and Claude Sonnet 5, the `context-1m-2025-08-07` beta header has no effect. To keep the two requests identical, omit that header on both rather than sending it on one and not the other.
+    On models whose standard [context window](https://platform.claude.com/docs/en/build-with-claude/context-windows#context-window-sizes-by-model) is 1M tokens, the `context-1m-2025-08-07` beta header has no effect. To keep the two requests identical, omit that header on both rather than sending it on one and not the other.
   </Note>
 </Accordion>
 

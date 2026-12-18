@@ -145,7 +145,13 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
   - `type: "slack_channel_deleted"`
 
+  - `slack_channel_id: string`
+
+    The removed channel's identifier, starting with `slch_`.
+
   - `id: string`
+
+    **Deprecated**: Use `slack_channel_id` instead. It always has the same value as `id`.
 
     The removed channel's identifier.
 
@@ -190,6 +196,7 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/slack_channels/$ID \
 ```json
 {
   "id": "id",
+  "slack_channel_id": "slack_channel_id",
   "type": "slack_channel_deleted"
 }
 ```

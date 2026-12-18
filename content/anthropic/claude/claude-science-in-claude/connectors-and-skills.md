@@ -49,6 +49,15 @@ Some plugins look things up on public websites. To reach them on a Pro, Max, or 
 
 To see the websites a plugin uses and the terms for its databases and software, open the plugin in **Plugins** or **Customize**, whichever your sidebar shows.
 
+### Use plugins with a domain allowlist
+
+On Team and Enterprise plans, an Owner sets **Domain allowlist** in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). When the **Allow network egress** and **Allow plugin-listed web requests** toggles are both on there, code in the cloud can make the requests that a member's plugins list, even if **Domain allowlist** is **None**.
+
+* **To use R or install packages in the cloud**: turn on **Allow network egress**. If **Domain allowlist** is **None**, change it to **Package managers only**.
+* **To block package installs in the cloud**: set **Domain allowlist** to **None**, and leave package sites out of **Additional allowed domains**. Set the **Protein design** and **Single cell** plugins to [**Not available**](https://claude.com/docs/plugins/admin.md#set-availability), including for any group with its own setting, because both list sites for Python packages.
+
+**Domain allowlist** and **Additional allowed domains** also apply to Cowork tasks and to the virtual machine on members' computers. If members use a package mirror there, keep its host in **Additional allowed domains**.
+
 ### Allow a new site from a plugin update
 
 When a plugin update adds a site, the plugin updates, but the new site waits until it's allowed. Until then, anything that uses that site may not work.

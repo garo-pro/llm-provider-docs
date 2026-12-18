@@ -170,6 +170,17 @@ If you use the [Enterprise Admin Console](https://claude.com/docs/third-party/cl
 
 In your firewall, allow the hosts on the **Google Cloud (Anthropic managed)** tab under [Inference provider hosts](https://claude.com/docs/third-party/claude-desktop/firewall.md#inference-provider-hosts).
 
+## Review of shell commands in Manual mode
+
+In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual** mode asks your inference provider to review Claude's shell commands and the sub-agents that Claude starts, even where [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `false`. That includes a scheduled task's runs, and a chat where [advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis) is on. No Claude Desktop setting turns this review off.
+
+* **What the provider receives**: each request of such a session describes the session, with details such as folder paths and a user name.
+* **If the review flags a command**: the command doesn't run, and Claude doesn't ask the user.
+* **If a command gets no verdict**: your [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy) decides. By default, the command runs. With `Bash` set to `"ask"`, Claude asks the user first.
+* **If you send requests through your own proxy**: have the proxy pass each request through unchanged. If the proxy refuses requests that ask for the review, turns in the Claude tab can fail.
+
+Your inference provider is Claude Models on Google Cloud (Anthropic managed), which Anthropic operates. Your users' conversations are [sent to Anthropic](#conversation-data-handling).
+
 ## Code sessions over SSH
 
 With in-app Google sign-in, gcloud sign-in, or a credentials file, [SSH remote sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md) on a macOS or Linux host need [a launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) on that host. Put a credentials file on the host and have the launcher set `GOOGLE_APPLICATION_CREDENTIALS` to that file's path, because Claude Desktop passes no credential to a session that a launcher starts. For sessions on a Windows host or a host without a launcher, use a helper script on the user's device.

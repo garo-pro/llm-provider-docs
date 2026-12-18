@@ -111,9 +111,9 @@ Each write tool appears only when its scope is in the entry's list, so granting 
 
 Sending drafts and forwarding mail also require a mail read scope (one of `Mail.Read`, `Mail.ReadWrite`, or `Mail.Read.Shared`) for the pre-send checks; the standard read set already includes one.
 
-By default, Claude asks the user before each call to a write tool outside Auto mode. The prompt can offer [an approval for the rest of the task](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#how-built-in-servers-behave), except for eleven tools: `outlook_delete_event`, `outlook_respond_to_event`, `outlook_set_vacation`, and the eight [send tools](#approvals-for-send-tools). Administrators can change a tool's approval state with [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers).
+By default, Claude asks the user before each call to a write tool outside Auto mode. The prompt can offer [an approval for the rest of the task](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#approvals-for-built-in-tools), except for eleven tools: `outlook_delete_event`, `outlook_respond_to_event`, `outlook_set_vacation`, and the eight [send tools](#approvals-for-send-tools). Administrators can change a tool's approval state with [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers).
 
-In Claude Desktop 19.39161.1 or later, when a task runs in Auto mode, the safety classifier decides whether each write call goes ahead, and the user sees no prompt. Claude still asks the user before each call to one of the eleven tools, unless your `toolPolicy` allows the tool. To have Claude ask before every call to another write tool in Auto mode, set that tool to `"ask"` before devices update. For how Auto mode treats the write tools in a Code session, see [Write tools in Auto mode](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#how-built-in-servers-behave).
+In Claude Desktop 19.39161.1 or later, a task in Auto mode can call the other write tools without a prompt. Claude still asks the user before each call to one of the eleven tools, unless your `toolPolicy` allows the tool. To keep the prompt for another write tool, follow [Write tools in Auto mode](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#write-tools-in-auto-mode) before devices update.
 
 ### Approvals for send tools
 
@@ -228,7 +228,16 @@ When enabled, Claude is restricted from reaching files with specific Purview lab
 
 To find the logs, or if the connector is missing from settings, see [Troubleshoot the local connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local.md#troubleshoot-the-local-connector).
 
-| Symptom | Cause | Fix |
-| - | - | - |
-| Claude reads content that carries a listed sensitivity label | The list is inside `toolPolicy`, on another kind of entry, or under a misspelled field name. Or the device runs an earlier Claude Desktop version. Or Microsoft reported no label, or a different label, for the item. | Look in `main.log` for a line that names the list's field as you spelled it. Then find the `read_sensitivity_labels_observed` line (files) or the `mail_sensitivity_label_checked` line (email) in the connector's log, and compare its `observedLabelIds` with your list. If a file shows no label, check that [sensitivity labels are enabled for SharePoint and OneDrive files](https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-onedrive-files). |
-| Claude can't read content that carries no listed sensitivity label | The connector couldn't read the item's label | Find the `read_blocked_by_sensitivity_label` line (files) or the `mail_blocked_by_sensitivity_label` line (email) in the connector's log. Its `code` names the cause. |
+#### Claude reads content that carries a listed sensitivity label
+
+Check for these causes:
+
+* The list is inside `toolPolicy`, on another kind of entry, or under a misspelled field name
+* The device runs an earlier Claude Desktop version
+* Microsoft reported no label, or a different label, for the item
+
+Look in `main.log` for a line that names the list's field as you spelled it. Then find the `read_sensitivity_labels_observed` line (files) or the `mail_sensitivity_label_checked` line (email) in the connector's log, and compare its `observedLabelIds` with your list. If a file shows no label, check that [sensitivity labels are enabled for SharePoint and OneDrive files](https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-onedrive-files).
+
+#### The connector blocks content that carries no listed sensitivity label
+
+The connector couldn't read the item's label. Find the `read_blocked_by_sensitivity_label` line (files) or the `mail_blocked_by_sensitivity_label` line (email) in the connector's log. Its `code` names the cause.

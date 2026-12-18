@@ -100,13 +100,19 @@ When you open the Claude side panel, Claude takes screenshots of your active bro
 
 - Engaging in stock trading or investment transactions
 
-- Bypassing captchas
+- Trying CAPTCHAs without your permission
 
 - Inputting sensitive data
 
 - Gathering or scraping facial images
 
 **Note:** With 1Password for Claude, Claude can complete tasks that require signing in without handling the credential itself. 1Password fills the login directly, and your passwords and one-time codes never enter Claude's context. See **[Get started with 1Password for Claude](https://support.claude.com/en/articles/15936181)**.
+
+### When a site has a CAPTCHA
+
+When a site has a CAPTCHA or another check that you're human, Claude can ask you what to do. Select "Let Claude try" to give permission, "Go to the page" to complete the check yourself, or "Dismiss" to have Claude leave it alone.
+
+Your permission covers one site for up to three minutes. "Let Claude try" isn't available in every task or on some sites, and there's a daily limit. On Team and Enterprise plans, it's off unless an owner turns it on.
 
 ### Recommendations
 

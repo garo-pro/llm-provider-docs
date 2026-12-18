@@ -22,7 +22,7 @@ An MCP server runs on the device or on the host, depending on how it was added.
 
 | How the server was added | Where it runs or is reached from |
 | - | - |
-| As a [managed MCP server](https://claude.com/docs/third-party/claude-desktop/extensions.md#managed-mcp-servers-admin), or in a plugin in the [`org-plugins` directory](https://claude.com/docs/third-party/claude-desktop/extensions#organization-plugins-admin) | Device |
+| As a [managed MCP server](https://claude.com/docs/third-party/claude-desktop/managed-mcp-servers.md), or in a plugin in the [`org-plugins` directory](https://claude.com/docs/third-party/claude-desktop/organization-plugins) | Device |
 | In any other plugin that Claude Desktop copies to the host | Host |
 | By a user, as a local server under **Settings > Developer** | Host |
 | In Claude Code's own configuration on the host, such as the SSH user's `~/.claude.json` or a project's `.mcp.json` | Host |
@@ -36,7 +36,7 @@ For a server that a user adds under **Settings > Developer**, check the followin
 
 ### Move a managed server to the host
 
-A managed local (stdio) server runs on the device, so its tools read and write the device's files. If only Code sessions use the server and it has to work on the host's files, deliver it in a plugin from one of your [plugin marketplaces](https://claude.com/docs/third-party/claude-desktop/extensions.md#plugin-marketplaces-admin) instead of in `managedMcpServers`.
+A managed local (stdio) server runs on the device, so its tools read and write the device's files. If only Code sessions use the server and it has to work on the host's files, deliver it in a plugin from one of your [plugin marketplaces](https://claude.com/docs/third-party/claude-desktop/plugin-marketplaces.md) instead of in `managedMcpServers`.
 
 The move has these requirements:
 
@@ -48,7 +48,7 @@ Before you move a server, review what changes:
 
 * **Secrets**: a secret in the plugin's `.mcp.json` file reaches every device that installs the plugin and every host where a user starts a remote session. A secret in the plugin's [`hooks` directory](#plugin-hooks-on-the-remote-host) can reach the same devices and hosts.
 * **The last managed server**: if you remove your last server from `managedMcpServers`, Code sessions again load the MCP servers that users define in Claude Code's own configuration.
-* **Tool policy**: `toolPolicy` doesn't move with the server. To keep it, see [Plugin structure](https://claude.com/docs/third-party/claude-desktop/extensions.md#plugin-structure).
+* **Tool policy**: `toolPolicy` doesn't move with the server. To keep it, see [Set tool permissions for a plugin server](https://claude.com/docs/third-party/claude-desktop/plugin-mcp-servers.md#set-tool-permissions-for-a-plugin-server).
 * **Users**: with `installationPreference` set to `"required"`, users can't turn off the plugin in the app, but they can in their own Claude Code settings.
 
 > [accordion] If the server doesn't load on the host
@@ -83,7 +83,7 @@ Set one of these keys to `true`. For a host where no hook from any part of a cop
 
 | Key and where to set it | Effect on copied plugins | Effect on other hooks |
 | - | - | - |
-| [`allowManagedHooksOnly`](https://code.claude.com/docs/en/settings-reference#allowmanagedhooksonly) or [`disableAllHooks`](https://code.claude.com/docs/en/settings-reference#disableallhooks) on each device | Claude Desktop copies no `hooks` directory to any host | Plugins' and users' hooks also stop in [sessions in the Claude tab and local Code sessions](https://claude.com/docs/third-party/claude-desktop/extensions.md#turn-off-user-hooks). `allowManagedHooksOnly` exempts plugins that the managed settings themselves turn on |
+| [`allowManagedHooksOnly`](https://code.claude.com/docs/en/settings-reference#allowmanagedhooksonly) or [`disableAllHooks`](https://code.claude.com/docs/en/settings-reference#disableallhooks) on each device | Claude Desktop copies no `hooks` directory to any host | Plugins' and users' hooks also stop in [sessions in the Claude tab and local Code sessions](https://claude.com/docs/third-party/claude-desktop/hooks.md#turn-off-user-hooks). `allowManagedHooksOnly` exempts plugins that the managed settings themselves turn on |
 | `allowManagedHooksOnly` or `disableAllHooks` on the host | Their hooks don't run. The plugins still load, with their MCP servers and skills | Hooks that users set up on the host, such as [alert hooks](https://claude.com/docs/third-party/claude-desktop/ssh-disconnects.md#alert-the-user-with-hooks-on-the-host), also stop, as do the hooks of plugins that they installed there |
 | [`disableSideloadFlags`](https://code.claude.com/docs/en/settings-reference#disablesideloadflags) on the host | Sessions load no plugin from the device, and show `Managed settings on <host> block desktop skills and plugins.` Before Claude Desktop 19.9903.0, the message starts `Desktop skills and plugins are off in this session.` | Hooks that are set up on the host keep running |
 

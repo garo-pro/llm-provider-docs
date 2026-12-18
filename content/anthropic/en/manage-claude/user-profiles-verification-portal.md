@@ -223,8 +223,10 @@ If you send user profile IDs to Claude Models on Google Cloud (Google managed) o
 * **Amazon Bedrock:** Link each AWS account that sends requests with user profile IDs to this platform. You don’t need to link an account you use only for your own usage.
 
 <Warning>
-  You can’t unlink an account or project yourself, so pick the organization carefully before you link anything to it.
+  You can’t unlink an account or project yourself. Linking can also end access that Anthropic already gave it, such as a data retention exemption.
 </Warning>
+
+Link only to the organization that creates your user profiles. If the account or project already has access of its own, ask your Anthropic account team before you link it. If you want [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) or ZDR for an AWS account, always start its link from AWS instead, and ask your account team how.
 
 Linking an account or project has these steps:
 

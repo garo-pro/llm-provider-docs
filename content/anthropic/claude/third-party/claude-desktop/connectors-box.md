@@ -30,7 +30,7 @@ In the Box Admin Console, create integration credentials for the Box MCP server 
 
 **2. Install the secret helper script on every device**
 
-Write a script that prints the client secret as the JSON object `{"clientSecret": "…"}` and nothing else on stdout (the full contract is under [Where the client secret goes](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in.md#where-the-client-secret-goes)). On macOS, save the script (for example at `/usr/local/bin/box-mcp-secret`) and mark it executable:
+Write a script that prints the client secret as the JSON object `{"clientSecret": "…"}` and nothing else on stdout (the full contract is under [Where the client secret goes](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in.md#where-the-client-secret-goes)). On macOS, save the script (for example at `/opt/corp/bin/box-mcp-secret`) and mark it executable:
 
 ```bash theme={null}
 #!/bin/sh
@@ -59,7 +59,7 @@ In the Enterprise Admin Console ([claude.ai](https://claude.ai) → **Organizati
 | **URL** | `https://mcp.box.com` |
 | **OAuth** | **Bring your own client** |
 | **Client ID** | The client ID from step 1 |
-| **Client secret helper script** | The script's full path from step 2, for example `/usr/local/bin/box-mcp-secret` on macOS or `C:\Program Files\Corp\box-mcp-secret.cmd` on Windows |
+| **Client secret helper script** | The script's full path from step 2, for example `/opt/corp/bin/box-mcp-secret` on macOS or `C:\Program Files\Corp\box-mcp-secret.cmd` on Windows |
 | **Authorization server** | `["https://api.box.com"]` |
 
 Click **Save changes**. Users' apps pick up the new entry as described under [Configuration updates](https://claude.com/docs/third-party/claude-desktop/admin-console.md#configuration-updates). Devices need outbound HTTPS access to `mcp.box.com`, `account.box.com`, and `api.box.com`.

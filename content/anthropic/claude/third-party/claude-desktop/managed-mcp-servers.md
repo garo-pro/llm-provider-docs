@@ -43,7 +43,7 @@ Add the server where you manage your configuration:
     "name": "ticketing",
     "transport": "http",
     "url": "https://tickets.example.corp/mcp",
-    "headersHelper": "/usr/local/bin/corp-sso-token",
+    "headersHelper": "/opt/corp/bin/corp-sso-token",
     "headersHelperTtlSec": 900
   }
 ]
@@ -86,7 +86,7 @@ To send a token in a request header, use a helper script rather than the entry's
 | `headersHelperTtlSec` | 300 | Seconds the returned headers stay valid. |
 | `headersHelperRefreshBufferSec` | 60 | Seconds before expiry that the helper re-runs. Set it above the helper's typical runtime. |
 
-Install the helper on every device in a folder that only administrators can change, because Claude Desktop runs the helper under each user's operating-system account. On Windows, use a folder under `C:\Program Files`, and write the full path with its drive letter, not a variable such as `%ProgramFiles%`.
+Install the helper on every device in a folder that only administrators can change, because Claude Desktop runs the helper under each user's operating-system account. Do the same for any script that `headersHelperArgs` names. On Windows, use a folder under `C:\Program Files`, and write the full path with its drive letter, not a variable such as `%ProgramFiles%`.
 
 When one configuration serves Windows devices and macOS or Linux devices, put the Windows path in `headersHelper` and the other paths under `platformOverrides`, where `darwin` means macOS. In JSON, double each backslash in a Windows path:
 
@@ -97,8 +97,8 @@ When one configuration serves Windows devices and macOS or Linux devices, put th
   "url": "https://tickets.example.corp/mcp",
   "headersHelper": "C:\\Program Files\\Corp\\corp-sso-token.exe",
   "platformOverrides": {
-    "darwin": { "headersHelper": "/usr/local/bin/corp-sso-token" },
-    "linux": { "headersHelper": "/usr/local/bin/corp-sso-token" }
+    "darwin": { "headersHelper": "/opt/corp/bin/corp-sso-token" },
+    "linux": { "headersHelper": "/opt/corp/bin/corp-sso-token" }
   }
 }
 ```
@@ -107,7 +107,7 @@ The [`managedMcpServers` schema](https://claude.com/docs/third-party/claude-desk
 
 * **Whole values**: each value under `platformOverrides` replaces the entry's whole value on that operating system, so write a list such as `args` in full
 * **Earlier versions**: a Claude Desktop version from before `platformOverrides` uses the entry's own values on every device, so update macOS and Linux devices before you move their paths. The [configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog.md) records when `platformOverrides` became available.
-* **Local (`stdio`) entries**: put the Windows values of `command`, `envHelper`, and `args` in the entry and the other systems' values under `platformOverrides`. Install each file that `command`, `envHelper`, and `args` name in a folder that only administrators can change.
+* **Local (`stdio`) entries**: put the Windows values of `command`, `envHelper`, and `args` in the entry and the other systems' values under `platformOverrides`. Install each file that `command`, `envHelper`, and `args` name, and any script that `envHelperArgs` names, in a folder that only administrators can change.
 
 The headers helper follows the [`inferenceCredentialHelper`](https://claude.com/docs/third-party/claude-desktop/credential-helper) execution model, with these differences: a 30-second time limit, no `CLAUDE_HELPER_CONTEXT`, and no prompting for input. The helper applies only to servers provisioned through managed configuration and never replaces the `Authorization` header on `oauth` entries.
 

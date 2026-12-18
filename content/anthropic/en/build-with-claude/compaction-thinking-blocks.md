@@ -37,7 +37,7 @@ If a condition doesn’t hold, the API still accepts the compaction block on lat
 
 ## Compact again without breaking older thinking
 
-You can [compact again](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#compact-again) and keep turns: the new block covers the old summary and every message that follows it in the compaction request, and any turns you leave out of that request are kept turns of the new block.
+You can [compact again](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#compact-again) and keep turns. The new block covers the old summary and every message that follows it in the compaction request. Any turns you leave out of that request are kept turns of the new block.
 
 For a turn’s thinking to stay valid through two compactions, both must have run on a model with preserved thinking.
 
@@ -149,7 +149,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   # 2. Summarize the first turn. The second turn stays out of the request.
   summary = client.beta.messages.create(
       model=MODEL,
-      max_tokens=4096,
+      max_tokens=16000,
       system=SYSTEM,
       betas=BETAS,
       thinking=THINKING,
@@ -229,7 +229,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   // 2. Summarize the first turn. The second turn stays out of the request.
   const summary = await client.beta.messages.create({
     model,
-    max_tokens: 4096,
+    max_tokens: 16000,
     system: systemPrompt,
     betas,
     thinking,
@@ -321,7 +321,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   var summary = await client.Beta.Messages.Create(new MessageCreateParams
   {
       Model = ModelId,
-      MaxTokens = 4096,
+      MaxTokens = 16000,
       System = SystemPrompt,
       Betas = [.. betas],
       Thinking = thinking,
@@ -419,7 +419,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   // 2. Summarize the first turn. The second turn stays out of the request.
   summary, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
   	Model:     model,
-  	MaxTokens: 4096,
+  	MaxTokens: 16000,
   	System:    system,
   	Betas:     betas,
   	Thinking:  thinking,
@@ -517,7 +517,7 @@ The following program runs the four steps. It prints how many thinking blocks th
       var firstTurn = history.subList(0, 2);
       var summaryParams = MessageCreateParams.builder()
           .model(MODEL)
-          .maxTokens(4096)
+          .maxTokens(16000)
           .system(SYSTEM)
           .betas(BETAS)
           .thinking(THINKING)
@@ -604,7 +604,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   // 2. Summarize the first turn. The second turn stays out of the request.
   $summary = $client->beta->messages->create(
       model: MODEL,
-      maxTokens: 4096,
+      maxTokens: 16000,
       system: SYSTEM,
       betas: BETAS,
       thinking: $thinking,
@@ -683,7 +683,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   # 2. Summarize the first turn. The second turn stays out of the request.
   summary = client.beta.messages.create(
     model: MODEL,
-    max_tokens: 4096,
+    max_tokens: 16000,
     system_: SYSTEM,
     betas: BETAS,
     thinking: THINKING,
@@ -767,7 +767,7 @@ The following program runs the four steps. It prints how many thinking blocks th
       // 2. Summarize the first turn. The second turn stays out of the request.
       let summary_params = params
           .clone()
-          .max_tokens(4096)
+          .max_tokens(16_000)
           .messages(params.messages[..2].to_vec())
           .compaction(BetaCompactionConfig::summarize());
       let summary = client.beta().messages().create(summary_params).await?;
@@ -796,7 +796,9 @@ Thinking blocks in the kept turn: 1
 Dropped thinking blocks: 0
 ```
 
-In production, `"drop_block"` keeps requests succeeding when a condition doesn’t hold, and the response lists each dropped block in `input_transformations` with `reason: "prefix_binding_mismatch"`. An entry whose `path` falls in a kept turn means a condition didn’t hold for that turn’s thinking. For how to alert on those entries, see [Watch production, and find reasoning lost with no error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#monitor). On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those models, make sure every condition holds, or remove the `thinking` and `redacted_thinking` blocks from the kept turns.
+In production, you can set `prefix_mismatch_behavior` (java, php: `prefixMismatchBehavior`; csharp, go: `PrefixMismatchBehavior`) to `"drop_block"` so that requests succeed when a condition doesn’t hold. The response lists each dropped block in `input_transformations` (java, php: `inputTransformations`; csharp, go: `InputTransformations`) with `reason: "prefix_binding_mismatch"`. An entry whose `path` falls in a kept turn means a condition didn’t hold for that turn’s thinking. For how to alert on those entries, see [Watch production, and find reasoning lost with no error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#monitor).
+
+On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` (java, php: `blockBinding`; csharp, go: `BlockBinding`) works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those models, make sure every condition holds, or remove the `thinking` and `redacted_thinking` blocks from the kept turns.
 
 ## Availability
 

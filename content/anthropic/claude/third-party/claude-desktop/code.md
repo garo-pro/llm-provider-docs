@@ -86,7 +86,9 @@ To have Claude Desktop's restrictions apply in addition to your Claude Code poli
 
 With `"merge"`, Claude Desktop's policy values are layered under your Claude Code policy. For how Claude Code combines the two policies, see [Let an embedding host add policy](https://code.claude.com/docs/en/managed-settings#let-an-embedding-host-add-policy) in the Claude Code documentation. Requires Claude Code v2.1.133 or later, which Claude Desktop on 3P includes.
 
-Where you set the key differs for [server-managed settings](#server-managed-settings-with-the-claude-api) and for [a Claude apps gateway's `code` settings](#code-settings-from-a-claude-apps-gateway). For several sources on one device, or a `policyHelper`, whose output Claude Code never merges with Claude Desktop's values, see [Apply your policy on the device](https://claude.com/docs/third-party/claude-desktop/code-policy-status.md#apply-your-policy-on-the-device).
+If `managedMcpServers` lists a server or `allowedPluginMcpServers` is set, `"merge"` also stops Code sessions from loading the MCP servers that users add to Claude Code. Before you deploy `"merge"`, check [which MCP servers load in Code sessions](https://claude.com/docs/third-party/claude-desktop/code-keys.md#mcp-servers-that-load-in-code-sessions).
+
+Where you set `parentSettingsBehavior` differs for [server-managed settings](#server-managed-settings-with-the-claude-api) and for [a Claude apps gateway's `code` settings](#code-settings-from-a-claude-apps-gateway). For several sources on one device, or a `policyHelper`, whose output Claude Code never merges with Claude Desktop's values, see [Apply your policy on the device](https://claude.com/docs/third-party/claude-desktop/code-policy-status.md#apply-your-policy-on-the-device).
 
 > [!WARNING]
 >
@@ -115,9 +117,7 @@ Remote sessions over SSH and the iOS Simulator are off by default.
 
 ### Remote sessions over SSH
 
-A Code session can run its Claude Code engine on a remote host over SSH while the session's interface stays in Claude Desktop on the user's device. In a 3P deployment this is off until you set [`sshHostAllowlist`](https://claude.com/docs/third-party/claude-desktop/configuration#sshhostallowlist) in Claude Desktop's configuration or in the device's [Claude Code managed settings](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#interaction-with-claude-code-managed-settings-on-the-device), because the app forwards the session's inference credential to the host.
-
-The app forwards no credential where [a launcher on the host](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) starts Claude Code, or with [Amazon Bedrock and a named profile](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#amazon-bedrock-with-a-named-profile). [SSH remote sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md) lists the credential kinds that work on a remote host and which keys apply there.
+To let users run Code sessions on another machine, [set up SSH remote sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md). They're off until you allow hosts, because a session can [send your inference credential to the host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#inference-credentials-on-the-remote-host).
 
 ### iOS Simulator
 
@@ -168,7 +168,7 @@ To stop Claude from starting nested sessions (separate sessions for a task), add
 
 To turn off Code, set [`isClaudeCodeForDesktopEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#isclaudecodefordesktopenabled) to `false` in your Claude Desktop on 3P configuration. Users can no longer open Code. The Claude tab is unaffected.
 
-If you set `desktopHome` to `off`, keep Code on. For what `desktopHome` does, see [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md).
+To give users only Code, set `desktopHome` to `off` and keep Code on. For what `desktopHome` does, see [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md).
 
 Turning off Code doesn't delete Code sessions or their conversations on users' devices. The app still deletes them after a period without activity if you set [`codeSessionRetentionDays`](https://claude.com/docs/third-party/claude-desktop/data-storage#automatic-deletion-of-idle-sessions).
 

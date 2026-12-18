@@ -7,7 +7,7 @@ Markdown Content:
 
 Claude Dashboards and Claude Motion are now in beta. Docs, Slides, and Design are out of beta and on every Claude plan, including Free.
 
-Starting today, Claude can turn your data into a dashboard that stays current, and your ideas into an animated explainer for your next presentation. Claude Dashboards connects to a data platform like BigQuery, Databricks or Snowflake, or a CRM tool like Salesforce, and is in beta on paid plans. Claude Motion is in beta on Team and Enterprise. Claude Docs, Slides, and Design are out of beta and available on every plan, including Free.
+Starting today, Claude can turn your data into a dashboard that stays current, and your ideas into an animated explainer for your next presentation. Claude Dashboards connects to a data platform like BigQuery, Databricks or Snowflake, or a CRM tool like Salesforce, and is in beta on paid plans. Claude Motion is generally available on Team and Enterprise. Claude Docs, Slides, and Design are out of beta and available on every plan, including Free.
 
 [Asking questions about company data](https://claude.com/resources/articles/how-anthropic-enables-self-service-data-analytics-with-claude) usually means filing a ticket or writing SQL. And ideas that would land better in motion usually end up as another static slide. So people wait, or skip it. Claude could already help with parts of this. Now you can ask for the dashboard or the animation itself, and see how Claude made it. Each chart shows the query behind it, and each animation is built as code you can edit. Claude makes the first version, and you decide what gets shared.
 

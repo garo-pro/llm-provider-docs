@@ -27,7 +27,8 @@ Mantle supports a bearer token only. There is no in-app AWS sign-in or named-pro
 
 ## Set up AWS
 
-Enable Claude models in your AWS account, and obtain a Mantle bearer token for that account. See [Set up AWS](https://claude.com/docs/third-party/claude-desktop/bedrock.md#set-up-aws) on the Amazon Bedrock page for the step that enables the models; the IAM Identity Center steps there are not needed for Mantle.
+1. Enable Claude models in your AWS account, as the first step of [Set up AWS](https://claude.com/docs/third-party/claude-desktop/bedrock.md#set-up-aws) on the Amazon Bedrock page describes. Skip the IAM Identity Center steps on that page.
+2. In the Amazon Bedrock console for that account, go to [**API keys**](https://console.aws.amazon.com/bedrock/home#/api-keys) and generate a key. This Amazon Bedrock API key is your Mantle bearer token. To choose between a long-term and a short-term key, see [API keys](https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html) in the AWS documentation.
 
 ## Prepare devices
 
@@ -39,7 +40,15 @@ The app reaches `bedrock-mantle.<region>.api.aws` (or the host in `inferenceBedr
 
 ## Configure the app
 
-Open the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md#open-the-configuration-window) (**Developer → Configure Third-Party Inference…**). In the **Connection** section, set **Inference provider** to **Bedrock Mantle**, then fill in the credentials card:
+1. On an evaluation device, open the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md#open-the-configuration-window) (**Developer > Configure Third-Party Inference…**).
+2. In the **Connection** section, set **Inference provider** to **Bedrock Mantle**.
+3. In the credentials card, fill in the [connection fields](#connection-fields).
+4. Under **Models**, add at least one **Model list** entry. Mantle has no model-list endpoint, so model discovery is not available and `inferenceModels` is required.
+5. Click **Export** to produce a `.mobileconfig` (macOS) or `.reg` (Windows) file, and [deploy the file with MDM](https://claude.com/docs/third-party/claude-desktop/mdm.md).
+
+### Connection fields
+
+Enter the values for the authentication approach that you chose:
 
 | Field | Value |
 | - | - |
@@ -49,10 +58,6 @@ Open the [in-app configuration window](https://claude.com/docs/third-party/claud
 | Bedrock base URL | *optional* |
 
 If you set **Bedrock base URL**, provide the full SDK base URL including the `/anthropic` path (for example `https://bedrock-mantle.us-east-1.api.aws/anthropic`); it replaces the default `bedrock-mantle.<region>.api.aws/anthropic` endpoint.
-
-Under **Models**, add at least one **Model list** entry. Mantle has no model-list endpoint, so model discovery is not available and `inferenceModels` is required.
-
-Then click **Export** to produce a `.mobileconfig` (macOS) or `.reg` (Windows) file for your MDM. See [Deploy with MDM](https://claude.com/docs/third-party/claude-desktop/mdm.md) for the export and deployment workflow.
 
 ### Configuration keys
 
@@ -208,7 +213,7 @@ As with the standard Amazon Bedrock provider, server-side Web Search is not supp
 
 ### Review of shell commands in Manual mode
 
-In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual** mode asks your cloud provider to review Claude's shell commands and the sub-agents that Claude starts, even where [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `false`. That includes a scheduled task's runs, and a chat where [advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis) is on. No Claude Desktop setting turns this review off.
+In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual** mode asks your inference provider to review Claude's shell commands and the sub-agents that Claude starts, even where [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `false`. That includes a scheduled task's runs, and a chat where [advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis) is on. No Claude Desktop setting turns this review off.
 
 * **What the provider receives**: each request of such a session describes the session, with details such as folder paths and a user name.
 * **If the review flags a command**: the command doesn't run, and Claude doesn't ask the user.

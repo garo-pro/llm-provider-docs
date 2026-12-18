@@ -22,7 +22,7 @@ The traditional SDLC also features controls that assume every step is performed 
 
 When code is no longer the bottleneck and the build phase runs faster than the traditional SDLC allows for, three things become true:
 
-- The bottleneck moves to the steps to the left and right of the build phase. This is mainly plan, review/test, and deploy, which still run at human speed.
+- [The bottleneck moves to the steps to the left and right of the build phase](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start) . This is mainly plan, review/test, and deploy, which still run at human speed.
 - The controls stop matching reality and become intractable. Reviewing each line by hand made sense when a person had written it, but it can't keep up once agents write most of the diff.
 - Governance costs increase because exceptions still route through meetings and committees that meet weekly or monthly.
 
@@ -324,7 +324,7 @@ If a test fails, fix the code, not the test.
 ```
 ### Continuous evals in CI
 
-Evals are the AI-native equivalent of stage-gate QA. In practice that means a suite that runs whenever the agent's configuration changes. When a new model is swapped in or a prompt is rewritten, the eval suite says whether the agent still does the work to the same standard.
+Evals are the AI-native equivalent of stage-gate QA. In practice that means a suite that runs whenever the agent's configuration changes. [When a new model is swapped in](https://claude.com/resources/articles/how-teams-evaluate-new-models) or a prompt is rewritten, the eval suite says whether the agent still does the work to the same standard.
 
 The evals should be seen as a live suite. As models improve, cases that once discriminated stop doing so and new ones must be added that arise from ongoing monitoring.
 

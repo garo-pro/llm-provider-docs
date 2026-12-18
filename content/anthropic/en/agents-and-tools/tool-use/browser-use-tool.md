@@ -1357,9 +1357,9 @@ A disabled member disappears from the definition Claude receives; that doesn’t
 
 ### Combine with other tools
 
-Declare the browser use tool alongside your own tools and other Anthropic-provided tools in the same `tools` array. A custom tool may share a member’s name (your own `navigate`, for example), because `toolset_name` distinguishes Claude’s calls, but no other entry may be named `browser`, and a request may contain only one browser toolset entry.
+Declare the browser use tool alongside your own tools and other Anthropic-provided tools in the same `tools` array. That includes any version of the [computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) that your model accepts. The two work independently: browser coordinates are viewport pixels, and computer coordinates are desktop screenshot pixels.
 
-You can also declare it alongside the [computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool), either the toolset or an earlier computer use tool version. The two work independently, each in its own coordinate frame (viewport pixels here, desktop screenshot pixels there), and Claude’s calls to members that share a name, such as `screenshot` or `key`, are told apart by `toolset_name`.
+A custom tool or a computer toolset member can share a browser member’s name, such as `screenshot`, because `toolset_name` distinguishes Claude’s calls. A request can contain only one browser toolset entry, and no other entry can be named `browser`.
 
 ## Enable optional members
 

@@ -22,13 +22,13 @@ Since its publication two things have prompted us to expand on its guidance:
 
 The original article and free [Claude Academy course](https://academy.claude.com/courses/ai-native-sdlc-playbook) remain the best place to understand the final state—this article will go deeper into the question we've heard most frequently from technical and business leaders on this topic, "how do we get started?"
 
-We'll cover the pre-requisites for this evolution and the three steps you can take to determine where to start so you can show meaningful progress (and continue to build on that progress).
+We'll cover the prerequisites for this evolution and the three steps you can take to determine where to start so you can show meaningful progress (and continue to build on that progress).
 
 ![Diagram of three steps from first use of Claude Code to an AI-native SDLC. Before you begin: make it a team habit. Step 1: agree on your target. Step 2: find your bottleneck. Step 3: fix the bottleneck you picked. After the first change ships, clear one bottleneck, then find the next.](https://assets.claude.com/b4b0f7cccf71c3fe4de56d7b8e7e831746480565.png)
 
 You don't have to change everything at once. Find the stage where work waits the longest, fix it with one team, then move to the next one. Let's start with the prerequisites.
 
-## Before you begin: the pre-requisites
+## Before you begin: the prerequisites
 
 You are ready for Step 1 when these statements are true for at least one team:
 

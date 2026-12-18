@@ -41,11 +41,11 @@ Stdout must contain exactly one of the following, with no banners, prompts, or l
 
 ## Pass arguments to the helper
 
-Set [`inferenceCredentialHelperArgs`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencecredentialhelperargs) to a JSON array of strings to pass arguments to the helper. Claude Desktop passes each entry to the executable as one argument, in order and exactly as written. One installed script can then serve users whose configurations differ, for example by environment or tenant. This configuration runs `/usr/local/bin/corp-cred-helper --environment production`:
+Set [`inferenceCredentialHelperArgs`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencecredentialhelperargs) to a JSON array of strings to pass arguments to the helper. Claude Desktop passes each entry to the executable as one argument, in order and exactly as written. One installed script can then serve users whose configurations differ, for example by environment or tenant. This configuration runs `/opt/corp/bin/corp-cred-helper --environment production`:
 
 ```json theme={null}
 {
-  "inferenceCredentialHelper": "/usr/local/bin/corp-cred-helper",
+  "inferenceCredentialHelper": "/opt/corp/bin/corp-cred-helper",
   "inferenceCredentialHelperArgs": ["--environment", "production"]
 }
 ```

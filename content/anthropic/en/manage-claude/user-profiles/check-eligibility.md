@@ -381,7 +381,7 @@ With [Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data
 
 On any cloud platform, contact your Anthropic account team before you accept the terms, because they might need to set up access first. Wait for them to confirm that access with ZDR is on before you move eligible traffic to that platform.
 
-On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, ZDR can cover the whole account, project, or subscription. It can turn on any time after you accept the terms. If end customers who aren’t eligible already use these models there, move their traffic before you accept.
+On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, ZDR can cover the whole account, project, or subscription. If end customers who aren’t eligible already use these models there, move their traffic before you accept the terms. On Amazon Bedrock, you must also opt in at AWS after you accept, and your Anthropic account team can tell you how. On the other two, ZDR can turn on any time after you accept.
 
 These steps set up workspaces on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed):
 

@@ -24,7 +24,7 @@ Set [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-deskt
 | - | - |
 | Unset | Unrestricted. Users can attach any folder they have OS-level access to, matching standard Claude Desktop. |
 | `["~/Documents/Claude", "/Volumes/Shared/Projects"]` | Users may attach only folders **inside** one of the listed roots. |
-| `[]` | No folders may be attached, and Code sessions don't start. The agent can still create files in its own sandbox scratch space and work with the files that Claude Desktop keeps for the user, such as skills, live artifacts, and memory notes. The agent cannot read or write the rest of the user's filesystem. |
+| `[]` | No folders may be attached, and Code sessions don't start. The agent can still create files in its own sandbox scratch space and work with the files that Claude Desktop keeps for the user, such as skills, live artifacts, and memory notes. The agent cannot read or write the rest of the user's filesystem, except through programs that run as the user, such as local MCP servers, [plugin hooks](https://claude.com/docs/third-party/claude-desktop/hooks.md), and [mods](https://claude.com/docs/third-party/claude-desktop/code-mods.md). |
 
 A leading `~` expands to the user's home directory, so a single profile can express per-user roots like `~/Documents/Claude` across the fleet. A path may also reference one of a fixed set of environment-variable tokens, such as `%OneDrive%` or `%USERNAME%`, listed in the [configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md#allowedworkspacefolders). An entry that references any other `%VAR%`, or a variable that is unset on the device, adds no folder.
 
@@ -44,7 +44,10 @@ For example, `[{"path": "~/Documents/Claude"}, {"path": "/Volumes/Shared/Referen
 
 > [!NOTE]
 >
-> The allowlist controls what users can **attach**. In a task in the Claude tab, Claude can also read the listed folders without the user attaching them. In [**Auto**](https://claude.com/docs/third-party/claude-desktop/configuration.md#automodeenabled) mode, Claude can also change files there, unless the entry's `mode` is `ro`. The allowlist doesn't limit [local MCP servers](https://claude.com/docs/third-party/claude-desktop/extensions.md#user-extensions), which run as the user. Within an attached read/write folder, the agent can read and write every file the user's OS account can reach. Folders outside the allowed roots can't be attached in the Claude tab. In Code sessions, Claude's file tools can't open files there, apart from [plugin files](https://claude.com/docs/third-party/claude-desktop/code-sandbox.md#plugin-files-under-allowedworkspacefolders) and, in a local session, Claude Code's own plan files.
+> The allowlist controls what users can **attach**. In a task in the Claude tab, Claude can also read the listed folders without the user attaching them. In [**Auto**](https://claude.com/docs/third-party/claude-desktop/configuration.md#automodeenabled) mode, Claude can also change files there, unless the entry's `mode` is `ro`. The allowlist doesn't limit [local MCP servers](https://claude.com/docs/third-party/claude-desktop/extensions.md#user-extensions), which run as the user.
+>
+> * **Within an attached read/write folder**: the agent can read and write every file the user's OS account can reach.
+> * **Outside the allowed roots**: folders can't be attached in the Claude tab. In Code sessions, Claude's file tools can't open files outside the allowed roots, apart from [plugin files](https://claude.com/docs/third-party/claude-desktop/code-sandbox.md#plugin-files-under-allowedworkspacefolders) and, in a local session, Claude Code's own plan files.
 >
 > A Code session's shell commands are confined only by the sandbox described under [Code](https://claude.com/docs/third-party/claude-desktop/code.md#applied-as-managed-policy). Where it applies, they can't change most files outside the roots. They can still read files outside the roots, except in the locations that [`blockReadsOutsideWorkingDirectories`](https://claude.com/docs/third-party/claude-desktop/configuration#blockreadsoutsideworkingdirectories) hides if you set it. Where it does not apply (Windows devices, hosts without the sandbox dependencies), the allowlist does not confine them. There, `blockReadsOutsideWorkingDirectories` hides no files from shell commands, and [only some commands need approval](https://claude.com/docs/third-party/claude-desktop/code-sandbox.md#reads-outside-the-working-directories).
 
@@ -67,7 +70,7 @@ The sandbox can stay running between sessions. A drive the user maps while the s
 >
 > If a file goes missing during a task, look in the same folder for a new file with an unfamiliar name. If no such file shows, turn on **Hidden items** under **View** in File Explorer. The file can hold the missing file's latest contents, and the user can copy it to the original name.
 
-The agent cannot attach a network-drive path on its own; only the user can, through the folder picker. This is a security boundary.
+The agent cannot attach a network-drive path on its own. Only the user can attach one, in the folder picker or by clicking **Allow** if Claude Desktop asks whether the agent may access that folder. The rule that only the user can attach a network drive is a security boundary.
 
 On macOS, network mounts under `/Volumes/` are treated as local folders.
 

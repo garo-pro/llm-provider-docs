@@ -22,7 +22,7 @@ Before you start, install Claude Desktop on an admin workstation; see [Installat
 
 Launch Claude Desktop. **Do not sign in or create an Anthropic account**; stay on the login screen. From the macOS menu bar (or on Windows and Linux, the application menu ☰ in the top-left of the login screen), go to **Help → Troubleshooting → Enable Developer Mode**, then **Developer → Configure Third-Party Inference…** to open the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md).
 
-The window is organized into sections in the left sidebar. Work through them in order; each maps to a group of [configuration keys](https://claude.com/docs/third-party/claude-desktop/configuration.md), and the window validates values as you enter them.
+The window is organized into sections in the left sidebar. Work through them in order; each maps to a group of [configuration keys](https://claude.com/docs/third-party/claude-desktop/configuration.md), and the window validates values as you enter them. For example sets of values, see [Recommended security profiles](https://claude.com/docs/third-party/claude-desktop/configuration.md#recommended-security-profiles).
 
 [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#enabling-unified-claude) is on by default in current versions of Claude Desktop, even if your profile sets `chatTabEnabled`, `chatAdvancedFileAnalysisEnabled`, or `coworkTabEnabled` to `false`.
 
@@ -81,6 +81,7 @@ Push the exported configuration through your MDM. On macOS and Windows, put all 
 > A `.mobileconfig` profile delivered by MDM lands in the Managed Preferences locations automatically. A profile that your MDM installs for the whole computer is a machine profile, and a profile that it installs for one user account is a user profile. Some MDMs call these computer level and user level.
 >
 > * **Deploy one machine profile to each Mac**: put the complete configuration in it. If a Mac also has a user profile for the app, copy the keys that you still need into the machine profile, then remove the user profile. Before you upload an exported `.mobileconfig` file, check that its `PayloadScope` is `System`, and change it if it isn't.
+> * **Give Claude Desktop its own payload**: if you write the profile yourself, put `com.anthropic.claudefordesktop` in a separate payload from other preference domains, including Claude Code's. When one `com.apple.ManagedClient.preferences` payload lists several domains, macOS can apply one and drop the others without an error.
 > * **Leave profile installation to your MDM**: set Apple's [`allowUIConfigurationProfileInstallation`](https://developer.apple.com/documentation/devicemanagement/restrictions) restriction to `false`. The restriction applies on macOS 13 and later, and also stops users from installing certificates themselves.
 
 > [tab] Windows
@@ -103,7 +104,19 @@ Push the exported configuration through your MDM. On macOS and Windows, put all 
 
 When a managed source sets any key other than [app-behavior keys](#update-keys-and-managed-precedence), the managed configuration takes effect, the in-app configuration window becomes read-only, and locally authored values in `configLibrary/` are ignored.
 
-If you also deploy Claude Code's own managed settings to the same devices, see [Interaction with Claude Code's own managed settings](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings) for how the two combine.
+If you also deploy Claude Code's own managed settings to the same devices, see [Interaction with Claude Code's own managed settings](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings) for how the two combine. To stop users from switching to standard Claude Desktop, see [Restrict a device to one deployment mode](#restrict-a-device-to-one-deployment-mode).
+
+## 5. Distribute the app
+
+Deploy the Claude Desktop installer to enrolled devices using your standard software-distribution mechanism. On launch, the app reads the managed configuration, detects the configured inference provider and credentials, and the sign-in screen offers users the option to start in Claude Desktop on 3P. For Macs whose users have standard accounts, deploy the `.pkg` of Claude Desktop 7.37095.0 or later, so that [updates install with no administrator prompt](https://claude.com/docs/third-party/claude-desktop/updates.md#update-claude-desktop-on-macs-with-standard-user-accounts).
+
+## 6. Deploy organization plugins (optional)
+
+If you're distributing [organization plugins](https://claude.com/docs/third-party/claude-desktop/organization-plugins.md), push the plugin bundles to the org-plugins directory on each device alongside the configuration profile. The app picks up the plugins at its next launch.
+
+## Managed profile behavior
+
+The keys in a profile also decide whether users can switch to standard Claude Desktop, and whether a device keeps settings from other sources.
 
 ### Restrict a device to one deployment mode
 
@@ -173,14 +186,6 @@ Update a device before you add a key that its version of Claude Desktop doesn't 
 * **Windows**: a machine policy (`HKLM`) that holds only keys that the version doesn't recognize turns off the settings from the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md), the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md), or a [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md). That includes the connection. If the policy also holds a key that the version recognizes, Claude Desktop ignores the unrecognized key.
 * **Linux**: an unrecognized key in `/etc/claude-desktop/managed-settings.json` turns off the same settings when the file holds no other key, or only [app-behavior keys](#update-keys-and-managed-precedence). Where the file also sets a connection, the file still applies. In that case, a device that uses the Enterprise Admin Console goes back to the file's settings at its next launch, and features that need Claude Desktop to read every key of the file, such as automatic deletion of idle sessions, can stay off.
 * **macOS**: Claude Desktop doesn't see the key and keeps its settings. The profile still changes behaviors on the device (see [What a profile or policy changes on a device](#what-a-profile-or-policy-changes-on-a-device)).
-
-## 5. Distribute the app
-
-Deploy the Claude Desktop installer to enrolled devices using your standard software-distribution mechanism. On launch, the app reads the managed configuration, detects the configured inference provider and credentials, and the sign-in screen offers users the option to start in Claude Desktop on 3P. For Macs whose users have standard accounts, deploy the `.pkg` of Claude Desktop 7.37095.0 or later, so that [updates install with no administrator prompt](https://claude.com/docs/third-party/claude-desktop/updates.md#update-claude-desktop-on-macs-with-standard-user-accounts).
-
-## 6. Deploy organization plugins (optional)
-
-If you're distributing [organization plugins](https://claude.com/docs/third-party/claude-desktop/organization-plugins.md), push the plugin bundles to the org-plugins directory on each device alongside the configuration profile. The app picks up the plugins at its next launch.
 
 ## Next steps
 

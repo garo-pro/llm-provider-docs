@@ -98,6 +98,8 @@ Scheduled tasks run in the cloud, which means Claude can work when you're away f
 
 - **Be specific when a task browses the web.** Name the sites Claude should use and the actions it should take there. This lowers the chance that Claude follows misleading instructions on a page or does something you didn't intend.
 
+- **Be careful with saved logins.** A scheduled task you approve can sign in to a site on your behalf on later runs, including when you're away, usually without asking. Learn more about **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
+
 - **Review outputs after each run.** Check the results of scheduled tasks regularly to make sure Claude is performing as expected. You can review past runs from **[your scheduled tasks page](https://claude.ai/scheduled-task)**.
 
 - **Pause tasks you're not actively using.** If you no longer need a scheduled task, pause or delete it rather than leaving it running in the background.

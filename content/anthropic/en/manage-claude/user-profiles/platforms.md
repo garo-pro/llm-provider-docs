@@ -23,8 +23,8 @@ If you offer end customers zero data retention (ZDR), [plan how to separate traf
 ## If you use Amazon Bedrock
 
 * **Where you create user profiles:** In an organization on the Claude API, unless you [create them on Claude Platform on AWS instead](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#if-you-create-profiles-on-claude-platform-on-aws).
-* **What you link first:** Each AWS account that sends requests with user profile IDs to Amazon Bedrock. Link each one to the organization that creates your user profiles before you send user profile IDs from it. For the steps, see [Link an AWS account or Google Cloud project](https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project). Then, tell your account team which accounts you linked. You don’t need to link an account you use only for your own usage.
-* **Where the ID goes:** In the `user_profile_id` field at the top level of the request body, not in the `anthropic-user-profile-id` header. Send it only on the [requests that can carry a user profile ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#amazon-bedrock-models). See [How each platform checks the ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#how-each-platform-checks-the-id).
+* **What you link first:** Each AWS account that sends user profile IDs to Amazon Bedrock. Link each one to the organization that creates your user profiles. If you want [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) or ZDR for an account, always start its link from AWS, and ask your Anthropic account team how. Otherwise, [link it from the Verification Portal](https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project). Then, tell your account team which accounts you linked.
+* **Where the ID goes:** [In the request body](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#send-the-id-on-amazon-bedrock), on the [requests that can carry it](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#amazon-bedrock-models).
 
 ### Requests that can carry a user profile ID
 
@@ -109,7 +109,7 @@ With an earlier version, add `user_profile_id` to the body of requests for [mode
 
 ### If you need to move or add a link
 
-Linking happens in Anthropic’s [Verification Portal](https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project), which refuses an account or project that’s already linked to another organization and limits how many you can link. To move one or link more, contact your account team.
+The Verification Portal refuses an account or project that’s already linked to another organization, and it limits how many you can link. To move one or link more, contact your Anthropic account team.
 
 ### How each platform checks the ID
 

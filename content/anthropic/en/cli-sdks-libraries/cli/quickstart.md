@@ -32,7 +32,7 @@ Compared to `curl`, `ant` builds request bodies from typed flags or YAML on stdi
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.21.0
+    VERSION=2.22.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -89,7 +89,7 @@ ant messages create \
   --message '{role: user, content: "Hello, Claude"}'
 ```
 
-```text Output wrap
+```json Output
 {
   "model": "claude-opus-5-5",
   "id": "msg_01YMmR5XodC5nTqMxLZMKaq6",

@@ -174,7 +174,7 @@ Claude Duet is designed to show you what it's about to do and wait for your appr
 
 Claude Duet reads content written by other people, such as email and web pages, and that content can contain instructions meant to mislead it. This is called *prompt injection*. Claude Duet is built to treat what it reads as information and to act on what you ask, but no defense is perfect, which is one reason it's designed to wait for your approval before consequential actions.
 
-When a site asks for a password, you type it into a separate form on your device. The form sends it straight to the browser, which is designed to keep it out of your chat with Claude Duet. If a site asks for a human check, Claude Duet asks you how to continue, and you can take control or cancel.
+When a site asks for a password, you type it into a separate form on your device. The form sends it straight to the browser, which is designed to keep it out of your chat with Claude Duet. If saved logins are available to you, you can also save the login so Claude Duet can use it the next time it signs in to that site. Learn more about **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**. If a site asks for a human check, Claude Duet asks you how to continue, and you can take control or cancel.
 
 ---
 
@@ -209,6 +209,8 @@ When Claude only needs you to sign in, use the secure sign-in prompt instead of 
 In Claude Duet settings, select "Pause all scheduled tasks." This stops scheduled tasks, check-ins, and the morning brief, and keeps your data.
 
 ## Delete your data
+
+**Important:** Deleting your Claude Duet data doesn't delete your saved logins, but it turns off "Always allow" for all of them. You can remove them in Settings. Learn more about **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
 
 To delete your Claude Duet data:
 

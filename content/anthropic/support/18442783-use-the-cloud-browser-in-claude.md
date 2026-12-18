@@ -10,15 +10,35 @@ Claude can see what you enter, and any pages that are still open when you hand t
 
 We try to hide passwords, card numbers, card security codes, and one-time codes. This depends on how the website is built, so don’t rely on it. For example, a one-time code can be hidden only if the website marks the field as a one-time code field.
 
+## Sign in without taking control
+
+When Claude reaches a sign-in page, a sign-in card may appear in your chat or task. Select "Enter password" to type your details into a secure form. They go to the sign-in page, and the form is designed to keep your password out of your chat with Claude.
+
+If saved logins are available to you, you can also save the login so Claude can use it the next time it signs in to that site. Learn more about **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
+
 ## If you sign in to a site
 
-If you sign in, Claude stays signed in to that site in that chat or task, and can act as you.
+If you sign in, or Claude signs in with a saved login, Claude stays signed in to that site in that chat or task, and can act as you. Removing a saved login doesn't sign Claude out.
 
 If you don’t want that, sign out before you hand the browser back. Closing the browser’s panel also hands control back to Claude, and so does the time limit, so sign out first. Sign out of the site, and of any account you used to sign in to it (such as Google or Apple). If it has already gone back to Claude, take control again and sign out.
 
+## When a site has a CAPTCHA
+
+When a site has a CAPTCHA or another check that you're human, Claude can ask you what to do.
+
+Choose one of these options:
+
+- "Let Claude try" gives Claude permission to try the check. Your permission covers one site for up to three minutes.
+
+- "Go to the page" lets you take control of the browser and complete the check yourself. When you're done, hand the browser back to Claude.
+
+- "Dismiss" tells Claude to leave the check alone and wait for your next message.
+
+"Let Claude try" isn't available in every task or on some sites, and there's a daily limit. Claude can't complete every check. You're responsible for following each site's terms, including any limits on automated access.
+
 ## Take control of the cloud browser
 
-You can take control of the cloud browser, for example to sign in to a site, and then hand it back to Claude. Follow these steps:
+You can take control of the cloud browser to complete a step yourself, and then hand it back to Claude. If Claude only needs you to sign in and a sign-in card appears, use the card instead. To take control, follow these steps:
 
 1. Open the cloud browser from its card in your chat or task:
 

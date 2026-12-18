@@ -115,7 +115,7 @@ This section applies when using Google Cloud's Agent Platform or Amazon Bedrock.
 
 Because inference runs in your cloud tenant, Claude Desktop on 3P operates inside whatever compliance boundary your provider and region give you.
 
-The desktop application itself also connects to Anthropic-operated hosts. [Turn off connections to Anthropic](https://claude.com/docs/third-party/claude-desktop/telemetry.md#turn-off-connections-to-anthropic) lists each connection, what it carries, and how to turn it off. With all of them turned off, the only remaining Anthropic-operated egress is `downloads.claude.ai` for the VM workspace bundle and Claude CLI binary at session start. An app managed from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md) still contacts `api.anthropic.com` at launch and at each configuration re-check, and `claude.ai` at sign-in. Beyond that, the compliance posture of your deployment is determined by your inference provider.
+The desktop application itself also connects to Anthropic-operated hosts. [Turn off connections to Anthropic](https://claude.com/docs/third-party/claude-desktop/telemetry.md#turn-off-connections-to-anthropic) lists each connection, what it carries, and how to turn it off. With all of them turned off, [some connections to Anthropic can remain](https://claude.com/docs/third-party/claude-desktop/telemetry.md#connections-to-anthropic-that-remain), for the standard installer's downloads, the Enterprise Admin Console, and optional features. Beyond that, the compliance posture of your deployment is determined by your inference provider.
 
 ## HIPAA
 

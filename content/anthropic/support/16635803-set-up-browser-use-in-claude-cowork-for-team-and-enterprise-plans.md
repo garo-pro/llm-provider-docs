@@ -66,6 +66,24 @@ The site allowlist and blocklist apply to both the extension and the built-in br
 
 **Note:** If you don't find **Browser access**, your organization has the older layout. Select "Claude in Chrome" in the **Organization settings** menu instead. There, the toggle is labeled **Enable for your team**, and the site lists are under **Site permissions**.
 
+## Allow or block CAPTCHA attempts
+
+When a site has a CAPTCHA or another check that the user is human, Claude can ask the user what to do. This setting controls whether users can give Claude permission to try it in the built-in browser and Claude in Chrome. It's off by default on Team and Enterprise plans.
+
+To turn CAPTCHA attempts on or off:
+
+1. Sign in to Claude as an Owner or Primary Owner.
+
+2. Navigate to **Organization settings > Capabilities**.
+
+3. Find **CAPTCHAs and other human checks** and turn it on or off.
+
+When it's off, users can still complete the check themselves or dismiss the request.
+
+On Enterprise plans, members on custom roles also need the **CAPTCHAs and other human checks** capability. Learn more in **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
+
+Organizations that have enabled HIPAA can't turn this on. If your organization uses a site allowlist, it can block Claude from trying a check.
+
 ## When both are enabled
 
 If your organization has both the built-in browser and Claude in Chrome turned on, each user chooses which one Claude uses with the **Preferred browser** toggle in **[Settings > Cowork](https://claude.ai/settings/cowork)**. Users who already use Claude in Chrome keep it as their preferred browser. Users who don't have the extension get the built-in browser.

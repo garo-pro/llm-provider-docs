@@ -149,7 +149,7 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 > * **Websites:** In the cloud, code can reach the sites your plugins and settings allow. To add one, go to Settings > Capabilities (on Team and Enterprise, ask your admin), wait a few minutes, then start a new chat.
 > * **Auto-review:** Off until you [turn it on](https://claude.com/docs/claude-science-in-claude/core-concepts.md#auto-review), even if it was on in the app. It draws down your usage faster. It runs when Claude finishes an analysis, not partway through. On Team and Enterprise, your admin needs to allow it first. If it doesn't run in a chat you added from the app, start a new chat. If auto-review is off, you can still [run the Reviewer on demand](https://claude.com/docs/claude-science-in-claude/overview.md#check-claude%E2%80%99s-work).
 > * **Side chats, including `/btw`:** Not available yet. We're exploring ways to let you break in without stopping Claude's work.
-> * **Molecule sketcher:** On a computer, ask Claude for a molecule file, open it, and select **Edit** to draw. Select **Done** to add your drawing to your message, then send it.
+> * **Molecule sketcher:** On a computer, ask Claude for a molecule file, open it, and select **Edit** to draw. Select **Done**, then **Save** to have Claude [save your edit](https://claude.com/docs/claude-science-in-claude/interactive-viewers.md#edit-a-molecule).
 > * **Projects:** Projects you add from the app become classic projects, where you can use Claude Science.
 
 > [accordion] Can Claude Science run code on my own computer?

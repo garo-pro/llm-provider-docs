@@ -292,7 +292,7 @@ A host needs an accepted version of both programs. Without it, the device can't 
 
 #### Hold device updates
 
-Hold updates if your hosts must run the same versions as your devices, or if devices run a version earlier than 19.39161.1. A device with an earlier version that updates first can't connect to your hosts or reach work that already runs on them. You can't install a release's programs ahead of the release.
+Hold updates if your hosts must run the same versions as your devices, or if devices run a version earlier than 19.39161.1. If a device updates before a host has programs that the new release accepts, the device can't connect to that host or reach work that already runs on it. You can't install a release's programs ahead of the release.
 
 To hold updates, set [`disableAutoUpdates`](https://claude.com/docs/third-party/claude-desktop/configuration#disableautoupdates) to `true` and [distribute new releases yourself](https://claude.com/docs/third-party/claude-desktop/updates.md#disable-auto-update). Claude Desktop then fetches no updates, security fixes included, until you distribute them.
 

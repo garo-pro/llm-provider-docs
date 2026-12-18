@@ -112,7 +112,7 @@ on for this organization, and is omitted on plans without the Compliance API.
 
       default: boolean
 
-    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 116 more`
+    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 117 more`
 
       - `"access_transparency_enabled"`
 
@@ -151,6 +151,8 @@ on for this organization, and is omitted on plans without the Compliance API.
       - `"artifact_type_slides_enabled"`
 
       - `"ask_your_org_enabled"`
+
+      - `"browser_captcha_attempts_enabled"`
 
       - `"browser_sign_in_code_lookup_enabled"`
 
@@ -853,7 +855,7 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
 
         default: boolean
 
-      - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 116 more`
+      - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 117 more`
 
         - `"access_transparency_enabled"`
 
@@ -892,6 +894,8 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
         - `"artifact_type_slides_enabled"`
 
         - `"ask_your_org_enabled"`
+
+        - `"browser_captcha_attempts_enabled"`
 
         - `"browser_sign_in_code_lookup_enabled"`
 

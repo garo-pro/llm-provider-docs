@@ -117,7 +117,7 @@ Without `behavesAs`, users can't change an unrecognized model's effort level. Wh
 
 Set [`alwaysStartWithDefaultModel`](https://claude.com/docs/third-party/claude-desktop/configuration#alwaysstartwithdefaultmodel) to `true` to start every new chat, task, and Code session on the [default model](#model-list-and-default-model) at its [starting effort level](#effort-levels), not on the user's last choice. When the user picks a model or effort level, the choice applies only to that conversation or session.
 
-If you leave `alwaysStartWithDefaultModel` unset, the default model and its starting effort level apply until a user picks a different model or effort level. Claude Desktop remembers that choice and starts the user's new conversations and sessions from it. In Claude Desktop 19.28495.1 or later, a new [project chat](https://claude.com/docs/third-party/claude-desktop/data-storage.md#access-between-tasks) starts on the model that the user saved for new projects in **Settings**, if it is on your list, and otherwise on the default model.
+If you leave `alwaysStartWithDefaultModel` unset, the default model and its starting effort level apply until a user picks a different model or effort level. Claude Desktop remembers that choice and starts the user's new conversations and sessions from it. In Claude Desktop 19.28495.1 or later, a new [project chat](https://claude.com/docs/third-party/claude-desktop/data-storage.md#project-chats) starts on the model that the user saved for new projects in **Settings**, if it is on your list, and otherwise on the default model.
 
 When you turn the setting on, Claude Desktop keeps the choices users saved earlier. If you later turn it off, those choices apply again.
 

@@ -91,7 +91,7 @@ Choose **Microsoft 365** under **Remote templates**, and enter these values:
 | Tenant ID | Your Directory (tenant) ID |
 | Scope | `api://07c030f6-5743-41b7-ba00-0a6e85f37c17/access_as_user offline_access` |
 
-In the admin console, select **Save changes**, which deploys the configuration. In the configuration window, select **Save**, then deploy the configuration through your device-management tool.
+In the admin console, select **Save changes**, which deploys the configuration. In the configuration window, select **Save Changes**, then deploy the configuration through your device-management tool.
 
 If you manage configuration through JSON or a plist directly, add the following entry to [`managedMcpServers`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers).
 

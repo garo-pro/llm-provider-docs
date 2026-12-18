@@ -4379,6 +4379,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
 
+- `ErrorCodeSchemaCompilationRateLimitExceeded` (HTTP status 429, error code `schema_compilation_rate_limit_exceeded`)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
 - `ErrorCodeCMEKKeyUnreachable` (HTTP status 503, error code `cmek_key_unreachable`)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
@@ -29978,6 +29982,12 @@ func main() {
 
     This text is not guaranteed to be stable. `null` when no explanation is available for the category.
 
+### Schema Compilation Rate Limit Exceeded Error Details
+
+- `type SchemaCompilationRateLimitExceededErrorDetails`
+
+  - `ErrorCode SchemaCompilationRateLimitExceededErrorCode`
+
 ### Search Result Block Param
 
 - `type SearchResultBlockParam`
@@ -39994,6 +40004,14 @@ HTTP status 404, error code `thread_not_found`
 - `const ErrorCodeThreadNotFound ErrorCode = "thread_not_found"`
 
   No usable Thread state was found for `previous_message_id`. Replay the full conversation with `thread: {"type": "create"}` to start a new Thread.
+
+### ErrorCodeSchemaCompilationRateLimitExceeded
+
+HTTP status 429, error code `schema_compilation_rate_limit_exceeded`
+
+- `const ErrorCodeSchemaCompilationRateLimitExceeded ErrorCode = "schema_compilation_rate_limit_exceeded"`
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 ### ErrorCodeCompactionUnavailable
 

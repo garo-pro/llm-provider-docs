@@ -218,7 +218,7 @@ Allow these hosts, and the [hosts that the **Egress** list can leave out](#hosts
 | Sandbox web access is configured | Hosts in `coworkEgressAllowedHosts` |
 | [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions can use Web Fetch and [`skipWebFetchPreflight`](https://claude.com/docs/third-party/claude-desktop/configuration#skipwebfetchpreflight) is not `true` | `api.anthropic.com`, for Claude Code's Web Fetch [domain check](https://claude.com/docs/third-party/claude-desktop/web-tools.md#web-fetch) |
 | The [built-in browser](https://claude.com/docs/third-party/claude-desktop/browser.md) is turned on (`builtinBrowserEnabled` set to `true`) | `releases.claude.com`, for its [site safety check](https://claude.com/docs/third-party/claude-desktop/browser.md#site-safety-check) |
-| [SSH remote sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md) are enabled (`sshHostAllowlist` set) | `downloads.claude.ai`. See [Host requirements](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#host-requirements) for what devices and hosts download, and for the offline installer. |
+| [SSH remote sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md) are enabled (`sshHostAllowlist` set) | `downloads.claude.ai`. See [Network access](https://claude.com/docs/third-party/claude-desktop/ssh-hosts.md#network-access) for what devices and hosts download, and for the offline installer. |
 
 ### Hosts that the Egress list can leave out
 

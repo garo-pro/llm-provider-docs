@@ -192,6 +192,17 @@ Your firewall needs to allow the hosts on the **Claude Platform on AWS** tab und
 
 If you use AWS PrivateLink, turn on private DNS for the endpoint. Claude Desktop then reaches the endpoint at the same address.
 
+## Review of shell commands in Manual mode
+
+In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual** mode asks your inference provider to review Claude's shell commands and the sub-agents that Claude starts, even where [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `false`. That includes a scheduled task's runs, and a chat where [advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis) is on. No Claude Desktop setting turns this review off.
+
+* **What the provider receives**: each request of such a session describes the session, with details such as folder paths and a user name.
+* **If the review flags a command**: the command doesn't run, and Claude doesn't ask the user.
+* **If a command gets no verdict**: your [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy) decides. By default, the command runs. With `Bash` set to `"ask"`, Claude asks the user first.
+* **If you send requests through your own proxy**: have the proxy pass each request through unchanged. If the proxy refuses requests that ask for the review, turns in the Claude tab can fail.
+
+Your inference provider is Claude Platform on AWS, which Anthropic operates. Your users' conversations are [sent to Anthropic](#data-handling-on-claude-platform-on-aws).
+
 ## Code sessions over SSH
 
 With AWS sign-in or an AWS profile, Code sessions on a macOS or Linux host need [a launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) on that host, and the launcher supplies the credential. For Code sessions on a Windows host, use an API key or a helper script.

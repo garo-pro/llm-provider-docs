@@ -4263,6 +4263,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
 
+- `AnthropicSchemaCompilationRateLimitExceededException` (HTTP status 429, error code `schema_compilation_rate_limit_exceeded`)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
 - `AnthropicCmekKeyUnreachableException` (HTTP status 503, error code `cmek_key_unreachable`)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
@@ -28866,6 +28870,12 @@ Console.WriteLine(messageTokensCount);
 
     This text is not guaranteed to be stable. `null` when no explanation is available for the category.
 
+### Schema Compilation Rate Limit Exceeded Error Details
+
+- `class SchemaCompilationRateLimitExceededErrorDetails`
+
+  - `JsonElement ErrorCode = "schema_compilation_rate_limit_exceeded"`
+
 ### Search Result Block Param
 
 - `class SearchResultBlockParam`
@@ -38834,6 +38844,20 @@ HTTP status 404, error code `thread_not_found`
   - `ThreadNotFoundErrorDetails Details`
 
     - `JsonElement ErrorCode = "thread_not_found"`
+
+### AnthropicSchemaCompilationRateLimitExceededException
+
+HTTP status 429, error code `schema_compilation_rate_limit_exceeded`
+
+- `class AnthropicSchemaCompilationRateLimitExceededException : AnthropicRateLimitException`
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
+  - `string ErrorCode = "schema_compilation_rate_limit_exceeded"`
+
+  - `SchemaCompilationRateLimitExceededErrorDetails Details`
+
+    - `JsonElement ErrorCode = "schema_compilation_rate_limit_exceeded"`
 
 ### AnthropicCompactionUnavailableException
 
