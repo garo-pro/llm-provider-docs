@@ -830,8 +830,6 @@ The monitoring targets and reporting outputs produced under each workstream in t
 
 ![](https://assets.claude.com/126fae1ea10ad2d47bc36e30fe41b8db1f6880ad.jpg?w=2560&q=70&fm=webp&fit=max)
 
-![](https://assets.claude.com/589c0e367ee8681b372615a223001df9e087f29a.jpg?w=2560&q=70&fm=webp&fit=max)
-
 ### Disruption and mitigations
 
 We banned the cluster of accounts responsible for this activity and enhanced our detections to disrupt and reduce the risk of future misuse.
