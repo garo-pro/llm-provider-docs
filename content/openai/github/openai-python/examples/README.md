@@ -14,8 +14,8 @@ contains its own code and fixtures and can be copied independently after install
 the SDK. Helpers and guest build assets are components, not separate applications.
 No example needs imports from another example folder.
 
-The [embedding queue](#queue-embeddings-offline) and its offline test
-require SDK 3.69.0 or later.
+The [Embeddings](#queue-embeddings-offline) and [Responses](#pace-responses-workers-offline)
+queues require SDK 3.69.0 or later.
 
 From the checkout root, install into a virtual environment:
 
@@ -87,6 +87,48 @@ Keep audio, transcripts, credentials, and raw exceptions out of logs.
 
 Run these commands from `examples/`.
 
+### Pace Responses workers offline
+
+From the checkout root, run `python -m examples.responses_queue`. The
+[example](responses_queue.py) simulates one rate-limit 429 and prints
+`3 starts, 3 sends, 2 text results, 1 blocked`. It needs no API key. If you
+copy it, install `openai>=3.69.0`. Keep `embedding_queue.py` and
+`stateless_responses.py` beside it in the `examples` folder and run the
+command from the parent folder.
+
+- Share one `Pool` across workers on the same event loop. Submit competing
+  jobs in one `run()` call. Each worker takes the first pending job that
+  fits. Set the pool's request and token allowances for the window. Leave
+  room for other traffic and shorter server limits. Separate processes must
+  divide the allowance or send through one dispatcher. A pool in each
+  process cannot coordinate them.
+- Submit independent plain-text prompts as separate `Job` objects. Supply an
+  [input estimate](https://developers.openai.com/api/docs/guides/token-counting)
+  that includes message framing. The pool reserves one request and that
+  estimate plus `max_output_tokens` before each attempt. This local budget
+  can differ from the server's charge. Allow for reasoning in the output cap.
+  An oversized job stays intact and blocked. Review the input and output
+  cap or use a larger allowance. Splitting a conversation can change the answer.
+- Use a fixed API key and a transport with retries and redirects disabled.
+  The queue disables SDK retries and shares the delay after a recognized
+  throttle. Each job gets at most three attempts by default. Set `timeout`
+  in seconds for the entire submission. Retry only work you can safely resend.
+  Another attempt can cost money. For other 429s, follow the
+  [429 guide](https://developers.openai.com/api/docs/guides/rate-limits#handle-a-429-after-sdk-retries).
+  Check [model availability](https://developers.openai.com/api/docs/guides/rate-limits#model-availability) if the model is inaccessible.
+- Keep the original jobs, including their responses and errors. If the
+  deadline expires, you can submit `unsent` jobs again. A completed job has
+  final text. Check that your application received the result it needs.
+  If a throttle also reports a response ID, output, usage or insufficient
+  quota, the outcome stays `unknown`. Inspect the original `job.error`.
+  Never replay completed or unknown work automatically.
+
+For SDK-managed retries, [observe the planned waits](../README.md#observing-retries).
+The queue manages its own waits, so they don't trigger `on_retry`. A planned
+retry can be cancelled before a send. The queue records the reply before
+calling `on_call_finished`. Cancellation or the deadline can interrupt the
+callback. Retest after SDK upgrades because the queue uses private callback code.
+
 ### Queue embeddings offline
 
 If you copied [the script](embedding_queue.py), install `openai>=3.69.0`.
@@ -106,8 +148,50 @@ job starts. Tokenize inputs for the runner's model. Set the runner's
 `deadline` in seconds. The clock starts at pickup. It covers the wait and the call.
 
 Use consistent local names for the organization, project, and key in each
-`Profile`. Keep credentials out of names. Retest after SDK upgrades because
+`Profile`. If those names differ from the account IDs, set `organization`
+and `project` on the client. Without shared billing, routing headers in
+`default_headers` must match those IDs. Shared billing prohibits these
+overrides. Keep credentials out of names. Retest after SDK upgrades because
 the queue uses private SDK code.
+
+For `credit_balance_exhausted` and `billing_not_active`, set `Profile.payer`
+only after you verify who pays and which funding source each job uses.
+Within the API organization, give jobs the same payer alias only if both
+match. Omit it if either is unknown or can change. An automatic funding pause
+requires a trusted 429 with `x-should-retry: false`. Without that signal,
+the queue can retry. If the payer is unknown or the organization or project
+headers conflict with the profile, a funding stop ends only that job.
+
+**Split independent jobs.** `run()` checks the whole submission before sending.
+If one input is too large, the queue sends nothing. For independent jobs, use
+`prepare_jobs()` before the first send. It splits each job between whole
+inputs. If any input cannot fit, it holds back that entire job for correction.
+
+To try this offline, replace `results = await runner.run(jobs)` in `main()`
+with the following code. Give each original job a unique local name.
+
+```python
+drafts = [
+    Job("pair", [[1, 2], [3, 4]], profile, "demo/embeddings"),
+    Job("long", [[1, 2, 3, 4]], profile, "demo/embeddings"),
+    Job("peer", [[5]], profile, "demo/embeddings"),
+]
+parts, blocked = prepare_jobs(drafts, runner.token_limit)
+progress = {}
+jobs = [part for group in parts.values() for part in group]
+results = await runner.run(jobs, progress=progress)
+completed = sum(all(results[p.name].state == "completed" for p in group) for group in parts.values())
+print(f"Completed {completed} of {len(drafts)} jobs. Blocked {len(blocked)}.")
+return
+```
+
+Run `python embedding_queue.py`. Two of the three jobs complete.
+`blocked["long"]` explains why the four-token input exceeds the demo budget.
+Keep the original drafts, errors, parts, and progress. To recover the vectors
+for `"pair"`, read its parts in order and sort each part's `output.data` by
+`index`. After a partial result, check each part's state below. Keep the
+prepared jobs for retries. Preparing a different set of drafts can change
+the names of extra parts. Never replay a completed part.
 
 To keep results after cancellation, replace the `runner.run` line in `main()`.
 Use a fresh dictionary for each run.
@@ -129,9 +213,9 @@ validates the vectors.
 | `unknown` | Keep the original result. Check whether the request succeeded before retrying. |
 | `paused` | Use the private `scope` to find and fix the billing issue. |
 
-After you verify the billing change, call `runner.resume_after_billing_change(scope)`.
-Requeue only paused jobs. The runner blocks a restart until all requests in
-that scope have a known outcome.
+**One runner without shared billing.** Verify the billing change, then call
+`runner.resume_after_billing_change(scope)`. Requeue only paused jobs.
+The runner blocks a restart until all requests in that scope have a known outcome.
 
 For example, suppose job `"0"` lost its reply and job `"1"` paused in the
 same scope. Once you confirm that `"0"` finished, pass its original result.
@@ -142,9 +226,54 @@ assert scope is not None
 runner.resume_after_billing_change(scope, reconciled=[progress["0"]])
 ```
 
-Across processes, share reservations and save jobs, pauses, and recovery
-decisions. Before marking a job `unsent`, make sure no worker can still
-send it. Check that no earlier attempt reached the service.
+**Workers on one host.** Run `python embedding_queue.py --shared-billing`
+to try two processes offline. Each runner uses `billing=SharedBilling(path)`
+with the same private SQLite file. Rate budgets stay local. See
+[`SharedBilling`](embedding_queue.py) for the routing and storage requirements.
+
+For an automatic pause, use `pause = results[job.name].billing`.
+
+If a job fails with a billing denial and no retry directive, you can confirm
+a pause manually. Choose the scope from trusted configuration.
+
+| Error code | Scope to verify |
+| --- | --- |
+| `credit_balance_exhausted` or `billing_not_active` | `Scope("payer", payer_alias, organization_alias)` |
+| `organization_spend_limit_exceeded` | `Scope("organization", organization_alias)` |
+| `project_spend_limit_exceeded` | `Scope("project", project_alias)` |
+| `api_key_spend_limit_exceeded` | `Scope("key", key_alias)` |
+
+Read `before = billing.snapshot(job.profile)[scope]`. Check the full
+`before.path` privately with whoever manages billing for the project.
+For a funding issue, check that the jobs still share a payer and funding
+source. For a spend limit, select the right organization, project and key
+before checking the enforced cap. Verify that every job in this scope
+is still affected. If you can't verify that, leave the other jobs running.
+
+Only after verification, pass the original failed result, snapshot and
+confirmed error code to the same `SharedBilling` instance.
+
+```python
+pause = billing.confirm_billing_issue(results[job.name], before=before, code=verified_code)
+```
+
+`None` means this call didn't pause any jobs. The queue rejects mismatches
+and changes recorded since the attempt. It can't detect unrecorded changes or
+recall requests already sent. Keep the original job, progress and vectors.
+If you have a pause, use `pause.path` to identify its scope privately.
+Choose one way to resume.
+
+- Read `before = billing.snapshot(job.profile)[pause.scope]`. Then verify
+  a balance or cap change for that scope. Call `billing.confirm_change(before)`.
+  If it returns `False`, read a new snapshot and verify again.
+- Without a verified change, try one paused job with
+  `trial = await runner.run([job], probe=pause)`. A complete result
+  lifts the pause. Keep `trial[job.name].output` and don't send that job
+  again. A failed or uncertain probe requires a verified change.
+
+Requeue only known rejections or unsent jobs within their original deadlines.
+Before marking a job `unsent`, make sure no worker can still send it and
+no earlier attempt reached the service.
 
 ### Check Responses API outcomes
 
