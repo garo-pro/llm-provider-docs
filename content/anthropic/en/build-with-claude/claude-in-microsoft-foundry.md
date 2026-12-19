@@ -710,6 +710,8 @@ The following features are available for deployments hosted on Anthropic but are
 
 Requests that use these features against a deployment hosted on Azure return a `400 Bad Request` error by design. Claude Code detects deployments hosted on Azure and automatically adapts its feature set.
 
+Deployments hosted on Azure also replace [images from MCP tools](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-tool-images) with text, without an error.
+
 ## Legacy zero data retention and HIPAA readiness
 
 You can request two data handling arrangements under either [hosting option](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options):

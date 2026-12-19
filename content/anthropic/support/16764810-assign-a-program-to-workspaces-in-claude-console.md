@@ -108,7 +108,7 @@ Some programs require API keys to expire within seven days. You can't undo this 
 
 - You can't add new external OAuth apps to the workspace.
 
-To set it, select "Fix access" or the number of issues in the workspace's row, then select "Set expiry" or "Set expiry to seven days." Confirm if you're asked.
+To set it, select "Fix access" or the number of issues in the workspace's row, then select "Set expiry" or "Set expiry to 7 days." Confirm if you're asked.
 
 - If you see "Review API keys" instead, first delete the workspace's keys that last longer than seven days.
 

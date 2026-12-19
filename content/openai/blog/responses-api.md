@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-With GPT-5 out in the world, we wanted to give some more context on the best way to integrate it, the [Responses API](https://platform.openai.com/docs/api-reference/responses), and why Responses is tailor-made for reasoning models and the agentic future.
+With GPT-5 out in the world, we wanted to give some more context on the best way to integrate it, the [Responses API](/api/reference/resources/responses/methods/create), and why Responses is tailor-made for reasoning models and the agentic future.
 
 Every generation of OpenAI APIs has been built around the same question: _what’s the simplest, most powerful way for developers to talk to models?_
 

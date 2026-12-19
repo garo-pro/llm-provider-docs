@@ -345,7 +345,7 @@ The script must meet these requirements:
 
 ## Refuse secrets from your organization's settings
 
-To have the secrets file supply every secret, set `SELF_HOSTED_AGENT_PROXY_ACCEPT_INLINE_SECRETS` to `false` in the proxy's environment. By default, the proxy accepts the secrets and tokens that Anthropic sends from credentials saved in your organization's settings. With `false`, the proxy tells Anthropic, and Anthropic then refuses each request through that proxy that needs one of these:
+To refuse secrets saved in your organization's settings, set `SELF_HOSTED_AGENT_PROXY_ACCEPT_INLINE_SECRETS` to `false` in the proxy's environment. By default, the proxy accepts the secrets and tokens that Anthropic sends from credentials saved in your organization's settings. With `false`, the proxy tells Anthropic, and Anthropic then refuses each request through that proxy that needs one of these:
 
 * A secret saved in your organization's settings
 * A header value that a rule in a bundle adds
@@ -464,7 +464,7 @@ Don't grant the proxy's Google Cloud identity the rights ruled out in [Protect t
 
 To add best-effort blocks on sessions' calls that can expose secrets, cloud credentials, or the proxy's machine, set the `SELF_HOSTED_AGENT_PROXY_BLOCK_DANGEROUS_CLOUD_CALLS` environment variable. The variable applies to calls that use an `identity: aws_credentials` or `identity: gcp_access_token` entry, and in part to a `gcp_id_token` entry. By default it's empty and blocks none of these calls.
 
-If you set `all` or list the [`storage` type](#types-of-cloud-call-the-agent-proxy-can-block), S3 and Cloud Storage copies made with any other credential, such as a saved key, also fail. No other type applies to those credentials. The blocks are best effort, so rely on the identity's [AWS permissions](#limit-aws-permissions-for-session-calls) or [Google Cloud roles](#limit-google-cloud-roles-for-session-calls) as the limit, and check the [hosts to keep out of the entry](#hosts-to-keep-out-of-a-cloud-identity-entry).
+If you set `all` or list the [`storage` type](#types-of-cloud-call-the-agent-proxy-can-block), S3 and Cloud Storage copies made with another credential, such as a saved key, can also fail. No other type applies to those credentials, so limit them with their own permissions. The blocks are best effort, so rely on the identity's [AWS permissions](#limit-aws-permissions-for-session-calls) or [Google Cloud roles](#limit-google-cloud-roles-for-session-calls) as the limit, and check the [hosts to keep out of the entry](#hosts-to-keep-out-of-a-cloud-identity-entry).
 
 The value to set depends on what sessions do with the identity:
 
@@ -477,7 +477,7 @@ To turn on the blocks, [set the variable and restart the proxy](https://code.cla
 
 To block some types of cloud call, set the `SELF_HOSTED_AGENT_PROXY_BLOCK_DANGEROUS_CLOUD_CALLS` environment variable to a comma-separated list, such as `secrets,credentials`. If the list has an unknown value, the proxy doesn't start. Use `all` where you can, because a call of one type can lead to access that another type blocks.
 
-Anthropic's [check of each request](https://code.claude.com/docs/en/self-hosted-agent-proxy-data.md#request-details-in-each-check) applies the blocks, so with `all`, if Anthropic adds a type, calls of that type can start failing while the proxy's version stays the same. To keep a fixed set of types, list them by name.
+Anthropic's [check of each request](https://code.claude.com/docs/en/self-hosted-agent-proxy-data.md#request-details-in-each-check) applies the blocks, so calls can start failing while the proxy's version stays the same. This happens if Anthropic adds calls to a type that you block, or adds a type while you use `all`. To keep a fixed set of types, list them by name.
 
 This table gives examples of the services and calls each type blocks:
 
@@ -485,7 +485,7 @@ This table gives examples of the services and calls each type blocks:
 | :- | :- | :- |
 | `secrets` | Secrets Manager, the Systems Manager API, and KMS | Secret Manager, Parameter Manager, and Cloud KMS |
 | `credentials` | STS, IAM, and some calls that return another service's token | STS, IAM, API keys, `setIamPolicy` calls, and services such as Cloud Build and GKE |
-| `compute` | EC2 and EBS | Compute Engine writes |
+| `compute` | EC2 and EBS | Compute Engine calls that write, or that read a VM's serial console output or screenshots |
 | `storage` | S3 copies and batch deletes | Some Cloud Storage copies |
 | `read-only` | Every call except S3 `GetObject`, `HeadObject`, `HeadBucket`, `ListObjects`, `ListObjectsV2`, and `GetBucketLocation` on a bucket's or access point's own host | Every call except `GET` and `HEAD` reads and BigQuery queries and jobs |
 
@@ -512,7 +512,7 @@ Calls that use an `aws_credentials` or `gcp_access_token` entry run as the proxy
 >
 > Apply the [AWS](#limit-aws-permissions-for-session-calls) or [Google Cloud](#limit-google-cloud-roles-for-session-calls) limits before you list services that manage VMs or deploy or run code, such as EC2, Lambda, ECS, and Compute Engine. Don't let the identity manage VMs or deploy or run code in any account or project that has the proxy, its identity, its secrets, a runner, or the [orchestrator](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#on-demand-runners).
 >
-> Without the `read-only` type, some of these calls stay unblocked, such as Lambda calls and most ECS calls. Even with `all`, Compute Engine `GET` reads stay unblocked.
+> Without the `read-only` type, some of these calls stay unblocked, such as Lambda calls and most ECS calls. Even with `all`, most Compute Engine `GET` reads stay unblocked.
 
 ## Next steps
 

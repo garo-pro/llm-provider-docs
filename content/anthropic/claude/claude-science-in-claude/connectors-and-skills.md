@@ -41,7 +41,7 @@ The **Claude Science** plugin is in the **Claude Science: Research and analysis*
 | Single cell | Combining and annotating cells with scvi-tools, plus CZ CELLxGENE CellGuide and GTEx Portal |
 | Pathways | Complex Portal, IntAct, Reactome, and STRING |
 | Omics datasets | ArrayExpress, GEO, MetaboLights, MGnify, and PRIDE |
-| Drug research | ChEMBL, ClinicalTrials.gov, Drugs\@FDA, Open Targets, openFDA drug labels, and PubMed. Builds a dossier on a disease or condition |
+| Drug research | ChEMBL, ClinicalTrials.gov, Drugs\@FDA, Open Targets, openFDA (drug labels, adverse event reports, recalls, shortages, and the National Drug Code Directory), and PubMed. Builds a dossier on a disease or condition |
 
 When you [connect your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) with an NVIDIA GPU, Claude can run AlphaFold2, Boltz-2, DiffDock-L, ESM-2, Borzoi, scGPT, and other models. Claude can also run those six through a cloud GPU service's connector, and the service bills you for that use.
 
@@ -54,7 +54,7 @@ To see the websites a plugin uses and the terms for its databases and software, 
 On Team and Enterprise plans, an Owner sets **Domain allowlist** in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). When the **Allow network egress** and **Allow plugin-listed web requests** toggles are both on there, code in the cloud can make the requests that a member's plugins list, even if **Domain allowlist** is **None**.
 
 * **To use R or install packages in the cloud**: turn on **Allow network egress**. If **Domain allowlist** is **None**, change it to **Package managers only**.
-* **To block package installs in the cloud**: set **Domain allowlist** to **None**, and leave package sites out of **Additional allowed domains**. Set the **Protein design** and **Single cell** plugins to [**Not available**](https://claude.com/docs/plugins/admin.md#set-availability), including for any group with its own setting, because both list sites for Python packages.
+* **To block package installs in the cloud**: set **Domain allowlist** to **None**, and leave package sites out of **Additional allowed domains**.
 
 **Domain allowlist** and **Additional allowed domains** also apply to Cowork tasks and to the virtual machine on members' computers. If members use a package mirror there, keep its host in **Additional allowed domains**.
 

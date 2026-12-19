@@ -33,14 +33,22 @@ Here, you can see how Fable 5.1 compares across various benchmarks:
 
 |  | Fable 5.1 | Fable 5 | Opus 5 | GPT-5.6 Sol | 
 |---|---|---|---|---|
-| Agentic scientific researchTerminal-Bench-Science 0.1 [1] | 52.6% | 24.7% | 29.0% | 22.4% | 
+| Agentic scientific researchTerminal-Bench-Science 0.1 [¹](https://www.anthropic.com#footnote-1) |  |  |  |  | 
+| Agentic scientific researchTerminal-Bench-Science 0.1 [¹](https://www.anthropic.com#footnote-1) | 52.6% | 24.7% | 29.0% | 22.4% | 
+| Agentic codingTerminal-Bench 4.0 |  |  |  |  | 
 | Agentic codingTerminal-Bench 4.0 | 55.8%60.9% (Mythos 5.1) | 42.0% | 52.3% | 37.3% | 
+| Knowledge workGDPval-AA v2 |  |  |  |  | 
 | Knowledge workGDPval-AA v2 | 1853 | 1723 | 1824 | 1711 | 
-| Computer useOSWorld 2.0 [2] | 77.9%partial | 72.9%partial | 75.4%partial | — | 
+| Computer useOSWorld 2.0 [²](https://www.anthropic.com#footnote-2) |  |  |  |  | 
+| Computer useOSWorld 2.0 [²](https://www.anthropic.com#footnote-2) | 77.9%partial | 72.9%partial | 75.4%partial | — | 
+| Computer useOSWorld 2.0 |  |  |  |  | 
 | Computer useOSWorld 2.0 | 41.7%strict | 36.1%strict | 39.6%strict | — | 
+| Multidisciplinary reasoningHumanity's Last Exam |  |  |  |  | 
 | Multidisciplinary reasoningHumanity's Last Exam | 60.9%no tools | 57.8%no tools | 56.6%no tools | — | 
 |  | 65.0%with tools | 63.8%with tools | 63.6%with tools | — | 
+| Business workflowsAutomationBench |  |  |  |  | 
 | Business workflowsAutomationBench | 31.4% | 17.1% | 26.9% | 19.6% | 
+| Agentic codingCursorBench 3.2.0 |  |  |  |  | 
 | Agentic codingCursorBench 3.2.0 | 73.4% | 70.5% | 70.0% | 67.2% | 
 
 Fable 5.1 was evaluated with its production safeguards enabled. On tasks where these safeguards intervened, Fable 5.1 and Fable 5 scored a zero on OSWorld 2.0, and Fable 5 scored a zero on AutomationBench. In all other interventions from our safeguards, cybersecurity tasks were completed by Claude Opus 4.8, and biology tasks were completed by Claude Opus 5. This likely reduces the performance of Fable 5.1 and Fable 5 on these benchmarks.
@@ -117,7 +125,7 @@ We evaluate models and systems on real-world investor workflows. On FrontierFina
 
 We tested the scientific research capabilities of Claude Fable 5.1 and Claude Mythos 5.1 across a wide range of domains. What we found—which includes the early examples we share below—adds to the evidence that AI models will soon make important contributions to scientific discovery.
 
-**Molecular design*.*** Many modern medicines work by binding to targets within the body to block, activate, or deliver something to them. High-affinity binders are necessary for drugs to work at lower doses; designing one is the first step in the development process for many common drug modalities. To see how well Claude Mythos 5.1 could do at this task, we gave the model access to open-source protein design and folding tools and sent its designs to two external organizations for experimental validation. Mythos 5.1 proved able to design very high-affinity binders. On three targets, <sup>[3]</sup> its binding affinities were 10 times higher than the best designs submitted to [Adaptyv Bio’s protein design competitions](https://proteinbase.com/competitions). Its hit rate (that is, the number of designs that were viable binders) was the strongest we’ve measured to date: it reached nearly 50% across 12 targets. (Hit rates of 10–15% are typical in protein design today.)
+**Molecular design*.*** Many modern medicines work by binding to targets within the body to block, activate, or deliver something to them. High-affinity binders are necessary for drugs to work at lower doses; designing one is the first step in the development process for many common drug modalities. To see how well Claude Mythos 5.1 could do at this task, we gave the model access to open-source protein design and folding tools and sent its designs to two external organizations for experimental validation. Mythos 5.1 proved able to design very high-affinity binders. On three targets, <sup>[3](https://www.anthropic.com#footnote-3)</sup> its binding affinities were 10 times higher than the best designs submitted to [Adaptyv Bio’s protein design competitions](https://proteinbase.com/competitions). Its hit rate (that is, the number of designs that were viable binders) was the strongest we’ve measured to date: it reached nearly 50% across 12 targets. (Hit rates of 10–15% are typical in protein design today.)
 
 **Computational analysis and modeling**. Claude Fable 5.1 trained a neural network to create a new, high-resolution elevation map of a third of the planet Venus. Its work was based on radar images taken by NASA’s Magellan mission more than 30 years ago and a [map](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2012EO120002) that already existed for one-fifth of the planet. Claude’s new map now reveals details down to two to three kilometers, rather than 10 to 20, and shows heights up to 25% more accurately than before.
 
@@ -212,26 +220,39 @@ As discussed above, Claude Mythos 5.1 is available to vetted cyberdefenders and 
 
 ## Footnotes
 
-<sup>1</sup> **Terminal-Bench-Science 0.1:** The standard error is ±3.5–4.5 pts per model. The public leaderboard (3 trials/task, Claude Code harness) reports Claude Opus 5 at 30.0% and Claude Fable 5 at 21.4%; our setup reproduces them at 29.0% and 24.7%, respectively, both within noise.
-
-<sup>2</sup> **OSWorld 2.0:** Scores are on the benchmark authors’ August 2026 task release; Fable 5 and Opus 5 were re-run under the same conditions. Because the task files differ from earlier releases, these numbers aren't directly comparable to previously published OSWorld 2.0 results, which is why no competitor score is shown
-
-<sup>3</sup> These three targets are (EGFR, Nipah G, 15-PGDH) and come from [Adaptyv Bio’s protein design competitions](https://proteinbase.com/competitions). The Nipah G comparison is against *de novo* designs targeting the receptor-binding site on the G head (best: ~8–12 nM, [N1032](https://proteinbase.com/proteins/shy-otter-jade)). A *de novo* entry from [Nick Boyd/Escalante Bio](https://blog.escalante.bio/winning-the-de-novo-portion-of-the-adaptyv-nipah-binder-competition/) that targets a different region (the stalk) reached ~1.4 nM ([design_7](https://proteinbase.com/proteins/shy-eagle-fern)), comparable to our best binder.
+1. 01
+2. 02**OSWorld 2.0:** Scores are on the benchmark authors’ August 2026 task release; Fable 5 and Opus 5 were re-run under the same conditions. Because the task files differ from earlier releases, these numbers aren't directly comparable to previously published OSWorld 2.0 results, which is why no competitor score is shown3. 03These three targets are (EGFR, Nipah G, 15-PGDH) and come from [Adaptyv Bio’s protein design competitions](https://proteinbase.com/competitions) . The Nipah G comparison is against*de novo* designs targeting the receptor-binding site on the G head (best: ~8–12 nM,[N1032](https://proteinbase.com/proteins/shy-otter-jade) ). A*de novo* entry from[Nick Boyd/Escalante Bio](https://blog.escalante.bio/winning-the-de-novo-portion-of-the-adaptyv-nipah-binder-competition/) that targets a different region (the stalk) reached ~1.4 nM ([design_7](https://proteinbase.com/proteins/shy-eagle-fern) ), comparable to our best binder.
 
 ## Further reading
 
-**1.** The Claude Fable 5.1 and Claude Mythos 5.1 system card. [View card](https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card)
+**1.**
 
-**2.** More detail on our Enterprise Frontier Safeguards. [Learn more](https://www.anthropic.com/news/enterprise-frontier-safeguards)
+The Claude Fable 5.1 and Claude Mythos 5.1 system card. [View card](https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card)
 
-**3.** Request access to our Enterprise Frontier Safeguards. [Open form](https://www.anthropic.com/news/enterprise-frontier-safeguards)
+**2.**
 
-**4.** An overview of our improvements to our biology safeguards. [Learn more](https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards)
+More detail on our Enterprise Frontier Safeguards. [Learn more](https://www.anthropic.com/news/enterprise-frontier-safeguards)
 
-**5.** Support for scientists. [Read more](https://www.anthropic.com/news/expanding-support-for-scientists)
+**3.**
 
-**6.** Earlier work by Claude in protein design. [Read more](https://www.anthropic.com/research/Claude-accelerates-protein-design)
+Request access to our Enterprise Frontier Safeguards. [Open form](https://www.anthropic.com/news/enterprise-frontier-safeguards)
 
-**7.** Earlier work by Claude in mathematics. [Read more](https://www.anthropic.com/research/riemann-zeta)
+**4.**
 
-**8.** More about the Model Hardware Standard. [Learn more](https://www.anthropic.com/news/model-hardware-standard-research-preview)
+An overview of our improvements to our biology safeguards. [Learn more](https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards)
+
+**5.**
+
+Support for scientists. [Read more](https://www.anthropic.com/news/expanding-support-for-scientists)
+
+**6.**
+
+Earlier work by Claude in protein design. [Read more](https://www.anthropic.com/research/Claude-accelerates-protein-design)
+
+**7.**
+
+Earlier work by Claude in mathematics. [Read more](https://www.anthropic.com/research/riemann-zeta)
+
+**8.**
+
+More about the Model Hardware Standard. [Learn more](https://www.anthropic.com/news/model-hardware-standard-research-preview)

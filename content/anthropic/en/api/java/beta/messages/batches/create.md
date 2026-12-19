@@ -127,6 +127,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1282,19 +1284,25 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                   - `String`
 
-                  - `List<BetaTextBlockParam>`
+                  - `List<BetaMcpToolResultContentParam>`
 
-                    - `JsonValue type = "text"`
+                    - `class BetaTextBlockParam`
 
-                    - `String text`
+                    - `class BetaMcpToolResultImageBlockParam`
 
-                      minLength: 1
+                      An image from an MCP tool's result, sent back from an earlier response.
 
-                    - `Optional<BetaCacheControlEphemeral> cacheControl`
+                      - `JsonValue type = "image"`
 
-                      Create a cache control breakpoint at this content block.
+                      - `Source source`
 
-                    - `Optional<List<BetaTextCitationParam>> citations`
+                        The image's media type and base64 data.
+
+                        - `class BetaBase64ImageSource`
+
+                      - `Optional<BetaImageTransformationsParam> transformations`
+
+                        Configures the transformations the server applies to this image before the model observes it.
 
                 - `Optional<Boolean> isError`
 
@@ -1352,7 +1360,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                     instead be a reference to a tool defined earlier in `messages`, or a
                     `tool_definition` object that carries an inline tool definition in
                     `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                    definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                    definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                     offered to the model from this point in the conversation onward.
 
                     - `JsonValue type = "tool_addition"`
@@ -1396,7 +1404,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                         A tool defined by value: `definition` is a `tools` entry (any kind
                         `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                        also requires the `mcp-client-2026-09-15` beta.
+                        also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                         - `JsonValue type = "tool_definition"`
 
@@ -3472,7 +3480,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
               - `class BetaRequestToolRemovalBlock`
@@ -3595,7 +3603,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
               - `class BetaRequestToolRemovalBlock`

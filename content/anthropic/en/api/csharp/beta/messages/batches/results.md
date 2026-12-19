@@ -131,6 +131,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -924,17 +926,37 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               - `string`
 
-              - `IReadOnlyList<BetaTextBlock>`
+              - `IReadOnlyList<BetaMcpToolResultContent>`
 
-                - `JsonElement Type = "text"`
+                - `class BetaTextBlock`
 
-                - `required IReadOnlyList<BetaTextCitation>? Citations`
+                - `class BetaMcpToolResultImageBlock`
 
-                  Citations supporting the text block.
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                  - `JsonElement Type = "image"`
 
-                - `required string Text`
+                  - `required BetaMcpToolResultImageBlockSource Source`
+
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                      - `JsonElement Type = "base64"`
+
+                      - `required string Data`
+
+                        format: byte
+
+                      - `required MediaType MediaType`
+
+                        - `ImageJpeg("image/jpeg")`
+
+                        - `ImagePng("image/png")`
+
+                        - `ImageGif("image/gif")`
+
+                        - `ImageWebP("image/webp")`
 
             - `required bool IsError`
 

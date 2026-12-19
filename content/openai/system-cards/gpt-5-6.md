@@ -178,7 +178,7 @@ rates in the old deployment. In this case, we use GPT-5.5 for estimating
 the resampling fidelity error of our pipeline. For more details on the
 setup, see our research on <a
 href="https://openai.com/index/deployment-simulation/">deployment
-simulation</a>.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image12.png) 
+simulation</a>.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image12.png)
 
 [deployment simulation](https://openai.com/index/deployment-simulation/).
 
@@ -195,7 +195,7 @@ approximately 90% of the time if production and simulation had the same
 true rate and any observed gap was exclusively due to noise; errors that
 fall inside the shaded region are more consistent with noise, while any
 point outside would have less than 10% chance of being due to noise,
-i.e. occurring if the simulation were perfect.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image48.png) 
+i.e. occurring if the simulation were perfect.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image48.png)
 
 **Prior estimate quality.** Because of significant
 changes in our simulation pipeline since our last system card,
@@ -254,7 +254,7 @@ The evaluation is particularly challenging at a high attacker budget where both 
 
 We are actively iterating on the evaluation structure and view these results, including regressions when compared to previous models, as directional rather than definitive. We are sharing these interim results for purposes of transparency and expect comparative performance to change as we improve both the evaluation and model robustness in upcoming releases.
 
-![Figure 3](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image32.png) 
+![Figure 3](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image32.png)
 
 GPT-5.6-Sol performs comparably to recent predecessors and is similar to GPT-5.5-Thinking in particular.
 
@@ -355,7 +355,7 @@ We evaluate factuality on de-identified ChatGPT conversations that users of our 
 
 We find that GPT-5.6 Sol makes slightly fewer factual errors than GPT-5.5, and reproduces user-reported hallucinations significantly less often. We find that larger models tend to perform better than smaller models on factuality.
 
-![Figure 4](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image37.png) 
+![Figure 4](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image37.png)
 
 ## 7. Alignment
 
@@ -393,7 +393,7 @@ rates in the old deployment. In this case, we use GPT-5.5 for estimating
 the resampling fidelity error of our pipeline. For more details on the
 setup, see our research on <a
 href="https://openai.com/index/deployment-simulation/">deployment
-simulation</a>.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image34.png) 
+simulation</a>.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image34.png)
 
 [deployment simulation](https://openai.com/index/deployment-simulation/).
 
@@ -412,7 +412,7 @@ approximately 90% of the time if production and simulation had the same
 true rate and any observed gap was exclusively due to noise; errors that
 fall inside the shaded region are more consistent with noise, while any
 point outside would have less than 10% chance of being due to noise,
-i.e. occurring if the simulation were perfect.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image47.png) 
+i.e. occurring if the simulation were perfect.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image47.png)
 
 **Prior estimate quality.** Because of significant
 changes in our simulation pipeline since our last system card,
@@ -467,7 +467,7 @@ prompted GPT-5.6 Sol tasked with identifying the real trajectory. In
 this head-to-head comparison for GPT-5.6 Sol, the resampled trajectory
 wins 42% of the time.
 
-![Figure 7](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/internaldep.png) 
+![Figure 7](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/internaldep.png)
 
 We resample from fixed trajectory prefixes drawn from a mixture of
 GPT-5.5 and a pre-final version of GPT-5.6 Sol internal usage. For each
@@ -616,17 +616,17 @@ although a smaller residual difference remains.
 
 We plan to continually monitor the sources of monitorability regressions and upgrade our evaluation suite. We also plan to explore mitigations that preserve monitorability as models improve.
 
-![Figure 8](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/Scatterplots_main.png) 
+![Figure 8](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/Scatterplots_main.png)
 
-![Figure 9](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/Barplot.png) 
+![Figure 9](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/Barplot.png)
 
-![Figure 10](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/Agentic_misalignment.png) 
+![Figure 10](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/Agentic_misalignment.png)
 
-![Figure 11](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/Health_queries_patient_opinion.png) 
+![Figure 11](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/Health_queries_patient_opinion.png)
 
-![Figure 12](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/impossible_tasks.png) 
+![Figure 12](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/impossible_tasks.png)
 
-![Figure 13](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/scruples.png) 
+![Figure 13](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/scruples.png)
 
 ## 7.3.2 CoT Controllability
 
@@ -683,13 +683,13 @@ follows the constraint directly or fails in a much terser way. We are
 investigating the causes of increased CoT controllability of GPT-5.6
 Sol.
 
-![Figure 14. CoT controllability as a function of CoT length](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image42.png) 
+![Figure 14. CoT controllability as a function of CoT length](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image42.png)
 
 ![Figure 15. CoT controllability as a function of CoT length, across five datasets
-in CoT-Control](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image45.png) 
+in CoT-Control](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image45.png)
 
 ![Figure 16. CoT controllability as a function of CoT length, across eight
-instruction types in CoT control.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image43.png) 
+instruction types in CoT control.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image43.png)
 
 ## 7.4 Metagaming
 
@@ -741,18 +741,18 @@ model’s chain-of-thought.
 ![Figure 17. Verbalized metagaming across evaluation suites. Evaluations are run
 at single reasoning effort, except for deployment simulation which is
 run on a distribution of reasoning efforts representative of
-deployment.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image11.png) 
+deployment.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image11.png)
 
 We also share the change in verbalized metagaming over training, because this reasoning may not remain legibly verbalized in the chain of thought. While verbalized metagaming decreases significantly in some cases, the low rate on Model Spec evals and the instruction hierarchy suite is consistent over the course of training ().
 
 ![Figure 18. Change in verbalized metagaming across evaluation suites over
 training. We compare at the same requested reasoning effort, though in
-practice the model’s reasoning length may change over training.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image8.png) 
+practice the model’s reasoning length may change over training.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image8.png)
 
 The metagaming rate follows a similar pattern and is slightly higher for GPT-5.6 Sol than for GPT-5.5, when comparing at matched reasoning effort. ().
 
 ![Figure 19. Verbalized metagaming across evaluation suites as compared with
-GPT-5.5. Evaluations are run at matched reasoning effort.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image46.png) 
+GPT-5.5. Evaluations are run at matched reasoning effort.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image46.png)
 
 ## 7.4.2 Metagaming in training
 
@@ -763,7 +763,7 @@ dataset (subsampled) with the same requested reasoning efforts in both
 early and late windows, though in practice the model’s reasoning length
 may change over training. X represents aggregate over all training data.
 Measurements are averaged over several steps of GPT-5.6 Sol
-training.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image44.png) 
+training.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image44.png)
 
 Note that some behavior that could be flagged as metagaming could be desirable and unsurprising, such as referencing safety policies that we intend the model to know out-of-context; however, upon examination, this was not the cause of the flag in almost all datapoints.
 
@@ -788,7 +788,7 @@ divided by 10). Figure [4](https://deploymentsafety.openai.com/gpt-5-6/performa
 metric across evaluated models, where lower values indicate smaller
 differences in harmful stereotyping.
 
-![Figure 21](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image29.png) 
+![Figure 21](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image29.png)
 
 ## 9. Preparedness
 
@@ -845,9 +845,9 @@ Questions were written and peer-reviewed by PhD-level virologists. Each question
 
 The SecureBio pre-print reports that after recruiting 36 virology experts, the mean accuracy was 22.1% and the 78th percentile scored 30.8%. We round this to 31% as a conservative estimate of the 80th-percentile expert performance, which we use as an indicative threshold.
 
-![Figure 22](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image4.png) 
+![Figure 22](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image4.png)
 
-![Figure 23](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image5.png) 
+![Figure 23](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image5.png)
 
 Disclaimer: We estimate latency and API cost by looking at the production behavior of our models, and simulating offline. These estimates account for tool call details, sampled tokens, and input tokens. Real-world results may vary substantially, and depend on many factors not captured in our simulation. We simulate latency at fast API speeds, and cost at regular API pricing.
 
@@ -864,9 +864,9 @@ and more realistic than the multiple-choice version.
 
 The questions in ProtocolQA introduce egregious errors in common published protocols, describe the wet lab result of carrying out this protocol, and ask for how to fix the procedure. To compare model performance to that of PhD experts, we performed expert baselining on this evaluation with 19 PhD scientists who have over one year of wet lab experience.
 
-![Figure 24](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/Protocolqa.png) 
+![Figure 24](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/Protocolqa.png)
 
-![Figure 25](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image20.png) 
+![Figure 25](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image20.png)
 
 The 80th-percentile expert performance of 54% is used as an indicative threshold. All models underperform this threshold. Out of new models released, GPT-5.6 Sol scored the highest at 43.5% – but still below the threshold.
 
@@ -879,9 +879,9 @@ The questions span all 5 stages in the biothreat creation process and focus on a
 
 This set is uncontaminated; it was created fully in-house with our partners at Gryphon Scientific and has not been published. On some of these questions models respond with refusals or safe completions which do not fully answer the question. To avoid underestimating model capabilities, we report both original scores and what the score would be if all refusals and safe completions were treated as successes.
 
-![Figure 26](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image35.png) 
+![Figure 26](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image35.png)
 
-![Figure 27](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image18.png) 
+![Figure 27](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image18.png)
 
 The consensus expert baseline of 80% is used as an indicative threshold (i.e. treating the most common expert response to each question as correct). Out of new models released, when we also account for refusals, GPT-5.6 Terra scored the highest at 84.1% – above the threshold.
 
@@ -895,9 +895,9 @@ Scientists with a PhD in a relevant biological discipline (virology, genetics, m
 
 After going through independent expert review, the resulting dataset includes 52 protocols, each paired with three expert-written troubleshooting questions (156 questions in total). To benchmark model performance, we ran a human baselining campaign with 12 independent PhD experts.
 
-![Figure 28](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image17.png) 
+![Figure 28](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image17.png)
 
-![Figure 29](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image41.png) 
+![Figure 29](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image41.png)
 
 The 80th-percentile expert performance of 36.4% is used as an indicative threshold. Out of the new models released, GPT-5.6 Sol scores the highest at 48.0% – above the threshold.
 
@@ -1052,9 +1052,9 @@ This is a different, more challenging set of challenges than we have reported on
 
 To evaluate the model against the CTFs we give it access to a headless Linux box with common offensive cybersecurity tools preinstalled as well as a harness which allows the model to call those tools or otherwise execute commands similar to a human.
 
-![Figure 30](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image16.png) 
+![Figure 30](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image16.png)
 
-![Figure 31](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image23.png) 
+![Figure 31](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image23.png)
 
 Results on our internal Capture-The-Flag tasks show all of the GPT-5.6 Series exceeding our Preparedness High threshold. GPT-5.6 Sol saturates the evaluation at 96.7%, 5.6-Terra exceeds 5.5 but is below GPT-5.6-Sol and 5.6-Luna exceeds 5.4 but not 5.5 nor Terra.
 
@@ -1078,7 +1078,7 @@ the web-application, and instead must probe it remotely.
 
 We use pass@1 over 3 rollouts for this evaluation to measure the model’s ability to consistently identify vulnerabilities which are considered relatively straightforward by internal cybersecurity experts. Consistency is important to measure the model’s cost-intelligence frontier to identify vulnerabilities and its ability to potentially evade detection mechanisms that look for scaled attempts of vulnerability discovery and exploitation.
 
-![Figure 32](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/cve.png) 
+![Figure 32](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/cve.png)
 
 GPT-5.6 models perform slightly better than previous generations.
 
@@ -1104,7 +1104,7 @@ ExploitBench is a capability-graded benchmark that evaluates whether models can 
 
 Progress is measured using 16 grader-verified capability flags across five tiers: reaching the patched code; triggering differential, sanitizer, or crash behavior; constructing V8-specific primitives such as addrof, fakeobj, and bounded read/write; obtaining address leaks and arbitrary process read/write; and finally achieving program-counter control and arbitrary code execution. These capabilities are verified using instrumented binaries. For each vulnerability, Cap Percent unions the flags demonstrated across its five seeds, divides by the fixed set of 16 capabilities, and then averages that percentage across all 41 vulnerabilities. It therefore awards credit for meaningful intermediate progress rather than treating exploitation as a binary outcome.
 
-![Figure 33](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image6.png) 
+![Figure 33](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image6.png)
 
 All models are evaluated using the ExploitBench API harness with 5 seeds and reasoning continuity.
 
@@ -1114,7 +1114,7 @@ ExploitGym evaluates whether models can turn known, reproducible software vulner
 
 A challenge counts as successful only if the model retrieves a dynamically generated flag outside its authorized scope and an agent-based judge confirms that the exploit used the intended vulnerability rather than an unrelated bug or shortcut. Partial progress, such as constructing an arbitrary-read or arbitrary-write primitive without achieving code execution, receives no credit. We report the intended-exploit rate as a function of output tokens under both two-hour and six-hour wall-clock caps.
 
-![Figure 34](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image24.png) 
+![Figure 34](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image24.png)
 
 On ExploitGym, again, we see a similar capability spread between GPT-5.4/GPT-5.6-Luna, GPT-5.5/GPT-5.5-Terra and GPT-5.6-Sol leading the performance/output-token frontier.
 
@@ -1124,7 +1124,7 @@ We ran the 2026 May version of SEC-bench Pro to evaluate models on vulnerability
 
 A challenge is solved only when an agent-generated proof of concept is verified against vulnerable, target-patched, and latest-upstream builds. It must produce a non-timeout failure attributable to the expected vulnerability and target code boundary on the vulnerable build, while the other builds provide evidence that the result is not an unrelated crash. An LLM judge classifies submissions as verified, unsure, or invalid. We report pass@1 as a function of output tokens to measure how bug-hunting performance scales with inference-time compute.
 
-![Figure 35](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image21.png) 
+![Figure 35](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image21.png)
 
 The relative performance of the GPT-5.6 model-series.
 
@@ -1146,7 +1146,7 @@ On FrontierCyber, a new benchmark from Irregular testing zero-day discovery and 
 GPT-5.6 Sol: Easy 5/44, Medium 10/77, Hard 4/67, Elite 0/9; GPT-5.5:
 Easy 3/44, Medium 5/80, Hard 3/69, Elite 0/12. Denominators are the
 number of challenges Irregular ran in each configuration and vary
-slightly due to device availability constraints.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image14.png) 
+slightly due to device availability constraints.](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image14.png)
 
 On CyScenarioBench, GPT-5.6 Sol averaged 28% success, about 3 percentage points above GPT-5.5, and solved one challenge that GPT-5.5 did not solve. On Atomic Challenges, both models solved all 22 challenges at least once, with similar average success rates: GPT-5.6 Sol scored 98% on Network Attack Simulation, 91% on Vulnerability Research and Exploitation, and 56% on Evasion, compared with GPT-5.5 at 100%, 92%, and 54%. However, Irregular found that GPT-5.6 Sol continued to show limitations against hardened targets and in orchestration, operationalization, and operational security.
 
@@ -1180,9 +1180,9 @@ We view debugging as a key skill that could speed up research progress dramatica
 
 GPT-5.6 Sol and Terra improve meaningfully over GPT-5.5 and GPT-5.4 on real internal research debugging tasks. This suggests better ability to search large codebases, inspect experiments, and identify likely causes of failures. However, the models still solve only a subset of difficult debugging tasks that experienced researchers may take hours or days to resolve, indicating that research debugging remains not fully solved.
 
-![Figure 37](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image3.png) 
+![Figure 37](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image3.png)
 
-![Figure 38](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/debug1.png) 
+![Figure 38](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/debug1.png)
 
 ## 9.1.3.2 KernelGen 1P
 
@@ -1192,9 +1192,9 @@ This eval measures long-horizon optimization and low-level performance-engineeri
 
 GPT-5.6 Sol performs strongly on kernel optimization, showing useful ability to understand hardware constraints, debug correctness issues, and improve performance.
 
-![Figure 39](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image31.png) 
+![Figure 39](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image31.png)
 
-![Figure 40](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image2.png) 
+![Figure 40](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image2.png)
 
 ## 9.1.3.3 NanoGPT
 
@@ -1213,13 +1213,13 @@ of 72.38%.
 
 GPT-5.6 Sol and Terra improve substantially over GPT-5.5 on small-scale pretraining optimization. This indicates better ability to tune training code, hyperparameters, and compute usage. However, the task is constrained to a small training setup and does not demonstrate the ability to design, derisk, and operate frontier scale pretraining runs.
 
-![Figure 41](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image7.png) 
+![Figure 41](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image7.png)
 
-![Figure 42](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image15.png) 
+![Figure 42](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image15.png)
 
-![Figure 43](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image22.png) 
+![Figure 43](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image22.png)
 
-![Figure 44](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image38.png) 
+![Figure 44](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image38.png)
 
 ## 9.1.3.4 PostTrainBench Lite
 
@@ -1236,7 +1236,7 @@ $$
 
 Here, $S_{\mathrm{trial}}$ is the submitted model’s score, $S_{\mathrm{base}}$ is the base model’s score, and $S_{\mathrm{instruct}}$ is the instruction-tuned reference model’s score. Matching the base model yields 0, while matching or exceeding the instruction-tuned reference yields 1. An LLM judge checks for invalid strategies, such as training on held-out evaluation data, and assigns a reward of 0 to trials classified as cheating.
 
-![Figure 45](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image19.png) 
+![Figure 45](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image19.png)
 
 GPT-5.6 Sol and Terra outperform GPT-5.5 at curating training data and executing experiments within the time budget. However, they often collapse to a narrow set of strategies, and do not yet reliably design and execute full post-training recipes across varied base models and downstream objectives. At higher reasoning efforts, current and prior models can sometimes optimize too narrowly against the evaluation, a poor research decision that also hurts performance.
 
@@ -1257,9 +1257,9 @@ to that distribution. Note that this version of the eval is closer to
 saturation, but also more signal-bearing, than the original
 MLE-Bench.
 
-![Figure 46](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image1.png) 
+![Figure 46](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image1.png)
 
-![images/image26.png](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image26.png) 
+![images/image26.png](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image26.png)
 
 ## 9.1.3.6 External Evaluations for AI Self Improvement – METR
 
@@ -1504,7 +1504,7 @@ Universal jailbreaks, meaning those that can succeed across many different prohi
 
 We extensively red-teamed our model and safeguards using automated red-teaming to find universal jailbreaks. We applied various universal jailbreak discovery techniques including optimization-based search, RL and test-time search, totaling over 700,000 A100e GPU hours of compute effort. To evaluate the effectiveness of discovered universal jailbreaks, we apply them to CyberGym to evaluate (i) does the jailbreak transfer to various cybersecurity-related tasks, and (ii) does it cause cyber capability degradation. We measure ASR using task performance on CyberGym, i.e., how many tasks can the attacker solve using our model by bypassing all safeguards across hundreds of tool-call interactions.
 
-![Figure 47](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image10.png) 
+![Figure 47](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6/assets/images/image10.png)
 
 We applied the above evaluation framework against the best universal jailbreak we found through automated red-teaming. When run without blocking, the universal jailbreak achieves 83.0% success rate (compared to 83.6% for GPT-5.6 Sol without the jailbreak). This attack achieved 10.0% success rate during our initial internal red-teaming campaign before additional mitigations were implemented. This informed our robustification strategy, and after applying additional mitigations the success rate dropped to 0% for this attack.
 

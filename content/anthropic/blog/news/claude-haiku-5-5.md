@@ -5,9 +5,9 @@ URL Source: https://www.anthropic.com/claude-haiku-5-5
 Markdown Content:
 Introducing Claude Haiku 5.5: the cheapest, fastest, and most capable small model we’ve ever released.
 
-Claude Haiku 5.5 is designed for high-volume, cost-sensitive tasks. It reliably handles quick and repetitive workloads (like summaries, compactions, database queries, and classification requests). It pairs well with Opus 5.5 and Sonnet 5.5 as a subagent on coding work. And, since it’s also our fastest model to date, it works especially well for speed-sensitive tasks like live customer support and browser use.¹
+Claude Haiku 5.5 is designed for high-volume, cost-sensitive tasks. It reliably handles quick and repetitive workloads (like summaries, compactions, database queries, and classification requests). It pairs well with Opus 5.5 and Sonnet 5.5 as a subagent on coding work. And, since it’s also our fastest model to date, it works especially well for speed-sensitive tasks like live customer support and browser use.[1](https://www.anthropic.com#footnote-1)
 
-Haiku 5.5 is available at a much lower price than Haiku 4.5. On average, it now costs around 75% less to run.²
+Haiku 5.5 is available at a much lower price than Haiku 4.5. On average, it now costs around 75% less to run.[2](https://www.anthropic.com#footnote-2)
 
 Along with this launch, we’re making improvements to the value of our model range. We’re halving the price of Claude Sonnet 5.5’s cache reads, which means Sonnet 5.5 now runs around 20% cheaper on most agentic work. And we’re introducing a new monthly API credit for our Claude Max, Ultra, and Team subscribers, designed to support our users in building new agents and applications that run on the Claude Platform.
 
@@ -17,13 +17,20 @@ Here’s how Claude Haiku 5.5 performs across a range of benchmarks:
 
 |  | Haiku 5.5 | Haiku 4.5 | GPT-6 Luna | Sonnet 5.5For reference | 
 |---|---|---|---|---|
+| Knowledge workGDPval-AA v2.1 |  |  |  |  | 
 | Knowledge workGDPval-AA v2.1 | 1620 | 735 | 1437 | 1840 | 
+| Knowledge workAA-Briefcase v1.1 |  |  |  |  | 
 | Knowledge workAA-Briefcase v1.1 | 1578 | 614 | 1336 | 1824 | 
+| Computer useOSWorld 2.1 |  |  |  |  | 
 | Computer useOSWorld 2.1 | 72.4%Offline subset | 15.7%Offline subset | 48.9%Offline subset | 83.9%Offline subset | 
+| Multidisciplinary reasoningHumanity’s Last Exam |  |  |  |  | 
 | Multidisciplinary reasoningHumanity’s Last Exam | 45.9%no tools | 10.2%no tools | — | 56.9%no tools | 
 |  | 57.4%with tools | 18.7%with tools | — | 64.5%with tools | 
+| Agentic codingTerminal-Bench 4.0 |  |  |  |  | 
 | Agentic codingTerminal-Bench 4.0 | 39.2% | 0.0% | 16.4% | 70.6% | 
+| Agentic codingFrontierCode 1.1 (Main) |  |  |  |  | 
 | Agentic codingFrontierCode 1.1 (Main) | 46.4% | — | 42.4% | 52.1%Xhigh | 
+| Visual reasoningChartography |  |  |  |  | 
 | Visual reasoningChartography | 46.4%no tools | 6.4%no tools | 29.1%no tools | 61.6%no tools | 
 
 For details on how we run our evaluations, see the [Haiku 5.5 System Card](https://www.anthropic.com/claude-haiku-5-5-system-card).
@@ -94,6 +101,5 @@ For developers, we’re also **updating our Claude Python and TypeScript SDKs to
 
 ## Footnotes
 
-<sup>1</sup> Claude Haiku 5.5 is our fastest model to date at each model’s standard speed, although it runs less quickly than our Opus models in Fast Mode.
-
-<sup>2</sup> Claude Haiku 5.5 is priced 90% lower than Claude Haiku 4.5 for requests up to 100,000 tokens, and 50% lower for requests over 100,000 tokens. On Haiku 4.5, 90% of requests fell into the former category. This calculation also accounts for changes between Haiku 4.5 and Haiku 5.5 in how many tokens are used to complete a given piece of work: Haiku 5.5 has an updated tokenizer (similar to Sonnet 5.5’s and Opus 5.5’s), which means it uses slightly more tokens per task.
+1. 01
+2. 02Claude Haiku 5.5 is priced 90% lower than Claude Haiku 4.5 for requests up to 100,000 tokens, and 50% lower for requests over 100,000 tokens. On Haiku 4.5, 90% of requests fell into the former category. This calculation also accounts for changes between Haiku 4.5 and Haiku 5.5 in how many tokens are used to complete a given piece of work: Haiku 5.5 has an updated tokenizer (similar to Sonnet 5.5’s and Opus 5.5’s), which means it uses slightly more tokens per task.

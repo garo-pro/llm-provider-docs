@@ -212,7 +212,7 @@ interface MessageCreateParams {
   /** Specifies the geographic region for inference processing. If not specified, the workspace's `default_inference_geo` is used. */
   inference_geo?: string | null;
   /** MCP servers to be utilized in this request */
-  mcp_servers?: Array<BetaRequestMCPServerURLDefinition>; // maxItems: 20, beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+  mcp_servers?: Array<BetaRequestMCPServerURLDefinition>; // maxItems: 20, beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   /** An object describing metadata about the request. */
   metadata?: BetaMetadata;
   /** Configuration options for the model's output, such as the output format. */
@@ -764,10 +764,10 @@ type BetaToolUnion =
   | BetaAdvisorTool20260301 // beta header: advisor-tool-2026-03-01
   | BetaToolSearchToolBm25_20251119
   | BetaToolSearchToolRegex20251119
-  | BetaMCPToolset // beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15
+  | BetaMCPToolset // beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   | BetaWaitTool20261101;
 
-type AnthropicBeta = (string & {}) | "computer-use-2024-10-22" | "computer-use-2025-01-24" | "output-128k-2025-02-19" | "mcp-client-2025-04-04" | "mcp-client-2025-11-20" | "dev-full-thinking-2025-05-14" | "interleaved-thinking-2025-05-14" | "code-execution-2025-05-22" | "context-1m-2025-08-07" | "context-management-2025-06-27" | "model-context-window-exceeded-2025-08-26" | "fast-mode-2026-02-01" | "output-300k-2026-03-24" | "user-profiles-2026-03-24" | "user-profiles-2026-08-18" | "user-profiles-2026-09-04" | "advisor-tool-2026-03-01" | "managed-agents-2026-04-01" | "dreaming-2026-04-21" | "thinking-token-count-2026-05-13" | "server-side-fallback-2026-06-01" | "server-side-fallback-2026-07-01" | "fallback-credit-2026-06-01" | "fallback-credit-2026-07-01" | "agent-memory-2026-07-22" | "mid-conversation-tool-changes-2026-07-01" | "compact-2026-01-12" | "computer-use-2025-11-24" | "mcp-tunnels-2026-06-22" | "structured-outputs-2025-11-13" | "task-budgets-2026-03-13" | "thinking-display-updates-2026-08-18" | "mid-conversation-output-config-2026-07-01" | "thinking-binding-controls-2026-08-01" | "mid-conversation-system-clear-at-2026-08-21" | "compact-2026-09-04" | "inline-tools-2026-09-15" | "mcp-client-2026-09-15" | "ce-plugins-2026-09-01" | "spend-limit-reads-2026-09-26" | "telemetry-destinations-2026-08-11" | "webhooks-2026-10-07" | "admin-user-sign-out-2026-10-08" | "message-threads-2026-08-12" | "analytics-usage-cost-2026-08-24" | "experimental-claude-tag-2026-10-21" | "admin-ip-allowlist-2026-10-22" | "ce-claude-code-managed-settings-2026-10-06" | "ce-connectors-2026-09-16" | "ce-project-tags-2026-10-09" | "efs-2026-10-01" | "google-managed-data-controls-2026-09-01" | "platform-efs-attestation-2026-11-05" | "user-profiles-billing-2026-10-01";
+type AnthropicBeta = (string & {}) | "computer-use-2024-10-22" | "computer-use-2025-01-24" | "output-128k-2025-02-19" | "mcp-client-2025-04-04" | "mcp-client-2025-11-20" | "dev-full-thinking-2025-05-14" | "interleaved-thinking-2025-05-14" | "code-execution-2025-05-22" | "context-1m-2025-08-07" | "context-management-2025-06-27" | "model-context-window-exceeded-2025-08-26" | "fast-mode-2026-02-01" | "output-300k-2026-03-24" | "user-profiles-2026-03-24" | "user-profiles-2026-08-18" | "user-profiles-2026-09-04" | "advisor-tool-2026-03-01" | "managed-agents-2026-04-01" | "dreaming-2026-04-21" | "thinking-token-count-2026-05-13" | "server-side-fallback-2026-06-01" | "server-side-fallback-2026-07-01" | "fallback-credit-2026-06-01" | "fallback-credit-2026-07-01" | "agent-memory-2026-07-22" | "mid-conversation-tool-changes-2026-07-01" | "compact-2026-01-12" | "computer-use-2025-11-24" | "mcp-tunnels-2026-06-22" | "structured-outputs-2025-11-13" | "task-budgets-2026-03-13" | "thinking-display-updates-2026-08-18" | "mid-conversation-output-config-2026-07-01" | "thinking-binding-controls-2026-08-01" | "mid-conversation-system-clear-at-2026-08-21" | "compact-2026-09-04" | "inline-tools-2026-09-15" | "mcp-client-2026-09-15" | "ce-plugins-2026-09-01" | "spend-limit-reads-2026-09-26" | "telemetry-destinations-2026-08-11" | "webhooks-2026-10-07" | "admin-user-sign-out-2026-10-08" | "message-threads-2026-08-12" | "analytics-usage-cost-2026-08-24" | "experimental-claude-tag-2026-10-21" | "admin-ip-allowlist-2026-10-22" | "ce-claude-code-managed-settings-2026-10-06" | "ce-connectors-2026-09-16" | "ce-project-tags-2026-10-09" | "efs-2026-10-01" | "google-managed-data-controls-2026-09-01" | "mcp-client-2026-11-21" | "platform-efs-attestation-2026-11-05" | "user-profiles-billing-2026-10-01";
 
 interface BetaJSONOutputFormat {
   type: "json_schema";
@@ -798,12 +798,12 @@ type BetaContentBlock =
   | BetaBashCodeExecutionToolResultBlock
   | BetaTextEditorCodeExecutionToolResultBlock
   | BetaToolSearchToolResultBlock
-  | BetaMCPToolUseBlock // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
-  | BetaMCPToolResultBlock // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+  | BetaMCPToolUseBlock // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
+  | BetaMCPToolResultBlock // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   | BetaContainerUploadBlock
   | BetaCompactionBlock // beta header: compact-2026-01-12 or compact-2026-09-04
   | BetaFallbackBlock // beta header: server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
-  | BetaMCPToolListingBlock; // beta header: mcp-client-2026-09-15
+  | BetaMCPToolListingBlock; // beta header: mcp-client-2026-09-15 or mcp-client-2026-11-21
 
 interface BetaContextManagementResponse {
   /**
@@ -907,11 +907,11 @@ interface BetaRawContentBlockStartEvent {
   type: "content_block_start";
   /**
    * - `BetaAdvisorToolResultBlock`: beta header: advisor-tool-2026-03-01
-   * - `BetaMCPToolUseBlock`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
-   * - `BetaMCPToolResultBlock`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+   * - `BetaMCPToolUseBlock`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
+   * - `BetaMCPToolResultBlock`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
    * - `BetaCompactionBlock`: beta header: compact-2026-01-12 or compact-2026-09-04
    * - `BetaFallbackBlock`: beta header: server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
-   * - `BetaMCPToolListingBlock`: beta header: mcp-client-2026-09-15
+   * - `BetaMCPToolListingBlock`: beta header: mcp-client-2026-09-15 or mcp-client-2026-11-21
    */
   content_block: BetaTextBlock | BetaThinkingBlock | BetaRedactedThinkingBlock | BetaToolUseBlock | BetaServerToolUseBlock | BetaWebSearchToolResultBlock | BetaWebFetchToolResultBlock | BetaAdvisorToolResultBlock | BetaCodeExecutionToolResultBlock | BetaBashCodeExecutionToolResultBlock | BetaTextEditorCodeExecutionToolResultBlock | BetaToolSearchToolResultBlock | BetaMCPToolUseBlock | BetaMCPToolResultBlock | BetaContainerUploadBlock | BetaCompactionBlock | BetaFallbackBlock | BetaMCPToolListingBlock;
   index: number;
@@ -976,13 +976,13 @@ type BetaContentBlockParam =
   | BetaBashCodeExecutionToolResultBlockParam
   | BetaTextEditorCodeExecutionToolResultBlockParam
   | BetaToolSearchToolResultBlockParam
-  | BetaMCPToolUseBlockParam // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
-  | BetaRequestMCPToolResultBlockParam // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+  | BetaMCPToolUseBlockParam // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
+  | BetaRequestMCPToolResultBlockParam // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   | BetaContainerUploadBlockParam
   | BetaCompactionBlockParam // beta header: compact-2026-01-12 or compact-2026-09-04
   | BetaRequestToolAdditionBlock // beta header: mid-conversation-tool-changes-2026-07-01 or inline-tools-2026-09-15
   | BetaRequestToolRemovalBlock // beta header: mid-conversation-tool-changes-2026-07-01 or inline-tools-2026-09-15
-  | BetaMCPToolListingBlockParam // beta header: mcp-client-2026-09-15
+  | BetaMCPToolListingBlockParam // beta header: mcp-client-2026-09-15 or mcp-client-2026-11-21
   | BetaFallbackBlockParam; // beta header: server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
 
 interface BetaImageBlockParam {
@@ -1138,7 +1138,7 @@ interface BetaRequestMCPToolResultBlockParam {
   tool_use_id: string; // pattern: ^[a-zA-Z0-9_-]+$
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null;
-  content?: string | Array<BetaTextBlockParam>;
+  content?: string | Array<BetaMCPToolResultContentParam>;
   is_error?: boolean;
 }
 
@@ -1165,12 +1165,12 @@ interface BetaCompactionBlockParam {
   tool_changes?: Array<BetaRequestToolAdditionBlock | BetaRequestToolRemovalBlock> | null; // beta header: inline-tools-2026-09-15
 }
 
-/** Mid-conversation directive to make a tool available. `tool` is a reference to a tool (or MCP toolset) declared in the request's `tools`. Under the `inline-tools-2026-09-15` beta it may instead be a reference to a tool defined earlier in `messages`, or a `tool_definition` object that carries an inline tool definition in `definition` (the same object a `tools` entry holds). An `mcp_toolset` definition also requires the `mcp-client-2026-09-15` beta. The tool is offered to the model from this point in the conversation onward. */
+/** Mid-conversation directive to make a tool available. `tool` is a reference to a tool (or MCP toolset) declared in the request's `tools`. Under the `inline-tools-2026-09-15` beta it may instead be a reference to a tool defined earlier in `messages`, or a `tool_definition` object that carries an inline tool definition in `definition` (the same object a `tools` entry holds). An `mcp_toolset` definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is offered to the model from this point in the conversation onward. */
 interface BetaRequestToolAdditionBlock {
   type: "tool_addition";
   /**
-   * - `BetaToolChangeMCPToolReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
-   * - `BetaToolChangeMCPToolsetReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+   * - `BetaToolChangeMCPToolReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
+   * - `BetaToolChangeMCPToolsetReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
    * - `BetaToolChangeToolDefinitionParam`: beta header: inline-tools-2026-09-15
    */
   tool: BetaToolChangeToolReference | BetaToolChangeMCPToolReference | BetaToolChangeMCPToolsetReference | BetaToolChangeToolDefinitionParam;
@@ -1182,8 +1182,8 @@ interface BetaRequestToolAdditionBlock {
 interface BetaRequestToolRemovalBlock {
   type: "tool_removal";
   /**
-   * - `BetaToolChangeMCPToolReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
-   * - `BetaToolChangeMCPToolsetReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+   * - `BetaToolChangeMCPToolReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
+   * - `BetaToolChangeMCPToolsetReference`: beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
    */
   tool: BetaToolChangeToolReference | BetaToolChangeMCPToolReference | BetaToolChangeMCPToolsetReference;
   /** Create a cache control breakpoint at this content block. */
@@ -1421,6 +1421,19 @@ interface BetaToolSearchToolSearchResultBlockParam {
   tool_references: Array<BetaToolReferenceBlockParam>;
 }
 
+type BetaMCPToolResultContentParam =
+  | BetaTextBlockParam
+  | BetaMCPToolResultImageBlockParam; // beta header: mcp-client-2026-11-21
+
+/** An image from an MCP tool's result, sent back from an earlier response. */
+interface BetaMCPToolResultImageBlockParam {
+  type: "image";
+  /** The image's media type and base64 data. */
+  source: BetaBase64ImageSource;
+  /** Configures the transformations the server applies to this image before the model observes it. */
+  transformations?: BetaImageTransformationsParam | null;
+}
+
 /** Reference to a single tool, by the name the model uses to call it: a tool declared in `tools` or defined by an earlier `tool_addition` block. Does not accept the composed `{server}_{name}` form the server assigns to MCP-resolved tools; use `mcp_tool_reference` or `mcp_toolset_reference` for those. */
 interface BetaToolChangeToolReference {
   type: "tool_reference";
@@ -1440,7 +1453,7 @@ interface BetaToolChangeMCPToolsetReference {
   server_name: string;
 }
 
-/** A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset included). An `mcp_toolset` given here also requires the `mcp-client-2026-09-15` beta. */
+/** A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset included). An `mcp_toolset` given here also requires `mcp-client-2026-09-15` or a later MCP beta. */
 interface BetaToolChangeToolDefinitionParam {
   type: "tool_definition";
   definition: BetaToolUnion;
@@ -1888,7 +1901,7 @@ interface BetaMCPToolUseBlock {
 
 interface BetaMCPToolResultBlock {
   type: "mcp_tool_result";
-  content: string | Array<BetaTextBlock>;
+  content: string | Array<BetaMCPToolResultContent>;
   is_error: boolean; // default: false
   tool_use_id: string; // pattern: ^[a-zA-Z0-9_-]+$
 }
@@ -2084,6 +2097,17 @@ interface BetaToolReferenceBlock {
   tool_name: string; // minLength: 1, maxLength: 256, pattern: ^[a-zA-Z0-9_-]{1,256}$
 }
 
+type BetaMCPToolResultContent =
+  | BetaTextBlock
+  | BetaMCPToolResultImageBlock; // beta header: mcp-client-2026-11-21
+
+/** An image that an MCP tool returned. A `text` block takes the place of an image that is left out. */
+interface BetaMCPToolResultImageBlock {
+  type: "image";
+  /** The image's media type and base64 data. */
+  source: BetaBase64ImageSource;
+}
+
 /** An entry of a `compaction` block's `tool_changes`: a tool the compacted range made available, as a reference to a `tools` entry or MCP toolset, or as the tool definition in effect at the end of the range, by value. Send it back unchanged. */
 interface BetaResponseToolAdditionBlock {
   type: "tool_addition";
@@ -2151,7 +2175,7 @@ type BetaResponseToolUnion =
   | BetaAdvisorTool20260301 // beta header: advisor-tool-2026-03-01
   | BetaToolSearchToolBm25_20251119
   | BetaToolSearchToolRegex20251119
-  | BetaMCPToolset // beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15
+  | BetaMCPToolset // beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   | BetaWaitTool20261101;
 
 /** A custom tool definition, as sent. */
@@ -3030,7 +3054,7 @@ interface BetaMCPToolset {
   /** Default configuration applied to all tools from this server */
   default_config?: BetaMCPToolDefaultConfig;
   /** The server's tool listing, pinned: when present, the server is not asked for its tools before sampling and exactly these entries, with `default_config` and `configs` applied, are the toolset's tools. Copy it from the `mcp_tool_listing` block of an earlier response. */
-  tools?: Array<BetaMCPToolParam> | null; // beta header: mcp-client-2026-09-15
+  tools?: Array<BetaMCPToolParam> | null; // beta header: mcp-client-2026-09-15 or mcp-client-2026-11-21
 }
 
 /** The tool that the model calls when it has nothing to do until a running tool call has a result. Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call. The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to. */
@@ -3721,7 +3745,7 @@ interface MessageCountTokensParams {
   /** Context management configuration. This allows you to control how Claude manages context across multiple requests, such as whether to clear function results or not. */
   context_management?: BetaContextManagementConfig | null; // beta header: context-management-2025-06-27 or compact-2026-01-12
   /** MCP servers to be utilized in this request */
-  mcp_servers?: Array<BetaRequestMCPServerURLDefinition>; // maxItems: 20, beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+  mcp_servers?: Array<BetaRequestMCPServerURLDefinition>; // maxItems: 20, beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   /** Configuration options for the model's output, such as the output format. */
   output_config?: BetaOutputConfig;
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode?sdk_languages=typescript) for which models. */
@@ -3800,7 +3824,7 @@ interface MessageCountTokensParams {
    * - `BetaToolTextEditor20241022`: beta header: computer-use-2024-10-22
    * - `BetaToolComputerUse20251124`: beta header: computer-use-2025-11-24
    * - `BetaAdvisorTool20260301`: beta header: advisor-tool-2026-03-01
-   * - `BetaMCPToolset`: beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15
+   * - `BetaMCPToolset`: beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
    */
   tools?: Array<BetaTool | BetaToolBash20241022 | BetaToolBash20250124 | BetaCodeExecutionTool20250522 | BetaCodeExecutionTool20250825 | BetaCodeExecutionTool20260120 | BetaCodeExecutionTool20260521 | BetaBrowserToolset20260801 | BetaToolComputerUse20241022 | BetaMemoryTool20250818 | BetaToolComputerUse20250124 | BetaToolTextEditor20241022 | BetaToolComputerUse20251124 | BetaComputerToolset20260801 | BetaToolTextEditor20250124 | BetaToolTextEditor20250429 | BetaToolTextEditor20250728 | BetaWebSearchTool20250305 | BetaWebFetchTool20250910 | BetaWebSearchTool20260209 | BetaWebFetchTool20260209 | BetaWebFetchTool20260309 | BetaWebSearchTool20260318 | BetaWebFetchTool20260318 | BetaAdvisorTool20260301 | BetaToolSearchToolBm25_20251119 | BetaToolSearchToolRegex20251119 | BetaMCPToolset | BetaWaitTool20261101>;
   /** Optional header to specify the beta version(s) you want to use. */
@@ -4162,7 +4186,7 @@ interface MessageCreateParamsNonStreaming {
   /** Specifies the geographic region for inference processing. If not specified, the workspace's `default_inference_geo` is used. */
   inference_geo?: string | null;
   /** MCP servers to be utilized in this request */
-  mcp_servers?: Array<BetaRequestMCPServerURLDefinition>; // maxItems: 20, beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15
+  mcp_servers?: Array<BetaRequestMCPServerURLDefinition>; // maxItems: 20, beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   /** An object describing metadata about the request. */
   metadata?: BetaMetadata;
   /** Configuration options for the model's output, such as the output format. */

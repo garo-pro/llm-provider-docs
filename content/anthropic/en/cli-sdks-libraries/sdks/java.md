@@ -388,7 +388,7 @@ A `BetaMessageAccumulator` is also available for the accumulation of a `BetaMess
 
 ## Structured outputs
 
-For complete structured outputs documentation including Java examples, see [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
+For a first example, see [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs). For more options, see [Java SDK helpers](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers#java).
 
 ## Tool use
 
@@ -527,7 +527,7 @@ To use a different name, annotate the class with `@JsonTypeName`. The SDK uses t
 
 ### Local tool JSON schema validation
 
-The builder of the beta `MessageCreateParams` class has an `addTool()` method that takes a tool class. By default, it checks the JSON schema that the SDK derives from the class. It throws an `IllegalArgumentException` for anything that the check doesn’t allow, such as `minimum` or a `Map` field. The check is close to the API’s [supported subset of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations), but it isn’t the same. For example, it rejects `pattern` and `default`. To leave the check to the API for one tool, also pass `JsonSchemaLocalValidation.NO`:
+The builder of the beta `MessageCreateParams` class has an `addTool()` method that takes a tool class. By default, it checks the JSON schema that the SDK derives from the class. It throws an `IllegalArgumentException` for anything that the check doesn’t allow, such as `minimum` or a `Map` field. The check is close to the API’s [supported subset of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#json-schema-limitations), but it isn’t the same. For example, it rejects `pattern` and `default`. To leave the check to the API for one tool, also pass `JsonSchemaLocalValidation.NO`:
 
 ```java
 import com.anthropic.core.JsonSchemaLocalValidation;

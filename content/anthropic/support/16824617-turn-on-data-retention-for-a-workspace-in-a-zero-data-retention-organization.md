@@ -28,7 +28,7 @@ To turn on data retention for a Workspace:
 
 1. Log in to the **[Claude Console](https://platform.claude.com/login)**.
 
-2. Go to the **Data retention** page (platform.claude.com/settings/privacy).
+2. Go to the **Data retention** page (platform.claude.com/data-controls/retention).
 
 3. Select the Workspace from the dropdown menu at the top of the page.
 
@@ -56,4 +56,4 @@ To see which Workspaces have data retention on, navigate to the **Workspaces** p
 
 ## Turn off data retention for a Workspace
 
-You can turn retention off again from the **Data retention** page (platform.claude.com/settings/privacy). If the Workspace uses customer-managed encryption keys, you can't turn retention off. If a program on the Workspace requires retention, turning it off removes that program.
+You can turn retention off again from the **Data retention** page (platform.claude.com/data-controls/retention). If the Workspace uses customer-managed encryption keys, you can't turn retention off. If a program on the Workspace requires retention, turning it off removes that program.

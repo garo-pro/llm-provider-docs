@@ -119,6 +119,8 @@ url: https://platform.claude.com/docs/en/api/java/beta
 
   - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+  - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
   - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
   - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -921,6 +923,8 @@ The Models API response can be used to determine which models are available for 
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1418,6 +1422,8 @@ The Models API response can be used to determine information about a specific mo
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1907,6 +1913,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -3043,19 +3051,25 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
               - `String`
 
-              - `List<BetaTextBlockParam>`
+              - `List<BetaMcpToolResultContentParam>`
 
-                - `JsonValue type = "text"`
+                - `class BetaTextBlockParam`
 
-                - `String text`
+                - `class BetaMcpToolResultImageBlockParam`
 
-                  minLength: 1
+                  An image from an MCP tool's result, sent back from an earlier response.
 
-                - `Optional<BetaCacheControlEphemeral> cacheControl`
+                  - `JsonValue type = "image"`
 
-                  Create a cache control breakpoint at this content block.
+                  - `Source source`
 
-                - `Optional<List<BetaTextCitationParam>> citations`
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                  - `Optional<BetaImageTransformationsParam> transformations`
+
+                    Configures the transformations the server applies to this image before the model observes it.
 
             - `Optional<Boolean> isError`
 
@@ -3113,7 +3127,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
                 - `JsonValue type = "tool_addition"`
@@ -3157,7 +3171,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
                     A tool defined by value: `definition` is a `tools` entry (any kind
                     `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                    also requires the `mcp-client-2026-09-15` beta.
+                    also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                     - `JsonValue type = "tool_definition"`
 
@@ -5233,7 +5247,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -5356,7 +5370,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -6547,17 +6561,37 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
         - `String`
 
-        - `List<BetaTextBlock>`
+        - `List<BetaMcpToolResultContent>`
 
-          - `JsonValue type = "text"`
+          - `class BetaTextBlock`
 
-          - `Optional<List<BetaTextCitation>> citations`
+          - `class BetaMcpToolResultImageBlock`
 
-            Citations supporting the text block.
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+            - `JsonValue type = "image"`
 
-          - `String text`
+            - `Source source`
+
+              The image's media type and base64 data.
+
+              - `class BetaBase64ImageSource`
+
+                - `JsonValue type = "base64"`
+
+                - `String data`
+
+                  format: byte
+
+                - `MediaType mediaType`
+
+                  - `IMAGE_JPEG("image/jpeg")`
+
+                  - `IMAGE_PNG("image/png")`
+
+                  - `IMAGE_GIF("image/gif")`
+
+                  - `IMAGE_WEBP("image/webp")`
 
       - `boolean isError`
 
@@ -10286,6 +10320,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -11409,19 +11445,25 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
               - `String`
 
-              - `List<BetaTextBlockParam>`
+              - `List<BetaMcpToolResultContentParam>`
 
-                - `JsonValue type = "text"`
+                - `class BetaTextBlockParam`
 
-                - `String text`
+                - `class BetaMcpToolResultImageBlockParam`
 
-                  minLength: 1
+                  An image from an MCP tool's result, sent back from an earlier response.
 
-                - `Optional<BetaCacheControlEphemeral> cacheControl`
+                  - `JsonValue type = "image"`
 
-                  Create a cache control breakpoint at this content block.
+                  - `Source source`
 
-                - `Optional<List<BetaTextCitationParam>> citations`
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                  - `Optional<BetaImageTransformationsParam> transformations`
+
+                    Configures the transformations the server applies to this image before the model observes it.
 
             - `Optional<Boolean> isError`
 
@@ -11479,7 +11521,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
                 - `JsonValue type = "tool_addition"`
@@ -11523,7 +11565,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                     A tool defined by value: `definition` is a `tools` entry (any kind
                     `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                    also requires the `mcp-client-2026-09-15` beta.
+                    also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                     - `JsonValue type = "tool_definition"`
 
@@ -13599,7 +13641,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -13722,7 +13764,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -14324,6 +14366,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -15480,19 +15524,25 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                   - `String`
 
-                  - `List<BetaTextBlockParam>`
+                  - `List<BetaMcpToolResultContentParam>`
 
-                    - `JsonValue type = "text"`
+                    - `class BetaTextBlockParam`
 
-                    - `String text`
+                    - `class BetaMcpToolResultImageBlockParam`
 
-                      minLength: 1
+                      An image from an MCP tool's result, sent back from an earlier response.
 
-                    - `Optional<BetaCacheControlEphemeral> cacheControl`
+                      - `JsonValue type = "image"`
 
-                      Create a cache control breakpoint at this content block.
+                      - `Source source`
 
-                    - `Optional<List<BetaTextCitationParam>> citations`
+                        The image's media type and base64 data.
+
+                        - `class BetaBase64ImageSource`
+
+                      - `Optional<BetaImageTransformationsParam> transformations`
+
+                        Configures the transformations the server applies to this image before the model observes it.
 
                 - `Optional<Boolean> isError`
 
@@ -15550,7 +15600,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                     instead be a reference to a tool defined earlier in `messages`, or a
                     `tool_definition` object that carries an inline tool definition in
                     `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                    definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                    definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                     offered to the model from this point in the conversation onward.
 
                     - `JsonValue type = "tool_addition"`
@@ -15594,7 +15644,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                         A tool defined by value: `definition` is a `tools` entry (any kind
                         `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                        also requires the `mcp-client-2026-09-15` beta.
+                        also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                         - `JsonValue type = "tool_definition"`
 
@@ -17670,7 +17720,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
               - `class BetaRequestToolRemovalBlock`
@@ -17793,7 +17843,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
               - `class BetaRequestToolRemovalBlock`
@@ -18892,6 +18942,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -19194,6 +19246,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -19493,6 +19547,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -19785,6 +19841,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -19985,6 +20043,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -20779,17 +20839,37 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               - `String`
 
-              - `List<BetaTextBlock>`
+              - `List<BetaMcpToolResultContent>`
 
-                - `JsonValue type = "text"`
+                - `class BetaTextBlock`
 
-                - `Optional<List<BetaTextCitation>> citations`
+                - `class BetaMcpToolResultImageBlock`
 
-                  Citations supporting the text block.
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                  - `JsonValue type = "image"`
 
-                - `String text`
+                  - `Source source`
+
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                      - `JsonValue type = "base64"`
+
+                      - `String data`
+
+                        format: byte
+
+                      - `MediaType mediaType`
+
+                        - `IMAGE_JPEG("image/jpeg")`
+
+                        - `IMAGE_PNG("image/png")`
+
+                        - `IMAGE_GIF("image/gif")`
+
+                        - `IMAGE_WEBP("image/webp")`
 
             - `boolean isError`
 
@@ -24034,6 +24114,8 @@ Create Agent
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -25865,6 +25947,8 @@ List Agents
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -26893,6 +26977,8 @@ Get Agent
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -27909,6 +27995,8 @@ Update Agent
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -29719,6 +29807,8 @@ Archive Agent
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -30748,6 +30838,8 @@ List Agent Versions
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -31768,6 +31860,8 @@ Create a new environment with the specified configuration.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -32235,6 +32329,8 @@ List environments with pagination support.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -32574,6 +32670,8 @@ Retrieve a specific environment by ID.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -32907,6 +33005,8 @@ Update an existing environment's configuration.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -33368,6 +33468,8 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -33562,6 +33664,8 @@ Archive an environment by ID. Archived environments cannot be used to create new
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -33903,6 +34007,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -34191,6 +34297,8 @@ Long poll for work items in the queue.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -34451,6 +34559,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -34720,6 +34830,8 @@ Record a heartbeat for a work item to maintain the lease.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -34928,6 +35040,8 @@ Stop a work item, initiating graceful or forced shutdown.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -35221,6 +35335,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -35481,6 +35597,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -35769,6 +35887,8 @@ Get statistics about the work queue for an environment.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -35971,6 +36091,8 @@ Create Session
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -38645,6 +38767,8 @@ List Sessions
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -40108,6 +40232,8 @@ Get Session
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -41564,6 +41690,8 @@ Update Session
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -43044,6 +43172,8 @@ Delete Session
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -43215,6 +43345,8 @@ Archive Session
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -44800,6 +44932,8 @@ List Events
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -48168,6 +48302,8 @@ Send Events
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -49162,6 +49298,8 @@ Stream Events
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -52567,6 +52705,8 @@ Add Session Resource
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -52775,6 +52915,8 @@ List Session Resources
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -53069,6 +53211,8 @@ Get Session Resource
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -53354,6 +53498,8 @@ Update Session Resource
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -53648,6 +53794,8 @@ Delete Session Resource
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -53849,6 +53997,8 @@ List Session Threads
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -54934,6 +55084,8 @@ Get Session Thread
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -56016,6 +56168,8 @@ Archive Session Thread
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -57107,6 +57261,8 @@ List Session Thread Events
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -60488,6 +60644,8 @@ Stream Session Thread Events
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -63895,6 +64053,8 @@ Create Deployment
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -65063,6 +65223,8 @@ List Deployments
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -65819,6 +65981,8 @@ Get Deployment
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -66569,6 +66733,8 @@ Update Deployment
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -67699,6 +67865,8 @@ Archive Deployment
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -68450,6 +68618,8 @@ Run Deployment Now
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -68853,6 +69023,8 @@ Pause Deployment
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -69604,6 +69776,8 @@ Unpause Deployment
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -70400,6 +70574,8 @@ List Deployment Runs
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -70809,6 +70985,8 @@ Get Deployment Run
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -71211,6 +71389,8 @@ Create a Vault
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -71443,6 +71623,8 @@ List Vaults
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -71657,6 +71839,8 @@ Retrieve a Vault
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -71865,6 +72049,8 @@ Update a Vault
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -72085,6 +72271,8 @@ Delete a Vault
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -72260,6 +72448,8 @@ Archive a Vault
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -72471,6 +72661,8 @@ Create a Credential
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -73002,6 +73194,8 @@ List Credentials
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -73343,6 +73537,8 @@ Retrieve a Credential
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -73682,6 +73878,8 @@ Update a Credential
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -74163,6 +74361,8 @@ Delete a Credential
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -74346,6 +74546,8 @@ Archive a Credential
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -74687,6 +74889,8 @@ Validate an MCP OAuth Credential
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -74959,6 +75163,8 @@ Create a Memory Store
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -75228,6 +75434,8 @@ List Memory Stores
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -75453,6 +75661,8 @@ Retrieve a Memory Store
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -75676,6 +75886,8 @@ Update a Memory Store
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -75921,6 +76133,8 @@ Delete a Memory Store
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -76098,6 +76312,8 @@ Archive a Memory Store
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -76328,6 +76544,8 @@ Create a Memory
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -76616,6 +76834,8 @@ List Memories
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -76883,6 +77103,8 @@ Retrieve a Memory
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -77132,6 +77354,8 @@ Update a Memory
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -77401,6 +77625,8 @@ Delete a Memory
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -77638,6 +77864,8 @@ List Memory Versions
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -77973,6 +78201,8 @@ Retrieve a Memory Version
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -78300,6 +78530,8 @@ Redact a Memory Version
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -78621,6 +78853,8 @@ Upload File
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -78913,6 +79147,8 @@ List Files
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -79174,6 +79410,8 @@ Download File
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -79356,6 +79594,8 @@ Get File Metadata
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -79613,6 +79853,8 @@ Delete File
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -79808,6 +80050,8 @@ Create Skill
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -80112,6 +80356,8 @@ List Skills
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -80370,6 +80616,8 @@ Get Skill
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -80623,6 +80871,8 @@ Delete Skill
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -80825,6 +81075,8 @@ Create Skill Version
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -81088,6 +81340,8 @@ List Skill Versions
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -81321,6 +81575,8 @@ Download a skill version's content as a zip archive.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -81487,6 +81743,8 @@ Get Skill Version
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -81719,6 +81977,8 @@ Delete Skill Version
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -83938,6 +84198,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -84513,6 +84775,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -84992,6 +85256,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -85477,6 +85743,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -86009,6 +86277,8 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -86186,6 +86456,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -86375,6 +86647,8 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -86583,6 +86857,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -86808,6 +87084,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -87028,6 +87306,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -87200,6 +87480,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -87770,6 +88052,8 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -88351,6 +88635,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -88916,6 +89202,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -89346,6 +89634,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -89770,6 +90060,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -90196,6 +90488,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -90617,6 +90911,8 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -90824,6 +91120,8 @@ Fetches a tunnel by ID.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -91037,6 +91335,8 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -91244,6 +91544,8 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -91446,6 +91748,8 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -91628,6 +91932,8 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -91819,6 +92125,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -92042,6 +92350,8 @@ Fetches a tunnel certificate by ID.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -92270,6 +92580,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -92487,6 +92799,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -92776,6 +93090,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -93091,6 +93407,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -93401,6 +93719,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -93856,6 +94176,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -94088,6 +94410,8 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -94948,17 +95272,37 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                   - `String`
 
-                  - `List<BetaTextBlock>`
+                  - `List<BetaMcpToolResultContent>`
 
-                    - `JsonValue type = "text"`
+                    - `class BetaTextBlock`
 
-                    - `Optional<List<BetaTextCitation>> citations`
+                    - `class BetaMcpToolResultImageBlock`
 
-                      Citations supporting the text block.
+                      An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                      The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                      - `JsonValue type = "image"`
 
-                    - `String text`
+                      - `Source source`
+
+                        The image's media type and base64 data.
+
+                        - `class BetaBase64ImageSource`
+
+                          - `JsonValue type = "base64"`
+
+                          - `String data`
+
+                            format: byte
+
+                          - `MediaType mediaType`
+
+                            - `IMAGE_JPEG("image/jpeg")`
+
+                            - `IMAGE_PNG("image/png")`
+
+                            - `IMAGE_GIF("image/gif")`
+
+                            - `IMAGE_WEBP("image/webp")`
 
                 - `boolean isError`
 
@@ -100028,6 +100372,8 @@ matched as the JWT's `iss` claim and is not fetched.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -100442,6 +100788,8 @@ Archived issuers are excluded unless `include_archived=true`.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -100764,6 +101112,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -101089,6 +101439,8 @@ session.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -101497,6 +101849,8 @@ issuer cannot be changed), or recreate them against another issuer.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -101834,6 +102188,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -102241,6 +102597,8 @@ unless `include_archived=true`.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -102569,6 +102927,8 @@ Retrieve a federation rule by its ID (`fdrl_...`).
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -102909,6 +103269,8 @@ Console session.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -103294,6 +103656,8 @@ other scopes require a Console session.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -103637,6 +104001,8 @@ other scopes require a Console session.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -103861,6 +104227,8 @@ rules with `applies_to_all_workspaces` or a legacy single
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -104066,6 +104434,8 @@ Console session.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -104830,6 +105200,8 @@ create `developer`-role service accounts.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -105105,6 +105477,8 @@ archived service accounts.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -105340,6 +105714,8 @@ Retrieve a service account by its ID (`svac_...`).
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -105574,6 +105950,8 @@ interactive credential (a user OAuth token or a Console session).
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -105832,6 +106210,8 @@ those rules first or change their target to another service account.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -106083,6 +106463,8 @@ rejected.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -106329,6 +106711,8 @@ page to recover.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -106546,6 +106930,8 @@ to the implicit `workspace_user` membership. Archived workspaces return
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -106729,6 +107115,8 @@ as `pending_configuration` and verified when activated.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -107139,6 +107527,8 @@ List the organization's External Storage, newest first.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -107448,6 +107838,8 @@ Get one External Storage in the organization.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -107761,6 +108153,8 @@ Rename External Storage or clear its name, in any status.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -108093,6 +108487,8 @@ get the storage: if `status.removal_started` is true, delete it again later to f
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -108289,6 +108685,8 @@ check.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -108634,6 +109032,8 @@ Your organization must have proved that it owns the project.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -109204,6 +109604,8 @@ Your organization must have proved that it owns the project. Only one organizati
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -110285,6 +110687,8 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -110564,6 +110968,8 @@ List Workspaces
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -110895,6 +111301,8 @@ Create Workspace
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -111362,6 +111770,8 @@ Get Workspace
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -111687,6 +112097,8 @@ Update Workspace
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -112168,6 +112580,8 @@ Archive Workspace
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -113501,6 +113915,8 @@ omitted from the results.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -113714,6 +114130,8 @@ accounts cannot be added and are rejected.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -113948,6 +114366,8 @@ account returns 404.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -114162,6 +114582,8 @@ rejected.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -114390,6 +114812,8 @@ membership. Archived workspaces return 400.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -114778,6 +115202,8 @@ organization reads the state inherited from the parent's configuration.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -114979,6 +115405,8 @@ has a feature that requires it. The error message says which feature.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -115194,6 +115622,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -115436,6 +115866,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -118381,6 +118813,8 @@ returns a 400 error.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -119189,6 +119623,8 @@ returns a 400 error.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -121234,6 +121670,8 @@ Anthropic account team.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -121952,6 +122390,8 @@ come in a fixed order that is not creation order.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -125550,6 +125990,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -126044,6 +126486,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -126508,6 +126952,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -127042,6 +127488,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -127500,6 +127948,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -127714,6 +128164,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -128152,6 +128604,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -128537,6 +128991,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -128941,6 +129397,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -129148,6 +129606,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -129399,6 +129859,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -129668,6 +130130,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -129916,6 +130380,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -130171,6 +130637,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -130449,6 +130917,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -130721,6 +131191,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -131018,6 +131490,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -131309,6 +131783,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -131646,6 +132122,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -132020,6 +132498,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -132407,6 +132887,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -132664,6 +133146,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -132982,6 +133466,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -133323,6 +133809,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -133676,6 +134164,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -134041,6 +134531,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -134344,6 +134836,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -134569,6 +135063,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -134802,6 +135298,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -135034,6 +135532,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -135213,6 +135713,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -135623,6 +136125,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -135988,6 +136492,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -136351,6 +136857,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -136752,6 +137260,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -136921,6 +137431,8 @@ Send one test span, named `anthropic.test`, to the destination with its register
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -137126,6 +137638,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -137325,6 +137839,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -137523,6 +138039,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -137707,6 +138225,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -138004,6 +138524,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -138247,6 +138769,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -138482,6 +139006,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -138759,6 +139285,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -138950,6 +139478,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -139145,6 +139675,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -139363,6 +139895,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -139605,6 +140139,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -139820,6 +140356,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -140054,6 +140592,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -140252,6 +140792,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -140477,6 +141019,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -140687,6 +141231,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -140943,6 +141489,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -141160,6 +141708,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -141402,6 +141952,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -141674,6 +142226,8 @@ A write that returns `503` may have applied. Retrying it is safe.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -141865,6 +142419,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -142058,6 +142614,8 @@ A write that returns `503` may have applied. Retrying it is safe.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -142273,6 +142831,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -142761,6 +143321,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -143211,6 +143773,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -143648,6 +144212,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -144108,6 +144674,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -144324,6 +144892,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -144775,6 +145345,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -145215,6 +145787,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -145686,6 +146260,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -145910,6 +146486,8 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and G
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -146128,6 +146706,8 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -146366,6 +146946,8 @@ Get the identifiers of the Plugins a Bundle holds.
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -146562,6 +147144,8 @@ Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null o
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -146798,6 +147382,8 @@ Get the GitHub repositories a Bundle grants Claude write access or read-only acc
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -147002,6 +147588,8 @@ Replace the GitHub repositories a Bundle grants Claude write access or read-only
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -147272,6 +147860,8 @@ List the Slack channels and Slack workspaces a Bundle is attached to, newest fir
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -147502,6 +148092,8 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -147739,6 +148331,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -147973,6 +148567,8 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -148173,6 +148769,8 @@ Create Agent
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -150038,6 +150636,8 @@ List Agents
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -150340,6 +150940,8 @@ Get Agent
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -151412,6 +152014,8 @@ Update Agent
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -153251,6 +153855,8 @@ Archive Agent
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -154335,6 +154941,8 @@ List Agent Versions
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -154631,6 +155239,8 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -157320,6 +157930,8 @@ List Sessions
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -157624,6 +158236,8 @@ Get Session
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -159150,6 +159764,8 @@ Update Session
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -160695,6 +161311,8 @@ Delete Session
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -160865,6 +161483,8 @@ Archive Session
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -162511,6 +163131,8 @@ Lists the session's events. The result of a built-in tool call can be a `user.to
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -165572,6 +166194,8 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -166614,6 +167238,8 @@ Streams the session's events. The result of a built-in tool call can be a `user.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -169733,6 +170359,8 @@ List Session Threads
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -170820,6 +171448,8 @@ Get Session Thread
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -171905,6 +172535,8 @@ Archive Session Thread
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -173003,6 +173635,8 @@ Lists the thread's events. The result of a built-in tool call can be a `user.too
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -176079,6 +176713,8 @@ Streams the thread's events. The result of a built-in tool call can be a `user.t
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -179190,6 +179826,8 @@ Create a Memory Store
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -179545,6 +180183,8 @@ List Memory Stores
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -179762,6 +180402,8 @@ Retrieve a Memory Store
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -180068,6 +180710,8 @@ Update a Memory Store
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -180395,6 +181039,8 @@ Delete a Memory Store
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -180567,6 +181213,8 @@ Archive a Memory Store
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -180882,6 +181530,8 @@ Create a Memory
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -181166,6 +181816,8 @@ List Memories
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -181430,6 +182082,8 @@ Retrieve a Memory
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -181676,6 +182330,8 @@ Update a Memory
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -181940,6 +182596,8 @@ Delete a Memory
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -182174,6 +182832,8 @@ List Memory Versions
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -182553,6 +183213,8 @@ Retrieve a Memory Version
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -182923,6 +183585,8 @@ Redact a Memory Version
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 

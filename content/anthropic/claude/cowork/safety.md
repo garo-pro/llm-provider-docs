@@ -83,13 +83,13 @@ When you type into a page in the built-in browser or Claude in Chrome, Claude is
 
 The links Claude can fetch without asking depend on your permission mode. Check [Answer when Claude asks to fetch a web page](https://claude.com/docs/cowork/guide/web-links.md) for how it works in tasks that run on your computer.
 
-Network egress permissions don't apply to web fetch, [web search](https://support.claude.com/en/articles/10684626), or MCPs, including Claude in Chrome. Team and Enterprise owners can turn off web search in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). They can also turn off Claude in Chrome in [**Organization settings**](https://claude.ai/admin-settings/browser-extension).
+Network egress permissions don't apply to web fetch, [web search](https://support.claude.com/en/articles/10684626), [artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), or MCPs, including Claude in Chrome. Team and Enterprise owners can turn off web search in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). They can also turn off Claude in Chrome in [**Organization settings**](https://claude.ai/admin-settings/browser-extension).
 
 ### Connectors, extensions, and plugins
 
 Local MCP servers bundled with plugins and desktop extensions run on your computer with the same permissions as any other program you run. Stick to verified extensions from the Claude Desktop directory, and carefully evaluate the permissions any extension or plugin requests before installing. Check [Connector verification](https://claude.com/docs/connectors/verification.md) for what each label means.
 
-On Enterprise plans, your organization can turn on [skill and plugin scanning](https://claude.com/docs/plugins/scanning.md) to check for malicious content at install.
+On Enterprise plans with [skill and plugin scanning](https://claude.com/docs/plugins/scanning.md) turned on, Claude blocks a skill or plugin that fails the scan, unless someone [allows the version](https://claude.com/docs/plugins/scanning.md#allow-a-version-past-the-scan). Check [What gets scanned](https://claude.com/docs/plugins/scanning.md#what-gets-scanned) for which ones are checked for signs of misuse.
 
 ### Apps on your screen
 

@@ -6,7 +6,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -1165,10 +1165,10 @@ Any `thinking` block with text is then a progress update, so render those blocks
 Handle progress updates as follows:
 
 * **Don’t expect one at every step:** A tool call has at most one update, with or without [interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#interleaved-thinking). A model might write fewer at higher [effort](https://platform.claude.com/docs/en/build-with-claude/effort) and in long tool chains. To prompt for more, find your model’s guide in [Model-specific guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#model-specific-guidance).
-* **Skip empty blocks:** A progress-update block can be empty with any display setting.
+* **Don’t display empty blocks:** A progress-update block can be empty with any display setting.
 * **Allow for any length:** The summary of a note is normally a sentence or two, but that isn’t guaranteed.
 * **Expect a pause when you stream:** Several seconds can pass before a progress-update block opens. For the events, see [Streaming thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#streaming-thinking).
-* **Pass the blocks back unchanged:** The model gets the full note that it wrote, not the summary. The full note is also what counts toward your output tokens.
+* **Pass every block back unchanged:** Include the empty ones. The model gets the full note that it wrote, not the summary. The full note is also what counts toward your output tokens.
 
 Without its beta header, `"updates"` returns the same 400 `invalid_request_error` as an unknown value. To send the header on a cloud platform, see [Beta features on other platforms](https://platform.claude.com/docs/en/api/beta-headers#beta-features-on-other-platforms).
 
@@ -1465,23 +1465,21 @@ Thinking is available on every model and eligible for zero data retention and HI
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)**: On by default. `thinking: {"type": "disabled"}` turns it off on models that accept that value. Where it is off by default, set `thinking` to turn it on.
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Always on. Managed Agents sets the thinking configuration; the agent definition has no `thinking` field.
 
-* Availability: On by default
-* Usage: `thinking: {"type": "disabled"}` turns it off on models that accept that value. Where it is off by default, set `thinking` to turn it on.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | All supported platforms |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Available | All models |
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Always on
-* Usage: Managed Agents sets the thinking configuration; the agent definition has no `thinking` field.
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | All models |
 
 ### Data handling
 
@@ -1489,7 +1487,7 @@ Thinking is available on every model and eligible for zero data retention and HI
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 
 Applicable endpoints:
 

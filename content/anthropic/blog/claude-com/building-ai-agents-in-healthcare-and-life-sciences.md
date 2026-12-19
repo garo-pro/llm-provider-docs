@@ -9,7 +9,7 @@ AI agents are delivering measurable results in healthcare and life sciences whil
 
 In healthcare and life sciences, AI is proving its worth where it matters most: real-world patient outcomes.
 
-AI agents are delivering measurable efficiency gains: [16,000 hours](https://aws.amazon.com/solutions/case-studies/pfizer-PACT-case-study/) of annual research time saved at Pfizer and clinical documentation study delivered in hours, not weeks at [Novo Nordisk](https://www.anthropic.com/news/driving-ai-transformation-with-claude).
+AI agents are delivering measurable efficiency gains: [16,000 hours](https://aws.amazon.com/solutions/case-studies/pfizer-PACT-case-study/) of annual research time saved at Pfizer.
 
 For technical leaders evaluating their agentic investments, these production implementations demonstrate concrete ROI. The question isn't whether to build agents—it's how to architect systems that meet healthcare's unique regulatory requirements and clinical safety standards while delivering real results.
 
@@ -30,10 +30,6 @@ AI-powered healthcare agents are already delivering real-world results in areas 
 ### Research acceleration and drug development
 
 [Pfizer](https://aws.amazon.com/solutions/case-studies/pfizer-PACT-case-study/) reduced annual research time by 16,000 hours using Claude to handle literature review, data synthesis, and documentation, freeing researchers to focus on scientific problem-solving rather than tedious workflow management. For organizations facing pressure to accelerate drug development timelines while managing costs, this productivity gain demonstrates measurable ROI.
-
-### Administrative workflow automation
-
-[Novo Nordisk](https://www.claude.com/customers/novo-nordisk) automated clinical study report generation using Claude, reducing documentation production from 10+ weeks to 10 minutes. The pharmaceutical company built NovoScribe, an AI-powered platform using Claude Code and MongoDB Atlas, to handle regulatory documents that previously required entire departments. Clinical study reports—comprehensive trial summaries running up to 300 pages—now generate automatically while maintaining regulatory compliance standards. Staff writers who previously averaged 2.3 reports annually can now produce documentation in minutes rather than months.
 
 ## **Healthcare-specific considerations**
 
@@ -97,7 +93,7 @@ The goal is creating AI agents that make excellent clinicians even better, not r
 
 ## **Implementation strategy**
 
-Production implementations at Pfizer and Novo Nordisk demonstrate specific efficiency gains: 16,000 hours of annual research time saved, automated processing of thousands of daily referrals, and 40-50% improvements in quality control workflows. How do you build and deploy agents that deliver similar results while meeting regulatory requirements and clinical safety standards?
+Production implementations at Pfizer demonstrate specific efficiency gains: 16,000 hours of annual research time saved, automated processing of thousands of daily referrals, and 40-50% improvements in quality control workflows. How do you build and deploy agents that deliver similar results while meeting regulatory requirements and clinical safety standards?
 
 ### Where to start
 
@@ -154,7 +150,7 @@ The observability and human-in-the-loop mechanisms you built for simpler use cas
 
 ## **Driving AI transformation at scale**
 
-For technical leaders evaluating agent investments, production implementations at Pfizer, Novo Nordisk, and other organizations demonstrate measurable efficiency gains across research, administrative workflows, quality control, and regulatory documentation.
+For technical leaders evaluating agent investments, production implementations at Pfizer and other organizations demonstrate measurable efficiency gains across research, administrative workflows, quality control, and regulatory documentation.
 
 - **Success requires thoughtful implementation** that balances technological capability with the unique challenges to the healthcare industry. This approach delivers quick wins that build confidence while establishing the technical foundation needed for evolving into more sophisticated agent initiatives.
 - **Evaluate whether your workflows have sufficient complexity to warrant agent architectur** e. As a general rule of thumb, some organizations achieve better ROI with simpler automation solutions that address their specific problems more efficiently than full agent implementations.

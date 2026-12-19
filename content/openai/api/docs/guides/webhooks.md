@@ -18,7 +18,7 @@ View the full list of webhook events.
 
 
 
-Below are examples of servers capable of ingesting webhooks from OpenAI, specifically for the [`response.completed`](https://developers.openai.com/api/reference/resources/webhooks) event.
+Below are examples of servers capable of ingesting webhooks from OpenAI, specifically for the [`response.completed`](https://developers.openai.com/api/reference/resources/webhooks#response.completed) event.
 
 For the Ruby examples, install the required dependencies with
 `gem install openai webrick`, then set `OPENAI_API_KEY` and

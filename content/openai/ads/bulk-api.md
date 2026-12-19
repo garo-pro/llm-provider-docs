@@ -142,6 +142,15 @@ allow up to `2,048` characters. Campaigns support up to `2,500` location IDs,
 and ad groups support up to `2,000` context hints. See
 [Location Targeting](https://developers.openai.com/ads/location-targeting) for location IDs.
 
+For eligible ad groups on enrolled self-serve accounts, `ad_group.create` can
+select `target_cpc` and use `max_bid_micros` as the average CPC goal. Before
+activation, use the operation result's `resource_id` to retrieve the ad group
+and [check the saved strategy and amount](https://developers.openai.com/ads/bidding-and-budgets#target-bidding)
+in `bidding_config`.
+
+On self-serve accounts, `ad_group.update` with `max_bid_micros` changes the
+Max CPC or Target CPC amount without changing the bidding strategy.
+
 When updating an ad creative, include `title`, `body`, `target_url`, and
 `file_id`. For example, pause an existing ad:
 

@@ -80,7 +80,7 @@ These steps apply to the Claude for Android, listed on Google Play as Claude by 
 
 ## What happens when you delete a conversation
 
-When you delete a conversation, it's removed from your conversation history immediately and deleted from our back-end systems within 30 days. Other data associated with your account, like your projects and account information, is kept until you delete it or delete your account.
+When you delete a conversation, it's removed from your conversation history immediately and deleted from our back-end systems within 30 days. Other data associated with your account, like your projects and account information, is kept until you delete it or delete your account. Claude Duet has its own way to delete data. Learn more about **[deleting your Claude Duet data](https://support.claude.com/en/articles/17631495#h_74900eacac)**.
 
 Learn more about **[how Anthropic deletes your data](https://privacy.claude.com/en/articles/7996878-can-you-delete-data-sent-via-claude)**.
 

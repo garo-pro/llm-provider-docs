@@ -127,6 +127,8 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -334,6 +336,8 @@ Fetches a tunnel by ID.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -547,6 +551,8 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -754,6 +760,8 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -956,6 +964,8 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1138,6 +1148,8 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -1380,6 +1392,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1602,6 +1616,8 @@ Fetches a tunnel certificate by ID.
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -1830,6 +1846,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
+
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
@@ -2047,6 +2065,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
     - `EFS_2026_10_01("efs-2026-10-01")`
 
     - `GOOGLE_MANAGED_DATA_CONTROLS_2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 

@@ -46,6 +46,7 @@ Use this as a compact map of the Ads docs. Each page has a Markdown twin at `/ad
 
 ## Conversions Api
 - [Conversions API](https://developers.openai.com/ads/conversions-api.md): Server-to-server conversion events.
+- [Preserve OpenAI click IDs](https://developers.openai.com/ads/conversions-api/preserve-click-ids.md): Capture the OpenAI click reference and send it with related Conversions API events.
 
 ## Creative Assets
 - [Upload creative assets](https://developers.openai.com/ads/creative-assets.md): Upload images for ad creatives or account icons, or upload customer lists for custom audiences. Use the returned file IDs in those workflows.

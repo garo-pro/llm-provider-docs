@@ -20,12 +20,12 @@
 - [Building guardrails for agents](https://openai.github.io/openai-agents-python/guardrails/): Guide to implementing safeguards and guardrails in agent applications.
 - [Computer Use API — starter app](https://github.com/openai/openai-cua-sample-app): Sample app showcasing Computer Use API integration.
 - [Conversation state guide](https://platform.openai.com/docs/guides/conversation-state?api-mode=responses): Guide for managing conversation state with the Responses API.
+- [Create a model response](https://developers.openai.com/api/reference/resources/responses/methods/create): See request parameters and examples for the Responses API.
 - [OpenAI models page](https://platform.openai.com/docs/models): Overview of the models available on the OpenAI platform.
 - [Orchestrating multiple agents](https://openai.github.io/openai-agents-python/multi_agent/): Guide to coordinating multiple agents with shared context.
 - [Realtime agent demo](https://vimeo.com/1105243382): Video introduction to the TypeScript Agents SDK.
 - [Realtime tool delegation guide](https://openai.github.io/openai-agents-js/guides/voice-agents/build/#delegation-through-tools): Guide on delegating tasks through tools in realtime agents.
 - [Responses API — tools and features](https://vimeo.com/1105245596): Overview video of available tools and capabilities in the Responses API.
-- [Responses guide](https://platform.openai.com/docs/api-reference/responses): Introduction to the Responses API and its endpoints.
 - [Responses starter app](https://github.com/openai/openai-responses-starter-app): Starter application demonstrating OpenAI Responses API with tools.
 - [Responses vs. chat completions guide](https://platform.openai.com/docs/guides/responses-vs-chat-completions): Comparison of the Responses API and Chat Completions.
 - [Tools overview guide](https://openai.github.io/openai-agents-js/guides/voice-agents/build/#delegation-through-tools): Guide covering realtime delegation through tools.

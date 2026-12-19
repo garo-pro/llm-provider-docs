@@ -152,6 +152,9 @@ yourself and pass it with the server event when it is available to support click
 matching. View-through attribution does not require a separate request or
 event field.
 
+See [Preserve OpenAI click IDs](https://developers.openai.com/ads/conversions-api/preserve-click-ids) for
+how to capture, store, and forward the click ID with related events.
+
 ### Event data
 
 Each `events[].data` object supports the following fields. The available fields

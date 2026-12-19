@@ -319,7 +319,7 @@ curl "https://api.openai.com/v1/responses" \
 
 ## Uploading files
 
-The following example uploads a file with the [Files API](https://developers.openai.com/api/reference/resources/files), then references its file ID in a request to the model.
+The following example uploads a file with the [Files API](https://developers.openai.com/api/reference/resources/files/methods/create), then references its file ID in a request to the model.
 
 
 
@@ -843,7 +843,7 @@ Keep these constraints in mind when you use file inputs:
 - **Token usage:** PDF parsing includes both extracted text and page images in context, which can increase token usage. In the Responses API, set `detail` to `auto` (the default), `low`, or `high` to control the amount of visual detail for PDF page images. Before deploying at scale, review pricing and token implications. [More on pricing](https://developers.openai.com/api/docs/pricing.md).
 - **File size limits:** A single request can include more than one file, but each file must be under 50 MB. The combined limit across all files in the request is 50 MB.
 - PDF parsing with text and page images requires a [model that accepts image inputs](https://developers.openai.com/api/docs/models).
-- **File upload purpose:** You can upload files with any supported [purpose](https://developers.openai.com/api/reference/resources/files/methods/create#files-create-purpose), but use `user_data` for files you plan to pass as model inputs.
+- **File upload purpose:** You can upload files with any supported [purpose](https://developers.openai.com/api/reference/resources/files/methods/create#%28resource%29%20files%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20purpose%20%3E%20%28schema%29), but use `user_data` for files you plan to pass as model inputs.
 
 ## Full list of accepted file types
 
@@ -875,7 +875,7 @@ Use the Playground to develop and iterate on prompts with file inputs.
 
 
 
-  [Full API reference](https://developers.openai.com/api/reference/resources/responses)
+  [Full API reference](https://developers.openai.com/api/reference/resources/responses/methods/create)
 
 Check out the API reference for more options.
 

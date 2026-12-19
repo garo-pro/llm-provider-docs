@@ -1142,19 +1142,25 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
               - `string`
 
-              - `IReadOnlyList<BetaTextBlockParam>`
+              - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-                - `JsonElement Type = "text"`
+                - `class BetaTextBlockParam`
 
-                - `required string Text`
+                - `class BetaMcpToolResultImageBlockParam`
 
-                  minLength: 1
+                  An image from an MCP tool's result, sent back from an earlier response.
 
-                - `BetaCacheControlEphemeral? CacheControl`
+                  - `JsonElement Type = "image"`
 
-                  Create a cache control breakpoint at this content block.
+                  - `required BetaMcpToolResultImageBlockParamSource Source`
 
-                - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                  - `BetaImageTransformationsParam? Transformations`
+
+                    Configures the transformations the server applies to this image before the model observes it.
 
             - `bool IsError`
 
@@ -1212,7 +1218,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
                 - `JsonElement Type = "tool_addition"`
@@ -1256,7 +1262,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
                     A tool defined by value: `definition` is a `tools` entry (any kind
                     `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                    also requires the `mcp-client-2026-09-15` beta.
+                    also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                     - `JsonElement Type = "tool_definition"`
 
@@ -3332,7 +3338,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -3455,7 +3461,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -3984,6 +3990,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -4768,17 +4776,37 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
         - `string`
 
-        - `IReadOnlyList<BetaTextBlock>`
+        - `IReadOnlyList<BetaMcpToolResultContent>`
 
-          - `JsonElement Type = "text"`
+          - `class BetaTextBlock`
 
-          - `required IReadOnlyList<BetaTextCitation>? Citations`
+          - `class BetaMcpToolResultImageBlock`
 
-            Citations supporting the text block.
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+            - `JsonElement Type = "image"`
 
-          - `required string Text`
+            - `required BetaMcpToolResultImageBlockSource Source`
+
+              The image's media type and base64 data.
+
+              - `class BetaBase64ImageSource`
+
+                - `JsonElement Type = "base64"`
+
+                - `required string Data`
+
+                  format: byte
+
+                - `required MediaType MediaType`
+
+                  - `ImageJpeg("image/jpeg")`
+
+                  - `ImagePng("image/png")`
+
+                  - `ImageGif("image/gif")`
+
+                  - `ImageWebP("image/webp")`
 
       - `required bool IsError`
 
@@ -9492,19 +9520,25 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
               - `string`
 
-              - `IReadOnlyList<BetaTextBlockParam>`
+              - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-                - `JsonElement Type = "text"`
+                - `class BetaTextBlockParam`
 
-                - `required string Text`
+                - `class BetaMcpToolResultImageBlockParam`
 
-                  minLength: 1
+                  An image from an MCP tool's result, sent back from an earlier response.
 
-                - `BetaCacheControlEphemeral? CacheControl`
+                  - `JsonElement Type = "image"`
 
-                  Create a cache control breakpoint at this content block.
+                  - `required BetaMcpToolResultImageBlockParamSource Source`
 
-                - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                  - `BetaImageTransformationsParam? Transformations`
+
+                    Configures the transformations the server applies to this image before the model observes it.
 
             - `bool IsError`
 
@@ -9562,7 +9596,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
                 - `JsonElement Type = "tool_addition"`
@@ -9606,7 +9640,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                     A tool defined by value: `definition` is a `tools` entry (any kind
                     `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                    also requires the `mcp-client-2026-09-15` beta.
+                    also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                     - `JsonElement Type = "tool_definition"`
 
@@ -11682,7 +11716,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -11805,7 +11839,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `class BetaRequestToolRemovalBlock`
@@ -12205,6 +12239,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -13954,19 +13990,25 @@ Console.WriteLine(betaMessageTokensCount);
 
           - `string`
 
-          - `IReadOnlyList<BetaTextBlockParam>`
+          - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-            - `JsonElement Type = "text"`
+            - `class BetaTextBlockParam`
 
-            - `required string Text`
+            - `class BetaMcpToolResultImageBlockParam`
 
-              minLength: 1
+              An image from an MCP tool's result, sent back from an earlier response.
 
-            - `BetaCacheControlEphemeral? CacheControl`
+              - `JsonElement Type = "image"`
 
-              Create a cache control breakpoint at this content block.
+              - `required BetaMcpToolResultImageBlockParamSource Source`
 
-            - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                The image's media type and base64 data.
+
+                - `class BetaBase64ImageSource`
+
+              - `BetaImageTransformationsParam? Transformations`
+
+                Configures the transformations the server applies to this image before the model observes it.
 
         - `bool IsError`
 
@@ -14024,7 +14066,7 @@ Console.WriteLine(betaMessageTokensCount);
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
             - `JsonElement Type = "tool_addition"`
@@ -14068,7 +14110,7 @@ Console.WriteLine(betaMessageTokensCount);
 
                 A tool defined by value: `definition` is a `tools` entry (any kind
                 `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                also requires the `mcp-client-2026-09-15` beta.
+                also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                 - `JsonElement Type = "tool_definition"`
 
@@ -16144,7 +16186,7 @@ Console.WriteLine(betaMessageTokensCount);
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
       - `class BetaRequestToolRemovalBlock`
@@ -25562,7 +25604,7 @@ Console.WriteLine(betaMessageTokensCount);
       instead be a reference to a tool defined earlier in `messages`, or a
       `tool_definition` object that carries an inline tool definition in
       `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-      definition also requires the `mcp-client-2026-09-15` beta. The tool is
+      definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
       offered to the model from this point in the conversation onward.
 
       - `JsonElement Type = "tool_addition"`
@@ -25606,7 +25648,7 @@ Console.WriteLine(betaMessageTokensCount);
 
           A tool defined by value: `definition` is a `tools` entry (any kind
           `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-          also requires the `mcp-client-2026-09-15` beta.
+          also requires `mcp-client-2026-09-15` or a later MCP beta.
 
           - `JsonElement Type = "tool_definition"`
 
@@ -30983,17 +31025,37 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `string`
 
-      - `IReadOnlyList<BetaTextBlock>`
+      - `IReadOnlyList<BetaMcpToolResultContent>`
 
-        - `JsonElement Type = "text"`
+        - `class BetaTextBlock`
 
-        - `required IReadOnlyList<BetaTextCitation>? Citations`
+        - `class BetaMcpToolResultImageBlock`
 
-          Citations supporting the text block.
+          An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-          The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+          - `JsonElement Type = "image"`
 
-        - `required string Text`
+          - `required BetaMcpToolResultImageBlockSource Source`
+
+            The image's media type and base64 data.
+
+            - `class BetaBase64ImageSource`
+
+              - `JsonElement Type = "base64"`
+
+              - `required string Data`
+
+                format: byte
+
+              - `required MediaType MediaType`
+
+                - `ImageJpeg("image/jpeg")`
+
+                - `ImagePng("image/png")`
+
+                - `ImageGif("image/gif")`
+
+                - `ImageWebP("image/webp")`
 
     - `required bool IsError`
 
@@ -34302,19 +34364,25 @@ Console.WriteLine(betaMessageTokensCount);
 
       - `string`
 
-      - `IReadOnlyList<BetaTextBlockParam>`
+      - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-        - `JsonElement Type = "text"`
+        - `class BetaTextBlockParam`
 
-        - `required string Text`
+        - `class BetaMcpToolResultImageBlockParam`
 
-          minLength: 1
+          An image from an MCP tool's result, sent back from an earlier response.
 
-        - `BetaCacheControlEphemeral? CacheControl`
+          - `JsonElement Type = "image"`
 
-          Create a cache control breakpoint at this content block.
+          - `required BetaMcpToolResultImageBlockParamSource Source`
 
-        - `IReadOnlyList<BetaTextCitationParam>? Citations`
+            The image's media type and base64 data.
+
+            - `class BetaBase64ImageSource`
+
+          - `BetaImageTransformationsParam? Transformations`
+
+            Configures the transformations the server applies to this image before the model observes it.
 
     - `bool IsError`
 
@@ -34372,7 +34440,7 @@ Console.WriteLine(betaMessageTokensCount);
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
         - `JsonElement Type = "tool_addition"`
@@ -34416,7 +34484,7 @@ Console.WriteLine(betaMessageTokensCount);
 
             A tool defined by value: `definition` is a `tools` entry (any kind
             `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-            also requires the `mcp-client-2026-09-15` beta.
+            also requires `mcp-client-2026-09-15` or a later MCP beta.
 
             - `JsonElement Type = "tool_definition"`
 
@@ -36492,7 +36560,7 @@ Console.WriteLine(betaMessageTokensCount);
     instead be a reference to a tool defined earlier in `messages`, or a
     `tool_definition` object that carries an inline tool definition in
     `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-    definition also requires the `mcp-client-2026-09-15` beta. The tool is
+    definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
     offered to the model from this point in the conversation onward.
 
   - `class BetaRequestToolRemovalBlock`
@@ -38917,141 +38985,600 @@ Console.WriteLine(betaMessageTokensCount);
 
     - `string`
 
-    - `IReadOnlyList<BetaTextBlock>`
+    - `IReadOnlyList<BetaMcpToolResultContent>`
 
-      - `JsonElement Type = "text"`
+      - `class BetaTextBlock`
 
-      - `required IReadOnlyList<BetaTextCitation>? Citations`
+        - `JsonElement Type = "text"`
 
-        Citations supporting the text block.
+        - `required IReadOnlyList<BetaTextCitation>? Citations`
 
-        The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+          Citations supporting the text block.
 
-        - `class BetaCitationCharLocation`
+          The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
 
-          - `JsonElement Type = "char_location"`
+          - `class BetaCitationCharLocation`
 
-          - `required string CitedText`
+            - `JsonElement Type = "char_location"`
 
-          - `required long DocumentIndex`
+            - `required string CitedText`
 
-            minimum: 0
+            - `required long DocumentIndex`
 
-          - `required string? DocumentTitle`
+              minimum: 0
 
-          - `required long EndCharIndex`
+            - `required string? DocumentTitle`
 
-          - `required string? FileID`
+            - `required long EndCharIndex`
 
-          - `required long StartCharIndex`
+            - `required string? FileID`
 
-            minimum: 0
+            - `required long StartCharIndex`
 
-        - `class BetaCitationPageLocation`
+              minimum: 0
 
-          - `JsonElement Type = "page_location"`
+          - `class BetaCitationPageLocation`
 
-          - `required string CitedText`
+            - `JsonElement Type = "page_location"`
 
-          - `required long DocumentIndex`
+            - `required string CitedText`
 
-            minimum: 0
+            - `required long DocumentIndex`
 
-          - `required string? DocumentTitle`
+              minimum: 0
 
-          - `required long EndPageNumber`
+            - `required string? DocumentTitle`
 
-          - `required string? FileID`
+            - `required long EndPageNumber`
 
-          - `required long StartPageNumber`
+            - `required string? FileID`
 
-            minimum: 1
+            - `required long StartPageNumber`
 
-        - `class BetaCitationContentBlockLocation`
+              minimum: 1
 
-          - `JsonElement Type = "content_block_location"`
+          - `class BetaCitationContentBlockLocation`
 
-          - `required string CitedText`
+            - `JsonElement Type = "content_block_location"`
 
-            The full text of the cited block range, concatenated.
+            - `required string CitedText`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `required long DocumentIndex`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            minimum: 0
+            - `required long DocumentIndex`
 
-          - `required string? DocumentTitle`
+              minimum: 0
 
-          - `required long EndBlockIndex`
+            - `required string? DocumentTitle`
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `required long EndBlockIndex`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `required string? FileID`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-          - `required long StartBlockIndex`
+            - `required string? FileID`
 
-            0-based index of the first cited block in the source's `content` array.
+            - `required long StartBlockIndex`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-        - `class BetaCitationsWebSearchResultLocation`
+              minimum: 0
 
-          - `JsonElement Type = "web_search_result_location"`
+          - `class BetaCitationsWebSearchResultLocation`
 
-          - `required string CitedText`
+            - `JsonElement Type = "web_search_result_location"`
 
-          - `required string EncryptedIndex`
+            - `required string CitedText`
 
-          - `required string? Title`
+            - `required string EncryptedIndex`
 
-            maxLength: 512
+            - `required string? Title`
 
-          - `required string Url`
+              maxLength: 512
 
-        - `class BetaCitationSearchResultLocation`
+            - `required string Url`
 
-          - `JsonElement Type = "search_result_location"`
+          - `class BetaCitationSearchResultLocation`
 
-          - `required string CitedText`
+            - `JsonElement Type = "search_result_location"`
 
-            The full text of the cited block range, concatenated.
+            - `required string CitedText`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `required long EndBlockIndex`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `required long EndBlockIndex`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `required long SearchResultIndex`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-            0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+            - `required long SearchResultIndex`
 
-            Counted separately from `document_index`; server-side web search results are not included in this count.
+              0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
 
-            minimum: 0
+              Counted separately from `document_index`; server-side web search results are not included in this count.
 
-          - `required string Source`
+              minimum: 0
 
-          - `required long StartBlockIndex`
+            - `required string Source`
 
-            0-based index of the first cited block in the source's `content` array.
+            - `required long StartBlockIndex`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-          - `required string? Title`
+              minimum: 0
 
-      - `required string Text`
+            - `required string? Title`
+
+        - `required string Text`
+
+      - `class BetaMcpToolResultImageBlock`
+
+        An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
+
+        - `JsonElement Type = "image"`
+
+        - `required BetaMcpToolResultImageBlockSource Source`
+
+          The image's media type and base64 data.
+
+          - `class BetaBase64ImageSource`
+
+            - `JsonElement Type = "base64"`
+
+            - `required string Data`
+
+              format: byte
+
+            - `required MediaType MediaType`
+
+              - `ImageJpeg("image/jpeg")`
+
+              - `ImagePng("image/png")`
+
+              - `ImageGif("image/gif")`
+
+              - `ImageWebP("image/webp")`
 
   - `required bool IsError`
 
   - `required string ToolUseID`
 
     pattern: ^[a-zA-Z0-9_-]+$
+
+### Beta MCP Tool Result Content
+
+- `class BetaMcpToolResultContent: union`
+
+  - `class BetaTextBlock`
+
+    - `JsonElement Type = "text"`
+
+    - `required IReadOnlyList<BetaTextCitation>? Citations`
+
+      Citations supporting the text block.
+
+      The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+
+      - `class BetaCitationCharLocation`
+
+        - `JsonElement Type = "char_location"`
+
+        - `required string CitedText`
+
+        - `required long DocumentIndex`
+
+          minimum: 0
+
+        - `required string? DocumentTitle`
+
+        - `required long EndCharIndex`
+
+        - `required string? FileID`
+
+        - `required long StartCharIndex`
+
+          minimum: 0
+
+      - `class BetaCitationPageLocation`
+
+        - `JsonElement Type = "page_location"`
+
+        - `required string CitedText`
+
+        - `required long DocumentIndex`
+
+          minimum: 0
+
+        - `required string? DocumentTitle`
+
+        - `required long EndPageNumber`
+
+        - `required string? FileID`
+
+        - `required long StartPageNumber`
+
+          minimum: 1
+
+      - `class BetaCitationContentBlockLocation`
+
+        - `JsonElement Type = "content_block_location"`
+
+        - `required string CitedText`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `required long DocumentIndex`
+
+          minimum: 0
+
+        - `required string? DocumentTitle`
+
+        - `required long EndBlockIndex`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `required string? FileID`
+
+        - `required long StartBlockIndex`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+      - `class BetaCitationsWebSearchResultLocation`
+
+        - `JsonElement Type = "web_search_result_location"`
+
+        - `required string CitedText`
+
+        - `required string EncryptedIndex`
+
+        - `required string? Title`
+
+          maxLength: 512
+
+        - `required string Url`
+
+      - `class BetaCitationSearchResultLocation`
+
+        - `JsonElement Type = "search_result_location"`
+
+        - `required string CitedText`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `required long EndBlockIndex`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `required long SearchResultIndex`
+
+          0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+
+          Counted separately from `document_index`; server-side web search results are not included in this count.
+
+          minimum: 0
+
+        - `required string Source`
+
+        - `required long StartBlockIndex`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+        - `required string? Title`
+
+    - `required string Text`
+
+  - `class BetaMcpToolResultImageBlock`
+
+    An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
+
+    - `JsonElement Type = "image"`
+
+    - `required BetaMcpToolResultImageBlockSource Source`
+
+      The image's media type and base64 data.
+
+      - `class BetaBase64ImageSource`
+
+        - `JsonElement Type = "base64"`
+
+        - `required string Data`
+
+          format: byte
+
+        - `required MediaType MediaType`
+
+          - `ImageJpeg("image/jpeg")`
+
+          - `ImagePng("image/png")`
+
+          - `ImageGif("image/gif")`
+
+          - `ImageWebP("image/webp")`
+
+### Beta MCP Tool Result Content Param
+
+- `class BetaMcpToolResultContentParam: union`
+
+  - `class BetaTextBlockParam`
+
+    - `JsonElement Type = "text"`
+
+    - `required string Text`
+
+      minLength: 1
+
+    - `BetaCacheControlEphemeral? CacheControl`
+
+      Create a cache control breakpoint at this content block.
+
+      - `JsonElement Type = "ephemeral"`
+
+      - `Ttl Ttl`
+
+        The time-to-live for the cache control breakpoint.
+
+        This may be one the following values:
+
+        - `5m`: 5 minutes
+        - `1h`: 1 hour
+
+        Defaults to `5m`. See [prompt caching pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=csharp) for details.
+
+        - `Ttl5m("5m")`
+
+        - `Ttl1h("1h")`
+
+    - `IReadOnlyList<BetaTextCitationParam>? Citations`
+
+      - `class BetaCitationCharLocationParam`
+
+        - `JsonElement Type = "char_location"`
+
+        - `required string CitedText`
+
+        - `required long DocumentIndex`
+
+          minimum: 0
+
+        - `required string? DocumentTitle`
+
+          minLength: 1, maxLength: 500
+
+        - `required long EndCharIndex`
+
+        - `required long StartCharIndex`
+
+          minimum: 0
+
+      - `class BetaCitationPageLocationParam`
+
+        - `JsonElement Type = "page_location"`
+
+        - `required string CitedText`
+
+        - `required long DocumentIndex`
+
+          minimum: 0
+
+        - `required string? DocumentTitle`
+
+          minLength: 1, maxLength: 500
+
+        - `required long EndPageNumber`
+
+        - `required long StartPageNumber`
+
+          minimum: 1
+
+      - `class BetaCitationContentBlockLocationParam`
+
+        - `JsonElement Type = "content_block_location"`
+
+        - `required string CitedText`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `required long DocumentIndex`
+
+          minimum: 0
+
+        - `required string? DocumentTitle`
+
+          minLength: 1, maxLength: 500
+
+        - `required long EndBlockIndex`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `required long StartBlockIndex`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+      - `class BetaCitationWebSearchResultLocationParam`
+
+        - `JsonElement Type = "web_search_result_location"`
+
+        - `required string CitedText`
+
+        - `required string EncryptedIndex`
+
+        - `required string? Title`
+
+          minLength: 1, maxLength: 512
+
+        - `required string Url`
+
+          minLength: 1
+
+      - `class BetaCitationSearchResultLocationParam`
+
+        - `JsonElement Type = "search_result_location"`
+
+        - `required string CitedText`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `required long EndBlockIndex`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `required long SearchResultIndex`
+
+          0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+
+          Counted separately from `document_index`; server-side web search results are not included in this count.
+
+          minimum: 0
+
+        - `required string Source`
+
+        - `required long StartBlockIndex`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+        - `required string? Title`
+
+  - `class BetaMcpToolResultImageBlockParam`
+
+    An image from an MCP tool's result, sent back from an earlier response.
+
+    - `JsonElement Type = "image"`
+
+    - `required BetaMcpToolResultImageBlockParamSource Source`
+
+      The image's media type and base64 data.
+
+      - `class BetaBase64ImageSource`
+
+        - `JsonElement Type = "base64"`
+
+        - `required string Data`
+
+          format: byte
+
+        - `required MediaType MediaType`
+
+          - `ImageJpeg("image/jpeg")`
+
+          - `ImagePng("image/png")`
+
+          - `ImageGif("image/gif")`
+
+          - `ImageWebP("image/webp")`
+
+    - `BetaImageTransformationsParam? Transformations`
+
+      Configures the transformations the server applies to this image before the model observes it.
+
+      - `OversizedImage OversizedImage`
+
+        What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
+
+        - `Downsize("downsize")`
+
+        - `Error("error")`
+
+### Beta MCP Tool Result Image Block
+
+- `class BetaMcpToolResultImageBlock`
+
+  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
+
+  - `JsonElement Type = "image"`
+
+  - `required BetaMcpToolResultImageBlockSource Source`
+
+    The image's media type and base64 data.
+
+    - `class BetaBase64ImageSource`
+
+      - `JsonElement Type = "base64"`
+
+      - `required string Data`
+
+        format: byte
+
+      - `required MediaType MediaType`
+
+        - `ImageJpeg("image/jpeg")`
+
+        - `ImagePng("image/png")`
+
+        - `ImageGif("image/gif")`
+
+        - `ImageWebP("image/webp")`
+
+### Beta MCP Tool Result Image Block Param
+
+- `class BetaMcpToolResultImageBlockParam`
+
+  An image from an MCP tool's result, sent back from an earlier response.
+
+  - `JsonElement Type = "image"`
+
+  - `required BetaMcpToolResultImageBlockParamSource Source`
+
+    The image's media type and base64 data.
+
+    - `class BetaBase64ImageSource`
+
+      - `JsonElement Type = "base64"`
+
+      - `required string Data`
+
+        format: byte
+
+      - `required MediaType MediaType`
+
+        - `ImageJpeg("image/jpeg")`
+
+        - `ImagePng("image/png")`
+
+        - `ImageGif("image/gif")`
+
+        - `ImageWebP("image/webp")`
+
+  - `BetaImageTransformationsParam? Transformations`
+
+    Configures the transformations the server applies to this image before the model observes it.
+
+    - `OversizedImage OversizedImage`
+
+      What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
+
+      - `Downsize("downsize")`
+
+      - `Error("error")`
 
 ### Beta MCP Tool Use Block
 
@@ -40200,17 +40727,37 @@ Console.WriteLine(betaMessageTokensCount);
 
         - `string`
 
-        - `IReadOnlyList<BetaTextBlock>`
+        - `IReadOnlyList<BetaMcpToolResultContent>`
 
-          - `JsonElement Type = "text"`
+          - `class BetaTextBlock`
 
-          - `required IReadOnlyList<BetaTextCitation>? Citations`
+          - `class BetaMcpToolResultImageBlock`
 
-            Citations supporting the text block.
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+            - `JsonElement Type = "image"`
 
-          - `required string Text`
+            - `required BetaMcpToolResultImageBlockSource Source`
+
+              The image's media type and base64 data.
+
+              - `class BetaBase64ImageSource`
+
+                - `JsonElement Type = "base64"`
+
+                - `required string Data`
+
+                  format: byte
+
+                - `required MediaType MediaType`
+
+                  - `ImageJpeg("image/jpeg")`
+
+                  - `ImagePng("image/png")`
+
+                  - `ImageGif("image/gif")`
+
+                  - `ImageWebP("image/webp")`
 
       - `required bool IsError`
 
@@ -44243,19 +44790,25 @@ Console.WriteLine(betaMessageTokensCount);
 
         - `string`
 
-        - `IReadOnlyList<BetaTextBlockParam>`
+        - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-          - `JsonElement Type = "text"`
+          - `class BetaTextBlockParam`
 
-          - `required string Text`
+          - `class BetaMcpToolResultImageBlockParam`
 
-            minLength: 1
+            An image from an MCP tool's result, sent back from an earlier response.
 
-          - `BetaCacheControlEphemeral? CacheControl`
+            - `JsonElement Type = "image"`
 
-            Create a cache control breakpoint at this content block.
+            - `required BetaMcpToolResultImageBlockParamSource Source`
 
-          - `IReadOnlyList<BetaTextCitationParam>? Citations`
+              The image's media type and base64 data.
+
+              - `class BetaBase64ImageSource`
+
+            - `BetaImageTransformationsParam? Transformations`
+
+              Configures the transformations the server applies to this image before the model observes it.
 
       - `bool IsError`
 
@@ -44313,7 +44866,7 @@ Console.WriteLine(betaMessageTokensCount);
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
           - `JsonElement Type = "tool_addition"`
@@ -44357,7 +44910,7 @@ Console.WriteLine(betaMessageTokensCount);
 
               A tool defined by value: `definition` is a `tools` entry (any kind
               `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-              also requires the `mcp-client-2026-09-15` beta.
+              also requires `mcp-client-2026-09-15` or a later MCP beta.
 
               - `JsonElement Type = "tool_definition"`
 
@@ -46433,7 +46986,7 @@ Console.WriteLine(betaMessageTokensCount);
       instead be a reference to a tool defined earlier in `messages`, or a
       `tool_definition` object that carries an inline tool definition in
       `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-      definition also requires the `mcp-client-2026-09-15` beta. The tool is
+      definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
       offered to the model from this point in the conversation onward.
 
     - `class BetaRequestToolRemovalBlock`
@@ -48116,19 +48669,25 @@ Console.WriteLine(betaMessageTokensCount);
 
             - `string`
 
-            - `IReadOnlyList<BetaTextBlockParam>`
+            - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-              - `JsonElement Type = "text"`
+              - `class BetaTextBlockParam`
 
-              - `required string Text`
+              - `class BetaMcpToolResultImageBlockParam`
 
-                minLength: 1
+                An image from an MCP tool's result, sent back from an earlier response.
 
-              - `BetaCacheControlEphemeral? CacheControl`
+                - `JsonElement Type = "image"`
 
-                Create a cache control breakpoint at this content block.
+                - `required BetaMcpToolResultImageBlockParamSource Source`
 
-              - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                  The image's media type and base64 data.
+
+                  - `class BetaBase64ImageSource`
+
+                - `BetaImageTransformationsParam? Transformations`
+
+                  Configures the transformations the server applies to this image before the model observes it.
 
           - `bool IsError`
 
@@ -48186,7 +48745,7 @@ Console.WriteLine(betaMessageTokensCount);
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
               - `JsonElement Type = "tool_addition"`
@@ -48230,7 +48789,7 @@ Console.WriteLine(betaMessageTokensCount);
 
                   A tool defined by value: `definition` is a `tools` entry (any kind
                   `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                  also requires the `mcp-client-2026-09-15` beta.
+                  also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                   - `JsonElement Type = "tool_definition"`
 
@@ -50306,7 +50865,7 @@ Console.WriteLine(betaMessageTokensCount);
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `class BetaRequestToolRemovalBlock`
@@ -50429,7 +50988,7 @@ Console.WriteLine(betaMessageTokensCount);
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `class BetaRequestToolRemovalBlock`
@@ -51622,17 +52181,37 @@ Console.WriteLine(betaMessageTokensCount);
 
         - `string`
 
-        - `IReadOnlyList<BetaTextBlock>`
+        - `IReadOnlyList<BetaMcpToolResultContent>`
 
-          - `JsonElement Type = "text"`
+          - `class BetaTextBlock`
 
-          - `required IReadOnlyList<BetaTextCitation>? Citations`
+          - `class BetaMcpToolResultImageBlock`
 
-            Citations supporting the text block.
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+            - `JsonElement Type = "image"`
 
-          - `required string Text`
+            - `required BetaMcpToolResultImageBlockSource Source`
+
+              The image's media type and base64 data.
+
+              - `class BetaBase64ImageSource`
+
+                - `JsonElement Type = "base64"`
+
+                - `required string Data`
+
+                  format: byte
+
+                - `required MediaType MediaType`
+
+                  - `ImageJpeg("image/jpeg")`
+
+                  - `ImagePng("image/png")`
+
+                  - `ImageGif("image/gif")`
+
+                  - `ImageWebP("image/webp")`
 
       - `required bool IsError`
 
@@ -55372,17 +55951,37 @@ Console.WriteLine(betaMessageTokensCount);
 
           - `string`
 
-          - `IReadOnlyList<BetaTextBlock>`
+          - `IReadOnlyList<BetaMcpToolResultContent>`
 
-            - `JsonElement Type = "text"`
+            - `class BetaTextBlock`
 
-            - `required IReadOnlyList<BetaTextCitation>? Citations`
+            - `class BetaMcpToolResultImageBlock`
 
-              Citations supporting the text block.
+              An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-              The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+              - `JsonElement Type = "image"`
 
-            - `required string Text`
+              - `required BetaMcpToolResultImageBlockSource Source`
+
+                The image's media type and base64 data.
+
+                - `class BetaBase64ImageSource`
+
+                  - `JsonElement Type = "base64"`
+
+                  - `required string Data`
+
+                    format: byte
+
+                  - `required MediaType MediaType`
+
+                    - `ImageJpeg("image/jpeg")`
+
+                    - `ImagePng("image/png")`
+
+                    - `ImageGif("image/gif")`
+
+                    - `ImageWebP("image/webp")`
 
         - `required bool IsError`
 
@@ -59132,17 +59731,37 @@ Console.WriteLine(betaMessageTokensCount);
 
             - `string`
 
-            - `IReadOnlyList<BetaTextBlock>`
+            - `IReadOnlyList<BetaMcpToolResultContent>`
 
-              - `JsonElement Type = "text"`
+              - `class BetaTextBlock`
 
-              - `required IReadOnlyList<BetaTextCitation>? Citations`
+              - `class BetaMcpToolResultImageBlock`
 
-                Citations supporting the text block.
+                An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                - `JsonElement Type = "image"`
 
-              - `required string Text`
+                - `required BetaMcpToolResultImageBlockSource Source`
+
+                  The image's media type and base64 data.
+
+                  - `class BetaBase64ImageSource`
+
+                    - `JsonElement Type = "base64"`
+
+                    - `required string Data`
+
+                      format: byte
+
+                    - `required MediaType MediaType`
+
+                      - `ImageJpeg("image/jpeg")`
+
+                      - `ImagePng("image/png")`
+
+                      - `ImageGif("image/gif")`
+
+                      - `ImageWebP("image/webp")`
 
           - `required bool IsError`
 
@@ -62851,139 +63470,181 @@ Console.WriteLine(betaMessageTokensCount);
 
     - `string`
 
-    - `IReadOnlyList<BetaTextBlockParam>`
+    - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-      - `JsonElement Type = "text"`
+      - `class BetaTextBlockParam`
 
-      - `required string Text`
+        - `JsonElement Type = "text"`
 
-        minLength: 1
+        - `required string Text`
 
-      - `BetaCacheControlEphemeral? CacheControl`
+          minLength: 1
 
-        Create a cache control breakpoint at this content block.
+        - `BetaCacheControlEphemeral? CacheControl`
 
-      - `IReadOnlyList<BetaTextCitationParam>? Citations`
+          Create a cache control breakpoint at this content block.
 
-        - `class BetaCitationCharLocationParam`
+        - `IReadOnlyList<BetaTextCitationParam>? Citations`
 
-          - `JsonElement Type = "char_location"`
+          - `class BetaCitationCharLocationParam`
 
-          - `required string CitedText`
+            - `JsonElement Type = "char_location"`
 
-          - `required long DocumentIndex`
+            - `required string CitedText`
 
-            minimum: 0
+            - `required long DocumentIndex`
 
-          - `required string? DocumentTitle`
+              minimum: 0
 
-            minLength: 1, maxLength: 500
+            - `required string? DocumentTitle`
 
-          - `required long EndCharIndex`
+              minLength: 1, maxLength: 500
 
-          - `required long StartCharIndex`
+            - `required long EndCharIndex`
 
-            minimum: 0
+            - `required long StartCharIndex`
 
-        - `class BetaCitationPageLocationParam`
+              minimum: 0
 
-          - `JsonElement Type = "page_location"`
+          - `class BetaCitationPageLocationParam`
 
-          - `required string CitedText`
+            - `JsonElement Type = "page_location"`
 
-          - `required long DocumentIndex`
+            - `required string CitedText`
 
-            minimum: 0
+            - `required long DocumentIndex`
 
-          - `required string? DocumentTitle`
+              minimum: 0
 
-            minLength: 1, maxLength: 500
+            - `required string? DocumentTitle`
 
-          - `required long EndPageNumber`
+              minLength: 1, maxLength: 500
 
-          - `required long StartPageNumber`
+            - `required long EndPageNumber`
 
-            minimum: 1
+            - `required long StartPageNumber`
 
-        - `class BetaCitationContentBlockLocationParam`
+              minimum: 1
 
-          - `JsonElement Type = "content_block_location"`
+          - `class BetaCitationContentBlockLocationParam`
 
-          - `required string CitedText`
+            - `JsonElement Type = "content_block_location"`
 
-            The full text of the cited block range, concatenated.
+            - `required string CitedText`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `required long DocumentIndex`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            minimum: 0
+            - `required long DocumentIndex`
 
-          - `required string? DocumentTitle`
+              minimum: 0
 
-            minLength: 1, maxLength: 500
+            - `required string? DocumentTitle`
 
-          - `required long EndBlockIndex`
+              minLength: 1, maxLength: 500
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `required long EndBlockIndex`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `required long StartBlockIndex`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-            0-based index of the first cited block in the source's `content` array.
+            - `required long StartBlockIndex`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-        - `class BetaCitationWebSearchResultLocationParam`
+              minimum: 0
 
-          - `JsonElement Type = "web_search_result_location"`
+          - `class BetaCitationWebSearchResultLocationParam`
 
-          - `required string CitedText`
+            - `JsonElement Type = "web_search_result_location"`
 
-          - `required string EncryptedIndex`
+            - `required string CitedText`
 
-          - `required string? Title`
+            - `required string EncryptedIndex`
 
-            minLength: 1, maxLength: 512
+            - `required string? Title`
 
-          - `required string Url`
+              minLength: 1, maxLength: 512
 
-            minLength: 1
+            - `required string Url`
 
-        - `class BetaCitationSearchResultLocationParam`
+              minLength: 1
 
-          - `JsonElement Type = "search_result_location"`
+          - `class BetaCitationSearchResultLocationParam`
 
-          - `required string CitedText`
+            - `JsonElement Type = "search_result_location"`
 
-            The full text of the cited block range, concatenated.
+            - `required string CitedText`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `required long EndBlockIndex`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `required long EndBlockIndex`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `required long SearchResultIndex`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-            0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+            - `required long SearchResultIndex`
 
-            Counted separately from `document_index`; server-side web search results are not included in this count.
+              0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
 
-            minimum: 0
+              Counted separately from `document_index`; server-side web search results are not included in this count.
 
-          - `required string Source`
+              minimum: 0
 
-          - `required long StartBlockIndex`
+            - `required string Source`
 
-            0-based index of the first cited block in the source's `content` array.
+            - `required long StartBlockIndex`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-          - `required string? Title`
+              minimum: 0
+
+            - `required string? Title`
+
+      - `class BetaMcpToolResultImageBlockParam`
+
+        An image from an MCP tool's result, sent back from an earlier response.
+
+        - `JsonElement Type = "image"`
+
+        - `required BetaMcpToolResultImageBlockParamSource Source`
+
+          The image's media type and base64 data.
+
+          - `class BetaBase64ImageSource`
+
+            - `JsonElement Type = "base64"`
+
+            - `required string Data`
+
+              format: byte
+
+            - `required MediaType MediaType`
+
+              - `ImageJpeg("image/jpeg")`
+
+              - `ImagePng("image/png")`
+
+              - `ImageGif("image/gif")`
+
+              - `ImageWebP("image/webp")`
+
+        - `BetaImageTransformationsParam? Transformations`
+
+          Configures the transformations the server applies to this image before the model observes it.
+
+          - `OversizedImage OversizedImage`
+
+            What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
+
+            - `Downsize("downsize")`
+
+            - `Error("error")`
 
   - `bool IsError`
 
@@ -62998,7 +63659,7 @@ Console.WriteLine(betaMessageTokensCount);
   instead be a reference to a tool defined earlier in `messages`, or a
   `tool_definition` object that carries an inline tool definition in
   `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-  definition also requires the `mcp-client-2026-09-15` beta. The tool is
+  definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
   offered to the model from this point in the conversation onward.
 
   - `JsonElement Type = "tool_addition"`
@@ -63042,7 +63703,7 @@ Console.WriteLine(betaMessageTokensCount);
 
       A tool defined by value: `definition` is a `tools` entry (any kind
       `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-      also requires the `mcp-client-2026-09-15` beta.
+      also requires `mcp-client-2026-09-15` or a later MCP beta.
 
       - `JsonElement Type = "tool_definition"`
 
@@ -70089,7 +70750,7 @@ Console.WriteLine(betaMessageTokensCount);
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
         - `JsonElement Type = "tool_addition"`
@@ -70133,7 +70794,7 @@ Console.WriteLine(betaMessageTokensCount);
 
             A tool defined by value: `definition` is a `tools` entry (any kind
             `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-            also requires the `mcp-client-2026-09-15` beta.
+            also requires `mcp-client-2026-09-15` or a later MCP beta.
 
             - `JsonElement Type = "tool_definition"`
 
@@ -75676,7 +76337,7 @@ Console.WriteLine(betaMessageTokensCount);
 
   A tool defined by value: `definition` is a `tools` entry (any kind
   `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-  also requires the `mcp-client-2026-09-15` beta.
+  also requires `mcp-client-2026-09-15` or a later MCP beta.
 
   - `JsonElement Type = "tool_definition"`
 
@@ -84403,19 +85064,25 @@ Console.WriteLine(betaMessageTokensCount);
 
           - `string`
 
-          - `IReadOnlyList<BetaTextBlockParam>`
+          - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-            - `JsonElement Type = "text"`
+            - `class BetaTextBlockParam`
 
-            - `required string Text`
+            - `class BetaMcpToolResultImageBlockParam`
 
-              minLength: 1
+              An image from an MCP tool's result, sent back from an earlier response.
 
-            - `BetaCacheControlEphemeral? CacheControl`
+              - `JsonElement Type = "image"`
 
-              Create a cache control breakpoint at this content block.
+              - `required BetaMcpToolResultImageBlockParamSource Source`
 
-            - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                The image's media type and base64 data.
+
+                - `class BetaBase64ImageSource`
+
+              - `BetaImageTransformationsParam? Transformations`
+
+                Configures the transformations the server applies to this image before the model observes it.
 
         - `bool IsError`
 
@@ -84473,7 +85140,7 @@ Console.WriteLine(betaMessageTokensCount);
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
             - `JsonElement Type = "tool_addition"`
@@ -84517,7 +85184,7 @@ Console.WriteLine(betaMessageTokensCount);
 
                 A tool defined by value: `definition` is a `tools` entry (any kind
                 `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                also requires the `mcp-client-2026-09-15` beta.
+                also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                 - `JsonElement Type = "tool_definition"`
 
@@ -86593,7 +87260,7 @@ Console.WriteLine(betaMessageTokensCount);
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
       - `class BetaRequestToolRemovalBlock`
@@ -90178,19 +90845,25 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                   - `string`
 
-                  - `IReadOnlyList<BetaTextBlockParam>`
+                  - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-                    - `JsonElement Type = "text"`
+                    - `class BetaTextBlockParam`
 
-                    - `required string Text`
+                    - `class BetaMcpToolResultImageBlockParam`
 
-                      minLength: 1
+                      An image from an MCP tool's result, sent back from an earlier response.
 
-                    - `BetaCacheControlEphemeral? CacheControl`
+                      - `JsonElement Type = "image"`
 
-                      Create a cache control breakpoint at this content block.
+                      - `required BetaMcpToolResultImageBlockParamSource Source`
 
-                    - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                        The image's media type and base64 data.
+
+                        - `class BetaBase64ImageSource`
+
+                      - `BetaImageTransformationsParam? Transformations`
+
+                        Configures the transformations the server applies to this image before the model observes it.
 
                 - `bool IsError`
 
@@ -90248,7 +90921,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                     instead be a reference to a tool defined earlier in `messages`, or a
                     `tool_definition` object that carries an inline tool definition in
                     `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                    definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                    definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                     offered to the model from this point in the conversation onward.
 
                     - `JsonElement Type = "tool_addition"`
@@ -90292,7 +90965,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                         A tool defined by value: `definition` is a `tools` entry (any kind
                         `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                        also requires the `mcp-client-2026-09-15` beta.
+                        also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                         - `JsonElement Type = "tool_definition"`
 
@@ -92368,7 +93041,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
               - `class BetaRequestToolRemovalBlock`
@@ -92491,7 +93164,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
               - `class BetaRequestToolRemovalBlock`
@@ -93391,6 +94064,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -93860,6 +94535,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -94154,6 +94831,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -94447,6 +95126,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -94731,6 +95412,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -94923,6 +95606,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -95717,17 +96402,37 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               - `string`
 
-              - `IReadOnlyList<BetaTextBlock>`
+              - `IReadOnlyList<BetaMcpToolResultContent>`
 
-                - `JsonElement Type = "text"`
+                - `class BetaTextBlock`
 
-                - `required IReadOnlyList<BetaTextCitation>? Citations`
+                - `class BetaMcpToolResultImageBlock`
 
-                  Citations supporting the text block.
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                  - `JsonElement Type = "image"`
 
-                - `required string Text`
+                  - `required BetaMcpToolResultImageBlockSource Source`
+
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                      - `JsonElement Type = "base64"`
+
+                      - `required string Data`
+
+                        format: byte
+
+                      - `required MediaType MediaType`
+
+                        - `ImageJpeg("image/jpeg")`
+
+                        - `ImagePng("image/png")`
+
+                        - `ImageGif("image/gif")`
+
+                        - `ImageWebP("image/webp")`
 
             - `required bool IsError`
 

@@ -1148,23 +1148,27 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               Create a cache control breakpoint at this content block.
 
-            - `content: optional string or array of BetaTextBlockParam`
+            - `content: optional string or array of BetaMCPToolResultContentParam`
 
               - `union_member_0: string`
 
-              - `beta_mcp_tool_result_block_param_content: array of BetaTextBlockParam`
+              - `beta_mcp_tool_result_block_param_content: array of BetaMCPToolResultContentParam`
 
-                - `type: "text"`
+                - `beta_text_block_param: object`
 
-                - `text: string`
+                - `beta_mcp_tool_result_image_block_param: object`
 
-                  minLength: 1
+                  An image from an MCP tool's result, sent back from an earlier response.
 
-                - `cache_control: optional object`
+                  - `type: "image"`
 
-                  Create a cache control breakpoint at this content block.
+                  - `source: object`
 
-                - `citations: optional array of BetaTextCitationParam`
+                    The image's media type and base64 data.
+
+                  - `transformations: optional object`
+
+                    Configures the transformations the server applies to this image before the model observes it.
 
             - `is_error: optional boolean`
 
@@ -1222,7 +1226,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
                 - `type: "tool_addition"`
@@ -1266,7 +1270,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                     A tool defined by value: `definition` is a `tools` entry (any kind
                     `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                    also requires the `mcp-client-2026-09-15` beta.
+                    also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                     - `type: "tool_definition"`
 
@@ -3342,7 +3346,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `beta_request_tool_removal_block: object`
@@ -3461,7 +3465,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
           - `beta_request_tool_removal_block: object`
@@ -4361,6 +4365,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -4657,6 +4663,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -4944,6 +4952,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -5243,6 +5253,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -5521,6 +5533,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -5707,6 +5721,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -6497,21 +6513,39 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `type: "mcp_tool_result"`
 
-            - `content: string or array of BetaTextBlock`
+            - `content: string or array of BetaMCPToolResultContent`
 
               - `union_member_0: string`
 
-              - `beta_mcp_tool_result_block_content: array of BetaTextBlock`
+              - `beta_mcp_tool_result_block_content: array of BetaMCPToolResultContent`
 
-                - `type: "text"`
+                - `beta_text_block: object`
 
-                - `citations: array of BetaTextCitation`
+                - `beta_mcp_tool_result_image_block: object`
 
-                  Citations supporting the text block.
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                  - `type: "image"`
 
-                - `text: string`
+                  - `source: object`
+
+                    The image's media type and base64 data.
+
+                    - `type: "base64"`
+
+                    - `data: string`
+
+                      format: byte
+
+                    - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+                      - `"image/jpeg"`
+
+                      - `"image/png"`
+
+                      - `"image/gif"`
+
+                      - `"image/webp"`
 
             - `is_error: boolean`
 
@@ -10636,21 +10670,39 @@ ant beta:messages:batches results \
 
             - `type: "mcp_tool_result"`
 
-            - `content: string or array of BetaTextBlock`
+            - `content: string or array of BetaMCPToolResultContent`
 
               - `union_member_0: string`
 
-              - `beta_mcp_tool_result_block_content: array of BetaTextBlock`
+              - `beta_mcp_tool_result_block_content: array of BetaMCPToolResultContent`
 
-                - `type: "text"`
+                - `beta_text_block: object`
 
-                - `citations: array of BetaTextCitation`
+                - `beta_mcp_tool_result_image_block: object`
 
-                  Citations supporting the text block.
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                  - `type: "image"`
 
-                - `text: string`
+                  - `source: object`
+
+                    The image's media type and base64 data.
+
+                    - `type: "base64"`
+
+                    - `data: string`
+
+                      format: byte
+
+                    - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+                      - `"image/jpeg"`
+
+                      - `"image/png"`
+
+                      - `"image/gif"`
+
+                      - `"image/webp"`
 
             - `is_error: boolean`
 
@@ -14536,21 +14588,39 @@ ant beta:messages:batches results \
 
           - `type: "mcp_tool_result"`
 
-          - `content: string or array of BetaTextBlock`
+          - `content: string or array of BetaMCPToolResultContent`
 
             - `union_member_0: string`
 
-            - `beta_mcp_tool_result_block_content: array of BetaTextBlock`
+            - `beta_mcp_tool_result_block_content: array of BetaMCPToolResultContent`
 
-              - `type: "text"`
+              - `beta_text_block: object`
 
-              - `citations: array of BetaTextCitation`
+              - `beta_mcp_tool_result_image_block: object`
 
-                Citations supporting the text block.
+                An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                - `type: "image"`
 
-              - `text: string`
+                - `source: object`
+
+                  The image's media type and base64 data.
+
+                  - `type: "base64"`
+
+                  - `data: string`
+
+                    format: byte
+
+                  - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+                    - `"image/jpeg"`
+
+                    - `"image/png"`
+
+                    - `"image/gif"`
+
+                    - `"image/webp"`
 
           - `is_error: boolean`
 
@@ -18398,21 +18468,39 @@ ant beta:messages:batches results \
 
         - `type: "mcp_tool_result"`
 
-        - `content: string or array of BetaTextBlock`
+        - `content: string or array of BetaMCPToolResultContent`
 
           - `union_member_0: string`
 
-          - `beta_mcp_tool_result_block_content: array of BetaTextBlock`
+          - `beta_mcp_tool_result_block_content: array of BetaMCPToolResultContent`
 
-            - `type: "text"`
+            - `beta_text_block: object`
 
-            - `citations: array of BetaTextCitation`
+            - `beta_mcp_tool_result_image_block: object`
 
-              Citations supporting the text block.
+              An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-              The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+              - `type: "image"`
 
-            - `text: string`
+              - `source: object`
+
+                The image's media type and base64 data.
+
+                - `type: "base64"`
+
+                - `data: string`
+
+                  format: byte
+
+                - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+                  - `"image/jpeg"`
+
+                  - `"image/png"`
+
+                  - `"image/gif"`
+
+                  - `"image/webp"`
 
         - `is_error: boolean`
 

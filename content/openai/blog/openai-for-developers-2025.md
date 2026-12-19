@@ -153,7 +153,7 @@ In addition to hosted APIs, OpenAI released **open-weight models** designed for 
 ## Evaluation, tuning, and shipping safely
 
 - [**Evals API**](https://platform.openai.com/docs/api-reference/evals/getRun) for eval-driven development.
-- [**Reinforcement fine-tuning (RFT)**](https://platform.openai.com/docs/guides/reinforcement-fine-tuning) using programmable graders.
+- [**Reinforcement fine-tuning (RFT)**](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning) using programmable graders.
 - [**Supervised fine-tuning / distillation**](https://platform.openai.com/docs/guides/distillation) for pushing quality down into smaller, cheaper models once you’ve validated a task with a larger one.
 - [**Graders**](https://platform.openai.com/docs/guides/graders) and the [**Prompt optimizer**](https://platform.openai.com/docs/guides/prompt-optimizer) helped teams run a tighter “eval → improve → re-eval” loop.
 

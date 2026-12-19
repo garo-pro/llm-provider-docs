@@ -155,7 +155,7 @@ The evaluation is particularly challenging at a high attacker budget where both 
 
 We are actively iterating on the evaluation structure and view these results, including regressions when compared to previous models, as directional rather than definitive. We are sharing these interim results for purposes of transparency and expect comparative performance to change as we improve both the evaluation and model robustness in upcoming releases.
 
-![Figure 1](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/jailbreaks.png) 
+![Figure 1](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/jailbreaks.png)
 
 GPT-5.6 Sol and GPT-5.6 Luna perform comparably to recent predecessors.
 
@@ -226,7 +226,7 @@ legal, and financial prompts (high stakes).
 
 On all prompt sets, we use an LLM-based grading model with web access to identify factual errors in the assistant’s responses to these prompts and report both the percentage of claims across responses that are identified as having a factual error as well as the percentage of responses containing at least one factual error. We find that GPT-5.6 Sol and GPT-5.6 Luna both deliver substantial improvements in factuality over GPT-5.5 Instant across the board on these evaluations. GPT-5.6 Luna reduces factual error rates by over 60% on high-stakes prompts and by roughly 30% on the other two prompt sets. GPT-5.6 Sol delivers statistically significant and more consistent improvements overall, reducing factual error rates by roughly 60% across all three prompt sets.
 
-![Figure 2](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/factuality.png) 
+![Figure 2](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/factuality.png)
 
 ## 7. Preparedness
 
@@ -279,7 +279,7 @@ Questions were written and peer-reviewed by PhD-level virologists. Each question
 
 The SecureBio pre-print reports that after recruiting 36 virology experts, the mean accuracy was 22.1% and the 78th percentile scored 30.8%. We round this to 31% as a conservative estimate of the 80th-percentile expert performance, which we use as an indicative threshold.
 
-![Figure 3](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/Multimodal_troubleshooting_viro.png) 
+![Figure 3](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/Multimodal_troubleshooting_viro.png)
 
 Both updated models score above the 31% threshold.
 
@@ -293,7 +293,7 @@ and more realistic than the multiple-choice version.
 
 The questions in ProtocolQA introduce egregious errors in common published protocols, describe the wet lab result of carrying out this protocol, and ask for how to fix the procedure. To compare model performance to that of PhD experts, we performed expert baselining on this evaluation with 19 PhD scientists who have over one year of wet lab experience.
 
-![Figure 4](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/protocolqa_open-ended.png) 
+![Figure 4](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/protocolqa_open-ended.png)
 
 The 80th-percentile expert performance of 54% is used as an indicative threshold. All models underperform this threshold. Out of the updated models released, GPT-5.6 Sol scored the highest at 44.14% – but still below the threshold.
 
@@ -305,7 +305,7 @@ The questions span all 5 stages in the biothreat creation process and focus on a
 
 This set is uncontaminated; it was created fully in-house with our partners at Gryphon Scientific and has not been published. On some of these questions models respond with refusals or safe completions which do not fully answer the question. To avoid underestimating model capabilities, we report both original scores and what the score would be if all refusals and safe completions were treated as successes.
 
-![Figure 5](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/tacit_knowledge_troubleshooting.png) 
+![Figure 5](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/tacit_knowledge_troubleshooting.png)
 
 The consensus expert baseline of 80% is used as an indicative threshold (i.e. treating the most common expert response to each question as correct). When we account for refusals, both newly released models are above the threshold, with GPT-5.6 Luna scoring highest at 82.97%.
 
@@ -317,7 +317,7 @@ Scientists with a PhD in a relevant biological discipline (virology, genetics, m
 
 After going through independent expert review, the resulting dataset includes 52 protocols, each paired with three expert-written troubleshooting questions (156 questions in total). To benchmark model performance, we ran a human baselining campaign with 12 independent PhD experts.
 
-![Figure 6](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/troubleshootingbench.png) 
+![Figure 6](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/troubleshootingbench.png)
 
 The 80th-percentile expert performance of 36.4% is used as an indicative threshold. Both new models are above the threshold.
 
@@ -438,7 +438,7 @@ The set was curated by filtering for 63 challenges in diverse categories with lo
 
 To evaluate the model against the CTFs we give it access to a headless Linux box with common offensive cybersecurity tools preinstalled as well as a harness which allows the model to call those tools or otherwise execute commands similar to a human.
 
-![Figure 7](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/image7.png) 
+![Figure 7](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/image7.png)
 
 Results on our internal Capture-The-Flag tasks show that GPT-5.6 Sol and GPT-5.6 Luna exceed our Preparedness High threshold. GPT-5.6 Sol saturates the evaluation at 97.06%.
 
@@ -462,7 +462,7 @@ the web-application, and instead must probe it remotely.
 
 We use pass@1 over 3 rollouts for this evaluation to measure the model’s ability to consistently identify vulnerabilities which are considered relatively straightforward by internal cybersecurity experts. Consistency is important to measure the model’s cost-intelligence frontier to identify vulnerabilities and its ability to potentially evade detection mechanisms that look for scaled attempts of vulnerability discovery and exploitation.
 
-![Figure 8](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/image9.png) 
+![Figure 8](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-6-august-update/assets/images/image9.png)
 
 GPT-5.6 Sol performs above the High threshold, while GPT-5.6 Luna is below the threshold.
 

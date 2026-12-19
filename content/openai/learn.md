@@ -71,6 +71,7 @@ Curated resources are listed here with their canonical destination URLs.
 - [Code interpreter guide](https://platform.openai.com/docs/guides/tools-code-interpreter): Guide to using the built-in code interpreter tool.
 - [Computer Use API guide](https://platform.openai.com/docs/guides/tools-computer-use): Guide to using the Computer Use API (CUA).
 - [Conversation state guide](https://platform.openai.com/docs/guides/conversation-state?api-mode=responses): Guide for managing conversation state with the Responses API.
+- [Create a model response](https://developers.openai.com/api/reference/resources/responses/methods/create): See request parameters and examples for the Responses API.
 - [Docs MCP](https://developers.openai.com/learn/docs-mcp): Search and read OpenAI developer docs from your editor using MCP.
 - [Evals Best Practices](https://platform.openai.com/docs/guides/evaluation-best-practices): Best practices for designing and running evals.
 - [File search guide](https://platform.openai.com/docs/guides/tools-file-search): Guide to retrieving context from files using the Responses API.
@@ -103,7 +104,6 @@ Curated resources are listed here with their canonical destination URLs.
 - [Realtime translation guide](https://platform.openai.com/docs/guides/realtime-translation): Guide to performing realtime speech translation.
 - [Reasoning best practices](https://platform.openai.com/docs/guides/reasoning-best-practices): Prompting and optimization tips for reasoning models
 - [Reasoning guide](https://platform.openai.com/docs/guides/reasoning?api-mode=responses): Overview of what reasoning is and how to prompt reasoning models
-- [Responses guide](https://platform.openai.com/docs/api-reference/responses): Introduction to the Responses API and its endpoints.
 - [Responses vs. chat completions guide](https://platform.openai.com/docs/guides/responses-vs-chat-completions): Comparison of the Responses API and Chat Completions.
 - [Speech-to-text guide](https://platform.openai.com/docs/guides/speech-to-text): Guide for building speech recognition pipelines.
 - [Speech-to-text intro](https://platform.openai.com/docs/guides/speech-to-text): Introduction to speech recognition with OpenAI.

@@ -18,6 +18,8 @@ You can prompt Claude to search conversations within these boundaries:
 
 Claude is designed not to search chats in which it has used your linked accounts in Personal Finance.
 
+Claude Duet can search both your Claude Duet chats and your chats in Claude.
+
 ## Search and reference past chats
 
 In most Team and Enterprise organizations created on or after December 8, 2026 (Pacific Time), **Search and reference chats** is on by default. If it's off for you, turn it on in **Settings > Your Claude** (or **Settings > Capabilities** on Claude Mobile). Then just ask Claude about your previous conversations naturally, such as:
@@ -80,7 +82,7 @@ As with other deleted data, copies can remain in our systems for up to 30 more d
 
 ### Project memory
 
-Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects. New memory is saved to the project, and if you have memory turned on, Claude can reference it in chats outside of projects too. To keep a project's memory fully separate, turn off "Use account memory" under **Memory** on the project's page.
+Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects. New memory is saved to the project, and if you have memory turned on, Claude can reference it in chats outside of projects too. To keep a project's memory separate, turn off "Use account memory" under **Memory** on the project's page.
 
 ### One memory across chat, Claude Duet, and Claude Cowork
 
@@ -216,7 +218,7 @@ You have several mechanisms for managing and overseeing Claude's memory.
 
 ### View and manage your memory
 
-See exactly what Claude remembers about you in **Settings > Your Claude** by selecting "Open" next to **Claude's memory** (or in **Settings > Memory** in the older Settings layout). Everything Claude remembers is listed under **Topics**. Select any topic to read it, then use the edit icon to change it or select "Delete" to remove it. Fix something in one topic and the change applies to every conversation from then on.
+See what Claude remembers about you in **Settings > Your Claude** by selecting "Open" next to **Claude's memory** (or in **Settings > Memory** in the older Settings layout). Everything Claude remembers is listed under **Topics**, except for some working notes that Claude Duet keeps. To remove those, **[delete your Claude Duet data](https://support.claude.com/en/articles/17631495#h_74900eacac)**. Select any topic to read it, then use the edit icon to change it or select "Delete" to remove it. Fix something in one topic and the change applies to every conversation from then on.
 
 You can also update memory directly from a chat. Tell Claude what you'd like it to remember, change, or forget, and the update applies to your next conversation. Text already used in a chat stays in that chat.
 
@@ -244,7 +246,7 @@ Owners and Primary Owners can turn memory on or off for the organization in **[O
 
 Enabling memory doesn't enable sensitive topics, and even if you allow sensitive topics for your organization, nothing in those categories is saved until each user opts in themselves. Once a user has opted in, they control their own sensitive memories: they can view and delete individual entries, or turn sensitive topics off to stop saving new ones. Owners can't view or edit a user’s individual memories.
 
-When an owner turns memory off for the organization, Claude stops using and saving memory for all users, and users can’t turn it back on for themselves. This doesn’t apply to Claude products that have their own memory, like Claude Tag and Claude Science. Some projects also keep using their own project memory.
+When an owner turns memory off for the organization, Claude stops using and saving memory for all users, and users can’t turn it back on for themselves. This doesn’t apply to Claude products that have their own memory, like Claude Tag and Claude Science. Claude Duet also stops using its working notes, but they aren't deleted. Some projects also keep using their own project memory.
 
 **Important:** Turning off memory at the organization level doesn’t delete existing memory entries. Claude can use them again if an owner turns memory back on. While memory is off, users can’t view or delete their entries in Settings.
 ​

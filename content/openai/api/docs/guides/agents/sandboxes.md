@@ -76,7 +76,7 @@ Common pain points include:
 - Work pauses for human review and then resumes in the same workspace.
 
 If your workflow only needs a short model response and no persistent workspace,
-call the [Responses API](https://developers.openai.com/api/reference/responses/overview) directly or use the
+call the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) directly or use the
 basic Agents SDK runtime without a sandbox.
 
 If shell access is only one occasional tool, start with the hosted shell tool in

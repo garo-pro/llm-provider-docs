@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-One year ago, we introduced the [Responses API](/api/reference/responses/overview) — a foundation for developers and enterprises to build useful and reliable agents. Equipping models with a set of hosted tools allowed AI to evolve from chat assistants to systems that can take action on your behalf. Today, the Responses API supports a number of tools to power agentic workflows and a new set of features and primitives specifically designed for building with more capable models.
+One year ago, we introduced the [Responses API](/api/reference/resources/responses/methods/create) — a foundation for developers and enterprises to build useful and reliable agents. Equipping models with a set of hosted tools allowed AI to evolve from chat assistants to systems that can take action on your behalf. Today, the Responses API supports a number of tools to power agentic workflows and a new set of features and primitives specifically designed for building with more capable models.
 
 Thousands of developers are building with the Responses API today to accelerate productivity across industries like [customer support](https://openai.com/index/klarna/), [legal](https://openai.com/index/hebbia/), [life sciences](https://openai.com/index/gpt-5-amgen/), [travel](https://openai.com/index/booking-com/), and more. Having shared many success stories from those industries, today we’re celebrating five lesser-told stories of the developers who have built on the Responses API for the past year.
 
@@ -279,7 +279,7 @@ Hexagon relies on several key capabilities of the Responses API to make simulati
 
 ## Wrapping up
 
-One year in, the [Responses API](/api/reference/responses/overview) has become a core building block for developers creating agentic software.
+One year in, the [Responses API](/api/reference/resources/responses/methods/create) has become a core building block for developers creating agentic software.
 
 These five developer stories show examples of what that looks like in practice: multi-agent systems coordinating tools, detecting bugs, running workflows, and shipping products powered by AI.
 

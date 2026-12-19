@@ -43,7 +43,7 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 
 > [accordion] I used to use the app. Is Claude Science going away?
 >
-> No. It's the same Claude Science, now in Claude. Your projects can come with you, with their chats, files and project memory. Some connections need setting up again, including remote compute, which your admin may need to allow first.
+> No. It's the same Claude Science, now in Claude. Your projects can come with you, with their chats and files. Project memory can too, unless your organization has HIPAA compliance enabled. Some connections need setting up again, including remote compute, which your admin may need to allow first.
 
 > [accordion] What's new in Claude?
 >
@@ -93,6 +93,10 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 > * **Remote server:** Stop the app on the server with `claude-science stop`. If your institution's data policies allow it, copy the **orgs** folder from that folder on the server to your computer, then follow the same steps and choose the copied folder.
 
 > [accordion] What comes over, and what doesn't?
+>
+> > [!NOTE]
+> >
+> > If your organization has HIPAA compliance enabled, your skills, Specialists, and memories (including project memory) don't come over. Neither does what your code printed, unless something that comes over repeats it. To keep your skills and Specialists, [download or copy them](#how-do-i-download-my-work-from-the-app) before your access to the standalone app ends.
 >
 > **Comes over with the projects you choose:**
 >
@@ -185,7 +189,7 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 
 > [accordion] How do I download my work from the app?
 >
-> You don't need to download your work to move it to Claude. Download it only if you can't add it at [claude.ai/move-claude-science](https://claude.ai/move-claude-science) or if you want your own copies, like of older file versions.
+> You don't need to download your work to move it to Claude. Download it only if you can't add it at [claude.ai/move-claude-science](https://claude.ai/move-claude-science) or if you want your own copies, like of older file versions. If your organization has HIPAA compliance enabled, download or copy your skills and Specialists, since they don't come over.
 >
 > These steps need access to the standalone Claude Science app. If your access has ended, see how to [copy your files](#how-do-i-get-my-files-without-the-app) and [read your chats](#how-do-i-read-my-chats-without-the-app) without it.
 >
@@ -251,7 +255,7 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 
 > [accordion] What do I need to do?
 >
-> After the transition, access is simpler. Members use Claude Science in the same place as their other work in Claude, and you no longer manage a separate app. Some settings from the Claude Science app don't carry over, so review your Claude settings before you turn it on. Some features, like searching scientific databases and connecting to remote compute, may not be available for your organization. If your organization has zero data retention for Claude Code, follow [these steps](https://claude.com/docs/claude-science-in-claude/overview.md#organizations-with-zero-data-retention) in place of steps 1 and 2 below.
+> After the transition, access is simpler. Members use Claude Science in the same place as their other work in Claude, and you no longer manage a separate app. Some settings from the Claude Science app don't carry over, so review your Claude settings before you turn it on. Some features, like searching scientific databases and connecting to remote compute, may not be available for your organization. If your organization has zero data retention for Claude Code, follow [these steps](https://claude.com/docs/claude-science-in-claude/overview.md#organizations-with-zero-data-retention) in place of steps 1 and 2 below. If it has HIPAA compliance enabled, start with [the steps for HIPAA organizations](https://claude.com/docs/claude-science-in-claude/overview.md#hipaa-organizations).
 >
 > Once Claude Science in Claude is available for your organization, follow these steps, even if member access to the standalone app has already ended:
 >
@@ -294,7 +298,7 @@ On Team and Enterprise, your admin may need to allow adding your work first. Org
 >
 > Mostly no. For most Team organizations, the app's setting for previously saved work carries over to **Allow members to add previous Claude Science app work** until you first go through **Set up**, where it starts on. Review plugins, connectors, network access, and memory when you set up Claude Science in Claude. Modal, NVIDIA BioNeMo NIM, and custom connector settings don't come over. Your organization's [package mirror](https://claude.com/docs/claude-science-in-claude/tools-and-environments.md#use-a-package-mirror) carries over to the virtual machine on members' computers, unless its name ends in `.internal`, `.local`, or `.home.arpa`.
 >
-> Where SSH is available, your organization's **SSH** setting carries over, and members connect each machine again. **Remote compute** is a [separate setting](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#team-and-enterprise-plans), so you can leave it off and still allow SSH.
+> Where SSH is available, your organization's **SSH** setting carries over, and members connect each machine again. **Remote Control** is a [separate setting](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#team-and-enterprise-plans), so you can leave it off and still allow SSH.
 
 > [accordion] Which data and reporting controls apply?
 >

@@ -7,7 +7,7 @@ model, `gpt-realtime`, in addition to the general availability of the Realtime A
 a bunch of new API features. The Realtime API and speech-to-speech (s2s) model graduated to general availability (GA) with major improvements in model quality, reliability, and developer ergonomics.
 
 While you can discover the new API features in
-[the docs](https://platform.openai.com/docs/guides/realtime) and [API reference](https://platform.openai.com/docs/api-reference/realtime), we want to highlight a few you may have missed and provide guidance on when to use them.
+[the docs](https://platform.openai.com/docs/guides/realtime) and the API reference for [client events](/api/reference/resources/realtime/client-events) and [server events](/api/reference/resources/realtime/server-events), we want to highlight a few you may have missed and provide guidance on when to use them.
 If you're integrating with the Realtime API, we hope you'll find these notes interesting.
 
 ## Model improvements
@@ -66,7 +66,7 @@ these dimensions of model behavior.
 
 In addition to the changes from beta to GA, we've added several new features to the Realtime API.
 
-All features are covered in [the docs](https://platform.openai.com/docs/guides/realtime) and [API reference](https://platform.openai.com/docs/api-reference/realtime), but here we'll highlight how to think about new features as you integrate and migrate.
+All features are covered in [the docs](https://platform.openai.com/docs/guides/realtime) and the API reference for [client events](/api/reference/resources/realtime/client-events) and [server events](/api/reference/resources/realtime/server-events), but here we'll highlight how to think about new features as you integrate and migrate.
 
 ### Conversation idle timeouts
 
@@ -76,7 +76,7 @@ Enable this feature by setting `idle_timeout_ms` on the `server_vad` settings fo
 The timeout value will be applied after the last model response's audio has finished playing—
 i.e., timeout value is set to the `response.done` time plus audio playback duration plus timeout time. If VAD does not fire for that period, the timeout is triggered.
 
-When the timeout is triggered, the server sends an [`input_audio_buffer.timeout_triggered`](https://platform.openai.com/docs/api-reference/realtime-server-events/input_audio_buffer/timeout_triggered) event, which then commits the empty audio segment to the conversation history and triggers a model response.
+When the timeout is triggered, the server sends an [`input_audio_buffer.timeout_triggered`](/api/reference/resources/realtime/server-events#input_audio_buffer.timeout_triggered) event, which then commits the empty audio segment to the conversation history and triggers a model response.
 Committing the empty audio gives the model a chance to check whether VAD failed and there was a user utterance
 during the relevant period.
 

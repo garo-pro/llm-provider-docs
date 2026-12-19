@@ -6,11 +6,7 @@ Markdown Content:
 # Building an AI-first life sciences organization: real-world examples
 
 Chapter 04
-Claude is changing how life sciences teams work, from early discovery through regulatory submission and into medical affairs. The organizations adopting it across functions are reporting meaningful shifts in where scientist and writer hours go, and in how quickly results and documents move through review.
-
-[**Novo Nordisk** (opens in new tab)](https://claude.com/customers/novo-nordisk) built NovoScribe, a generative AI platform powered by Claude that automates the creation of clinical study reports, device verification protocols, and patient materials. Clinical documentation that previously took more than ten weeks now reaches a reviewable first draft in roughly ten minutes.
-
-“Claude has helped us cut writing times on CSRs by 90% so we can get documentation directly into human hands for review and approval.”
+Claude is changing how life sciences teams work. The organizations adopting it across functions are reporting meaningful shifts in where scientist hours go and how quickly results come together.
 
 [**The Garvan Institute of Medical Research** (opens in new tab)](https://claude.com/customers/garvan-institute-qa) has adopted Claude across research, operations, and administration, with more than twenty software engineers and data scientists now using agentic development tools for drug discovery research, rare disease diagnosis through multi-agent systems that interpret genetic variants, and data analysis across genomics projects.
 

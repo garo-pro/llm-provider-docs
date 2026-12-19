@@ -9,4 +9,4 @@ Life sciences organizations are putting frontier AI into the hands of their scie
 
 Working alongside our customers, Anthropic has developed a proven approach to bringing AI to life sciences organizations built for the realities of regulated science.
 
-35 min read
+34 min read

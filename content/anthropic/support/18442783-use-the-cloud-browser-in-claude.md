@@ -6,15 +6,23 @@ The cloud browser is in beta and is rolling out gradually on Pro, Max, and Ultra
 
 ## What Claude can see
 
-Claude can see what you enter, and any pages that are still open when you hand the browser back.
+If you take control, Claude can see what you enter, and any pages that are still open when you hand the browser back.
 
 We try to hide passwords, card numbers, card security codes, and one-time codes. This depends on how the website is built, so don’t rely on it. For example, a one-time code can be hidden only if the website marks the field as a one-time code field.
 
 ## Sign in without taking control
 
-When Claude reaches a sign-in page, a sign-in card may appear in your chat or task. Select "Enter password" to type your details into a secure form. They go to the sign-in page, and the form is designed to keep your password out of your chat with Claude.
+When Claude reaches a sign-in page, a sign-in card may appear in your chat or task. Select the button on the card, such as "Enter password" or "Enter code," to type your details into a secure sign-in form, so you don't have to take control of the browser. Check that the form names the site you expect, then enter your password or one-time code. The browser fills it in for you. Support for PINs and API keys is rolling out gradually.
+
+The form is designed to keep what you enter out of your chat, but Claude may see it if the site displays it.
 
 If saved logins are available to you, you can also save the login so Claude can use it the next time it signs in to that site. Learn more about **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
+
+On Pro, Max, and Ultra plans, Claude can also look for a one-time code in your connected apps, such as email, and ask you to approve it. Claude sees the codes it finds, and they stay in your chat.
+
+The form isn't available on every site. If it doesn't appear, sign in on the site yourself, and don't type your password into the chat.
+
+If a page asks for a shared passcode, such as one for an event, Claude can ask you for it or offer one it found. A passcode that Claude finds stays in the chat.
 
 ## If you sign in to a site
 

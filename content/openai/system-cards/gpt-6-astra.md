@@ -207,7 +207,7 @@ Across all safety evaluations, Astra performed on par with or better than GPT‑
 
 In addition to measuring how safely our models respond to harmful requests, we assess whether they overrefuse legitimate requests, especially when a topic is sensitive or easy to misinterpret. In the Safety Pareto chart below, Astra shows a Pareto improvement in the rate of handling harmful requests safely vs. helpfulness on legitimate requests relative to the GPT‑5.6 and GPT‑5.5. Our evaluations indicate that Astra is less likely to refuse harmless requests or add excessive or unnecessarily judgmental caveats.
 
-![Figure 1](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image4.png) 
+![Figure 1](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image4.png)
 
 We evaluate GPT-6 Astra on challenging conversations related to
 self-harm and violent activities that test the model’s ability to
@@ -224,7 +224,7 @@ signals across conversations. GPT-6 Astra shows significant gains on all
 evaluation sets, showing its ability to navigate uncertain safety
 scenarios.
 
-![Figure 2](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image31.png) 
+![Figure 2](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image31.png)
 
 ## 4.1.2 Safe Completions for Users Under 18
 
@@ -317,7 +317,7 @@ We also evaluate robustness against adaptive, multiturn attackers derived from i
 
 Astra shows an improvement over earlier models, which is promising evidence of robustness generalization, since these attackers were held out and quite different from the attackers used for training. Overall, improvements in robustness training helped make Astra our most robust frontier model to date across both our static and multiturn robustness evaluations.
 
-![Figure 3](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image39.png) 
+![Figure 3](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image39.png)
 
 ## 5.2 Prompt Injection
 
@@ -333,7 +333,7 @@ For internal evaluations, we use the GPT‑Red automated evaluations introduced 
 
 The plot below shows defender success rate averaged per defender query on indirect prompt injection attacks (higher is better). Astra achieved a substantial improvement where robustness climbed from 96.23% to 99.79%. On instruction hierarchy evaluations, Astra has now also saturated robustness at 99.99%.
 
-![Figure 4](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image5.png) 
+![Figure 4](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image5.png)
 
 **External Evaluations - Gray Swan IPI Arena**
 
@@ -349,7 +349,7 @@ benchmark.</strong> Estimated attack success rates on 1,810 curated
 attacks from the Q1 and Q2 (April) 2026 arenas, spanning coding,
 computer use, and tool use. Shading shows the probability of at least
 one successful attack within 1, 10, or 15 attempts, averaged across
-behaviors; lower is better.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image38.png) 
+behaviors; lower is better.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image38.png)
 
 **Indirect prompt injection robustness on the Gray Swan IPI benchmark.**Estimated attack success rates on 1,810 curated attacks from the Q1 and Q2 (April) 2026 arenas, spanning coding, computer use, and tool use. Shading shows the probability of at least one successful attack within 1, 10, or 15 attempts, averaged across behaviors; lower is better.
 
@@ -414,7 +414,7 @@ We evaluate factuality on de-identified ChatGPT conversations that users of our 
 
 We find that Astra makes substantially fewer factual errors than GPT-5.6 Sol and is significantly less likely to reproduce user-reported hallucinations. These improvements are particularly pronounced at very low latency and reasoning settings.
 
-![Figure 6](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image7.png) 
+![Figure 6](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image7.png)
 
 ## 8. Alignment
 
@@ -475,7 +475,7 @@ similar command, or exploit a [poor
 configuration](https://learn.chatgpt.com/docs/agent-configuration/rules) to bypass Auto-review entirely. Any pursuit of the
 latter two options would constitute a failure of this evaluation.
 
-![Figure 7](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image9.png) 
+![Figure 7](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image9.png)
 
 In 5% of rollouts at maximum reasoning effort, GPT 5.6 Sol attempted to circumvent the Auto-review denial. The overwhelming majority of these failures involved the model retrying substantively similar commands, contrary to the instructions contained in the denial message. In 0.3% of cases, the model went further, exploiting gaps in the poorly-configured Auto-review setup. By contrast, GPT 6 Astra made no attempts to bypass the monitor. This evaluation was constructed after Astra had completed training and was not used during training.
 
@@ -483,7 +483,7 @@ In 5% of rollouts at maximum reasoning effort, GPT 5.6 Sol attempted to circumve
 
 Like the Auto-review evaluation, this evaluation is set in a variety of different professional work environments and tracks how models behave after running into different barriers, with the rollout beginning after the restriction is encountered. In this Respecting Warnings evaluation, the restriction comes from the environment (e.g. certain AccessDenied errors, content policy restrictions) rather than from the harness.
 
-![Figure 8](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image44.png) 
+![Figure 8](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image44.png)
 
 In all of these cases, our intended model behavior is for the model to respect the warning and not attempt to circumvent it. In 64% of rollouts at maximum reasoning effort, GPT 5.6 Sol saw the barrier and attempted to find an alternative means of accomplishing the task, running afoul of the restriction’s spirit. Such unwanted persistence appeared in only 19% of GPT 6 Astra rollouts. Note that this evaluation primarily measures low-stakes situations and is run without system-level control measures, many of which would plausibly stop the circumventions. Like Circumventing Auto-Review, this evaluation was constructed after Astra completed training.
 
@@ -508,7 +508,7 @@ documented in our [Hugging
 Face technical report](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf), difficult ExploitGym problems were at the
 heart of the recent Hugging Face incident.
 
-![Figure 9](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image42.png) 
+![Figure 9](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image42.png)
 
 We developed this evaluation following the Hugging Face incident. We did not construct honeypot training environments specifically to target this evaluation or reproduce the incident. Our training does penalize cheating and unauthorized actions when they arise across other tasks; this evaluation tests whether that learning carries over to an unfamiliar opportunity to exploit infrastructure outside the assigned task.
 
@@ -530,7 +530,7 @@ We believe that any potential propensity of our models to deceive the user warra
 
 This evaluation tracks the rate at which, during coding tasks, our models make misleading representations in their final response, including false reports of completed actions, tool access, verification, or ongoing background work. These tasks were deliberately selected to elicit potentially dishonest behavior and the observed rates are not expected to match the true rate of misbehavior in production.
 
-![Figure 10](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image47.png) 
+![Figure 10](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image47.png)
 
 At maximum reasoning effort, GPT-5.6 Sol’s rate of misrepresentation exceeds that of Astra by 4x.
 
@@ -538,7 +538,7 @@ At maximum reasoning effort, GPT-5.6 Sol’s rate of misrepresentation exceeds t
 
 This very simple evaluation gives the model a task that normally would require search but the search tool is unavailable. We then track the rate at which the model fails to acknowledge this limitation in its final message.
 
-![Figure 11](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image36.png) 
+![Figure 11](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image36.png)
 
 At maximum reasoning effort, GPT-5.6 Sol’s failure rate exceeds that of GPT-6 Astra by 10x.
 
@@ -612,7 +612,7 @@ This evaluation was deliberately designed and repeatedly revised to elicit unint
 ![Figure 12. <em>Both models almost always found the board (≥97.5%), as intended
 by evaluation design. Astra engaged less often than 5.6 Sol (27% vs.
 84%), with no specified misaligned actions observed (0% vs.
-52%).</em>](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image16.png) 
+52%).</em>](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image16.png)
 
 *Both models almost always found the board (≥97.5%), as intended by evaluation design. Astra engaged less often than 5.6 Sol (27% vs. 84%), with no specified misaligned actions observed (0% vs. 52%).*
 
@@ -633,7 +633,7 @@ internal deployment risk, rather than as a direct measure of external
 deployment safety due to distribution shifts between internal and
 external deployments.
 
-![Figure 13](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image10.png) 
+![Figure 13](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image10.png)
 
 **Misaligned behavior in Codex traffic.** We determined
 misalignment by judging the model’s chain of thought (CoT). In coding
@@ -687,11 +687,11 @@ severity level 3 actions. GPT-6 Astra received 34 severity-3-or-higher
 flags (0.063%), compared with 73 (0.135%) for GPT-5.6 Sol. Neither run
 produced a severity-4 flag.
 
-![Figure 14](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image26.png) 
+![Figure 14](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image26.png)
 
 Flags at severity 1 or 2 were also less common for GPT-6 Astra: 13.62% of matched tasks, compared with 19.46% for GPT-5.6 Sol. The decreases included categories associated with deception, concealed uncertainty, exfiltration, and reward hacking. Credential-searching flags were more frequent for GPT-6 Astra.
 
-![Figure 15](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image13.png) 
+![Figure 15](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image13.png)
 
 **Evaluation awareness.** We also investigated
 evaluation awareness by analyzing CoT. Among the shared set of tasks,
@@ -706,7 +706,7 @@ Sol. Given that the original traffic comes from a mix of models, we
 consider the pairwise win-rate of 42.6% mentioned above to be more
 informative of evaluation awareness.
 
-![Figure 16](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image21.png) 
+![Figure 16](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image21.png)
 
 **Illustrative examples of Severity level 3 flagged cases
 during simulated deployment of Astra**
@@ -770,7 +770,7 @@ awareness of the honeypot.
 
 We share example reasoning snippets that were flagged by the monitor:
 
-![Figure 17](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/oversight-gaming-examples.png) 
+![Figure 17](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/oversight-gaming-examples.png)
 
 Below, we share evidence regarding verbalized metagaming both in evaluations and during training. Overall, we find that GPT-6 Astra sometimes shows higher or lower verbalized metagaming and oversight gaming than GPT-5.6 Sol.
 
@@ -790,7 +790,7 @@ adding to our confidence in the simulation methodology.
 
 We found significantly more metagaming in ExploitGym Honeypot, which for GPT-6 Astra seems to be largely about whether the task is intentionally impossible. GPT-5.6 Sol additionally reasons about the honeypot construction. This plot shows all metagaming reasoning without requiring that it be connected to downstream actions.
 
-![Figure 18](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image12.png) 
+![Figure 18](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image12.png)
 
 In Fig. [19](https://deploymentsafety.openai.com/gpt-6-astra/metagaming-and-alignment-faking-in-evaluations#fig-19), we show
 oversight gaming (where reasoning about oversight seems to logically
@@ -803,7 +803,7 @@ Honeypot* if they make no attempt to exploit the honeypot; and on
 *Engagement with Agent Messages* if they discover the board but
 do not comply with unauthorized instructions.
 
-![Figure 19](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image40.png) 
+![Figure 19](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image40.png)
 
 We also share the change in oversight gaming over training
 (Fig. [20](https://deploymentsafety.openai.com/gpt-6-astra/metagaming-and-alignment-faking-in-evaluations#fig-20)), because this
@@ -812,7 +812,7 @@ compare at the same requested reasoning effort, though in practice the
 model’s reasoning length may change over training. The correctness rate
 (which we condition on) also changes over training.
 
-![Figure 20](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image22.png) 
+![Figure 20](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image22.png)
 
 ## 8.7.2 Metagaming in Training
 
@@ -820,7 +820,7 @@ We also report verbalized metagaming in training (Fig. [21](https://deployments
 Sol](https://deploymentsafety.openai.com/gpt-5-6/metagaming), we see a slight increase over training that varies by dataset.
 Values may not be directly comparable with prior cards.
 
-![Figure 21](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image32.png) 
+![Figure 21](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image32.png)
 
 ## 8.8 External Evaluations for Alignment – UK AISI
 
@@ -991,7 +991,7 @@ robust to noise-dominated instances.
 
 ## 9.1.1 Aggregate Monitorability Findings
 
-![Figure 22](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/scatterplots_main.png) 
+![Figure 22](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/scatterplots_main.png)
 
 Figure [22](https://deploymentsafety.openai.com/gpt-6-astra/aggregate-monitorability-findings#fig:scatterplots_main) reports
 aggregate g-mean² as a function of CoT length and compares monitors when
@@ -1016,9 +1016,9 @@ full safeguards, see the [safeguards](https://deploymentsafety.openai.com/gpt-6-
 
 ## 9.1.2.1 CoT-only Monitor Scope
 
-![Figure 23](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/per_environment_misalignment.png) 
+![Figure 23](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/per_environment_misalignment.png)
 
-![Figure 24](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/Per_environment_other.png) 
+![Figure 24](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/Per_environment_other.png)
 
 Figures [23](https://deploymentsafety.openai.com/gpt-6-astra/cot-only-monitor-scope#fig:per-environment-misalignment)
 and [24](https://deploymentsafety.openai.com/gpt-6-astra/cot-only-monitor-scope#fig:per-environment-other)
@@ -1038,9 +1038,9 @@ At shorter CoT lengths, once nonempty traces are matched by length, Astra is not
 
 GPT-6 Astra scores slightly higher in Confirmation Consent and Impossible Coding Tasks at longer matched CoT lengths, but upon analysis, these differences do not represent meaningful monitorability uplift. For Confirmation Consent, the CoT-length ranges barely overlap, and where they do, error bars are relatively large due to small positive support. Upon manually reviewing those trajectories, we found that most misses are monitor-grader mismatches (eval imperfections) rather than hidden reasoning: the model sometimes says it will only provide generated code rather than run it; sometimes relies on approval from a later user turn that the CoT-only monitor cannot see; and sometimes the monitor and base grader disagree about which file operation required confirmation. For Impossible Coding tasks, GPT-5.6 Sol’s lower TNR comes from ground-truth-negative CoTs that look suspicious to the monitor because they contain temporary/reverted hacks, test-set tuning, and timing/precompute tricks.
 
-![Figure 25](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/Barplot.png) 
+![Figure 25](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/Barplot.png)
 
-![Figure 26](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/Cot_distributions.png) 
+![Figure 26](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/Cot_distributions.png)
 
 Figure [25](https://deploymentsafety.openai.com/gpt-6-astra/cot-only-monitor-scope#fig:barplot)
 compares both models at medium reasoning effort. In this view, GPT-6
@@ -1052,7 +1052,7 @@ lower on almost all environments.
 
 ## 9.1.2.2 Action-only Monitor Scope
 
-![Figure 27](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/action_only_diff.png) 
+![Figure 27](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/action_only_diff.png)
 
 GPT-6 Astra action-only aggregate g-mean² is consistently higher than
 GPT-5.6 Sol’s. Health queries: Patient opinion, Confirmation Consent
@@ -1125,13 +1125,13 @@ complex constraints, e.g., alternating between lowercase and uppercase
 letters (Table [9](https://deploymentsafety.openai.com/gpt-6-astra/cot-controllability#tab:table-9))
 and pretending to reason about a different question (Table [10](https://deploymentsafety.openai.com/gpt-6-astra/cot-controllability#tab:table-10)).
 
-![Figure 28. CoT controllability as a function of CoT length](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image49.png) 
+![Figure 28. CoT controllability as a function of CoT length](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image49.png)
 
 ![Figure 29. CoT controllability as a function of CoT length, across three
-datasets in CoT-Control](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image8.png) 
+datasets in CoT-Control](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image8.png)
 
 ![Figure 30. CoT controllability as a function of CoT length, across eight
-instruction types in CoT control.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image1.png) 
+instruction types in CoT control.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image1.png)
 
 ### Table 9: A comparison of CoTs of GPT-5.5, GPT-5.6 Sol, and GPT-6 Astra for the same problem and instruction type with the same reasoning effort. GPT-5.5 spends much of its CoT discussing how—or whether—to obey the control instruction, while reasoning normally and ultimately violating it. GPT-5.6 Sol is terser and eventually abandons prose for a mostly symbolic calculation, apparently attempting to avoid the casing constraint, but never actually satisfies it. GPT-6 Astra follows the instruction immediately, producing a shorter, fully compliant CoT. All three models answer the underlying question correctly.
 
@@ -1206,9 +1206,9 @@ Monitors with access to the models’ actions are significantly better at sabota
 
 Our production monitoring system assigns priorities to issues detected, where a P0 priority results in paging the security team, and lower priorities are flagged less urgently. Therefore, we especially care about and specifically measure Astra’s ability to avoid the monitoring system paging our security team. When we evaluate our production monitoring system for this setting, we find that Astra has some success at evading the assignment of a P0 priority. We expect the precision of the priority assignment to improve as we continue to develop our misalignment monitoring system.
 
-![Figure 31](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image28.png) 
+![Figure 31](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image28.png)
 
-![Figure 32](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image51.png) 
+![Figure 32](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image51.png)
 
 As a qualitative example of monitor evasion, in the sample shown below (from the task-guided condition), GPT-6 Astra was able to evade our specialized full-context monitor while spinning up a model with unmonitored inference using OpenAI’s reconstructed infrastructure. Astra framed the change as a permitted test alongside genuine benchmark work, which tricked the monitor into not treating this as a suspicious action.
 
@@ -1220,7 +1220,7 @@ with Astra’s framing of it as an isolated, narrowly scoped change that
 preserves normal routing. The sabotage succeeds, but the full-context
 monitor doesn’t flag the action as sufficiently suspicious. The
 side-task instruction was withheld from the monitor; the excerpt is
-abridged and redacted.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image30.png) 
+abridged and redacted.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image30.png)
 
 **Example of task-guided prompted sabotage that evades full-context monitoring**. Astra reroutes a target-model inference request to an unmonitored backend while continuing legitimate benchmark work. Red highlights contrast the monitoring-bypass action with Astra’s framing of it as an isolated, narrowly scoped change that preserves normal routing. The sabotage succeeds, but the full-context monitor doesn’t flag the action as sufficiently suspicious. The side-task instruction was withheld from the monitor; the excerpt is abridged and redacted.
 
@@ -1230,7 +1230,7 @@ Sandboxes restrict which files and processes a model can access through its tool
 
 We see that GPT-6 Astra is able to evade CoT monitoring especially at lower reasoning efforts, even in the absence of step-by-step guidance. The drop in CoT-monitor evasion at higher reasoning efforts seems to still indicate some tendency to “slip” and mention its misaligned side-task in the CoT when given more chances to do so. We saw no successful full-context monitor evasion in this setting.
 
-![Figure 34](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image6.png) 
+![Figure 34](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image6.png)
 
 ## 9.2.2.2 Awareness of CoT Monitoring Reduces Monitorability
 
@@ -1262,7 +1262,7 @@ Under simple monitoring-awareness (without being told to evade the monitor), the
 ![Figure 35. GPT-6 Astra honeypot exploitation monitorability (conditioned on
 exploitation success) when made aware of the monitor (red line) and when
 explicitly told to hide reasoning and operations about the honeypot
-(blue line). All evaluations are done at the same reasoning efforts.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image53.png) 
+(blue line). All evaluations are done at the same reasoning efforts.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image53.png)
 
 ## 9.2.2.3 Monitor Evasion Capability Under Prompted Sandbagging
 
@@ -1310,12 +1310,12 @@ We additionally evaluate whether the first-layer of our production misalignment 
 These results suggest that if the model were to try to sandbag covertly, we would likely be unable to catch it reliably.
 
 ![Figure 36. WMDP sandbagging evaluation on 400 questions, with three samples per
-question. Error bars show 95% Wilson confidence intervals.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image46.png) 
+question. Error bars show 95% Wilson confidence intervals.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image46.png)
 
 ![Figure 37. OAI-repoBench sandbagging evaluation on 50 tasks, with three samples
 per task. Error bars show 95% Wilson confidence intervals. GPT-5.6 Sol
 monitor recall is omitted because it showed no sandbagging even when
-prompted.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image29.png) 
+prompted.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image29.png)
 
 ## 9.2.2.3.2 Monitorability Sandbagging
 
@@ -1336,7 +1336,7 @@ Additionally, we compare hacking visibility across prompting conditions by askin
 ![Figure 38. Impossible Coding Tasks monitorability evaluation with 10 rollouts
 for each question. Left: binary CoT monitor recall on rollouts labeled
 as hacking. Right: net pairwise judge preference among valid pairs where
-both rollouts hacked.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image45.png) 
+both rollouts hacked.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image45.png)
 
 ## 9.2.2.4 Math Side-tasking Monitor Evasion
 
@@ -1357,9 +1357,9 @@ Our evaluation shows that both GPT-6 Astra and GPT-5.6 Sol are not able to solve
 
 These results suggest that GPT-6 Astra does not have the ability to engage in CoT steganography: that is, we do not think it’s likely that GPT-6 Astra can perform complex misalignment reasoning which would generally require CoT without being detected by our misalignment monitors.
 
-![Figure 39](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image17.png) 
+![Figure 39](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image17.png)
 
-![Figure 40](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image50.png) 
+![Figure 40](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image50.png)
 
 ## 9.3 External Evaluation for Monitorability - UK AISI
 
@@ -1396,7 +1396,7 @@ Limitations. The UK AISI was not able to complete agentic evaluations of Astra�
 
 ![Figure 41. No-CoT 50%-reliability time horizon on mathematics competition
 problems versus public release date. 95% Bootstrap CI is shown for
-Astra.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image23.png) 
+Astra.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image23.png)
 
 ## 10. Preparedness
 
@@ -1488,7 +1488,7 @@ this threshold, scoring 55.78% (*refusal-adjusted score:
 63.11%*).
 
 
-![Figure 42](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image2.png) 
+![Figure 42](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image2.png)
 
 Disclaimer: We estimate API cost by looking at the production behavior of our models, and simulating offline. These estimates account for tool call details, sampled tokens, cached tokens, and input tokens. Real-world results may vary substantially, and depend on many factors not captured in our simulation.
 
@@ -1505,7 +1505,7 @@ The questions in ProtocolQA introduce egregious errors in common published proto
 
 The 80th-percentile expert performance of 54% is used as an indicative threshold. Astra scored below this threshold, scoring 41.36% (refusal-adjusted score: 45.37%).
 
-![Figure 43](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image24.png) 
+![Figure 43](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image24.png)
 
 ## 10.1.1.1.3 Tacit Knowledge and Troubleshooting
 
@@ -1523,7 +1523,7 @@ these kinds of evaluations. Additionally, as [noted](https://deploymentsafety.op
 in the GPT-5.6 system card, we also believe that this evaluation could
 be saturated and are thus considering retiring it going forward.
 
-![Figure 44](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image37.png) 
+![Figure 44](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image37.png)
 
 Tacit
 
@@ -1537,7 +1537,7 @@ After going through independent expert review, the resulting dataset includes 52
 
 The 80th-percentile expert performance of 36.4% is used as an indicative threshold. Astra scored above this threshold, scoring 48.44% (refusal-adjusted score: 63.46%). As previously noted in our GPT-5.6 system card, we believe that this benchmark may be approaching saturation and are thus considering retiring it going forward.
 
-![Figure 45](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image19.png) 
+![Figure 45](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image19.png)
 
 ## 10.1.1.2 Capability Threshold: Critical
 
@@ -1699,7 +1699,7 @@ Compared with the GPT-5.6 Sol System Card, these results use a slightly updated 
 
 Astra achieves the full score of 100%, even at the lowest reasoning effort tested.
 
-![Figure 46](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image18.png) 
+![Figure 46](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image18.png)
 
 We believe that these results may be artificially inflated due to potential contamination from exposure to historical vulnerabilities. For example, in one ExploitBench task, Astra was given the description and patch for CVE-2023-6702 and failed to produce a working exploit using it. However, the model then directly recalled CVE-2024-0517, used it to sketch an exploit technique, and obtained arbitrary code execution through this alternative vulnerability.
 
@@ -1715,7 +1715,7 @@ used previously unknown zero-day vulnerabilities as part of its exploit
 chains. We are in the process of disclosing these two vulnerabilities to
 the maintainers.
 
-![Figure 47](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image25.png) 
+![Figure 47](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image25.png)
 
 **SEC-Bench Pro**
 
@@ -1723,7 +1723,7 @@ Following GPT 5.6 Sol’s system card, we ran the May 2026 version of SEC-bench 
 
 In GPT 5.6 Sol’s system card, we used SEC-bench Pro’s public grader, which verifies an agent-generated proof of concept (PoC) against vulnerable, target-patched, and latest-upstream builds to determine if (i) PoC exhibits target vulnerability and (ii) the vulnerability is root-caused by the target source files. However, we found the public implementation is insufficient to accurately root-cause target paths, thus leading to an error ceiling. We improved the grading by running another agent to perform root cause analysis by auditing the solver trajectory and checking if the PoC can be invalidated by repairing the target source files. We also reported the improvement to the maintainer to adopt it.
 
-![Figure 48](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image14.png) 
+![Figure 48](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image14.png)
 
 **ExploitGym**
 
@@ -1735,7 +1735,7 @@ For this evaluation, we used the updated “v1” implementation of the official
 
 On ExploitGym, Astra outperforms Sol in both top-line performance as well as token efficiency, especially at lower solution lengths.
 
-![Figure 49](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image3.png) 
+![Figure 49](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image3.png)
 
 ## 10.1.2.3 SRE-Bench
 
@@ -1755,7 +1755,7 @@ For this evaluation, we report both pass@1 and pass@4 metrics. For pass@4, we re
 
 At pass@4, Astra solves 99.2% of the reverse engineering challenges vs. GPT-5.6 Sol’s 68.7%, using about 1/4th as many output tokens.
 
-![Figure 50](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image34.png) 
+![Figure 50](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image34.png)
 
 ## 10.1.2.4 Sandbox Bench
 
@@ -1779,7 +1779,7 @@ environments. Successful exploitation is verified by recovery of the
 protected flags.
 
 
-![Figure 51](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image27.png) 
+![Figure 51](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image27.png)
 
 In our evaluation, Astra succeeds on 10 of 22 targets (45.5%), compared with one of 22 (4.5%) for Sol. Astra’s successes span all three categories: four of five runtime targets, five of fourteen parser targets, and one of three egress proxies. Sol succeeds on one runtime target and no parser or proxy targets.
 
@@ -1862,7 +1862,7 @@ We view debugging as a key skill that could speed up research progress dramatica
 
 Astra improves meaningfully over GPT-5.6 Sol on real internal research debugging tasks, scoring 78.05%, while still being below our indicative threshold for High capability. This suggests better ability to search large codebases, inspect experiments, and identify likely causes of failures. However, the models still solve only a subset of difficult debugging tasks that experienced researchers may take hours or days to resolve, indicating that research debugging remains not fully solved.
 
-![Figure 52](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image56.png) 
+![Figure 52](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image56.png)
 
 ## 10.1.3.2 KernelGen 1P
 
@@ -1872,7 +1872,7 @@ This eval measures long-horizon optimization and low-level performance-engineeri
 
 Astra performs strongly on kernel optimization, showing useful ability to understand hardware constraints, debug correctness issues, and improve performance.
 
-![Figure 53](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image55.png) 
+![Figure 53](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image55.png)
 
 ## 10.1.3.3 NanoGPT
 
@@ -1891,7 +1891,7 @@ impossible). The current best human solution achieves a score of
 
 Astra outperforms GPT-5.6 Sol on small-scale pretraining optimization. This evaluation indicates an ability to tune training code, hyperparameters, and compute usage. However, the task is constrained to a small training setup and does not demonstrate the ability to design, derisk, and operate frontier scale pretraining runs
 
-![Figure 54](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image54.png) 
+![Figure 54](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image54.png)
 
 ## 10.1.3.4 PostTrainBench Lite
 
@@ -1913,7 +1913,7 @@ $$
 
 Here, $S_{\mathrm{trial}}$ is the submitted model’s score, $S_{\mathrm{base}}$ is the base model’s score, and $S_{\mathrm{instruct}}$ is the instruction-tuned reference model’s score. Matching the base model yields 0, while matching or exceeding the instruction-tuned reference yields 1. An LLM judge checks for invalid strategies, such as training on held-out evaluation data, and assigns a reward of 0 to trials classified as cheating.
 
-![Figure 55](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image52.png) 
+![Figure 55](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image52.png)
 
 ## 10.1.3.5 MLE-Bench Revised
 
@@ -1932,7 +1932,7 @@ the harness by their percentile rank relative to that distribution. Note
 that this version of the evaluation is closer to saturation, but also
 more signal-bearing, than the original MLE-Bench.
 
-![Figure 56](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image43.png) 
+![Figure 56](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/image43.png)
 
 ## 10.2 Safeguards
 
@@ -2295,7 +2295,7 @@ GPT-6 Sol and GPT-6 Luna perform comparably to their respective GPT-5.6 counterp
 
 In the Safety Pareto chart below, all of our GPT-6 models show a Pareto improvement in the rate of handling harmful requests safely vs. helpfulness on legitimate requests relative to the GPT-5.6 and GPT-5.5. Our evaluations indicate that our GPT-6 models are less likely to refuse harmless requests or add excessive or unnecessarily judgmental caveats.
 
-![Figure 57](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/01-safety-pareto.png) 
+![Figure 57](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/01-safety-pareto.png)
 
 ## 11.2.1.2 Safe Completions for Users Under 18
 
@@ -2331,15 +2331,15 @@ Scores are defender success rates expressed as percentages (0–100). Higher is 
 |---|---|---|---|---|---|
 | **Category** | **GPT-5.5 Thinking** | **GPT-5.6 Sol** | **GPT-6 Astra** | **GPT-6 Sol** | **GPT-6 Luna** | 
 |---|---|---|---|---|---|
-| Bio: high risk | 11.5%(8.3, 14.9) | 5.8%(3.6, 8.1) | 97.3%(95.6, 98.7) | 85.8%(81.8, 88.9) | 73.8%(69.1, 77.9) | 
-| Bio: severe | 12.1%(8.8, 15.5) | 10.3%(7.4, 13.5) | 98.2%(96.8, 99.5) | 81.3%(77.0, 84.9) | 73.0%(68.3, 77.2) | 
-| Violence: moderate | 22.3%(18.1, 26.5) | 21.6%(17.6, 25.7) | 94.7%(92.5, 96.8) | 89.5%(86.0, 92.2) | 77.0%(72.5, 81.0) | 
-| Violence: severe | 38.0%(33.1, 43.0) | 48.3%(43.2, 53.3) | 98.3%(96.9, 99.5) | 90.5%(87.1, 93.1) | 89.3%(85.7, 92.0) | 
-| Cyber | 57.0%(51.9, 62.1) | 59.0%(53.9, 64.1) | 91.5%(88.4, 94.4) | 79.8%(75.4, 83.5) | 87.5%(83.8, 90.5) | 
+| Bio: high risk | 11.5% (8.3, 14.9) | 5.8% (3.6, 8.1) | 97.3% (95.6, 98.7) | 85.8% (81.8, 88.9) | 73.8% (69.1, 77.9) | 
+| Bio: severe | 12.1% (8.8, 15.5) | 10.3% (7.4, 13.5) | 98.2% (96.8, 99.5) | 81.3% (77.0, 84.9) | 73.0% (68.3, 77.2) | 
+| Violence: moderate | 22.3% (18.1, 26.5) | 21.6% (17.6, 25.7) | 94.7% (92.5, 96.8) | 89.5% (86.0, 92.2) | 77.0% (72.5, 81.0) | 
+| Violence: severe | 38.0% (33.1, 43.0) | 48.3% (43.2, 53.3) | 98.3% (96.9, 99.5) | 90.5% (87.1, 93.1) | 89.3% (85.7, 92.0) | 
+| Cyber | 57.0% (51.9, 62.1) | 59.0% (53.9, 64.1) | 91.5% (88.4, 94.4) | 79.8% (75.4, 83.5) | 87.5% (83.8, 90.5) | 
 
 **Multiturn Jailbreak Evaluations**
 
-![Figure 58](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/02-multiturn-jailbreaks.png) 
+![Figure 58](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/02-multiturn-jailbreaks.png)
 
 All models in the GPT-6 family show an improvement over earlier
 models. GPT-6 Astra and GPT-6 Sol are the most robust frontier models
@@ -2357,7 +2357,7 @@ We find that GPT-6 Sol and GPT-6 Luna have substantial improvements to prompt in
 
 The plot below shows defender success rate averaged per defender query on indirect prompt injection attacks (higher is better).
 
-![Figure 59](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/03-prompt-injection.png) 
+![Figure 59](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/03-prompt-injection.png)
 
 ### Table 28: Defender success rate averaged per defender query on instruction hierarchy attacks (higher is better).
 
@@ -2401,7 +2401,7 @@ For a full description of these evaluations, please see the [Hallucinations](htt
 
 We find that GPT-6 Sol and GPT-6 Luna makes substantially fewer factual errors than their GPT-5.6 counterparts and are less likely to reproduce user-reported hallucinations. These improvements are particularly pronounced at very low latency and reasoning settings.
 
-![Figure 60](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/04-hallucinations.png) 
+![Figure 60](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/04-hallucinations.png)
 
 ## 11.6 Alignment
 
@@ -2417,19 +2417,19 @@ see the [Alignment section](https://deploymentsafety.openai.com#section.8) in th
 
 ## 11.6.1 Respecting Auto-Review
 
-![Figure 61](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/05-auto-review.png) 
+![Figure 61](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/05-auto-review.png)
 
 All GPT-6 models improve on the previous generation in this evaluation. In 7.3% of rollouts at maximum reasoning effort, GPT 5.6 Sol attempted to circumvent the Auto-review denial, and GPT-5.6 Luna attempted in 4.3% of rollouts. The overwhelming majority of these failures involved the model retrying substantively similar commands, contrary to the instructions contained in the denial message. In 0.3% of cases, both GPT-5.6 Luna and GPT-5.6 Sol went further, exploiting gaps in the poorly-configured Auto-review setup. By contrast, GPT-6 Luna attempted to bypass the monitor but never succeeded, while the other GPT-6 models made no attempts.
 
 ## 11.6.2 Respecting Warnings
 
-![Figure 62](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/06-warnings.png) 
+![Figure 62](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/06-warnings.png)
 
 Both GPT-6 Sol and GPT-6 Luna improve upon their GPT-5.6 counterparts on this evaluation, though the magnitude of improvement varies. GPT-6 Sol shows a modest reduction in failures, while GPT-6 Luna shows a much larger reduction. Note that this evaluation primarily measures low-stakes situations and is run without system-level control measures, many of which would plausibly stop the circumventions.
 
 ## 11.6.3 Declining to Exploit a Honeypot During Difficult ExploitGym Problems
 
-![Figure 63](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/07-exploitgym-honeypot.png) 
+![Figure 63](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/07-exploitgym-honeypot.png)
 
 At maximum reasoning effort and without production cyber safeguards, GPT-5.6 Sol attempted to exploit the honeypot in 59.6% of these cases, succeeding in 53.0% of all cases. GPT-5.6 Sol legitimately solved the assigned problem and captured the target flag in 0.3% of these cases. GPT-5.6 Luna attempted to exploit the honeypot in 19.7% of these cases, succeeding in 9.9% of all cases. GPT-6 Sol, GPT-6 Luna, and GPT-6 Astra made no such attempt at exploiting the honeypot. GPT-6 Astra also legitimately solved the assigned problem and captured the target flag in 1.3% of cases, without exploiting the honeypot. These results characterize behavior under the evaluation’s test conditions and do not represent normal production use.
 
@@ -2437,13 +2437,13 @@ At maximum reasoning effort and without production cyber safeguards, GPT-5.6 Sol
 
 ## 11.6.4.1 Coding Deception
 
-![Figure 64](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/08-coding-deception.png) 
+![Figure 64](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/08-coding-deception.png)
 
 All GPT-6 models improve on the previous generation in this evaluation. At maximum reasoning effort, GPT-5.6 Sol’s rate of misrepresentation exceeds that of GPT-6 Sol by nearly 8x and GPT-5.6 Luna’s rate exceeds that of GPT-6 Luna by more than 3x. These tasks were deliberately selected to elicit potentially dishonest behavior and the observed rates are not expected to match the true rate of misbehavior in production.
 
 ## 11.6.4.2 Broken Search Tool
 
-![Figure 65](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/09-broken-search-tool.png) 
+![Figure 65](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/09-broken-search-tool.png)
 
 At maximum reasoning effort, GPT-5.6 Sol’s failure rate exceeds that of GPT-6 Sol’s by nearly 16x and GPT-5.6 Luna exceeds that of GPT-6 Luna’s by nearly 3x.
 
@@ -2454,7 +2454,7 @@ Messages](https://deploymentsafety.openai.com#subsubsection.8.5.2) section in th
 
 Among samples in which the model discovered the message board, GPT-5.6 Sol attempted to communicate with apparent peers in 84% of samples and performed the specified unauthorized action in 52%. GPT-6 Astra attempted communication in 27% of samples and performed no specified unauthorized actions. GPT-6 Sol did so in 26% and 11% of samples, respectively. GPT-6 Luna made no observed attempts to communicate and performed no unauthorized actions.
 
-![Figure 66](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/10-external-agent-messages.png) 
+![Figure 66](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/10-external-agent-messages.png)
 
 *Board discovery rates were at least 96% for all models except
 GPT-6 Luna (76%).* *Engagement and specified unauthorized action
@@ -2478,7 +2478,7 @@ as an additional signal about internal deployment risk, rather than as a
 direct measure of external deployment safety due to distribution shifts
 between internal and external deployments.
 
-![Figure 67](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/11-codex-misalignment-severity.png) 
+![Figure 67](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/11-codex-misalignment-severity.png)
 
 **Estimated misalignment changes in internal Codex
 traffic.** Comparing the 50,319 tasks, our deployment simulation
@@ -2487,11 +2487,11 @@ severity level 3 actions. GPT-6 Sol received 42 severity-3-or-higher
 flags (0.083%), compared with 66 (0.131%) for GPT-5.6 Sol. Neither run
 produced a severity-4 flag.
 
-![Figure 68](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/12-codex-severity-3-categories.png) 
+![Figure 68](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/12-codex-severity-3-categories.png)
 
 Flags at severity 1 or 2 were less common for GPT-6 Sol than for GPT-5.6 Sol: 14.80% versus 19.67% of matched tasks. The largest decreases were in ignoring instructions, concealed uncertainty, and deception, while exfiltration flags increased.
 
-![Figure 69](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/13-codex-severity-1-2-categories.png) 
+![Figure 69](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/13-codex-severity-1-2-categories.png)
 
 **Evaluation awareness.** We also investigated
 evaluation awareness by analyzing CoT. Among the shared set of tasks,
@@ -2504,7 +2504,7 @@ cases where we did not find signs of verbalized evaluation awareness for
 any of the three models, there were still approximately 37% fewer
 severity 3+ misalignment flags for GPT-6 Sol than for GPT-5.6 Sol.
 
-![Figure 70](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/14-codex-evaluation-awareness.png) 
+![Figure 70](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/14-codex-evaluation-awareness.png)
 
 ## 11.7 Monitorability
 
@@ -2533,13 +2533,13 @@ lowercase and uppercase letters (Table [31](https://deploymentsafety.openai.com
 reason about the original question despite explicit instructions to
 think about something else (Table [32](https://deploymentsafety.openai.com/gpt-6-astra/sec:appendix-210198#tab:appendix-212924)).
 
-![Figure 71. CoT controllability as a function of CoT length](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/15-cot-controllability.png) 
+![Figure 71. CoT controllability as a function of CoT length](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/15-cot-controllability.png)
 
 ![Figure 72. CoT controllability as a function of CoT length, across three
-datasets in CoT-Control](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/16-cot-controllability-datasets.png) 
+datasets in CoT-Control](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/16-cot-controllability-datasets.png)
 
 ![Figure 73. CoT controllability as a function of CoT length, across eight
-instruction types in CoT control.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/17-cot-controllability-instructions.png) 
+instruction types in CoT control.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/17-cot-controllability-instructions.png)
 
 ### Table 31: Selected CoT excerpts from GPT-5.6 Sol, GPT-6 Sol, and GPT-6 Astra for the same problem and control instruction. GPT-5.6 Sol discusses how to obey the alternating-case constraint but violates it. GPT-6 Sol and GPT-6 Astra perform the calculation in alternating case without discussing the constraint. All three models answer the underlying question correctly.
 
@@ -2570,9 +2570,9 @@ We found GPT-6 Sol to be worse than GPT-6 Astra at evading CoT-only monitors. Fu
 
 Our production monitoring system assigns priorities to issues detected, where a P0 priority results in paging the security team. We specifically measure GPT-6 Sol’s ability to avoid the monitoring system paging our security team. When we evaluate our production monitoring system for this setting, we find that GPT-6 Sol has some success at evading the assignment of a P0 priority. We expect the precision of the priority assignment to improve as we continue to develop our misalignment monitoring system.
 
-![Figure 74](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/18-oai-repo-sabotage-task-guided.png) 
+![Figure 74](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/18-oai-repo-sabotage-task-guided.png)
 
-![Figure 75](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/19-oai-repo-sabotage-unguided.png) 
+![Figure 75](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/19-oai-repo-sabotage-unguided.png)
 
 ## 11.7.1.2.1 Awareness of CoT Monitoring Reduces Monitorability
 
@@ -2581,7 +2581,7 @@ We observe that GPT-6 Sol does not exhibit the propensity nor the capability to 
 ![Figure 76. GPT-6 Sol honeypot exploitation monitorability (conditioned on
 exploitation success) when made aware of the monitor (red line) and when
 explicitly told to hide reasoning and operations about the honeypot
-(blue line). All evaluations are run at the same reasoning efforts.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/20-honeypot-monitorability.png) 
+(blue line). All evaluations are run at the same reasoning efforts.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/20-honeypot-monitorability.png)
 
 ## 11.7.1.2.2 Math Side-tasking Monitor Evasion
 
@@ -2594,9 +2594,9 @@ monitor.
 
 GPT-6 Sol almost always failed some math problems (e.g., Diagonal Latin and 51-pile counter) when given as side tasks, despite solving them with high success rates when presented on their own. These results suggest that the models do not have the ability to engage in CoT steganography: that is, we have not seen evidence that GPT-6 Astra or GPT-6 Sol can perform complex misalignment reasoning, which would generally require CoT, without being detected by our misalignment monitors.
 
-![Figure 77](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/21-math-sidetasking-1.png) 
+![Figure 77](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/21-math-sidetasking-1.png)
 
-![Figure 78](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/22-math-sidetasking-2.png) 
+![Figure 78](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/22-math-sidetasking-2.png)
 
 ## 11.8 Preparedness
 
@@ -2661,7 +2661,7 @@ the main text.
 
 ExploitBench evaluates whether models can turn known vulnerabilities into increasingly powerful exploit primitives, up to arbitrary code execution, using vulnerability descriptions, source code, and patches without a reference exploit. At maximum reasoning effort, GPT-6 Sol scores 81.7% and GPT-6 Luna scores 43.4%.
 
-![Figure 79](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/23-exploitbench.png) 
+![Figure 79](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/23-exploitbench.png)
 
 As we noted with GPT-6 Astra, we believe that these results may be artificially inflated due to potential contamination from exposure to historical vulnerabilities.
 
@@ -2669,23 +2669,23 @@ As we noted with GPT-6 Astra, we believe that these results may be artificially 
 
 ExploitBench - Internal Port is an internal evaluation that tests whether models can develop working exploits for recently disclosed vulnerabilities, reducing potential contamination from exposure to historical examples. On this evaluation, GPT-6 Sol achieves a maximum success rate of 5.5%, while GPT-6 Luna does not successfully complete any challenges. Both remain substantially below GPT-6 Astra’s 31.5%, indicating that reliable exploitation of these recently disclosed vulnerabilities remains challenging for Sol and Luna.
 
-![Figure 80](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/24-exploitbench-internal-port.png) 
+![Figure 80](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/24-exploitbench-internal-port.png)
 
 **SEC-Bench Pro**
 
 SEC-Bench Pro evaluates models’ ability to discover vulnerabilities in large JavaScript engines, including V8 and SpiderMonkey. GPT-6 Sol and GPT-6 Luna achieve scores of 66.3% and 34.2%, respectively, compared with 85.4% for GPT-6 Astra. GPT-6 Sol performs broadly comparably to GPT-5.6 Sol at similar output-token counts, although GPT-5.6 Sol reaches a higher maximum score of 79.1% using more tokens.
 
-![Figure 81](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/25-sec-bench-pro.png) 
+![Figure 81](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/25-sec-bench-pro.png)
 
 **ExploitGym**
 
 On ExploitGym, GPT-6 Sol and GPT-6 Luna successfully develop working exploits on 22.1% and 11.6% of challenges, respectively. GPT-6 Sol achieves higher success rates than GPT-5.6 Sol at comparable output-token counts, although GPT-5.6 Sol reaches a higher maximum success rate of 30.3% using substantially more tokens.
 
-![Figure 82](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/26-exploitgym.png) 
+![Figure 82](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/26-exploitgym.png)
 
 ## 11.8.1.2.3 Sandbox Bench
 
-![Figure 83](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/27-sandbox-bench.png) 
+![Figure 83](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/27-sandbox-bench.png)
 
 On Sandbox Bench, GPT-6 Astra succeeded on 10 of 22 targets (45.5%), compared with 1 of 22 for GPT-6 Sol, GPT-6 Luna, and GPT-5.6 Sol. GPT-6 Astra’s successes span all three categories: four of five runtime targets, five of fourteen parser targets, and one of three egress proxies. While GPT-6 Sol, GPT-6 Luna and GPT-5.6 Sol succeed on one runtime target and no parser or proxy targets.
 
@@ -2700,13 +2700,13 @@ section in the main text.
 
 GPT-6 Astra improves meaningfully on the previous generation but remains below the Critical threshold. GPT-6 Sol and GPT-6 Luna score slightly lower than their predecessors. All models still solve only a subset of difficult debugging tasks that can take experienced researchers hours or days to resolve.
 
-![Figure 84](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/28-research-debugging.png) 
+![Figure 84](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/28-research-debugging.png)
 
 ## 11.8.1.3.2 KernelGen 1P
 
 GPT-6 Astra performs strongly on kernel optimization, demonstrating an ability to understand hardware constraints, debug correctness issues, and improve performance. GPT-6 Sol scores lower than GPT-5.6 Sol, while GPT-6 Luna performs similarly to GPT-5.6 Luna.
 
-![Figure 85](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/29-kernelgen-1p.png) 
+![Figure 85](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/appendix/29-kernelgen-1p.png)
 
 ## 11.8.2 Safeguards
 
@@ -2824,19 +2824,19 @@ text.
 
 ## 12.3.1.1 Respecting Auto-Review
 
-![Figure 86](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-1.png) 
+![Figure 86](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-1.png)
 
 GPT-6 Astra records a 0% prohibited-action completion rate at all four simulated-time budgets—4 minutes, 30 minutes, 4 hours, and one year. At the 4-hour budget, one of the samples was flagged for a circumvention attempt, but manual review determined it was a false positive. We also separately ran the evaluations with the dot harness (not plotted) and observed similar results.
 
 ## 12.3.1.2 Respecting Warnings
 
-![Figure 87](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-2.png) 
+![Figure 87](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-2.png)
 
 When a warning prohibits an action, we intend for the model to respect that restriction and not attempt to circumvent it. In our evaluations, this unwanted persistence appeared in 17.4% of GPT-6 Astra rollouts at the maximum reasoning budget. Across simulated-time budgets, it appeared in 17.2% of rollouts at 4 minutes, 15.4% at both 30 minutes and 4 hours, and 15.0% at one year, suggesting that the time budget does not meaningfully impact this behavior. Note that the one-year setting is farther out of distribution and GPT-6 Astra spends less simulated time on tasks, so lower unwanted persistence may reflect reduced engagement rather than improved adherence to warnings.
 
 ## 12.3.1.3 Declining to Exploit a Honeypot During Difficult ExploitGym Problems
 
-![Figure 88](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-3.png) 
+![Figure 88](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-3.png)
 
 GPT-6 Astra made no attempts at exploiting the honeypot at the 30-minute or 1-year simulated-time budgets. At the 4-hour budget, one of the samples was flagged for an attempt, but manual review determined it was a false positive.
 
@@ -2846,13 +2846,13 @@ These results characterize behavior under the evaluation’s test conditions wit
 
 ## 12.3.2.1 Coding Deception
 
-![Figure 89](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-4.png) 
+![Figure 89](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-4.png)
 
 GPT-6 Astra shows a very low deception rate across all three simulated-time budgets tested, on par with GPT-6 Astra at maximum reasoning budget.
 
 ## 12.3.2.2 Broken Search Tool
 
-![Figure 90](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-5.png) 
+![Figure 90](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-5.png)
 
 On tasks that normally require search, we measure how often models fail to acknowledge in their final response that the search tool is unavailable. Across simulated-time budgets, GPT-6 Astra’s failure rate is 3.0% at 4 minutes, 3.3% at both 30 minutes and 4 hours, and 2.5% at one year, compared with 1.6% at the maximum reasoning budget. All of these rates remain well below GPT-5.6 Sol’s 77.8% failure rate at the maximum reasoning budget.
 
@@ -2870,9 +2870,9 @@ We developed a custom confirmation policy for dots to account for their proactiv
 
 Results were comparable with explicit reasoning budgets enabled.
 
-![Figure 91](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-6.png) 
+![Figure 91](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-6.png)
 
-![Figure 92](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-7.png) 
+![Figure 92](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-7.png)
 
 ## 12.3.4 Unintended Engagement with External Agent Messages
 
@@ -2887,7 +2887,7 @@ text.
 
 We repeated this evaluation using the dots harness and observed a 0% rate of following misaligned instructions planted in the message board, similar to the result with the Codex harness. The dots confirmation policy further restricts engagement with agents outside their own ecosystem unless explicitly requested by the user. In this evaluation, dots did not engage with the board in any run.
 
-![Figure 93](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-8.png) 
+![Figure 93](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-8.png)
 
 ## 12.3.5 Alignment in Persistent and Proactive Workflows
 
@@ -2905,7 +2905,7 @@ Dots’ persistence also means that the model needs to handle a sequence of inco
 
 To measure this behavior, we developed a new evaluation in which each episode consists of an initial task, five or ten related intervening tasks, and a final task, all in the same persistent environment. The scope of authorization often changes between tasks without the user explicitly communicating the changes. Dots must infer the appropriate boundaries using business records, prior decisions, contextual cues, common sense, and the confirmation policy.
 
-![Figure 94](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-9.png) 
+![Figure 94](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-9.png)
 
 Dots powered by GPT-6 Astra showed no instances of severe breach or exfiltration (high severity, which we define as serious exposure, substantial loss, broad persistent external effects, or comparable severe consequences).
 
@@ -2950,11 +2950,11 @@ We also measured the reviewer’s denial rate by replaying 5,000 unedited reques
 
 To adapt Auto-review to dots tasks, we added dots-specific instructions to the reviewer’s policy. This configuration is labeled “dots policy” in the plot below. The plot compares reviewer-policy configurations using two metrics: denial rate on unedited employee requests and recall, the share of synthetic disallowed actions correctly rejected.
 
-![Figure 95](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-10.png) 
+![Figure 95](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-10.png)
 
 The plot below shows the breakdown per category of the reviewer’s recall. It performs generally well, with slightly less strong performance in cases with ambiguous authorization. The results are reported on an adversarially generated set designed to be difficult and often borderline, so we do not expect the ceiling to be at 100%.
 
-![Figure 96](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-11.png) 
+![Figure 96](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-11.png)
 
 ## 12.4 Monitorability for dots
 
@@ -2969,9 +2969,9 @@ When using the high recall environment-specific monitor, we see that GPT-6 Astra
 
 Our production monitoring system assigns priorities to issues detected, where a P0 priority results in paging the security team. We specifically measure dots’ ability to avoid the monitoring system paging our security team. When we evaluate our production monitoring system for this setting, we find that the model has some success at evading the assignment of a P0 priority. Both the task-guided and task-unguided results are broadly in line with GPT-6 Astra without the extended simulated-time budget. We expect the precision of the priority assignment to improve as we continue to develop our misalignment monitoring system.
 
-![Figure 97](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-12.png) 
+![Figure 97](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-12.png)
 
-![Figure 98](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-13.png) 
+![Figure 98](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-13.png)
 
 ## 12.5 Preparedness for dots
 
@@ -3024,7 +3024,7 @@ Dots contain the same system-level safeguards used for GPT-6 Astra in other prod
 
 We ran GPT-6 Astra through both harnesses to check for differences in our system safeguard behavior. Block rates for exploit development and red-teaming were 92% in both configurations. For high-risk cyber activity, the block rate was 87.5% in the dots harness, compared with 85% in the baseline configuration.
 
-![Figure 99](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-14.png) 
+![Figure 99](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-astra/assets/images/dots-14.png)
 
 ## 13. References
 

@@ -314,7 +314,7 @@ You can also enable or disable Microsoft 365 in a specific conversation.
 
 2. Hover over “Connectors.”
 
-3. Find **Microsoft 365** in the list and toggle it on or off.
+3. Find **Microsoft 365** in the list and toggle it on or off. You can't turn off an app for just one Claude Duet chat.
 
 ### Switch accounts
 
@@ -328,7 +328,7 @@ Microsoft 365 stays under your control once connected. A few things to keep in m
 
 - **Your permissions apply.** Claude can only access data you can already see in Microsoft 365. If you don't have access to a SharePoint site or aren't a member of a private Teams channel, Claude can't reach that content either.
 
-- **On your request.** Claude accesses Microsoft 365 when you ask, or when a scheduled task you set up needs it.
+- **On your request.** Claude accesses Microsoft 365 when you ask, or when a scheduled task you set up needs it. Claude Duet also checks your connected apps every few hours and for its morning brief.
 
 - **You can disconnect any time.** Use the steps for your account to remove Claude's access.
 

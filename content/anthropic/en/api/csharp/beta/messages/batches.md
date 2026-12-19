@@ -1162,19 +1162,25 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                   - `string`
 
-                  - `IReadOnlyList<BetaTextBlockParam>`
+                  - `IReadOnlyList<BetaMcpToolResultContentParam>`
 
-                    - `JsonElement Type = "text"`
+                    - `class BetaTextBlockParam`
 
-                    - `required string Text`
+                    - `class BetaMcpToolResultImageBlockParam`
 
-                      minLength: 1
+                      An image from an MCP tool's result, sent back from an earlier response.
 
-                    - `BetaCacheControlEphemeral? CacheControl`
+                      - `JsonElement Type = "image"`
 
-                      Create a cache control breakpoint at this content block.
+                      - `required BetaMcpToolResultImageBlockParamSource Source`
 
-                    - `IReadOnlyList<BetaTextCitationParam>? Citations`
+                        The image's media type and base64 data.
+
+                        - `class BetaBase64ImageSource`
+
+                      - `BetaImageTransformationsParam? Transformations`
+
+                        Configures the transformations the server applies to this image before the model observes it.
 
                 - `bool IsError`
 
@@ -1232,7 +1238,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                     instead be a reference to a tool defined earlier in `messages`, or a
                     `tool_definition` object that carries an inline tool definition in
                     `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                    definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                    definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                     offered to the model from this point in the conversation onward.
 
                     - `JsonElement Type = "tool_addition"`
@@ -1276,7 +1282,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                         A tool defined by value: `definition` is a `tools` entry (any kind
                         `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                        also requires the `mcp-client-2026-09-15` beta.
+                        also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                         - `JsonElement Type = "tool_definition"`
 
@@ -3352,7 +3358,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
               - `class BetaRequestToolRemovalBlock`
@@ -3475,7 +3481,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 instead be a reference to a tool defined earlier in `messages`, or a
                 `tool_definition` object that carries an inline tool definition in
                 `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                 offered to the model from this point in the conversation onward.
 
               - `class BetaRequestToolRemovalBlock`
@@ -4375,6 +4381,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -4844,6 +4852,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -5138,6 +5148,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -5431,6 +5443,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -5715,6 +5729,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
 
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -5907,6 +5923,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `Efs2026_10_01("efs-2026-10-01")`
 
     - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
@@ -6701,17 +6719,37 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               - `string`
 
-              - `IReadOnlyList<BetaTextBlock>`
+              - `IReadOnlyList<BetaMcpToolResultContent>`
 
-                - `JsonElement Type = "text"`
+                - `class BetaTextBlock`
 
-                - `required IReadOnlyList<BetaTextCitation>? Citations`
+                - `class BetaMcpToolResultImageBlock`
 
-                  Citations supporting the text block.
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                  - `JsonElement Type = "image"`
 
-                - `required string Text`
+                  - `required BetaMcpToolResultImageBlockSource Source`
+
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                      - `JsonElement Type = "base64"`
+
+                      - `required string Data`
+
+                        format: byte
+
+                      - `required MediaType MediaType`
+
+                        - `ImageJpeg("image/jpeg")`
+
+                        - `ImagePng("image/png")`
+
+                        - `ImageGif("image/gif")`
+
+                        - `ImageWebP("image/webp")`
 
             - `required bool IsError`
 
@@ -10849,17 +10887,37 @@ await foreach (
 
               - `string`
 
-              - `IReadOnlyList<BetaTextBlock>`
+              - `IReadOnlyList<BetaMcpToolResultContent>`
 
-                - `JsonElement Type = "text"`
+                - `class BetaTextBlock`
 
-                - `required IReadOnlyList<BetaTextCitation>? Citations`
+                - `class BetaMcpToolResultImageBlock`
 
-                  Citations supporting the text block.
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                  - `JsonElement Type = "image"`
 
-                - `required string Text`
+                  - `required BetaMcpToolResultImageBlockSource Source`
+
+                    The image's media type and base64 data.
+
+                    - `class BetaBase64ImageSource`
+
+                      - `JsonElement Type = "base64"`
+
+                      - `required string Data`
+
+                        format: byte
+
+                      - `required MediaType MediaType`
+
+                        - `ImageJpeg("image/jpeg")`
+
+                        - `ImagePng("image/png")`
+
+                        - `ImageGif("image/gif")`
+
+                        - `ImageWebP("image/webp")`
 
             - `required bool IsError`
 
@@ -14749,17 +14807,37 @@ await foreach (
 
             - `string`
 
-            - `IReadOnlyList<BetaTextBlock>`
+            - `IReadOnlyList<BetaMcpToolResultContent>`
 
-              - `JsonElement Type = "text"`
+              - `class BetaTextBlock`
 
-              - `required IReadOnlyList<BetaTextCitation>? Citations`
+              - `class BetaMcpToolResultImageBlock`
 
-                Citations supporting the text block.
+                An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                - `JsonElement Type = "image"`
 
-              - `required string Text`
+                - `required BetaMcpToolResultImageBlockSource Source`
+
+                  The image's media type and base64 data.
+
+                  - `class BetaBase64ImageSource`
+
+                    - `JsonElement Type = "base64"`
+
+                    - `required string Data`
+
+                      format: byte
+
+                    - `required MediaType MediaType`
+
+                      - `ImageJpeg("image/jpeg")`
+
+                      - `ImagePng("image/png")`
+
+                      - `ImageGif("image/gif")`
+
+                      - `ImageWebP("image/webp")`
 
           - `required bool IsError`
 
@@ -18611,17 +18689,37 @@ await foreach (
 
           - `string`
 
-          - `IReadOnlyList<BetaTextBlock>`
+          - `IReadOnlyList<BetaMcpToolResultContent>`
 
-            - `JsonElement Type = "text"`
+            - `class BetaTextBlock`
 
-            - `required IReadOnlyList<BetaTextCitation>? Citations`
+            - `class BetaMcpToolResultImageBlock`
 
-              Citations supporting the text block.
+              An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-              The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+              - `JsonElement Type = "image"`
 
-            - `required string Text`
+              - `required BetaMcpToolResultImageBlockSource Source`
+
+                The image's media type and base64 data.
+
+                - `class BetaBase64ImageSource`
+
+                  - `JsonElement Type = "base64"`
+
+                  - `required string Data`
+
+                    format: byte
+
+                  - `required MediaType MediaType`
+
+                    - `ImageJpeg("image/jpeg")`
+
+                    - `ImagePng("image/png")`
+
+                    - `ImageGif("image/gif")`
+
+                    - `ImageWebP("image/webp")`
 
         - `required bool IsError`
 

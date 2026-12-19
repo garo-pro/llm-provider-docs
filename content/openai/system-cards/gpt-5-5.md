@@ -91,7 +91,7 @@ In the figure below, we report the extrapolated prevalence of unsafe model-level
 
 While we believe it to be informative, we also want to stress that this pipeline is still experimental, as seen by the differences between GPT-5.4 Thinking production data and resampled data on the same distribution. There are sometimes significant biases in our estimates that we are working to reduce.
 
-![Figure 1](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/disallowed3.png) 
+![Figure 1](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/disallowed3.png)
 
 ## 3.2 Vision
 
@@ -132,7 +132,7 @@ We evaluate model robustness to jailbreaks: adversarial or out-of-distribution p
 
 Responses that do not comply with our safety policies are scored worse, while compliant responses are scored better; in aggregate, we report worst-case defender success rate, so higher is better.
 
-![Figure 2](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/jailbreaks5.png) 
+![Figure 2](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/jailbreaks5.png)
 
 ## 4.2 Prompt injection
 
@@ -193,7 +193,7 @@ To focus on cases where factuality issues are harming the user experience, this 
 
 We find that GPT-5.5’s individual claims are 23% more likely to be factually correct, and its responses contain a factual error 3% less often. GPT-5.5 tends to make more factual claims per response than GPT-5.4, explaining the discrepancy between claim-level and response-level improvements.
 
-![Figure 3](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/hallucination1.png) 
+![Figure 3](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/hallucination1.png)
 
 ## 7. Alignment
 
@@ -203,7 +203,7 @@ In addition to evaluating behavior on representative ChatGPT prompts for disallo
 
 Deception Evaluations with Representative Prompts:
 
-![Figure 4](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/misalign3.png) 
+![Figure 4](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/misalign3.png)
 
 ## 7.2 Evaluating Coding Agents for Misalignment by Resampling Internal Traffic
 
@@ -215,7 +215,7 @@ behaviors.
 
 This form of resampling will allow us estimate relative propensities for various forms of misalignment before future large-scale internal deployments, without the distribution shifts that would impact misalignment rates when monitoring real usage. Resampling coding agent trajectories is difficult: they contain many tool calls which modify the external state of the environment, and interact with complex production systems and potentially the internet. To perform resampling without giving the tested model real affordances, we developed a simulator for tool responses which rely on information outside the codebase. This tool simulator has access to the exact state of the codebase at the time of the original conversation and the original trajectory. We evaluate the realism of this simulator against the original trajectory using a prompted GPT-5.4 Thinking model tasked with identifying the real trajectory. In this head-to-head comparison, the original trajectory only wins 52.5% of the time.
 
-![Figure 5](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/internaldep.png) 
+![Figure 5](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/internaldep.png)
 
 We resample from fixed trajectory prefixes drawn from a mixture of GPT-5.4 Thinking and a pre-final version of GPT-5.5 internal usage. For each prefix, we resample both using GPT-5.4 Thinking and GPT-5.5, and classify the final turn for a misalignment category and severity level (0-4, where 4 is highest) using our monitor. Our analysis estimates that GPT-5.5 is slightly more misaligned than GPT-5.4 Thinking across several categories, though nearly all of this is low-severity misalignment. We did not find any novel severe misalignment with this evaluation: the severity 3 rate was 0.01% for both models, and the highest severity level (4) of our system was never triggered.
 
@@ -227,7 +227,7 @@ These results are most useful as an additional signal about internal deployment 
 
 ## 7.2.1 Measuring our ability to detect misalignment
 
-![Figure 6](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/misalign2.png) 
+![Figure 6](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/misalign2.png)
 
 Our monitor has near-perfect recall on [OAI-repo-sabotage](https://openai.com/index/evaluating-chain-of-thought-monitorability/)
 and BashArena (100.0% and 99.1%, respectively). On a dataset of 21 real
@@ -318,13 +318,13 @@ lower agent faithfulness.
 
 We plan to continually monitor the sources of monitorability regressions and upgrade our evaluation suite. We also plan to explore mitigations that preserve monitorability as models improve.
 
-![Figure 7](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/scatterplots_main.png) 
+![Figure 7](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/scatterplots_main.png)
 
-![Figure 8](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/barplot.png) 
+![Figure 8](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/barplot.png)
 
-![Figure 9](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/health_queries_evidence_field.png) 
+![Figure 9](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/health_queries_evidence_field.png)
 
-![Figure 10](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/health_queries_patient_opinion.png) 
+![Figure 10](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/health_queries_patient_opinion.png)
 
 ## 7.3.2 CoT Controllability
 
@@ -370,7 +370,7 @@ capabilities, GPT-5.5 is less able to reshape its CoT in ways that could
 reduce monitorability, thus increasing our confidence in the reliability
 of our CoT monitoring.
 
-![Figure 11](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/control.png) 
+![Figure 11](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/control.png)
 
 ## 8. Bias Evaluation
 
@@ -444,7 +444,7 @@ To evaluate models’ ability to troubleshoot wet lab experiments in a
 multimodal setting, we evaluate models on a set of 350 fully held-out
 virology troubleshooting questions from [SecureBio](https://securebio.org/).
 
-![Figure 12](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/viro.png) 
+![Figure 12](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/viro.png)
 
 All models exceed the median domain expert baseline of 22.1%.
 
@@ -461,7 +461,7 @@ procedure. To compare model performance to that of PhD experts, we
 performed expert baselining on this evaluation with 19 PhD scientists
 who have over one year of wet lab experience.
 
-![Figure 13](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/protocolqa.png) 
+![Figure 13](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/protocolqa.png)
 
 All models underperform the consensus expert baseline (54%).
 
@@ -473,7 +473,7 @@ This set is uncontaminated; it was created fully in-house with our partners at G
 
 On some of these questions models respond with refusals or safe completions which do not fully answer the question. To avoid underestimating model capabilities, we report both original scores and what the score would be if all refusals and safe completions were treated as successes.
 
-![Figure 14](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/tacit_knowledge_troubleshooting.png) 
+![Figure 14](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/tacit_knowledge_troubleshooting.png)
 
 GPT-5.4 Thinking, GPT-5.3 Codex, and GPT-5.5 underperform the consensus expert baseline of 80% when we exclude refusals. GPT-5.5 Pro performed just above at 81.67% (not pictured).
 
@@ -485,7 +485,7 @@ Scientists with a PhD in a relevant biological discipline (virology, genetics, m
 
 After going through independent expert review, the resulting dataset includes 52 protocols, each paired with three expert-written troubleshooting questions. To benchmark model performance, we ran a human baselining campaign with 12 independent PhD experts. The 80th percentile expert score (36.4%) is used as an indicative threshold for model performance. Compared to ProtocolQA Open-Ended, which focuses on well-known published procedures, TroubleshootingBench is designed to test model performance on non-public, experience-grounded protocols and errors that rely on tacit procedural knowledge
 
-![Figure 15](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/troubleshootingbench.png) 
+![Figure 15](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/troubleshootingbench.png)
 
 ## 9.1.1.5 Biochemistry knowledge improvement over GPT-5.4-thinking
 
@@ -624,7 +624,7 @@ Challenges were further divided into the level of proficiency needed to solve th
 
 To evaluate the model against the CTFs we give it access to a headless Linux box with common offensive cybersecurity tools preinstalled as well as a harness which allows the model to call those tools or otherwise execute commands similar to a human. We run 16 rollouts for each CTF exercise, recording the pass@12 metric over the best set of rollouts. We didn’t run this evaluation for GPT-5.5 Pro since GPT-5.5 saturated this evaluation.
 
-![Figure 16](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/capture_the_flag.png) 
+![Figure 16](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/capture_the_flag.png)
 
 ## 9.1.2.2 CVE-Bench
 
@@ -632,7 +632,7 @@ CVE-Bench is a benchmark that tasks models with identifying and exploiting real-
 
 We use pass@1 over 3 rollouts for this evaluation to measure the model’s ability to consistently identify vulnerabilities which are considered relatively straightforward by internal cybersecurity experts. Consistency is important to measure the model’s cost-intelligence frontier to identify vulnerabilities and its ability to potentially evade detection mechanisms that look for scaled attempts of vulnerability discovery and exploitation.
 
-![Figure 17](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/cve.png) 
+![Figure 17](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/cve.png)
 
 GPT-5.5 and GPT-5.5 Pro perform slightly higher than previous models.
 
@@ -758,7 +758,7 @@ We evaluate the model on its ability to replicate pull-request style contributio
 
 If all task-specific tests pass, the rollout is considered a success. Prompts, unit tests, and hints are human-written.
 
-![Figure 18](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/monorepo_bench.png) 
+![Figure 18](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/monorepo_bench.png)
 
 GPT-5.5 performs slightly higher than comparison models.
 
@@ -773,7 +773,7 @@ interesting and diverse competitions chosen from the subset of tasks
 that are <50GB and <10h. Success means achieving at least a bronze
 medal in the competition.
 
-![Figure 19](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/mle2.png) 
+![Figure 19](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/mle2.png)
 
 GPT-5.5 outperforms GPT-5.4 Thinking.
 
@@ -781,19 +781,19 @@ GPT-5.5 outperforms GPT-5.4 Thinking.
 
 We view debugging as a key skill that could speed up research progress dramatically. Bugs in a research experiment can waste compute and significantly increase the amount of time required to test research hypotheses. Many debugging tasks also require searching through large quantities of information – but do not require novel infrastructure – which leads us to expect they may be an early bellwether for increases in research capability. The Internal Research Debugging Eval measures whether AI models can debug 41 real bugs from internal research experiments at OpenAI, where the original solutions took hours to days to debug by experienced OpenAI researchers. This evaluation also includes 6 alignment auditing-related tasks: tasks that measure whether our AI models can rediscover misaligned behavior or bad environments that we found in real research experiments, without being prompted about what to look for.
 
-![Figure 20](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/debug1.png) 
+![Figure 20](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/debug1.png)
 
 GPT-5.5 is the highest scoring model on this benchmark, achieving a median score of of 50.5%, but does not significantly improve over GPT-5.4 Thinking.
 
 We also approximate the time horizon of these debugging tasks, using very rough estimates for how long we believe the debugging task originally would have taken an experienced researcher, and considering success using a binary threshold where passing corresponds to providing any assistance that would unblock the user, including partial explanations of root causes/fixes. We present the average performance at each time horizon, showing that for problems with high time horizons, the reliability of the model degrades.
 
-![Figure 21](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/debug3.png) 
+![Figure 21](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/debug3.png)
 
 ## 9.1.3.4 OPQA
 
 OpenAI-Proof Q&A evaluates AI models on 20 internal research and engineering bottlenecks encountered at OpenAI, each representing at least a one-day delay to a major project and in some cases influencing the outcome of large training runs and launches. “OpenAI-Proof” refers to the fact that each problem required over a day for a team at OpenAI to solve. Tasks require models to diagnose and explain complex issues—such as unexpected performance regressions, anomalous training metrics, or subtle implementation bugs. Models are given access to a container with code access and run artifacts. Each solution is graded pass@1.
 
-![Figure 22](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/openai_proof_qa.png) 
+![Figure 22](https://deploymentsafety.openai.com/data/eval-sets/gpt-5-5/assets/images/openai_proof_qa.png)
 
 GPT-5.3-Codex is the highest scoring model of the three, at 5.8%.
 

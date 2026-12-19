@@ -210,6 +210,8 @@ In some organizations, such as those approved for Enterprise Frontier Safeguards
     </Warning>
 
     Select **Standard data retention** (30-day retention) and click **Save**. A confirmation dialog box then asks you to review and accept the terms that apply to data retention for the workspace. Data retention turns on for the workspace only after you accept them.
+
+    To use PHI with a model that requires 30-day retention, contact [Anthropic support](https://support.claude.com) or your account team about a separate [HIPAA-ready organization](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness). Don’t send PHI until they confirm it’s ready.
   </Step>
 
   <Step title="Verify">

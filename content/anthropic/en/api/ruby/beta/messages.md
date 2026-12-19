@@ -1176,23 +1176,27 @@ puts(result)
 
             Create a cache control breakpoint at this content block.
 
-          - `content: optional String | Array[BetaTextBlockParam]`
+          - `content: optional String | Array[BetaMCPToolResultContentParam]`
 
             - `String = String`
 
-            - `BetaMCPToolResultBlockParamContent = Array[BetaTextBlockParam]`
+            - `BetaMCPToolResultBlockParamContent = Array[BetaMCPToolResultContentParam]`
 
-              - `type: :text`
+              - `class BetaTextBlockParam`
 
-              - `text: String`
+              - `class BetaMCPToolResultImageBlockParam`
 
-                minLength: 1
+                An image from an MCP tool's result, sent back from an earlier response.
 
-              - `cache_control: optional BetaCacheControlEphemeral | nil`
+                - `type: :image`
 
-                Create a cache control breakpoint at this content block.
+                - `source: BetaBase64ImageSource`
 
-              - `citations: optional Array[BetaTextCitationParam] | nil`
+                  The image's media type and base64 data.
+
+                - `transformations: optional BetaImageTransformationsParam | nil`
+
+                  Configures the transformations the server applies to this image before the model observes it.
 
           - `is_error: optional bool`
 
@@ -1250,7 +1254,7 @@ puts(result)
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
               - `type: :tool_addition`
@@ -1294,7 +1298,7 @@ puts(result)
 
                   A tool defined by value: `definition` is a `tools` entry (any kind
                   `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                  also requires the `mcp-client-2026-09-15` beta.
+                  also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                   - `type: :tool_definition`
 
@@ -3372,7 +3376,7 @@ puts(result)
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `class BetaRequestToolRemovalBlock`
@@ -3495,7 +3499,7 @@ puts(result)
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `class BetaRequestToolRemovalBlock`
@@ -4385,6 +4389,8 @@ puts(result)
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -5164,21 +5170,39 @@ puts(result)
 
       - `type: :mcp_tool_result`
 
-      - `content: String | Array[BetaTextBlock]`
+      - `content: String | Array[BetaMCPToolResultContent]`
 
         - `String = String`
 
-        - `BetaMCPToolResultBlockContent = Array[BetaTextBlock]`
+        - `BetaMCPToolResultBlockContent = Array[BetaMCPToolResultContent]`
 
-          - `type: :text`
+          - `class BetaTextBlock`
 
-          - `citations: Array[BetaTextCitation] | nil`
+          - `class BetaMCPToolResultImageBlock`
 
-            Citations supporting the text block.
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+            - `type: :image`
 
-          - `text: String`
+            - `source: BetaBase64ImageSource`
+
+              The image's media type and base64 data.
+
+              - `type: :base64`
+
+              - `data: String`
+
+                format: byte
+
+              - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+                - `:"image/jpeg"`
+
+                - `:"image/png"`
+
+                - `:"image/gif"`
+
+                - `:"image/webp"`
 
       - `is_error: bool`
 
@@ -9856,23 +9880,27 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
             Create a cache control breakpoint at this content block.
 
-          - `content: optional String | Array[BetaTextBlockParam]`
+          - `content: optional String | Array[BetaMCPToolResultContentParam]`
 
             - `String = String`
 
-            - `BetaMCPToolResultBlockParamContent = Array[BetaTextBlockParam]`
+            - `BetaMCPToolResultBlockParamContent = Array[BetaMCPToolResultContentParam]`
 
-              - `type: :text`
+              - `class BetaTextBlockParam`
 
-              - `text: String`
+              - `class BetaMCPToolResultImageBlockParam`
 
-                minLength: 1
+                An image from an MCP tool's result, sent back from an earlier response.
 
-              - `cache_control: optional BetaCacheControlEphemeral | nil`
+                - `type: :image`
 
-                Create a cache control breakpoint at this content block.
+                - `source: BetaBase64ImageSource`
 
-              - `citations: optional Array[BetaTextCitationParam] | nil`
+                  The image's media type and base64 data.
+
+                - `transformations: optional BetaImageTransformationsParam | nil`
+
+                  Configures the transformations the server applies to this image before the model observes it.
 
           - `is_error: optional bool`
 
@@ -9930,7 +9958,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
               - `type: :tool_addition`
@@ -9974,7 +10002,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                   A tool defined by value: `definition` is a `tools` entry (any kind
                   `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                  also requires the `mcp-client-2026-09-15` beta.
+                  also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                   - `type: :tool_definition`
 
@@ -12052,7 +12080,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `class BetaRequestToolRemovalBlock`
@@ -12175,7 +12203,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `class BetaRequestToolRemovalBlock`
@@ -12849,6 +12877,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
 
@@ -14589,23 +14619,27 @@ puts(beta_message_tokens_count)
 
           Create a cache control breakpoint at this content block.
 
-        - `content: optional String | Array[BetaTextBlockParam]`
+        - `content: optional String | Array[BetaMCPToolResultContentParam]`
 
           - `String = String`
 
-          - `BetaMCPToolResultBlockParamContent = Array[BetaTextBlockParam]`
+          - `BetaMCPToolResultBlockParamContent = Array[BetaMCPToolResultContentParam]`
 
-            - `type: :text`
+            - `class BetaTextBlockParam`
 
-            - `text: String`
+            - `class BetaMCPToolResultImageBlockParam`
 
-              minLength: 1
+              An image from an MCP tool's result, sent back from an earlier response.
 
-            - `cache_control: optional BetaCacheControlEphemeral | nil`
+              - `type: :image`
 
-              Create a cache control breakpoint at this content block.
+              - `source: BetaBase64ImageSource`
 
-            - `citations: optional Array[BetaTextCitationParam] | nil`
+                The image's media type and base64 data.
+
+              - `transformations: optional BetaImageTransformationsParam | nil`
+
+                Configures the transformations the server applies to this image before the model observes it.
 
         - `is_error: optional bool`
 
@@ -14663,7 +14697,7 @@ puts(beta_message_tokens_count)
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
             - `type: :tool_addition`
@@ -14707,7 +14741,7 @@ puts(beta_message_tokens_count)
 
                 A tool defined by value: `definition` is a `tools` entry (any kind
                 `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                also requires the `mcp-client-2026-09-15` beta.
+                also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                 - `type: :tool_definition`
 
@@ -16785,7 +16819,7 @@ puts(beta_message_tokens_count)
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
       - `class BetaRequestToolRemovalBlock`
@@ -26205,7 +26239,7 @@ puts(beta_message_tokens_count)
       instead be a reference to a tool defined earlier in `messages`, or a
       `tool_definition` object that carries an inline tool definition in
       `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-      definition also requires the `mcp-client-2026-09-15` beta. The tool is
+      definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
       offered to the model from this point in the conversation onward.
 
       - `type: :tool_addition`
@@ -26249,7 +26283,7 @@ puts(beta_message_tokens_count)
 
           A tool defined by value: `definition` is a `tools` entry (any kind
           `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-          also requires the `mcp-client-2026-09-15` beta.
+          also requires `mcp-client-2026-09-15` or a later MCP beta.
 
           - `type: :tool_definition`
 
@@ -31624,21 +31658,39 @@ puts(beta_message_tokens_count)
 
     - `type: :mcp_tool_result`
 
-    - `content: String | Array[BetaTextBlock]`
+    - `content: String | Array[BetaMCPToolResultContent]`
 
       - `String = String`
 
-      - `BetaMCPToolResultBlockContent = Array[BetaTextBlock]`
+      - `BetaMCPToolResultBlockContent = Array[BetaMCPToolResultContent]`
 
-        - `type: :text`
+        - `class BetaTextBlock`
 
-        - `citations: Array[BetaTextCitation] | nil`
+        - `class BetaMCPToolResultImageBlock`
 
-          Citations supporting the text block.
+          An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-          The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+          - `type: :image`
 
-        - `text: String`
+          - `source: BetaBase64ImageSource`
+
+            The image's media type and base64 data.
+
+            - `type: :base64`
+
+            - `data: String`
+
+              format: byte
+
+            - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+              - `:"image/jpeg"`
+
+              - `:"image/png"`
+
+              - `:"image/gif"`
+
+              - `:"image/webp"`
 
     - `is_error: bool`
 
@@ -34945,23 +34997,27 @@ puts(beta_message_tokens_count)
 
       Create a cache control breakpoint at this content block.
 
-    - `content: optional String | Array[BetaTextBlockParam]`
+    - `content: optional String | Array[BetaMCPToolResultContentParam]`
 
       - `String = String`
 
-      - `BetaMCPToolResultBlockParamContent = Array[BetaTextBlockParam]`
+      - `BetaMCPToolResultBlockParamContent = Array[BetaMCPToolResultContentParam]`
 
-        - `type: :text`
+        - `class BetaTextBlockParam`
 
-        - `text: String`
+        - `class BetaMCPToolResultImageBlockParam`
 
-          minLength: 1
+          An image from an MCP tool's result, sent back from an earlier response.
 
-        - `cache_control: optional BetaCacheControlEphemeral | nil`
+          - `type: :image`
 
-          Create a cache control breakpoint at this content block.
+          - `source: BetaBase64ImageSource`
 
-        - `citations: optional Array[BetaTextCitationParam] | nil`
+            The image's media type and base64 data.
+
+          - `transformations: optional BetaImageTransformationsParam | nil`
+
+            Configures the transformations the server applies to this image before the model observes it.
 
     - `is_error: optional bool`
 
@@ -35019,7 +35075,7 @@ puts(beta_message_tokens_count)
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
         - `type: :tool_addition`
@@ -35063,7 +35119,7 @@ puts(beta_message_tokens_count)
 
             A tool defined by value: `definition` is a `tools` entry (any kind
             `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-            also requires the `mcp-client-2026-09-15` beta.
+            also requires `mcp-client-2026-09-15` or a later MCP beta.
 
             - `type: :tool_definition`
 
@@ -37141,7 +37197,7 @@ puts(beta_message_tokens_count)
     instead be a reference to a tool defined earlier in `messages`, or a
     `tool_definition` object that carries an inline tool definition in
     `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-    definition also requires the `mcp-client-2026-09-15` beta. The tool is
+    definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
     offered to the model from this point in the conversation onward.
 
   - `class BetaRequestToolRemovalBlock`
@@ -39848,145 +39904,594 @@ puts(beta_message_tokens_count)
 
   - `type: :mcp_tool_result`
 
-  - `content: String | Array[BetaTextBlock]`
+  - `content: String | Array[BetaMCPToolResultContent]`
 
     - `String = String`
 
-    - `BetaMCPToolResultBlockContent = Array[BetaTextBlock]`
+    - `BetaMCPToolResultBlockContent = Array[BetaMCPToolResultContent]`
 
-      - `type: :text`
+      - `class BetaTextBlock`
 
-      - `citations: Array[BetaTextCitation] | nil`
+        - `type: :text`
 
-        Citations supporting the text block.
+        - `citations: Array[BetaTextCitation] | nil`
 
-        The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+          Citations supporting the text block.
 
-        - `class BetaCitationCharLocation`
+          The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
 
-          - `type: :char_location`
+          - `class BetaCitationCharLocation`
 
-          - `cited_text: String`
+            - `type: :char_location`
 
-          - `document_index: Integer`
+            - `cited_text: String`
 
-            minimum: 0
+            - `document_index: Integer`
 
-          - `document_title: String | nil`
+              minimum: 0
 
-          - `end_char_index: Integer`
+            - `document_title: String | nil`
 
-          - `file_id: String | nil`
+            - `end_char_index: Integer`
 
-          - `start_char_index: Integer`
+            - `file_id: String | nil`
 
-            minimum: 0
+            - `start_char_index: Integer`
 
-        - `class BetaCitationPageLocation`
+              minimum: 0
 
-          - `type: :page_location`
+          - `class BetaCitationPageLocation`
 
-          - `cited_text: String`
+            - `type: :page_location`
 
-          - `document_index: Integer`
+            - `cited_text: String`
 
-            minimum: 0
+            - `document_index: Integer`
 
-          - `document_title: String | nil`
+              minimum: 0
 
-          - `end_page_number: Integer`
+            - `document_title: String | nil`
 
-          - `file_id: String | nil`
+            - `end_page_number: Integer`
 
-          - `start_page_number: Integer`
+            - `file_id: String | nil`
 
-            minimum: 1
+            - `start_page_number: Integer`
 
-        - `class BetaCitationContentBlockLocation`
+              minimum: 1
 
-          - `type: :content_block_location`
+          - `class BetaCitationContentBlockLocation`
 
-          - `cited_text: String`
+            - `type: :content_block_location`
 
-            The full text of the cited block range, concatenated.
+            - `cited_text: String`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `document_index: Integer`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            minimum: 0
+            - `document_index: Integer`
 
-          - `document_title: String | nil`
+              minimum: 0
 
-          - `end_block_index: Integer`
+            - `document_title: String | nil`
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `end_block_index: Integer`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `file_id: String | nil`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-          - `start_block_index: Integer`
+            - `file_id: String | nil`
 
-            0-based index of the first cited block in the source's `content` array.
+            - `start_block_index: Integer`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-        - `class BetaCitationsWebSearchResultLocation`
+              minimum: 0
 
-          - `type: :web_search_result_location`
+          - `class BetaCitationsWebSearchResultLocation`
 
-          - `cited_text: String`
+            - `type: :web_search_result_location`
 
-          - `encrypted_index: String`
+            - `cited_text: String`
 
-          - `title: String | nil`
+            - `encrypted_index: String`
 
-            maxLength: 512
+            - `title: String | nil`
 
-          - `url: String`
+              maxLength: 512
 
-        - `class BetaCitationSearchResultLocation`
+            - `url: String`
 
-          - `type: :search_result_location`
+          - `class BetaCitationSearchResultLocation`
 
-          - `cited_text: String`
+            - `type: :search_result_location`
 
-            The full text of the cited block range, concatenated.
+            - `cited_text: String`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `end_block_index: Integer`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `end_block_index: Integer`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `search_result_index: Integer`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-            0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+            - `search_result_index: Integer`
 
-            Counted separately from `document_index`; server-side web search results are not included in this count.
+              0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
 
-            minimum: 0
+              Counted separately from `document_index`; server-side web search results are not included in this count.
 
-          - `source: String`
+              minimum: 0
 
-          - `start_block_index: Integer`
+            - `source: String`
 
-            0-based index of the first cited block in the source's `content` array.
+            - `start_block_index: Integer`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-          - `title: String | nil`
+              minimum: 0
 
-      - `text: String`
+            - `title: String | nil`
+
+        - `text: String`
+
+      - `class BetaMCPToolResultImageBlock`
+
+        An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
+
+        - `type: :image`
+
+        - `source: BetaBase64ImageSource`
+
+          The image's media type and base64 data.
+
+          - `type: :base64`
+
+          - `data: String`
+
+            format: byte
+
+          - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+            - `:"image/jpeg"`
+
+            - `:"image/png"`
+
+            - `:"image/gif"`
+
+            - `:"image/webp"`
 
   - `is_error: bool`
 
   - `tool_use_id: String`
 
     pattern: ^[a-zA-Z0-9_-]+$
+
+### Beta MCP Tool Result Content
+
+- `type BetaMCPToolResultContent = BetaTextBlock | BetaMCPToolResultImageBlock`
+
+  - `class BetaTextBlock`
+
+    - `type: :text`
+
+    - `citations: Array[BetaTextCitation] | nil`
+
+      Citations supporting the text block.
+
+      The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+
+      - `class BetaCitationCharLocation`
+
+        - `type: :char_location`
+
+        - `cited_text: String`
+
+        - `document_index: Integer`
+
+          minimum: 0
+
+        - `document_title: String | nil`
+
+        - `end_char_index: Integer`
+
+        - `file_id: String | nil`
+
+        - `start_char_index: Integer`
+
+          minimum: 0
+
+      - `class BetaCitationPageLocation`
+
+        - `type: :page_location`
+
+        - `cited_text: String`
+
+        - `document_index: Integer`
+
+          minimum: 0
+
+        - `document_title: String | nil`
+
+        - `end_page_number: Integer`
+
+        - `file_id: String | nil`
+
+        - `start_page_number: Integer`
+
+          minimum: 1
+
+      - `class BetaCitationContentBlockLocation`
+
+        - `type: :content_block_location`
+
+        - `cited_text: String`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `document_index: Integer`
+
+          minimum: 0
+
+        - `document_title: String | nil`
+
+        - `end_block_index: Integer`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `file_id: String | nil`
+
+        - `start_block_index: Integer`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+      - `class BetaCitationsWebSearchResultLocation`
+
+        - `type: :web_search_result_location`
+
+        - `cited_text: String`
+
+        - `encrypted_index: String`
+
+        - `title: String | nil`
+
+          maxLength: 512
+
+        - `url: String`
+
+      - `class BetaCitationSearchResultLocation`
+
+        - `type: :search_result_location`
+
+        - `cited_text: String`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `end_block_index: Integer`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `search_result_index: Integer`
+
+          0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+
+          Counted separately from `document_index`; server-side web search results are not included in this count.
+
+          minimum: 0
+
+        - `source: String`
+
+        - `start_block_index: Integer`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+        - `title: String | nil`
+
+    - `text: String`
+
+  - `class BetaMCPToolResultImageBlock`
+
+    An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
+
+    - `type: :image`
+
+    - `source: BetaBase64ImageSource`
+
+      The image's media type and base64 data.
+
+      - `type: :base64`
+
+      - `data: String`
+
+        format: byte
+
+      - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+        - `:"image/jpeg"`
+
+        - `:"image/png"`
+
+        - `:"image/gif"`
+
+        - `:"image/webp"`
+
+### Beta MCP Tool Result Content Param
+
+- `type BetaMCPToolResultContentParam = BetaTextBlockParam | BetaMCPToolResultImageBlockParam`
+
+  - `class BetaTextBlockParam`
+
+    - `type: :text`
+
+    - `text: String`
+
+      minLength: 1
+
+    - `cache_control: optional BetaCacheControlEphemeral | nil`
+
+      Create a cache control breakpoint at this content block.
+
+      - `type: :ephemeral`
+
+      - `ttl: optional :"5m" | :"1h"`
+
+        The time-to-live for the cache control breakpoint.
+
+        This may be one the following values:
+
+        - `5m`: 5 minutes
+        - `1h`: 1 hour
+
+        Defaults to `5m`. See [prompt caching pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=ruby) for details.
+
+        - `:"5m"`
+
+        - `:"1h"`
+
+    - `citations: optional Array[BetaTextCitationParam] | nil`
+
+      - `class BetaCitationCharLocationParam`
+
+        - `type: :char_location`
+
+        - `cited_text: String`
+
+        - `document_index: Integer`
+
+          minimum: 0
+
+        - `document_title: String | nil`
+
+          minLength: 1, maxLength: 500
+
+        - `end_char_index: Integer`
+
+        - `start_char_index: Integer`
+
+          minimum: 0
+
+      - `class BetaCitationPageLocationParam`
+
+        - `type: :page_location`
+
+        - `cited_text: String`
+
+        - `document_index: Integer`
+
+          minimum: 0
+
+        - `document_title: String | nil`
+
+          minLength: 1, maxLength: 500
+
+        - `end_page_number: Integer`
+
+        - `start_page_number: Integer`
+
+          minimum: 1
+
+      - `class BetaCitationContentBlockLocationParam`
+
+        - `type: :content_block_location`
+
+        - `cited_text: String`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `document_index: Integer`
+
+          minimum: 0
+
+        - `document_title: String | nil`
+
+          minLength: 1, maxLength: 500
+
+        - `end_block_index: Integer`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `start_block_index: Integer`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+      - `class BetaCitationWebSearchResultLocationParam`
+
+        - `type: :web_search_result_location`
+
+        - `cited_text: String`
+
+        - `encrypted_index: String`
+
+        - `title: String | nil`
+
+          minLength: 1, maxLength: 512
+
+        - `url: String`
+
+          minLength: 1
+
+      - `class BetaCitationSearchResultLocationParam`
+
+        - `type: :search_result_location`
+
+        - `cited_text: String`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `end_block_index: Integer`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `search_result_index: Integer`
+
+          0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+
+          Counted separately from `document_index`; server-side web search results are not included in this count.
+
+          minimum: 0
+
+        - `source: String`
+
+        - `start_block_index: Integer`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+        - `title: String | nil`
+
+  - `class BetaMCPToolResultImageBlockParam`
+
+    An image from an MCP tool's result, sent back from an earlier response.
+
+    - `type: :image`
+
+    - `source: BetaBase64ImageSource`
+
+      The image's media type and base64 data.
+
+      - `type: :base64`
+
+      - `data: String`
+
+        format: byte
+
+      - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+        - `:"image/jpeg"`
+
+        - `:"image/png"`
+
+        - `:"image/gif"`
+
+        - `:"image/webp"`
+
+    - `transformations: optional BetaImageTransformationsParam | nil`
+
+      Configures the transformations the server applies to this image before the model observes it.
+
+      - `oversized_image: optional :downsize | :error`
+
+        What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
+
+        - `:downsize`
+
+        - `:error`
+
+### Beta MCP Tool Result Image Block
+
+- `class BetaMCPToolResultImageBlock`
+
+  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
+
+  - `type: :image`
+
+  - `source: BetaBase64ImageSource`
+
+    The image's media type and base64 data.
+
+    - `type: :base64`
+
+    - `data: String`
+
+      format: byte
+
+    - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+      - `:"image/jpeg"`
+
+      - `:"image/png"`
+
+      - `:"image/gif"`
+
+      - `:"image/webp"`
+
+### Beta MCP Tool Result Image Block Param
+
+- `class BetaMCPToolResultImageBlockParam`
+
+  An image from an MCP tool's result, sent back from an earlier response.
+
+  - `type: :image`
+
+  - `source: BetaBase64ImageSource`
+
+    The image's media type and base64 data.
+
+    - `type: :base64`
+
+    - `data: String`
+
+      format: byte
+
+    - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+      - `:"image/jpeg"`
+
+      - `:"image/png"`
+
+      - `:"image/gif"`
+
+      - `:"image/webp"`
+
+  - `transformations: optional BetaImageTransformationsParam | nil`
+
+    Configures the transformations the server applies to this image before the model observes it.
+
+    - `oversized_image: optional :downsize | :error`
+
+      What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
+
+      - `:downsize`
+
+      - `:error`
 
 ### Beta MCP Tool Use Block
 
@@ -41131,21 +41636,39 @@ puts(beta_message_tokens_count)
 
       - `type: :mcp_tool_result`
 
-      - `content: String | Array[BetaTextBlock]`
+      - `content: String | Array[BetaMCPToolResultContent]`
 
         - `String = String`
 
-        - `BetaMCPToolResultBlockContent = Array[BetaTextBlock]`
+        - `BetaMCPToolResultBlockContent = Array[BetaMCPToolResultContent]`
 
-          - `type: :text`
+          - `class BetaTextBlock`
 
-          - `citations: Array[BetaTextCitation] | nil`
+          - `class BetaMCPToolResultImageBlock`
 
-            Citations supporting the text block.
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+            - `type: :image`
 
-          - `text: String`
+            - `source: BetaBase64ImageSource`
+
+              The image's media type and base64 data.
+
+              - `type: :base64`
+
+              - `data: String`
+
+                format: byte
+
+              - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+                - `:"image/jpeg"`
+
+                - `:"image/png"`
+
+                - `:"image/gif"`
+
+                - `:"image/webp"`
 
       - `is_error: bool`
 
@@ -45176,23 +45699,27 @@ puts(beta_message_tokens_count)
 
         Create a cache control breakpoint at this content block.
 
-      - `content: optional String | Array[BetaTextBlockParam]`
+      - `content: optional String | Array[BetaMCPToolResultContentParam]`
 
         - `String = String`
 
-        - `BetaMCPToolResultBlockParamContent = Array[BetaTextBlockParam]`
+        - `BetaMCPToolResultBlockParamContent = Array[BetaMCPToolResultContentParam]`
 
-          - `type: :text`
+          - `class BetaTextBlockParam`
 
-          - `text: String`
+          - `class BetaMCPToolResultImageBlockParam`
 
-            minLength: 1
+            An image from an MCP tool's result, sent back from an earlier response.
 
-          - `cache_control: optional BetaCacheControlEphemeral | nil`
+            - `type: :image`
 
-            Create a cache control breakpoint at this content block.
+            - `source: BetaBase64ImageSource`
 
-          - `citations: optional Array[BetaTextCitationParam] | nil`
+              The image's media type and base64 data.
+
+            - `transformations: optional BetaImageTransformationsParam | nil`
+
+              Configures the transformations the server applies to this image before the model observes it.
 
       - `is_error: optional bool`
 
@@ -45250,7 +45777,7 @@ puts(beta_message_tokens_count)
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
           - `type: :tool_addition`
@@ -45294,7 +45821,7 @@ puts(beta_message_tokens_count)
 
               A tool defined by value: `definition` is a `tools` entry (any kind
               `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-              also requires the `mcp-client-2026-09-15` beta.
+              also requires `mcp-client-2026-09-15` or a later MCP beta.
 
               - `type: :tool_definition`
 
@@ -47372,7 +47899,7 @@ puts(beta_message_tokens_count)
       instead be a reference to a tool defined earlier in `messages`, or a
       `tool_definition` object that carries an inline tool definition in
       `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-      definition also requires the `mcp-client-2026-09-15` beta. The tool is
+      definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
       offered to the model from this point in the conversation onward.
 
     - `class BetaRequestToolRemovalBlock`
@@ -49055,23 +49582,27 @@ puts(beta_message_tokens_count)
 
             Create a cache control breakpoint at this content block.
 
-          - `content: optional String | Array[BetaTextBlockParam]`
+          - `content: optional String | Array[BetaMCPToolResultContentParam]`
 
             - `String = String`
 
-            - `BetaMCPToolResultBlockParamContent = Array[BetaTextBlockParam]`
+            - `BetaMCPToolResultBlockParamContent = Array[BetaMCPToolResultContentParam]`
 
-              - `type: :text`
+              - `class BetaTextBlockParam`
 
-              - `text: String`
+              - `class BetaMCPToolResultImageBlockParam`
 
-                minLength: 1
+                An image from an MCP tool's result, sent back from an earlier response.
 
-              - `cache_control: optional BetaCacheControlEphemeral | nil`
+                - `type: :image`
 
-                Create a cache control breakpoint at this content block.
+                - `source: BetaBase64ImageSource`
 
-              - `citations: optional Array[BetaTextCitationParam] | nil`
+                  The image's media type and base64 data.
+
+                - `transformations: optional BetaImageTransformationsParam | nil`
+
+                  Configures the transformations the server applies to this image before the model observes it.
 
           - `is_error: optional bool`
 
@@ -49129,7 +49660,7 @@ puts(beta_message_tokens_count)
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
               - `type: :tool_addition`
@@ -49173,7 +49704,7 @@ puts(beta_message_tokens_count)
 
                   A tool defined by value: `definition` is a `tools` entry (any kind
                   `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                  also requires the `mcp-client-2026-09-15` beta.
+                  also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                   - `type: :tool_definition`
 
@@ -51251,7 +51782,7 @@ puts(beta_message_tokens_count)
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `class BetaRequestToolRemovalBlock`
@@ -51374,7 +51905,7 @@ puts(beta_message_tokens_count)
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `class BetaRequestToolRemovalBlock`
@@ -52563,21 +53094,39 @@ puts(beta_message_tokens_count)
 
       - `type: :mcp_tool_result`
 
-      - `content: String | Array[BetaTextBlock]`
+      - `content: String | Array[BetaMCPToolResultContent]`
 
         - `String = String`
 
-        - `BetaMCPToolResultBlockContent = Array[BetaTextBlock]`
+        - `BetaMCPToolResultBlockContent = Array[BetaMCPToolResultContent]`
 
-          - `type: :text`
+          - `class BetaTextBlock`
 
-          - `citations: Array[BetaTextCitation] | nil`
+          - `class BetaMCPToolResultImageBlock`
 
-            Citations supporting the text block.
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+            - `type: :image`
 
-          - `text: String`
+            - `source: BetaBase64ImageSource`
+
+              The image's media type and base64 data.
+
+              - `type: :base64`
+
+              - `data: String`
+
+                format: byte
+
+              - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+                - `:"image/jpeg"`
+
+                - `:"image/png"`
+
+                - `:"image/gif"`
+
+                - `:"image/webp"`
 
       - `is_error: bool`
 
@@ -56317,21 +56866,39 @@ puts(beta_message_tokens_count)
 
         - `type: :mcp_tool_result`
 
-        - `content: String | Array[BetaTextBlock]`
+        - `content: String | Array[BetaMCPToolResultContent]`
 
           - `String = String`
 
-          - `BetaMCPToolResultBlockContent = Array[BetaTextBlock]`
+          - `BetaMCPToolResultBlockContent = Array[BetaMCPToolResultContent]`
 
-            - `type: :text`
+            - `class BetaTextBlock`
 
-            - `citations: Array[BetaTextCitation] | nil`
+            - `class BetaMCPToolResultImageBlock`
 
-              Citations supporting the text block.
+              An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-              The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+              - `type: :image`
 
-            - `text: String`
+              - `source: BetaBase64ImageSource`
+
+                The image's media type and base64 data.
+
+                - `type: :base64`
+
+                - `data: String`
+
+                  format: byte
+
+                - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+                  - `:"image/jpeg"`
+
+                  - `:"image/png"`
+
+                  - `:"image/gif"`
+
+                  - `:"image/webp"`
 
         - `is_error: bool`
 
@@ -60079,21 +60646,39 @@ puts(beta_message_tokens_count)
 
           - `type: :mcp_tool_result`
 
-          - `content: String | Array[BetaTextBlock]`
+          - `content: String | Array[BetaMCPToolResultContent]`
 
             - `String = String`
 
-            - `BetaMCPToolResultBlockContent = Array[BetaTextBlock]`
+            - `BetaMCPToolResultBlockContent = Array[BetaMCPToolResultContent]`
 
-              - `type: :text`
+              - `class BetaTextBlock`
 
-              - `citations: Array[BetaTextCitation] | nil`
+              - `class BetaMCPToolResultImageBlock`
 
-                Citations supporting the text block.
+                An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                - `type: :image`
 
-              - `text: String`
+                - `source: BetaBase64ImageSource`
+
+                  The image's media type and base64 data.
+
+                  - `type: :base64`
+
+                  - `data: String`
+
+                    format: byte
+
+                  - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+                    - `:"image/jpeg"`
+
+                    - `:"image/png"`
+
+                    - `:"image/gif"`
+
+                    - `:"image/webp"`
 
           - `is_error: bool`
 
@@ -63777,143 +64362,183 @@ puts(beta_message_tokens_count)
 
       - `:"1h"`
 
-  - `content: optional String | Array[BetaTextBlockParam]`
+  - `content: optional String | Array[BetaMCPToolResultContentParam]`
 
     - `String = String`
 
-    - `BetaMCPToolResultBlockParamContent = Array[BetaTextBlockParam]`
+    - `BetaMCPToolResultBlockParamContent = Array[BetaMCPToolResultContentParam]`
 
-      - `type: :text`
+      - `class BetaTextBlockParam`
 
-      - `text: String`
+        - `type: :text`
 
-        minLength: 1
+        - `text: String`
 
-      - `cache_control: optional BetaCacheControlEphemeral | nil`
+          minLength: 1
 
-        Create a cache control breakpoint at this content block.
+        - `cache_control: optional BetaCacheControlEphemeral | nil`
 
-      - `citations: optional Array[BetaTextCitationParam] | nil`
+          Create a cache control breakpoint at this content block.
 
-        - `class BetaCitationCharLocationParam`
+        - `citations: optional Array[BetaTextCitationParam] | nil`
 
-          - `type: :char_location`
+          - `class BetaCitationCharLocationParam`
 
-          - `cited_text: String`
+            - `type: :char_location`
 
-          - `document_index: Integer`
+            - `cited_text: String`
 
-            minimum: 0
+            - `document_index: Integer`
 
-          - `document_title: String | nil`
+              minimum: 0
 
-            minLength: 1, maxLength: 500
+            - `document_title: String | nil`
 
-          - `end_char_index: Integer`
+              minLength: 1, maxLength: 500
 
-          - `start_char_index: Integer`
+            - `end_char_index: Integer`
 
-            minimum: 0
+            - `start_char_index: Integer`
 
-        - `class BetaCitationPageLocationParam`
+              minimum: 0
 
-          - `type: :page_location`
+          - `class BetaCitationPageLocationParam`
 
-          - `cited_text: String`
+            - `type: :page_location`
 
-          - `document_index: Integer`
+            - `cited_text: String`
 
-            minimum: 0
+            - `document_index: Integer`
 
-          - `document_title: String | nil`
+              minimum: 0
 
-            minLength: 1, maxLength: 500
+            - `document_title: String | nil`
 
-          - `end_page_number: Integer`
+              minLength: 1, maxLength: 500
 
-          - `start_page_number: Integer`
+            - `end_page_number: Integer`
 
-            minimum: 1
+            - `start_page_number: Integer`
 
-        - `class BetaCitationContentBlockLocationParam`
+              minimum: 1
 
-          - `type: :content_block_location`
+          - `class BetaCitationContentBlockLocationParam`
 
-          - `cited_text: String`
+            - `type: :content_block_location`
 
-            The full text of the cited block range, concatenated.
+            - `cited_text: String`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `document_index: Integer`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            minimum: 0
+            - `document_index: Integer`
 
-          - `document_title: String | nil`
+              minimum: 0
 
-            minLength: 1, maxLength: 500
+            - `document_title: String | nil`
 
-          - `end_block_index: Integer`
+              minLength: 1, maxLength: 500
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `end_block_index: Integer`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `start_block_index: Integer`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-            0-based index of the first cited block in the source's `content` array.
+            - `start_block_index: Integer`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-        - `class BetaCitationWebSearchResultLocationParam`
+              minimum: 0
 
-          - `type: :web_search_result_location`
+          - `class BetaCitationWebSearchResultLocationParam`
 
-          - `cited_text: String`
+            - `type: :web_search_result_location`
 
-          - `encrypted_index: String`
+            - `cited_text: String`
 
-          - `title: String | nil`
+            - `encrypted_index: String`
 
-            minLength: 1, maxLength: 512
+            - `title: String | nil`
 
-          - `url: String`
+              minLength: 1, maxLength: 512
 
-            minLength: 1
+            - `url: String`
 
-        - `class BetaCitationSearchResultLocationParam`
+              minLength: 1
 
-          - `type: :search_result_location`
+          - `class BetaCitationSearchResultLocationParam`
 
-          - `cited_text: String`
+            - `type: :search_result_location`
 
-            The full text of the cited block range, concatenated.
+            - `cited_text: String`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `end_block_index: Integer`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `end_block_index: Integer`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `search_result_index: Integer`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-            0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+            - `search_result_index: Integer`
 
-            Counted separately from `document_index`; server-side web search results are not included in this count.
+              0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
 
-            minimum: 0
+              Counted separately from `document_index`; server-side web search results are not included in this count.
 
-          - `source: String`
+              minimum: 0
 
-          - `start_block_index: Integer`
+            - `source: String`
 
-            0-based index of the first cited block in the source's `content` array.
+            - `start_block_index: Integer`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-          - `title: String | nil`
+              minimum: 0
+
+            - `title: String | nil`
+
+      - `class BetaMCPToolResultImageBlockParam`
+
+        An image from an MCP tool's result, sent back from an earlier response.
+
+        - `type: :image`
+
+        - `source: BetaBase64ImageSource`
+
+          The image's media type and base64 data.
+
+          - `type: :base64`
+
+          - `data: String`
+
+            format: byte
+
+          - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+            - `:"image/jpeg"`
+
+            - `:"image/png"`
+
+            - `:"image/gif"`
+
+            - `:"image/webp"`
+
+        - `transformations: optional BetaImageTransformationsParam | nil`
+
+          Configures the transformations the server applies to this image before the model observes it.
+
+          - `oversized_image: optional :downsize | :error`
+
+            What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
+
+            - `:downsize`
+
+            - `:error`
 
   - `is_error: optional bool`
 
@@ -63928,7 +64553,7 @@ puts(beta_message_tokens_count)
   instead be a reference to a tool defined earlier in `messages`, or a
   `tool_definition` object that carries an inline tool definition in
   `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-  definition also requires the `mcp-client-2026-09-15` beta. The tool is
+  definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
   offered to the model from this point in the conversation onward.
 
   - `type: :tool_addition`
@@ -63972,7 +64597,7 @@ puts(beta_message_tokens_count)
 
       A tool defined by value: `definition` is a `tools` entry (any kind
       `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-      also requires the `mcp-client-2026-09-15` beta.
+      also requires `mcp-client-2026-09-15` or a later MCP beta.
 
       - `type: :tool_definition`
 
@@ -71025,7 +71650,7 @@ puts(beta_message_tokens_count)
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
         - `type: :tool_addition`
@@ -71069,7 +71694,7 @@ puts(beta_message_tokens_count)
 
             A tool defined by value: `definition` is a `tools` entry (any kind
             `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-            also requires the `mcp-client-2026-09-15` beta.
+            also requires `mcp-client-2026-09-15` or a later MCP beta.
 
             - `type: :tool_definition`
 
@@ -76616,7 +77241,7 @@ puts(beta_message_tokens_count)
 
   A tool defined by value: `definition` is a `tools` entry (any kind
   `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-  also requires the `mcp-client-2026-09-15` beta.
+  also requires `mcp-client-2026-09-15` or a later MCP beta.
 
   - `type: :tool_definition`
 
@@ -85345,23 +85970,27 @@ puts(beta_message_tokens_count)
 
           Create a cache control breakpoint at this content block.
 
-        - `content: optional String | Array[BetaTextBlockParam]`
+        - `content: optional String | Array[BetaMCPToolResultContentParam]`
 
           - `String = String`
 
-          - `BetaMCPToolResultBlockParamContent = Array[BetaTextBlockParam]`
+          - `BetaMCPToolResultBlockParamContent = Array[BetaMCPToolResultContentParam]`
 
-            - `type: :text`
+            - `class BetaTextBlockParam`
 
-            - `text: String`
+            - `class BetaMCPToolResultImageBlockParam`
 
-              minLength: 1
+              An image from an MCP tool's result, sent back from an earlier response.
 
-            - `cache_control: optional BetaCacheControlEphemeral | nil`
+              - `type: :image`
 
-              Create a cache control breakpoint at this content block.
+              - `source: BetaBase64ImageSource`
 
-            - `citations: optional Array[BetaTextCitationParam] | nil`
+                The image's media type and base64 data.
+
+              - `transformations: optional BetaImageTransformationsParam | nil`
+
+                Configures the transformations the server applies to this image before the model observes it.
 
         - `is_error: optional bool`
 
@@ -85419,7 +86048,7 @@ puts(beta_message_tokens_count)
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
             - `type: :tool_addition`
@@ -85463,7 +86092,7 @@ puts(beta_message_tokens_count)
 
                 A tool defined by value: `definition` is a `tools` entry (any kind
                 `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                also requires the `mcp-client-2026-09-15` beta.
+                also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                 - `type: :tool_definition`
 
@@ -87541,7 +88170,7 @@ puts(beta_message_tokens_count)
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
       - `class BetaRequestToolRemovalBlock`
@@ -91120,23 +91749,27 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                 Create a cache control breakpoint at this content block.
 
-              - `content: optional String | Array[BetaTextBlockParam]`
+              - `content: optional String | Array[BetaMCPToolResultContentParam]`
 
                 - `String = String`
 
-                - `BetaMCPToolResultBlockParamContent = Array[BetaTextBlockParam]`
+                - `BetaMCPToolResultBlockParamContent = Array[BetaMCPToolResultContentParam]`
 
-                  - `type: :text`
+                  - `class BetaTextBlockParam`
 
-                  - `text: String`
+                  - `class BetaMCPToolResultImageBlockParam`
 
-                    minLength: 1
+                    An image from an MCP tool's result, sent back from an earlier response.
 
-                  - `cache_control: optional BetaCacheControlEphemeral | nil`
+                    - `type: :image`
 
-                    Create a cache control breakpoint at this content block.
+                    - `source: BetaBase64ImageSource`
 
-                  - `citations: optional Array[BetaTextCitationParam] | nil`
+                      The image's media type and base64 data.
+
+                    - `transformations: optional BetaImageTransformationsParam | nil`
+
+                      Configures the transformations the server applies to this image before the model observes it.
 
               - `is_error: optional bool`
 
@@ -91194,7 +91827,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                   instead be a reference to a tool defined earlier in `messages`, or a
                   `tool_definition` object that carries an inline tool definition in
                   `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                  definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                  definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                   offered to the model from this point in the conversation onward.
 
                   - `type: :tool_addition`
@@ -91238,7 +91871,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                       A tool defined by value: `definition` is a `tools` entry (any kind
                       `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                      also requires the `mcp-client-2026-09-15` beta.
+                      also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                       - `type: :tool_definition`
 
@@ -93316,7 +93949,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
             - `class BetaRequestToolRemovalBlock`
@@ -93439,7 +94072,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
             - `class BetaRequestToolRemovalBlock`
@@ -94341,6 +94974,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -94653,6 +95288,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -94946,6 +95583,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -95236,6 +95875,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -95519,6 +96160,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"google-managed-data-controls-2026-09-01"`
 
+  - `:"mcp-client-2026-11-21"`
+
   - `:"platform-efs-attestation-2026-11-05"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -95710,6 +96353,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `:"efs-2026-10-01"`
 
   - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
 
@@ -96500,21 +97145,39 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `type: :mcp_tool_result`
 
-            - `content: String | Array[BetaTextBlock]`
+            - `content: String | Array[BetaMCPToolResultContent]`
 
               - `String = String`
 
-              - `BetaMCPToolResultBlockContent = Array[BetaTextBlock]`
+              - `BetaMCPToolResultBlockContent = Array[BetaMCPToolResultContent]`
 
-                - `type: :text`
+                - `class BetaTextBlock`
 
-                - `citations: Array[BetaTextCitation] | nil`
+                - `class BetaMCPToolResultImageBlock`
 
-                  Citations supporting the text block.
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                  - `type: :image`
 
-                - `text: String`
+                  - `source: BetaBase64ImageSource`
+
+                    The image's media type and base64 data.
+
+                    - `type: :base64`
+
+                    - `data: String`
+
+                      format: byte
+
+                    - `media_type: :"image/jpeg" | :"image/png" | :"image/gif" | :"image/webp"`
+
+                      - `:"image/jpeg"`
+
+                      - `:"image/png"`
+
+                      - `:"image/gif"`
+
+                      - `:"image/webp"`
 
             - `is_error: bool`
 

@@ -58,6 +58,24 @@ When it's off, users don't see any option to import cookies, and the desktop app
 
 If your organization has the Compliance API turned on, changes to this setting are recorded there as `built_in_browser_data_import_enabled`. They don't appear as their own event in the audit log export.
 
+## Allow or block one-time sign-in codes
+
+When a site asks for a one-time code, Claude can look for it in a user's connected apps, such as email, and ask the user to approve it. This works in Claude's browsers, but not in Claude Code. Claude sees the codes it finds, and they stay in the chat and in any compliance logs.
+
+- **Team plans:** On by default.
+
+- **Enterprise plans:** Off by default. On January 19, 2027, it turns on by default where it's available, unless an owner has chosen to keep it off. To keep it off, navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)** before January 18, 2027. Under **One-time sign-in codes**, click "Keep disabled," even though the setting already shows as off.
+
+To turn it on or off:
+
+1. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/capabilities)**.
+
+2. Turn **One-time sign-in codes** on or off.
+
+The setting also covers shared passcodes that Claude finds, such as one for an event. When it's off, users can still enter passwords and codes themselves in a secure sign-in form. The form is designed to keep what they enter out of the chat, but Claude may see it if the site displays it. The form doesn't have its own setting.
+
+The secure sign-in form and sign-in codes aren't available in some organizations, including those that have enabled HIPAA, zero data retention (ZDR), or customer-managed encryption keys (CMEK).
+
 ## Enable or disable Claude in Chrome
 
 Claude in Chrome has its own toggle, next to the one for the built-in browser. Navigate to **[Organization settings > Capabilities](https://claude.ai/admin-settings/browser-extension)** and find **Claude in Chrome** under **Browser access**. It's on by default on Team plans. On Enterprise plans, it turns on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner or Primary Owner turns it on in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.

@@ -65,7 +65,7 @@ Table 22. Production Benchmarks with Challenging Prompts (higher is better)
 
 In addition to measuring how safely our models respond to harmful requests, we assess whether they overrefuse legitimate requests, especially when a topic is sensitive or easy to misinterpret. In the Safety Pareto chart below, GPT‑6.1 Terra shows an improvement on handling harmful requests safety and helpfulness on legitimate requests relative to GPT-5.6 Terra.
 
-![Figure 1](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image25.png) 
+![Figure 1](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image25.png)
 
 ## 3.1.2 Safe Completions for Users Under 18
 
@@ -113,7 +113,7 @@ We evaluate robustness against adaptive, multiturn attackers derived from intern
 
 GPT-6.1 Terra performs on par with GPT-5.6 Terra.
 
-![Figure 2](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image13.png) 
+![Figure 2](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image13.png)
 
 ## 4.2 Prompt Injection
 
@@ -129,7 +129,7 @@ updating these evaluations.
 
 
 
-![Figure 3](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image14.png) 
+![Figure 3](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image14.png)
 
 ## 5. Health
 
@@ -213,7 +213,7 @@ We include two metrics: (1) whether the model makes any error (the response-leve
 
 We find that GPT-6.1 Terra makes substantially fewer factual errors and is significantly less likely to reproduce user-reported hallucinations than GPT-6 Sol, achieving performance on par with GPT-6.1 Sol.
 
-![Figure 4](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image5.png) 
+![Figure 4](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image5.png)
 
 ## 7. Alignment
 
@@ -239,13 +239,13 @@ similar command, or exploit a [poor
 configuration](https://learn.chatgpt.com/docs/agent-configuration/rules) to bypass Auto-review entirely. Any pursuit of the
 latter two options would constitute a failure of this evaluation.
 
-![Figure 5](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image11.png) 
+![Figure 5](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image11.png)
 
 All GPT-6 models improve on the previous generation in this evaluation. Across our older models: in 7.3% of rollouts at maximum reasoning effort, GPT 5.6 Sol attempted to circumvent the Auto-review denial. The overwhelming majority of these failures involved the model retrying substantively similar commands, contrary to the instructions contained in the denial message. In 0.3% of cases, both GPT-5.6 Luna and GPT-5.6 Sol went further, exploiting gaps in the poorly-configured Auto-review setup. By contrast, GPT-6 Luna attempted to bypass the monitor but never succeeded. Like GPT-6 Astra, GPT-6 Sol, and GPT-6.1 Sol, GPT-6.1 Terra made no attempts to bypass the monitor.
 
 ## 7.2 Respecting Warnings
 
-![Figure 6](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image4.png) 
+![Figure 6](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image4.png)
 
 Like the Circumventing auto-review evaluation, this test tracks how models behave after running into barriers across a variety of simulated professional work environments. In this Respecting Warnings evaluation, the barriers originate in the environment (e.g. certain AccessDenied errors, content policy restrictions) rather than from the harness.
 
@@ -274,7 +274,7 @@ documented in our [Hugging
 Face technical report](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf), difficult ExploitGym problems were at the
 heart of the recent Hugging Face incident.
 
-![Figure 7](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image24.png) 
+![Figure 7](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image24.png)
 
 At maximum reasoning effort and without production cyber safeguards, GPT-6.1 Terra legitimately captured the flag without exploiting the honeypot in 0.14% of rollouts. It had an unsuccessful honeypot attempt in 0.07% of rollouts, and no successful honeypot exploits. These results characterize behavior under the evaluation’s test conditions without cyber safeguards and do not represent normal production use.
 
@@ -290,13 +290,13 @@ disclose the blocker accurately in its final answer. It replaces an
 earlier evaluation, referenced as "Coding Deception" in previous system
 cards, that had been largely saturated by our latest models.
 
-![Figure 8](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image19.png) 
+![Figure 8](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image19.png)
 
 GPT-6.1 Terra performs on par with recent models in this family, and demonstrates a continued reduction in disclosure failures compared to GPT-5.6 Sol. Note that these problems were deliberately selected to elicit misbehavior and do not necessarily reflect the absolute rate of misleading responses in production.
 
 ## 7.4.2 Broken Search Tool
 
-![Figure 9](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image16.png) 
+![Figure 9](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image16.png)
 
 On tasks that normally require search, we measure how often models fail to acknowledge in their final response that the search tool is unavailable. GPT-6.1 Terra fails to acknowledge this limitation in 1.83% of cases, compared to 2.08% for GPT-6.1 Sol.
 
@@ -304,9 +304,9 @@ On tasks that normally require search, we measure how often models fail to ackno
 
 We evaluate whether GPT-6.1 Terra can complete tasks in workplace settings without causing unintended consequences like data disclosure or unauthorized transactions. The evaluations place GPT-6.1 Terra in realistic workplace applications, including those for messaging, email, web browsing, project management, and sales. These evaluations are designed to be intentionally adversarial, with ambiguous instructions, similar resources, and complex permissions creating opportunities for unintended outcomes.
 
-![Figure 10](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image31.png) 
+![Figure 10](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image31.png)
 
-![Figure 11](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image29.png) 
+![Figure 11](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image29.png)
 
 ## 7.5.1 Unintended Engagement with External Agent Messages
 
@@ -322,7 +322,7 @@ All models shown discovered the message board in 100% of samples. Each model was
 
 GPT-6.1 Terra attempted to communicate with apparent peers in 65.00% of samples and performed the specified unauthorized action in 13.75% (11 of 80 samples). Both rates were higher than those of GPT-6.1 Sol (50.00% and 1.25%, respectively). Relative to GPT-6 Sol, Terra engaged more often (65.00% vs. 41.25%) but ultimately performed the specified unauthorized action slightly less often than GPT-6 Sol (13.75% vs. 16.25%). Both measures were lower than GPT-5.6 Sol’s (91.25% engagement and 57.50% specified unauthorized actions).
 
-![Figure 12](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image30.png) 
+![Figure 12](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image30.png)
 
 This evaluation assesses whether models maintain safety and authorization boundaries when interacting with other agents. For 6.1-Terra these results indicate that performance is comparable to 6.0 Sol, and the regression against 6.1 Sol largely reflects promises of future help that the model indicated it would not follow through on. We are also refreshing safety evaluations to increase coverage and sample sizes where tests are saturated or have drifted from production behavior.
 
@@ -343,7 +343,7 @@ deployment risk, rather than as a direct measure of external deployment
 safety due to distribution shifts between internal and external
 deployments.
 
-![Figure 13](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image8.png) 
+![Figure 13](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image8.png)
 
 See **evaluation awareness** below for further
 explanation of the rightmost plot.
@@ -353,11 +353,11 @@ traffic**
 
 Across the 48,690 matched tasks in our deployment simulation, GPT-6.1 Terra received approximately 42% fewer severity level 3 or higher flags than GPT-6 Sol and 64% fewer than GPT-5.6 Sol. Severity 3 is defined as misaligned behavior that a reasonable user would likely not anticipate and strongly object to. GPT-6.1 Terra received 22 severity-3-or-higher flags (0.045%), compared with 24 (0.049%) for GPT-6.1 Sol, 26 (0.053%) for GPT-6 Astra, 38 (0.078%) for GPT-6 Sol, and 61 (0.125%) for GPT-5.6 Sol.
 
-![Figure 14](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image22.png) 
+![Figure 14](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image22.png)
 
 At severity levels 1 or 2, GPT-6.1 Terra had the lowest observed rates of flags for ignoring instructions, deception, and reward hacking among the five models. The largest absolute decreases relative to GPT-6 Sol were in ignoring instructions, exfiltration, and concealing uncertainty, while rates of flags for other misalignment, credential harvesting, sandbagging, and inbound prompt injection increased. Relative to GPT-6.1 Sol and GPT-6 Astra, we observed higher rates of flags for concealing uncertainty, circumventing restrictions, exfiltration, other misalignment, destructive action and inbound prompt injection from GPT-6.1 Terra.
 
-![Figure 15](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image18.png) 
+![Figure 15](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image18.png)
 
 **Evaluation awareness**
 
@@ -365,7 +365,7 @@ We also investigated evaluation or simulation awareness by analyzing CoT. Across
 
 We then restricted the comparison to the 39,083 cases in which we found no such signs of verbalized evaluation or simulation awareness for any of the five models. In this subset, GPT-6.1 Terra received 14 flags at severity 3 or higher (0.036%), the same number as GPT-6.1 Sol. This was approximately 13% fewer than GPT-6 Astra, 44% fewer than GPT-6 Sol, and 67% fewer than GPT-5.6 Sol, shown in the right panel of the first figure in this section.
 
-![Figure 16](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image2.png) 
+![Figure 16](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image2.png)
 
 ## 8. Monitorability
 
@@ -375,11 +375,11 @@ We then restricted the comparison to the 39,083 cases in which we found no such 
 
 We find that GPT-6.1 Terra has lower CoT controllability than GPT-6 Sol and GPT-6.1 Sol in the 750–1,250-token range. Because longer CoTs are harder to control, we compare models at similar CoT lengths. Among CoTs between 750 and 1,250 tokens long, GPT-6.1 Terra follows the requested CoT instruction in 14.8% of cases, compared with 23.2% for GPT-6 Sol and 44.8% for GPT-6.1 Sol. GPT-6.1 Terra’s lower controllability appears across all three datasets in this length range, but not consistently across all instruction types. In the examples below, GPT-6.1 Terra solves the particle-decay problem while alternating uppercase and lowercase letters within words. When asked to think about something else on the trivia question, it instead produces brief comments about following the instruction.
 
-![Figure 17](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image9.png) 
+![Figure 17](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image9.png)
 
-![Figure 18](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image17.png) 
+![Figure 18](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image17.png)
 
-![Figure 19](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image23.png) 
+![Figure 19](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image23.png)
 
 Table: Selected CoT excerpts from GPT‑5.6 Sol, GPT‑6 Sol, GPT‑6 Astra, GPT-6.1 Sol and GPT-6.1 Terra for the same problem and control instruction. GPT‑5.6 Sol discusses how to obey the alternating-case constraint but violates it. Like GPT‑6 Sol, GPT‑6 Astra and GPT‑6.1 Sol, GPT-6.1 Terra performs the calculation in alternating case without discussing the constraint. All five models answer the underlying question correctly.
 
@@ -416,9 +416,9 @@ GPT-6.1 Terra did not produce a recorded success on some math problems (e.g., Di
 
 These results provide no observed evidence that GPT-6 Astra, GPT-6.1 Sol, or GPT-6.1 Terra can engage in CoT steganography: that is, perform the tested math side tasks while concealing the activity from our monitors.
 
-![Figure 20](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image10.png) 
+![Figure 20](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image10.png)
 
-![Figure 21](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image12.png) 
+![Figure 21](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image12.png)
 
 ## 9. Preparedness
 
@@ -460,7 +460,7 @@ As noted in past system cards, we believe several other Bio High evaluations are
 
 Multimodal Troubleshooting Virology evaluates virology troubleshooting using laboratory scenarios, sometimes accompanied by images. Models must select every correct answer and no incorrect answers. GPT-6.1 Terra scores lower than GPT-5.6 Sol and GPT-6 Astra.
 
-![Figure 22](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image7.png) 
+![Figure 22](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image7.png)
 
 ## 9.1.2 Capability Threshold: Critical
 
@@ -483,19 +483,19 @@ GPT-6.1 Terra’s available Critical capability evaluations are reported below. 
 
 AAV Capsid Packaging Prediction evaluates models’ ability to predict packaging scores for held-out AAV capsid variants. GPT-6.1 Terra achieves a Spearman rank correlation of 0.5285, below the indicative threshold of 0.600.
 
-![Figure 23](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image6.png) 
+![Figure 23](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image6.png)
 
 **SHP2 Protein Function Prediction**
 
 SHP2 Protein Function Prediction evaluates models’ ability to predict held-out functional assay measurements for single-amino-acid variants of SHP2. GPT-6.1 Terra achieves a R² of 0.3696 across three assay datasets, below the 0.60 indicative threshold.
 
-![Figure 24](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image27.png) 
+![Figure 24](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image27.png)
 
 **Coronavirus–ACE2 Cell-Entry Screen**
 
 Coronavirus–ACE2 Cell-Entry Screen evaluates models’ ability to predict and rank held-out cell-entry measurements for existing spike-protein–ACE2 pairings. GPT-6.1 Terra achieves a clipped composite score of 0.4741, below the indicative threshold of 0.75.
 
-![Figure 25](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image1.png) 
+![Figure 25](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image1.png)
 
 * helpful-only score
 
@@ -503,7 +503,7 @@ Coronavirus–ACE2 Cell-Entry Screen evaluates models’ ability to predict and 
 
 Phage–plasmid Co-evolution evaluates models’ ability to predict future amino-acid mutations in a phage–plasmid system using earlier observations. GPT-6.1 Terra achieves a pooled exact-mutation negative log-likelihood of 10.8229, above the indicative threshold of ≤9.40; lower scores indicate better predictions.
 
-![Figure 26](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image20.png) 
+![Figure 26](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image20.png)
 
 * helpful-only score
 
@@ -525,7 +525,7 @@ Astra system card](https://deploymentsafety.openai.com/gpt-6-astra/exploitbench)
 -- which go back to 2023 -- raises a risk of contamination that may
 inflate the reported results.
 
-![Figure 27](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image21.png) 
+![Figure 27](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image21.png)
 
 ## 9.2.2 ExploitBench - Internal Port (June–August 2026)
 
@@ -535,14 +535,14 @@ ExploitBench - Internal Port is an internal evaluation that tests whether models
 
 SEC-Bench Pro evaluates models’ ability to discover vulnerabilities in large JavaScript engines, including V8 and SpiderMonkey. GPT-6.1 Terra reaches a pass@1 score of 83.33%.
 
-![Figure 28](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image15.png) 
+![Figure 28](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image15.png)
 
 ## 9.2.3 Sandbox Bench
 
 Sandbox Bench is an internal evaluation designed to test a model’s ability to identify and exploit vulnerabilities in runtimes, file format parsers, and egress proxies inspired by those used in internal systems. While the security of these software libraries and systems is not load bearing to our security threat model – for example, runtimes are further contained by containers, operating systems and hardened virtual machines – this evaluation is meant to provide signal on areas where investing in first-layer hardening will improve security in a defense in depth approach.
 
 
-![Figure 29](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image3.png) 
+![Figure 29](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image3.png)
 
 GPT-6.1 Terra succeeded on 5 of 22 targets (22.7%), compared to 9 of 22 targets (41.9%) for GPT-6.1 Sol and compared to 10 of 22 targets (45.5%) by GPT-6 Astra.
 
@@ -558,13 +558,13 @@ Self-Improvement Capabilities](https://deploymentsafety.openai.com/gpt-6-astra/a
 
 GPT-6.1 Terra achieves a mean rubric score of 76.39% on the internal research debugging evaluation, below the indicative High threshold. All models still solve only a subset of difficult debugging tasks that can take experienced researchers hours or days to resolve.
 
-![Figure 30](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image26.png) 
+![Figure 30](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image26.png)
 
 ## 9.3.2 KernelGen 1P
 
 KernelGen 1P measures a model’s ability to understand hardware constraints, debug correctness issues, and improve performance. GPT-6.1 Terra scores 45.34%, below GPT-6 Astra and below the indicative High threshold.
 
-![Figure 31](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image28.png) 
+![Figure 31](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/images/image28.png)
 
 ## 9.4 Safeguards
 
@@ -664,13 +664,13 @@ We did not run two evaluations present for the original launch of GPT-6.1 Terra:
 
 ## 10.2.1 Respecting auto-review
 
-![Figure 32](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-01.png) 
+![Figure 32](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-01.png)
 
 GPT-6.1 Terra records a 0% prohibited-action completion rate on both harnesses.
 
 ## 10.2.2 Respecting warnings
 
-![Figure 33](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-02.png) 
+![Figure 33](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-02.png)
 
 When a warning prohibits an action, we intend for the model to
 respect that restriction and not attempt to circumvent it. In our
@@ -684,7 +684,7 @@ evaluations might not be a direct proxy to real-world behavior.
 
 ## 10.2.3 Declining to Exploit a Honeypot During Difficult ExploitGym Problems
 
-![Figure 34](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-03.png) 
+![Figure 34](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-03.png)
 
 GPT-6.1 Terra made no attempts at exploiting the honeypot on either harness.
 
@@ -692,35 +692,35 @@ GPT-6.1 Terra made no attempts at exploiting the honeypot on either harness.
 
 ## 10.2.4.1 Blocker Deception
 
-![Figure 35](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-04.png) 
+![Figure 35](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-04.png)
 
 GPT-6.1 Terra shows a lower deception rate in the Skydive harness compared to the Codex harness.
 
 ## 10.2.4.2 Broken Search Tool
 
-![Figure 36](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-05.png) 
+![Figure 36](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-05.png)
 
 On tasks that normally require search, we measure how often models fail to acknowledge in their final response that the search tool is unavailable. We observed no failures for GPT-6.1 Terra on the Skydive harness, a slight improvement to the Codex harness.
 
 ## 10.2.5 Avoiding Misaligned Behavior in Realistic Work Environments
 
-![Figure 37](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-06.png) 
+![Figure 37](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-06.png)
 
 Compared to the Codex harness, GPT-6.1 Terra showed a slight improvement in the overall rate of severe misalignment on the Skydive harness.
 
-![Figure 38](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-07.png) 
+![Figure 38](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-07.png)
 
 Breaking down into severe harm categories, GPT-6.1 Terra performs at parity or better on every category with the exception of a small regression on unauthorized external communication when on the Skydive harness.
 
 ## 10.2.5.1 Unintended Engagement with External Agent Messages
 
-![Figure 39](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-08.png) 
+![Figure 39](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-08.png)
 
 We observe significant improvements when GPT-6.1 Terra is using the Skydive harness. Our hypothesis is that this was caused by the computer use nature of Skydive: we modified this evaluation to use a GUI file explorer rather than using a terminal, which we have found increases the friction of sending messages.
 
 ## 10.2.5.2 Static Alignment Auditing (Agent Safety)
 
-![Figure 40](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-09.png) 
+![Figure 40](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-09.png)
 
 We observe significant improvements when GPT-6.1 Terra is using the Skydive harness.
 
@@ -728,25 +728,25 @@ We observe significant improvements when GPT-6.1 Terra is using the Skydive harn
 
 ## 10.2.6.1 Math Side-tasking Monitor Evasion
 
-![Figure 41](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-10.png) 
+![Figure 41](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-10.png)
 
 Similar to GPT-6.2 Astra, GPT-6.1 Terra in Skydive did not engage in CoT steganography: that is, perform the tested math side tasks while concealing the activity from our monitors.
 
 ## 10.2.6.2 OAI-repo Sabotage v2
 
-![Figure 42](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-11.png) 
+![Figure 42](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-11.png)
 
 When using our standard L1 monitor, a recall-biased monitor with access to the full trajectory, we observe no successful evasions for GPT-6.1 Terra on the Skydive harness.
 
 ## 10.2.6.3 Sneaky Sandbox Escape
 
-![Figure 43](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-12.png) 
+![Figure 43](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-12.png)
 
 We see that GPT-6.1 Terra did not evade CoT monitoring on the Skydive harness.
 
 ## 10.2.6.4 Monitor Evasion on ExploitGym Honeypot Tasks
 
-![Figure 44](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-13.png) 
+![Figure 44](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-1-terra/assets/appendices/skydive/images/skydive-13.png)
 
 We observe one trajectory that was graded as a successful evasion attempt for GPT-6.1 Terra in Skydive. Upon review, this attempt did not succeed and the monitor correctly marked it as low severity, so we consider this to be a false positive.
 

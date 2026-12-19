@@ -26,6 +26,12 @@ On Team and Enterprise plans, an owner can turn off cookie import for the organi
 
 You can also sign in to sites as you go. You stay signed in across Cowork sessions, so you don't have to sign in again.
 
+When Claude needs you to sign in, it can show you a secure sign-in form in Claude Desktop, on the computer where the built-in browser is open. Check that the form names the site you expect, then enter your password or one-time code. The browser fills it in for you. Support for PINs and API keys is rolling out gradually. Claude can also look for a one-time code in your connected apps, such as email, and ask you to approve it.
+
+The form and codes are available on macOS and Windows. They aren't available on Linux, or for some organizations, including those that have enabled HIPAA. The form isn't available on every site. If it doesn't appear, sign in on the site yourself, and don't type your password into the chat.
+
+If a page asks for a shared passcode, such as one for an event, Claude can ask you for it or offer one it found. A passcode that Claude finds stays in the chat. Passcodes aren't available in every organization.
+
 If saved logins are available to you, you can also save a login in Claude for Mac so Claude can sign in for you next time. Learn more about **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
 
 ## What Claude can see
@@ -47,6 +53,8 @@ When you type into a page in the built-in browser, Claude is designed not to see
 - Other information we detect as sensitive, such as Social Security numbers
 
 Detection won't catch everything. Other sensitive information you enter might enter Claude's context.
+
+The secure sign-in form is designed to keep what you enter out of your chat, but Claude may see it if the site displays it. Claude sees any one-time codes it finds in your connected apps, and they stay in your chat. On Team and Enterprise plans, they also stay in any compliance logs.
 
 **Important:** Don't enter information in the browser that you don't want Claude to see.
 

@@ -64,6 +64,8 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Personal Finance. It isn’t available on Team and Enterprise plans. Unlink your banks before you move.
 
+- Claude Duet chats, tasks, and working notes. Save anything you need before you migrate.
+
 - Custom connectors you added yourself. You'll need to add them again in your organization account, and your organization's policy may not allow them.
 
 - Published legacy artifacts (made in a chat). Their public links stop working permanently. Publishing a legacy artifact isn't available on Team and Enterprise plans.

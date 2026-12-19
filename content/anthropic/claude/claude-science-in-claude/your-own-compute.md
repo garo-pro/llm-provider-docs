@@ -23,6 +23,8 @@ Claude can run code in three places:
 | **Files Claude can use** | Files you attach to the chat | Files you attach to the chat, and folders you add | Files you attach to the chat, and files in folders you name |
 | **GPUs** | No | NVIDIA and Apple silicon GPUs, [with extra setup](#on-your-own-computer) | NVIDIA GPUs, and Apple silicon GPUs [with extra setup](#use-the-gpu-on-a-mac) |
 
+**For cloud GPUs**: New [plugin](https://claude.ai/directory/modal) for Modal available in the Claude Directory. Usage is billed to your Modal workspace. On Team and Enterprise plans, an Owner adds the plugin first.
+
 ## On your own computer
 
 In the [Claude desktop app](https://claude.com/download), go to **Settings > Capabilities** and turn on **Let Claude Science run code on this computer**. If you don't see it, update the app. If it still isn't there, ask for an analysis in a Claude Science chat, then pick your computer from the menu at the top that shows **Cloud computer** or your computer's name.
@@ -202,14 +204,14 @@ If you're an Owner, choose where members can run code in [**Organization setting
 | Setting | What members can do | Default |
 | - | - | - |
 | **Members' computers** | Run code in a [virtual machine on their own computer](#on-your-own-computer) | On for Team. On Enterprise, you choose during set-up. |
-| **Remote compute** | Connect a server or cluster with [remote control](#connect-with-remote-control). With **Members' computers** on, they can also run code directly on their own computer ([where supported](#on-your-own-computer)), with less protection for their files. | Off |
+| **Remote Control** | Connect a server or cluster with [remote control](#connect-with-remote-control). With **Members' computers** on, they can also run code directly on their own computer ([where supported](#on-your-own-computer)), with less protection for their files. | Off |
 | **SSH** | Connect a server or cluster [over SSH](#connect-over-ssh), where shell commands run with no sandbox | On |
 
-You can allow **SSH** and leave **Remote compute** off. To keep Claude Science off servers and clusters, turn off both. Blocking SSH needs desktop app version 18.57950.2 or later. Changing **Remote compute** also changes **Remote Control** in Claude Code, and **SSH** also applies to the standalone app.
+Under **Remote compute**, you can allow **SSH** and leave **Remote Control** off. To keep Claude Science off servers and clusters, turn off both. Blocking SSH needs desktop app version 18.57950.2 or later. Changing **Remote Control** also changes it in Claude Code, and **SSH** also applies to the standalone app.
 
 To let members run code directly on a Mac, Windows PC, or Linux computer, also leave **Desktop** on in [**Organization settings > Claude Code**](https://claude.ai/admin-settings/claude-code). Running code directly isn't available to some organizations, including HIPAA organizations.
 
-When **Remote compute** is off, members may see **Request access** at [claude.ai/science](https://claude.ai/science). Owners can review these requests on the [**Requests** tab](https://claude.ai/admin-settings/notifications?tab=requests) in **Organization settings**.
+When **Remote Control** is off, members may see **Request access** at [claude.ai/science](https://claude.ai/science). Owners can review these requests on the [**Requests** tab](https://claude.ai/admin-settings/notifications?tab=requests) in **Organization settings**.
 
 [Over SSH](#connect-over-ssh), Claude Science code needs **Members' computers** on, but shell commands don't. SSH also needs **Computer access** and Claude Code's **Desktop** setting left on. To allow only some hosts, [restrict which hosts members can connect to](https://code.claude.com/docs/en/desktop-ssh-admin#restrict-hosts-or-turn-ssh-sessions-off).
 

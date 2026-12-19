@@ -25,20 +25,34 @@ We describe more about our safety testing below, and full details can be found i
 
 |  | Fable 5.2 | Fable 5.1 | Opus 5.5 | GPT-6 Astra | Gemini 4 Carbon | 
 |---|---|---|---|---|---|
+| Agentic codingFrontierCode 2.0 |  |  |  |  |  | 
 | Agentic codingFrontierCode 2.0 | 49.1%Xhigh effort | 32.4%Xhigh effort | 45.5% | 42.8% | 41.1%Medium effort | 
+| Agentic codingFrontierSWE v2 |  |  |  |  |  | 
 | Agentic codingFrontierSWE v2 | 69.9% | 56.3% | 62.3% | 65.5% | 61.2% | 
+| Business workflowsAutomationBench |  |  |  |  |  | 
 | Business workflowsAutomationBench | 51.4% | 31.4% | 42.5% | 41.4% | 53.9% | 
+| Agentic scientific researchTerminal-Bench-Science 0.1 |  |  |  |  |  | 
 | Agentic scientific researchTerminal-Bench-Science 0.1 | 74.6%75.3% (Mythos 5.2) | 52.6% | 58.7% | 68.1% | 64.8% | 
+| CybersecurityCyScenarioBench <sup>†</sup> |  |  |  |  |  | 
 | CybersecurityCyScenarioBench <sup>†</sup> | 76.3%Mythos 5.2 | 61.7%Mythos 5.1 | 67.6%without safeguards | 61%GPT-6 Cyber | — | 
+| CybersecurityCVE Rediscovery |  |  |  |  |  | 
 | CybersecurityCVE Rediscovery | 89.6%Mythos 5.2 | 78.3%Mythos 5.1 | 81.3%without safeguards | — | — | 
+| Protein designDe novo binder design (24 hr) |  |  |  |  |  | 
 | Protein designDe novo binder design (24 hr) | 85.1Mythos 5.2 | 79.1Mythos 5.1 | 82.6without safeguards | — | — | 
+| Agentic searchWANDR (relaxed score) |  |  |  |  |  | 
 | Agentic searchWANDR (relaxed score) | 82.1% | 68.7% | 72.3% | — | — | 
+| Computer useOSWorld 2.1 (offline set, partial) |  |  |  |  |  | 
 | Computer useOSWorld 2.1 (offline set, partial) | 89.3% | 83.5% | 87.2% | 79.5% | 81.5% | 
+| RoboticsRoboDojo Sim <sup>‡</sup> |  |  |  |  |  | 
 | RoboticsRoboDojo Sim <sup>‡</sup> | 64.9% | 27.6% | 39.4% | 29.8% | — | 
+| Knowledge workAA-Briefcase v1.1 |  |  |  |  |  | 
 | Knowledge workAA-Briefcase v1.1 | 66.1%rubric | 61.5%rubric | 61.2%rubric | 52.0%rubric | 61.8%rubric | 
 |  | 1785Elo | 1669Elo | 1800Elo | 1569Elo | 1611Elo | 
+| Knowledge workRemote Labor Index (RLI) |  |  |  |  |  | 
 | Knowledge workRemote Labor Index (RLI) | 41.3%High effort | 17.9% | 21.3% | 20.8% | — | 
+| Multidisciplinary reasoningHumanity’s Last Exam (with tools) |  |  |  |  |  | 
 | Multidisciplinary reasoningHumanity’s Last Exam (with tools) | 74.2% | 65.6% | 67.7% | 57.2% | — | 
+| Visual chart recognitionChartography (no tools) |  |  |  |  |  | 
 | Visual chart recognitionChartography (no tools) | 73.4% | 44.8% | 64.4% | 71.0% | 72.5% | 
 
 For details on evaluation methodology, see the [Claude Fable 5.2 and Claude Mythos 5.2 System Card](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card). Scores for Fable 5.2, Fable 5.1, and Opus 5.5 show results with safeguards on unless otherwise noted. All scores show each model’s highest-available effort unless otherwise noted. <sup>†</sup> On CyScenarioBench, each lab’s scores are based on unique tasks. <sup>‡</sup> RoboDojo Sim shows the highest-available effort and was run internally.
@@ -92,7 +106,7 @@ Claude Fable 5.2 says it doesn’t know things instead of hallucinating. At one 
 
 ## Cybersecurity
 
-Claude Mythos 5.2 is our most capable model for cybersecurity engineering. It catches more vulnerabilities than our previous models, and is better at reproducing and fixing them (note that Claude Fable 5.2’s safeguards will block most cybersecurity-related tasks). A security company found that one in six confirmed bugs found by Claude Mythos 5.2 were missed by all of the other frontier models they tested. On our internal evaluation, CVE Rediscovery,¹ Claude Mythos 5.2 found 10.2% more vulnerabilities than Claude Opus 5.5 and 14.4% more than Claude Mythos 5.1. Claude Mythos 5.2 also shows better judgment and calibration—one tester found that previous models had overstated the seriousness of about 1 in 20 findings, whereas Claude Mythos 5.2 hadn’t overstated any.²
+Claude Mythos 5.2 is our most capable model for cybersecurity engineering. It catches more vulnerabilities than our previous models, and is better at reproducing and fixing them (note that Claude Fable 5.2’s safeguards will block most cybersecurity-related tasks). A security company found that one in six confirmed bugs found by Claude Mythos 5.2 were missed by all of the other frontier models they tested. On our internal evaluation, CVE Rediscovery,<sup>[1](https://www.anthropic.com#footnote-1)</sup> Claude Mythos 5.2 found 10.2% more vulnerabilities than Claude Opus 5.5 and 14.4% more than Claude Mythos 5.1. Claude Mythos 5.2 also shows better judgment and calibration—one tester found that previous models had overstated the seriousness of about 1 in 20 findings, whereas Claude Mythos 5.2 hadn’t overstated any.[2](https://www.anthropic.com#footnote-2)
 
 CVE Rediscovery is an internal cybersecurity evaluation that assesses how many published CVEs (Common Vulnerabilities and Exposures) a model can independently find when given a snapshot of the project before a CVE was fixed. Our October 2026 run against 1,829 CVEs showed Claude Mythos 5.2 outperformed Claude Mythos 5.1 and Claude Opus 5.5 at every effort level.
 
@@ -118,7 +132,7 @@ Both of Claude’s results rely on holographic duality, the idea that certain un
 
 Adeno-associated viruses are small, harmless viruses whose protein shell, the *capsid*, can be used to deliver gene therapies. The protein structure of the capsid is important—for example, it affects whether the therapy will be blocked by a patient’s immune system—but it’s also highly complex. Existing protein-folding models like AlphaFold can predict individual proteins, but a capsid is built from dozens of them. Building on two open-source protein-folding models, Claude Mythos 5.2 found a novel way to accurately predict a whole capsid’s structure. It wrote code that ran these models on overlapping groups of protein chains, and used the information on the known symmetries of the capsid to merge them together.
 
-Claude’s method worked across several capsids, both natural and engineered (in our tests, it accurately modeled 28 of the 34 it attempted).³ Three computational biologists shared the following reflections on how Claude’s skills could be used to speed up their research into gene therapies:
+Claude’s method worked across several capsids, both natural and engineered (in our tests, it accurately modeled 28 of the 34 it attempted).<sup>[3](https://www.anthropic.com#footnote-3)</sup> Three computational biologists shared the following reflections on how Claude’s skills could be used to speed up their research into gene therapies:
 
 This acceleration could save meaningful time and cost from our capsid folding pipeline, enabling us to deploy compute more efficiently across many capsid properties that are needed for a genetic medicine. We are excited to help Anthropic push the reasoning capabilities further to reduce the cost of designing capsids overall.
 
@@ -133,7 +147,7 @@ Biohub’s goal in open-sourcing ESMFold2 was to enable the scientific community
 
 **Mathematical formalization.** Formalization is the process of translating a mathematical proof into a language that a computer can check step by step. It can help human mathematicians gain confidence in results without having to check them by hand (this matters even more when AI models generate results that are hard for humans to verify). Because formalization is such a laborious process, if AI could assist with it, mathematicians could spend more time exploring novel ideas.
 
-Our first [formalization of Fermat’s Last Theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem), performed by an unreleased research version of Claude, took 11 days. It relied on a purpose-built harness along with guidance from a human researcher. By contrast, a team of 1,000 Fable 5.2 agents fully formalized the theorem in just 30 hours, with minimal human intervention. Fable 5.2 started from minimal prompts, and built its own ways to coordinate.⁴ It needed one-third as many action tokens as our first formalization and produced a proof seven times shorter. As can be seen in the figure below, Opus 5.5 (with the same 1,000-agent setup) completed only 26% of the formalization in 18 hours, and barely made any more progress after 30.
+Our first [formalization of Fermat’s Last Theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem), performed by an unreleased research version of Claude, took 11 days. It relied on a purpose-built harness along with guidance from a human researcher. By contrast, a team of 1,000 Fable 5.2 agents fully formalized the theorem in just 30 hours, with minimal human intervention. Fable 5.2 started from minimal prompts, and built its own ways to coordinate.<sup>[4](https://www.anthropic.com#footnote-4)</sup> It needed one-third as many action tokens as our first formalization and produced a proof seven times shorter. As can be seen in the figure below, Opus 5.5 (with the same 1,000-agent setup) completed only 26% of the formalization in 18 hours, and barely made any more progress after 30.
 
 Read more about the formalization [here](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/).
 
@@ -191,13 +205,13 @@ Before putting AI to work across workflows, you need to trust its approach and c
 
 ## Safety and alignment
 
-No single test can tell us how a highly capable model will behave once it’s deployed, so we rely on many different tests and many different types of evidence before release. For the model underlying Claude Fable 5.2 and Claude Mythos 5.2, our predeployment safety work included alignment training and testing, newly designed evaluations on the model’s propensity to take unhelpful actions, building stronger safeguards against misuse, and scaling up our behavioral monitoring. The model was also tested before release by external evaluators, including the [UK AI Security Institute](https://www.aisi.gov.uk/), [Frontier Design](https://www.imaginefrontier.com/), and [METR](https://metr.org/). See the [Claude Fable 5.2 and Mythos 5.2 System Card](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card) for a summary of their reports⁵ and for a full description of our own safety and capabilities testing.
+No single test can tell us how a highly capable model will behave once it’s deployed, so we rely on many different tests and many different types of evidence before release. For the model underlying Claude Fable 5.2 and Claude Mythos 5.2, our predeployment safety work included alignment training and testing, newly designed evaluations on the model’s propensity to take unhelpful actions, building stronger safeguards against misuse, and scaling up our behavioral monitoring. The model was also tested before release by external evaluators, including the [UK AI Security Institute](https://www.aisi.gov.uk/), [Frontier Design](https://www.imaginefrontier.com/), and [METR](https://metr.org/). See the [Claude Fable 5.2 and Mythos 5.2 System Card](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card) for a summary of their reports<sup>[5](https://www.anthropic.com#footnote-5)</sup> and for a full description of our own safety and capabilities testing.
 
 ### Alignment testing
 
 We ran a suite of evaluations for how well-aligned Claude Fable 5.2 and Claude Mythos 5.2 are in behavioral terms, testing how often they behave in unintended and potentially unsafe ways. Weighing everything we’ve seen across a range of evaluations, we’ve assessed the risk of these models behaving in unsafe ways in high-stakes situations to be low (as with our other recent models).
 
-We tested Claude Mythos 5.2 (the same underlying model as Fable 5.2 without certain cybersecurity or biology safeguards), on our automated behavioral audit, which tests how a model behaves across approximately 1,900 scenarios. Claude Mythos 5.2 performed as well as, or better than, Opus 5.5, Sonnet 5.5, and Claude Mythos 5.1 on most measures. For example, it scored better than all three on most measures that involve misleading users. Hallucinating inputs, falsely claiming to have completed a task, omitting important information, and failing to disclose bad or lazy work were all lower in Claude Mythos 5.2.⁶
+We tested Claude Mythos 5.2 (the same underlying model as Fable 5.2 without certain cybersecurity or biology safeguards), on our automated behavioral audit, which tests how a model behaves across approximately 1,900 scenarios. Claude Mythos 5.2 performed as well as, or better than, Opus 5.5, Sonnet 5.5, and Claude Mythos 5.1 on most measures. For example, it scored better than all three on most measures that involve misleading users. Hallucinating inputs, falsely claiming to have completed a task, omitting important information, and failing to disclose bad or lazy work were all lower in Claude Mythos 5.2.[6](https://www.anthropic.com#footnote-6)
 
 - **Mythos 5.1**
 - **Opus 5.5**
@@ -242,14 +256,5 @@ Fast mode for Claude Fable 5.2 and Claude Mythos 5.2 is available on Claude Code
 
 ## Footnotes
 
-<sup>1</sup> CVE refers to [Common Vulnerabilities and Exposures](https://www.cve.org/), a system that enumerates software vulnerabilities.
-
-<sup>2</sup> The counts are raw findings from one tester’s audit, although testers consistently found that Claude Mythos 5.2 identified more vulnerabilities than earlier models. On our own evaluations, vulnerability identification is roughly on par with Opus 5.5 (see the [system card](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card)).
-
-<sup>3</sup> Earlier work on modeling AAV capsids and other large symmetric protein systems includes [FoldaVirus](https://doi.org/10.1073/pnas.2613741123), [EvoDOCK](https://doi.org/10.1016/j.str.2022.09.005) and its [symmetric extension](https://doi.org/10.1038/s41467-023-43681-6), [SymProFold](https://doi.org/10.1038/s41467-024-52138-3), [CapBuild](https://doi.org/10.1093/nar/gkaf422), [MoLPC](https://doi.org/10.1038/s41467-022-33729-4), [CombFold](https://doi.org/10.1038/s41592-024-02174-0), [Uni-Fold Symmetry](https://doi.org/10.1101/2022.08.30.505833), [Apodex Discovery](https://arxiv.org/abs/2608.11341), and the [“big bang” initialization](https://www.biorxiv.org/content/10.1101/2023.06.09.544317v1) (the last of which was referenced in the prompt we gave to Claude Mythos 5.2). These methods typically assemble the full structure from separately predicted chains or small groups of chains. Claude was permitted to use known symmetries but was instructed not to rely on assembly. Note that accuracy is measured by comparing Cα RMSD with the experimental structure: 1.2 Å for [OpenFold3-preview2](https://github.com/aqlaboratory/openfold-3) and 1.4 Å for [ESMFold2](https://doi.org/10.64898/2026.06.03.729735) on AAV2 ([PDB:1LP3](https://www.rcsb.org/structure/1LP3)). A capsid counts as accurately modeled if either model came within 3 Å. For AAV2, Claude’s method required about 58 minutes of inference on one NVIDIA H200 GPU for OpenFold3-preview2 and about seven minutes for ESMFold2.
-
-<sup>4</sup> As described in our [accompanying post](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/), we “gave the agents a list of 60 statements, a one-sentence sketch of the classical route, the definitions those statements use, and 47 proved lemmas from our earlier formalization, and assigned lead and helper roles. We offered no other guidance on how to prove the theorem or organize themselves.”
-
-<sup>5</sup> None of the external organizations reviewed the contents of this blog post or the contents of the System Card. Those organizations do not necessarily agree with any of the claims made in either publication.
-
-<sup>6</sup> We ran these tests on Claude Mythos 5.2 because testing the model with reduced safeguards provides the most comprehensive look at model behavior. We expect Fable 5.2 to behave similarly; in some cases, more potential pathways for misuse should be blocked given its stronger safeguards.
+1. 01CVE refers to [Common Vulnerabilities and Exposures](https://www.cve.org/) , a system that enumerates software vulnerabilities.2. 02The counts are raw findings from one tester’s audit, although testers consistently found that Claude Mythos 5.2 identified more vulnerabilities than earlier models. On our own evaluations, vulnerability identification is roughly on par with Opus 5.5 (see the [system card](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card) ).3. 03Earlier work on modeling AAV capsids and other large symmetric protein systems includes  [FoldaVirus](https://doi.org/10.1073/pnas.2613741123) , [EvoDOCK](https://doi.org/10.1016/j.str.2022.09.005) and its[symmetric extension](https://doi.org/10.1038/s41467-023-43681-6) ,[SymProFold](https://doi.org/10.1038/s41467-024-52138-3) ,[CapBuild](https://doi.org/10.1093/nar/gkaf422) ,[MoLPC](https://doi.org/10.1038/s41467-022-33729-4) ,[CombFold](https://doi.org/10.1038/s41592-024-02174-0) ,[Uni-Fold Symmetry](https://doi.org/10.1101/2022.08.30.505833) ,[Apodex Discovery](https://arxiv.org/abs/2608.11341) , and the[“big bang” initialization](https://www.biorxiv.org/content/10.1101/2023.06.09.544317v1) (the last of which was referenced in the prompt we gave to Claude Mythos 5.2). These methods typically assemble the full structure from separately predicted chains or small groups of chains. Claude was permitted to use known symmetries but was instructed not to rely on assembly. Note that accuracy is measured by comparing Cα RMSD with the experimental structure: 1.2 Å for[OpenFold3-preview2](https://github.com/aqlaboratory/openfold-3) and 1.4 Å for[ESMFold2](https://doi.org/10.64898/2026.06.03.729735) on AAV2 ([PDB:1LP3](https://www.rcsb.org/structure/1LP3) ). A capsid counts as accurately modeled if either model came within 3 Å. For AAV2, Claude’s method required about 58 minutes of inference on one NVIDIA H200 GPU for OpenFold3-preview2 and about seven minutes for ESMFold2.4. 04As described in our [accompanying post](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/) , we “gave the agents a list of 60 statements, a one-sentence sketch of the classical route, the definitions those statements use, and 47 proved lemmas from our earlier formalization, and assigned lead and helper roles. We offered no other guidance on how to prove the theorem or organize themselves.”5. 05
+6. 06

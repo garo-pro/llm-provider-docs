@@ -14,6 +14,31 @@ agent:
 
 > Release notes for Claude Desktop
 
+**v19.39161.4**
+
+2026-12-18
+
+Bundled Claude Code version: 2.1.353.
+
+For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+**General**
+
+* Changed tasks on your computer on Windows: when you ask Claude to use a folder on a mapped network drive, it now asks you to allow that folder, once per task. Before, you had to choose the folder in a picker yourself.
+* Fixed downloads being lost on macOS when they started while a Save dialog or another dialog was open. They now ask where to save after that dialog closes.
+* Fixed Claude sometimes closing when you add a passkey, and some web pages crashing in the built-in browser, on Windows. The passkey might still not be added.
+* Fixed quick write treating Chrome as a private window when you have more than one profile. It can now ask to read the page, draft text for Google Docs, and clean up dictation. This doesn't apply to third-party deployments.
+
+**Code**
+
+* Changed what SSH hosts need: Claude Code 2.1.353. The SSH helper is the same as in 19.39161.1. If you install Claude Code on SSH hosts yourself, or serve it from your own mirror, add this version before computers update. Until you do, sessions on those hosts might not start.
+* Fixed Claude's `find` commands on macOS and Linux deleting files in folders that the command was meant to skip. A command with both `-prune` and `-delete` now stops and deletes nothing.
+* Fixed every command in a session waiting for very slow login files, such as `~/.zprofile`, on macOS and Linux. Now usually only the first commands wait. In sessions with the sandbox on, every command still waits.
+
+**3P**
+
+* Fixed Claude sometimes restarting work that you had stopped in the Code tab, when a background task finished or a message that you had queued was sent. Claude now offers to resume that work instead, unless your message asks for it.
+
 **v19.39161.1**
 
 2026-12-17
@@ -59,9 +84,9 @@ These notes also cover 19.39161.0, which some computers got first. It had Claude
 * Changed Auto in the Claude tab: its safety check, not an approval card, now decides on most write tools of built-in connectors, also in scheduled tasks. Microsoft 365 tools that send messages or change events still ask. To keep the card for another tool, set it to `ask` in `toolPolicy`.
 * Changed Manual mode in the Claude tab on Amazon Bedrock (except Sonnet 4.5, Opus 4.1, and older models), Vertex AI, Foundry, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed): your provider now checks shell commands, even with Auto mode off, and flagged ones don't run.
 * Changed Code sessions that a quit or update interrupted: they now continue at the next launch without anyone opening them, as tasks do too. So work can run on your model provider with nobody at the computer. To prevent that, people press Stop before they quit.
-* Changed how many subagents can run at once in a session: now 64, or 32 on computers with 4 GB of memory or less. It was 20. Large jobs can cost more or reach your provider's rate limits. To set another limit, use `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` under `env` in Claude Code's settings.
+* Changed how many subagents a session can run at once: 64, or 32 with 4 GB of memory or less. It was 20, so large jobs can cost more or hit rate limits. To set a limit, use `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` under `env` in Claude Code's managed settings. If it's your first managed setting, also set `parentSettingsBehavior` to `"merge"` to keep Desktop's policy and, on Windows, allow WSL sessions.
 * Changed when Claude summarizes long conversations with Claude Sonnet 5.5 and Claude Haiku 5.5 in the Claude tab: now at about 467,000 tokens, which costs less.
-* Changed shell commands in the Code tab where a hook or plugin reads results: a command can move to the background after a minute, and `PostToolUse` hooks then don't see its output. To stop all background work, set `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` to `1` under `env` in Claude Code's settings.
+* Changed Code tab commands where a hook or plugin reads results: a command can move to the background after a minute, and `PostToolUse` hooks then miss its output. To stop all background work, set `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` to `1` under `env` in Claude Code's managed settings. If it's your first managed setting, also set `parentSettingsBehavior` to `"merge"` to keep Desktop's policy and, on Windows, allow WSL sessions.
 * Changed Claude Code's OpenTelemetry data to count every billed reply, including stopped and retried ones, so totals can rise without more use. Each try now has its own `api_request` event, so add them up for a request's total.
 * Changed `blockReadsOutsideWorkingDirectories` where Claude uses Anthropic's API directly: in Auto mode, a shell command that may read outside the session's folders no longer asks, and Auto mode's safety check decides. Claude's file tools still refuse such reads.
 * Changed `sshHostProgramsPreinstalled`: if an SSH host lacks the exact versions that Claude needs, Claude now uses older ones from the folder that you fill: Claude Code up to ten versions older, but not older than 2.1.347, and the SSH helper from the December 15, 2026 release or later.

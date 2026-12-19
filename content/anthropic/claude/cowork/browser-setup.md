@@ -30,7 +30,7 @@ If your organization has **Chat and Cowork unified** turned on, check the setup 
 | **Accounts** | Ones users sign in to there, or import | Ones users are already signed in to |
 | **Setup** | Nothing to install, but the desktop app needs to be open and online | Deploy or install the extension |
 
-The built-in browser is separate from users' own browsers, so Claude doesn't see their logins unless they choose to import them.
+The built-in browser is separate from users' own browsers. In the built-in browser, Claude doesn't see logins from users' own browsers unless they choose to import them.
 
 With either browser, web tasks consume more usage than regular chats.
 

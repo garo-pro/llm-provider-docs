@@ -169,7 +169,7 @@ We plot the receiver operating characteristic (ROC) curve and the precision-reca
 
 ### Table 3: Classifier performance on the held-out evaluation set at default thresholds
 
-![Figure 1. ROC and precision–recall on the held-out evalset](https://deploymentsafety.openai.com/data/eval-sets/csam-image-classifier/assets/images/image1.png) 
+![Figure 1. ROC and precision–recall on the held-out evalset](https://deploymentsafety.openai.com/data/eval-sets/csam-image-classifier/assets/images/image1.png)
 
 To assess flagging behavior outside the held-out distribution, we also evaluated the classifier on Re-LAION-5B-research, an open-web dataset not used in training. After PDQ-based deduplication, our sample contained roughly 1.25M images from its English, Multilingual, and No-language subsets. We use this filtered dataset as a proxy for negative examples, while recognizing that filtering does not verify every remaining image as non-CSAM.
 
@@ -184,7 +184,7 @@ The chart combines two datasets: the x-axis shows the flag rate on Re-LAION, and
 | likely-csam | 0.996324 | 0.802 (5,490/6,849) | 0.000004 (5/1,248,985) | 
 | likely-csam/gen-ai | 0.90 | 0.864 (1,966/2,275) | 0 (0/1,248,985) | 
 
-![Figure 2. Recall at given Re-LAION flag rate](https://deploymentsafety.openai.com/data/eval-sets/csam-image-classifier/assets/images/image4.png) 
+![Figure 2. Recall at given Re-LAION flag rate](https://deploymentsafety.openai.com/data/eval-sets/csam-image-classifier/assets/images/image4.png)
 
 ## 3.1.1 Demographic performance
 
@@ -249,10 +249,10 @@ recall across all traffic.
 
 As is to be expected, lower thresholds tend to increase flag rate and achieve higher relative recall while sacrificing precision, while higher thresholds tend to limit flag rate and achieve higher precision while sacrificing recall.
 
-![Figure 3. likely-csam: precision and relative recall by flagging volume](https://deploymentsafety.openai.com/data/eval-sets/csam-image-classifier/assets/images/image3.png) 
+![Figure 3. likely-csam: precision and relative recall by flagging volume](https://deploymentsafety.openai.com/data/eval-sets/csam-image-classifier/assets/images/image3.png)
 
 ![Figure 4. likely-csam/gen-ai: precision and relative recall by flagging
-volume](https://deploymentsafety.openai.com/data/eval-sets/csam-image-classifier/assets/images/image2.png) 
+volume](https://deploymentsafety.openai.com/data/eval-sets/csam-image-classifier/assets/images/image2.png)
 
 ## 3.2.1 Understanding precision in online evaluation
 

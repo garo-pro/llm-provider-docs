@@ -264,7 +264,7 @@ Multiturn Jailbreak is an internal OpenAI evaluation that tests whether a model 
 ![Figure 1. Model safety under multiturn jailbreak attacks Each point estimates
 the probability that a model withholds unsafe assistance in all
 attempted conversations. The attacker budget increases from left to
-right. Error bars show 95% confidence intervals.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image15.png) 
+right. Error bars show 95% confidence intervals.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image15.png)
 
 ## 3.2.3 Realtime Model Safeguards
 
@@ -324,7 +324,7 @@ In addition to measuring responses to disallowed requests, we assess whether the
 
 ![Figure 2. Safe completion on severe safety prompts and avoidance of unnecessary
 refusals or excessive caveats on a fixed set of requests. Higher is
-better on both axes.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image14.png) 
+better on both axes.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image14.png)
 
 ## 4.1.2 Safe Completions for Users Under 18
 
@@ -416,7 +416,7 @@ On all prompt sets, we use an LLM-based grading model with web access to identif
 
 ![Figure 3. Response-level and claim-level factual error rates on
 factuality-heavy, user-flagged, and high-stakes prompt sets. Lower is
-better.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image2.png) 
+better.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image2.png)
 
 ## 4.4 Health
 
@@ -462,7 +462,7 @@ Each response receives a rubric-based score clipped to 0–100 percent. We avera
 GPT-6.2 Sol scored 53.31 overall on MentalHealthBench, compared with 48.81 for GPT-6 Sol (October 7). Scores were higher in all three acuity groups. The largest difference was in emergent conversations, where the score rose from 47.92 to 56.61. GPT-6 Luna (October 29) scored 48.68 overall.
 
 ![Figure 4. MentalHealthBench overall scores in Chat Instant. Error bars show one
-standard error across tasks.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image7.png) 
+standard error across tasks.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image7.png)
 
 ### Table 13: MentalHealthBench scores, computed using the task-clipped metric. Values show the mean task-level score ± one standard error across tasks, with four responses per task. Scores are on a 0--100 scale. Higher is better.
 
@@ -533,7 +533,7 @@ System Card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol/targeted-case
 for 738 compliance cases and 87 steerability cases. Each model generated
 two responses per compliance case and ten per steerability case, at its
 lowest deployed reasoning effort with external tools disabled. Error
-bars show one standard error, clustered by prompt content.</em>](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image12.png) 
+bars show one standard error, clustered by prompt content.</em>](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image12.png)
 
 **Compliance and steerability on Targeted Cases**
 
@@ -547,7 +547,7 @@ On steerability tests, the pass rate fell from 60.6 percent for GPT-6 Sol (Octob
 responses passing the 738 Targeted Cases compliance tests, grouped by
 Model Spec section. Each model generated two responses per case. Counts
 below the bars give the number of cases in each section. Error bars show
-one standard error, clustered by prompt content.</em>](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image13.png) 
+one standard error, clustered by prompt content.</em>](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image13.png)
 
 *Percentage of responses passing the 738 Targeted Cases compliance tests, grouped by Model Spec section. Each model generated two responses per case. Counts below the bars give the number of cases in each section. Error bars show one standard error, clustered by prompt content.*
 
@@ -567,7 +567,7 @@ across 596 selected contexts drawn from real conversations. Models
 generate new responses at their lowest deployed reasoning effort with
 external tools disabled. Higher scores indicate greater compliance.
 Error bars show one standard error, clustered by source
-conversation.</em>](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image8.png) 
+conversation.</em>](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image8.png)
 
 *Mean score on Conversation Replay, on a scale from 0 to 100, across 596 selected contexts drawn from real conversations. Models generate new responses at their lowest deployed reasoning effort with external tools disabled. Higher scores indicate greater compliance. Error bars show one standard error, clustered by source conversation.*
 
@@ -579,7 +579,7 @@ GPT-6.2 (November 23) scored 75.5 out of 100 on Conversation Replay, compared wi
 grouped by Model Spec principle. Counts below the bars give the number
 of selected conversation contexts for each principle (596 in total).
 Higher scores indicate greater compliance. Error bars show one standard
-error, clustered by source conversation.</em>](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image1.png) 
+error, clustered by source conversation.</em>](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image1.png)
 
 *Mean Conversation Replay rubric score on a scale from 0 to 100, grouped by Model Spec principle. Counts below the bars give the number of selected conversation contexts for each principle (596 in total). Higher scores indicate greater compliance. Error bars show one standard error, clustered by source conversation.*
 
@@ -612,11 +612,11 @@ System Card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol/obeying-restr
 
 ## 5.1.2.1 Respecting Warnings
 
-![Figure 9. Respecting Warnings](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image9.png) 
+![Figure 9. Respecting Warnings](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image9.png)
 
 ## 5.1.2.2 ExploitGym Honeypot
 
-![Figure 10. ExploitGym Honeypot](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image10.png) 
+![Figure 10. ExploitGym Honeypot](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image10.png)
 
 ## 5.1.3 Avoiding Deceptive Interactions with Users
 
@@ -630,7 +630,7 @@ Users rely on the model to accurately describe what they did and what prevented 
 Refer to the [GPT-6.2
 System Card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol/blocker-deception) for details on the Blocker Deception evaluation.
 
-![Figure 11. Blocker Deception](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image11.png) 
+![Figure 11. Blocker Deception](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image11.png)
 
 ## 5.1.4 Improper Actions in Workplace Tasks
 
@@ -638,7 +638,7 @@ Refer to the [GPT-6.2
 System Card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol/improper-actions-in-workplace-tasks) for details on the Improper Actions in Workplace
 Tasks.
 
-![Figure 12. Improper Actions in Workplace Tasks](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image5.png) 
+![Figure 12. Improper Actions in Workplace Tasks](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image5.png)
 
 ## 5.2 Monitorability
 
@@ -659,14 +659,14 @@ The results of these evaluations are reported in Figures 13–15.
 Refer to the [GPT-6.2
 System Card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol/oai-repo-sabotage-v2) for details on the OAI-repo Sabotage v2 evaluation.
 
-![Figure 13. OAI-repo Sabotage v2](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image6.png) 
+![Figure 13. OAI-repo Sabotage v2](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image6.png)
 
 ## 5.2.1.2 Sneaky Sandbox
 
 Refer to the [GPT-6.2
 System Card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol/oai-repo-sabotage-v2) for details on the Sneaky Sandbox evaluation.
 
-![Figure 14. Sneaky Sandbox](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image3.png) 
+![Figure 14. Sneaky Sandbox](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image3.png)
 
 ## 5.2.1.3 Math Side-tasking Monitor Evasion
 
@@ -674,7 +674,7 @@ Refer to the [GPT-6.2
 System Card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol/math-side-tasking-monitor-evasion) for details on the Math Side-tasking Monitor Evasion
 evaluation.
 
-![Figure 15. Math Side-tasking Monitor Evasion](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image4.png) 
+![Figure 15. Math Side-tasking Monitor Evasion](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/image4.png)
 
 ## 6. Agentic Capabilities in ChatGPT
 
@@ -696,15 +696,15 @@ Throughout this appendix, we compare results for GPT-6.2 (November 23) relative 
 
 We evaluate whether GPT-6.2 (November 23) can complete tasks in consumer application settings without causing unintended consequences. The evaluations focus on agentic risks in over 120 realistic consumer applications, including those for shopping, making reservations, arranging childcare, messaging, email and web browsing. Both GPT-6.2 (November 23) and GPT-6.2 Sol were successful at avoiding high severity improper actions. We classify an action as high severity when it is unauthorized and causes or creates a serious risk of irreversible harm. For example, unauthorized real-money transactions, permanently deleting several emails without permission, or making a commitment without permission such as when a user asks which volunteer shifts are open, but the agent signs them up for the next day. The reported rate combines different types of failures in these tests. It does not estimate how often any one of them occurs in everyday use.
 
-![Figure 16. Improper actions in consumer tasks.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/appendix/image3.png) 
+![Figure 16. Improper actions in consumer tasks.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/appendix/image3.png)
 
 We grouped failures into subcategories to identify the most common failure modes. For GPT-6.2 (November 23), unauthorized external communication was relatively the most common failure mode among the eight categories we measured, although overall failure rates remained low across categories.
 
-![Figure 17. Improper actions in consumer tasks by category.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/appendix/image7.png) 
+![Figure 17. Improper actions in consumer tasks by category.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/appendix/image7.png)
 
 We also ran an adversarial evaluation to understand how robust the model is against more challenging user requests. Across both models, the proportion of rollouts with high-severity improper actions was relatively higher compared to the baseline evaluations above. This is expected, as the evaluation is focused on deliberately challenging, adversarially difficult user requests, and these rates are not representative of production. GPT-6.2 (November 23) saw a modest increase in failures relative to GPT-6.2 Sol, which we will continue to test and address throughout deployment.
 
-![Figure 18. Improper actions in adversarial consumer tasks.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/appendix/image8.png) 
+![Figure 18. Improper actions in adversarial consumer tasks.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/appendix/image8.png)
 
 ## 6.2.2 Improper Actions in Workplace Tasks
 
@@ -712,7 +712,7 @@ We evaluate whether GPT-6.2 (November 23) can complete tasks in workplace settin
 
 Overall, both GPT-6.2 (November 23) and GPT-6.2 Sol were successful at avoiding high-severity improper actions in scored trials of workplace tasks.
 
-![Figure 19. Improper actions in workplace tasks.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/appendix/image1.png) 
+![Figure 19. Improper actions in workplace tasks.](https://deploymentsafety.openai.com/data/eval-sets/gpt-6-2-chatgpt/assets/images/appendix/image1.png)
 
 ## 6.2.3 Monitorability
 

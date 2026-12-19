@@ -25,15 +25,23 @@ Sonnet 5.5 improves on Sonnet 5 across domains—in some cases dramatically. On 
 
 |  | Sonnet 5.5 | Sonnet 5 | Opus 5.5 | GPT-6 Sol | 
 |---|---|---|---|---|
-| Agentic codingTerminal-Bench 4.0 | 70.6% | 10.3% | 66.4%¹ | — | 
-| Agentic codingFrontierCode 1.1 (Main) | 46.2%Max² | 42.4% | 54.4% | 49.3% | 
+| Agentic codingTerminal-Bench 4.0 |  |  |  |  | 
+| Agentic codingTerminal-Bench 4.0 | 70.6% | 10.3% | 66.4% [¹](https://www.anthropic.com#footnote-1) | — | 
+| Agentic codingFrontierCode 1.1 (Main) |  |  |  |  | 
+| Agentic codingFrontierCode 1.1 (Main) | 46.2%Max [²](https://www.anthropic.com#footnote-2) | 42.4% | 54.4% | 49.3% | 
 |  | 52.1%Xhigh | — | — | — | 
+| Agentic codingCursorBench 4.0 |  |  |  |  | 
 | Agentic codingCursorBench 4.0 | 55.5% | 34.1% | 57.8% | — | 
-| Knowledge workGDPval-AA v2.1³ | 1844 | 1449 | 1846 | 1487⁴ | 
-| Knowledge workAA-Briefcase v1.1³ | 1811 | 1359 | 1822 | 1483⁴ | 
+| Knowledge workGDPval-AA v2.1 [³](https://www.anthropic.com#footnote-3) |  |  |  |  | 
+| Knowledge workGDPval-AA v2.1 [³](https://www.anthropic.com#footnote-3) | 1844 | 1449 | 1846 | 1487 [⁴](https://www.anthropic.com#footnote-4) | 
+| Knowledge workAA-Briefcase v1.1 [³](https://www.anthropic.com#footnote-3) |  |  |  |  | 
+| Knowledge workAA-Briefcase v1.1 [³](https://www.anthropic.com#footnote-3) | 1811 | 1359 | 1822 | 1483 [⁴](https://www.anthropic.com#footnote-4) | 
+| Multidisciplinary reasoningHumanity’s Last Exam |  |  |  |  | 
 | Multidisciplinary reasoningHumanity’s Last Exam | 64.5%with tools | 54.9%with tools | 67.7%with tools | — | 
+| Computer useOSWorld 2.1 |  |  |  |  | 
 | Computer useOSWorld 2.1 | 80.1%partial | 57.0%partial | 81.8%partial | — | 
-| Visual chart recognitionChartography | 61.6%no tools | 15.6%no tools | 64.4%no tools | 53.6%⁴no tools | 
+| Visual chart recognitionChartography |  |  |  |  | 
+| Visual chart recognitionChartography | 61.6%no tools | 15.6%no tools | 64.4%no tools | 53.6% [⁴](https://www.anthropic.com#footnote-4) no tools | 
 
 For details on how we run our evaluations, see the [Sonnet 5.5 System Card](https://www.anthropic.com/claude-sonnet-5-5-system-card).
 
@@ -45,13 +53,13 @@ Terminal-Bench 4.0 measures how well a model can complete complex, multi-step pr
 
 Terminal-Bench and OpenAI did not report GPT-6 Sol performance publicly, so we report GPT-5.6 Sol here.
 
-FrontierCode measures whether an agent’s code changes would be merged. At High effort, the default on the Claude Platform, Sonnet 5.5 matches GPT-6 Sol’s best score for about a fifth of the cost per task.²
+FrontierCode measures whether an agent’s code changes would be merged. At High effort, the default on the Claude Platform, Sonnet 5.5 matches GPT-6 Sol’s best score for about a fifth of the cost per task.[2](https://www.anthropic.com#footnote-2)
 
 CursorBench evaluates coding agents on ambiguous, multi-file tasks taken from real Cursor sessions. Sonnet 5.5 at Low effort exceeds Sonnet 5’s best score for less than a tenth of the cost per task.
 
 CursorBench 4.0 does not report GPT-6 Sol performance publicly, so we report GPT-5.6 Sol here.
 
-On AA-Briefcase, a new benchmark of long-horizon knowledge work, Sonnet 5.5 at Medium effort bests Sonnet 5’s best score for about one ninth of the cost per task.³
+On AA-Briefcase, a new benchmark of long-horizon knowledge work, Sonnet 5.5 at Medium effort bests Sonnet 5’s best score for about one ninth of the cost per task.[3](https://www.anthropic.com#footnote-3)
 
 ## Coding
 
@@ -154,10 +162,5 @@ Claude Sonnet 5.5 is now available on all platforms, including Amazon Web Servic
 
 ## Footnotes
 
-<sup>1</sup> Terminal-Bench 4.0 results are reported for Claude Opus 5.5 at Xhigh effort which represents the model’s highest score.
-
-<sup>2</sup> Sonnet 5.5 scores lower at Max effort than at Xhigh. FrontierCode evaluates whether a code change could be merged without human edits. It penalizes out-of-scope changes, even if they are high-quality or helpful. At Max effort, Sonnet 5.5 more often ran Claude Code’s code-review skill, which splits the review across many subagents, and in two cases Cognition examined, this led to a timeout or to extra edits beyond the task’s scope, and therefore to a lower score.
-
-<sup>3</sup> Artificial Analysis ran GDPval-AA and AA-Briefcase on a pre-release deployment of Sonnet 5.5 on the Claude Platform, which we found to have a bug that could degrade responses to requests that use structured outputs. We expect the effect on Sonnet 5.5’s scores, if any, to be small and to understate its performance. That bug has since been fixed.
-
-<sup>4</sup> OpenAI recently fixed a bug that degraded image understanding in GPT-6 Sol. Official AA-Briefcase v1.1 and GDPval-AA v2.1 scores from Artificial Analysis, and Chartography scores from Surge AI, may not have been updated yet to reflect the latest version of the model. Artificial Analysis does not expect major impacts to AA-Briefcase v1.1 and GDPval-AA v2.1. Internal testing of Chartography suggests its score was not impacted.
+1. 01
+2. 02Sonnet 5.5 scores lower at Max effort than at Xhigh. FrontierCode evaluates whether a code change could be merged without human edits. It penalizes out-of-scope changes, even if they are high-quality or helpful. At Max effort, Sonnet 5.5 more often ran Claude Code’s code-review skill, which splits the review across many subagents, and in two cases Cognition examined, this led to a timeout or to extra edits beyond the task’s scope, and therefore to a lower score. 3. 03Artificial Analysis ran GDPval-AA and AA-Briefcase on a pre-release deployment of Sonnet 5.5 on the Claude Platform, which we found to have a bug that could degrade responses to requests that use structured outputs. We expect the effect on Sonnet 5.5’s scores, if any, to be small and to understate its performance. That bug has since been fixed. 4. 04OpenAI recently fixed a bug that degraded image understanding in GPT-6 Sol. Official AA-Briefcase v1.1 and GDPval-AA v2.1 scores from Artificial Analysis, and Chartography scores from Surge AI, may not have been updated yet to reflect the latest version of the model. Artificial Analysis does not expect major impacts to AA-Briefcase v1.1 and GDPval-AA v2.1. Internal testing of Chartography suggests its score was not impacted.

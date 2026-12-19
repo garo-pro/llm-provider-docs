@@ -7,19 +7,7 @@ Markdown Content:
 
 As [the leader](https://menlovc.com/perspective/2025-mid-year-llm-market-update/#231d94dd-4d90-47a1-a125-c62daefe5dc1-link) in enterprise AI, Anthropic builds state-of-the-art models specializing in industries where precision matters, from coding and cybersecurity to financial services. [Claude Sonnet 4.5](https://www.anthropic.com/news/claude-sonnet-4-5), our latest release, delivers measurable results—reducing vulnerability response time by 44% for security organizations like HackerOne, enabling investment-grade financial analysis at institutional firms like NBIM, and helping developers at Netflix and GitHub tackle complex, codebase-spanning tasks with unprecedented accuracy.
 
-Here's how five leading organizations are using Claude to drive transformation across their businesses.
-
-## **How Novo Nordisk drives breakthrough drug development**
-
-Pharmaceutical development moves at the speed of documentation—and for Novo Nordisk, creator of Ozempic, that documentation was a critical bottleneck. Clinical study reports can run 300 pages, and staff writers averaged just 2.3 reports annually. Each day of delay costs up to $15 million in potential revenue. More importantly, patients with chronic conditions wait longer for treatments that could transform their lives.
-
-After benchmarking AI providers on clinical data accuracy, Novo Nordisk built NovoScribe—an AI-powered documentation platform using Claude models on Amazon Bedrock, Claude Code, and MongoDB Atlas. The platform combines [semantic search](https://www.anthropic.com/news/contextual-retrieval) with domain expert-approved text to produce regulatory-grade documentation that consistently earns positive feedback from regulators.
-
-The transformation was immediate: documentation that took **10+ weeks now takes 10 minutes**—a 90% reduction in writing time. Device verification protocols that previously required entire departments need just one user. Review cycles dropped 50% as quality improved. The team expanded NovoScribe beyond clinical study reports to device protocols and patient materials, generating complete study booklets in under a minute—work that previously took months with external agencies.
-
-With Claude Code, even non-technical team members prototype features in hours instead of weeks, enabling their 11-person development team to avoid scaling up while dramatically expanding capabilities.
-
-"In a highly regulated industry, we can't just throw our data into a large language model and hope for the best," said Waheed Jowiya, Digitalization Strategy Director at Novo Nordisk. "Our conversations with Anthropic guided us on how to securely use Claude for planning, strategic tasks, and code generation."
+Here's how four leading organizations are using Claude to drive transformation across their businesses.
 
 ## **How Cox Automotive personalizes the car-buying experience**
 
@@ -66,7 +54,7 @@ From pilot programs to production-scale deployments, enterprises are moving beyo
 - **They measure what matters.** Tracking concrete metrics—productivity gains, time savings, quality improvements—turns impressive demos into defensible business cases. This evidence-based approach ensures continuous refinement and proves ROI to stakeholders.
 - **They build for scale from day one.** Integration, security, compliance, and trust aren't afterthoughts. Treating AI as an enterprise transformation rather than a technology experiment leads to faster adoption and more sustainable outcomes.
 
-Organizations like Novo Nordisk, IG Group, Palo Alto Networks, Cox Automotive, and Salesforce are pioneering this approach with Claude, expanding use cases across teams, building agentic systems that reshape workflows, and delivering true AI transformation.
+Organizations like IG Group, Palo Alto Networks, Cox Automotive, and Salesforce are pioneering this approach with Claude, expanding use cases across teams, building agentic systems that reshape workflows, and delivering true AI transformation.
 
 **Research-driven reliability at enterprise scale**
 

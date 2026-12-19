@@ -1497,5 +1497,5 @@ When the server can associate an error with a named lane, the error event includ
 
 - [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state.md)
 - [Streaming API responses](https://developers.openai.com/api/docs/guides/streaming-responses.md)
-- [Responses streaming events reference](https://developers.openai.com/api/reference/resources/responses)
+- [Responses streaming events reference](https://developers.openai.com/api/reference/resources/responses/streaming-events)
 - [Responses WebSocket events reference](https://developers.openai.com/api/reference/resources/responses/websocket-events)

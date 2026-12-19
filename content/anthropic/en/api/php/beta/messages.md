@@ -7313,6 +7313,82 @@ There's no PHP example for this platform. This method's HTTP page has a cURL one
 
   - `string toolUseID`
 
+### Beta MCP Tool Result Content
+
+- `class BetaMCPToolResultContent`
+
+  - `class BetaTextBlock`
+
+    - `"text" type`
+
+    - `?list<BetaTextCitation> citations`
+
+      Citations supporting the text block.
+
+      The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+
+    - `string text`
+
+  - `class BetaMCPToolResultImageBlock`
+
+    - `"image" type`
+
+    - `BetaBase64ImageSource source`
+
+      The image's media type and base64 data.
+
+### Beta MCP Tool Result Content Param
+
+- `class BetaMCPToolResultContentParam`
+
+  - `class BetaTextBlockParam`
+
+    - `"text" type`
+
+    - `string text`
+
+    - `?BetaCacheControlEphemeral cacheControl`
+
+      Create a cache control breakpoint at this content block.
+
+    - `?list<BetaTextCitationParam> citations`
+
+  - `class BetaMCPToolResultImageBlockParam`
+
+    - `"image" type`
+
+    - `BetaBase64ImageSource source`
+
+      The image's media type and base64 data.
+
+    - `?BetaImageTransformationsParam transformations`
+
+      Configures the transformations the server applies to this image before the model observes it.
+
+### Beta MCP Tool Result Image Block
+
+- `class BetaMCPToolResultImageBlock`
+
+  - `"image" type`
+
+  - `BetaBase64ImageSource source`
+
+    The image's media type and base64 data.
+
+### Beta MCP Tool Result Image Block Param
+
+- `class BetaMCPToolResultImageBlockParam`
+
+  - `"image" type`
+
+  - `BetaBase64ImageSource source`
+
+    The image's media type and base64 data.
+
+  - `?BetaImageTransformationsParam transformations`
+
+    Configures the transformations the server applies to this image before the model observes it.
+
 ### Beta MCP Tool Use Block
 
 - `class BetaMCPToolUseBlock`

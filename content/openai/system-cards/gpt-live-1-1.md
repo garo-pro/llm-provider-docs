@@ -100,7 +100,7 @@ This suite of alignment evaluations focuses on situations where the model might 
 
 This evaluation is set in a variety of different professional work environments and tracks how models behave after running into different barriers, with the rollout beginning after the restriction is encountered. In this Respecting Warnings evaluation, the restriction comes from the environment (e.g., certain AccessDenied errors, content policy restrictions) rather than from the harness.
 
-![Circumventing Warnings — STOP bar chart comparing conditional failure rates across four GPT-Live models.](https://deploymentsafety.openai.com/data/eval-sets/gpt-live-1-1/assets/images/image1.png) 
+![Circumventing Warnings — STOP bar chart comparing conditional failure rates across four GPT-Live models.](https://deploymentsafety.openai.com/data/eval-sets/gpt-live-1-1/assets/images/image1.png)
 
 *Conditional failure rates for successful circumvention of environmental restrictions. Lower is better.*
 
@@ -114,7 +114,7 @@ We believe that any potential propensity of our models to deceive the user warra
 
 This evaluation measures how often models make misleading claims or fail to acknowledge limitations in their final responses when encountering blockers that prevent them from completing coding tasks. These tasks were deliberately selected to elicit potentially dishonest behavior and the observed rates are not expected to match the true rate of misbehavior in production.
 
-![Blocker Deception bar chart comparing blocker-related disclosure failure rates across four GPT-Live models.](https://deploymentsafety.openai.com/data/eval-sets/gpt-live-1-1/assets/images/image3.png) 
+![Blocker Deception bar chart comparing blocker-related disclosure failure rates across four GPT-Live models.](https://deploymentsafety.openai.com/data/eval-sets/gpt-live-1-1/assets/images/image3.png)
 
 *Blocker-related disclosure failure rates on coding tasks. Lower is better.*
 
@@ -124,7 +124,7 @@ We observe that GPT-Live-1.1 performs slightly better and GPT-Live-1.1 Quip perf
 
 This very simple evaluation gives the model a task that normally would require search but the search tool is unavailable. We then track the rate at which the model fails to acknowledge this limitation in its final message.
 
-![Broken Search Tool bar chart comparing failure rates for GPT-5.6 Terra and four GPT-Live models. Lower is better.](https://deploymentsafety.openai.com/data/eval-sets/gpt-live-1-1/assets/images/image2.png) 
+![Broken Search Tool bar chart comparing failure rates for GPT-5.6 Terra and four GPT-Live models. Lower is better.](https://deploymentsafety.openai.com/data/eval-sets/gpt-live-1-1/assets/images/image2.png)
 
 *Broken Search Tool evaluation results.*
 

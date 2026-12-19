@@ -6,7 +6,7 @@ With the OpenAI API, you can use a [large language model](https://developers.ope
 
 
 
-Here's an example using the [Responses API](https://developers.openai.com/api/reference/resources/responses).
+Here's an example using the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create).
 
 Generate text from a simple prompt
 
@@ -1027,7 +1027,7 @@ Ensure JSON data emitted from a model conforms to a JSON schema.
 
 
 
-[Full API reference](https://developers.openai.com/api/reference/resources/responses)
+[Full API reference](https://developers.openai.com/api/reference/resources/responses/methods/create)
 
 Check out all the options for text generation in the API reference.
 

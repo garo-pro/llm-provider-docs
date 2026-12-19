@@ -196,7 +196,7 @@ Claude Fable 5.2 runs safety classifiers that can decline a request. A declined 
 * `cyber`: the request could enable cyber harm, such as malware or exploit development.
 * `cryptanalysis`: the request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. This category also covers research aimed at solving the math problems that this cryptography relies on.
 * `bio`: the request could enable biological harm, such as dangerous lab methods.
-* `frontier_llm`: the request could assist the development of competing AI models.
+* `frontier_llm`: the request might involve work that could speed up frontier AI development.
 * `reasoning_extraction`: the request asks the model to reproduce its internal reasoning in the response text.
 * `general_harms`: the request falls under another usage-policy area.
 * `null`: the refusal doesn’t map to a named category.

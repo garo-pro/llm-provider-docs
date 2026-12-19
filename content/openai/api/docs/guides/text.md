@@ -4,7 +4,7 @@
 
 With the OpenAI API, you can use a [large language model](https://developers.openai.com/api/docs/models) to generate text from a prompt, as you might using [ChatGPT](https://chatgpt.com). Models can generate almost any kind of text response—like code, mathematical equations, structured JSON data, or human-like prose.
 
-Use the [Responses API](https://developers.openai.com/api/reference/resources/responses) for direct model requests like this text-generation call.
+Use the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) for direct model requests like this text-generation call.
 To send a request from your terminal, see the [OpenAI CLI example](https://developers.openai.com/api/docs/libraries/openai-cli.md#send-your-first-request).
 
 Generate text from a simple prompt
@@ -581,6 +581,6 @@ Ensure JSON data emitted from a model conforms to a JSON schema.
 
 
 
-[Full API reference](https://developers.openai.com/api/reference/resources/responses)
+[Full API reference](https://developers.openai.com/api/reference/resources/responses/methods/create)
 
 Check out all the options for text generation in the API reference.

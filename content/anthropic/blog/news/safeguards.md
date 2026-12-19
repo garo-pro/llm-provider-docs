@@ -5,7 +5,7 @@ URL Source: https://www.anthropic.com/news/safeguards
 Markdown Content:
 # Safeguards
 
-22
+23
 
 ARTICLES
 

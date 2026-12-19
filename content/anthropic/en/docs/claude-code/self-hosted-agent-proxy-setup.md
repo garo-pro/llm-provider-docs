@@ -26,9 +26,10 @@ Set up a [self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-a
 
 Check [Before you start](#before-you-start), then work through setup in this order:
 
-1. [Set up the proxy](#set-up-the-self-hosted-agent-proxy) on its own VM.
-2. [Point runners at it](#point-runners-at-the-agent-proxy), and replace them under the [runner egress rule](#apply-the-runner-egress-rule).
-3. [Check that runners use it](#check-that-runners-use-the-agent-proxy).
+1. [Update all your environment's runners](#issue-and-place-the-agent-proxy-key) before you issue its first Agent Proxy key.
+2. [Set up the proxy](#set-up-the-self-hosted-agent-proxy) on its own VM.
+3. [Point runners at it](#point-runners-at-the-agent-proxy), and replace them under the [runner egress rule](#apply-the-runner-egress-rule).
+4. [Check that runners use it](#check-that-runners-use-the-agent-proxy).
 
 ## What a finished setup looks like
 
@@ -133,7 +134,7 @@ Create a non-root account named `agent-proxy`, without `sudo` or a group that gi
 
 **2. Install Claude Code for the account**
 
-[Install Claude Code](https://code.claude.com/docs/en/setup.md#install-claude-code) for that account alone, with the native installer and the `latest` channel. Use it only for the proxy.
+[Install Claude Code](https://code.claude.com/docs/en/setup.md#install-claude-code) v2.1.352 or later for that account alone, with the native installer. Use it only for the proxy.
 
 **3. Turn off automatic updates**
 
@@ -270,7 +271,13 @@ Issue the Agent Proxy key on claude.ai, and write it to a file on the proxy's VM
 
 > [!WARNING]
 >
-> Before you issue the environment's first Agent Proxy key, [update Claude Code](https://code.claude.com/docs/en/self-hosted-environments-deploy.md#pin-the-version) from the `latest` channel for all runners, including runners that won't use the proxy. Then replace each running runner, which interrupts its sessions. Once the environment has a key, new sessions on a runner that started with an outdated Claude Code can fail with `Required update to continue`. Running sessions can fail too.
+> Before you issue your self-hosted environment's first Agent Proxy key, update all its runners to Claude Code v2.1.352 or later, including runners that won't use the proxy. Once the environment has a key, new sessions on a runner that started with an outdated Claude Code can fail with `Required update to continue`. Running sessions can fail too.
+>
+> Replacing or stopping a runner interrupts its sessions, which can [lose unpushed work](https://code.claude.com/docs/en/self-hosted-environments-deploy.md#resumed-sessions-lose-unpushed-work). To update the runners, follow these steps:
+>
+> 1. [Prepare your runners for the update](https://code.claude.com/docs/en/self-hosted-environments-deploy.md#check-setup-before-update).
+> 2. [Update Claude Code](https://code.claude.com/docs/en/self-hosted-environments-deploy.md#pin-the-version).
+> 3. Replace each running runner, or stop it if it's an [on-demand runner](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#on-demand-runners).
 
 Confirm the destination VM and the key file's path before you issue the key. You write the key from your own terminal directly into that file, which only the proxy's account can read. Keep the key only in that file:
 
@@ -376,12 +383,12 @@ First, check whether your runners need to [register directly](https://code.claud
 
 In a [Claude Tag bundle](https://claude.com/docs/claude-tag/concepts/glossary#bundle) that applies to your runners' sessions, allow each host they need, other than the Anthropic API's host and [Anthropic hosts allowed by default](https://code.claude.com/docs/en/self-hosted-agent-proxy-reference.md#anthropic-hosts-allowed-by-default). Add a credential for a host that needs a sign-in, and a [**Domain**](https://claude.com/docs/claude-tag/admins/add-connections#add-a-domain) entry for one that doesn't. To keep a credential's value on the proxy's side, [use a secret reference](https://code.claude.com/docs/en/self-hosted-agent-proxy-credentials.md#use-a-secret-reference).
 
-Allow each git host that a runner without [Anthropic-managed git](https://code.claude.com/docs/en/self-hosted-environments-deploy.md#use-the-anthropic-git-proxy) clones from over HTTPS. A domain entry is **Read-only** until you [change its methods](https://claude.com/docs/claude-tag/admins/add-connections#add-a-domain), and `git clone` needs `POST`. Allow only the methods that sessions need.
+Allow each git host that a runner without [Anthropic-managed git](https://code.claude.com/docs/en/self-hosted-environments-deploy.md#use-the-anthropic-git-proxy) clones from over HTTPS. A new domain entry is **Read-only** until you [change its methods](https://claude.com/docs/claude-tag/admins/add-connections#add-a-domain), and `git clone` needs `POST`. Allow only the methods that sessions need.
 
 When you add a credential or rely on an existing bundle, limit which hosts and sessions it covers:
 
 * **Keep it narrow**: give the [custom connector](https://claude.com/docs/claude-tag/admins/connections/custom) only the **Allowed websites** entries and path prefixes it needs, without the Anthropic API's host. Keep each credential short-lived.
-* **Check where the bundle applies**: sessions started at claude.ai/code get a bundle only when its [**Everywhere** switch](https://code.claude.com/docs/en/self-hosted-agent-proxy#which-sessions-get-bundle-credentials) is on. With it on, the bundle also reaches cloud sessions in Anthropic-hosted environments, where your request hook doesn't run.
+* **Check where the bundle applies**: look at the bundle's [**Everywhere** switch](https://code.claude.com/docs/en/self-hosted-agent-proxy#which-sessions-get-bundle-credentials). With it on, the bundle reaches sessions started at claude.ai/code. It also reaches cloud sessions in Anthropic-hosted environments, where your request hook doesn't run.
 * **Check broad domains**: the proxy [connects to private address ranges](https://code.claude.com/docs/en/self-hosted-agent-proxy-reference.md#cloud-services-and-refused-address-ranges), so list specific hosts instead of `*` or a broad wildcard.
 * **Don't rely on method and path limits alone**: a host that honors overrides, such as an `X-HTTP-Method-Override` header or a `_method` parameter, or that ignores letter case or `;` parameters, can accept requests that your bundle doesn't allow. Limit each credential's permissions at the service, and allow only the paths that sessions need instead of blocking part of a prefix.
   * **Override headers**: for sessions through the self-hosted Agent Proxy, also [strip override headers](https://code.claude.com/docs/en/self-hosted-agent-proxy-hooks.md#methods-hosts-and-paths-a-hook-matches).
@@ -446,13 +453,13 @@ Give each runner the proxy's address, a direct path to it, and current software:
 
 * [Allow the hosts](#hosts-that-sessions-reach-through-the-agent-proxy) before you give runners the address. Then set `https://<proxy-host>:8443` with the [`--agent-proxy-url`](https://code.claude.com/docs/en/self-hosted-environments-reference#runner-cli-flags) flag on each runner and orchestrator. With an orchestrator, your [`spawn-runner` hook](https://code.claude.com/docs/en/self-hosted-environments-configuration#the-spawn-runner-hook) must set the address on each runner it starts.
 * Don't route runners to the proxy through a corporate egress proxy. Under the [egress rule](#apply-the-runner-egress-rule), leave `HTTPS_PROXY` unset on runners.
-* Use a current Claude Code from the `latest` channel, in wrapper scripts and [lifecycle hooks](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#lifecycle-hooks) too. If `claude self-hosted-runner --help` doesn't list `--no-agent-proxy-session-tokens`, update it. A `claude` that doesn't support the Agent Proxy ignores the proxy's address in its environment variables without an error, and its sessions can connect directly.
+* Use Claude Code v2.1.352 or later, in wrapper scripts and [lifecycle hooks](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#lifecycle-hooks) too. A `claude` that doesn't support the Agent Proxy ignores the proxy's address in its environment variables without an error, and its sessions can connect directly.
 * Have any wrapper script or lifecycle hook that starts `claude` pass through the environment variables that the runner gives it. Otherwise, the runner's sessions can connect directly with no error.
 * Install git 2.31 or later. For [Anthropic-managed git](https://code.claude.com/docs/en/self-hosted-agent-proxy-data.md#github-traffic-the-proxy-relays), see [its requirements](https://code.claude.com/docs/en/self-hosted-environments-deploy.md#turn-the-anthropic-git-proxy-on).
 
 You can set the `SELF_HOSTED_RUNNER_AGENT_PROXY_URL` environment variable instead of the flag, and a `spawn-runner` hook receives the address in it. When the address is set, the runner's log at startup says `Every session on this runner goes through the agent proxy at` and the address.
 
-A runner without Anthropic-managed git sends its HTTPS clones through the proxy without the machine's own git sign-in. If the git host needs a sign-in, add a credential for it in a [bundle](#hosts-that-sessions-reach-through-the-agent-proxy).
+Unless a [`checkout` hook](https://code.claude.com/docs/en/self-hosted-environments-configuration#checkout) prepares the repository, a runner without Anthropic-managed git sends its HTTPS clones through the proxy without the machine's own git sign-in. If the git host needs a sign-in, add a credential for it in a [bundle](#hosts-that-sessions-reach-through-the-agent-proxy). On a runner without Anthropic-managed git, a `checkout` hook's own clone [skips the proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy.md#runner-traffic-that-skips-the-agent-proxy), so the [egress rule](#apply-the-runner-egress-rule) blocks it.
 
 #### Limit runner privileges, secrets, and host access
 
@@ -940,15 +947,9 @@ Start replacement runners from the new unit or pod template. For on-demand runne
 
 Run a test session of each kind your runners serve, from a Slack channel or claude.ai/code, that [the bundle applies to](https://code.claude.com/docs/en/self-hosted-agent-proxy#which-sessions-get-bundle-credentials). For Slack, [set the channel's environment](https://code.claude.com/docs/en/cloud-environments.md#set-the-environment-a-claude-tag-channel-uses) first.
 
-**7. Test a bundle credential and check the proxy's log**
+**7. Test a bundle credential**
 
-In the test sessions, include a request that needs a bundle credential, such as `git ls-remote` on a private repository, and check that it succeeds.
-
-On the proxy's VM, check that the list of requests it forwarded in the last few minutes isn't empty:
-
-```bash theme={null}
-sudo journalctl -u agent-proxy --since '5 minutes ago' | grep agent_proxy_forward_complete
-```
+In the test sessions, include a request that needs a bundle credential, such as a call to an API that needs it, and check that it succeeds.
 
 **8. Check the tokens and the rule**
 

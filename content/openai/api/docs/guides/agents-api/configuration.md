@@ -153,7 +153,7 @@ puts result
 ```
 
 
-See the [Agents API reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents) for configuration fields and values. For setup, see [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md), [Computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use.md), [MCP connections](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp.md), or [Multi-agent delegation](https://developers.openai.com/api/docs/guides/agents-api/multi-agent.md).
+For configuration fields and values, see the [`agent` parameter in Create a session](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create#%28resource%29%20beta.agents.sessions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20agent%20%3E%20%28schema%29). For setup, see [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md), [Computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use.md), [MCP connections](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp.md), or [Multi-agent delegation](https://developers.openai.com/api/docs/guides/agents-api/multi-agent.md).
 
 ### Choose a model
 
@@ -202,7 +202,7 @@ To try a task without GitHub, [define your own agent](#define-the-agents-behavio
 
 ## Reuse an agent across sessions
 
-Save an agent to reuse its configuration across sessions. Create it once, then pass its ID as `agent_id` when starting each session:
+Save an agent to reuse its configuration across sessions. [Create it once](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/create), then pass its ID as `agent_id` when starting each session:
 
 Reuse an agent
 
@@ -327,7 +327,7 @@ puts result
 ```
 
 
-Each session has its own conversation and work. To share notes or conversation history across sessions, attach [memory and history stores](https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history.md). See the [Agents API reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents) to list, retrieve, update, or delete saved agents. Credentials stay in [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md), separate from the saved configuration.
+Each session has its own conversation and work. To share notes or conversation history across sessions, attach [memory and history stores](https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history.md). You can [list](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/list), [retrieve](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/retrieve), [update](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/update), or [delete](https://developers.openai.com/api/reference/resources/beta/subresources/agents/methods/delete) saved agents. Credentials stay in [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md), separate from the saved configuration.
 
 ## Update a saved agent
 

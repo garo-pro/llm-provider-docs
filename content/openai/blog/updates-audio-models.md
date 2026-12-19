@@ -11,7 +11,7 @@ These updates include:
 - [`gpt-4o-mini-transcribe-2025-12-15`](https://platform.openai.com/docs/models/gpt-4o-mini-transcribe) for speech-to-text with the [Transcription](https://platform.openai.com/docs/guides/speech-to-text) or [Realtime API](https://platform.openai.com/docs/guides/realtime-transcription)
 - [`gpt-4o-mini-tts-2025-12-15`](https://platform.openai.com/docs/models/gpt-4o-mini-tts) for text-to-speech with the [Speech API](https://platform.openai.com/docs/guides/text-to-speech)
 - [`gpt-realtime-mini-2025-12-15`](https://platform.openai.com/docs/models/gpt-realtime-mini) for native, real-time speech-to-speech with the [Realtime API](https://platform.openai.com/docs/guides/realtime)
-- [`gpt-audio-mini-2025-12-15`](https://platform.openai.com/docs/models/gpt-audio-mini) for native speech-to-speech with the [Chat Completions API](https://platform.openai.com/docs/api-reference/chat/create)
+- [`gpt-audio-mini-2025-12-15`](https://platform.openai.com/docs/models/gpt-audio-mini) for native speech-to-speech with the [Chat Completions API](/api/reference/resources/chat/subresources/completions/methods/create)
 
 The new snapshots share a few common improvements:
 
@@ -66,7 +66,7 @@ For example, [Genspark](https://www.genspark.ai/) stress-tested it on bilingual 
 
 ### `gpt-audio-mini-2025-12-15`
 
-The `gpt-audio-mini` model can be used with the [Chat Completions API](https://platform.openai.com/docs/api-reference/chat/create) for speech-to-speech use cases where real-time interaction isn’t a requirement.
+The `gpt-audio-mini` model can be used with the [Chat Completions API](/api/reference/resources/chat/subresources/completions/methods/create) for speech-to-speech use cases where real-time interaction isn’t a requirement.
 
 Both new snapshots also feature an upgraded decoder for more natural sounding voices, and better maintain voice consistency when used with Custom Voices.
 

@@ -10,7 +10,7 @@ The `tts-1`, `tts-1-hd`, and `gpt-4o-mini-tts` models are deprecated and will
   shutdown. See the [deprecation
   notice](https://developers.openai.com/api/docs/deprecations.md#2026-10-01-text-to-speech-models).
 
-The Audio API provides a [`speech`](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create) endpoint based on our [GPT-4o mini TTS (text-to-speech) model](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts). Available voices depend on the model; see [Voice options](#voice-options). You can use the endpoint to:
+For new integrations, use the [Realtime API](https://developers.openai.com/api/docs/guides/realtime.md). For existing integrations, the Audio API [`speech`](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create) endpoint supports [GPT-4o mini TTS](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts), `tts-1`, and `tts-1-hd`. [Available voices](#voice-options) depend on the model. You can use the endpoint to:
 
 - Narrate a written blog post
 - Produce spoken audio in multiple languages
@@ -26,13 +26,13 @@ Our [usage policies](https://openai.com/policies/usage-policies) require you
 
 The `speech` endpoint takes three key inputs:
 
-1. The [model](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create#audio-createspeech-model) you're using
-1. The [text](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create#audio-createspeech-input) to be turned into audio
-1. The [voice](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create#audio-createspeech-voice) that will speak the output
+1. The [model](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create#%28resource%29%20audio.speech%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20model%20%3E%20%28schema%29) you're using
+1. The [text](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create#%28resource%29%20audio.speech%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20input%20%3E%20%28schema%29) to be turned into audio
+1. The [voice](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create#%28resource%29%20audio.speech%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20voice%20%3E%20%28schema%29) that will speak the output
 
 Here's an example request:
 
-Generate spoken audio from input text
+Legacy example—Generate spoken audio from input text
 
 ```typescript
 import fs from "fs";
@@ -241,7 +241,7 @@ If you forward `response.body` to another client, you don't need `ffplay`.
 
 
 
-Stream spoken audio from input text directly to your speakers
+Legacy example—Stream spoken audio from input text directly to your speakers
 
 ```typescript
 import OpenAI from "openai";
