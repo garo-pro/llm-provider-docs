@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-19T19:26:15.205560Z",
+    "fetch_date": "2026-12-20T05:47:56.022737Z",
     "section": "all"
   },
   "items": [
@@ -1658,6 +1658,13 @@
       "size": 17197
     },
     {
+      "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags",
+      "status": "success",
+      "path": "anthropic/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags.md",
+      "sha256": "1a426e97a3374b6cd976f08a4dfd631efc52a87c2456b9200bf8d306f3872df4",
+      "size": 10641
+    },
+    {
       "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits",
       "status": "success",
       "path": "anthropic/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits.md",
@@ -3082,15 +3089,15 @@
       "url": "https://platform.claude.com/docs/en/api/messages",
       "status": "success",
       "path": "anthropic/en/api/messages.md",
-      "sha256": "1287898e45573b470cbdf09fa4debc101796cb9198c629007eb43858884f8af1",
-      "size": 1349239
+      "sha256": "49ee4118252bd9bf92ed59084b8c4fa5fbb5623c763769c972aef2f4fd65e348",
+      "size": 1348788
     },
     {
       "url": "https://platform.claude.com/docs/en/api/messages/create",
       "status": "success",
       "path": "anthropic/en/api/messages/create.md",
-      "sha256": "c66d8401de4e4428f822a90cc3c155c78d2fd0a90ceee0cd6f17e6f7fef4c186",
-      "size": 156033
+      "sha256": "9ffffa274a825a816d086e2be14295c7433f62408f6f4d6f7b80747638284019",
+      "size": 156194
     },
     {
       "url": "https://platform.claude.com/docs/en/api/messages/count_tokens",
@@ -3103,8 +3110,8 @@
       "url": "https://platform.claude.com/docs/en/api/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/messages/batches.md",
-      "sha256": "e077d879d713d80bd64dd995fd7006bdb6258eff92204275cff75efa31b96731",
-      "size": 300942
+      "sha256": "10fa62f4f253d72af4d1df3ce2dd4e4d681dbe6fb86f89f1cbabb8bf3b3b4370",
+      "size": 300534
     },
     {
       "url": "https://platform.claude.com/docs/en/api/messages/batches/create",
@@ -3145,8 +3152,8 @@
       "url": "https://platform.claude.com/docs/en/api/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/messages/batches/results.md",
-      "sha256": "47cf84d9c9e75869ebdd952a938ad8cdcef3d03e1b5eef525f73c40ee27744e6",
-      "size": 42432
+      "sha256": "7eafa62829f95f4f835feaaf771da971bf89245083bf0efadb6d0f043325eff7",
+      "size": 42330
     },
     {
       "url": "https://platform.claude.com/docs/en/api/models",
@@ -3285,8 +3292,8 @@
       "url": "https://platform.claude.com/docs/en/api/user_profiles",
       "status": "success",
       "path": "anthropic/en/api/user_profiles.md",
-      "sha256": "5fcc054e4676b9b155f37b311c00dcc01f57f917599d5ed4a2983289743022c0",
-      "size": 106281
+      "sha256": "56f567e446d62328fe3e6053347d14e19af8c1612d8086a30fbd2d45c2bfcfa1",
+      "size": 106694
     },
     {
       "url": "https://platform.claude.com/docs/en/api/user_profiles/create",
@@ -3320,8 +3327,8 @@
       "url": "https://platform.claude.com/docs/en/api/user_profiles/delete",
       "status": "success",
       "path": "anthropic/en/api/user_profiles/delete.md",
-      "sha256": "ae116ee28a0e80be68087f36f6deb34595a0cc28d107f5afa8c4b6efa189ee44",
-      "size": 1678
+      "sha256": "964ac99dd41645175bcad93a84b93e05cb27ebb97f2a7e8fc5197a7276c295b8",
+      "size": 1912
     },
     {
       "url": "https://platform.claude.com/docs/en/api/user_profiles/action_urls",
@@ -3341,8 +3348,8 @@
       "url": "https://platform.claude.com/docs/en/api/organization",
       "status": "success",
       "path": "anthropic/en/api/organization.md",
-      "sha256": "14db5748b27d22ed39eec17780b62896492c9c134c515feaea9b99eedfec1d3a",
-      "size": 700067
+      "sha256": "f343602fc60a94ac67e3ab0da34825074315250e73256014d631d6fe0740fba8",
+      "size": 704544
     },
     {
       "url": "https://platform.claude.com/docs/en/api/organization/retrieve",
@@ -3355,8 +3362,8 @@
       "url": "https://platform.claude.com/docs/en/api/organization/api_keys",
       "status": "success",
       "path": "anthropic/en/api/organization/api_keys.md",
-      "sha256": "e62aa6e0883fa974bbaa0da032ca41b9713fa0755c3584c1d53429ce2c26af61",
-      "size": 24696
+      "sha256": "4398a42c4b656cecde6d5b21266a5ac6d063241cf8420d97579c4d6e14873edb",
+      "size": 22893
     },
     {
       "url": "https://platform.claude.com/docs/en/api/organization/api_keys/list",
@@ -3378,13 +3385,6 @@
       "path": "anthropic/en/api/organization/api_keys/update.md",
       "sha256": "67cb17d1254c75ea75f59a15922d01052d70a347dac2e1a98016f94e027dba40",
       "size": 6173
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/api/organization/api_keys/delete",
-      "status": "success",
-      "path": "anthropic/en/api/organization/api_keys/delete.md",
-      "sha256": "f4a5e95e6c1886b9f88870393ebb23d599a089bd7d40066600079d53cb25d922",
-      "size": 1658
     },
     {
       "url": "https://platform.claude.com/docs/en/api/organization/external_keys",
@@ -4395,11 +4395,32 @@
       "size": 2062
     },
     {
+      "url": "https://platform.claude.com/docs/en/api/organization/academy",
+      "status": "success",
+      "path": "anthropic/en/api/organization/academy.md",
+      "sha256": "ffaaabf7609d61aadcc8dd4b72477f5a6730feffa6f10708b249690cf6f667bd",
+      "size": 6122
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/api/organization/academy/enrollments",
+      "status": "success",
+      "path": "anthropic/en/api/organization/academy/enrollments.md",
+      "sha256": "4601a1ef00df7510df3644270d27c80b5b84d1fffa3d2719633e844250d9acfb",
+      "size": 11009
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/api/organization/academy/enrollments/list",
+      "status": "success",
+      "path": "anthropic/en/api/organization/academy/enrollments/list.md",
+      "sha256": "5a60cb613d0c6c0471e831010af4e4e54c078a9471fac9d88b4706d74a72bc9e",
+      "size": 6105
+    },
+    {
       "url": "https://platform.claude.com/docs/en/api/beta",
       "status": "success",
       "path": "anthropic/en/api/beta.md",
-      "sha256": "c394bfc9882ae1c0228d0103b9154972d32b2544af1c22f204a92fd6b9f4ecdc",
-      "size": 6055659
+      "sha256": "5bd12479ad460759b8e8e7b08d7e5e40d3342ba16377be2b630cc47047e7da6d",
+      "size": 6062550
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/models",
@@ -4426,15 +4447,15 @@
       "url": "https://platform.claude.com/docs/en/api/beta/messages",
       "status": "success",
       "path": "anthropic/en/api/beta/messages.md",
-      "sha256": "38b11559c676cc139344e638f618cc8636583a6aa883b883abe72ebfbee9fa26",
-      "size": 3584434
+      "sha256": "f45607721731dfc8becd6222ab2915069ab80499f291448ad843d9cf6e223bf3",
+      "size": 3583065
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/messages/create",
       "status": "success",
       "path": "anthropic/en/api/beta/messages/create.md",
-      "sha256": "f91c81bd5315512bf6686f7c31b4243af10d7322896c9e097a788fdbc6c02203",
-      "size": 339919
+      "sha256": "906fc58d56e2cf33939af89128b5011521abf55b8e87c53db01838655f09dec8",
+      "size": 339978
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/messages/count_tokens",
@@ -4447,8 +4468,8 @@
       "url": "https://platform.claude.com/docs/en/api/beta/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/beta/messages/batches.md",
-      "sha256": "27a99afee76cbeff14f7b05759fadfbeb7f233fa334dc95ad793b9fbd5a2e3cb",
-      "size": 853270
+      "sha256": "fd179937b5f511398df68b7b1d4665bd37dcf2bfb3852d9ab7a2307cc3e257df",
+      "size": 852454
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/messages/batches/create",
@@ -4489,8 +4510,8 @@
       "url": "https://platform.claude.com/docs/en/api/beta/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/beta/messages/batches/results.md",
-      "sha256": "7945c7979df685156e0c76078f944b4dd44909f54560a22343da36f2376c50fa",
-      "size": 165350
+      "sha256": "71768c3c68f67ebc3d6f838853b0fcd63d4407c33fd6cf788ef11adfea592d0b",
+      "size": 165146
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/agents",
@@ -4664,8 +4685,8 @@
       "url": "https://platform.claude.com/docs/en/api/beta/sessions",
       "status": "success",
       "path": "anthropic/en/api/beta/sessions.md",
-      "sha256": "ef13265cc4385e6e54d5b44566cc5283feaaa705d6f3527ccb8603a40d321e7e",
-      "size": 1363096
+      "sha256": "fd6a4dad0343128fc1c573235a1d0548664172c3ae0d4fb0cd7af4744f75b31b",
+      "size": 1363320
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/sessions/create",
@@ -4741,8 +4762,8 @@
       "url": "https://platform.claude.com/docs/en/api/beta/sessions/resources",
       "status": "success",
       "path": "anthropic/en/api/beta/sessions/resources.md",
-      "sha256": "6a14360c2c70640e4a2af9e02e19058f43bca75613f8ad64c18c018847fb66da",
-      "size": 37734
+      "sha256": "e4414c333d37ac2d30c976a98cfe2435b4497d1db7d209aa124238ebb329ed12",
+      "size": 38122
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/sessions/resources/add",
@@ -4776,8 +4797,8 @@
       "url": "https://platform.claude.com/docs/en/api/beta/sessions/resources/delete",
       "status": "success",
       "path": "anthropic/en/api/beta/sessions/resources/delete.md",
-      "sha256": "e003d13b749de555f34eedf515c76ae054dcd9ebcec0bfbb16d846003c08293c",
-      "size": 3638
+      "sha256": "9bcbda339a2a5b8587b20ff3d54073ec83a15b8e6097b103502b07ba5ee7d955",
+      "size": 3862
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/sessions/threads",
@@ -4916,8 +4937,8 @@
       "url": "https://platform.claude.com/docs/en/api/beta/vaults",
       "status": "success",
       "path": "anthropic/en/api/beta/vaults.md",
-      "sha256": "1341cdbbf9aa239d9b9063871bd0f4b237fd66ef54c3e36aff4344c54a06d147",
-      "size": 89757
+      "sha256": "add731eea3fe895a607938e0e771ea2f18805937f79f8d948cee6e31f420c926",
+      "size": 90351
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/vaults/create",
@@ -4951,8 +4972,8 @@
       "url": "https://platform.claude.com/docs/en/api/beta/vaults/delete",
       "status": "success",
       "path": "anthropic/en/api/beta/vaults/delete.md",
-      "sha256": "1e7b4dbcb6ff1352b8b96f1a16510f3326e231ef5ac5a79b5fe243add9c6bc72",
-      "size": 3579
+      "sha256": "ec15762b66a4e51948739a6482cb93c5ae207a3d86e4d6a25605a3505350d33e",
+      "size": 3779
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/vaults/archive",
@@ -4965,8 +4986,8 @@
       "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials",
       "status": "success",
       "path": "anthropic/en/api/beta/vaults/credentials.md",
-      "sha256": "210ae48803f7c7795ee6442b032acc1b791512afc58265d503295e83e301f1e1",
-      "size": 98330
+      "sha256": "cba0f0d35fb9d1a4cffdc73b9a82c90ff1181c7c8d00ba6c4f3834a01f550ffb",
+      "size": 98752
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials/create",
@@ -5000,8 +5021,8 @@
       "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials/delete",
       "status": "success",
       "path": "anthropic/en/api/beta/vaults/credentials/delete.md",
-      "sha256": "3e11a4a998080417350c6e1d987465b210feccff8f9c61029ae2b88155a65c26",
-      "size": 3786
+      "sha256": "af4598a6d093fba1736e0451de14d65ab2a718974658103fb818c23c2abe0fc9",
+      "size": 4026
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/vaults/credentials/archive",
@@ -5259,8 +5280,8 @@
       "url": "https://platform.claude.com/docs/en/api/beta/user_profiles",
       "status": "success",
       "path": "anthropic/en/api/beta/user_profiles.md",
-      "sha256": "a9eeb9efa911bf90bac7efd8bde3bcbcc48e397b306d10860634b207662400c5",
-      "size": 184963
+      "sha256": "9881e8a8cd11ed3c227025e2e4bc72c5f04a13f9ae93e348a411cc3c017540e6",
+      "size": 185376
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/create",
@@ -5294,8 +5315,8 @@
       "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/delete",
       "status": "success",
       "path": "anthropic/en/api/beta/user_profiles/delete.md",
-      "sha256": "1a5897f6957b30b7bd677b0843e12a17025609b3f0a2a8feaf904ac87edf93f5",
-      "size": 3862
+      "sha256": "81481f30e5aad9b9d1021ca0e1269bb4d912b86dbb5add4d351a25512b8eb82b",
+      "size": 4096
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/user_profiles/create_enrollment_url",
@@ -5511,15 +5532,15 @@
       "url": "https://platform.claude.com/docs/en/api/beta/compliance",
       "status": "success",
       "path": "anthropic/en/api/beta/compliance.md",
-      "sha256": "17d3b26c43228add7a4af8ff18090e515f4fe7be8c5e5aecee1646cf8199777a",
-      "size": 208184
+      "sha256": "ccc70196106efd63772a8bd03f9491215539b926dc967160bc7532f8aeffbf41",
+      "size": 208146
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/compliance/review",
       "status": "success",
       "path": "anthropic/en/api/beta/compliance/review.md",
-      "sha256": "b450d0ab40b7b5fa1afa80ab586b3f76958389ddf9ecd5b618922a0b40fe3ece",
-      "size": 208341
+      "sha256": "d37d3f4ed53d91b51e95f508586e26514b7ae0a3b93058f89e39bf09ba43be2f",
+      "size": 208303
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/compliance/review/cases",
@@ -5567,22 +5588,22 @@
       "url": "https://platform.claude.com/docs/en/api/beta/compliance/review/items",
       "status": "success",
       "path": "anthropic/en/api/beta/compliance/review/items.md",
-      "sha256": "658b1aff85508d1d758b9c447a3db94b5d7e9f432bacdd6dcfd9379ad6b42c8c",
-      "size": 969333
+      "sha256": "f48bc05763b82519012d87f0bfa46d35c322d454db47fd8eaa059ee2e804a8de",
+      "size": 968275
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/compliance/review/items/retrieve",
       "status": "success",
       "path": "anthropic/en/api/beta/compliance/review/items/retrieve.md",
-      "sha256": "d7fc7f08afa7a3b86a0d8c496247e9bcab30bf7c503454952a7d6ab1029b1fc7",
-      "size": 175586
+      "sha256": "5f347dec347d2cda69c053713e7667b9a0fe48d93979fc01e10a653541fae0e8",
+      "size": 175548
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/organization",
       "status": "success",
       "path": "anthropic/en/api/beta/organization.md",
-      "sha256": "a37dfd655f3783db3164c2f6c84e8fdb83a36a7577302cdf1b1905227d94f690",
-      "size": 1625952
+      "sha256": "a687952ed03d742ca684613d15d987f918efc51194b8b8f95987b62c060456e2",
+      "size": 1632632
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/organization/retrieve",
@@ -5595,8 +5616,8 @@
       "url": "https://platform.claude.com/docs/en/api/beta/organization/api_keys",
       "status": "success",
       "path": "anthropic/en/api/beta/organization/api_keys.md",
-      "sha256": "e9f561a1137bc390d4d4ea41a0afbb8f3a9987708ec47a354a0b3b0ebddb1139",
-      "size": 24105
+      "sha256": "e50f7c7ba4be744886ffb6da3a8cf73327ab3125b698de6f3a196274144bbffe",
+      "size": 22289
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/organization/api_keys/list",
@@ -5618,13 +5639,6 @@
       "path": "anthropic/en/api/beta/organization/api_keys/update.md",
       "sha256": "2a1bb10d72fb93bb4971c0550df5ec40ae9a06a15c49aa5432b2cc53d3abcfc5",
       "size": 6222
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/api/beta/organization/api_keys/delete",
-      "status": "success",
-      "path": "anthropic/en/api/beta/organization/api_keys/delete.md",
-      "sha256": "07e15351d90ad2126e1d0ccfe76d9fe894773de750c1c9c87050c059337ed5ee",
-      "size": 1667
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/organization/external_keys",
@@ -6915,6 +6929,27 @@
       "size": 9851
     },
     {
+      "url": "https://platform.claude.com/docs/en/api/beta/organization/academy",
+      "status": "success",
+      "path": "anthropic/en/api/beta/organization/academy.md",
+      "sha256": "283b4094fc7232e0ea6149ef41def74d40f6735a7342f18a890110d5f956d7a5",
+      "size": 8334
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/api/beta/organization/academy/enrollments",
+      "status": "success",
+      "path": "anthropic/en/api/beta/organization/academy/enrollments.md",
+      "sha256": "8b5559f7fe40be39d9f5cb3cfcef218173cf5e70f9873ccff7775b289b4d42f7",
+      "size": 13361
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/api/beta/organization/academy/enrollments/list",
+      "status": "success",
+      "path": "anthropic/en/api/beta/organization/academy/enrollments/list.md",
+      "sha256": "a3cfad0b755ccacc664fa99f92df38f6fcee04e0a6df0ebec1ad41b67c2decf2",
+      "size": 8317
+    },
+    {
       "url": "https://platform.claude.com/docs/en/api/beta/organization/connectors",
       "status": "success",
       "path": "anthropic/en/api/beta/organization/connectors.md",
@@ -7828,29 +7863,29 @@
       "url": "https://platform.claude.com/docs/en/api/compliance",
       "status": "success",
       "path": "anthropic/en/api/compliance.md",
-      "sha256": "f227882ce8db4e81f14e8795765ff094e62277050825b291b4a73f9de34d8b75",
-      "size": 4824706
+      "sha256": "f5ffcd5d99e99071ff13227594299e4f79c0a8c2d721742bdc05fdd6207c80c4",
+      "size": 4834127
     },
     {
       "url": "https://platform.claude.com/docs/en/api/compliance/activities",
       "status": "success",
       "path": "anthropic/en/api/compliance/activities.md",
-      "sha256": "1805eff9bc73ee3f1e635aac0d238b877f1c6959205dc78c13c581be22df9842",
-      "size": 9003123
+      "sha256": "2e32d82899caef952886e230b8d7841e8f963412f9a6f4878f3ff434c08e0927",
+      "size": 9021229
     },
     {
       "url": "https://platform.claude.com/docs/en/api/compliance/activities/list",
       "status": "success",
       "path": "anthropic/en/api/compliance/activities/list.md",
-      "sha256": "06b4db6e483eda8381d2540069bddba3aee0261fb680639fcbd9def170c0d01b",
-      "size": 4604345
+      "sha256": "38e8c64d22f1a1b823896df148fd9ed4102feed156b6685fa045a2016952609c",
+      "size": 4613676
     },
     {
       "url": "https://platform.claude.com/docs/en/api/compliance/organizations",
       "status": "success",
       "path": "anthropic/en/api/compliance/organizations.md",
-      "sha256": "c9031cae71e5291fb4641c6776dea4a96b1466c50c5469487c1095629013d9bb",
-      "size": 48900
+      "sha256": "894750aa6427582248ac6c38cee7b795ea4ac34b3e95ed092fd01b24996bac62",
+      "size": 48990
     },
     {
       "url": "https://platform.claude.com/docs/en/api/compliance/organizations/list",
@@ -7926,15 +7961,15 @@
       "url": "https://platform.claude.com/docs/en/api/compliance/organizations/settings",
       "status": "success",
       "path": "anthropic/en/api/compliance/organizations/settings.md",
-      "sha256": "681f6675c87231d4c6a56d29881b13b893ff9ade9b150ef6f9a922c3b95c3406",
-      "size": 40668
+      "sha256": "26be091df91fb348f429bf23d3aeda4cf5fe528182d3fea58e63154759a3f772",
+      "size": 40852
     },
     {
       "url": "https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve",
       "status": "success",
       "path": "anthropic/en/api/compliance/organizations/settings/retrieve.md",
-      "sha256": "5c77e6dad7733bae7dff2ee5e20376bcb8aaad7f4c3b86fbd9bc7a7476426441",
-      "size": 21131
+      "sha256": "a9fb51e81e3a46eaa6880e99cbca548e9690ad9a21b4b1e28d959a770b98b3b2",
+      "size": 21221
     },
     {
       "url": "https://platform.claude.com/docs/en/api/compliance/organizations/security_posture",
@@ -8635,13 +8670,6 @@
       "path": "anthropic/en/manage-claude/oauth-apps/sign-in-with-claude-setup.md",
       "sha256": "b22b38833a9754b4c0acc32e6d96eeac681eae7908980b0f5773ef452d28fb1e",
       "size": 16604
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags",
-      "status": "success",
-      "path": "anthropic/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags.md",
-      "sha256": "1a426e97a3374b6cd976f08a4dfd631efc52a87c2456b9200bf8d306f3872df4",
-      "size": 10641
     },
     {
       "url": "https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants",
@@ -24712,8 +24740,8 @@
       "url": "https://claude.com/docs/claude-tag/concepts/how-it-works",
       "status": "success",
       "path": "anthropic/claude/claude-tag/concepts/how-it-works.md",
-      "sha256": "47a4f4ceceaba0c8a0e09438c808dda170cf721cff921893f2c77e10ca4dfee6",
-      "size": 31713
+      "sha256": "782f971ccd4a26a6be87b2f32c849a1007f44704f972890f6802d6caf247f73e",
+      "size": 31595
     },
     {
       "url": "https://claude.com/docs/claude-tag/concepts/personal-connectors",
@@ -24908,8 +24936,8 @@
       "url": "https://claude.com/docs/claude-tag/users/when-claude-responds",
       "status": "success",
       "path": "anthropic/claude/claude-tag/users/when-claude-responds.md",
-      "sha256": "2a337230eedb597b164ebb1c3926adaf6e64c153d067bfa290eef39524d75153",
-      "size": 20893
+      "sha256": "ae5fe1b1103d8ada76e6eb9bf3cfa5b2adf0be8cd18ccc9b349476de546c2049",
+      "size": 20859
     },
     {
       "url": "https://claude.com/docs/connectors/building/after-publishing",
@@ -25874,8 +25902,8 @@
       "url": "https://claude.com/docs/plugins/overview",
       "status": "success",
       "path": "anthropic/claude/plugins/overview.md",
-      "sha256": "9d5548b9db43f73b79882f04427c2043c6285a5a05dda86164a8af7ad80fc8b1",
-      "size": 18281
+      "sha256": "3a9c7766465105906160049772f820346dea2e784973a037942dca8330e525c7",
+      "size": 19250
     },
     {
       "url": "https://claude.com/docs/plugins/platform-support",
@@ -25909,8 +25937,8 @@
       "url": "https://claude.com/docs/plugins/share",
       "status": "success",
       "path": "anthropic/claude/plugins/share.md",
-      "sha256": "a1b716595513155a7d1c67f91b4d25368f1a214fc671983298664542f61071a1",
-      "size": 10622
+      "sha256": "4159f97aa7fb7f64b73c79585f5168cadfe644aaac59c2b04ce29f109b6f0efc",
+      "size": 10690
     },
     {
       "url": "https://claude.com/docs/plugins/submit",
@@ -26371,8 +26399,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/move-to-claude-enterprise",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/move-to-claude-enterprise.md",
-      "sha256": "459dc4fd5eeae2311982ce1bf4a5080d8cd432378ad39f58deb18d35119286ca",
-      "size": 45909
+      "sha256": "57c8ea06237cf4d533509372ef1a05c1be7e10445c6fa002149ea67dd921ee55",
+      "size": 46121
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/move-to-new-device",
@@ -26756,15 +26784,15 @@
       "url": "https://platform.claude.com/docs/en/api/go/beta",
       "status": "success",
       "path": "anthropic/en/api/go/beta.md",
-      "sha256": "4d1209f948cf55533fd80676e6e7dbbf49238e48acbcc856dda8c27823028981",
-      "size": 7078814
+      "sha256": "f5a73e719b2eb1635ebbaa96fc2514d4262df28c86413a82ac6b9fe3f478df60",
+      "size": 7089839
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/messages",
       "status": "success",
       "path": "anthropic/en/api/go/messages.md",
-      "sha256": "a794fd5d6444e98e47177972f6e7fad71384d1fe84ee1263b5b16f526aaf16ea",
-      "size": 1390856
+      "sha256": "331e2e20a5ea0100e81e16e4a4b249c845476d596b48dbfac3d590aae50f836e",
+      "size": 1390444
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/models",
@@ -26777,15 +26805,15 @@
       "url": "https://platform.claude.com/docs/en/api/ruby/beta",
       "status": "success",
       "path": "anthropic/en/api/ruby/beta.md",
-      "sha256": "22f11feddd355f584e9734bf0520125167185bb30f46af11623d504750db59dd",
-      "size": 5903549
+      "sha256": "f463b911db64d0d47d03c2ef456ef80b981dab1cf3feec1d7a325b28971357fc",
+      "size": 5910200
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/messages",
       "status": "success",
       "path": "anthropic/en/api/ruby/messages.md",
-      "sha256": "a62f4fc4726d4559453818f61bc33449a333f00165463a1da4aa9734cf46f2f8",
-      "size": 1307904
+      "sha256": "c88c679ee6edf998e293c43d2ba7dbeddf7476b94c5ca6851f723c3c92e9cbd6",
+      "size": 1307488
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/models",
@@ -26798,15 +26826,15 @@
       "url": "https://platform.claude.com/docs/en/api/typescript/beta",
       "status": "success",
       "path": "anthropic/en/api/typescript/beta.md",
-      "sha256": "2de659aec8c5f103294a774bb83a09c4cae265e595888d221bc9ec5f9cd7ba14",
-      "size": 2014788
+      "sha256": "42284b63a8325acd37e77a93b83665f87a9e23292c7455e59481112f822b3845",
+      "size": 2019795
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/messages",
       "status": "success",
       "path": "anthropic/en/api/typescript/messages.md",
-      "sha256": "1f4b17600ac72ec3adfb063b7743895a54af715a8359fe7a2dc7c6a46571b026",
-      "size": 246701
+      "sha256": "b41513169833dd427cd273d474df04ccba16f062ca7cc015b59aa5fc2a28b1d8",
+      "size": 246897
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/models",
@@ -26819,15 +26847,15 @@
       "url": "https://platform.claude.com/docs/en/api/cli/beta",
       "status": "success",
       "path": "anthropic/en/api/cli/beta.md",
-      "sha256": "5dc4f71f88d2ff0c5e4ce8afd548faa42c53125aa02b1d95b97e5f776c906d59",
-      "size": 5848057
+      "sha256": "4389de2c73b3b4076204c2add1a0614fddfe52df09ddd151baf3c90a861b61b5",
+      "size": 5855018
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/messages",
       "status": "success",
       "path": "anthropic/en/api/cli/messages.md",
-      "sha256": "8d1ad8701da32b864cf7e00b79178574ecae57d826f7888c5ff497115bfca52b",
-      "size": 1263105
+      "sha256": "282811dde547ee1627a8be642271e7f561883e45f3ebd0f0642c95958efb61e1",
+      "size": 1262654
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/models",
@@ -26840,15 +26868,15 @@
       "url": "https://platform.claude.com/docs/en/api/python/beta",
       "status": "success",
       "path": "anthropic/en/api/python/beta.md",
-      "sha256": "e7395c07f08972c9a673c0939ec7dea70097046f5c3e32ab38a37841adba7044",
-      "size": 5873993
+      "sha256": "433934e85c89646f07bf407c46b86c94a11debff85cf6933bee7318c0d0a4af0",
+      "size": 5880921
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/messages",
       "status": "success",
       "path": "anthropic/en/api/python/messages.md",
-      "sha256": "7be0aaaf0009c1b2cdb183576a55c53aa13be9bde27bff9557fd2ca0c4547a50",
-      "size": 1333818
+      "sha256": "595b8f2fdbdcfac2c20c65af9a8ace7e7c4b393640a5d2cbeec23762dad3e2f1",
+      "size": 1333402
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/models",
@@ -26861,15 +26889,15 @@
       "url": "https://platform.claude.com/docs/en/api/csharp/beta",
       "status": "success",
       "path": "anthropic/en/api/csharp/beta.md",
-      "sha256": "4aafa77521b2daf3c92096b6be569dfb96002e6850a0fbea7e89f6a97f9722c3",
-      "size": 6349433
+      "sha256": "87c55570d465650e39e613abef29ddfdf68257afb521c72407dd13bbd642e4bc",
+      "size": 6357889
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/messages",
       "status": "success",
       "path": "anthropic/en/api/csharp/messages.md",
-      "sha256": "217d44e52b8d82cd79f4acd67b15121b58a56d77b18663dfd081727e9fb60a06",
-      "size": 1335991
+      "sha256": "1922c6473c6ef0e3c098896904f036182d9920115a38865a4e22d2103721ca8c",
+      "size": 1335588
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/models",
@@ -26882,15 +26910,15 @@
       "url": "https://platform.claude.com/docs/en/api/php/beta",
       "status": "success",
       "path": "anthropic/en/api/php/beta.md",
-      "sha256": "246c4151e1c25a2fa766606696d1fc01dc37b87297162d9fc6acabf50efd6437",
-      "size": 1837045
+      "sha256": "6d481a6bf2773e2bdc7adea9bb18aa5336ce99a78802b35276c52fa6810265c7",
+      "size": 1841636
     },
     {
       "url": "https://platform.claude.com/docs/en/api/php/messages",
       "status": "success",
       "path": "anthropic/en/api/php/messages.md",
-      "sha256": "3bb8218127f931eb8ef06dbf9aefbe97c08ed74afb068d565767dbec2c11ddc0",
-      "size": 334807
+      "sha256": "7d3c3533143b448aef92cb80aab9bff92412b88620bc82116bd4bb2334f2a85e",
+      "size": 335109
     },
     {
       "url": "https://platform.claude.com/docs/en/api/php/models",
@@ -26903,15 +26931,15 @@
       "url": "https://platform.claude.com/docs/en/api/java/beta",
       "status": "success",
       "path": "anthropic/en/api/java/beta.md",
-      "sha256": "fa63ae1238ed855f04798386c3bc97272ba949f1ff75459719fa755bcf73a137",
-      "size": 6459490
+      "sha256": "b12bf0072b5c329486dc89b7a5cb08ad84c6a00ce3e219d03427dd7824548f79",
+      "size": 6468022
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/messages",
       "status": "success",
       "path": "anthropic/en/api/java/messages.md",
-      "sha256": "15651f075453e88e4889561860856540dccc2654cdf51bb8dddfb8ae18b593d9",
-      "size": 1319007
+      "sha256": "a8817e7b97c12c068c7fa63c42b2300e447ddd41b3937255c78fb3201bfafc2d",
+      "size": 1318595
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/models",
@@ -26945,15 +26973,15 @@
       "url": "https://platform.claude.com/docs/en/api/java/messages/create",
       "status": "success",
       "path": "anthropic/en/api/java/messages/create.md",
-      "sha256": "31411f451699cbad8a1e9fc8530ee8c10ac045e95a9a4f3316d8592fe06d3ae5",
-      "size": 148260
+      "sha256": "4e1af7c734eb028b3cb10556d096fdae5a0bca8cf3cd9528be7f32cbcd3d9af8",
+      "size": 148460
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/java/messages/batches.md",
-      "sha256": "98d11b8342fcacef95ab60e7fc28d45ac9c07ae3f6f9e79bde6664ea813b5bd5",
-      "size": 294209
+      "sha256": "c952538efe333030e594c61bcb5b8dfa231d8ac1fd96b0c1c3541301a653d6ae",
+      "size": 293801
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/beta/files",
@@ -26994,8 +27022,8 @@
       "url": "https://platform.claude.com/docs/en/api/java/beta/vaults",
       "status": "success",
       "path": "anthropic/en/api/java/beta/vaults.md",
-      "sha256": "d54a0ffa5388568177fbe01f9ee92fb824de407fd85cb122cb1c0856e97b6567",
-      "size": 114752
+      "sha256": "4fbbb842a9b5c416b8285f469a8e6da2c38d31fe67f2dea299bd336ec254ad86",
+      "size": 115339
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/beta/agents",
@@ -27015,22 +27043,22 @@
       "url": "https://platform.claude.com/docs/en/api/java/beta/messages",
       "status": "success",
       "path": "anthropic/en/api/java/beta/messages.md",
-      "sha256": "3d79e62c991e5a074110a053d63f72fa964e10603c368678f18807bfd9de9bc7",
-      "size": 3501556
+      "sha256": "fd7f87269a070fa94a598d4284d90365894c200b4b9c6564a86f9373c2e31898",
+      "size": 3500226
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/beta/sessions",
       "status": "success",
       "path": "anthropic/en/api/java/beta/sessions.md",
-      "sha256": "c9e956dca1b5f48729498cf0508b616b0e81148308b8b326cd1e7a656cd8f946",
-      "size": 1333632
+      "sha256": "908688a236e086860f823b80c1d6753f4c405608a960c170d4054057cea84422",
+      "size": 1333853
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/beta/user_profiles",
       "status": "success",
       "path": "anthropic/en/api/java/beta/user_profiles.md",
-      "sha256": "6e8781b17b321d35545ed4e2417d6e859d6c08d50831477058cc185823115065",
-      "size": 204970
+      "sha256": "24053cb39c64f52938c33b3567630504bfaecc6830181853a7d780e01bb88fe3",
+      "size": 205377
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/beta/skills",
@@ -27127,15 +27155,15 @@
       "url": "https://platform.claude.com/docs/en/api/java/beta/messages/create",
       "status": "success",
       "path": "anthropic/en/api/java/beta/messages/create.md",
-      "sha256": "e574eb57860cc5541d0112885a04af240ab0605581cb536e9a45a2de5503a8de",
-      "size": 325489
+      "sha256": "3f61b98b9a003ce817811412c8e510563d28b1314fd6e3ed189116806bc66fad",
+      "size": 325587
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/beta/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/java/beta/messages/batches.md",
-      "sha256": "7f85a16528a41ca491db22c596b8d111487c79a2f2092b5f5d8e250868878ad8",
-      "size": 842414
+      "sha256": "1bd08cb260657c8721e6090006af6bd46aa14693a924338051e80dddf7e37755",
+      "size": 841598
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/beta/agents/create",
@@ -27197,8 +27225,8 @@
       "url": "https://platform.claude.com/docs/en/api/java/beta/sessions/resources",
       "status": "success",
       "path": "anthropic/en/api/java/beta/sessions/resources.md",
-      "sha256": "5f7d2a9140f4078b4acfa50589830255424e2a0593f5aead43c61aee8819a9c8",
-      "size": 42944
+      "sha256": "1538bf6e07e0bd1f611e89df83640089bd553ee8fbee23b2ba5033b4d94d014d",
+      "size": 43326
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/beta/sessions/list",
@@ -27435,8 +27463,8 @@
       "url": "https://platform.claude.com/docs/en/api/java/beta/vaults/credentials",
       "status": "success",
       "path": "anthropic/en/api/java/beta/vaults/credentials.md",
-      "sha256": "dca43df2a13ac77b1d5fdf5361f85b3e23171fe2ff64748147beb63e31ba7978",
-      "size": 110541
+      "sha256": "e9495294459875499786965d6beb8a20801a7458e504e06be95c6053f923a7c0",
+      "size": 110957
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/beta/vaults/archive",
@@ -27449,8 +27477,8 @@
       "url": "https://platform.claude.com/docs/en/api/java/beta/vaults/delete",
       "status": "success",
       "path": "anthropic/en/api/java/beta/vaults/delete.md",
-      "sha256": "2faf617c52e0c5ecf758336812edf285b44a63f1f8b6568dd8856c0121ba94c5",
-      "size": 5612
+      "sha256": "91974a05d1c27df20f61f75df02c29b486bee7a5060b3d02ba51978887b057ed",
+      "size": 5810
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/beta/vaults/update",
@@ -27666,8 +27694,8 @@
       "url": "https://platform.claude.com/docs/en/api/java/beta/vaults/credentials/delete",
       "status": "success",
       "path": "anthropic/en/api/java/beta/vaults/credentials/delete.md",
-      "sha256": "6beb0259e79617fd5d2e0b4939505e8a806e510a66a9df7e7c0fa2c2e96127d5",
-      "size": 6049
+      "sha256": "6e0e3a5fdf65265d1673a2373743b7ce8f1c6f9cfc2f2fa9a4d891e2099521cb",
+      "size": 6286
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/beta/vaults/credentials/update",
@@ -27792,8 +27820,8 @@
       "url": "https://platform.claude.com/docs/en/api/java/beta/sessions/resources/delete",
       "status": "success",
       "path": "anthropic/en/api/java/beta/sessions/resources/delete.md",
-      "sha256": "a5dc6eac7ccd590724f301392a5bd00a6ee654aacdcd0d74f45d14c4274113df",
-      "size": 5908
+      "sha256": "4289ef066be8e32a6ca3aad447b662b36a3ecc6a529e1eaa08a3405438ca8be0",
+      "size": 6129
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/beta/sessions/resources/update",
@@ -27883,8 +27911,8 @@
       "url": "https://platform.claude.com/docs/en/api/java/beta/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/java/beta/messages/batches/results.md",
-      "sha256": "410f34b402f5d4d5f7ab8f2540f6888094fe57d03e397788c0569015901ed845",
-      "size": 161547
+      "sha256": "f2aad4abc15c179bc8369a0b9fa468f73b4e5b21159dbbbbce5f9aca6cf35039",
+      "size": 161343
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/beta/messages/batches/create",
@@ -27953,8 +27981,8 @@
       "url": "https://platform.claude.com/docs/en/api/java/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/java/messages/batches/results.md",
-      "sha256": "a0c4c4992c31432da79bae1622b39025def916005fb60f1607905f84f5f4eecb",
-      "size": 40491
+      "sha256": "389fed014abe81cab8566b7bf4cd44e33f1a1aae780d116f2ece344e9cb4ea36",
+      "size": 40389
     },
     {
       "url": "https://platform.claude.com/docs/en/api/java/messages/batches/create",
@@ -28016,8 +28044,8 @@
       "url": "https://platform.claude.com/docs/en/api/php/messages/create",
       "status": "success",
       "path": "anthropic/en/api/php/messages/create.md",
-      "sha256": "4bd6237a12880bd417ac2b78765e0e769ac5e0291a7cd4dffded21e442d931cd",
-      "size": 32995
+      "sha256": "85c58ecf6d9c77b2163d419737f53ad565c7ac37e6dc3673acd0ba21dc77bc76",
+      "size": 33297
     },
     {
       "url": "https://platform.claude.com/docs/en/api/php/messages/batches",
@@ -28065,8 +28093,8 @@
       "url": "https://platform.claude.com/docs/en/api/php/beta/vaults",
       "status": "success",
       "path": "anthropic/en/api/php/beta/vaults.md",
-      "sha256": "f207c9e80fad26b0a940f647f815810653d0c2201bd814571dc427ce0a034a9b",
-      "size": 33364
+      "sha256": "8a9ee061eb105b33acf1b237ce8c787a4916a94add691550623647394dae96c2",
+      "size": 33951
     },
     {
       "url": "https://platform.claude.com/docs/en/api/php/beta/agents",
@@ -28086,22 +28114,22 @@
       "url": "https://platform.claude.com/docs/en/api/php/beta/messages",
       "status": "success",
       "path": "anthropic/en/api/php/beta/messages.md",
-      "sha256": "8980a07cb59592b0c0a0fd8d15fd6b0ae58afad35467ff94cfcf0fe6ea39922f",
-      "size": 421525
+      "sha256": "a4d9b83b3a58884a7311f84b35cff16078bc6c1a9fb6df3988d0b54fc896e135",
+      "size": 421827
     },
     {
       "url": "https://platform.claude.com/docs/en/api/php/beta/sessions",
       "status": "success",
       "path": "anthropic/en/api/php/beta/sessions.md",
-      "sha256": "3f3bdecb6bac0d38af0c29b303d508ef7bd3b37872cff11af7c65a03e79113de",
-      "size": 201021
+      "sha256": "9804d1f8140a25462c4ece76e4c5e0a4c8ebfaa44bfe5deba498f8d81b953388",
+      "size": 201242
     },
     {
       "url": "https://platform.claude.com/docs/en/api/php/beta/user_profiles",
       "status": "success",
       "path": "anthropic/en/api/php/beta/user_profiles.md",
-      "sha256": "8eeb524eb1a6860ee0c753024650b40687d0d5acae32396221cbf0f0b2ef04ee",
-      "size": 66492
+      "sha256": "e69ca78a5f74b7913331346046b7e6d526a0ef7e5158fd37a701b630cc06b10f",
+      "size": 66899
     },
     {
       "url": "https://platform.claude.com/docs/en/api/php/beta/skills",
@@ -28198,8 +28226,8 @@
       "url": "https://platform.claude.com/docs/en/api/php/beta/messages/create",
       "status": "success",
       "path": "anthropic/en/api/php/beta/messages/create.md",
-      "sha256": "02022ab6c9c3dba39f7ac6d72b6509e507ef9a04331b404d5d96a5c919e429e9",
-      "size": 41908
+      "sha256": "bc6a0dc4a2dedde4b1fc0bc508379f4d303a92e010bfb03152f0d6099a85490d",
+      "size": 42210
     },
     {
       "url": "https://platform.claude.com/docs/en/api/php/beta/messages/batches",
@@ -28268,8 +28296,8 @@
       "url": "https://platform.claude.com/docs/en/api/php/beta/sessions/resources",
       "status": "success",
       "path": "anthropic/en/api/php/beta/sessions/resources.md",
-      "sha256": "315cd8929f188624dcae38632126b23877002fd7f39527f529078129c5e5167e",
-      "size": 18381
+      "sha256": "a55d57d7e90101e7aac15eda5abfd937dbbd4f2d7d3f9078a450efd2a0d961b0",
+      "size": 18763
     },
     {
       "url": "https://platform.claude.com/docs/en/api/php/beta/sessions/list",
@@ -28499,8 +28527,8 @@
       "url": "https://platform.claude.com/docs/en/api/php/beta/vaults/credentials",
       "status": "success",
       "path": "anthropic/en/api/php/beta/vaults/credentials.md",
-      "sha256": "43389e8bd7e7759619caea89f0c9728e731ef84bbc9fa91ed4912b0c0bc18efa",
-      "size": 33161
+      "sha256": "04c4f4d1373b63d30f3f91b1a9ba7bc133b68358a6d8060ea1a961763d5364a3",
+      "size": 33577
     },
     {
       "url": "https://platform.claude.com/docs/en/api/php/beta/vaults/archive",
@@ -28513,8 +28541,8 @@
       "url": "https://platform.claude.com/docs/en/api/php/beta/vaults/delete",
       "status": "success",
       "path": "anthropic/en/api/php/beta/vaults/delete.md",
-      "sha256": "3dd8a499cbb0a7b3fb8677ea30a7e764c2211fcf51b84338a3e54259917e6862",
-      "size": 1612
+      "sha256": "3fd6ac87786ff35ef49ab17a2ad7f4ab1981c28798f39372dee60226156fcf92",
+      "size": 1810
     },
     {
       "url": "https://platform.claude.com/docs/en/api/php/beta/vaults/update",
@@ -28730,8 +28758,8 @@
       "url": "https://platform.claude.com/docs/en/api/php/beta/vaults/credentials/delete",
       "status": "success",
       "path": "anthropic/en/api/php/beta/vaults/credentials/delete.md",
-      "sha256": "a724481d44686e9188cd1eb8d5254d7c3b0ef9ee1cb96599e3f67144c0071dff",
-      "size": 1924
+      "sha256": "882c16143b270b3b1f579fc08bd3deb63bac65b8816a1ca878a4f853e37c8c55",
+      "size": 2161
     },
     {
       "url": "https://platform.claude.com/docs/en/api/php/beta/vaults/credentials/update",
@@ -28856,8 +28884,8 @@
       "url": "https://platform.claude.com/docs/en/api/php/beta/sessions/resources/delete",
       "status": "success",
       "path": "anthropic/en/api/php/beta/sessions/resources/delete.md",
-      "sha256": "5d83b04776d31f7308020e6b2ba7930defd6fdc869ce9a1e311d1696b17cc027",
-      "size": 1796
+      "sha256": "b92b9a74fb4d43e40ac75fc803c760fc8ec0371a12c2ab4147645aeb6742ff39",
+      "size": 2017
     },
     {
       "url": "https://platform.claude.com/docs/en/api/php/beta/sessions/resources/update",
@@ -29080,15 +29108,15 @@
       "url": "https://platform.claude.com/docs/en/api/csharp/messages/create",
       "status": "success",
       "path": "anthropic/en/api/csharp/messages/create.md",
-      "sha256": "bdfbd40d7da9a490235ba747f4ad0fb2ed20db1ae7352191e396754464d2358d",
-      "size": 148270
+      "sha256": "9554ad20f5c445f2202f2738f81009044d4a3aadc582527b8ed970322084b557",
+      "size": 148479
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/csharp/messages/batches.md",
-      "sha256": "8553c845a3ba10fff90dcba6655eeb92a7b021ca616bae38566216459e3f2735",
-      "size": 302334
+      "sha256": "a501038093cf0d20444e2e480a1cd41b038ad0eec3d2debd57882af451ab902b",
+      "size": 301926
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/files",
@@ -29129,8 +29157,8 @@
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/vaults",
       "status": "success",
       "path": "anthropic/en/api/csharp/beta/vaults.md",
-      "sha256": "dee8eef1471eab19131f85037c066f9d6645a87714e48ac8761d50f5b0451129",
-      "size": 109451
+      "sha256": "5469b46ee8cf43538379247161f6c18e85dfb751a4e3b30c567cd2fcb2c3e2dd",
+      "size": 110065
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/agents",
@@ -29150,22 +29178,22 @@
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/messages",
       "status": "success",
       "path": "anthropic/en/api/csharp/beta/messages.md",
-      "sha256": "3d45ec8c4d7759e4135b0f3adb263e2022061f00bfe3773666d2aa5356f9f51c",
-      "size": 3498667
+      "sha256": "7d4da5fd0116488719acab64c043252aaccc1780e8bedcb641e74242d9f3a49b",
+      "size": 3497346
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/sessions",
       "status": "success",
       "path": "anthropic/en/api/csharp/beta/sessions.md",
-      "sha256": "c78afbd2a514d38e96718c37c2c05af1184aab456264e613d8369b7f5dda25d7",
-      "size": 1373276
+      "sha256": "1bdef84df070e95e4cc42d0091d7a99720f2c91ccb9ca4d872624047120f22d5",
+      "size": 1373506
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/user_profiles",
       "status": "success",
       "path": "anthropic/en/api/csharp/beta/user_profiles.md",
-      "sha256": "760a6ddfe65549ae3f865504fd113e7064ece4cf763c9433b0f800376d7350ab",
-      "size": 203175
+      "sha256": "e654221d2b671f93f4082e1699a56d049ea5dd423daabbc0e052952bdbc17cc7",
+      "size": 203600
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/skills",
@@ -29262,15 +29290,15 @@
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/messages/create",
       "status": "success",
       "path": "anthropic/en/api/csharp/beta/messages/create.md",
-      "sha256": "6edb16df23825dae5483631262ff44bbcb67a3f0f17e3b8c66ed2b49a74c5e94",
-      "size": 325135
+      "sha256": "5ecf7d88cc11a9a1d45bdc8f8fd3d320af73ef4269cf31bc1f94847e79efe663",
+      "size": 325242
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/csharp/beta/messages/batches.md",
-      "sha256": "44ed65c6033bab5f288eb2d08d26373eba483782e66f105baab7295e7685d32d",
-      "size": 848580
+      "sha256": "835ec3f0bd260417c9d48926d0310935600a189f9ed79db3e7bcdb47cebca021",
+      "size": 847764
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/agents/create",
@@ -29332,8 +29360,8 @@
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/sessions/resources",
       "status": "success",
       "path": "anthropic/en/api/csharp/beta/sessions/resources.md",
-      "sha256": "920065acd45f2e69b6e7f535f8ee63d2b91bd2e5ff28824a9cabf6af28a09e44",
-      "size": 40616
+      "sha256": "9d1c9de5b2b53d2912f7f63e280f9502fc7cfab66a0ad20c23d6b764d68b5a28",
+      "size": 41016
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/sessions/list",
@@ -29570,8 +29598,8 @@
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/vaults/credentials",
       "status": "success",
       "path": "anthropic/en/api/csharp/beta/vaults/credentials.md",
-      "sha256": "b2204e8985780eb5102b943c1bfc0baaeef9e57a7391444dc73654930428c954",
-      "size": 108387
+      "sha256": "612d31c54332dd27eb416ac9663d739a6195d92a8c8bb14234fcbe46a6573c84",
+      "size": 108821
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/vaults/archive",
@@ -29584,8 +29612,8 @@
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/vaults/delete",
       "status": "success",
       "path": "anthropic/en/api/csharp/beta/vaults/delete.md",
-      "sha256": "931a59a333b0c590885c6c3319629189d9ee81c050bf1f2d202b0d8182b21fec",
-      "size": 5146
+      "sha256": "19255e3b7b9cdb949103fcfdade2d24a014daf7521c9ee4890a21367fe85c8ff",
+      "size": 5353
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/vaults/update",
@@ -29801,8 +29829,8 @@
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/vaults/credentials/delete",
       "status": "success",
       "path": "anthropic/en/api/csharp/beta/vaults/credentials/delete.md",
-      "sha256": "24faf1b431c8720bce302d80e026356514911cba7916bd8fb224e0e081002979",
-      "size": 5472
+      "sha256": "b8ca48ef6b960b9dcb021e035593051cad4c830b31dde219632bf96f1ce6d09d",
+      "size": 5718
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/vaults/credentials/update",
@@ -29927,8 +29955,8 @@
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/sessions/resources/delete",
       "status": "success",
       "path": "anthropic/en/api/csharp/beta/sessions/resources/delete.md",
-      "sha256": "0f92dd031999162e5ba7aa131b918cf40125431822593670a45d15a6781e3399",
-      "size": 5337
+      "sha256": "585d826524e568731b89aa430d222b955c0910a92ec3e8a32d5e4b819d2b99a3",
+      "size": 5567
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/sessions/resources/update",
@@ -30018,8 +30046,8 @@
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/csharp/beta/messages/batches/results.md",
-      "sha256": "ac920ded840dddbf3e824c54239fcef6f0c917594b97f7acc1c2f91ac8b18a6d",
-      "size": 161570
+      "sha256": "4354cc0c2514505e682c7aadc0440d76a49af98cb59aa4c5f59a620789f74626",
+      "size": 161366
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/beta/messages/batches/create",
@@ -30088,8 +30116,8 @@
       "url": "https://platform.claude.com/docs/en/api/csharp/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/csharp/messages/batches/results.md",
-      "sha256": "246b0a74ef521f9987dcc06c546e2d3ad0e08a3d70d017eb2525328b13ef6c54",
-      "size": 41541
+      "sha256": "6674f83937b5dd1060adaaa38f90a3bc0bc53eafe392d2e0bda3c03f6bf14771",
+      "size": 41439
     },
     {
       "url": "https://platform.claude.com/docs/en/api/csharp/messages/batches/create",
@@ -30151,15 +30179,15 @@
       "url": "https://platform.claude.com/docs/en/api/python/messages/create",
       "status": "success",
       "path": "anthropic/en/api/python/messages/create.md",
-      "sha256": "ddf74501249783789749079c43b5e0feda0ea3e4611d189ae8eb66dce054aa2f",
-      "size": 153468
+      "sha256": "83cc6180b960bf5558d3eac00131d197adb66680a34e5ab7a3b954e47907f4bd",
+      "size": 153664
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/python/messages/batches.md",
-      "sha256": "d4bf55b46ec2e6c06d780f7f2b0d1f37df008e8dd8a033f38cc9e1bcecf9911e",
-      "size": 297838
+      "sha256": "c5ab848db25727afa7a246580d3ddad353bad7adcb81aa9eef50b76583de4ee3",
+      "size": 297430
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/beta/files",
@@ -30200,8 +30228,8 @@
       "url": "https://platform.claude.com/docs/en/api/python/beta/vaults",
       "status": "success",
       "path": "anthropic/en/api/python/beta/vaults.md",
-      "sha256": "2fd92a901ef9e1da416b0c3d8f1827169b9716feccbf801389a5caea702803f4",
-      "size": 86486
+      "sha256": "e6eaf5f989b9fce2bc4542f14044db46dd63c64cd73259461bfec7106068f8b1",
+      "size": 87071
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/beta/agents",
@@ -30221,22 +30249,22 @@
       "url": "https://platform.claude.com/docs/en/api/python/beta/messages",
       "status": "success",
       "path": "anthropic/en/api/python/beta/messages.md",
-      "sha256": "ace022e727829253f0a08423c51c9e23a1949b7e8d5e23085eb2562e47467c36",
-      "size": 3512814
+      "sha256": "156d7d5b96f913c340622970b14183f6bdb62172e34331e75f0401a2d8e59ec1",
+      "size": 3511480
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/beta/sessions",
       "status": "success",
       "path": "anthropic/en/api/python/beta/sessions.md",
-      "sha256": "7226eb655bbb34fb8f9ef3846658aa0a2896d51897afbbde9eeef66c50c3226f",
-      "size": 1306602
+      "sha256": "b88d83a4340b9adc765155c92f3a145a03601ec0974d1fe91df6a50d5c62a6fe",
+      "size": 1306823
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/beta/user_profiles",
       "status": "success",
       "path": "anthropic/en/api/python/beta/user_profiles.md",
-      "sha256": "08e16ed7cbf1decc68dc09d63b8b76cfe0f7e2fab3238ac4e7b5772b07d734a5",
-      "size": 185131
+      "sha256": "056ca35a455a5301dc4279dd11c6b2b9e05b34fbca872f3ea17cbe6ad27ce2c4",
+      "size": 185538
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/beta/skills",
@@ -30333,15 +30361,15 @@
       "url": "https://platform.claude.com/docs/en/api/python/beta/messages/create",
       "status": "success",
       "path": "anthropic/en/api/python/beta/messages/create.md",
-      "sha256": "947b81045072dac798078b5314a09ee344091f3672446f3ca115bfee38194c52",
-      "size": 332932
+      "sha256": "95cb662824abf3fb00c7964c47a9553013719849c2387e46dc8f83fce2be9da7",
+      "size": 333026
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/beta/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/python/beta/messages/batches.md",
-      "sha256": "99832bfb2b4e39c290983afdc6967570485962a209fc7fac49edaf530aec4773",
-      "size": 838537
+      "sha256": "bd9d1015519a1f5aa20d69adbc779c35f4c4c87f5e35ad8c3c7f6e40e17f2b7d",
+      "size": 837721
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/beta/agents/create",
@@ -30403,8 +30431,8 @@
       "url": "https://platform.claude.com/docs/en/api/python/beta/sessions/resources",
       "status": "success",
       "path": "anthropic/en/api/python/beta/sessions/resources.md",
-      "sha256": "79d04040377614d6651e0fd9239ba34ee5f592bfe2ec74ad7a749023edc7b6ad",
-      "size": 36897
+      "sha256": "22e60008614df64eaf9c71133426f284434378f1608e548172d386c7720edb40",
+      "size": 37279
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/beta/sessions/list",
@@ -30641,8 +30669,8 @@
       "url": "https://platform.claude.com/docs/en/api/python/beta/vaults/credentials",
       "status": "success",
       "path": "anthropic/en/api/python/beta/vaults/credentials.md",
-      "sha256": "77b5d2c3b4df253555978051612f15cd4d6adac1382f1c63e89cd241f568280c",
-      "size": 94527
+      "sha256": "aca9dc94d5f764978b60e0296042c85d8aa32a2ea1dfbafb9460a3dddea8618c",
+      "size": 94943
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/beta/vaults/archive",
@@ -30655,8 +30683,8 @@
       "url": "https://platform.claude.com/docs/en/api/python/beta/vaults/delete",
       "status": "success",
       "path": "anthropic/en/api/python/beta/vaults/delete.md",
-      "sha256": "ee782116bf12172e6da565ba5350c5b5f52fdfe8fdb740e4e8337fb01d3216d2",
-      "size": 3564
+      "sha256": "2d1199db0397ed1f1e21404d17bb51f80ee181c256dae1e92bdb26571f0a0b96",
+      "size": 3761
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/beta/vaults/update",
@@ -30872,8 +30900,8 @@
       "url": "https://platform.claude.com/docs/en/api/python/beta/vaults/credentials/delete",
       "status": "success",
       "path": "anthropic/en/api/python/beta/vaults/credentials/delete.md",
-      "sha256": "bcf2b4aeb35db9f0a18454d76c2e0d5a0d767c1ab45f31ee59d1106a9a0723a1",
-      "size": 3853
+      "sha256": "91d02b91fd5ea58d144c1641af07841104868b101ac0dd6c5179d858f9b3a3f5",
+      "size": 4090
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/beta/vaults/credentials/update",
@@ -30998,8 +31026,8 @@
       "url": "https://platform.claude.com/docs/en/api/python/beta/sessions/resources/delete",
       "status": "success",
       "path": "anthropic/en/api/python/beta/sessions/resources/delete.md",
-      "sha256": "2b05627365f6acf71113deab401bafffb47eae2b8f58b54483d9d61bd6968f06",
-      "size": 3720
+      "sha256": "feefd6cb9d53460586b9ae3f96d1a1b531f45fa71e13ffe06fa669afd8fe72dc",
+      "size": 3941
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/beta/sessions/resources/update",
@@ -31089,8 +31117,8 @@
       "url": "https://platform.claude.com/docs/en/api/python/beta/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/python/beta/messages/batches/results.md",
-      "sha256": "ad6262f2b5b297dc391ab0401d6c837ac8fcf38ab6fd54152d60828a084b83d1",
-      "size": 162726
+      "sha256": "7e65e5cc4b64de8d9c3d2659a7e428d0ee85f855683cc3051cfde658062ee876",
+      "size": 162522
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/beta/messages/batches/create",
@@ -31159,8 +31187,8 @@
       "url": "https://platform.claude.com/docs/en/api/python/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/python/messages/batches/results.md",
-      "sha256": "0fd6e2bc76a9a8ec3dcdcc7fca6e920a17ac90fa485ddae339e51818ca1fa5c7",
-      "size": 42210
+      "sha256": "213e2ac75bd21541fb09923cbe5c067afc228e07a9f7275dbe42d0bd7ec8d1da",
+      "size": 42108
     },
     {
       "url": "https://platform.claude.com/docs/en/api/python/messages/batches/create",
@@ -31222,15 +31250,15 @@
       "url": "https://platform.claude.com/docs/en/api/cli/messages/create",
       "status": "success",
       "path": "anthropic/en/api/cli/messages/create.md",
-      "sha256": "d47c299fb393080c59d06f2d57a1f3a796a353339417772b4d992abfce7d9303",
-      "size": 146275
+      "sha256": "4de6d7c068c61ae91d79d4921a22702ca8acf12ac5ffc0f4bbc8b798948a7b7c",
+      "size": 146436
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/cli/messages/batches.md",
-      "sha256": "e7510784e7c2e2b95947447482168d0bf1a97244a2eee0768befd881105108a8",
-      "size": 282824
+      "sha256": "bcdd891cd7dc38ee28e747d68889053f7632df3ba9726d706ecdcea8f67b84c4",
+      "size": 282416
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/beta/files",
@@ -31271,8 +31299,8 @@
       "url": "https://platform.claude.com/docs/en/api/cli/beta/vaults",
       "status": "success",
       "path": "anthropic/en/api/cli/beta/vaults.md",
-      "sha256": "81b30aea2075f5851ff83acb463daeb4e2bec675ce7ebedba98fc492d0597094",
-      "size": 84828
+      "sha256": "5a0cd39d4a0d8091ade3ef288e88f67142e4d878932715bb6f4d594108951de8",
+      "size": 85422
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/beta/agents",
@@ -31292,22 +31320,22 @@
       "url": "https://platform.claude.com/docs/en/api/cli/beta/messages",
       "status": "success",
       "path": "anthropic/en/api/cli/beta/messages.md",
-      "sha256": "08f4986bdeff725a04a85f3fedd576d81642bdde6b97b4a7c719dfb7ff843d81",
-      "size": 3315029
+      "sha256": "041baba751885e019e1fdd9aed5b1fcd930954eb10acd78af6101655b2122a10",
+      "size": 3313660
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/beta/sessions",
       "status": "success",
       "path": "anthropic/en/api/cli/beta/sessions.md",
-      "sha256": "133b1cdd923bad7faec9ff4e67a13188061eb62dde196af78d43ad85f979748e",
-      "size": 1391721
+      "sha256": "f37f0321aad31b7fe1da29aa1480c78c59ced7a547f3f6e68b01c88a27b53fa0",
+      "size": 1391945
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/beta/user_profiles",
       "status": "success",
       "path": "anthropic/en/api/cli/beta/user_profiles.md",
-      "sha256": "0a26c56fe40d6ed6fb5889582762f808aa06c53afec48ac2a1fb4100c41f901c",
-      "size": 179774
+      "sha256": "b1e1faf054c1e5a1f2aae336bac58b8eb03590c33a39c4f793399814f89289fe",
+      "size": 180187
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/beta/skills",
@@ -31404,15 +31432,15 @@
       "url": "https://platform.claude.com/docs/en/api/cli/beta/messages/create",
       "status": "success",
       "path": "anthropic/en/api/cli/beta/messages/create.md",
-      "sha256": "11228f6fec6982ed08c42c4618dd0e1108ed3d683e51194e7d90aa5bddffb391",
-      "size": 322777
+      "sha256": "7499f1d9b93951f1fe9ac90a86882e6251e78bb665d8e0930d06359acb591eb1",
+      "size": 322836
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/beta/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/cli/beta/messages/batches.md",
-      "sha256": "e69b4e79589b61c6f1a1cda26d502fc2acc01a33a3cf1ad5c68c407ba675c915",
-      "size": 815177
+      "sha256": "97f93a419867b6fd74261875814def37b7621cb7d9d5e9b28b27d2c1d1ec29a3",
+      "size": 814361
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/beta/agents/create",
@@ -31474,8 +31502,8 @@
       "url": "https://platform.claude.com/docs/en/api/cli/beta/sessions/resources",
       "status": "success",
       "path": "anthropic/en/api/cli/beta/sessions/resources.md",
-      "sha256": "9caac50e0ca8d2ddaab9a896ae2cdc84fbb49dc2bc80138ec185e27344f1b977",
-      "size": 31486
+      "sha256": "79fb7903881e16ddc99b4cef13c20d3425f151a9b4815c79a78939ed5eaa7e63",
+      "size": 31874
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/beta/sessions/list",
@@ -31712,8 +31740,8 @@
       "url": "https://platform.claude.com/docs/en/api/cli/beta/vaults/credentials",
       "status": "success",
       "path": "anthropic/en/api/cli/beta/vaults/credentials.md",
-      "sha256": "510d53aab505952a9027337faa3875cd39e799c19a3adc0e07b2b8a6eebd9033",
-      "size": 95541
+      "sha256": "ad66859fdd95539bd541e9c329125e5e52b51beb5e4e9968d43b099e6b985efb",
+      "size": 95963
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/beta/vaults/archive",
@@ -31726,8 +31754,8 @@
       "url": "https://platform.claude.com/docs/en/api/cli/beta/vaults/delete",
       "status": "success",
       "path": "anthropic/en/api/cli/beta/vaults/delete.md",
-      "sha256": "af79d6febf9c5f57e285ec65d3d20b816f383a387d6e79a964fb2709cc520142",
-      "size": 3251
+      "sha256": "61b567bc56ce9d539c610d223e1872eb60d0c3d295c1c0fba22611ed7d98d099",
+      "size": 3451
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/beta/vaults/update",
@@ -31943,8 +31971,8 @@
       "url": "https://platform.claude.com/docs/en/api/cli/beta/vaults/credentials/delete",
       "status": "success",
       "path": "anthropic/en/api/cli/beta/vaults/credentials/delete.md",
-      "sha256": "0810e0701500b8db46f86e053e6a575b76f4805b1e8c0d3f9a5d51a76466a646",
-      "size": 3524
+      "sha256": "67488c44e171354464f48c5d7d0988f546bfca3a7cf9257356293150576fbb2a",
+      "size": 3764
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/beta/vaults/credentials/update",
@@ -32069,8 +32097,8 @@
       "url": "https://platform.claude.com/docs/en/api/cli/beta/sessions/resources/delete",
       "status": "success",
       "path": "anthropic/en/api/cli/beta/sessions/resources/delete.md",
-      "sha256": "cc51aed96ecaae5e266bf31f354b83c83bc3693d944bd028e152b80929260219",
-      "size": 3380
+      "sha256": "e3c331b2c46399fc2dc481105536e39e818f0c7d069d32c15e0835973ba4ddc7",
+      "size": 3604
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/beta/sessions/resources/update",
@@ -32160,8 +32188,8 @@
       "url": "https://platform.claude.com/docs/en/api/cli/beta/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/cli/beta/messages/batches/results.md",
-      "sha256": "f944ed68023f45dff36f6bf8acdc19f2ccde01143524a933c4f27a4f95244e19",
-      "size": 158052
+      "sha256": "671bbc122374b0022c745af2d1850ef98b5147e4667d4f824aeb3e6512ae24a7",
+      "size": 157848
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/beta/messages/batches/create",
@@ -32230,8 +32258,8 @@
       "url": "https://platform.claude.com/docs/en/api/cli/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/cli/messages/batches/results.md",
-      "sha256": "a615bbda990bc9b2dad03c5861efefb05dc674654bb9d4e332d2f60694459ee5",
-      "size": 39348
+      "sha256": "6e1f24fc6a065dbecf116e6d590b0619301d143f25d5d070bf4563819f88ada7",
+      "size": 39246
     },
     {
       "url": "https://platform.claude.com/docs/en/api/cli/messages/batches/create",
@@ -32300,15 +32328,15 @@
       "url": "https://platform.claude.com/docs/en/api/typescript/messages/create",
       "status": "success",
       "path": "anthropic/en/api/typescript/messages/create.md",
-      "sha256": "559da6ef08f4bb3894af417f5b3331a779614bff38f89db65d1f3ca869b60ff9",
-      "size": 132081
+      "sha256": "a5691afab5ff73be4f8d47e756164fe7b70115d6d8ab72b85d15ffe1d7fb7b73",
+      "size": 132277
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/typescript/messages/batches.md",
-      "sha256": "33d50be35a51ecae10cb8f688c563f757c018902f1127d9310f345c701347ee2",
-      "size": 139392
+      "sha256": "542a80d5bf27e85d17a6327270e2b6d59f478c3584b688e5e1bc0884360091ef",
+      "size": 139290
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/files",
@@ -32349,8 +32377,8 @@
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/vaults",
       "status": "success",
       "path": "anthropic/en/api/typescript/beta/vaults.md",
-      "sha256": "2221f5aaa9ee63d8199edff9f5bfbe050568dd1ee535493617d721eb295bb74f",
-      "size": 43696
+      "sha256": "8d4e67cb316a09fcb107f9b1516e8a0870f3eddc123e32c8095b8cfa9c85c63d",
+      "size": 44144
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/agents",
@@ -32370,22 +32398,22 @@
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/messages",
       "status": "success",
       "path": "anthropic/en/api/typescript/beta/messages.md",
-      "sha256": "59a801caeef27e2221ef510aae0bee36b50541436536e199dd0593449c449c01",
-      "size": 322942
+      "sha256": "059e4967850dfead537a3817887b93ed04ffab38ed1a8b0efc4010f389aefc93",
+      "size": 323036
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/sessions",
       "status": "success",
       "path": "anthropic/en/api/typescript/beta/sessions.md",
-      "sha256": "d9a059ceb47914d41862edcc2261ea9fde417666f917d0340ba6daf42ef79a25",
-      "size": 201585
+      "sha256": "e1b217e333110e51382a22705593f6d65c4d1454a542a0863c9a9cc2062ef454",
+      "size": 201809
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/user_profiles",
       "status": "success",
       "path": "anthropic/en/api/typescript/beta/user_profiles.md",
-      "sha256": "01976ebd43c75f188abdb5aa4761b1021ce1536e41ad1e314c420da180d719a0",
-      "size": 69122
+      "sha256": "26bee3ec468cb7575db3b21d5b95577aa3f813eff33269df802e69815b2f4dba",
+      "size": 69360
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/skills",
@@ -32482,15 +32510,15 @@
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/messages/create",
       "status": "success",
       "path": "anthropic/en/api/typescript/beta/messages/create.md",
-      "sha256": "03b5ab4fb0218c0a0a065ce483db7675691ad4c6575cf64f50535382ba936742",
-      "size": 208147
+      "sha256": "903f649246eac640b6610c06bcf91db83bfab87a9fc565ead4da2ff8bdd6b54a",
+      "size": 208241
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/typescript/beta/messages/batches.md",
-      "sha256": "ea8266f47c587b3f0c7038cdff320330268d4335334458f653e11a037861cace",
-      "size": 209478
+      "sha256": "f32fdee7b086672a987ce97787190b847b54b49dd253aa32f763bbf3b36e8dfe",
+      "size": 209274
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/agents/create",
@@ -32552,8 +32580,8 @@
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/sessions/resources",
       "status": "success",
       "path": "anthropic/en/api/typescript/beta/sessions/resources.md",
-      "sha256": "4ff0ec1db3c054b0175790d17a661a222409f6ed566a9be1d3d8646036a66ead",
-      "size": 14369
+      "sha256": "004e6ed666b83dfc61789771706d8c33cafee25a18fe4e467742820c6ee5f350",
+      "size": 14593
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/sessions/list",
@@ -32790,8 +32818,8 @@
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/vaults/credentials",
       "status": "success",
       "path": "anthropic/en/api/typescript/beta/vaults/credentials.md",
-      "sha256": "7fc3556bed13962e0b2d3372ab3a4b8aa74331684ee719a6059ddbdfb606ecec",
-      "size": 33639
+      "sha256": "bb36158bb8647b1f7d08d58650c55065c64bc3505b81af3ddc5ccce466aba167",
+      "size": 33883
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/vaults/archive",
@@ -32804,8 +32832,8 @@
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/vaults/delete",
       "status": "success",
       "path": "anthropic/en/api/typescript/beta/vaults/delete.md",
-      "sha256": "642bffd07b936b179897afc00b8a3d6b28bd0740fd06f05db38d4f273fc4aac2",
-      "size": 3508
+      "sha256": "8fabf5f05a3fdd14df04e8a87b22eae0e92461b08b79712269f09989b614f3f5",
+      "size": 3712
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/vaults/update",
@@ -33021,8 +33049,8 @@
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/vaults/credentials/delete",
       "status": "success",
       "path": "anthropic/en/api/typescript/beta/vaults/credentials/delete.md",
-      "sha256": "0b1007ad1143b387854564829bcf8e2e4d1ea6f954d0ed47ccdff5258c679da8",
-      "size": 3807
+      "sha256": "4ce44623c19b208e2246c36c5434005d965c710ea33da53b46bf96102a70a6e8",
+      "size": 4051
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/vaults/credentials/update",
@@ -33147,8 +33175,8 @@
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/sessions/resources/delete",
       "status": "success",
       "path": "anthropic/en/api/typescript/beta/sessions/resources/delete.md",
-      "sha256": "934a4cad2c2da85fc392824e215e27aa77cb819878aea489b56c74196bc971af",
-      "size": 3652
+      "sha256": "627d3bdb5c030f4baab564083391cb5098b845723a4664ebe748e7b1e0d75933",
+      "size": 3876
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/sessions/resources/update",
@@ -33238,8 +33266,8 @@
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/typescript/beta/messages/batches/results.md",
-      "sha256": "3a44d83c03e595d79aebcc8572bfe67e5231074ad35ad542dc89a919e55171b9",
-      "size": 122754
+      "sha256": "5a221c42e0137ef844dbf5bdd8246d5dc93dd3190c86914e4b0ebe355ace653a",
+      "size": 122550
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/beta/messages/batches/create",
@@ -33308,8 +33336,8 @@
       "url": "https://platform.claude.com/docs/en/api/typescript/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/typescript/messages/batches/results.md",
-      "sha256": "2d4f7bfcf025419010de3eb8585b8b146d00aa4dbaa3e4eaa8b924bbddd1990e",
-      "size": 33644
+      "sha256": "f60231e0995805fba5f1aa29d8b568cc30a34fc12b4bcfbf5b9fbb2f2b98a27b",
+      "size": 33542
     },
     {
       "url": "https://platform.claude.com/docs/en/api/typescript/messages/batches/create",
@@ -33371,15 +33399,15 @@
       "url": "https://platform.claude.com/docs/en/api/ruby/messages/create",
       "status": "success",
       "path": "anthropic/en/api/ruby/messages/create.md",
-      "sha256": "ccb35927d781495617de7175ba006a8062f713bd4395673f372512c1ca7d23b3",
-      "size": 151432
+      "sha256": "16bce6c2dd57a4ee44afa97d53952cfac6ef34c16732aca36bdffd8ec46dc564",
+      "size": 151628
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/ruby/messages/batches.md",
-      "sha256": "d474f8b21f4266cd6932c58a02484cc796c7fca5b421bc82d069d0078fd43d97",
-      "size": 283474
+      "sha256": "6cd5bc8ce0541518e01124b2325d88eeeddc6f3cb6baec1a7e85b2f2dbec842e",
+      "size": 283066
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/files",
@@ -33420,8 +33448,8 @@
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/vaults",
       "status": "success",
       "path": "anthropic/en/api/ruby/beta/vaults.md",
-      "sha256": "d2f788e6028c7b22ae9a20077d11a5ce82475c44c0a67e8aa8d3445e8874fd0a",
-      "size": 87869
+      "sha256": "f629047c3f8fb41d3e54c325ca15b5c7aa8966ac4d91ac1d39e208bc3631cc18",
+      "size": 88463
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/agents",
@@ -33441,22 +33469,22 @@
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/messages",
       "status": "success",
       "path": "anthropic/en/api/ruby/beta/messages.md",
-      "sha256": "e5138e2bb7307c052a486f68e7b0ab13baffd67c79dbee56bd8fc52e0e549ca0",
-      "size": 3502868
+      "sha256": "fd825a076447c6cba04312ef82f15f4e2fc096028c9f29bec368130a21629e50",
+      "size": 3501534
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/sessions",
       "status": "success",
       "path": "anthropic/en/api/ruby/beta/sessions.md",
-      "sha256": "a46975c57a18ebfdc813300cc8a9688a7070f92e1f27f42908225a352eeff4d7",
-      "size": 1353273
+      "sha256": "b9d8cc4380d0ccbc2e2957b7358e2d831a97e031fd97b1fde409fe0edfa857d7",
+      "size": 1353497
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/user_profiles",
       "status": "success",
       "path": "anthropic/en/api/ruby/beta/user_profiles.md",
-      "sha256": "da88150cbae497e1c8139c2a5f9ca6c5c1a9bcc3d75af4ddb76c126b90adb064",
-      "size": 182942
+      "sha256": "aa1126cf40c6bfa864bfd9eb9c5d4a914c949b4e10f6f36d109d697482105173",
+      "size": 183355
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/skills",
@@ -33553,15 +33581,15 @@
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/messages/create",
       "status": "success",
       "path": "anthropic/en/api/ruby/beta/messages/create.md",
-      "sha256": "e60ddc562ff673a57042e66ee9147bf61ee75d970d1df9b4817043334deeafb5",
-      "size": 332609
+      "sha256": "db20499f74064d56ca463c392e35f824e5cb90c20b26e37abb7b199c0124efb8",
+      "size": 332703
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/ruby/beta/messages/batches.md",
-      "sha256": "d533bd55235c1faceb56cf9627608e26be4239c12e6d9e89834bee134d0c8464",
-      "size": 825595
+      "sha256": "3b3f66f5229759f352fe12c848c1f71ba9b41108782edfb0292dfb007adf8467",
+      "size": 824779
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/agents/create",
@@ -33623,8 +33651,8 @@
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/sessions/resources",
       "status": "success",
       "path": "anthropic/en/api/ruby/beta/sessions/resources.md",
-      "sha256": "2561cb09a7877942b0684aca5d1ec9924f43d6ac9a88594607442572716812ca",
-      "size": 37659
+      "sha256": "a6865ad65f914e5b565da41679f61f04d467ce41196652c5b0929089274f1566",
+      "size": 38047
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/sessions/list",
@@ -33861,8 +33889,8 @@
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/vaults/credentials",
       "status": "success",
       "path": "anthropic/en/api/ruby/beta/vaults/credentials.md",
-      "sha256": "55c646a206ed1ed86c50f22a438584d32e25b59f2104a0db505feaf528635bbc",
-      "size": 97104
+      "sha256": "c0dde489dc47fefb8f2a3e45c138e60ae10b85f1c329558b54e50606f5cc68e5",
+      "size": 97526
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/vaults/archive",
@@ -33875,8 +33903,8 @@
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/vaults/delete",
       "status": "success",
       "path": "anthropic/en/api/ruby/beta/vaults/delete.md",
-      "sha256": "ad1368899c4590302c36057bd88df2ffbf80c18fcbb340b5b57911620dd2608a",
-      "size": 3523
+      "sha256": "b11c4f00ebc935bb2e6f406fdae6501f56ca8e7ccd3d0bad9cf8004c6e9460cc",
+      "size": 3723
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/vaults/update",
@@ -34092,8 +34120,8 @@
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/vaults/credentials/delete",
       "status": "success",
       "path": "anthropic/en/api/ruby/beta/vaults/credentials/delete.md",
-      "sha256": "f7d5963c91223e00444726fd71fafe56410cac6b614d74793a13a4f2ea034046",
-      "size": 3813
+      "sha256": "6eb3fc85ff41958270aca9de0a55b93cc2ca09ac3c0c783af083be39e6992d3e",
+      "size": 4053
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/vaults/credentials/update",
@@ -34218,8 +34246,8 @@
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/sessions/resources/delete",
       "status": "success",
       "path": "anthropic/en/api/ruby/beta/sessions/resources/delete.md",
-      "sha256": "e962126f28660a9ca989c9f986fc907e219f6574d18ccf5aa2392ffc52b9f15d",
-      "size": 3682
+      "sha256": "66afaee60ccaff8e23d165d18b7c2bb472790092a1a4550145b7adbb3cf06bbe",
+      "size": 3906
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/sessions/resources/update",
@@ -34309,8 +34337,8 @@
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/ruby/beta/messages/batches/results.md",
-      "sha256": "0c86b60d8528f0b25d8c4d3d35d3fd03c2ee7baddcf34fa1ed37628ef812ad01",
-      "size": 159164
+      "sha256": "fabfc89a22bef97c8ed62767eda373e701e0d45d411309d2d5402893cfd3cc80",
+      "size": 158960
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/beta/messages/batches/create",
@@ -34379,8 +34407,8 @@
       "url": "https://platform.claude.com/docs/en/api/ruby/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/ruby/messages/batches/results.md",
-      "sha256": "8ca3fffe63adbab649220fc51f5234624f911fd82166c2a3ad1ff25e7a9e083d",
-      "size": 38788
+      "sha256": "12fe85235e7515b7ca17ab15a1f6253bfd1f5b04683a1903364009ffc09b4c0f",
+      "size": 38686
     },
     {
       "url": "https://platform.claude.com/docs/en/api/ruby/messages/batches/create",
@@ -34442,15 +34470,15 @@
       "url": "https://platform.claude.com/docs/en/api/go/messages/create",
       "status": "success",
       "path": "anthropic/en/api/go/messages/create.md",
-      "sha256": "7cadb585edc1b742c52dac3843dac32b759a03e5ba98802b73f1a93148fa91ff",
-      "size": 155211
+      "sha256": "24e1744eb6f3077b7142e252af8044f9e0a4a05f36fdf3d64c4f5a6dfcd4c2a2",
+      "size": 155411
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/go/messages/batches.md",
-      "sha256": "889963c5b1bf107bc6d8d3749d60e563cf7b9021058eb1e9a90a735bcb0450d8",
-      "size": 321920
+      "sha256": "57fb8b381b110fbb7141d96407181a33552d22cf62ad4e968aba34df0331b77e",
+      "size": 321512
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/beta/files",
@@ -34491,8 +34519,8 @@
       "url": "https://platform.claude.com/docs/en/api/go/beta/vaults",
       "status": "success",
       "path": "anthropic/en/api/go/beta/vaults.md",
-      "sha256": "cf0b396a579525fad631e3739d16c25f056ce6539df0b582968b5078fbdb0602",
-      "size": 134708
+      "sha256": "b7435f259fd4044c5db421033b3a719a5fd79e006988f18b124687dfa1930013",
+      "size": 135295
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/beta/agents",
@@ -34512,22 +34540,22 @@
       "url": "https://platform.claude.com/docs/en/api/go/beta/messages",
       "status": "success",
       "path": "anthropic/en/api/go/beta/messages.md",
-      "sha256": "b2ff7362c7b51546e5776deffb0998c8db3df1e690262b66e3bfe7d1a7566280",
-      "size": 3611673
+      "sha256": "d04bf7e3028a13df217c7c4887a63700e60a81b8a8b3e66c22db53ca857a419d",
+      "size": 3610343
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/beta/sessions",
       "status": "success",
       "path": "anthropic/en/api/go/beta/sessions.md",
-      "sha256": "ad5fe7e69bdbde9889a3af9203e5d8595d825b3ace7f5f564e7058c9e553e552",
-      "size": 1393907
+      "sha256": "42dd0e379e65553a74119a337c74baa65b37be2674d01cc9018ca9423e562535",
+      "size": 1394128
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/beta/user_profiles",
       "status": "success",
       "path": "anthropic/en/api/go/beta/user_profiles.md",
-      "sha256": "4bd2616813df341439b9efec4ef3c793aa69d031df45e6039172cff491747f71",
-      "size": 242346
+      "sha256": "512caa794d99d75bdadd594fb7fa70f57e34e44e0cfb6b12f298c08a739c2d16",
+      "size": 242753
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/beta/skills",
@@ -34624,15 +34652,15 @@
       "url": "https://platform.claude.com/docs/en/api/go/beta/messages/create",
       "status": "success",
       "path": "anthropic/en/api/go/beta/messages/create.md",
-      "sha256": "37985f0cf4f8aca98cf8c60d58c0e81ac62ee04a93ff4ba5a926535d74eaa910",
-      "size": 336739
+      "sha256": "c3261bade75b3dadf9eeb583ed4559173cd86a6a18a3ac4b1e19c8d7a9991c2b",
+      "size": 336837
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/beta/messages/batches",
       "status": "success",
       "path": "anthropic/en/api/go/beta/messages/batches.md",
-      "sha256": "b9f46799bbd59220d6b424c42381e5fc9d1e3a3daac71eab198a7d38cd37634b",
-      "size": 890292
+      "sha256": "6d88e3c97c9b911c8b956fef386ebdec854132bdb78e35bc4048cf454e17f06b",
+      "size": 889476
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/beta/agents/create",
@@ -34694,8 +34722,8 @@
       "url": "https://platform.claude.com/docs/en/api/go/beta/sessions/resources",
       "status": "success",
       "path": "anthropic/en/api/go/beta/sessions/resources.md",
-      "sha256": "db653f706b547fbd9966ed3aa24b8856e809f7a4e0cfc3235606529ff69fd71d",
-      "size": 51224
+      "sha256": "2bf322e3d9ed2993f0400deafc99969be245e17d2e6c47d37ecffd84d48d921f",
+      "size": 51606
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/beta/sessions/list",
@@ -34932,8 +34960,8 @@
       "url": "https://platform.claude.com/docs/en/api/go/beta/vaults/credentials",
       "status": "success",
       "path": "anthropic/en/api/go/beta/vaults/credentials.md",
-      "sha256": "b2d39ef4b93398bd0a73cf07c678fcf27eb455ca93ec1cc546bc409dd8292d2f",
-      "size": 121715
+      "sha256": "891c8003d2cd6112fc160ed6bbc46f9a53263bf8a6cd189310da082c00e7a824",
+      "size": 122131
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/beta/vaults/archive",
@@ -34946,8 +34974,8 @@
       "url": "https://platform.claude.com/docs/en/api/go/beta/vaults/delete",
       "status": "success",
       "path": "anthropic/en/api/go/beta/vaults/delete.md",
-      "sha256": "a1ad959f911ad1bd6b394a7b22950017f69287ad8e0050601de1a89cba02c8f9",
-      "size": 7215
+      "sha256": "5c89211c1dd842deee68aa66f7ccd2e88de1a5b3446e15603bddd53701b8d54c",
+      "size": 7413
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/beta/vaults/update",
@@ -35163,8 +35191,8 @@
       "url": "https://platform.claude.com/docs/en/api/go/beta/vaults/credentials/delete",
       "status": "success",
       "path": "anthropic/en/api/go/beta/vaults/credentials/delete.md",
-      "sha256": "4118d0b4a4b61a9c6676a2341471c96107de7b74d4f31b3f06fdf1ac01e8c9b1",
-      "size": 7529
+      "sha256": "21ae167d6a3f316814b395a6c5407b97ee513b001c8e4f8e82244a586b817c1f",
+      "size": 7766
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/beta/vaults/credentials/update",
@@ -35289,8 +35317,8 @@
       "url": "https://platform.claude.com/docs/en/api/go/beta/sessions/resources/delete",
       "status": "success",
       "path": "anthropic/en/api/go/beta/sessions/resources/delete.md",
-      "sha256": "14b47f9d0dcff542e20f9cb72442020af7726ec35004b185f05892b4ffb9548c",
-      "size": 7382
+      "sha256": "ac720de672dad508e69baa2cd55dfa1d4e5c2f5e87f0e2409c034fc4f3adb5cc",
+      "size": 7603
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/beta/sessions/resources/update",
@@ -35380,8 +35408,8 @@
       "url": "https://platform.claude.com/docs/en/api/go/beta/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/go/beta/messages/batches/results.md",
-      "sha256": "65bd2befff2693a2a7933bfa25cb2780f97b559b906b6e093cbbfe5cebae54fc",
-      "size": 171467
+      "sha256": "43b4fda1872ee89e6683573a078645df48ec8fcb6a048a30cd67cc2057a7f5dd",
+      "size": 171263
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/beta/messages/batches/create",
@@ -35450,8 +35478,8 @@
       "url": "https://platform.claude.com/docs/en/api/go/messages/batches/results",
       "status": "success",
       "path": "anthropic/en/api/go/messages/batches/results.md",
-      "sha256": "7cefd9f5c88b74928129ab7e6d35eb29d84c21bc847bf2f839a5c90eb95949f1",
-      "size": 46690
+      "sha256": "ddf11c31c3156531216a4c0b975cb24fc6b6ff3d89aec60ae95611bf6ca3e0e4",
+      "size": 46588
     },
     {
       "url": "https://platform.claude.com/docs/en/api/go/messages/batches/create",
@@ -59439,8 +59467,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-node/main/CHANGELOG.md",
       "status": "success",
       "path": "openai/github/openai-node/CHANGELOG.md",
-      "sha256": "2a680413ae74263695ecad82b31ee695d12349144a5230448183120ef09cdc9c",
-      "size": 472209
+      "sha256": "f0f6180e6145c5ee2bbe4136fe988a35f52670762bdc1b1fdec96a3291abd400",
+      "size": 473715
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-node/main/MIGRATION.md",
@@ -60060,6 +60088,14 @@
     {
       "url": "https://www.anthropic.com/research/in-context-learning-and-induction-heads",
       "error": "extraction produced no usable content"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/api/organization/api_keys/delete",
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/api/beta/organization/api_keys/delete",
+      "error": "HTTP 404"
     },
     {
       "url": "https://openai.com/news/research",
@@ -63053,11 +63089,11 @@
     }
   ],
   "summary": {
-    "total": 9327,
-    "downloaded": 8578,
+    "total": 9333,
+    "downloaded": 8582,
     "skipped": 0,
     "failed": 4,
-    "dead": 745,
+    "dead": 747,
     "success_rate": 100.0
   }
 }
