@@ -329,7 +329,7 @@ In practice:
 
 ### Structured Outputs vs JSON mode
 
-Structured Outputs is the evolution of [JSON mode](#json-mode). While both ensure valid JSON is produced, only Structured Outputs ensure schema adherence. Both Structured Outputs and JSON mode are supported in the Responses API, Chat Completions API, Assistants API, Fine-tuning API and Batch API.
+Structured Outputs is the evolution of [JSON mode](#json-mode). While both ensure valid JSON is produced, only Structured Outputs ensure schema adherence. Both Structured Outputs and JSON mode are supported in the Responses API, Chat Completions API, Fine-tuning API and Batch API.
 
 We recommend always using Structured Outputs instead of JSON mode when possible.
 

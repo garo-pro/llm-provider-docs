@@ -1647,10 +1647,16 @@ Responses requests can be stopped automatically.
 
 Check the HTTP status and `error.code` before choosing a recovery action. A
 `429` with `slow_down` means the request rate increased too quickly: follow
-`Retry-After` when present, reduce traffic, then ramp gradually. A `503` with
-`server_is_overloaded` means the requested model is temporarily overloaded:
-follow `Retry-After` when present, then retry. If the header is missing, increase
-retry delays exponentially with jitter and bound your retries. Billing, spend, and
+`Retry-After` when present, reduce traffic, then ramp gradually.
+
+A `503` with `server_is_overloaded` means the requested model is temporarily
+overloaded. Stop if the API returns `x-should-retry: false`. Retry only requests
+that are safe to repeat. Follow the [model overload steps](https://developers.openai.com/api/docs/guides/error-codes.md#model-overload).
+If neither `Retry-After-Ms` nor `Retry-After` gives a valid delay, use
+exponential backoff with jitter. Stop if the next attempt would exceed the
+job's deadline or attempt limit. Otherwise, wait the full delay before retrying.
+
+Billing, spend, and
 quota errors require action before retrying; do not treat every `429` as a
 temporary rate limit. See [rate limits](https://developers.openai.com/api/docs/guides/rate-limits.md#handle-rapid-traffic-increases-and-model-overload)
 and [error codes](https://developers.openai.com/api/docs/guides/error-codes.md).
