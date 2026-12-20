@@ -24,7 +24,7 @@ Choose the model, voice, reply timing, and delegation mode when you create the s
 | Voice        | Set `audio.output.voice` to a supported voice or authorized custom voice. The default is `marin`.   | Start a new session to change it.                    |
 | Reply timing | Set `speech_eagerness` to `low`, `medium` (default), or `high`.                                     | Start a new session to change it.                    |
 | Delegation   | Set `delegation.type` to `client` or `responses`. Omitted or `null` delegation selects client mode. | Update Responses settings within the existing mode.  |
-| Storage      | Set `store` to `true` to make the session available for forking. It defaults to `false`.            | Choose at startup.                                   |
+| Storage      | Set `store` to `true` to fork the session or [download a recording](#download-a-recording).         | Choose at startup. New sessions default to `false`.  |
 
 ### Choose when to start a reply
 

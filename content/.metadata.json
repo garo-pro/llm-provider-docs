@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-20T05:47:56.022737Z",
+    "fetch_date": "2026-12-20T11:19:19.096883Z",
     "section": "all"
   },
   "items": [
@@ -17322,13 +17322,6 @@
       "path": "anthropic/blog/interpretability/2026/december-update.md",
       "sha256": "3cc79537d81bc31998a76e03b53377bdb767814515e5a6a16736df8d204dd2f2",
       "size": 2571
-    },
-    {
-      "url": "https://transformer-circuits.pub/2026/priorities-update",
-      "status": "success",
-      "path": "anthropic/blog/interpretability/2026/priorities-update.md",
-      "sha256": "0fe36d4620c12dfe35b77aea68457d99a4edae94bb583e4eb92248a6c142a272",
-      "size": 12640
     },
     {
       "url": "https://transformer-circuits.pub/2026/october-update",
@@ -42562,7 +42555,7 @@
       "url": "https://developers.openai.com/api/docs/guides/live-conversations",
       "status": "success",
       "path": "openai/api/docs/guides/live-conversations.md",
-      "sha256": "70e9903132caa33cf60ffecb18d9cc1afbf8445f59dfc40f279cacd85f86ae0f",
+      "sha256": "53ef8384fcbcde32f882418e64181094e4ff4e4e5da6ecf7eb81b52ae44c7151",
       "size": 61316
     },
     {
@@ -60090,12 +60083,8 @@
       "error": "extraction produced no usable content"
     },
     {
-      "url": "https://platform.claude.com/docs/en/api/organization/api_keys/delete",
-      "error": "HTTP 404"
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/api/beta/organization/api_keys/delete",
-      "error": "HTTP 404"
+      "url": "https://transformer-circuits.pub/2026/priorities-update",
+      "error": "HTTP 500"
     },
     {
       "url": "https://openai.com/news/research",
@@ -60804,6 +60793,10 @@
       "reason": "moved -> https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/retrieve"
     },
     {
+      "url": "https://platform.claude.com/docs/en/api/organization/api_keys/delete",
+      "reason": "HTTP 404"
+    },
+    {
       "url": "https://platform.claude.com/docs/en/api/cli/completions/create",
       "reason": "moved -> https://platform.claude.com/docs/en/api/cli/messages/create"
     },
@@ -60822,6 +60815,10 @@
     {
       "url": "https://platform.claude.com/docs/en/api/beta/organization/analytics/retrieve_summaries",
       "reason": "moved -> https://platform.claude.com/docs/en/api/beta/organization/analytics/summaries/list"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/api/beta/organization/api_keys/delete",
+      "reason": "HTTP 404"
     },
     {
       "url": "https://platform.claude.com/docs/en/api/beta/organization/plugins/installation_settings/set",
@@ -63090,10 +63087,10 @@
   ],
   "summary": {
     "total": 9333,
-    "downloaded": 8582,
+    "downloaded": 8581,
     "skipped": 0,
-    "failed": 4,
+    "failed": 5,
     "dead": 747,
-    "success_rate": 100.0
+    "success_rate": 99.9
   }
 }
