@@ -9688,6 +9688,8 @@ Schema name: `BetaResponseCreatedEvent`
 
     What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
     We generally recommend altering this or `top_p` but not both.
+    When creating a response or chat completion, omit `temperature`
+    if your model and reasoning effort require the default of `1`.
 
     `minimum: 0`, `maximum: 2`
 
@@ -11003,6 +11005,12 @@ Schema name: `BetaResponseCreatedEvent`
     are considered.
 
     We generally recommend altering this or `temperature` but not both.
+    The schema lists `1` as the default. When creating a response or
+    chat completion, omit `top_p` to use the default for your model
+    and API. Responses can reject an explicit `1` with reasoning
+    enabled. Chat Completions can reject `0` even with reasoning
+    disabled. See the
+    [reasoning effort examples](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort).
 
     `minimum: 0`, `maximum: 1`
 
@@ -11202,11 +11210,12 @@ Schema name: `BetaResponseCreatedEvent`
 
   - `prompt: optional BetaResponsePrompt or null`
 
-    Reference to a prompt template and its variables.
-
-    This field is deprecated in favor of
-    [prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
-    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+    You can no longer use a saved prompt to create a response. If the API
+    returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+    `error.param` set to `prompt`, [move the prompt into your application](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+    Remove `prompt`, fill in the template variables, and send `model` and
+    `input` explicitly. Preserve the message roles, instructions, tools, and
+    other settings.
 
     - `id: string`
 
@@ -21403,6 +21412,8 @@ Schema name: `BetaResponseInProgressEvent`
 
     What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
     We generally recommend altering this or `top_p` but not both.
+    When creating a response or chat completion, omit `temperature`
+    if your model and reasoning effort require the default of `1`.
 
     `minimum: 0`, `maximum: 2`
 
@@ -22718,6 +22729,12 @@ Schema name: `BetaResponseInProgressEvent`
     are considered.
 
     We generally recommend altering this or `temperature` but not both.
+    The schema lists `1` as the default. When creating a response or
+    chat completion, omit `top_p` to use the default for your model
+    and API. Responses can reject an explicit `1` with reasoning
+    enabled. Chat Completions can reject `0` even with reasoning
+    disabled. See the
+    [reasoning effort examples](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort).
 
     `minimum: 0`, `maximum: 1`
 
@@ -22917,11 +22934,12 @@ Schema name: `BetaResponseInProgressEvent`
 
   - `prompt: optional BetaResponsePrompt or null`
 
-    Reference to a prompt template and its variables.
-
-    This field is deprecated in favor of
-    [prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
-    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+    You can no longer use a saved prompt to create a response. If the API
+    returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+    `error.param` set to `prompt`, [move the prompt into your application](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+    Remove `prompt`, fill in the template variables, and send `model` and
+    `input` explicitly. Preserve the message roles, instructions, tools, and
+    other settings.
 
     - `id: string`
 
@@ -33118,6 +33136,8 @@ Schema name: `BetaResponseCompletedEvent`
 
     What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
     We generally recommend altering this or `top_p` but not both.
+    When creating a response or chat completion, omit `temperature`
+    if your model and reasoning effort require the default of `1`.
 
     `minimum: 0`, `maximum: 2`
 
@@ -34433,6 +34453,12 @@ Schema name: `BetaResponseCompletedEvent`
     are considered.
 
     We generally recommend altering this or `temperature` but not both.
+    The schema lists `1` as the default. When creating a response or
+    chat completion, omit `top_p` to use the default for your model
+    and API. Responses can reject an explicit `1` with reasoning
+    enabled. Chat Completions can reject `0` even with reasoning
+    disabled. See the
+    [reasoning effort examples](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort).
 
     `minimum: 0`, `maximum: 1`
 
@@ -34632,11 +34658,12 @@ Schema name: `BetaResponseCompletedEvent`
 
   - `prompt: optional BetaResponsePrompt or null`
 
-    Reference to a prompt template and its variables.
-
-    This field is deprecated in favor of
-    [prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
-    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+    You can no longer use a saved prompt to create a response. If the API
+    returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+    `error.param` set to `prompt`, [move the prompt into your application](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+    Remove `prompt`, fill in the template variables, and send `model` and
+    `input` explicitly. Preserve the message roles, instructions, tools, and
+    other settings.
 
     - `id: string`
 
@@ -44857,6 +44884,8 @@ Schema name: `BetaResponseFailedEvent`
 
     What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
     We generally recommend altering this or `top_p` but not both.
+    When creating a response or chat completion, omit `temperature`
+    if your model and reasoning effort require the default of `1`.
 
     `minimum: 0`, `maximum: 2`
 
@@ -46172,6 +46201,12 @@ Schema name: `BetaResponseFailedEvent`
     are considered.
 
     We generally recommend altering this or `temperature` but not both.
+    The schema lists `1` as the default. When creating a response or
+    chat completion, omit `top_p` to use the default for your model
+    and API. Responses can reject an explicit `1` with reasoning
+    enabled. Chat Completions can reject `0` even with reasoning
+    disabled. See the
+    [reasoning effort examples](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort).
 
     `minimum: 0`, `maximum: 1`
 
@@ -46371,11 +46406,12 @@ Schema name: `BetaResponseFailedEvent`
 
   - `prompt: optional BetaResponsePrompt or null`
 
-    Reference to a prompt template and its variables.
-
-    This field is deprecated in favor of
-    [prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
-    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+    You can no longer use a saved prompt to create a response. If the API
+    returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+    `error.param` set to `prompt`, [move the prompt into your application](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+    Remove `prompt`, fill in the template variables, and send `model` and
+    `input` explicitly. Preserve the message roles, instructions, tools, and
+    other settings.
 
     - `id: string`
 
@@ -56576,6 +56612,8 @@ Schema name: `BetaResponseIncompleteEvent`
 
     What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
     We generally recommend altering this or `top_p` but not both.
+    When creating a response or chat completion, omit `temperature`
+    if your model and reasoning effort require the default of `1`.
 
     `minimum: 0`, `maximum: 2`
 
@@ -57891,6 +57929,12 @@ Schema name: `BetaResponseIncompleteEvent`
     are considered.
 
     We generally recommend altering this or `temperature` but not both.
+    The schema lists `1` as the default. When creating a response or
+    chat completion, omit `top_p` to use the default for your model
+    and API. Responses can reject an explicit `1` with reasoning
+    enabled. Chat Completions can reject `0` even with reasoning
+    disabled. See the
+    [reasoning effort examples](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort).
 
     `minimum: 0`, `maximum: 1`
 
@@ -58090,11 +58134,12 @@ Schema name: `BetaResponseIncompleteEvent`
 
   - `prompt: optional BetaResponsePrompt or null`
 
-    Reference to a prompt template and its variables.
-
-    This field is deprecated in favor of
-    [prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
-    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+    You can no longer use a saved prompt to create a response. If the API
+    returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+    `error.param` set to `prompt`, [move the prompt into your application](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+    Remove `prompt`, fill in the template variables, and send `model` and
+    `input` explicitly. Preserve the message roles, instructions, tools, and
+    other settings.
 
     - `id: string`
 
@@ -82339,6 +82384,8 @@ Schema name: `BetaResponseQueuedEvent`
 
     What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic.
     We generally recommend altering this or `top_p` but not both.
+    When creating a response or chat completion, omit `temperature`
+    if your model and reasoning effort require the default of `1`.
 
     `minimum: 0`, `maximum: 2`
 
@@ -83654,6 +83701,12 @@ Schema name: `BetaResponseQueuedEvent`
     are considered.
 
     We generally recommend altering this or `temperature` but not both.
+    The schema lists `1` as the default. When creating a response or
+    chat completion, omit `top_p` to use the default for your model
+    and API. Responses can reject an explicit `1` with reasoning
+    enabled. Chat Completions can reject `0` even with reasoning
+    disabled. See the
+    [reasoning effort examples](https://developers.openai.com/api/docs/guides/reasoning#reasoning-effort).
 
     `minimum: 0`, `maximum: 1`
 
@@ -83853,11 +83906,12 @@ Schema name: `BetaResponseQueuedEvent`
 
   - `prompt: optional BetaResponsePrompt or null`
 
-    Reference to a prompt template and its variables.
-
-    This field is deprecated in favor of
-    [prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
-    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
+    You can no longer use a saved prompt to create a response. If the API
+    returns HTTP 400 with `error.code` set to `saved_prompts_deprecated` and
+    `error.param` set to `prompt`, [move the prompt into your application](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+    Remove `prompt`, fill in the template variables, and send `model` and
+    `input` explicitly. Preserve the message roles, instructions, tools, and
+    other settings.
 
     - `id: string`
 
