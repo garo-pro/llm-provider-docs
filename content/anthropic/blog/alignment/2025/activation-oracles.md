@@ -15,7 +15,7 @@ So far, LatentQA has shown promise in narrow settings, such as training LLMs to 
 
 We train AOs on multiple question-answering tasks about activations from a target model, then evaluate them in out-of-distribution settings. Our main evaluations are four downstream auditing tasks adapted from prior work, such as uncovering secret knowledge or misalignment introduced via fine-tuning. We find that our AOs achieve state-of-the-art performance on 3 out of 4 of these auditing tasks. Notably, this is true even though our AOs were never trained on activations from the fine-tuned model.
 
-We study how AO performance on our evaluations scales with training data across four models (three open models and Claude Haiku 3.5). Performance consistently improves with both data quantity and diversity. This suggests that further scaling AO training could yield predictable improvements. Overall, we see AOs as a promising complement to mechanistically-grounded approaches to explaining LLM activations.
+We study how AO performance on our evaluations scales with training data across four models (three open models and Claude 3.5 Haiku). Performance consistently improves with both data quantity and diversity. This suggests that further scaling AO training could yield predictable improvements. Overall, we see AOs as a promising complement to mechanistically-grounded approaches to explaining LLM activations.
 
 Method
 
@@ -27,7 +27,7 @@ System Prompt QA (SPQA). We use the dataset from Pan et al. (2024). We collect a
 
 Classification. We adapt 7 existing binary classification tasks into natural-language yes/no questions. We extract target model activations on some text, then train the AO to answer yes/no questions about these activations, e.g. “Does this text express a positive sentiment?”
 
-Self-supervised context prediction. Given a corpus of text, we extract an activation over some token. Then we train the AO to predict either (1) the text that preceded the extraction token or (2) the text that follows the extraction token. Because this task does not require manual curation of labeled data, it scales to large, diverse data sources. It therefore plays a role similar to that of self-supervised pre-training in frontier LLM development.
+Self-supervised context prediction. Given a corpus of text, we extract an activation over some token. Then we train the AO to predict either (1) the text that preceded the extraction token or (2) the text that follows the extraction token. Because this task does not require manual curation of labeled data, it scales to large, diverse data sources. It therefore plays a role similar to that of self-supervised pretraining in frontier LLM development.
 
 Figure 2. Left: The tasks we use for training Activation Oracles. Right: Three of our evaluation tasks that involve explaining activations extracted from fine-tuned models.
 
@@ -49,7 +49,7 @@ Figure 4. Top: Performance on the emergent misalignment auditing task. On our ru
 
 How does Activation Oracle training scale?
 
-To understand what contributes to strong AO performance, we conduct a training data ablation study. This involves evaluating AOs trained on subsets of our full training set. We do this both for our secret-elicitation evaluation discussed above, as well as two simpler evaluations that we could easily run on four models (Qwen-3 8B, Gemma-2 9B, Llama-3.3 70B, and Claude Haiku 3.5). We do not perform our secret elicitation evaluations on all four models because they require an intensive step of fine-tuning the model to possess secret knowledge. However, we did replicate our Taboo evaluation on Qwen3-8B.
+To understand what contributes to strong AO performance, we conduct a training data ablation study. This involves evaluating AOs trained on subsets of our full training set. We do this both for our secret-elicitation evaluation discussed above, as well as two simpler evaluations that we could easily run on four models (Qwen3-8B, Gemma 2 9B, Llama 3.3 70B, and Claude 3.5 Haiku). We do not perform our secret elicitation evaluations on all four models because they require an intensive step of fine-tuning the model to possess secret knowledge. However, we did replicate our Taboo evaluation on Qwen3-8B.
 
 Overall, training on more tasks boosts AO performance. In our paper, we show that this is due both to increasing data quantity as well as data diversity. This is a promising sign for future development of AOs: It suggests that it is possible to make AOs better simply by scaling their training data.
 
@@ -84,3 +84,15 @@ Overall, while AOs cannot answer every question in the field of interpretability
 Conclusion
 
 Activation Oracles are LLMs trained to flexibly accept LLM neural activations as inputs and answer questions about them. We train AOs on a diverse set of tasks, then evaluate their usefulness for out-of-distribution downstream tasks, finding strong performance. AO performance scales with data quantity and diversity.
+
+BibTeX
+
+@misc{karvonen2025activationoracles,
+author = {Adam Karvonen and James Chua and Clément Dumas and Kit Fraser-Taliente and Subhash Kantamneni and Julian Minder and Euan Ong and Arnab {Sen Sharma} and Daniel Wen and Owain Evans and Samuel Marks},
+title = {{Activation oracles: Training and evaluating LLMs as general-purpose activation explainers}},
+year = {2025},
+month = {December},
+day = {19},
+howpublished = {Anthropic Alignment Blog},
+url = {https://alignment.anthropic.com/2025/activation-oracles/}
+}

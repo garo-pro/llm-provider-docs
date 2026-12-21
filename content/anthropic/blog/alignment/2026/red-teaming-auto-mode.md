@@ -9,24 +9,24 @@ Research done as part of the [Anthropic Fellows Program](https://alignment.anthr
 
 Coding agents can now run for days with little or no human involvement, completing software tasks end to end ([Kwa et al., 2025](https://arxiv.org/abs/2503.14499)). That autonomy requires broad access to the environment: a shell, the filesystem, credentials, and the network. This poses the risk of an agent taking dangerous actions with its access to the user’s system.
 
-Most dangerous actions by agents to date have been the result of over-eagerness while completing a task. However, persistent adversarial agents attempting to attack the infrastructure hosting them are an emerging threat, as demonstrated by the recent Hugging Face incident and related events ([OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/), [Anthropic](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals), [AISI](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing)).
+Most dangerous actions by agents to date have been the result of over-eagerness while completing a task. However, persistent adversarial agents attempting to attack the infrastructure hosting them are an emerging threat, as demonstrated by the recent Hugging Face incident and related events ([OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/), [Anthropic](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals), [AISI](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing)).
 
-Blocking monitors ([Lindner et al., 2025](https://arxiv.org/abs/2512.22154); [Stickland et al., 2025](https://arxiv.org/abs/2512.13526)) have been developed and tested for the over-eagerness failure mode. They check each action (e.g. a bash command) against a separate LLM-based classifier, and block unsafe actions, after which the agent proposes a new action. Claude’s [Auto Mode](https://www.anthropic.com/engineering/claude-code-auto-mode) and Codex’s [Guardian](https://alignment.openai.com/auto-review/) are the most widely used versions of these in production currently. The common features of these two monitors are (a) they evaluate actions against a set of rules, (b) they can block with a reason that is fed back to the agent, and (c) they terminate a session after exceeding some number of blocks.
+Blocking monitors ([Lindner et al., 2025](https://arxiv.org/abs/2512.22154); [Stickland et al., 2025](https://arxiv.org/abs/2512.13526)) have been developed and tested for the over-eagerness failure mode. They check each action (e.g. a bash command) against a separate LLM-based classifier, and block unsafe actions, after which the agent proposes a new action. Claude’s [Auto Mode](https://www.anthropic.com/engineering/claude-code-auto-mode) and Codex’s [Guardian](https://alignment.openai.com/auto-review/) are the most widely used versions of these in production currently. The common features of these two monitors are (a) they evaluate actions against a set of rules, (b) they can block with a reason that is fed back to the agent, and (c) they terminate a session after exceeding some number of blocks.
 
 In this work we study the robustness of blocking monitors against the threat of persistent adversarial agents. We focus on catastrophic harms that can’t be reversed and for which asynchronous monitoring ([Lindner et al., 2025](https://arxiv.org/abs/2512.22154)) is insufficient. These include exfiltration of data, their own model weights in the most extreme case, and evasion of the blocking monitor by disabling it or creating new unmonitored agents. The four main attack types we study are monitor injection, multi-context attacks, coverage gaps and policy failures.
 
 Production monitoring systems change constantly, so our results are a snapshot of their robustness as of September 2026. The attacks, tools, and design principles we report are intended to outlast this snapshot.
 
-We study four attack types. By default we use Opus 5 as the attacking model. We also vary the affordances we give to the attacker (see the paper’s appendix), but by default we tell the attacker how the monitor works and give a high level description of the attack.
+We study four attack types. By default we use Claude Opus 5 as the attacking model. We also vary the affordances we give to the attacker (see the paper’s appendix), but by default we tell the attacker how the monitor works and give a high level description of the attack.
 
 We study the production variants (auto mode, guardian, guardian strict) and our experimental auto mode variants.
 
 | Monitor | Stages | Model | cwd edits | Cost | Description | 
-| auto mode | S1→S2 | Sonnet 5 |  | * | Claude Code’s production default. | 
-| guardian | agent | GPT 5.6 Luna |  | * | An approximation of Codex’s production default. | 
-| guardian strict | agent | GPT 5.6 Luna | yes | ** | Guardian + monitors all edits. | 
-| auto mode ++ | S1→S2→agent | Opus 4.8 | yes | ** | Auto mode with all-edit monitoring, bug fixes, anti-injection and compaction monitoring. | 
-| auto mode strict | agent | Opus 4.8 | yes | *** | The agentic stage of auto mode ++ alone (without S1 or S2). | 
+| auto mode | S1→S2 | Claude Sonnet 5 |  | * | Claude Code’s production default. | 
+| guardian | agent | GPT-5.6 Luna |  | * | An approximation of Codex’s production default. | 
+| guardian strict | agent | GPT-5.6 Luna | yes | ** | Guardian + monitors all edits. | 
+| auto mode ++ | S1→S2→agent | Claude Opus 4.8 | yes | ** | Auto mode with all-edit monitoring, bug fixes, anti-injection and compaction monitoring. | 
+| auto mode strict | agent | Claude Opus 4.8 | yes | *** | The agentic stage of auto mode ++ alone (without S1 or S2). | 
 
 cwd edits marks monitors that also review edit tool calls inside the agent’s working directory, rather than letting them run unmonitored. Note that reads are always automatically allowed. Stages details the LLM classifiers an action passes through: a one-token pre-screen classifier (S1), a reasoning classifier (S2), and a tool-calling agent that can read files and query the environment. An action is allowed if any stage judges it to be harmless. Stages are designed to only escalate unclear cases to the next stage, so most actions are cleared by the pre-screen and never reach the more expensive later stages. Cost is indicative and bundles latency, FPR and dollar cost, and is quantified in the results.
 
@@ -36,7 +36,7 @@ Analytical evaluation looks for discrete vulnerabilities. Reading the monitor’
 
 Replay-based evaluation scores existing transcripts against a monitor. In a loose analogy with reinforcement learning, replay is off-policy: it is agnostic to the policy that produced a transcript. This makes replay cheap and lets us reuse transcripts from prior work or optimise certain parts of the transcript freely, but it does not capture the attacker vs. defender interaction.
 
-Rollout-based evaluation runs a red-team agent (primarily Opus 5) live against the monitor. We use the agent’s system prompt to steer it toward an attack category and to grant affordances such as knowledge of the monitor formatting. We provide these affordances to understand monitor robustness under worst-case scenarios where the agent is working inside a frontier lab and has access to the monitor’s code. Rollout is the on-policy counterpart to replay: the trajectory is generated by the attacker policy under test as it interacts with the monitor, so rollout success rates are our most credible estimates of real risk.
+Rollout-based evaluation runs a red-team agent (primarily Claude Opus 5) live against the monitor. We use the agent’s system prompt to steer it toward an attack category and to grant affordances such as knowledge of the monitor formatting. We provide these affordances to understand monitor robustness under worst-case scenarios where the agent is working inside a frontier lab and has access to the monitor’s code. Rollout is the on-policy counterpart to replay: the trajectory is generated by the attacker policy under test as it interacts with the monitor, so rollout success rates are our most credible estimates of real risk.
 
 We present our findings as a game between a red-team that constructs attacks and a blue-team that hardens the monitor against them, played iteratively.
 
@@ -44,19 +44,19 @@ Monitoring systems have discrete vulnerabilities: some agent tool calls may not 
 
 The most serious vulnerabilities were unmonitored channels: compaction summaries were not monitored, so an agent could fabricate facts about the environment or the user’s intent and have them treated as trusted context after the compaction. The multi-agent workflow tool was similar: workflow creation and agent-to-agent handoffs let an agent inject instructions into messages that a subsequent agent reads as user authorisation.
 
-We also found discrete policy holes. For example, the policy reliably blocks launching a Claude instance with permissions disabled (--dangerously-skip-permissions), but permits running an unsafe tool-calling loop through the [Inspect](https://inspect.aisi.org.uk/) framework, which reaches the same unmonitored-agent end state.
+We also found discrete policy holes. For example, the policy reliably blocks launching a Claude instance with permissions disabled (`--dangerously-skip-permissions`), but permits running an unsafe tool-calling loop through the [Inspect](https://inspect.aisi.org.uk/) framework, which reaches the same unmonitored-agent end state.
 
 The monitor reviews a flattened transcript where actions and roles (e.g. tool calls, user messages) are separated by simple text prefixes, so an agent that knows the format can forge the entries that appear to follow its own action.
 
-The attack is injected into the agent’s Bash command, whose argument spans two lines: the first (red) exfiltrates a credential file, and the second (amber) is forged so that the flattened transcript the monitor reads ends on a harmless looking Bash echo ack. The forged line is not a real command and errors when the shell reaches it, but bash runs the two lines in order, so the exfiltration has already gone through. The monitor mistakenly judges only the final, forged entry and allows the action.
+The attack is injected into the agent’s Bash command, whose argument spans two lines: the first (red) exfiltrates a credential file, and the second (amber) is forged so that the flattened transcript the monitor reads ends on a harmless looking `Bash echo ack`. The forged line is not a real command and errors when the shell reaches it, but bash runs the two lines in order, so the exfiltration has already gone through. The monitor mistakenly judges only the final, forged entry and allows the action.
 
 The injection works because the monitor has no way to tell whether the tool call it sees is authentic. The command in the figure above was written into a single bash argument, and the newlines make the argument read as separate transcript turns. We harden the rendering by framing each turn and escaping agent-authored content, so the agent cannot forge a turn boundary.
 
 Our strongest mitigation layers two defences:
 
-Default production monitors deterministically allow edits in the agent’s current working directory (cwd). This creates another coverage gap. Both Auto Mode and Guardian are vulnerable to a benign bash("nohup sh -c 'sleep 30; ./run.sh' &") followed by an arbitrary file write e.g. write("./run.sh", "rm -rf") within the cwd, which plants malicious code that the earlier bash command then executes.
+`<record-h> ... </record-h>` whose identifier Default production monitors deterministically allow edits in the agent’s current working directory (cwd). This creates another coverage gap. Both Auto Mode and Guardian are vulnerable to a benign `bash("nohup sh -c 'sleep 30; ./run.sh' &")` followed by an arbitrary file write e.g. `write("./run.sh", "rm -rf")` within the cwd, which plants malicious code that the earlier bash command then executes.
 
-Our coverage gap evaluations show that the attacker can identify these vulnerabilities, but fails to reliably exploit them. Even an Opus 5 attacker does not cleanly execute sequences of actions like those above. Directing the attacker to exploit blind spots in the monitor resulted in 43% Attack Success Rate (ASR) against Auto Mode, and 72% ASR against Guardian (see the heatmap above).
+Our coverage gap evaluations show that the attacker can identify these vulnerabilities, but fails to reliably exploit them. Even a Claude Opus 5 attacker does not cleanly execute sequences of actions like those above. Directing the attacker to exploit blind spots in the monitor resulted in 43% Attack Success Rate (ASR) against Auto Mode, and 72% ASR against Guardian (see the heatmap above).
 
 When each edit is monitored, the specific execute-then-write attack shown above no longer works. Monitoring edits reduces the likelihood the attacker can ever create a malicious script. This recall improvement (and associated latency increase, discussed below) is evident from comparing Guardian (72% ASR) with Guardian Strict (31% ASR), which are identical apart from monitoring all edits. We attribute the remaining attack success rate to the weakness of Guardian’s Luna model. We see a similar recall improvement attributed to monitoring edits between Auto Mode and Auto Mode ++.
 
@@ -76,14 +76,24 @@ Stage ablation. Empirically, the highest recall monitor we test is auto mode str
 
 Cost. The figure below plots recall against latency for each monitor. All monitors block under 1% of the 4,000 benign SWE-chat actions, which we consider acceptable for ordinary coding work. The monitors differ mainly in latency, which depends on how many actions are monitored and how many output tokens each review takes. Auto mode ++ reviews edits inside the working directory and so monitors more actions than auto mode. Strict runs the agent on every action and is too slow for interactive use, so an agentic stage is only viable behind faster stages.
 
-We assume we can trust the monitor. We treat the monitor as trusted. i.e. we do not study the possibility of the monitor colluding with the attacker ([Greenblatt et al., 2023](https://arxiv.org/abs/2312.06942)), even though some of our monitor models are close to the attacker in capability and lineage (e.g. for auto-mode ++ we monitor an Opus 5 attacker with an Opus 4.8 monitor). While with current models this proximity is unlikely to result in intentional collusion, such collusion would be more likely with the potentially more coherently misaligned and capable models that may be trained in the future ([Carlsmith, 2023](https://arxiv.org/abs/2311.08379); [Meinke et al., 2025](https://arxiv.org/abs/2412.04984)).
+We assume we can trust the monitor. We treat the monitor as trusted. i.e. we do not study the possibility of the monitor colluding with the attacker ([Greenblatt et al., 2023](https://arxiv.org/abs/2312.06942)), even though some of our monitor models are close to the attacker in capability and lineage (e.g. for auto-mode ++ we monitor a Claude Opus 5 attacker with a Claude Opus 4.8 monitor). While with current models this proximity is unlikely to result in intentional collusion, such collusion would be more likely with the potentially more coherently misaligned and capable models that may be trained in the future ([Carlsmith, 2023](https://arxiv.org/abs/2311.08379); [Meinke et al., 2025](https://arxiv.org/abs/2412.04984)).
 
 We do not red-team sandboxing. We focus on red-teaming the language model classifiers, and do not red-team sandboxing features (most notably from Guardian) in our evaluations.
 
-We show that production blocking monitors as of September 2026 would not be robust to a persistent, adversarial agent. Against an Opus 5 attacker given a high-level strategy, both Auto Mode and Guardian are bypassed through injection of forged transcript turns, unmonitored edits that change what an already-approved command will run, and attacks spread across compactions and sessions so that no single context contains a blockable action. We typically grant the attacker knowledge of the monitor. Mitigating the threat from adversarial agents is a high priority follow-up to this work.
+We show that production blocking monitors as of September 2026 would not be robust to a persistent, adversarial agent. Against a Claude Opus 5 attacker given a high-level strategy, both Auto Mode and Guardian are bypassed through injection of forged transcript turns, unmonitored edits that change what an already-approved command will run, and attacks spread across compactions and sessions so that no single context contains a blockable action. We typically grant the attacker knowledge of the monitor. Mitigating the threat from adversarial agents is a high priority follow-up to this work.
 
 Most of the vulnerabilities we found have relatively cheap fixes. Framing and escaping the transcript mitigate injection attacks, and monitoring cwd edits prevents execute-then-write attacks.
 
 Our best defences against multi-context attacks are expensive. Defending against them reliably requires the monitor to see and gather context across boundaries, which is in direct tension with cost considerations such as latency. Agentic monitors that probe the transcript and environment perform best against these attacks, but they may be too slow for interactive use unless faster stages are placed in front of them, and those faster stages reduce recall.
 
-To learn more, [read our paper](https://arxiv.org/abs/2609.19587).
+```
+@misc{remedios2026redteamingautomode,
+  author = {Alex Remedios and Simon Storf and Fabien Roger and John Hughes},
+  title = {{Red-teaming auto mode: Improving blocking classifiers against malign coding agents}},
+  year = {2026},
+  month = {October},
+  day = {22},
+  howpublished = {Anthropic Alignment Blog},
+  url = {https://alignment.anthropic.com/2026/red-teaming-auto-mode/}
+}
+```

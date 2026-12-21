@@ -1,0 +1,97 @@
+# Web-based agent collaboration with dots
+
+> For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
+
+As people delegate more tasks to proactive assistants, your site’s agent might hear from a customer one day and their [dot](https://learn.chatgpt.com/docs/dots) the next. For example, someone browsing an e-commerce store might ask, “Is this in stock?” If the answer is no, they can tell their dot, “Check again tomorrow and buy it if the price hasn’t changed.”
+
+
+
+> Illustration: Two dots face each other, one wearing a beret and the other wearing glasses and a bow tie.
+
+
+
+If you own a site, what does your agent need to remember about that first visit? When the dot comes back, your agent can check today’s price and availability. But the dot also needs the price the customer saw yesterday to know whether it can place the order or needs to ask first.
+
+As an example, we’ll look at how a dot and a site’s agent use WebMCP to book an appointment over two visits.
+
+## What each agent knows
+
+The dot knows when the customer can make it to an appointment and whether they’re willing to pay a fee. Your site’s agent can check which times are still open and what they cost. The two agents can also work together to resolve a billing question or get an insurance quote.
+
+| Customer request                                                 | Business goal            | How your site’s agent helps                                                              |
+| ---------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------- |
+| “Book me a time Thursday after 5 if there’s no fee.”             | Fewer abandoned requests | Saves the request so the customer’s assistant can check again if Thursday is full.       |
+| “Can you help me with a charge I don’t recognize?”               | Faster support           | Routes the case to the right team with a summary of what the customer has already tried. |
+| “Get me a handful of auto insurance quotes for my new DeLorean.” | Faster quoting           | Gathers the information insurers need to quote a policy.                                 |
+
+## A Thursday evening appointment
+
+If you’ve ever refreshed a booking page hoping for a cancellation, you might add one more sentence to the first request in the table.
+
+> Book me an appointment this Thursday after 5 p.m. if there’s no fee. If nothing’s open, try again tomorrow.
+
+Your posted hours tell the dot that you take appointments on Thursday evenings. If you use [robots.txt](https://www.rfc-editor.org/rfc/rfc9309.html), make sure crawlers can read that page.
+
+For _this_ Thursday, though, the dot needs to know what’s still open. It follows the link to your booking page, where your agent can check the live schedule.
+
+### How your agent’s answer shapes the next visit
+
+If you called the office and heard “No evening appointments,” you’d probably ask whether they meant this Thursday or every Thursday. Your agent can spare the dot that follow-up. “This Thursday evening is full” tells it that a cancellation could change the answer.
+
+The customer has already asked the dot to try again tomorrow. If your agent saves the conversation, the dot can come back and ask, “Any openings now?”
+
+<figure>
+  
+
+[Alfred checks Thursday’s schedule, returns with conversation ID c42, and books a 6 p.m. appointment with no fee. The customer receives confirmation B1.](https://cdn.openai.com/devhub/blog/webmcp-with-dots/booking.webm)
+
+
+  <figcaption class="mt-3 text-center text-sm text-secondary">
+    Figure 1. In this scripted browser test, the dot checks twice through WebMCP
+    and books on the customer’s terms.
+  </figcaption>
+</figure>
+
+### When a time opens up
+
+The next day, the customer’s dot passes back the conversation ID your agent returned on the first visit. Your site verifies that the dot can access the saved request, and your agent checks the schedule again. A 6 p.m. appointment has opened up with no fee, so your agent sends back a booking link.
+
+At checkout, your site verifies that the customer authorized the dot to book on those terms. If a fee now applies, the dot asks for approval. Even when the terms match, your site or the [dot’s settings](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) may require confirmation. Once the dot books, it sends the customer the confirmation. If it retries, your site returns the same booking.
+
+## Where WebMCP fits
+
+The proposed [WebMCP](https://webmachinelearning.github.io/webmcp/) browser API lets a site offer [tools to compatible assistants](/codex/webmcp). In this example, we give the dot a single tool, `message_agent`, that puts it in touch with the same agent a customer would reach through chat.
+
+That lets the site’s agent decide when to check the schedule and when to involve the booking service. The dot can ask about Thursday without knowing anything about how the site stores appointments.
+
+<figure>
+  
+
+> Illustration: The customer’s dot calls message_agent through WebMCP in the browser. On your server, your site’s agent selects approved tools. It can read the live schedule and ask the booking service to verify permission before booking. Each service returns its answer through the agent.
+
+
+  <figcaption class="mt-3 text-center text-sm text-secondary">
+    Figure 2. Your site’s agent chooses which services to use. Your booking
+    service checks what the customer authorized.
+  </figcaption>
+</figure>
+
+### How the dot picks up the conversation
+
+There’s a reason we make `conversation_id` optional when we [register the WebMCP tool](/codex/webmcp#add-webmcp-to-your-website). The first time the dot calls `message_agent`, it doesn’t have one yet. In the demo, `/api/chat` returns `c42` with the first reply.
+
+The next day, the dot sends `c42` along with “Any openings now?” The ID tells your server which conversation to look up. The server still has to verify that the dot can access it.
+
+## What the first visit can’t tell you
+
+Suppose the dot heard “No evening appointments,” concluded that the office always closes at 5, and never came back. In your booking data, that first visit would look exactly like the one in the demo.
+
+That’s why we’d want to watch a dot try the task on the site as it works today. The completion rate tells us how often it succeeds. Reading the conversation helps us pinpoint where it got stuck.
+
+We’d try an A/B test with WebMCP added just for that exchange. Registering a tool doesn’t guarantee an assistant will use it, so it’s worth checking in the dot’s browser. Can it find the tool, call it, make sense of the reply, and follow up?
+
+For this example, we’d look at the share of customers who found no openings on their first visit but booked within a week. How does that number compare for customers whose assistants followed up and those whose assistants didn’t?
+
+A 6 p.m. appointment with a fee would still count as a booking, even if the customer never agreed to pay it. So we’d also check whether the dot stuck to the customer’s terms and whether a retry led to a duplicate booking or charge.
+
+To learn more about dots, visit our [dots training page](https://learn.chatgpt.com/training/dots).

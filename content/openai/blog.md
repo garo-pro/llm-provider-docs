@@ -50,5 +50,6 @@ Each post has a Markdown twin at `/blog/<slug>.md`.
 - [Updates for developers building with voice](https://developers.openai.com/blog/updates-audio-models.md): New audio model snapshots and broader access to Custom Voices for production voice apps.
 - [Using Codex for education at Dagster Labs](https://developers.openai.com/blog/codex-for-documentation-dagster.md): Learn how Dagster uses Codex in their open-source projects to accelerate documentation, translate content across mediums, and even measure how complete their docs are.
 - [Using skills to accelerate OSS maintenance](https://developers.openai.com/blog/skills-agents-sdk.md): Using skills and GitHub Actions to optimize Codex workflows in the OpenAI Agents SDK repos.
+- [Web-based agent collaboration with dots](https://developers.openai.com/blog/webmcp-with-dots.md): Using WebMCP to help a customer’s dot return to your site and finish booking an appointment on the customer’s terms.
 - [What makes a great ChatGPT app](https://developers.openai.com/blog/what-makes-a-great-chatgpt-app.md): How to build capabilities that make conversations better.
 - [Why we built the Responses API](https://developers.openai.com/blog/responses-api.md): How the Responses API unlocks persistent reasoning, hosted tools, and multimodal workflows for GPT-5.

@@ -4,6 +4,7 @@
 
 > Curated codex resources for OpenAI developers.
 
+- [GPT-6.3 Astra for Developers](https://www.youtube.com/watch?v=rULRmRt6UT0): Explore GPT-6.3 Astra in Codex and the OpenAI API with demos of coding, persistent mode, 3D modeling, frontend design, and native audio and video understanding.
 - [OpenAI Developers plugin](/learn/developers-codex-plugin): Install and use the OpenAI Developers plugin in Codex, Claude Code, or Cursor.
 - [Codex for (almost) everything](https://www.youtube.com/watch?v=Lm7-yFZ5fZQ): See the latest Codex app updates for working across more of the software development lifecycle.
 - [Codex Prompting Guide](/cookbook/examples/gpt-5/codex_prompting_guide): Codex models advance the frontier of intelligence and efficiency and our recommended agentic coding model. Follow this guide closely to ensure you’re getting th

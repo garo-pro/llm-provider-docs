@@ -2,6 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
+- [Web-based agent collaboration with dots](/blog/webmcp-with-dots.md): Using WebMCP to help a customer’s dot return to your site and finish booking an appointment on the customer’s terms.
 - [Meet the winners of OpenAI Build Week](/blog/build-week-winners.md): From a short-staffed veterinary clinic to speech accessibility, spatial audio, and ancient machines, the winning projects started with problems their builders knew well.
 - [Making private MCP servers reachable without making them public](/blog/connect-private-mcp-servers-to-openai-products.md): How we preserved private network boundaries while supporting MCP streaming, authentication, and an inspectable client.
 - [Designing delightful frontends with GPT-5.4](/blog/designing-delightful-frontends-with-gpt-5-4.md): Practical techniques for steering GPT-5.4 toward polished, production-ready frontend designs.

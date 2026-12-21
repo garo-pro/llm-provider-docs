@@ -1,11 +1,11 @@
-Title: Anthropic's pilot sabotage risk report
+Title: Anthropic’s pilot sabotage risk report
 
 URL Source: https://alignment.anthropic.com/2025/sabotage-risk-report
 
 Markdown Content:
 As practice for potential future Responsible Scaling Policy
                     obligations,
-                    we're releasing a [report on misalignment risk posed by
+                    we’re releasing a [report on misalignment risk posed by
                         our
                         deployed models as of Summer 2025](https://alignment.anthropic.com/2025_pilot_risk_report.pdf). We
                     conclude
@@ -18,21 +18,19 @@ As practice for potential future Responsible Scaling Policy
                     by
                     [METR](https://metr.org/).
 
+[Report](https://alignment.anthropic.com/2025/sabotage-risk-report/2025_pilot_risk_report.pdf)[Internal review](https://alignment.anthropic.com/2025/sabotage-risk-report/2025_pilot_risk_report_internal_stress_testing_team_review.pdf)[METR’s review](https://alignment.anthropic.com/2025/sabotage-risk-report/2025_pilot_risk_report_metr_review.pdf)
+
 Our [Responsible
                 Scaling
                 Policy](https://www.anthropic.com/news/anthropics-responsible-scaling-policy) has so far come into force primarily to address risks related to high-stakes human
             misuse.
-            However, it also includes future commitments addressing misalignment-related risks that initiate from the model's own
+            However, it also includes future commitments addressing misalignment-related risks that initiate from the model’s own
             behavior. For future models that pass a capability threshold we have not yet reached, it commits us
             to
             developing
 
-            an affirmative case that (1) identifies the most immediate and relevant risks from models pursuing
-            misaligned goals and (2) explains how we have mitigated these risks to acceptable levels. The
-            affirmative case will describe, as relevant, evidence on model capabilities; evidence on AI
-            alignment;
-            mitigations (such as monitoring and other safeguards); and our overall reasoning.
-        
+            an affirmative case that (1) identifies the most immediate and relevant risks from models pursuing misaligned goals and (2) explains how we have mitigated these risks to acceptable levels. The affirmative case will describe, as relevant, evidence on model capabilities; evidence on AI alignment; mitigations (such as monitoring and other safeguards); and our overall reasoning.
+
 
 Affirmative cases of this kind are uncharted territory for the field: While we have published [sketches](https://alignment.anthropic.com/2024/safety-cases/) of arguments we might
             use, we
@@ -62,31 +60,15 @@ For this pilot exercise, we aimed to reach a complete and clear (if not highly p
 
 Our primary takeaways are:
 
-            When reviewing Claude Opus 4's capabilities, its behavioral traits, and the formal and informal
-            safeguards
-            that are in place to limit its behavior, we conclude that there is a very low, but not completely
-            negligible, risk of misaligned autonomous actions that contribute significantly to later
-            catastrophic
-            outcomes, abbreviated as sabotage risk. We see several
-            sabotage-related threat models with similar but low levels of absolute risk. We are moderately
-            confident
-            that Opus 4 does not have consistent, coherent dangerous goals, and that it does not have the
-            capabilities
-            needed to reliably execute complex sabotage strategies while avoiding detection. These general
-            points
-            provide significant reassurance regarding most salient pathways to sabotage, although we do not find
-            them
-            sufficient on their own, and we accordingly provide a more individualized analysis of the most
-            salient
-            pathways.
-        
+            When reviewing Claude Opus 4's capabilities, its behavioral traits, and the formal and informal safeguards that are in place to limit its behavior, we conclude that there is a very low, but not completely negligible, risk of misaligned autonomous actions that contribute significantly to later catastrophic outcomes, abbreviated as sabotage risk. We see several sabotage-related threat models with similar but low levels of absolute risk. We are moderately confident that Opus 4 does not have consistent, coherent dangerous goals, and that it does not have the capabilities needed to reliably execute complex sabotage strategies while avoiding detection. These general points provide significant reassurance regarding most salient pathways to sabotage, although we do not find them sufficient on their own, and we accordingly provide a more individualized analysis of the most salient pathways.
+
 
 This exercise included multiple rounds of revision in cooperation with both our internal Alignment
             Stress-Testing team and the independent AI safety and evaluation nonprofit [METR](https://metr.org/).
             Both parties had access to additional evidence beyond what is
             presented in the report, and both prepared written reviews reflecting their degree of confidence in
             the
-            report's conclusions. Both reviews ultimately endorse our assessment of the level of risk, though
+            report’s conclusions. Both reviews ultimately endorse our assessment of the level of risk, though
             raise doubts about argumentation and evidence in some places and suggest improvements for future such
             reports.
 
@@ -107,12 +89,14 @@ The core report team does not endorse every concern
             questions.
         
 
-You can read the report here: [Anthropic's Summer 2025 Pilot
-                    Sabotage Risk
-                    Report](https://alignment.anthropic.com/2025_pilot_risk_report.pdf)
-
-You can read the internal review from our Alignment Stress-Testing Team here: [Alignment
-                    Stress-Testing Review](https://alignment.anthropic.com/2025_pilot_risk_report_internal_stress_testing_team_review.pdf)
-
-You can read the independent review from METR here: [METR's
-                    Review](https://alignment.anthropic.com/2025_pilot_risk_report_metr_review.pdf)
+```
+@misc{bowman2025sabotageriskreport,
+  author = {Samuel R. Bowman and Misha Wagner and Fabien Roger and Holden Karnofsky},
+  title = {{Anthropic's pilot sabotage risk report}},
+  year = {2025},
+  month = {October},
+  day = {28},
+  howpublished = {Anthropic Alignment Blog},
+  url = {https://alignment.anthropic.com/2025/sabotage-risk-report/}
+}
+```

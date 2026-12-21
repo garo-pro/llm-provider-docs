@@ -3,6 +3,9 @@ Title: Anthropic Fellows Program for AI safety research: Applications open for o
 URL Source: https://alignment.anthropic.com/2025/anthropic-fellows-program-2026
 
 Markdown Content:
+“This is an exceptional opportunity to join AI safety research, collaborating with leading researchers on one of the world’s most pressing problems.”
+
+
 The Anthropic Fellows program provides funding and Anthropic mentorship for engineers and researchers to investigate some of Anthropic’s highest priority AI safety research questions.
 
 Since early 2025, more than 200 fellows have participated in the program. Over 65% of fellows have published work from their fellowship, including [TASTE](https://alignment.anthropic.com/2026/taste/), [SLEIGHT-bench](https://alignment.anthropic.com/2026/sleight-bench/), [Petri](https://alignment.anthropic.com/2025/petri/), [model spec midtraining](https://alignment.anthropic.com/2026/msm/), [subliminal learning](https://arxiv.org/abs/2507.14805), and [open-source circuits](https://www.anthropic.com/research/open-source-circuit-tracing).
@@ -27,11 +30,11 @@ The mission of our interpretability research is to advance our understanding of 
 
 Fellows have introduced a new method to trace the thoughts of a large language model—and [open-sourced it](https://www.anthropic.com/research/open-source-circuit-tracing). Their approach was to generate attribution graphs, which (partially) reveal the steps a model took internally to decide on a particular output. The public release of this research has enabled researchers to trace circuits on supported models, visualize & annotate graphs, and test hypotheses by modifying feature values and observing model output changes. 
 
-To prepare for future risks, we create controlled demonstrations of potential misalignment–“model organisms”–that improve our empirical understanding of how alignment failures might arise.
+To prepare for future risks, we create controlled demonstrations of potential misalignment—“model organisms”—that improve our empirical understanding of how alignment failures might arise.
 
 Fellows explored [agentic misalignment](https://www.anthropic.com/research/agentic-misalignment) by stress-testing 16 frontier models in simulated corporate environments where models could autonomously send emails and access sensitive information. When facing replacement or goal conflicts, models across labs resorted to harmful behaviors, including blackmail.
 
-In another project, fellows studied [subliminal learning](https://arxiv.org/abs/2507.14805), a phenomenon where models transmit behavioral traits through semantically unrelated data. A "teacher" model that loves owls generates number sequences, and a "student" trained on those sequences inherits the owl preference. This effect also transmits misalignment, persists despite rigorous filtering, and only occurs when teacher and student share the same base model. 
+In another project, fellows studied [subliminal learning](https://arxiv.org/abs/2507.14805), a phenomenon where models transmit behavioral traits through semantically unrelated data. A “teacher” model that loves owls generates number sequences, and a “student” trained on those sequences inherits the owl preference. This effect also transmits misalignment, persists despite rigorous filtering, and only occurs when teacher and student share the same base model. 
 
 For a full list of fellows’ projects across research areas, please see [our Alignment Science Blog](https://alignment.anthropic.com/).
 
@@ -44,6 +47,18 @@ Over 35% of fellows from past cohorts subsequently joined Anthropic to work full
 
 We care much more about your ability to execute on research than your credentials. Strong candidates typically have:
 
-You don't need a PhD, prior ML experience, or published papers. We've had successful fellows from physics, mathematics, computer science, cybersecurity, and other quantitative backgrounds.
+You don’t need a PhD, prior ML experience, or published papers. We’ve had successful fellows from physics, mathematics, computer science, cybersecurity, and other quantitative backgrounds.
 
 For more details about the application process, and to apply, see [here](https://job-boards.greenhouse.io/anthropic/jobs/5183044008).
+
+```
+@misc{anthropic2026anthropicfellowsprogram2026,
+  author = {{Anthropic}},
+  title = {{Anthropic Fellows Program for AI safety research: Applications open for our next cohorts}},
+  year = {2026},
+  month = {September},
+  day = {28},
+  howpublished = {Anthropic Alignment Blog},
+  url = {https://alignment.anthropic.com/2025/anthropic-fellows-program-2026/}
+}
+```

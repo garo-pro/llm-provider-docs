@@ -4,6 +4,7 @@
 
 > Curated videos resources for OpenAI developers.
 
+- [GPT-6.3 Astra for Developers](https://www.youtube.com/watch?v=rULRmRt6UT0): Explore GPT-6.3 Astra in Codex and the OpenAI API with demos of coding, persistent mode, 3D modeling, frontend design, and native audio and video understanding.
 - [Codex for (almost) everything](https://www.youtube.com/watch?v=Lm7-yFZ5fZQ): See the latest Codex app updates for working across more of the software development lifecycle.
 - [Introducing the Codex app](https://www.youtube.com/watch?v=HFM3se4lNiw): See the Codex app in action and how it helps you build and ship faster.
 - [Codex in JetBrains IDEs](https://www.youtube.com/watch?v=1XkVsE9-ZK4): How to use Codex inside JetBrains IDEs like Rider, IntelliJ, PyCharm, and WebStorm.

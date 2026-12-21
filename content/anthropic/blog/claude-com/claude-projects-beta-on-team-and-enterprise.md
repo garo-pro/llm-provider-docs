@@ -40,7 +40,7 @@ Projects aren't available to some organizations, including those with the HIPAA-
 
 As the Project coordinator setting rolls out, Owners can turn on projects in [Organization settings > Projects (opens in new tab)](https://claude.ai/admin-settings/projects). 
 
-A project uses plan limits faster than a single chat does. Use is billed by where the project was created (as Cowork from the Chat tab or as Claude Code from the Code tab), and prices don't change on either plan. On Enterprise, project tags (in beta), like cost codes, can be added to new projects by the member who created them, with some limits, and projects upgraded after November 30 keep their tags.
+A project uses plan limits faster than a single chat does. Use is billed by where the project was created (as Cowork from the Chat tab or as Claude Code from the Code tab), and prices don't change on either plan. On Enterprise, project tags, like cost codes, can be added to new projects by the member who created them, with some limits, and projects upgraded after November 30 keep their tags.
 
 ## Getting started
 

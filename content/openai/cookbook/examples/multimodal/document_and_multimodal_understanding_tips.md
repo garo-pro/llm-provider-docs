@@ -68,23 +68,23 @@ Use this as a starting point. A good rule of thumb is to start simple, then adju
 
 ## Setup
 
-Before running this notebook, make sure you have `OPENAI_API_KEY` set in your environment. If you don’t have an API key yet, you can create one at [platform.openai.com](https://platform.openai.com/api-keys).
+Start in `examples/multimodal` with Python 3.11 or later. Install the dependencies in the notebook kernel’s environment.
 
 ```bash
-export OPENAI_API_KEY="your_api_key_here"
+python -m pip install "openai>=3.72.0" "pillow>=13.0.0" "ipython>=9.19.1"
 ```
 
-If needed, install the notebook dependencies:
+Run `python test_document_understanding.py` to check the seven requests and the image crop locally with mocked responses. This test needs no API key.
 
-```bash
-pip install --upgrade openai pillow
-```
+For a live run, set `OPENAI_API_KEY` in your environment before starting the kernel. Running all cells makes seven Responses API requests and uses Code Interpreter, which can incur charges. Use only documents you have permission to upload.
+
+The form uploaded through the [Files API](https://developers.openai.com/api/reference/resources/files/methods/create/) expires after one hour. The example sends the crop as an inline PNG without writing a temporary image file. The displayed crop and extracted text can remain in saved cell outputs after the upload expires. Before sharing the notebook, clear its outputs and save the copy you intend to share.
 
 ```python
 import base64
 import json
 import mimetypes
-import tempfile
+from io import BytesIO
 from pathlib import Path
 
 from IPython.display import Markdown, display
@@ -510,7 +510,11 @@ Return JSON only.
 
 police_form_path = "../../examples/multimodal/images/police_form.png"
 with Path(police_form_path).open("rb") as asset_file:
-    uploaded_file = client.files.create(file=asset_file, purpose="user_data")
+    uploaded_file = client.files.create(
+        file=asset_file,
+        purpose="user_data",
+        expires_after={"anchor": "created_at", "seconds": 3600},
+    )
 
 bbox_schema = {
     "type": "object",
@@ -669,10 +673,9 @@ crop = source_image.crop(
     )
 )
 
-tmp = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
-crop_path = Path(tmp.name)
-tmp.close()
-crop.save(crop_path)
+with BytesIO() as buffer:
+    crop.save(buffer, format="PNG")
+    encoded_crop = base64.b64encode(buffer.getvalue()).decode("ascii")
 
 display(crop)
 
@@ -704,7 +707,7 @@ crop_response = client.responses.create(
                 {"type": "input_text", "text": crop_prompt},
                 {
                     "type": "input_image",
-                    "image_url": image_to_data_url(crop_path),
+                    "image_url": f"data:image/png;base64,{encoded_crop}",
                     "detail": "original",
                 },
             ],

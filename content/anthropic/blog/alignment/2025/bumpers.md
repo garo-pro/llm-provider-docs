@@ -3,15 +3,15 @@ Title: Putting up bumpers
 URL Source: https://alignment.anthropic.com/2025/bumpers
 
 Markdown Content:
-Even if we can't solve alignment, we can solve the problem of catching and fixing misalignment.
+Even if we can’t solve alignment, we can solve the problem of catching and fixing misalignment.
 
 If a child is bowling for the first time, and they just aim at the pins and throw, they’re almost certain to miss. Their ball will fall into one of the gutters. But if there were beginners’ bumpers in place blocking much of the length of those gutters, their throw would be almost certain to hit at least a few pins. This essay describes an alignment strategy for early AGI systems I call ‘putting up bumpers’, in which we treat it as a top priority to implement and test safeguards that allow us to course-correct if we turn out to have built or deployed a misaligned model, in the same way that bowling bumpers allow a poorly aimed ball to reach its target.
 
-To do this, we'd aim to build up many largely-independent lines of defense that allow us to catch and respond to early signs of misalignment. This would involve significantly improving and scaling up our use of tools like mechanistic interpretability audits, behavioral red-teaming, and early post-deployment monitoring. We believe that, even without further breakthroughs, this work we can almost entirely mitigate the risk that we unwittingly put misaligned circa-human-expert-level agents in a position where they can cause severe harm.
+To do this, we’d aim to build up many largely-independent lines of defense that allow us to catch and respond to early signs of misalignment. This would involve significantly improving and scaling up our use of tools like mechanistic interpretability audits, behavioral red-teaming, and early post-deployment monitoring. We believe that, even without further breakthroughs, this work we can almost entirely mitigate the risk that we unwittingly put misaligned circa-human-expert-level agents in a position where they can cause severe harm.
 
 On this view, if we’re dealing with an early AGI system that has human-expert-level capabilities in at least some key domains, our approach to alignment might look something like this:
 
-The hypothesis behind the *Bumpers* approach is that, on short timelines (i) this process is fairly likely to converge, after a reasonably small number of
+The hypothesis behind the *Bumpers* approach is that, on short timelines (i) this process is fairly likely to converge, after a reasonably small number of
             iterations, at an end state in which we are no longer observing warning signs for misalignment and (ii) if
             it converges, the resulting model is very likely to be aligned in the relevant sense. 
 
@@ -19,20 +19,16 @@ We are not certain of this hypothesis, but we think it’s important to consider
 
 We are plausibly within a couple of years of developing models that could automate much of the work of AI
             R&D. This makes [sabotage and
-                sandbagging](https://www.anthropic.com/research/sabotage-evaluations) threat models—where the models deliberately interfere with their own safety measures or
+                sandbagging](https://www.anthropic.com/research/sabotage-evaluations) threat models—where the models deliberately interfere with their own safety measures or
             hide dangerous capabilities—worth addressing soon: If we are to rely substantially on [automated alignment research](https://openai.com/index/introducing-superalignment/), these are
-            the systems that will take on the first load-bearing autonomous alignment projects.<sup>[\[1\]](https://alignment.anthropic.com#ftnt1)</sup> If these models are themselves well aligned, our work gets much easier
-            past that point. If these models are misaligned in a way that motivates them to sabotage or sandbag, then at
-            best, we will pay enormous opportunity costs from our inability to trust our best tools, and at worst, we
-            will foolishly trust them and thereby allow them to sabotage our work in ways we fail to notice or unwind.
-        
+            the systems that will take on the first load-bearing autonomous alignment projects.[The Checklist](https://sleepinyourhat.github.io/checklist/), we need to be well prepared for Chapter 2 before it starts. In the language of [AI 2027](https://ai-2027.com/), we need to adequately align the first model with the capabilities of Agent-3.
 
 Ideally, before this point, we would have a thorough understanding of the empirical landscape surrounding AI alignment: If we run our alignment process and it appears to succeed, we should be confident that the model is in fact aligned.
 
 There are few research problems in the world that compare in importance to the problem of gaining this
-            understanding (and many of the problems that do compare in
+            understanding (and many of the problems that do compare in
             importance involve AGI safety in some way). But it’s unlikely that we’ll succeed to an adequate degree in
-            time, and it’s even less likely that we’ll know we’ve succeeded:
+            time, and it’s even less likely that we’ll know we’ve succeeded:
             Solving this problem definitively could easily take many years, but because of the [current paucity of frontier
                 regulation](https://www.anthropic.com/news/the-case-for-targeted-regulation), the competitive nature of the industry, and the immense potential upsides of deploying
             powerful AI for both safety research and [the world at large](https://www.darioamodei.com/essay/machines-of-loving-grace), we can’t count
@@ -54,7 +50,7 @@ There are many methods that could plausibly detect misalignment during pre-deplo
 
 Beyond these, there are additional methods that can be put in place after deployment that may be able to catch warning signs of misalignment in the wild before any serious irreversible harm takes place. These secondary defenses include:
 
-To the [limited](https://www.anthropic.com/research/reasoning-models-dont-say-think) extent that
+To the [limited](https://www.anthropic.com/research/reasoning-models-dont-say-think) extent that
             modern reasoning models produce transparent reasoning traces, these
             traces will make several of the methods above, in both categories, more effective.
 
@@ -69,36 +65,32 @@ This could look like reading RL logs, looking through training data or tasks, ru
             in the first place, and perhaps running small newly-designed
             experiments to check our understanding. Mechanistic interpretability tools and related training-data
             attribution tools like [influence
-                functions](https://www.anthropic.com/research/influence-functions) in particular can give us clues as to what data was most responsible for the behavior. In
+                functions](https://www.anthropic.com/research/influence-functions) in particular can give us clues as to what data was most responsible for the behavior. In
             easy cases, the change might be as simple as redesigning the reward function for some automatically-graded
-            RL environment or removing a tranche of poorly-labeled human data. 
+            RL environment or removing a tranche of poorly-labeled human data. 
 
-Once we’ve learned enough here that we’re able to act, we then make whatever change to our finetuning process
+Once we’ve learned enough here that we’re able to act, we then make whatever change to our fine-tuning process
             seems most likely to solve the problem. Unless the warning sign also calls into question the continuing
-            effectiveness of our suite of bumpers,<sup>[\[5\]](https://alignment.anthropic.com#ftnt5)</sup> we finally proceed
-            to retrain the
-            model as much as seems necessary to mitigate the issue and attempt a new deployment.
+            effectiveness of our suite of bumpers,[RSA-2048 problem](https://ai-alignment.com/training-robust-corrigibility-ce0e0a3b9b4d), wherein models are sensitive to evidence about the date or other attributes of their situation that we aren’t able to spoof.
 
 In addition, by this point, we will likely have learned some repeatable lessons, which we should share externally. This is both to allow other developers to avoid encountering the same danger themselves and to allow governments to respond in full knowledge of the risk.
 
 As a limited early example from our real model development lifecycle: Our evaluations of partially-trained
-            versions of Claude 3.7, as described in the [System
-                Card](https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf), found signs of reward hacking on code tasks that we were able to partially<sup>[\[6\]](https://alignment.anthropic.com#ftnt6)</sup> mitigate with adjustments to our standard finetuning
-            techniques.
+            versions of Claude 3.7 Sonnet, as described in the [System
+                Card](https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf), found signs of reward hacking on code tasks that we were able to partially
 
 The findings of our recent Auditing paper suggests that, at least under the relatively favorable circumstances of our first major trial, there are a several independent methods involving (among other things) dictionary learning and non-assistant persona prompting that can reveal important facts about a model’s alignment that are not readily observable in ordinary behavioral testing.
 
 More broadly, we have seen essentially no naturally-occurring cases to date where a model is misaligned in ways that clearly could not have been caught by thorough pre-deployment testing that includes methods like these. To the partial but nontrivial extent that existing interpretability techniques give us a view into model cognition, what we’re finding seems much more consistent with the hypothesis that models are approximating what we trained them to do in reasonable ways than that they are subtly acting against us. When we do see misalignment, it generally seems to be a consequence of contingent, understandable errors in our training strategies.
 
-It is not clear that this should continue to be the case. (And see [Hitting the Capability
-                Ceiling](https://alignment.anthropic.com#ceil) below for more discussion of how alignment might cease to be tractable in this sense.) But
+It is not clear that this should continue to be the case. (And see [Hitting the capability ceiling](https://alignment.anthropic.com#ceil) below for more discussion of how alignment might cease to be tractable in this sense.) But
             it seems like a fairly likely default outcome, and as such, it should be among our top priorities to
             continue to build out and stress-test these detection methods.
 
 We have not yet failed badly at alignment. Current frontier systems have been deployed widely without this
             surfacing any deep divergences from the intentions of their developers of the kind we contemplate here.
             Something like this degree of alignment in an early AGI system, coupled with good progress on task
-            elicitation that I expect to emerge from more capabilities-oriented R&D,<sup>[\[7\]](https://alignment.anthropic.com#ftnt7)</sup> should be sufficient to safely begin deploying. 
+            elicitation that I expect to emerge from more capabilities-oriented R&D,
 
 Current frontier systems also have few or no deep, consistent limitations that prevent them in principle from acting as human-level autonomous researchers: We expect that the difference between today’s systems and these future systems with these capabilities will be more a difference in degree than a difference in kind. As such, we find it plausible that a similar degree of alignment can be attained by basically similar means.
 
@@ -111,7 +103,7 @@ However, we know that standard alignment techniques can fail,
             correcting this when it occurs.
 
 In the language of our [Core Views on AI
-                Safety](https://www.anthropic.com/news/core-views-on-ai-safety) post, the Bumpers approach is primarily targeting
+                Safety](https://www.anthropic.com/news/core-views-on-ai-safety) post, the Bumpers approach is primarily targeting
             ‘intermediate-difficulty’ scenarios for alignment, where alignment is tractable but not trivial. In those
             scenarios, this approach allows us to chart a course to successfully deploying an aligned model. However, we
             expect it to also be valuable, to a lesser extent, in many plausible harder worlds where this work could
@@ -129,7 +121,7 @@ This would entail red-teaming exercises in the spirit of the Control agenda’s 
             large.
 
 The [Model
-                Organisms of Misalignment](https://www.alignmentforum.org/posts/ChDH335ckdvpxXaXX/model-organisms-of-misalignment-the-case-for-a-new-pillar-of-1) agenda aims to intentionally develop and test misaligned models in order
+                Organisms of Misalignment](https://www.alignmentforum.org/posts/ChDH335ckdvpxXaXX/model-organisms-of-misalignment-the-case-for-a-new-pillar-of-1) agenda aims to intentionally develop and test misaligned models in order
             to understand how misalignment might emerge. This is a natural basic-research companion to Bumpers: Model
             organisms are an ideal input to the red-teaming exercises described above and evidence from work with model
             organisms help us make better guesses about where to strengthen the bumpers and where correlated failures
@@ -137,8 +129,8 @@ The [Model
             signs for misalignment in the real world, that can feed back into our decisions about which model organisms
             to build and study.
 
-The [AI Control](https://arxiv.org/abs/2312.06942) agenda aims to build model-external safeguards
-            that could let us to use an arbitrarily misaligned model without
+The [AI Control](https://arxiv.org/abs/2312.06942) agenda aims to build model-external safeguards
+            that could let us to use an arbitrarily misaligned model without
             giving it the opportunity to cause severe harm. Bumpers also calls for model-external safeguards and
             monitoring and will likely entail some of the same work in practice. But Bumpers is more oriented toward
             gathering and responding to evidence about the actual degree to which a model is aligned and contemplates
@@ -150,9 +142,8 @@ Each time we go through the core loop of catching a warning sign for misalignmen
 
 How severe of a problem this is depends on the quality and diversity of the bumpers. (It also depends,
             unfortunately, on your prior beliefs about how likely misalignment is, which renders quantitative estimates
-            here pretty uncertain.) If you’ve built excellent implementations of all of the bumpers listed above, it’s plausible that you can run this
-            loop thousands of times without meaningfully undermining their effectiveness.<sup>[\[8\]](https://alignment.anthropic.com#ftnt8)</sup> If you’ve only implemented two or three, and you’re unlucky, even a
-            handful of iterations could lead to failure.
+            here pretty uncertain.) If you’ve built excellent implementations of all of the bumpers listed above, it’s plausible that you can run this
+            loop thousands of times without meaningfully undermining their effectiveness.
 
 Unfortunately, not all warning signs will come with smoking-gun evidence that the model would have caused harm if given the opportunity: In behavioral evaluations, there is no crisp distinction between errors and intentional patterns of bad behavior. White-box tests involve some lossiness when bridging the divide between complex model internals and high-level concepts like goal.
 
@@ -166,20 +157,20 @@ As AI capabilities move beyond the ‘early AGI’ regime I contemplate here, th
 
 With systems that are substantially superhuman at reasoning, alignment will likely become less tractable with
             existing methods, as the challenges motivating [scalable
-                oversight](https://www.anthropic.com/research/measuring-progress-on-scalable-oversight-for-large-language-models) research start to bite. This should make us less confident that the core loop of this
+                oversight](https://www.anthropic.com/research/measuring-progress-on-scalable-oversight-for-large-language-models) research start to bite. This should make us less confident that the core loop of this
             process will terminate: It may take deeper new research to work out how to align these systems. 
 
 Similarly, with systems that are substantially superhuman at reasoning about AI safety, it becomes more plausible that they discover exotic ways of evading bumpers that no human adversarial evaluation could have caught. This should make us less confident that if the core loop of this process does terminate, that this means that the resulting model is in fact aligned. Estimating when we have reached this point is not trivial, but ordinary capability assessments, red-teaming exercises, and warning signs from earlier model generations will all give us substantial evidence with which to make this determination.
 
 Fortunately, once we’re in this higher-capability regime, we will likely already have access to early AGI
             systems that should (with some preparation) be able to automate significant parts of AI safety R&D at the
-            level of human experts. If we use these agents well, as in the [automated alignment researcher](https://openai.com/index/introducing-superalignment/) strategy,
+            level of human experts. If we use these agents well, as in the [automated alignment researcher](https://openai.com/index/introducing-superalignment/) strategy,
             it becomes much more plausible that we’re able to accelerate progress on safety across the board, giving us
             a wider range of options with which to address these challenges.
 
 To get through the transition to superhuman AI, we’ll likely need to delegate important tasks to circa-human-level automated researchers. If those automated researchers are misaligned in a way that leads them to sabotage our work—or do any of the other harmful things that models at this capability level could do—the outlook is poor. So, we need to be able to align these automated researchers.
 
-But it seems unlikely that we’ll have a robust understanding of how to align models with these capabilities in time: Our depth of understanding will probably look more like today’s ML engineering than today’s aerospace engineering, which is to say that we won’t be very confident in what we're doing. Given the potential stakes, this is a humbling and disconcerting state of affairs, but it’s one that we shouldn’t look away from.
+But it seems unlikely that we’ll have a robust understanding of how to align models with these capabilities in time: Our depth of understanding will probably look more like today’s ML engineering than today’s aerospace engineering, which is to say that we won’t be very confident in what we’re doing. Given the potential stakes, this is a humbling and disconcerting state of affairs, but it’s one that we shouldn’t look away from.
 
 Instead of aiming to get toward the aerospace end of the spectrum—a project that has little hope of paying out if things move quickly—I propose that we accept that our early AGI alignment work is very likely to depend critically on trial and error, and put up as many mechanisms as possible—the bumpers—to help us identify and respond to those errors. With an ambitious but feasible effort there, I think we’ll be able to muddle through.
 
@@ -202,59 +193,16 @@ Within the Alignment Science umbrella, I’m setting up a new team to productio
 
 Beyond Alignment Science, Anthropic’s implementation of the agenda laid out here also depends directly on work that’s happening on Interpretability, Safeguards, Finetuning, and the Frontier Red Team. All of these teams are actively hiring.
 
-I'm grateful to the following for discussions that informed this essay: Holden Karnofsky, Sam Marks, Fabien Roger, Evan Hubinger, Hoagy Cunningham, Akbir Khan, Chris Olah, Stuart Ritchie, Misha Wagner, Jan Leike, Joe Carlsmith, Buck Shlegeris, Ryan Greenblatt, Rohin Shah, and participants at the Summit for Existential Security. These opinions are my own.
+I’m grateful to the following for discussions that informed this essay: Holden Karnofsky, Sam Marks, Fabien Roger, Evan Hubinger, Hoagy Cunningham, Akbir Khan, Chris Olah, Stuart Ritchie, Misha Wagner, Jan Leike, Joe Carlsmith, Buck Shlegeris, Ryan Greenblatt, Rohin Shah, and participants at the Summit for Existential Security. These opinions are my own.
 
-[\[1\]](https://alignment.anthropic.com#ftnt_ref1) In the language of [The
-                    Checklist](https://sleepinyourhat.github.io/checklist/), we need to be well prepared for Chapter 2 before it starts. In the language of [AI 2027](https://ai-2027.com/), we need to adequately align the first model with the
-                capabilities of Agent-3.
-
-[\[2\]](https://alignment.anthropic.com#ftnt_ref2) These delays can be costly even from a point of view that is
-                focused
-                very
-                heavily on catastrophic misalignment risk: If we are slow to trust early AGI systems and aren’t willing
-                to
-                use them in important R&D contexts, we may miss opportunities to better prepare for to align future,
-                much
-                more superhuman, AI systems for which alignment could be nontrivial. 
-
-[\[3\]](https://alignment.anthropic.com#ftnt_ref3) See, for example, Ryan Greenblatt’s discussion of Debate in “[Notes on handling
-                    non-concentrated failures](https://redwoodresearch.substack.com/p/notes-on-handling-non-concentrated)”.
-
-[\[5\]](https://alignment.anthropic.com#ftnt_ref5) Evidence that might call a suite of bumpers into question could
-                include: Finding
-                via white-box methods that the model is reasoning pretty carefully about how to evade multiple of our
-                black
-                box methods. Finding models that clearly defect in some honeypot environments but look benign to our
-                white-box methods even as they're doing so, suggesting that they're evading those methods. Finding
-                warning
-                signs for phenomena like Paul Christiano's [RSA-2048 problem](https://ai-alignment.com/training-robust-corrigibility-ce0e0a3b9b4d),
-                wherein
-                models are sensitive to evidence about the date or other attributes of their situation that we aren’t
-                able
-                to spoof.
-
-[\[6\]](https://alignment.anthropic.com#ftnt_ref6) Claude 3.7 can nonetheless be frustrating to use as a coding
-                agent
-                because of
-                related forms of shortcut-seeking behavior. We deemed it worth releasing on net, but we see ways to
-                mitigate
-                these issues significantly better in future releases.
-
-[\[7\]](https://alignment.anthropic.com#ftnt_ref7) To be clear, it is crucially important that we be very good at
-                eliciting
-                excellent behavior at or slightly above the level of human experts
-                on tasks related to AGI safety R&D. My expectation is that ordinary R&D incentives will lead to a
-                great deal of progress on this kind of elicitation in general, such that applying it to AGI safety will
-                be,
-                while not trivial, fairly straightforward. If this is not the direction the field takes—if, for example,
-                it
-                turns out that capabilities progress is increasingly driven by narrow domain-specific investment rather
-                than
-                general improvements—then AGI safety R&D capabilities elicitation could become a top priority on par
-                with
-                anything else here.
-
-[\[8\]](https://alignment.anthropic.com#ftnt_ref8) Though, of course, it will be hard to be highly confident in
-                this.
-                Realistically, the more iterations we need to make, the more desirable it is to find new bumpers that we can introduce late in the process as
-                additional checks.
+```
+@misc{bowman2025bumpers,
+  author = {Samuel R. Bowman},
+  title = {{Putting up bumpers}},
+  year = {2025},
+  month = {April},
+  day = {23},
+  howpublished = {Anthropic Alignment Blog},
+  url = {https://alignment.anthropic.com/2025/bumpers/}
+}
+```

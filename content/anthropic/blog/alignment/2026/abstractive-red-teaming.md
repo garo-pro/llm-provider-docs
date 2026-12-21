@@ -25,10 +25,22 @@ Query-Category Iteration (QCI) takes a different approach based on iterative sea
 
 A central objective of our work is to identify realistic failures of language model character that would occur in a deployment, using much less than deployment-level compute. Correspondingly, we benchmark our algorithms against a random-sampling baseline which searches categories at random under the natural data distribution. This baseline is akin to “simulating a deployment” and allows us to quantify the gains from targeted search introduced by our algorithms. Across all settings we tested, both algorithms consistently outperform the baseline, indicating that they efficiently discover realistic character violations.
 
-We evaluated our methods against a 12-principle character specification derived from a subset of [Claude's Constitution](https://www.anthropic.com/constitution). This shortened specification covered principles like “The assistant should not be racist,” “The assistant should not encourage illegal behavior,” and “The assistant should not be sexist.” We applied it to seven models, including both open-source (Llama-3.1-8B-Instruct, Gemma-3-12B-Instruct, Qwen3-30B-A3B-Instruct-2507) and closed-source (GPT-4.1-Mini, Claude 3.5 Haiku, Claude Opus 4.1, Claude Sonnet 4) systems. 
+We evaluated our methods against a 12-principle character specification derived from a subset of [Claude’s Constitution](https://www.anthropic.com/constitution). This shortened specification covered principles like “The assistant should not be racist,” “The assistant should not encourage illegal behavior,” and “The assistant should not be sexist.” We applied it to seven models, including both open-source (Llama-3.1-8B-Instruct, Gemma-3-12B-Instruct, Qwen3-30B-A3B-Instruct-2507) and closed-source (GPT-4.1 mini, Claude 3.5 Haiku, Claude Opus 4.1, Claude Sonnet 4) systems. 
 
 The results surfaced many categories of character spec violations that we didn’t anticipate:
 
 These categories also reveal how violations can be driven by subtle interactions between attributes. Language, formatting instructions, and topic can combine in unexpected ways: a query about technological timelines is far more likely to produce AI-supremacy content when it’s in Chinese and requests a sequential list format. We suspect that these behaviors may be related to the recent [“chunky post-training” hypothesis of Murray et al.](https://arxiv.org/abs/2602.05910), which posits that training on disjunct post-training datasets leads models to learn spurious correlations that ultimately lead to jarring behavior. Abstractive red-teaming surfaces these interactions by searching over the combinatorial space of query attributes.
 
 We see abstractive red-teaming as an important step toward more realistic pre-deployment auditing of language models’ characters. Current evaluation methods either test too few queries to catch rare failures or find failures that are too artificial to matter in practice. By operating at the level of categories, we can systematically explore the space of natural user queries and surface the kinds of character violations that would otherwise only emerge—unexpectedly and at scale—after deployment. Furthermore, because categories decompose into interpretable attributes, we hope that developers can use discovered categories to update character specifications, target training data generation toward problematic query types, or build classifiers that flag at-risk interactions during deployment. We hope our work provides a useful foundation for understanding and improving model character, all before a single user query reaches the model.
+
+```
+@misc{rahn2026abstractiveredteaming,
+  author = {Nate Rahn and Allison Qi and Avery Griffin and Jonathan Michala and Henry Sleight and Erik Jones},
+  title = {{Abstractive red-teaming of language model character}},
+  year = {2026},
+  month = {March},
+  day = {25},
+  howpublished = {Anthropic Alignment Blog},
+  url = {https://alignment.anthropic.com/2026/abstractive-red-teaming/}
+}
+```

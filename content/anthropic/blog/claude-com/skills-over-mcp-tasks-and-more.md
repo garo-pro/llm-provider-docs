@@ -5,6 +5,8 @@ URL Source: https://claude.com/resources/articles/skills-over-mcp-tasks-and-more
 Markdown Content:
 # MCP servers can now ship skills, run tasks, and more with Claude
 
+**Update, December 18, 2026:** Skills over MCP is now generally available. [Learn more](https://claude.com/changelog/skills-from-mcp-servers-are-generally-available).
+
 Skills over MCP is now in public beta in Claude, so MCP servers can ship skills alongside their tools. We're also giving servers ways to handle longer, more interactive work with Claude: Tasks and Elicitation are now generally available, and File Uploads is rolling out soon.
 
 Two years ago, Anthropic [launched the Model Context Protocol (MCP)](https://www.anthropic.com/news/model-context-protocol) as a new standard for connecting AI agents to the systems where data lives. The spec has kept evolving to meet the connectivity needs of agents in production, and is becoming foundational for agentic messaging and orchestration.
@@ -22,7 +24,7 @@ Skills can cover best practices, step-by-step workflows, or even playbooks tailo
 - [Atlassian](https://claude.com/marketplace/connectors/atlassian) helps Claude draw on deep organizational context for insights and work analysis.
 - [Carta](https://claude.com/marketplace/connectors/carta) will help Claude draft and issue equity from an uploaded document (coming soon).
 
-Skills over MCP is in public beta in Claude and Claude Code, on by default for Pro, Max, and Ultra plans and available to Team plans once an admin enables it. Coming soon to Enterprise.
+Skills over MCP is generally available in Claude and Claude Code, on by default for Pro, Max, and Ultra plans. On Team and Enterprise plans, it is off by default, and your organization can turn it on.
 
 ![Skills over MCP (beta): an MCP server ships three layers to Claude. Skills carry domain knowledge tailored to each user or org, tools are actions Claude can take, and resources are context Claude can pull in. Skills load only when needed and update with the server.](https://assets.claude.com/c801d50355ebd35519eb1d82598a4c903298e966.png)
 

@@ -135,6 +135,7 @@ Curated resources are listed here with their canonical destination URLs.
 - [DevDay — optimization breakout](https://www.youtube.com/watch?v=Bx6sUDRMx-8): DevDay session discussing optimization of models and prompts.
 - [DevDay — realtime breakout](https://www.youtube.com/watch?v=mM8KhTxwPgs): DevDay session focused on realtime agent capabilities.
 - [DevDay — structured outputs breakout](https://www.youtube.com/watch?v=kE4BkATIl9c): Session covering structured outputs from DevDay.
+- [GPT-6.3 Astra for Developers](https://www.youtube.com/watch?v=rULRmRt6UT0): Explore GPT-6.3 Astra in Codex and the OpenAI API with demos of coding, persistent mode, 3D modeling, frontend design, and native audio and video understanding.
 - [Introducing the Codex app](https://www.youtube.com/watch?v=HFM3se4lNiw): See the Codex app in action and how it helps you build and ship faster.
 - [Launch apps with evaluations](https://vimeo.com/1105244173): Video on incorporating evals when deploying AI products.
 - [Live Demo Showcase: Tools That 10x Your Codebase](https://www.youtube.com/watch?v=-l0OqapibAA): Live walkthrough of Codex-powered tooling that accelerates software delivery.

@@ -162,6 +162,8 @@ import textwrap
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+from http.client import HTTPException
+from uuid import uuid4
 
 
 def read_env(name: str, default: str = "") -> tuple[str, str]:
@@ -194,12 +196,11 @@ if OUTPUT_DESTINATION == "the agent's configured destination":
 
 Keep the first input small: a source system sends an event, and the Workspace Agent writes one update to its destination.
 
+Run the next cell once per new event. To retry, reuse the same `source_event` so its request ID and idempotency key stay the same. With both credentials set, step 6 sends a real request. To test the notebook offline, run `python test_workspace_agent_trigger.py` from this directory with Python 3.11 or later. The tests use only the standard library.
 
 ```python
-run_stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
-
 source_event = {
-    "request_id": f"DEMO-{run_stamp}",
+    "request_id": f"DEMO-{uuid4().hex}",
     "submitted_at": datetime.now(timezone.utc).isoformat(),
     "source_system": "notebook demo",
     "update_text": "The API trigger reached the Workspace Agent and asked it to write this update.",
@@ -285,14 +286,48 @@ def trigger_workspace_agent(trigger_id: str, access_token: str, payload: dict, i
 
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
-            return {"ok": True, "status": response.status, "error": None}
+            if response.status != 202:
+                return {
+                    "ok": False,
+                    "status": response.status,
+                    "error": {"message": "Expected HTTP 202 Accepted."},
+                }
+            # Once we have a 202, a lost response body does not undo acceptance.
+            result = {"ok": True, "status": 202, "error": None}
+            try:
+                accepted = json.loads(response.read())
+            except (ValueError, OSError, HTTPException, RecursionError):
+                return result
+            url = accepted.get("conversation_url") if isinstance(accepted, dict) else None
+            if (
+                isinstance(url, str)
+                and url.startswith("https://chatgpt.com/")
+                and url.isprintable()
+                and access_token not in url
+            ):
+                result["conversation_url"] = url
+            return result
     except urllib.error.HTTPError as exc:
-        error_body = exc.read().decode("utf-8", errors="replace")
-        try:
-            parsed_error = json.loads(error_body).get("error", {})
-        except json.JSONDecodeError:
-            parsed_error = {"message": error_body}
+        with exc:
+            try:
+                body = json.loads(exc.read().decode("utf-8", errors="replace"))
+            except (ValueError, OSError, HTTPException, RecursionError):
+                body = None
+        error = body.get("error") if isinstance(body, dict) else None
+        parsed_error = {"message": "No error message returned."}
+        if isinstance(error, dict):
+            for key in ("message", "code"):
+                value = error.get(key)
+                if isinstance(value, str) and value.strip():
+                    parsed_error[key] = value.replace(access_token, "[redacted]")
         return {"ok": False, "status": exc.code, "error": parsed_error}
+    except (OSError, HTTPException):
+        # A timeout can happen after the server accepts the event.
+        return {
+            "ok": False,
+            "status": None,
+            "error": {"message": "Delivery is unknown. Retry with the same idempotency key."},
+        }
 
 
 def print_trigger_error(result: dict) -> None:
@@ -301,6 +336,9 @@ def print_trigger_error(result: dict) -> None:
     message = error.get("message", "Unknown error")
     code = error.get("code")
 
+    if status is None:
+        print(message)
+        return
     print(f"Workspace Agent trigger failed: HTTP {status}")
     print("Message:", message)
     if code:
@@ -318,7 +356,10 @@ def print_trigger_error(result: dict) -> None:
         print("Fix: confirm the API channel trigger ID starts with agtch_ and belongs to an agent visible to the token owner.")
     elif status == 409:
         print()
-        print("Fix: save/publish the agent and confirm the API channel is active and runnable.")
+        if code == "insufficient_workspace_credits":
+            print("Ask a workspace admin to check the credit balance and spending settings.")
+        else:
+            print("Confirm the agent is published and the API channel is active and runnable.")
 
 
 if not TRIGGER_ID or not ACCESS_TOKEN:
@@ -331,26 +372,37 @@ else:
     else:
         status = result["status"]
         print("HTTP status:", status)
-        assert status == 202, f"Expected 202 Accepted, got {status}"
         print("Trigger accepted. Look in the configured destination for the result.")
+        if result.get("conversation_url"):
+            print("Open the conversation:", result["conversation_url"])
         print("Search for request ID:", source_event["request_id"])
         print("Expected output destination:", source_event["output_destination"])
 ```
 
-A `202 Accepted` confirms the trigger was accepted for processing. It does not mean the agent finished. The API returns no body, no public run ID, and no final agent output.
+A `202 Accepted` confirms that the event is queued. Open the conversation using the `conversation_url` printed above, then check the configured destination for the result. If no link appears after a 202, the event is still queued. You can find its result at the destination by request ID.
+
+To track progress from code, see the optional [run status polling beta](https://developers.openai.com/workspace-agents/trigger-runs#track-run-status).
 
 For the first live run, look for three things: `HTTP status: 202`, a unique request ID, and an update in the destination that starts with `Workspace Agent API demo received:`.
 
-If the trigger succeeds but nothing is written, debug the agent configuration, not the HTTP request. Usually one of these is missing: destination instructions, app permission, app authentication, or the intended approval setting.
+If the run has finished but the destination is still empty, check which destination the agent was instructed to use, whether the connected app can write there, and whether a write needs approval.
 
-For repeated notebook tests, keep the generated request ID and idempotency key unique. Reusing the same `Idempotency-Key` for the same source event can return the original accepted outcome instead of enqueueing a new run.
+To retry after a timeout, rerun only the trigger cell in step 6. This reuses the event and its idempotency key. To send a new event, start again at step 5.
 
 
 ## 7. Adapt the call for a backend worker
 
 The live call above is the minimal test. The helper below wraps the same request shape for a backend worker, scheduled job, or workflow engine.
 
-Keep `conversation_key` and `Idempotency-Key` stable for the same source event so retries do not enqueue duplicate runs.
+If the worker times out, the API may already have queued the event. Retry with the original event, `conversation_key`, and `Idempotency-Key` so the retry cannot start a second run.
+
+For a live call, use `queued` to decide what to do next.
+
+| `queued` | What the worker received | Next step |
+|---|---|---|
+| `True` | HTTP 202 | Check the destination for the result. |
+| `False` | A documented rejection (401, 403, 404, or 409) | Check the status and error code before retrying. |
+| `None` | No reply or an unexpected status | Keep the same key for any retry. |
 
 
 ```python
@@ -388,7 +440,14 @@ def handle_source_event(event: dict, *, live: bool = False) -> dict:
             trigger_request["idempotency_key"],
         )
         result["status"] = trigger_result["status"]
-        result["queued"] = trigger_result["ok"] and trigger_result["status"] == 202
+        if result["status"] == 202:
+            result["queued"] = True
+        elif result["status"] in {401, 403, 404, 409}:
+            result["queued"] = False
+        else:
+            result["queued"] = None
+        if trigger_result.get("conversation_url"):
+            result["conversation_url"] = trigger_result["conversation_url"]
         if not trigger_result["ok"]:
             result["error"] = trigger_result["error"]
 
@@ -407,7 +466,7 @@ In production, log the source request ID, trigger ID, idempotency key, timestamp
 The API does not return the completed response, so verify the action in the agent's destination. Check the exact destination named in the trigger input or saved in the agent instructions.
 
 <p align="center">
-  <img src="https://developers.openai.com/cookbook/assets/images/api-trigger-check.svg" alt="API trigger flow showing accepted request and destination check" width="80%" />
+  <img src="https://developers.openai.com/cookbook/assets/images/api-trigger-check.svg" alt="The API queues the trigger and returns a conversation link. Check the destination for the finished result." width="80%" />
 </p>
 
 *The HTTP response tells you the trigger was received. Verify the actual work in the destination.*
@@ -416,7 +475,7 @@ The API does not return the completed response, so verify the action in the agen
 Search the configured destination for the generated request ID printed by the live trigger cell. The update should start with:
 
 ```text
-Workspace Agent API demo received: DEMO-20260618010101
+Workspace Agent API demo received: DEMO-2f41897292884411b5a9be271248f092
 ```
 
 At that point, the end-to-end path is working: trigger, token, sharing, instructions, app permissions, and approval behavior.
@@ -456,8 +515,8 @@ The trigger endpoint can return:
 | `401 Unauthorized` | Token is missing, expired, revoked, invalid, or the wrong credential type | Create a ChatGPT Workspace Agent access token from `Admin > Access tokens` with the Workspace Agents scope. Do not use an OpenAI Platform API key |
 | `403 Forbidden` | The token is valid but cannot trigger this agent | Share the agent with the caller or use a token from an allowed user |
 | `404 Not Found` | The trigger ID does not exist or is not visible to the caller | Confirm the `agtch_` ID from the API channel |
-| `409 Conflict` | The agent or API channel is not runnable | Save/publish the agent and confirm the API channel is active |
-| `202 Accepted`, but no output appears | The trigger succeeded, but the agent did not write to the destination | Check instructions, app authentication, destination permissions, and write-approval settings |
+| `409 Conflict` | The workspace may lack credits, or the agent or channel may be unable to run | For `insufficient_workspace_credits`, ask an admin to check the balance and spending settings. Otherwise, check the agent and channel |
+| `202 Accepted`, but no output appears | The event is queued and the run may still be in progress | Open the conversation to check progress. If the run has finished, check destination permissions and write-approval settings |
 
 For transient network failures, retry with the same `Idempotency-Key` for the same source event. For a different source event, generate a new idempotency key.
 

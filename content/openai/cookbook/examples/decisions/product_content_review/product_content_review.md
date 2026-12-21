@@ -52,7 +52,7 @@ from display_helpers import (
 client = OpenAI()
 MODEL = "gpt-6-luna"
 
-data = json.loads(Path("cases.json").read_text())
+data = json.loads(Path("cases.json").read_text(encoding="utf-8"))
 cases = {case["id"]: case for case in data["cases"]}
 product = data["products"]["DAYPACK-01"]
 campaign = data["campaigns"]["WEEKEND-01"]
@@ -212,21 +212,23 @@ This retailer requires editorial approval before publication. The application us
 
 - Any mismatch goes to an editor for inspection.
 - Otherwise, unclear or unresolved answers trigger a request for better evidence.
-- If all checks match, the asset proceeds to editor review.
+- If each expected check returns exactly one match, the asset proceeds to editor review.
 
 These rules are application policy. Adapt them to your own approval and publishing controls.
 
 
 ```python
-def next_step(answers):
-    """Choose the retailer's review step from the API answers."""
-    choices = [answer["choice"] for answer in answers]
-    if "mismatch" in choices:
+def next_step(answers, checks):
+    """Require one answer for each expected check before advancing."""
+    if any(answer["choice"] == "mismatch" for answer in answers):
         return "Ask an editor to inspect the mismatch."
+
+    names = {answer["name"] for answer in answers}
     if (
-        not choices
-        or "unusable_answer" in choices
-        or "insufficient_evidence" in choices
+        not checks
+        or len(answers) != len(checks)
+        or names != set(checks)
+        or any(answer["choice"] != "match" for answer in answers)
     ):
         return "Request a clearer or more complete image."
     return "Proceed to editor review."
@@ -238,7 +240,7 @@ Apply the parsing and review rules to the first response. The result table pairs
 ```python
 # Parse the API answer, then apply the application review rule.
 answers = parse_answers(response)
-action = next_step(answers)
+action = next_step(answers, listing_checks)
 show_result(answers, action)
 ```
 
@@ -271,7 +273,7 @@ show_json("ACTUAL API RESPONSE", response.model_dump(mode="json"))
 
 # Parse the API answer, then apply the application review rule.
 answers = parse_answers(response)
-action = next_step(answers)
+action = next_step(answers, listing_checks)
 show_result(answers, action)
 ```
 
@@ -304,7 +306,7 @@ show_json("ACTUAL API RESPONSE", response.model_dump(mode="json"))
 
 # Parse the API answer, then apply the application review rule.
 answers = parse_answers(response)
-action = next_step(answers)
+action = next_step(answers, listing_checks)
 show_result(answers, action)
 ```
 
@@ -337,7 +339,7 @@ show_json("ACTUAL API RESPONSE", response.model_dump(mode="json"))
 
 # Parse the API answer, then apply the application review rule.
 answers = parse_answers(response)
-action = next_step(answers)
+action = next_step(answers, listing_checks)
 show_result(answers, action)
 ```
 
@@ -433,7 +435,7 @@ show_json("REQUEST · image bytes omitted", request_preview(payload))
 response = client.decisions.create(**payload)
 show_json("ACTUAL API RESPONSE", response.model_dump(mode="json"))
 answers = parse_answers(response)
-show_result(answers, next_step(answers))
+show_result(answers, next_step(answers, campaign_checks))
 ```
 
 ### Example 6: The campaign changes the product
@@ -464,7 +466,7 @@ show_json("ACTUAL API RESPONSE", response.model_dump(mode="json"))
 
 # Parse the API answer, then apply the application review rule.
 answers = parse_answers(response)
-action = next_step(answers)
+action = next_step(answers, campaign_checks)
 show_result(answers, action)
 ```
 
@@ -496,7 +498,7 @@ show_json("ACTUAL API RESPONSE", response.model_dump(mode="json"))
 
 # Parse the API answer, then apply the application review rule.
 answers = parse_answers(response)
-action = next_step(answers)
+action = next_step(answers, campaign_checks)
 show_result(answers, action)
 ```
 
@@ -528,7 +530,7 @@ show_json("ACTUAL API RESPONSE", response.model_dump(mode="json"))
 
 # Parse the API answer, then apply the application review rule.
 answers = parse_answers(response)
-action = next_step(answers)
+action = next_step(answers, campaign_checks)
 show_result(answers, action)
 ```
 
@@ -560,7 +562,7 @@ show_json("ACTUAL API RESPONSE", response.model_dump(mode="json"))
 
 # Parse the API answer, then apply the application review rule.
 answers = parse_answers(response)
-action = next_step(answers)
+action = next_step(answers, campaign_checks)
 show_result(answers, action)
 ```
 

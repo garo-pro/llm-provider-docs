@@ -61,6 +61,7 @@ The example is intentionally live-only. The trace generation, model critique, ev
 
 With the default five traces, budget about 20 minutes for a full run, though model latency and network conditions will move that up or down. The longest sections are usually Step 3, which runs the traced agent calls, and Step 7, where HALO analyzes the full loop. The feedback, eval-generation, and Promptfoo cells also make live calls, but are typically shorter. Long-running cells print progress or elapsed time as they work.
 
+Each setup run creates a fresh `run-…` directory under `examples/agents_sdk/agent_improvement_loop_artifacts/`. Use the printed path to find that run’s traces, evaluations, and handoff. Keep the runs you need and remove older directories when you finish comparing them. With Python 3.11 or later and `openai` installed, run `python examples/agents_sdk/test_agent_improvement_workspace.py` from the repository root to check setup and sample data without calling a model.
 
 ```python
 %%capture
@@ -90,7 +91,6 @@ from importlib.metadata import version
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Mapping
 
-from IPython.display import Markdown, display
 from openai import OpenAI
 
 def find_project_root(start: Path | None = None) -> Path:
@@ -124,14 +124,15 @@ def format_duration(seconds: float) -> str:
     return f"{minutes}m {remainder:02d}s" if minutes else f"{remainder}s"
 
 
-ARTIFACT_DIR = PROJECT_ROOT / "examples" / "agents_sdk" / "agent_improvement_loop_artifacts"
+# Keep each run separate so a restart never deletes a previous handoff.
+ARTIFACT_ROOT = PROJECT_ROOT / "examples" / "agents_sdk" / "agent_improvement_loop_artifacts"
+ARTIFACT_ROOT.mkdir(parents=True, exist_ok=True)
+ARTIFACT_DIR = Path(tempfile.mkdtemp(prefix="run-", dir=ARTIFACT_ROOT))
 TRACE_DIR = ARTIFACT_DIR / "traces"
 HALO_TRACE_PATH = ARTIFACT_DIR / "halo_traces" / "traces.jsonl"
-if ARTIFACT_DIR.exists():
-    shutil.rmtree(ARTIFACT_DIR)
-ARTIFACT_DIR.mkdir(exist_ok=True)
-TRACE_DIR.mkdir(exist_ok=True)
-HALO_TRACE_PATH.parent.mkdir(exist_ok=True)
+TRACE_DIR.mkdir()
+HALO_TRACE_PATH.parent.mkdir()
+print("Run directory:", ARTIFACT_DIR.relative_to(PROJECT_ROOT))
 
 print("Project root detected.")
 print("Models:", {
@@ -390,8 +391,7 @@ def write_workspace_file(path: Path, content: str) -> None:
 
 def generate_acquisition_diligence_workspace() -> Path:
     """Create the synthetic acquisition-diligence workspace directly from notebook data."""
-    dataroom = ARTIFACT_DIR / "synthetic_dataroom"
-    shutil.rmtree(dataroom, ignore_errors=True)
+    dataroom = Path(tempfile.mkdtemp(prefix="synthetic_dataroom-", dir=ARTIFACT_DIR))
     for relative_path, content in WORKSPACE_FILES.items():
         write_workspace_file(dataroom / relative_path, content)
     manifest = {
@@ -612,6 +612,8 @@ This compact view shows the promoted config version, the selected models, the re
 
 
 ```python
+from IPython.display import Markdown, display
+
 required_artifacts_md = "\n".join(
     f"- `{artifact}`" for artifact in agent_config.required_artifacts
 )

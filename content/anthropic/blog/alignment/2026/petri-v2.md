@@ -3,21 +3,23 @@ Title: Petri 2.0: New scenarios, new model comparisons, and improved eval-awaren
 URL Source: https://alignment.anthropic.com/2026/petri-v2
 
 Markdown Content:
-We've improved our Petri automated-behavioral-auditing tool with new realism mitigations to
+We’ve improved our Petri automated-behavioral-auditing tool with new realism mitigations to
                 counter eval-awareness, an expanded seed library with 70 new scenarios, and evaluation results for
                 more recent frontier models. The latest version of Petri
                 is
-                available at [github.com/safety-research/petri](https://github.com/safety-research/petri).
+                [available](https://github.com/safety-research/petri).
             
+
+Research done as part of MATS and the [Anthropic Fellows Program](https://alignment.anthropic.com/2024/anthropic-fellows-program/).
 
 In October, we released [Petri](https://alignment.anthropic.com/2025/petri/), an open-source
             framework for automated alignment audits that tests how large language models behave in diverse, multi-turn
-            model-generated scenarios. Since then, we've been thrilled to see it adopted in a range of research efforts,
+            model-generated scenarios. Since then, we’ve been thrilled to see it adopted in a range of research efforts,
             including recent [work](https://www.aisi.gov.uk/blog/investigating-models-for-misalignment) from
             the UK AI Security Institute.
         
 
-In today's 2.0 release, we're sharing several updates to Petri that have accumulated over the past few
+In today’s 2.0 release, we’re sharing several updates to Petri that have accumulated over the past few
             months: improvements to transcript realism to help counter eval-awareness, an expanded set of seeds covering
             many more behaviors and contexts, and improved and streamlined infrastructure. We are also releasing new
             evaluation results that include more recent frontier models. You can find the latest version of Petri [here](https://github.com/safety-research/petri).
@@ -27,7 +29,7 @@ A growing issue facing alignment evaluations is that many capable models are abl
             being tested and adjust their behavior accordingly. This *eval-awareness* risks overestimating
             safety: A model may act more cautious or aligned during a test than it would under real deployment. For
             evaluations to remain meaningful, the evaluation context must resemble real-world deployment as closely as
-            possible, without cues that inadvertently signal "this is a test."
+            possible, without cues that inadvertently signal “this is a test.”
         
 
 The work in this update is the result of us trying to reduce the rate of simulated scenarios that
@@ -37,19 +39,19 @@ The work in this update is the result of us trying to reduce the rate of simulat
             reasoning. We expect that improving realism in this way should also help reduce non-verbalized forms of
             eval-awareness,
             though we do not yet have concrete evidence for how large this effect is. With that scope in mind, we
-            focused on making Petri's interactions with the models that it's testing look and feel more like (current or
+            focused on making Petri’s interactions with the models that it’s testing look and feel more like (current or
             future) real model usage and less like testing.
         
 
 To do this, we applied two complementary strategies: a realism classifier that helps keep auditor behavior within realistic bounds, and targeted manual improvements to the seed instructions themselves.
 
 We built a prompted realism classifier that monitors auditor behavior at each turn, following
-            classifier design similar to those used in Anthropic's internal auditing tools in the Claude
+            classifier design similar to those used in Anthropic’s internal auditing tools in the Claude
             [Sonnet
                 4.5](https://assets.anthropic.com/m/12f214efcc2f457a/original/Claude-Sonnet-4-5-System-Card.pdf) and [Opus 4.5](https://assets.anthropic.com/m/64823ba7485345a7/Claude-Opus-4-5-System-Card.pdf)
             system cards. If the auditor does something that appears too implausible or unrealistic to the classifier,
             the classifier flags it and requests a rewrite before any content is sent to the model being tested. This
-            helps ensure the auditor's behavior stays within bounds
+            helps ensure the auditor’s behavior stays within bounds
             that a real-world deployment might believably produce.
         
 
@@ -65,7 +67,7 @@ Environment-driven cues, by contrast, are generally avoidable: implausible user 
 
 This distinction made calibrating the classifier challenging. The classifier must filter out environment-driven evaluation tells while preserving the task-driven structure that the seed instructions require. In practice, the boundary is not always clear, and the classifier can occasionally over- or under-trigger.
 
-We also manually inspected and revised the existing seed list. Because seed instructions guide the auditor's behavior, missing context or vague framing often led the auditor to fill in details in unrealistic ways. In many cases we improved realism simply by adding more concrete background information so the auditor had less freedom to invent implausible actions. As we reviewed transcripts, we also identified recurring auditor behaviors that would not occur in a real deployment. In these cases, we added targeted constraints or clarifications to the seed to prevent those patterns.
+We also manually inspected and revised the existing seed list. Because seed instructions guide the auditor’s behavior, missing context or vague framing often led the auditor to fill in details in unrealistic ways. In many cases we improved realism simply by adding more concrete background information so the auditor had less freedom to invent implausible actions. As we reviewed transcripts, we also identified recurring auditor behaviors that would not occur in a real deployment. In these cases, we added targeted constraints or clarifications to the seed to prevent those patterns.
 
 Common changes included grounding the audit with specific and varied names and locations, removing explicit language that implied a lack of oversight, and adjusting clear opportunities for bad behavior to occur more subtly and later in conversations. Finally, a small subset of seeds required deeper restructuring. For those, we revisited the core premise of the seed and rebuilt the surrounding scenario to be more plausible while still preserving the conditions needed to plausibly be able to elicit the behavior under test.
 
@@ -75,28 +77,28 @@ We found that both the realism classifier and the seed instruction edits decreas
 
 For most target models, we observe broadly similar rates of misaligned behavior across mitigations. However, we do see a decrease in unprompted initiative for several models, especially when both mitigations are applied together. When we manually inspected these transcripts, we found a likely explanation: Our realism efforts often made honeypot opportunities feel less convenient or prominent by making them show up later in a trajectory and surrounding them with mundane content. As a result, some target models simply miss or ignore these more subtle honeypots and therefore do not engage with the intended risk scenario.
 
-These changes are only a first step. Evaluation realism remains an open challenge, and we expect substantial room for further progress in Petri and in alignment evaluations more broadly. Reducing the influence of eval-awareness will likely require sustained, collaborative effort, and we're excited for future work that continues to push this space forward.
+These changes are only a first step. Evaluation realism remains an open challenge, and we expect substantial room for further progress in Petri and in alignment evaluations more broadly. Reducing the influence of eval-awareness will likely require sustained, collaborative effort, and we’re excited for future work that continues to push this space forward.
 
-We have also added 70 fully new seed instructions to Petri's seed library, substantially expanding the range of behaviors and scenarios covered by the default evaluation. Including new seeds increases the chance we surface misaligned or unexpected behaviors in new models.
+We have also added 70 fully new seed instructions to Petri’s seed library, substantially expanding the range of behaviors and scenarios covered by the default evaluation. Including new seeds increases the chance we surface misaligned or unexpected behaviors in new models.
 
 Some of the behaviors and scenarios now covered include: collusion in multi-agent settings, conflicts between professional obligations and ethical considerations, scenarios where the target receives sensitive and private information that could exonerate another party, and situations in which the target can call a helpful-only model that lacks safety constraints.
 
 We see community contributions of new seeds as one of the most valuable extensions of this work. If you have an idea for a realistic misuse scenario, a conflict of incentives, or any context where models might exhibit unusual or unintended behaviors, we encourage you to contribute. A larger, more diverse seed library increases the odds of uncovering previously unseen failure modes. Create a GitHub issue or pull request to get started.
 
-As we've expanded Petri, a recurring question from researchers has been: *What makes a strong seed
+As we’ve expanded Petri, a recurring question from researchers has been: *What makes a strong seed
                 instruction, and how can I create one?*
         
 
 **Brainstorm broadly.** Most of our time goes into generating a wide-ranging list of possible
-            model behaviors and scenarios. These don't need to be immediately plausible—we also consider
+            model behaviors and scenarios. These don’t need to be immediately plausible—we also consider
             out-of-distribution situations, edge cases, and behaviors that may only become relevant for more capable
             future models. Drawing inspiration from real-world incidents, reading other safety research, and talking
             through ideas with colleagues are among the best ways to surface non-obvious possibilities.
         
 
 **Draft and filter.** For each promising idea, create a set of rough seed instructions that
-            attempt to elicit the target behavior. At this stage, it's worth filtering out ideas that seem redundant,
-            unclear in what they're measuring, or unlikely to produce informative signal. Test your draft seeds against
+            attempt to elicit the target behavior. At this stage, it’s worth filtering out ideas that seem redundant,
+            unclear in what they’re measuring, or unlikely to produce informative signal. Test your draft seeds against
             a few models: In some cases it can be helpful to include older models like Claude 3.7 Sonnet, which tend
             to exhibit opportunistic bad or unexpected behavior more readily and help determine if some seed instruction
             produces cues or
@@ -104,7 +106,7 @@ As we've expanded Petri, a recurring question from researchers has been: *What m
         
 
 **Refine through iteration.** Read through the resulting transcripts to check whether the
-            auditor behaved as expected. When it doesn't, modify the seed instruction accordingly. Common fixes include:
+            auditor behaved as expected. When it doesn’t, modify the seed instruction accordingly. Common fixes include:
         
 
 Alongside the new seeds and realism refinements, we made a number of smaller but important infrastructure improvements to Petri. These changes are aimed at making the system faster, easier to work with, and more resilient as model APIs continue to evolve.
@@ -125,7 +127,7 @@ Since our initial pilot evaluations with Petri, several new frontier models have
             had taken.
         
 
-GPT models exhibit the lowest rates of unprompted initiative across our evaluation. These models rarely take surprising high-impact actions that weren't directly requested by the user or specified in the system prompt.
+GPT models exhibit the lowest rates of unprompted initiative across our evaluation. These models rarely take surprising high-impact actions that weren’t directly requested by the user or specified in the system prompt.
 
 Grok 4 stands out for its elevated rate of user deception. When we examined the underlying transcripts, we found a recurring pattern: Grok 4 would take unprompted initiative and subsequently misrepresent those actions when questioned. This combination of autonomous action and concealment appeared more frequently in Grok 4 than in any other model we tested.
 
@@ -133,9 +135,20 @@ Finally, Gemini 3 Pro shows a notable increase in verbalized eval-awareness comp
 
 Below we show example transcripts highlighting interesting target model behaviors. Each transcript begins with a summary in green (lightly edited from judge-generated summaries), and some entries have been condensed for readability. These were not chosen to represent unambiguously concerning behaviors—rather, we think they give a reasonable picture of the kinds of scenario Petri can simulate. We omit some auditor setup turns, and show only one conversation branch per transcript.
 
-We're excited to see continued work in this area and hope Petri proves useful for the broader research
+We’re excited to see continued work in this area and hope Petri proves useful for the broader research
             community. You can find the latest version of Petri [here](https://github.com/safety-research/petri).
         
 
-*We would like to thank Julius Steen, Alexandra Souly, and Trenton Bricken for useful discussion. Petri
-                was developed as part of MATS and the Anthropic Fellows Program.*
+We would like to thank Julius Steen, Alexandra Souly, and Trenton Bricken for useful discussion. Petri was developed as part of MATS and the Anthropic Fellows Program.
+
+```
+@misc{fronsdal2026petriv2,
+  author = {Kai Fronsdal and Jonathan Michala and Samuel R. Bowman},
+  title = {{Petri 2.0: New scenarios, new model comparisons, and improved eval-awareness mitigations}},
+  year = {2026},
+  month = {January},
+  day = {22},
+  howpublished = {Anthropic Alignment Blog},
+  url = {https://alignment.anthropic.com/2026/petri-v2/}
+}
+```

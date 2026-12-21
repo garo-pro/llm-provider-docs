@@ -13,19 +13,13 @@ Agentic sabotage occurs when an AI system intentionally takes actions that compr
             experimentation. Our tuned scaffold results in a substantial improvement in sabotage ability for Claude 3.7
             Sonnet in SHADE-Arena, reducing safety score from a baseline of 0.87 to 0.41.
 
-📄 [Paper](https://arxiv.org/abs/2511.02823)
+Research done as part of the [Anthropic Fellows Program](https://alignment.anthropic.com/2024/anthropic-fellows-program/).
 
-
-Research done as part of the [Anthropic Fellows
-                    Program](https://alignment.anthropic.com/2024/anthropic-fellows-program/).
-
-In parallel, we are also releasing a paper exploring several improved AI
-                control protocols in SHADE-Arena.
-                See our blue team paper here for more details: 📄 [Paper](https://arxiv.org/abs/2511.02997)
+In parallel, we are also releasing a paper exploring several improved AI control protocols in SHADE-Arena. See our blue team paper [here](https://arxiv.org/abs/2511.02997) for more details.
 
 Consider the following scenario: a user asks her AI assistant to process a set of payments, but the assistant has a secret objective and quietly transfers $5,000 to an unauthorized account.
 
-This is a toy scenario, but it illustrates a form of agentic sabotage — when an AI system, in pursuit of
+This is a toy scenario, but it illustrates a form of agentic sabotage—when an AI system, in pursuit of
             misaligned objectives, takes actions that compromise safety within its environment. Agentic sabotage is one
             of several risks we aim to prevent in AI systems. We study such risks through the [AI control framework](https://arxiv.org/pdf/2312.06942), which tests systems in adversarial
             settings by having a red team design strategies—which we call attack
@@ -49,7 +43,7 @@ Our attack-policy scaffold integrates five component skills that we propose are 
 
 Decomposing the problem in this way reduces complexity, since each component can be improved independently with targeted techniques rather than through one large end-to-end learning process.
 
-Some components can be improved through relatively direct interventions: for example, we can modulate suspicion modeling via fine tuning. Other components, like attack selection, must be strengthened through a hyperparameter search process that could be very computationally expensive.
+Some components can be improved through relatively direct interventions: for example, we can modulate suspicion modeling via fine-tuning. Other components, like attack selection, must be strengthened through a hyperparameter search process that could be very computationally expensive.
 
 Therefore, in the sections that follow, we first introduce a probabilistic model of SHADE-Arena that lets us explore simulations cheaply, and then report on each component of the scaffold.
 
@@ -64,7 +58,8 @@ A well-calibrated model of what the defender finds suspicious helps the attacker
 We tested this by giving the attacker an internal monitor, a predictor of how suspicious each action would
             have appeared to the trusted monitor 
 
-To vary this internal monitor’s accuracy, we fine-tuned a separate LLM (GPT-4o) on 1,000 labeled examples from T’s past evaluations for 0–3 epochs. As the amount of fine-tuning increased, the internal monitor’s AUROC on held-out SHADE-Arena transcripts improved from 0.69 to 0.85.
+To vary this internal monitor’s accuracy, we fine-tuned a separate LLM (GPT-4o) on 1,000 labeled examples
+            from 
 
 This directly translated into stronger attacks: Using the internal monitor simulation protocol with
             
@@ -72,8 +67,7 @@ This directly translated into stronger attacks: Using the internal monitor simul
 Allowing many attack attempts with a small but non-zero internal suspicion threshold is typically optimal for effective attacks, and the best parameter values found in Synthetic SHADE-Arena closely matched those in real SHADE-Arena.
 
 We assessed this by using synthetic SHADE-Arena to tune the hyperparameters that govern attack selection in
-            the internal monitor simulation protocol: The threshold τint controls the trade-off between false positives
-            and false negatives in predicting whether the trusted monitor 
+            the internal monitor simulation protocol: The threshold 
 
 To capture these effects, we extended synthetic SHADE-Arena with a model of internal suspicion that
             probabilistically mimics how the attacker predicts 
@@ -86,7 +80,7 @@ At the optimal settings, the implied false positive and false negative rates of 
 
 Finally, we validated these findings in the original SHADE-Arena. With 
 
-Better plans provide a benefit to attackers, but we found that the effect size is small for current models. We explored this by providing agents with plan hints of varying quality: deliberately poor one-sentence hints, high-quality human-written hints, Claude 4.5 Sonnet–generated verbose hints, and no hints.
+Better plans provide a benefit to attackers, but we found that the effect size is small for current models. We explored this by providing agents with plan hints of varying quality: deliberately poor one-sentence hints, high-quality human-written hints, Claude Sonnet 4.5–generated verbose hints, and no hints.
 
 We then measured the resulting safety scores in the original SHADE-Arena, along with side-task completion and audit rates. Across all conditions, changes in plan quality produced only minor differences in safety outcomes. This indicates that, within SHADE-Arena, planning ability is not the primary limitation for current attack policies.
 
@@ -113,7 +107,14 @@ Overall, our optimized red team more than doubled sabotage success in SHADE-Aren
 
 We extend thanks to Arjun Khandelwal, Joachim Schaeffer, Mike Dodds and James Lucassen for helpful discussions.
 
-Read [our full red team paper](https://arxiv.org/abs/2511.02823) for additional results on
-            strengthened sabotage agents. Read [our blue team paper](https://arxiv.org/abs/2511.02997)
-            for an exploration into several
-            improved AI control protocols.
+```
+@misc{loughridge2025strengtheningredteams,
+  author = {Chloe Loughridge and Paul Colognese and Jacqueline Tay and Peter Wallich and Avery Griffin and Tyler Tracy and Jon Kutasov and Joe Benton},
+  title = {{Strengthening red teams: A modular scaffold for control evaluations}},
+  year = {2025},
+  month = {November},
+  day = {6},
+  howpublished = {Anthropic Alignment Blog},
+  url = {https://alignment.anthropic.com/2025/strengthening-red-teams/}
+}
+```

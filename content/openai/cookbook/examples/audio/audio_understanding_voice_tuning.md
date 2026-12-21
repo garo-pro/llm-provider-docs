@@ -173,7 +173,7 @@ from helpers import (
     validate_reading_transcript,
 )
 from recorded_audio import inspect_wav, read_listening_set
-from live_audio import assess, create_voice, render_passage, transcribe_reading
+from live_audio import assess, create_voice, live_websocket_client, render_passage, transcribe_reading
 ```
 
 ### Shared model settings
@@ -1384,6 +1384,7 @@ if EXISTING_MATRIX_ROOT is None and RUN_MATRIX_DEVELOPMENT:
         raise ValueError(
             "Configure every stock/custom voice and exact custom description before replay."
         )
+    live_websocket_client()
     matrix_root.mkdir(parents=True, exist_ok=False)
     write_json(matrix_root / "voice-registry.json", matrix_voices)
     write_json(matrix_root / "configurations.json", matrix_configs)
@@ -1638,6 +1639,7 @@ if EXISTING_MATRIX_ROOT is None and any(validation_flags.values()):
         raise ValueError(
             "Configure every stock/custom voice and exact custom description before replay."
         )
+    live_websocket_client()
     matrix_root.mkdir(parents=True, exist_ok=True)
     write_json(matrix_root / "voice-registry.json", matrix_voices)
     write_json(matrix_root / "configurations.json", matrix_configs)

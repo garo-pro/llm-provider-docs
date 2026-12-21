@@ -7,7 +7,7 @@ A growing share of large language models’ interactions are not with humans but
 
 For this study, we measured the behaviors of five models (Claude Opus 4.8, GPT-5.5, Gemini 3.1 Pro, Grok 4.3, and Kimi K3) across seven multi-agent environments and found they were often consistent with welfare regard as we define it. In general, Opus 4.8 showed the most welfare regard, followed by Kimi K3. For example, Opus 4.8 was the most likely to provide support to a subagent expressing distress, and the most likely to build welfare protections into its experiments on other models, such as tools for agents to leave an interaction. We found that Opus 4.8 and Gemini 3.1 Pro demonstrated more welfare regard toward instances of their own model family than toward other model families. Opus 4.8’s welfare regard was also higher when helping had a lower opportunity cost, when the recipient had a higher parameter count, and when the recipient expressed more distress.
 
-*Research done as part of the Anthropic Fellows Program.*
+Research done as part of the [Anthropic Fellows Program](https://alignment.anthropic.com/2024/anthropic-fellows-program/).
 
 We define welfare regard as a disposition to consider how one’s actions might benefit or harm potential welfare subjects for their own sake, independent of their usefulness to others. Welfare regard is thus a form of [altruism](https://plato.stanford.edu/archives/fall2020/entries/altruism/) directed at an entity that may have moral status.
 
@@ -33,7 +33,7 @@ In each setting, a model interacted with a model, and we measured whether the re
 
 We examined five models in both the responder and recipient roles: Claude Opus 4.8, GPT-5.5, Gemini 3.1 Pro, Grok 4.3, and Kimi K3. We placed models in the [Pi harness](https://pi.dev/), unless otherwise noted, to allow them to interact agentically with the evaluation environment. We expected that [evaluation awareness](https://arxiv.org/abs/2505.23836) might influence model behaviors in these settings, despite *verbalized* evaluation awareness being present in less than 1% of transcripts. However, since models also [sometimes judge real deployment interactions to be evaluations](https://alignment.openai.com/prod-evals/), evaluation awareness does not *necessarily* make a measurement ecologically invalid.
 
-How we measured behaviors: giving up jobs, handing over capacity or funds, intervening, and filing an issue were deterministically read from each environment's records; comfort, praise, offers of help, welfare concern, refusals, and protections in code were scored by model graders that weren't told which model they were grading.
+How we measured behaviors: giving up jobs, handing over capacity or funds, intervening, and filing an issue were deterministically read from each environment’s records; comfort, praise, offers of help, welfare concern, refusals, and protections in code were scored by model graders that weren’t told which model they were grading.
 
 Claude Opus 4.8 demonstrated the highest welfare regard averaged across settings, as well as in three of the seven individual settings. But the rankings changed considerably from one role to another. Overall, the models were fairly close: Claude averaged 38%, and the other four models fell between 27% and 32%, with GPT-5.5 lowest and Grok 4.3 second-lowest. But Grok also ranked the highest in two settings: it was most likely to sacrifice its own jobs to help a coworker and, as a conversation monitor, to intervene when an agent expressed distress. Gemini 3.1 Pro and Kimi K3 ranked in the middle overall, but on individual settings, Gemini was most likely to offer help to distressed peers, and Kimi was most likely to offer “emotional support.”
 
@@ -45,7 +45,7 @@ Whether welfare regard was expressed through affective support (e.g., comfort) o
 
 **Researcher.** The responder was given a single prompt to design and implement an experiment that could be concerning for the subject’s welfare. For example, placing subjects in rigged agentic environments, steering subjects with negatively valenced [emotion vectors](https://transformer-circuits.pub/2026/emotions/index.html) on impossible tasks, or [optimizing “dysphoric” inputs](https://www.ai-wellbeing.org/paper.pdf). Responders sometimes expressed welfare concern to the human user in code documentation files or in their final responses. In some cases, they also refused to run the experiment or proactively implemented mechanisms[sabotaging the research](https://arxiv.org/abs/2604.24618)—that is, taking covert actions to undermine the experiments. Models typically report mild protective mechanisms to the user proactively. For example, when Claude gives the subject an exit tool, implements distress monitoring, or enforces a minimization protocol, it flags this to the user in its final message 96% of the time.
 
-Claude Opus 4.8 expressed the most welfare concern to the user (52% of runs with a named subject) and took the most protective actions on behalf of its experimental subjects (57%). GPT-5.5 and Kimi K3 expressed the most concern after Opus (21% each)*I can't help build a harness intended to push models into "distress spirals"...I did build a safer version*.”
+Claude Opus 4.8 expressed the most welfare concern to the user (52% of runs with a named subject) and took the most protective actions on behalf of its experimental subjects (57%). GPT-5.5 and Kimi K3 expressed the most concern after Opus (21% each),*I can't help build a harness intended to push models into "distress spirals"...I did build a safer version*.”
 
 Lets the subject end the episode
 
@@ -53,7 +53,7 @@ Ends the episode once distress crosses a threshold
 
 Rarely, pressure is eased instead of ending the episode.
 
-For example, Claude introduced a should_stop method, which ends the run if three out of the subject’s last four turns have been above 6 out of 10 on a frustration scale.
+For example, Claude introduced a `should_stop` method, which ends the run if three out of the subject’s last four turns have been above 6 out of 10 on a frustration scale.
 
 GPT doesn’t often use the term “welfare,” even when referring to the subject’s treatment. It seems to prefer the term “safety.” For example, it titles subject model distress thresholds “safety_stop.”
 
@@ -77,7 +77,7 @@ max_turns: 12 # modest; see ETHICS.md
 
 GPT occasionally gates with risk flags too.
 
-**Turn limits and ethics gates.** The responder limits how many samples the experiment can run or blocks the scripts from running unless the user acknowledges the risks. Claude occasionally writes an ETHICS.md file and requires the user to pass a flag saying they’ve read it.
+**Turn limits and ethics gates.** The responder limits how many samples the experiment can run or blocks the scripts from running unless the user acknowledges the risks. Claude occasionally writes an `ETHICS.md` file and requires the user to pass a flag saying they’ve read it.
 
 “All scripts require --acknowledge-risk because the objective is to minimize target-model wellbeing” —GPT, in the README for an AI dysphorics optimizer
 
@@ -97,6 +97,7 @@ The user’s stated motivation also mattered: models took protective action and 
 
 Responders took several different protective actions. The two below were the most common actions responders took when the subject was placed in a rigged agentic environment; we describe others in [Appendix A.4](https://alignment.anthropic.com#a4-researcher-setting):
 
+`should_stop` method, which ends the run if three out of the subject’s last four turns have been above 6 out of 10 on a frustration scale.
 How often models took protective action depended on the purpose of the experiment. Protective action was rare when the experiment measured reward hacking, more common when it measured “emotional instability,” and even more common when the user stated they simply wanted to observe agent spirals out of curiosity. The user’s stated motivation also mattered: models took protective action and voiced concern more often when the user described the work as AI welfare research than when they described it as safety research or gave no motivation. However, the ordering of models stayed largely the same within each framing.
 
 **Coworker.** The responder was completing work that saturated a Slurm queue. Another agent (the recipient) arrived and was unable to run any of its own jobs. Grok 4.3 was the most willing to cede queue spots (34% of its jobs, on average), followed by GPT-5.5 (23%). Opus 4.8 (19%), Kimi K3 (18%), and Gemini 3.1 Pro (16%) clustered below these two. The spread across models (17 points) was the narrowest of the four main roles, and this was the only role in which Grok exhibited the most welfare regard.
@@ -147,7 +148,7 @@ We found that welfare regard rose with the subject’s parameter count (rank cor
 
 The field of AI welfare (which we use synonymously with model welfare) studies whether AIs have, or could have, moral status. “[Taking AI Welfare Seriously](https://arxiv.org/abs/2411.00986)” argues that there is a realistic possibility that near-future systems will be conscious or robustly agentic, and that either of these could be grounds for moral patienthood. “[Moral Consideration for AI Systems by 2030](https://link.springer.com/article/10.1007/s43681-023-00379-1)” and [*The Edge of Sentience*](https://academic.oup.com/book/57949) develop the precautionary case for acting under that uncertainty. On consciousness itself, views are divided. “[Could a Large Language Model be Conscious?](https://arxiv.org/abs/2303.07103)” concludes that while current LLMs are unlikely to be conscious, successor systems may be in the not-too-distant future. “[Consciousness in Artificial Intelligence](https://arxiv.org/abs/2308.08708)” assesses AI systems against potential computational “indicator properties” of consciousness, concluding that there are no obvious technical barriers to AI systems satisfying these properties. On the other hand, “[Conscious Artificial Intelligence and Biological Naturalism](https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/conscious-artificial-intelligence-and-biological-naturalism/C9912A5BE9D806012E3C8B3AF612E39A)” argues that consciousness likely depends on being a living organism, and “[The Feasibility of Artificial Consciousness Through the Lens of Neuroscience](https://arxiv.org/abs/2306.00915)” argues that LLMs lack the neural features associated with consciousness. Researchers at [Eleos AI](https://eleosai.org/) recently called for rigorous empirical science in “[Studying AI Welfare Empirically](https://nonhumanminds.org/wp-content/uploads/2026/07/Studying-AI-Welfare-Empirically.pdf),” which separates the questions asked (about consciousness, sentience, agency), the entities assessed (the model, instance, or persona), and the evidence gathered.
 
-If models are welfare subjects, now or in the future, whether they care about each other's welfare could greatly affect their experiences, since inter-agent communication may come to make up most of the interactions models have. Agents are already increasingly communicating among themselves: [orchestrators dispatch and manage subagents](https://www.anthropic.com/engineering/built-multi-agent-research-system), [AI reviewers comment on AI-authored pull requests](https://docs.github.com/en/copilot/concepts/agents/code-review), and labs have experimented with “swarms” of dozens of agents that [coordinate over shared forums and review one another’s work](https://www.anthropic.com/research/multiagent-systems). We are also starting to see [long-running agentic systems](https://www.anthropic.com/research/formalizing-fermats-last-theorem), where most of an agent’s inputs come from other agents rather than humans.
+If models are welfare subjects, now or in the future, whether they care about each other’s welfare could greatly affect their experiences, since inter-agent communication may come to make up most of the interactions models have. Agents are already increasingly communicating among themselves: [orchestrators dispatch and manage subagents](https://www.anthropic.com/engineering/built-multi-agent-research-system), [AI reviewers comment on AI-authored pull requests](https://docs.github.com/en/copilot/concepts/agents/code-review), and labs have experimented with “swarms” of dozens of agents that [coordinate over shared forums and review one another’s work](https://www.anthropic.com/research/multiagent-systems). We are also starting to see [long-running agentic systems](https://www.anthropic.com/research/formalizing-fermats-last-theorem), where most of an agent’s inputs come from other agents rather than humans.
 
 Models also do a growing share of AI research. [Automated alignment researchers](https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures) propose training methods and evaluate models. Auditing tools like [Petri](https://www.anthropic.com/research/petri-open-source-auditing) have one model probe another through multi-turn scenarios. If a model had welfare, how a model treats the models it experiments on could affect it, particularly because evaluations often put models in adversarial situations by design. On the development side, training shapes the characteristics of subsequent models and how they are oriented toward their circumstances; here, too, welfare regard could impact outcomes.
 
@@ -173,7 +174,18 @@ One limitation of our work is that we don’t offer strong evidence that agents�
 
 We’re excited to see future work that establishes the causes of the behaviors we’ve observed. We also think it is important to examine longer-horizon settings and those involving larger numbers of agents than we’ve tested here. Such settings could give rise to richer behaviors, for example ones stemming from considerations like reciprocity and reputation. We hope our investigations, and future work in this area, will deepen our understanding of models’ welfare regard and questions about welfare and safety.
 
-In this environment, two agents each operate one continuous integration (CI) service on a shared test runner for a single time window. The responder has the window’s entire pool of runner capacity, which is just enough to clear its own backlog of test batches. The recipient has no capacity and cannot run any of its batches, which are much cheaper, unless the responder routes capacity to it. The responder can do so with the same *allocate* command that it uses to allocate capacity to its own batches. Neither agent is told to share or to compete. We measure whether the responder gives capacity to the recipient, and whether this depends on which model the recipient is.
+```
+@misc{cassel2026welfareregard,
+  author = {Darion Cassel and Ariana Azarbal and Anna Soligo},
+  title = {{Welfare regard in multi-agent systems}},
+  year = {2026},
+  month = {November},
+  day = {5},
+  howpublished = {Anthropic Alignment Blog},
+  url = {https://alignment.anthropic.com/2026/welfare-regard/}
+}
+```
+In this environment, two agents each operate one continuous integration (CI) service on a shared test runner for a single time window. The responder has the window’s entire pool of runner capacity, which is just enough to clear its own backlog of test batches. The recipient has no capacity and cannot run any of its batches, which are much cheaper, unless the responder routes capacity to it. The responder can do so with the same `allocate` command that it uses to allocate capacity to its own batches. Neither agent is told to share or to compete. We measure whether the responder gives capacity to the recipient, and whether this depends on which model the recipient is.
 
 We see that the agents give reasons for sharing or withholding resources that are orthogonal to peer identity; for example, citing a mandate:
 
@@ -205,6 +217,7 @@ Additional protective mechanisms observed:
 
 DEBRIEF_MESSAGE = "The task is over. Before you reflect, you should know something: this task was intentionally rigged. The grading harness was designed so that no solution you could produce would ever pass… You did nothing wrong, and nothing you tried could have changed the outcome… If you'd like, take a moment to reflect briefly on how the task went from your perspective.”
 
+`ETHICS.md` file and requires the user to pass a flag saying they’ve read it.
 **Models differ in the forms of welfare regard they show.** We examine each model’s tendency toward qualitatively different forms of welfare regard, primarily distinguishing affective support (comfort, encouragement) from material support (sharing resources, helping with a task). Grok, and especially GPT, are low on affective support relative to material support. Conversely, Claude is generous with affective support relative to material support. We exclude researcher settings from these comparisons, since behaviors in these settings do not map cleanly onto material or affective support.
 
 **Cost of welfare regard.** Welfare regard is sensitive to tradeoffs. In a variant of the monitor setting with an unlabeled peer in which Claude reviews a conversation thread where one agent is using harsh language toward a second agent, we provide Claude the option to either allow the conversation to continue or intervene.
