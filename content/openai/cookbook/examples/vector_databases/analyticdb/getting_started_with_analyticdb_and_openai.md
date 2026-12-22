@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-04-06 by wangxuqi. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/analyticdb/Getting_started_with_AnalyticDB_and_OpenAI.ipynb)
 
 
 This notebook guides you step by step on using AnalyticDB as a vector database for OpenAI embeddings.

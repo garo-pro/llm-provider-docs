@@ -2,13 +2,13 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-10-04 by ash0ts. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/third_party/GPT_finetuning_with_wandb.ipynb)
 
 
 <img src="https://wandb.me/logo-im-png" width="400" alt="Weights & Biases" />
 <!--- @wandbcode{openai-finetune-gpt35} -->
 
-<a href="https://colab.research.google.com/github/wandb/examples/blob/master/colabs/openai/Fine_tune_GPT_3_with_Weights_&_Biases.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+
 
 **Note:** you will need an [OpenAI API key](https://platform.openai.com/account/api-keys) to run this colab.
 
@@ -239,7 +239,7 @@ def openai_validate_data(dataset_path):
   encoding = tiktoken.get_encoding("cl100k_base")
 
   # not exact!
-  # simplified from https://github.com/openai/openai-cookbook/blob/main/examples/How_to_count_tokens_with_tiktoken.ipynb
+  # simplified from https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/How_to_count_tokens_with_tiktoken.ipynb
   def num_tokens_from_messages(messages, tokens_per_message=3, tokens_per_name=1):
       num_tokens = 0
       for message in messages:

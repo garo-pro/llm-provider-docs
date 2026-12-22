@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-08-22 by Michael Wu, Simón Fishman. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Chat_finetuning_data_prep.ipynb)
 
 
 This notebook serves as a tool to preprocess and analyze the chat dataset used for fine-tuning a chat model. 
@@ -19,7 +19,7 @@ from collections import defaultdict
 
 ## Data loading
 
-We first load the chat dataset from an [example JSONL file](https://github.com/openai/openai-cookbook/blob/main/examples/data/toy_chat_fine_tuning.jsonl).
+We first load the chat dataset from an [example JSONL file](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/data/toy_chat_fine_tuning.jsonl).
 
 ```python
 data_path = "data/toy_chat_fine_tuning.jsonl"
@@ -111,7 +111,7 @@ Lets define a few helpful utilities to be used in the rest of the notebook.
 encoding = tiktoken.get_encoding("cl100k_base")
 
 # not exact!
-# simplified from https://github.com/openai/openai-cookbook/blob/main/examples/How_to_count_tokens_with_tiktoken.ipynb
+# simplified from https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/How_to_count_tokens_with_tiktoken.ipynb
 def num_tokens_from_messages(messages, tokens_per_message=3, tokens_per_name=1):
     num_tokens = 0
     for message in messages:

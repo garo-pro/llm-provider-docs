@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-08-29 by hemidactylus. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/cassandra_astradb/README.md)
 
 
 The demos in this directory show how to use the Vector
@@ -33,9 +33,9 @@ with your local Jupyter engine or as Colab notebooks:
 
 | Use case | Target database | Framework | Notebook | Google Colab |
 | -------- | --------------- | --------- | -------- | ------------ |
-| Search/generate quotes | Astra DB | AstraPy | [Notebook](https://developers.openai.com/cookbook/examples/vector_databases/cassandra_astradb/Philosophical_Quotes_AstraPy.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/openai/openai-cookbook/blob/main/examples/vector_databases/cassandra_astradb/Philosophical_Quotes_AstraPy.ipynb) |
-| Search/generate quotes | Cassandra / Astra DB through CQL | CassIO | [Notebook](https://developers.openai.com/cookbook/examples/vector_databases/cassandra_astradb/Philosophical_Quotes_cassIO.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/openai/openai-cookbook/blob/main/examples/vector_databases/cassandra_astradb/Philosophical_Quotes_cassIO.ipynb) |
-| Search/generate quotes | Cassandra / Astra DB through CQL | Plain Cassandra language | [Notebook](https://developers.openai.com/cookbook/examples/vector_databases/cassandra_astradb/Philosophical_Quotes_CQL.ipynb) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/openai/openai-cookbook/blob/main/examples/vector_databases/cassandra_astradb/Philosophical_Quotes_CQL.ipynb) |
+| Search/generate quotes | Astra DB | AstraPy | [Notebook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/cassandra_astradb/Philosophical_Quotes_AstraPy.ipynb) |  |
+| Search/generate quotes | Cassandra / Astra DB through CQL | CassIO | [Notebook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/cassandra_astradb/Philosophical_Quotes_cassIO.ipynb) |  |
+| Search/generate quotes | Cassandra / Astra DB through CQL | Plain Cassandra language | [Notebook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/cassandra_astradb/Philosophical_Quotes_CQL.ipynb) |  |
 
 ### Vector similarity, visual representation
 

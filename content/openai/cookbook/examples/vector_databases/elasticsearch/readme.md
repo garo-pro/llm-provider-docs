@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-08-29 by leemthompo. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/elasticsearch/README.md)
 
 
 Elasticsearch is a popular search/analytics engine and [vector database](https://www.elastic.co/elasticsearch/vector-database).
@@ -16,7 +16,7 @@ The [`elasticsearch-labs`](https://github.com/elastic/elasticsearch-labs) repo c
 
 Check out our notebooks in this repo for working with OpenAI, using Elasticsearch as your vector database.
 
-### [Semantic search](https://github.com/openai/openai-cookbook/blob/main/examples/vector_databases/elasticsearch/elasticsearch-semantic-search.ipynb)
+### [Semantic search](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/elasticsearch/elasticsearch-semantic-search.ipynb)
 
 In this notebook you'll learn how to:
 
@@ -27,7 +27,7 @@ In this notebook you'll learn how to:
 <hr>
 
 
-### [Retrieval augmented generation](https://github.com/openai/openai-cookbook/blob/main/examples/vector_databases/elasticsearch/elasticsearch-retrieval-augmented-generation.ipynb)
+### [Retrieval augmented generation](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/elasticsearch/elasticsearch-retrieval-augmented-generation.ipynb)
 
 This notebooks builds on the semantic search notebook by:
 

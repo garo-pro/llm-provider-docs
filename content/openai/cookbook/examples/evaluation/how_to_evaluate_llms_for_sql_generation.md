@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2024-01-23 by Colin Jarvis. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/evaluation/How_to_evaluate_LLMs_for_SQL_generation.ipynb)
 
 
 LLMs are fundamentally nondeterministic. This attribute makes their responses creative and dynamic. However, this trait poses significant challenges in achieving consistency, a crucial aspect for integrating LLMs into production environments.
@@ -418,7 +418,7 @@ False
 
 Next, we **evaluate** whether the generated SQL actually answers the user's question. This test will be performed by `gpt-4o-mini`, and will assess how **relevant** the produced SQL query is when compared to the initial user request.
 
-This is a simple example which adapts an approach outlined in the [G-Eval paper](https://arxiv.org/abs/2303.16634), and tested in one of our other [cookbooks](https://github.com/openai/openai-cookbook/blob/main/examples/evaluation/How_to_eval_abstractive_summarization.ipynb).
+This is a simple example which adapts an approach outlined in the [G-Eval paper](https://arxiv.org/abs/2303.16634), and tested in one of our other [cookbooks](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/evaluation/How_to_eval_abstractive_summarization.ipynb).
 
 ```python
 EVALUATION_MODEL = "gpt-4o-mini"

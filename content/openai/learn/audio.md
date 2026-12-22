@@ -8,7 +8,6 @@
 - [Realtime prompting guide](https://platform.openai.com/docs/guides/realtime-models-prompting): Guide to prompting and tuning realtime voice models.
 - [Realtime transcription guide](https://platform.openai.com/docs/guides/realtime-transcription): Guide for implementing streaming realtime speech transcription.
 - [Realtime translation guide](https://platform.openai.com/docs/guides/realtime-translation): Guide to performing realtime speech translation.
-- [Transcribing User Audio with a Separate Realtime Request](/cookbook/examples/realtime_out_of_band_transcription): Cookbook to transcribe user audio using out-of-band Realtime sessions.
 - [DevDay — realtime breakout](https://www.youtube.com/watch?v=mM8KhTxwPgs): DevDay session focused on realtime agent capabilities.
 - [New audio models intro](https://www.youtube.com/watch?v=lXb0L16ISAc): Overview video of new audio models for speech and transcription.
 - [openai.fm](https://github.com/openai/openai-fm): Code samples for speech processing from the openai.fm repo.
@@ -24,5 +23,3 @@
 - [Voice applications intro](https://platform.openai.com/docs/guides/voice-agents?voice-agent-architecture=speech-to-speech#speech-to-speech-realtime-architecture): Introduction to building voice-enabled applications with OpenAI.
 - [Audio & speech guide](https://platform.openai.com/docs/guides/audio): Overview of approaches for audio processing and speech in applications.
 - [Realtime agents starter app](https://github.com/openai/openai-realtime-agents): Starter app demonstrating realtime agent capabilities.
-- [Comparing Speech-to-Text Methods with the OpenAI API](/cookbook/examples/speech_transcription_methods): Cookbook to compare speech-to-text methods and choose the right approach.
-- [Multi-Language One-Way Translation with the Realtime API](/cookbook/examples/voice_solutions/one_way_translation_using_realtime_api): Cookbook to build one-way speech translation with the Realtime API.

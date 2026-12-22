@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2024-09-29 by Katia Gil Guzman, Mitch Welzen. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Parse_PDF_docs_for_RAG.ipynb)
 
 
 This notebook shows how to leverage GPT-4o to turn rich PDF documents such as slide decks or exports from web pages into usable content for your RAG application.
@@ -11,7 +11,7 @@ This technique can be used if you have a lot of unstructured data containing val
 
 For example, you could build a Knowledge Assistant that could answer user queries about your company or product based on information contained in PDF documents. 
 
-The example documents used in this notebook are located at [data/example_pdfs](https://developers.openai.com/cookbook/examples/data/example_pdfs). They are related to OpenAI's APIs and various techniques that can be used as part of LLM projects.
+The example documents used in this notebook are located at [data/example_pdfs](https://github.com/openai/openai-cookbook/tree/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/data/example_pdfs). They are related to OpenAI's APIs and various techniques that can be used as part of LLM projects.
 
 ## Data preparation
 

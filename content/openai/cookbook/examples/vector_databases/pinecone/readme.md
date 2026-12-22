@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-03-24 by jamescalam. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/pinecone/README.md)
 
 
 [Vector search](https://www.pinecone.io/learn/vector-search-basics/) is an innovative technology that enables developers and engineers to efficiently store, search, and recommend information by representing complex data as mathematical vectors. By comparing the similarities between these vectors, you can quickly retrieve relevant information in a seamless and intuitive manner.
@@ -15,6 +15,6 @@ This folder contains examples of using Pinecone and OpenAI together. More will b
 
 | Name | Description | Google Colab |
 | --- | --- | --- |
-| [GPT-4 Retrieval Augmentation](https://developers.openai.com/cookbook/examples/vector_databases/pinecone/GPT4_Retrieval_Augmentation.ipynb) | How to supercharge GPT-4 with retrieval augmentation | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/openai/openai-cookbook/blob/master/examples/vector_databases/pinecone/GPT4_Retrieval_Augmentation.ipynb) |
-| [Generative Question-Answering](https://developers.openai.com/cookbook/examples/vector_databases/pinecone/Gen_QA.ipynb) | A simple walkthrough demonstrating the use of Generative Question-Answering | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/openai/openai-cookbook/blob/master/examples/vector_databases/pinecone/Gen_QA.ipynb) |
-| [Semantic Search](https://developers.openai.com/cookbook/examples/vector_databases/pinecone/Semantic_Search.ipynb) | A guide to building a simple semantic search process | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/openai/openai-cookbook/blob/master/examples/vector_databases/pinecone/Semantic_Search.ipynb) |
+| [GPT-4 Retrieval Augmentation](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/pinecone/GPT4_Retrieval_Augmentation.ipynb) | How to supercharge GPT-4 with retrieval augmentation |  |
+| [Generative Question-Answering](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/pinecone/Gen_QA.ipynb) | A simple walkthrough demonstrating the use of Generative Question-Answering |  |
+| [Semantic Search](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/pinecone/Semantic_Search.ipynb) | A guide to building a simple semantic search process |  |

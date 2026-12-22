@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-06-28 by Colin Jarvis. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/redis/Using_Redis_for_embeddings_search.ipynb)
 
 
 This notebook takes you through a simple flow to download some data, embed it, and then index and search it using a selection of vector databases. This is a common requirement for customers who want to store and search our embeddings with their own data in a secure environment to support production use cases such as chatbots, topic modelling and more.
@@ -229,7 +229,7 @@ In the below cells, we will walk you through using Redis as a vector database. S
 
 ## Setup
 
-There are many ways to deploy Redis with RediSearch. The easiest way to get started is to use Docker, but there are many potential options for deployment. For other deployment options, see the [Redis directory](https://developers.openai.com/cookbook/examples/vector_databases/redis/) in this repo.
+There are many ways to deploy Redis with RediSearch. The easiest way to get started is to use Docker, but there are many potential options for deployment. For other deployment options, see the [Redis directory](https://github.com/openai/openai-cookbook/tree/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/redis) in this repo.
 
 For this tutorial, we will use Redis Stack on Docker.
 

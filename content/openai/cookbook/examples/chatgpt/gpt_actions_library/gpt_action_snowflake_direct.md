@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2024-08-13 by Kevin Gladstone. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/chatgpt/gpt_actions_library/gpt_action_snowflake_direct.ipynb)
 
 ## Introduction
 
@@ -16,7 +16,7 @@ This page provides an instruction & guide for developers building a GPT Action f
 
 This particular GPT Action provides an overview of how to connect to a Snowflake Data Warehouse. This Action takes a user’s question, scans the relevant tables to gather the data schema, then writes a SQL query to answer the user’s question.
 
-Note: This cookbook returns a [ResultSet SQL statement](https://docs.snowflake.com/en/developer-guide/sql-api/handling-responses#getting-the-data-from-the-results) rather than the complete result, which may exceed the GPT Actions `application/json` payload limit. For production and advanced use cases, use middleware to return a CSV file. Follow the [GPT Actions - Snowflake Middleware cookbook](https://developers.openai.com/cookbook/examples/chatgpt/gpt_actions_library/gpt_action_snowflake_middleware.ipynb) to implement this flow.
+Note: This cookbook returns a [ResultSet SQL statement](https://docs.snowflake.com/en/developer-guide/sql-api/handling-responses#getting-the-data-from-the-results) rather than the complete result, which may exceed the GPT Actions `application/json` payload limit. For production and advanced use cases, use middleware to return a CSV file. Follow the [GPT Actions - Snowflake Middleware cookbook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/chatgpt/gpt_actions_library/gpt_action_snowflake_middleware.ipynb) to implement this flow.
 
 ### Value + Example Business Use Cases
 

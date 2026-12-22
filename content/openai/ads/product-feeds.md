@@ -93,9 +93,9 @@ Create a UTF-8 CSV with one row per product item or variant. Keep product identi
 The following example shows a two-product catalog. Replace the example URLs with your real product and image URLs before uploading it.
 
 ```text
-item_id,title,description,url,brand,image_url,price,availability,seller_name,seller_url,return_policy,target_countries,store_country,is_eligible_search,is_eligible_checkout,is_ads_eligible
-SKU-001,Trail Running Shoe,Lightweight trail shoe for daily runs,https://example.com/products/sku-001,Acme,https://example.com/images/sku-001.jpg,89.00 USD,in_stock,Acme,https://example.com,https://example.com/returns,US,US,true,false,true
-SKU-002,Waterproof Shell,Packable waterproof jacket,https://example.com/products/sku-002,Acme,https://example.com/images/sku-002.jpg,149.00 USD,in_stock,Acme,https://example.com,https://example.com/returns,US,US,true,false,true
+item_id,title,description,url,brand,image_url,price,availability,seller_name,seller_url,return_policy,target_countries,is_eligible_search,is_eligible_checkout,is_ads_eligible
+SKU-001,Trail Running Shoe,Lightweight trail shoe for daily runs,https://example.com/products/sku-001,Acme,https://example.com/images/sku-001.jpg,89.00 USD,in_stock,Acme,https://example.com,https://example.com/returns,US,true,false,true
+SKU-002,Waterproof Shell,Packable waterproof jacket,https://example.com/products/sku-002,Acme,https://example.com/images/sku-002.jpg,149.00 USD,in_stock,Acme,https://example.com,https://example.com/returns,US,true,false,true
 ```
 
 Include every base field marked `Required` in the product file schema. Set `is_ads_eligible` to `true` for products you want processed for ads, and keep their prices and availability current. Product pages and images must be publicly accessible HTTPS URLs.

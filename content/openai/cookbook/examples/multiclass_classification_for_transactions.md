@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2022-10-20 by Colin Jarvis, Vishnu Chopra. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Multiclass_classification_for_transactions.ipynb)
 
 
 For this notebook we will be looking to classify a public dataset of transactions into a number of categories that we have predefined. These approaches should be replicable to any multiclass classification use case where we are trying to fit transactional data into predefined categories, and by the end of running through this you should have a few approaches for dealing with both labelled and unlabelled datasets.
@@ -381,7 +381,7 @@ Lets create embeddings from the small set that we've classified so far - we've m
 
 ### Create embeddings
 
-This initial section reuses the approach from the [Get_embeddings_from_dataset Notebook](https://developers.openai.com/cookbook/examples/Get_embeddings_from_dataset.ipynb) to create embeddings from a combined field concatenating all of our features
+This initial section reuses the approach from the [Get_embeddings_from_dataset Notebook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Get_embeddings_from_dataset.ipynb) to create embeddings from a combined field concatenating all of our features
 
 ```python
 df = pd.read_csv('./data/labelled_transactions.csv')
@@ -515,7 +515,7 @@ df.to_csv(embedding_path)
 
 Now that we have our embeddings, let see if classifying these into the categories we've named gives us any more success.
 
-For this we'll use a template from the [Classification_using_embeddings](https://developers.openai.com/cookbook/examples/Classification_using_embeddings.ipynb) notebook
+For this we'll use a template from the [Classification_using_embeddings](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Classification_using_embeddings.ipynb) notebook
 
 ```python
 from sklearn.ensemble import RandomForestClassifier

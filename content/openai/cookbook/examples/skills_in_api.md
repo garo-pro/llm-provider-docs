@@ -4,6 +4,8 @@
 
 Package a CSV analysis workflow as a skill, upload it, and run it with GPT-6 Astra in hosted shell. You can also expose the same files to a local shell runtime. For the full reference, see the [Skills documentation](https://developers.openai.com/api/docs/guides/tools-skills).
 
+To try the example without an API key, [run the CSV script locally](https://github.com/openai/openai-cookbook/tree/main/examples/csv_insights_skill).
+
 ## What is a skill?
 
 A skill is a reusable bundle of files (instructions + scripts + assets), packaged as a folder and anchored by a required `SKILL.md` manifest. OpenAI copies that bundle into an execution environment so the model can read instructions and run code as needed.
@@ -153,154 +155,37 @@ To use skills in the Responses API, attach them to the shell tool with `tools[].
 - **Hosted shell** (`environment.type="container_auto"`): use `skill_reference` with a `skill_id` and optional `version`, or an `inline` base64 zip bundle.
 - **Local shell** (`environment.type="local"`): provide `name`, `description`, and `path` for files available in your runtime. Local shell does not accept hosted `skill_reference` attachments. Your application executes the requested commands and returns their outputs.
 
-## Runnable example: `csv_insights_skill` Skill
+## Run the CSV insights skill
 
-This walkthrough creates files on disk and then runs Python snippets; it is not a notebook to execute with **Run All**. Save the script below as `csv_insights_skill/run.py`.
+Start in the `examples` directory of the Cookbook checkout. Use Python 3.11
+or later for the local script. The notebook shows how to package it, then
+use it with the API. The shell commands are separate steps.
 
-Prerequisites: Python 3.11 or later, `curl`, `zip`, and an `OPENAI_API_KEY` environment variable for a project with access to `gpt-6.3-astra` and hosted shell. Install the current Python SDK with `python -m pip install --upgrade "openai>=3.72.0"`.
+For the optional live steps, install `curl` and the Python SDK with
+`python -m pip install --upgrade "openai>=3.72.0"`. Set `OPENAI_API_KEY`
+for a project with access to `gpt-6.3-astra` and hosted shell.
 
 The upload commands create a skill in your API project. Responses API calls incur [model and container charges](https://developers.openai.com/api/docs/pricing). The Python API examples are disabled unless you set `RUN_SKILLS_API=1`. Run the local checks first, then opt in when you are ready to make API requests.
 
-**1) Create the skill folder and sample input.**
+**1. Open the [sample directory](https://github.com/openai/openai-cookbook/tree/main/examples/csv_insights_skill).**
 
-```bash
-mkdir -p csv_insights_skill/assets
-```
+Use the bundled [synthetic CSV](https://github.com/openai/openai-cookbook/blob/main/examples/csv_insights_skill/assets/example.csv).
+It has three rows and one missing value. The dependencies are listed in
+`requirements.txt`. Pandas uses `tabulate` to render tables in Markdown.
 
-The finished folder should contain:
+**2. Review the skill instructions.**
 
-```text
-csv_insights_skill/
-├── SKILL.md
-├── requirements.txt
-├── run.py
-└── assets/
-    └── example.csv
-```
+[SKILL.md](https://github.com/openai/openai-cookbook/blob/main/examples/csv_insights_skill/SKILL.md) tells the model when to use
+the script, which inputs it needs, and how to verify the outputs.
 
-Save these dependencies as `csv_insights_skill/requirements.txt`. `tabulate` is required by pandas' `to_markdown()` method.
+**3. Inspect the [Python script](https://github.com/openai/openai-cookbook/blob/main/examples/csv_insights_skill/run.py).**
 
-```text
-pandas>=3.1.2
-matplotlib>=3.11.2
-tabulate>=0.10.0
-```
-
-Save this synthetic input as `csv_insights_skill/assets/example.csv`:
-
-```csv
-quantity,price,category
-2,10,books
-3,15,games
-,20,books
-```
-
-
-**2) Create your `SKILL.md`**
-
-```
----
-name: csv-insights
-description: Summarize a CSV, compute basic stats, and produce a markdown report + a plot image.
----
-
-# CSV Insights Skill
-
-## When to use this
-Use this skill when the user provides a CSV file and wants:
-- a quick summary (row/col counts, missing values)
-- basic numeric statistics
-- a simple visualization
-- results packaged into an output folder (or zip)
-
-## Inputs
-- A CSV file path (local) or a file mounted in the container.
-
-## Outputs
-- `output/report.md`
-- `output/plot.png` (when at least one numeric column contains data)
-
-## How to run
-
-Run from the directory containing this SKILL.md. The environment must have
-pandas, matplotlib, and tabulate installed. If a dependency is unavailable,
-report it rather than attempting an unapproved network install.
-
-python run.py --input assets/example.csv --outdir output
-
-Use the output directory requested by the user when one is provided.
-Check for report.md. Expect plot.png only when a numeric column contains data.
-
-```
-
-**3) Create your `run.py`**
+Run this cell from `examples` to read the same source you'll package.
 
 ```python
-import argparse
 from pathlib import Path
 
-import pandas as pd
-import matplotlib.pyplot as plt
-
-
-def write_report(df: pd.DataFrame, outpath: Path) -> None:
-    lines = []
-    lines.append("# CSV Insights Report\n")
-    lines.append(f"**Rows:** {len(df)}  \n**Columns:** {len(df.columns)}\n")
-    lines.append("\n## Columns\n")
-    lines.append("\n".join([f"- `{c}` ({df[c].dtype})" for c in df.columns]))
-
-    missing = df.isna().sum()
-    if missing.any():
-        lines.append("\n## Missing values\n")
-        for col, count in missing[missing > 0].items():
-            lines.append(f"- `{col}`: {int(count)}")
-    else:
-        lines.append("\n## Missing values\nNo missing values detected.\n")
-
-    numeric = df.select_dtypes(include="number")
-    if not numeric.empty:
-        lines.append("\n## Numeric summary (describe)\n")
-        lines.append(numeric.describe().to_markdown())
-
-    outpath.write_text("\n".join(lines), encoding="utf-8")
-
-
-def make_plot(df: pd.DataFrame, outpath: Path) -> None:
-    numeric = df.select_dtypes(include="number").dropna(axis="columns", how="all")
-    if numeric.empty:
-        return
-
-    # Plot the first numeric column that has observations.
-    col = numeric.columns[0]
-    plt.figure()
-    df[col].dropna().hist(bins=30)
-    plt.title(f"Histogram: {col}")
-    plt.xlabel(col)
-    plt.ylabel("Count")
-    plt.tight_layout()
-    plt.savefig(outpath)
-    plt.close()
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--input", required=True, help="Path to input CSV")
-    parser.add_argument("--outdir", required=True, help="Directory for outputs")
-    args = parser.parse_args()
-
-    inpath = Path(args.input)
-    outdir = Path(args.outdir)
-    outdir.mkdir(parents=True, exist_ok=True)
-
-    df = pd.read_csv(inpath)
-
-    write_report(df, outdir / "report.md")
-    make_plot(df, outdir / "plot.png")
-
-
-if __name__ == "__main__":
-    main()
+print(Path("csv_insights_skill/run.py").read_text(encoding="utf-8"))
 ```
 
 **4) Test locally, then zip the skill.**
@@ -314,12 +199,19 @@ python csv_insights_skill/run.py --input csv_insights_skill/assets/example.csv -
 
 `local-output/report.md` should report three rows, three columns, and one missing `quantity` value. `local-output/plot.png` should contain a histogram of `quantity`.
 
-To test the script directly from the notebook, run `uv run examples/test_skills_in_api.py` from the repository root. The tests use temporary files and make no API calls.
+For automated tests, run `uv run test_skills_in_api.py` from `examples`. The tests use temporary files and make no API calls.
 
-Package only the skill files:
+Create a new archive with only the four required files. If the archive exists, move it first.
 
 ```bash
-zip -r csv_insights_skill.zip csv_insights_skill/SKILL.md csv_insights_skill/requirements.txt csv_insights_skill/run.py csv_insights_skill/assets
+python - <<'PYTHON'
+from pathlib import Path
+from zipfile import ZipFile
+
+with ZipFile("csv_insights_skill.zip", "x") as archive:
+    for name in ("SKILL.md", "requirements.txt", "run.py", "assets/example.csv"):
+        archive.write(Path("csv_insights_skill") / name)
+PYTHON
 ```
 
 **5) Upload the skill (live API request).**
@@ -344,9 +236,9 @@ import json
 import os
 from pathlib import Path
 
-from openai import OpenAI
-
 if os.environ.get("RUN_SKILLS_API") == "1":
+    from openai import OpenAI
+
     client = OpenAI()
     skill = json.loads(Path("skill.json").read_text())
     response = client.responses.create(
@@ -387,9 +279,9 @@ This snippet only requests and displays commands. It does not execute them or co
 import os
 from pathlib import Path
 
-from openai import OpenAI
-
 if os.environ.get("RUN_SKILLS_API") == "1":
+    from openai import OpenAI
+
     client = OpenAI()
     skill_path = Path("csv_insights_skill").resolve()
     response = client.responses.create(
@@ -414,7 +306,7 @@ if os.environ.get("RUN_SKILLS_API") == "1":
         ],
         input=(
             "Use the csv-insights skill to analyze its bundled assets/example.csv "
-            "and write outputs to local-output."
+            "and write outputs to a fresh directory named local-shell-output."
         ),
     )
     for item in response.output:

@@ -1,8 +1,8 @@
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2022-03-10 by Ted Sanders, BorisPower. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/fine-tuned_qa/olympics-1-collect-data.ipynb)
 
-<span style="color:orange; font-weight:bold">Note: To answer questions based on text documents, we recommend the procedure in <a href="https://github.com/openai/openai-cookbook/blob/main/examples/Question_answering_using_embeddings.ipynb">Question Answering using Embeddings</a>. Some of the code below may rely on <a href="https://github.com/openai/openai-cookbook/tree/main/transition_guides_for_deprecated_API_endpoints">deprecated API endpoints</a>.</span>
+<span style="color:orange; font-weight:bold">Note: To answer questions based on text documents, we recommend the procedure in <a href="https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Question_answering_using_embeddings.ipynb">Question Answering using Embeddings</a>. Some of the code below may rely on <a href="https://github.com/openai/openai-cookbook/tree/fd4e31bb000d4e86d5251d979ccff285160bc32d/transition_guides_for_deprecated_API_endpoints">deprecated API endpoints</a>.</span>
 
 # 1. Collect Wikipedia data about Olympic Games 2020
 
@@ -12,8 +12,8 @@ To create a model which answers questions only if there is sufficient context fo
 
 We will perform this task in three notebooks:
 1. The first (this) notebook focuses on collecting recent data, which GPT-3 didn't see during its pre-training. We picked the topic of Olympic Games 2020 (which actually took place in the summer of 2021), and downloaded 713 unique pages. We organized the dataset by individual sections, which will serve as context for asking and answering the questions.
-2. The [second notebook](https://developers.openai.com/cookbook/examples/fine-tuned_qa/olympics-2-create-qa.ipynb) will utilize Davinci-instruct to ask a few questions based on a Wikipedia section, as well as answer those questions, based on that section.
-3. The [third notebook](https://developers.openai.com/cookbook/examples/fine-tuned_qa/olympics-3-train-qa.ipynb) will utilize the dataset of context, question and answer pairs to additionally create adversarial questions and context pairs, where the question was not generated on that context. In those cases the model will be prompted to answer "No sufficient context for answering the question". We will also train a discriminator model, which predicts whether the question can be answered based on the context or not.
+2. The [second notebook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/fine-tuned_qa/olympics-2-create-qa.ipynb) will utilize Davinci-instruct to ask a few questions based on a Wikipedia section, as well as answer those questions, based on that section.
+3. The [third notebook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/fine-tuned_qa/olympics-3-train-qa.ipynb) will utilize the dataset of context, question and answer pairs to additionally create adversarial questions and context pairs, where the question was not generated on that context. In those cases the model will be prompted to answer "No sufficient context for answering the question". We will also train a discriminator model, which predicts whether the question can be answered based on the context or not.
 
 ## 1.1 Data extraction using the wikipedia API
 Extracting the data will take about half an hour, and processing will likely take about as much.
@@ -264,7 +264,7 @@ Token indices sequence length is longer than the specified maximum sequence leng
 </div>
 
 ### Save the section dataset
-We will save the section dataset, for the [next notebook](https://developers.openai.com/cookbook/examples/fine-tuned_qa/olympics-2-create-qa.ipynb)
+We will save the section dataset, for the [next notebook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/fine-tuned_qa/olympics-2-create-qa.ipynb)
 
 ```python
 df.to_csv('olympics-data/olympics_sections.csv', index=False)

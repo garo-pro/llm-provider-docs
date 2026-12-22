@@ -12,4 +12,3 @@
 - [Vision fine-tuning overview](https://platform.openai.com/docs/guides/vision-fine-tuning): Guide to fine-tuning models on vision tasks.
 - [Fine-tuning best practices](https://platform.openai.com/docs/guides/fine-tuning-best-practices#page-top): Recommendations for effective and efficient model fine-tuning.
 - [Fine-tuning guide](https://platform.openai.com/docs/guides/fine-tuning): Comprehensive guide to fine-tuning OpenAI models.
-- [Leveraging model distillation to fine-tune a model](/cookbook/examples/leveraging_model_distillation_to_fine-tune_a_model): Cookbook to distill a larger model into a smaller fine-tuned model.

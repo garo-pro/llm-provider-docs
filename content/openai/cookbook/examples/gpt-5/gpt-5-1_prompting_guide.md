@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2025-11-13 by Samarth Madduru. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/gpt-5/gpt-5-1_prompting_guide.ipynb)
 
 
 ## Introduction
@@ -333,7 +333,7 @@ When the model decides to execute an apply\_patch tool, you will receive an appl
 
 ```
 
-[This repository](https://github.com/openai/openai-cookbook/blob/main/examples/gpt-5/apply_patch.py) contains the expected implementation for the apply\_patch tool executable. When your system finishes executing the patch tool, the Responses API expects a tool output in the following form:
+[This repository](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/gpt-5/apply_patch.py) contains the expected implementation for the apply\_patch tool executable. When your system finishes executing the patch tool, the Responses API expects a tool output in the following form:
 
 ```
 {

@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-06-28 by Colin Jarvis. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/pinecone/Using_Pinecone_for_embeddings_search.ipynb)
 
 
 This notebook takes you through a simple flow to download some data, embed it, and then index and search it using a selection of vector databases. This is a common requirement for customers who want to store and search our embeddings with their own data in a secure environment to support production use cases such as chatbots, topic modelling and more.
@@ -87,7 +87,7 @@ warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 ## Load data
 
-In this section we'll load embedded data that we've prepared [in this article](https://developers.openai.com/cookbook/examples/Embedding_Wikipedia_articles_for_search.ipynb).
+In this section we'll load embedded data that we've prepared [in this article](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Embedding_Wikipedia_articles_for_search.ipynb).
 
 ```python
 embeddings_url = 'https://cdn.openai.com/API/examples/data/vector_database_wikipedia_articles_embedded.zip'

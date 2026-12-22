@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-05-22 by sebawita. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/weaviate/generative-search-with-weaviate-and-openai.ipynb)
 
 
 This notebook is prepared for a scenario where:
@@ -15,10 +15,10 @@ This notebook is prepared for a scenario where:
 
 This cookbook covers only Generative Search examples; it doesn't cover the configuration and data imports.
 
-In order to make the most of this cookbook, please complete the [Getting Started cookbook](https://developers.openai.com/cookbook/examples/vector_databases/weaviate/getting-started-with-weaviate-and-openai.ipynb) first, where you will learn the essentials of working with Weaviate and import the demo data.
+In order to make the most of this cookbook, please complete the [Getting Started cookbook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/weaviate/getting-started-with-weaviate-and-openai.ipynb) first, where you will learn the essentials of working with Weaviate and import the demo data.
 
 Checklist:
-* completed [Getting Started cookbook](https://developers.openai.com/cookbook/examples/vector_databases/weaviate/getting-started-with-weaviate-and-openai.ipynb),
+* completed [Getting Started cookbook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/weaviate/getting-started-with-weaviate-and-openai.ipynb),
 * created a `Weaviate` instance,
 * imported data into your `Weaviate` instance,
 * you have an [OpenAI API key](https://beta.openai.com/account/api-keys)

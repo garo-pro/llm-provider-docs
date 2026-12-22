@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2024-07-09 by Charu Jaiswal. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Data_extraction_transformation.ipynb)
 
 
 
@@ -167,7 +167,7 @@ read_path = os.path.join(hotel_invoice_path, "receipts_2019_de_hotel")
 main_extract(read_path, extracted_invoice_json_path)
 ```
 
-Raw invoice extractions contain one JSON object per page, stored as an array in `data/hotel_invoices/extracted_invoice_json/`. Keys, languages, and value types can vary across invoices and extraction runs. The [JSON format guide](https://github.com/openai/openai-cookbook/blob/main/examples/data/hotel_invoices/README.md) describes how raw extractions differ from the normalized objects used for database ingestion.
+Raw invoice extractions contain one JSON object per page, stored as an array in `data/hotel_invoices/extracted_invoice_json/`. Keys, languages, and value types can vary across invoices and extraction runs. The [JSON format guide](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/data/hotel_invoices/README.md) describes how raw extractions differ from the normalized objects used for database ingestion.
 
 The next cell loads an invoice from the same directory used by the extraction and transformation steps.
 

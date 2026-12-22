@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. [See the current guide](https://developers.openai.com/api/docs/guides/function-calling). Published 2023-06-13 by Colin Jarvis, Joe Palermo. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/How_to_call_functions_with_chat_models.ipynb)
 
 
 This notebook covers how to use the Chat Completions API in combination with external functions to extend the capabilities of GPT models.
@@ -504,4 +504,4 @@ Result found in database: Greatest Hits
 
 ## Next Steps
 
-See our other [notebook](https://developers.openai.com/cookbook/examples/How_to_call_functions_for_knowledge_retrieval.ipynb) that demonstrates how to use the Chat Completions API and functions for knowledge retrieval to interact conversationally with a knowledge base.
+See our other [notebook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/How_to_call_functions_for_knowledge_retrieval.ipynb) that demonstrates how to use the Chat Completions API and functions for knowledge retrieval to interact conversationally with a knowledge base.

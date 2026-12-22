@@ -1,6 +1,6 @@
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2024-10-21 by Mandeep Singh. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/voice_solutions/voice_translation_into_different_languages_using_GPT-4o.ipynb)
 
 ### Voice Translation of Audio Files into Different Languages Using Gpt-4o
 

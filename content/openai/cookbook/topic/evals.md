@@ -4,6 +4,7 @@
 
 > Improve your LLM integrations with evals.
 
+- [Replay an agent evaluation](/cookbook/examples/agents_sdk/agent_improvement/readme.md): Inspect a saved Promptfoo report offline and distinguish a failed evaluation from an incomplete grade.
 - [Audio Understanding Diarization Cookbook](/cookbook/examples/audio/diarization/audio_understanding_diarization.md): Replay unclear speech, compare voices, and check changes to speaker labels, timing, and words against an annotated meeting transcript.
 - [Guide on Evaluating & Tuning GPT-Live Conversations with Audio Understanding](/cookbook/examples/audio/audio_understanding_voice_tuning_guide.md): Automate listening checks, use audio evidence to revise voice and session prompts, and compare recordings across languages and longer conversations.
 - [Evaluating and tuning GPT-Live voices with Audio Understanding](/cookbook/examples/audio/audio_understanding_voice_tuning.md): Use Python to replay recordings in Hindi, Spanish, and Arabic, inspect evaluation scores, and compare changes to GPT-Live voices and prompts.

@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-12-04 by Greg Richardson. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/supabase/README.md)
 
 
 [Supabase](https://supabase.com/docs) is an open-source Firebase alternative built on top of [Postgres](https://en.wikipedia.org/wiki/PostgreSQL), a production-grade SQL database.
@@ -26,7 +26,7 @@ Below are guides and resources that walk you through how to use OpenAI embedding
 
 | Guide                                    | Description                                                |
 | ---------------------------------------- | ---------------------------------------------------------- |
-| [Semantic search](https://developers.openai.com/cookbook/examples/vector_databases/supabase/semantic-search.mdx) | Store, index, and query embeddings at scale using pgvector |
+| [Semantic search](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/supabase/semantic-search.mdx) | Store, index, and query embeddings at scale using pgvector |
 
 ## Additional resources
 

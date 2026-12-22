@@ -9646,7 +9646,7 @@ Use Bearer Auth (header Authorization).
 
                 `minLength: 0`
 
-              - `boolean`
+              - `HasMore = boolean`
 
             - `confidence: number`
 
@@ -9668,7 +9668,7 @@ Use Bearer Auth (header Authorization).
 
                   `minLength: 0`
 
-                - `boolean`
+                - `HasMore = boolean`
 
             - `type: "choice" (default: "choice")`
 

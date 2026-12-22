@@ -3,11 +3,11 @@ Title: Daybreak: Frontier Intelligence for Cyber Defense
 URL Source: https://openai.com/daybreak
 
 Markdown Content:
-![GPT-6 Cyber](https://images.ctfassets.net/kftzwdyauwt9/5KH9JY2iG2cCh0WjDLXBBF/dbac04f649653f3c9c474e2619c9585e/gpt-6-cyber-art-card.png?w=3840&q=90&fm=webp)
+![A golden sunrise over a dark, curved horizon beneath an orange sky.](https://images.ctfassets.net/kftzwdyauwt9/5G1IixGDdTlYxvgLxfmXK3/e6c2197087baae6320a73c560ed25834/gpt-6-2-cyber-sunrise-card.png?w=3840&q=90&fm=webp)
 
-### GPT-6 Cyber
+### Introducing GPT-6.2 Cyber
 
-Introducing GPT-6 Cyber, OpenAI’s cybersecurity model for finding exploitable vulnerabilities and developing fixes, trained to stay within authorized scope.
+A leap forward in autonomous cybersecurity research, from working exploits to tested fixes, even without source code.
 
 Uncover complex vulnerabilities, test defenses, and develop fixes. Use models through Trusted Access or start with the Daybreak plugin in Codex.
 
@@ -31,7 +31,7 @@ In red team exercises, Block moved from a submitted vulnerability to a proposed 
 
 Sophos reduced average response time from 38 minutes to 89 seconds for cases using AI agents built with Daybreak.
 
-We’ve developed an autonomous vulnerability discovery, exploitation, and patching pipeline.
+Driving a live heap corruption exploit with a reasoning model.
 
 Patch the Planet connects security researchers, maintainers, and incident responders to help address critical vulnerabilities across open source.
 

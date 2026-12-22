@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-03-01 by Ted Sanders. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/How_to_format_inputs_to_ChatGPT_models.ipynb)
 
 
 ChatGPT is powered by `gpt-3.5-turbo` and `gpt-4`, OpenAI's most advanced models.
@@ -58,7 +58,7 @@ Messages can also contain an optional `name` field, which give the messenger a n
 - `user`: Unique identifier for end-user monitoring and abuse detection.
 
 
-As of January 2024, you can also optionally submit a list of `functions` that tell GPT whether it can generate JSON to feed into a function. For details, see the [documentation](https://platform.openai.com/docs/guides/function-calling), [API reference](https://platform.openai.com/docs/api-reference/chat), or the Cookbook guide [How to call functions with chat models](https://developers.openai.com/cookbook/examples/How_to_call_functions_with_chat_models.ipynb).
+As of January 2024, you can also optionally submit a list of `functions` that tell GPT whether it can generate JSON to feed into a function. For details, see the [documentation](https://platform.openai.com/docs/guides/function-calling), [API reference](https://platform.openai.com/docs/api-reference/chat), or the Cookbook guide [How to call functions with chat models](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/How_to_call_functions_with_chat_models.ipynb).
 
 Typically, a conversation will start with a system message that tells the assistant how to behave, followed by alternating user and assistant messages, but you are not required to follow this format.
 
@@ -328,7 +328,7 @@ If your first attempts fail, don't be afraid to experiment with different ways o
 
 As an example, one developer discovered an increase in accuracy when they inserted a user message that said "Great job so far, these have been perfect" to help condition the model into providing higher quality responses.
 
-For more ideas on how to lift the reliability of the models, consider reading our guide on [techniques to increase reliability](https://developers.openai.com/cookbook/articles/techniques_to_improve_reliability.md). It was written for non-chat models, but many of its principles still apply.
+For more ideas on how to lift the reliability of the models, consider reading our guide on [techniques to increase reliability](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/articles/techniques_to_improve_reliability.md). It was written for non-chat models, but many of its principles still apply.
 
 ## 4. Counting tokens
 
@@ -345,7 +345,7 @@ Note that the exact way that tokens are counted from messages may change from mo
 
 In particular, requests that use the optional functions input will consume extra tokens on top of the estimates calculated below.
 
-Read more about counting tokens in [How to count tokens with tiktoken](https://developers.openai.com/cookbook/examples/How_to_count_tokens_with_tiktoken.ipynb).
+Read more about counting tokens in [How to count tokens with tiktoken](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/How_to_count_tokens_with_tiktoken.ipynb).
 
 ```python
 import tiktoken

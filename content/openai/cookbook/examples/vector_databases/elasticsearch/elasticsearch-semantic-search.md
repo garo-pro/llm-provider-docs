@@ -2,10 +2,10 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-08-29 by leemthompo. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/elasticsearch/elasticsearch-semantic-search.ipynb)
 
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/openai/openai-cookbook/blob/main/examples/vector_databases/elasticsearch/elasticsearch-semantic-search.ipynb)
+
 
 
 This notebook demonstrates how to: 
@@ -607,4 +607,4 @@ Success! Now you know how to use Elasticsearch as a vector database to store emb
 
 Play around with different queries, and if you want to try with your own data, you can experiment with different embedding models.
 
-ℹ️ Check out our other notebook [Retrieval augmented generation using Elasticsearch and OpenAI](https://developers.openai.com/cookbook/examples/vector_databases/elasticsearch/elasticsearch-retrieval-augmented-generation.ipynb). That notebook builds on this example to demonstrate how to use Elasticsearch together with the OpenAI [chat completions](https://platform.openai.com/docs/api-reference/chat) API for retrieval augmented generation (RAG).
+ℹ️ Check out our other notebook [Retrieval augmented generation using Elasticsearch and OpenAI](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/elasticsearch/elasticsearch-retrieval-augmented-generation.ipynb). That notebook builds on this example to demonstrate how to use Elasticsearch together with the OpenAI [chat completions](https://platform.openai.com/docs/api-reference/chat) API for retrieval augmented generation (RAG).

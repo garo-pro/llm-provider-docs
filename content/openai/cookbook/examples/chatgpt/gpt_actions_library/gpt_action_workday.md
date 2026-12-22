@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2024-11-20 by Erick Gort, Pierre-Antoine Porte. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/chatgpt/gpt_actions_library/gpt_action_workday.md)
 
 
 ## **Table of Contents**
@@ -45,7 +45,7 @@ To connect ChatGPT with Workday, use OAuth:
 
 ![workday-api-client.png](https://developers.openai.com/cookbook/assets/images/workday-api-client.png)
 
-The [Workday Community page on API client](https://developers.openai.com/cookbook/examples/chatgpt/gpt_actions_library/(https://doc.workday.com/admin-guide/en-us/authentication-and-security/authentication/oauth/dan1370797831010.html)) can be a good resource to go deeper *(this requires a community account)*.
+The [Workday Community page on API client](https://doc.workday.com/admin-guide/en-us/authentication-and-security/authentication/oauth/dan1370797831010.html) can be a good resource to go deeper *(this requires a community account)*.
 
 ## Sample Use Case: PTO Submission and Benefit Plan Inquiry
 

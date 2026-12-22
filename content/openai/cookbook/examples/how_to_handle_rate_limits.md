@@ -2,14 +2,14 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. [See the current guide](https://developers.openai.com/api/docs/guides/rate-limits). Published 2025-01-22 by Ted Sanders, Danny Wigg. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/How_to_handle_rate_limits.ipynb)
 
 
 When you call the OpenAI API repeatedly, you may encounter error messages that say `429: 'Too Many Requests'` or `RateLimitError`. These error messages come from exceeding the API's rate limits.
 
 This guide shares tips for avoiding and handling rate limit errors.
 
-To see an example script for throttling parallel requests to avoid rate limit errors, see [api_request_parallel_processor.py](https://github.com/openai/openai-cookbook/blob/main/examples/api_request_parallel_processor.py).
+To see an example script for throttling parallel requests to avoid rate limit errors, see [api_request_parallel_processor.py](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/api_request_parallel_processor.py).
 
 ## Why rate limits exist
 
@@ -518,7 +518,7 @@ print(response.choices[0].message.content)
 
 ## Example parallel processing script
 
-We've written an example script for parallel processing large quantities of API requests: [api_request_parallel_processor.py](https://github.com/openai/openai-cookbook/blob/main/examples/api_request_parallel_processor.py).
+We've written an example script for parallel processing large quantities of API requests: [api_request_parallel_processor.py](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/api_request_parallel_processor.py).
 
 The script combines some handy features:
 - Streams requests from file, to avoid running out of memory for giant jobs

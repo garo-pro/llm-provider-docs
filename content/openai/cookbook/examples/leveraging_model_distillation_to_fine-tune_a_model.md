@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2024-10-16 by Pierre-Antoine Porte. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Leveraging_model_distillation_to_fine-tune_a_model.ipynb)
 
 
 OpenAI **Distillation** uses the outputs of a larger model to fine-tune a smaller one. Moving to the smaller model can reduce latency and cost for specific tasks. In this cookbook, we'll distill `gpt-4o` outputs into `gpt-4o-mini` and compare the result with a generic, non-distilled `gpt-4o-mini` model.

@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-11-06 by Will Depue. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/articles/what_is_new_with_dalle_3.mdx)
 
 
 DALL·E-3 is the latest version of our DALL-E text-to-image generation models. As the current state of the art in text-to-image generation, DALL·E is capable of generating high-quality images across a wide variety of domains. If you're interested in more technical details of how DALL·E-3 was built, you can read more about in our [research paper](https://cdn.openai.com/papers/dall-e-3.pdf). I'll be going over some of the new features and capabilities of DALL·E-3 in this article, as well as some examples of what new products you can build with the API.
@@ -39,7 +39,7 @@ A new feature in the latest DALL·E-3 API is prompt rewriting, where we use GPT-
 
 _Keep in mind that this feature isn’t able to be disabled at the moment, though you can achieve a high level of fidelity by simply giving instructions to the relabeler in your prompt, as I'll show below with examples._
 
-![Prompt Rewriting](https://developers.openai.com/images/dalle_3/dalle_3_improved_prompts.png)
+![Prompt Rewriting](https://developers.openai.com/images/cookbook/dall-e-3/dalle-3-improved-prompts.webp)
 
 ### Standard vs HD Quality
 
@@ -47,11 +47,11 @@ DALL·E-3 introduces a new 'quality' parameter that allows you to adjust the lev
 
 For example, here we have two different icons in 'hd' and 'standard' quality. Often the choice between either quality is up to taste, but 'hd' often wins when the task requires more ability to capture details and textures or better composition of a scene.
 
-![Icons](https://developers.openai.com/images/dalle_3/icons.jpg)
+![Icons](https://developers.openai.com/images/cookbook/dall-e-3/icons.webp)
 
 Here's another example, this time with a prompt of 'An infinite, uniform grid of tessellated cubes.', which DALL·E conveniently rewrites as _"An infinite, uniform grid of tessellated cubes painted carefully in an isometric perspective. The cubes are meticulously arranged in such a way that they seem to stretch endlessly into the distance. Each cube is identical to the next, with light reflecting consistently across all surfaces, underscoring their uniformity. This is a digitally rendered image."_:
 
-![Cubes](https://developers.openai.com/images/dalle_3/cubes.jpg)
+![Cubes](https://developers.openai.com/images/cookbook/dall-e-3/cubes.webp)
 
 ### New Sizes
 
@@ -61,19 +61,19 @@ To demonstrate this difference, here’s multiple variations on the same input p
 
 Here is the generation in square form (in both HD and standard qualities):
 
-![square_coffee](https://developers.openai.com/images/dalle_3/square_coffee.jpg)
+![square_coffee](https://developers.openai.com/images/cookbook/dall-e-3/square-coffee.webp)
 
 You can see how these images are framed closely to the item and seem to be taken in a more closed space with various surrounding items nearby.
 
 Here are the results on the same prompts with a wider aspect ratio:
 
-![wide_coffee](https://developers.openai.com/images/dalle_3/wide_coffee.jpg)
+![wide_coffee](https://developers.openai.com/images/cookbook/dall-e-3/wide-coffee.webp)
 
 Compared to the previous generations, these come in the form of close-ups. The background is blurred, with greater focus on the item itself, more like professionally organized photoshoots rather than quick snaps.
 
 Lastly, we have the vertical aspect ratio:
 
-![tall_coffee](https://developers.openai.com/images/dalle_3/tall_coffee.jpg)
+![tall_coffee](https://developers.openai.com/images/cookbook/dall-e-3/tall-coffee.webp)
 
 These feel more akin to cellphone images, with a more candid appearance. There’s more action involved: the slowly dripping coffee or the active pour from the pot.
 
@@ -85,11 +85,11 @@ The natural style is specifically useful in cases where DALL·E-3 over-exaggerat
 
 Here's an example of the same prompt as above in the vivid style. The vivid is far more cinematic (and looks great), but might pop too much if you're not looking for that.
 
-![vivid_coffee](https://developers.openai.com/images/dalle_3/vivid_coffee.jpg)
+![vivid_coffee](https://developers.openai.com/images/cookbook/dall-e-3/vivid-coffee.webp)
 
 There's many cases in which I prefer the natural style, such as this example of a painting in the style of Thomas Cole's 'Desolation':
 
-![thomas_cole](https://developers.openai.com/images/dalle_3/thomas_cole.jpg)
+![thomas_cole](https://developers.openai.com/images/cookbook/dall-e-3/thomas-cole.webp)
 
 ## Examples and Prompts
 
@@ -99,7 +99,7 @@ To help you get started building with DALL·E-3, I've come up with a few example
 
 Have you ever struggled to find the perfect icon for your website or app? It would be awesome to see a custom icon generator app that lets you pick the style, size, and subject of your icon, and then generates a custom SVG from the DALL·E generation. Here's some examples of helpful website icons I generated with DALL·E-3:
 
-![icon_set](https://developers.openai.com/images/dalle_3/icon_set.jpg)
+![icon_set](https://developers.openai.com/images/cookbook/dall-e-3/icon-set.webp)
 
 In this case, I used Potrace to convert the images to SVGs, which you can download [here](https://potrace.sourceforge.net/). This is what I used to convert the images:
 
@@ -117,27 +117,27 @@ convert cat.jpg -brightness-contrast 50x50 cat.jpg
 
 DALL·E-3 is great at jumpstarting the logo creation process for your company or product. By prompting DALL·E to create 'Vector logo design of a Greek statue, minimalistic, with a white background' I achieved the following:
 
-![logo_greece](https://developers.openai.com/images/dalle_3/logo_greece.jpg)
+![logo_greece](https://developers.openai.com/images/cookbook/dall-e-3/logo-greece.webp)
 
 Here's another logo I created, this time for an Arabian coffee shop:
 
-![logo_arabia](https://developers.openai.com/images/dalle_3/logo_arabia.jpg)
+![logo_arabia](https://developers.openai.com/images/cookbook/dall-e-3/logo-arabia.webp)
 
 In the case of iterating on an existing logo, I took OpenAI's logo, asked GPT-4V to describe it, and then asked DALL·E to generate variations on the logo:
 
-![iteration](https://developers.openai.com/images/dalle_3/iteration.jpg)
+![iteration](https://developers.openai.com/images/cookbook/dall-e-3/iteration.webp)
 
 ### Custom Tattoos
 
 DALL·E-3 is great at generating line art, which might be useful for generating custom tattoos. Here's some line art I generated with DALL·E-3:
 
-![tattoos](https://developers.openai.com/images/dalle_3/tattoos.jpg)
+![tattoos](https://developers.openai.com/images/cookbook/dall-e-3/tattoos.webp)
 
 ### Die-Cut Stickers & T-Shirts
 
 What if you could generate custom die-cut stickers and t-shirts with DALL·E-3, integrating with a print-on-demand service like Printful or Stickermule? You could have a custom sticker or t-shirt in minutes, with no design experience required. Here's some examples of stickers I generated with DALL·E-3:
 
-![stickers](https://developers.openai.com/images/dalle_3/stickers.jpg)
+![stickers](https://developers.openai.com/images/cookbook/dall-e-3/stickers.webp)
 
 ### Minecraft Skins
 
@@ -145,7 +145,7 @@ With some difficulty, I managed to prompt DALL·E-3 to generate Minecraft skins.
 
 Here's what I managed to create. They might need some work, but I think they're a good start:
 
-![minecraft](https://developers.openai.com/images/dalle_3/minecraft.jpg)
+![minecraft](https://developers.openai.com/images/cookbook/dall-e-3/minecraft.webp)
 
 ### And much more...
 
@@ -162,7 +162,7 @@ Here's some ideas I've had that I haven't had time to try yet:
 
 We're really just starting to figure out what DALL·E-3 is capable of. Here's some of the best styles, generations, and prompts I've seen so far. I've been unable to locate the original authors of some of these images, so if you know who created them, please let me know!
 
-![collage](https://developers.openai.com/images/dalle_3/collage.jpg)
+![collage](https://developers.openai.com/images/cookbook/dall-e-3/collage.webp)
 
 Sources:
 
@@ -183,19 +183,19 @@ DALL·E-3 is still very new and there's still a lot of things it struggles with 
 
 DALL·E really struggles at generating real looking websites, apps, etc. and often generates what looks like a portfolio page of a web designer. Here's the best I've gotten so far:
 
-![websites](https://developers.openai.com/images/dalle_3/websites.jpg)
+![websites](https://developers.openai.com/images/cookbook/dall-e-3/websites.webp)
 
 ### Seamless Textures
 
 It feels like DALL·E-3 is so close to being able to generate seamless textures. Often they come out great, just slightly cutoff or with a few artifacts. See examples below:
 
-![seamless](https://developers.openai.com/images/dalle_3/seamless.jpg)
+![seamless](https://developers.openai.com/images/cookbook/dall-e-3/seamless.webp)
 
 ### Fonts
 
 Using DALL·E to generate custom fonts or iterate on letter designs could be really cool, but I haven't been able to get it to work yet. Here's the best I've gotten so far:
 
-![fonts](https://developers.openai.com/images/dalle_3/fonts.jpg)
+![fonts](https://developers.openai.com/images/cookbook/dall-e-3/fonts.webp)
 
 ## More Resources
 

@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-12-08 by James Hills. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Creating_slides_with_Assistants_API_and_DALL-E3.ipynb)
 
 
 This notebook illustrates the use of the new [Assistants API](https://platform.openai.com/docs/assistants/overview) (GPT-4), and DALL·E-3 in crafting informative and visually appealing slides. <br>
@@ -262,7 +262,7 @@ plot_file = client.files.create(
 
 Let's load in the plot!
 
-![The Image](https://developers.openai.com/cookbook/assets/images/NotRealCorp_chart.png)
+![The Image](https://developers.openai.com/cookbook/assets/archive/c57984af4a98bdca7fc46ac461f32e184ee98ad9/images/NotRealCorp_chart.png)
 
 Nice! So, with just one sentence, we were able to have our assistant use code interpreter to
 calculate the profitability, and graph the three lineplots of the various distribution channels.<br><br>

@@ -17,4 +17,3 @@
 - [Responses starter app](https://github.com/openai/openai-responses-starter-app): Starter application demonstrating OpenAI Responses API with tools.
 - [Tools overview guide](https://openai.github.io/openai-agents-js/guides/voice-agents/build/#delegation-through-tools): Guide covering realtime delegation through tools.
 - [Code interpreter guide](https://platform.openai.com/docs/guides/tools-code-interpreter): Guide to using the built-in code interpreter tool.
-- [Guide to Using the Responses API's MCP Tool](/cookbook/examples/mcp/mcp_tool_guide): Cookbook to connect external services using the Responses API MCP tool.

@@ -211,7 +211,7 @@ For endpoint details see our `/responses/compact` [docs](https://platform.openai
 
 ### Apply\_patch
 
-The easiest way to implement apply\_patch is with our first-class implementation in the Responses API, but you can also use our freeform tool implementation with [context-free grammar](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_new_params_and_tools?utm_source=chatgpt.com#3-contextfree-grammar-cfg). Both are demonstrated below.
+The easiest way to implement apply\_patch is with our first-class implementation in the Responses API, but you can also use our freeform tool implementation with [context-free grammar](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_new_params_and_tools?utm_source=chatgpt.com#3-contextfree-grammar-cfg). Both examples below use `gpt-5.6-sol`, the [recommended replacement](https://developers.openai.com/api/docs/deprecations) for GPT-5.1-Codex-Max. Install the latest `openai` Python package and set `OPENAI_API_KEY` before running the two requests.
 
 ```py
 # Sample script to demonstrate the server-defined apply_patch tool
@@ -274,7 +274,7 @@ tools: list[ToolParam] = [
 ]
 
 response = client.responses.create(
-    model="gpt-5.1-Codex-Max",
+    model="gpt-5.6-sol",
     input=input_items,
     tools=tools,
     parallel_tool_calls=False,
@@ -338,7 +338,7 @@ tools_with_cfg: list[ToolParam] = [
 ]
 
 response_cfg = client.responses.create(
-    model="gpt-5.1-Codex-Max",
+    model="gpt-5.6-sol",
     input=input_items,
     tools=tools_with_cfg,
     parallel_tool_calls=False,
@@ -362,7 +362,7 @@ for item in response_cfg.output:
         # *** End Patch
 ```
 
-Patches objects the Responses API tool can be implemented by following this [example](https://github.com/openai/openai-agents-python/blob/main/examples/tools/apply_patch.py) and patches from the freeform tool can be applied with the logic in our canonical GPT-5 [apply\_patch.py](https://github.com/openai/openai-cookbook/blob/main/examples/gpt-5/apply_patch.py%20) implementation.
+To handle patch operations from the Responses API, follow this [example](https://github.com/openai/openai-agents-python/blob/main/examples/tools/apply_patch.py) or apply freeform patches with the [apply\_patch.py](https://github.com/openai/openai-cookbook/blob/main/examples/gpt-5/apply_patch.py) implementation.
 
 ### Shell\_command
 

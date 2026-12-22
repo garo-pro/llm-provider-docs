@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2024-05-24 by maxreid-openai. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/chatgpt/gpt_actions_library/gpt_action_sharepoint_text.ipynb)
 
 
 ## Introduction
@@ -79,7 +79,7 @@ Steps:
 
 Now that you have an authenticated Azure Function, we can update the function to search SharePoint / O365
 
-2. Go to your test function and paste in the code from [this file](https://github.com/openai/openai-cookbook/blob/main/examples/chatgpt/sharepoint_azure_function/solution_two_preprocessing.js). Save the function.
+2. Go to your test function and paste in the code from [this file](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/chatgpt/sharepoint_azure_function/solution_two_preprocessing.js). Save the function.
 
 > **This code is meant to be directional** - while it should work out of the box, it is designed to be customized to your needs (see examples towards the end of this document).
 
@@ -117,7 +117,7 @@ Now that you have an authenticated Azure Function, we can update the function to
 
 ## Detailed Walkthrough
 
-The below walks through setup instructions and walkthrough unique to this solution of pre-processing the files and extracting summaries in the Azure Function. You can find the entire code [here](https://github.com/openai/openai-cookbook/blob/main/examples/chatgpt/sharepoint_azure_function/solution_two_preprocessing.js).
+The below walks through setup instructions and walkthrough unique to this solution of pre-processing the files and extracting summaries in the Azure Function. You can find the entire code [here](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/chatgpt/sharepoint_azure_function/solution_two_preprocessing.js).
 
 ### Code Walkthrough
 

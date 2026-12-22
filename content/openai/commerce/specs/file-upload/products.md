@@ -21,8 +21,8 @@ add the fields required for your Ads or checkout integration.
 
 Submit one row per purchasable item or variant. Include the nine required
 fields in [Basic product data](#basic-product-data) and the required
-`target_countries` and `store_country` fields in [Geo tagging](#geo-tagging),
-then add the optional data that describes your products. Ads and checkout have separate requirements.
+`target_countries` field in [Geo tagging](#geo-tagging), then add the optional
+data that describes your products. Ads and checkout have separate requirements.
 
 - [Basic product data](#basic-product-data) and [minimal example](#minimal-example)
 - [Identity and variants](#variants)
@@ -73,7 +73,7 @@ This JSONL record describes one item. Search defaults to enabled and checkout
 to disabled. Ads defaults to disabled unless your feed has an Ads default configured.
 Replace the example URLs with your public product and image URLs.
 ```jsonl snippet=reference reason="Minimal product feed record for schema reference, not an executable upload program."
-{"item_id":"MUG-350-BLUE","title":"Blue ceramic mug, 350 mL","description":"Dishwasher-safe glazed ceramic mug with a handle.","url":"https://example.com/products/mug-blue","brand":"Northline","seller_name":"Northline Home","image_url":"https://example.com/images/mug-blue.jpg","price":"18.00 USD","availability":"in_stock","target_countries":["US"],"store_country":"US"}
+{"item_id":"MUG-350-BLUE","title":"Blue ceramic mug, 350 mL","description":"Dishwasher-safe glazed ceramic mug with a handle.","url":"https://example.com/products/mug-blue","brand":"Northline","seller_name":"Northline Home","image_url":"https://example.com/images/mug-blue.jpg","price":"18.00 USD","availability":"in_stock","target_countries":["US"]}
 ```
 
 Use an explicit availability value. `unknown` does not assert that the item is
@@ -139,8 +139,7 @@ Size 10 (`in_stock`):
   "image_url": "https://example.com/images/trail-black.jpg",
   "price": "79.99 USD",
   "availability": "in_stock",
-  "target_countries": ["US"],
-  "store_country": "US"
+  "target_countries": ["US"]
 }
 ```
 
@@ -164,8 +163,7 @@ Size 11 (`out_of_stock`):
   "image_url": "https://example.com/images/trail-black.jpg",
   "price": "79.99 USD",
   "availability": "out_of_stock",
-  "target_countries": ["US"],
-  "store_country": "US"
+  "target_countries": ["US"]
 }
 ```
 
@@ -306,15 +304,14 @@ to a standard OpenAI-format upload does not enable them.
 
 ### Geo tagging
 
-The standard OpenAI-format upload currently targets the US. Row-level market
-columns do not change that default. Use additional markets only after OpenAI
-confirms the integration and its allowed countries and currencies. A currency,
-product URL, or sizing system does not select a destination market.
+The standard OpenAI-format upload currently targets the US. Use additional
+markets only after OpenAI confirms the integration and its allowed countries and
+currencies. A currency, product URL, or sizing system does not select a
+destination market.
 
 | Attribute          | Data type        | Requirement | Description                                                                                                                                                                                                                                             | Example  |
 | :----------------- | :--------------- | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------- |
 | `target_countries` | Array of strings | Required    | Destination countries. Use uppercase ISO 3166-1 alpha-2 codes configured for your feed; the shared format currently represents `US`, `CA`, and `MX`. Standard uploads use `["US"]` regardless of this column. Omitted or empty does not mean worldwide. | `["US"]` |
-| `store_country`    | String           | Required    | Country of the seller's store. Standard uploads use `US` regardless of this column. It is not a regional price or stock override. Omitted or empty does not select another market.                                                                      | `US`     |
 
 Confirm multi-country support for your integration; do not rely on list order
 to choose a market.

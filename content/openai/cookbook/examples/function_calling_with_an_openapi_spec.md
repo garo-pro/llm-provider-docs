@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-10-15 by Shyamal Anadkat, Simón Fishman. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Function_calling_with_an_OpenAPI_spec.ipynb)
 
 
 
@@ -15,7 +15,7 @@ This notebook is divided into two main sections:
 1. How to convert a sample OpenAPI specification into a list of function definitions for the chat completions API.
 2. How to use the chat completions API to intelligently invoke these functions based on user instructions.
 
-We recommend familiarizing yourself with [function-calling](https://developers.openai.com/cookbook/examples/How_to_call_functions_with_chat_models.ipynb) before proceeding.
+We recommend familiarizing yourself with [function-calling](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/How_to_call_functions_with_chat_models.ipynb) before proceeding.
 
 
 ```python
@@ -278,7 +278,7 @@ Now that we have these function definitions, we can leverage GPT to call them in
 
 It's important to note that the chat completions API does not execute the function; instead, it generates the JSON that you can use to call the function in your own code.
 
-For more information on function-calling, refer to our dedicated [function-calling guide](https://developers.openai.com/cookbook/examples/How_to_call_functions_with_chat_models.ipynb).
+For more information on function-calling, refer to our dedicated [function-calling guide](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/How_to_call_functions_with_chat_models.ipynb).
 
 
 ```python

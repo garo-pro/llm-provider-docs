@@ -13127,7 +13127,7 @@ Schema name: `LiveDecisionEvent`
 
             `minLength: 0`
 
-          - `boolean`
+          - `HasMore = boolean`
 
         - `confidence: number`
 
@@ -13149,7 +13149,7 @@ Schema name: `LiveDecisionEvent`
 
               `minLength: 0`
 
-            - `boolean`
+            - `HasMore = boolean`
 
         - `type: "choice" (default: "choice")`
 

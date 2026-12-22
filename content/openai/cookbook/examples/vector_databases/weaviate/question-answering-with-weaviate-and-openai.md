@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-02-13 by Colin Jarvis. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/weaviate/question-answering-with-weaviate-and-openai.ipynb)
 
 
 This notebook is prepared for a scenario where:
@@ -98,7 +98,7 @@ Use [Weaviate Cloud Service](https://console.weaviate.io/) (WCS) to create a fre
 #### Option 2 – local Weaviate instance with Docker
 
 Install and run Weaviate locally with Docker.
-1. Download the [./docker-compose.yml](https://developers.openai.com/cookbook/examples/vector_databases/weaviate/docker-compose.yml) file
+1. Download the [./docker-compose.yml](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/weaviate/docker-compose.yml) file
 2. Then open your terminal, navigate to where your docker-compose.yml file is located, and start docker with: `docker-compose up -d`
 3. Once this is ready, your instance should be available at [http://localhost:8080](http://localhost:8080)
 

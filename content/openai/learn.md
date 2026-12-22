@@ -31,27 +31,10 @@ Curated resources are listed here with their canonical destination URLs.
 
 ## Cookbook
 - [Codex Prompting Guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide): Codex models advance the frontier of intelligence and efficiency and our recommended agentic coding model. Follow this guide closely to ensure you’re getting th
-- [Comparing Speech-to-Text Methods with the OpenAI API](https://developers.openai.com/cookbook/examples/speech_transcription_methods): Cookbook to compare speech-to-text methods and choose the right approach.
-- [Developing Hallucination Guardrails](https://developers.openai.com/cookbook/examples/developing_hallucination_guardrails): Cookbook to build hallucination guardrails with evals for support agents.
-- [Doing RAG on PDFs using File Search in the Responses API](https://developers.openai.com/cookbook/examples/file_search_responses): Cookbook to search PDFs with the Responses API file search tool.
 - [Fine-tuning with gpt-oss and Hugging Face Transformers](https://developers.openai.com/cookbook/articles/gpt-oss/fine-tune-transfomers): Authored by: Edward Beeching, Quentin Gallouédec, and Lewis Tunstall Large reasoning models like OpenAI o3 generate a chain-of-thought to improve the accuracy a
-- [Generate images with GPT Image](https://developers.openai.com/cookbook/examples/generate_images_with_gpt_image): Cookbook to generate and edit images with GPT Image capabilities.
-- [Generate images with high input fidelity](https://developers.openai.com/cookbook/examples/generate_images_with_high_input_fidelity): Cookbook to preserve image details using high input fidelity in Image API.
-- [GPT-5.2 Prompting Guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5-2_prompting_guide): Cookbook to prompt GPT-5.2 for accurate, concise enterprise workflows.
-- [Guide to Using the Responses API's MCP Tool](https://developers.openai.com/cookbook/examples/mcp/mcp_tool_guide): Cookbook to connect external services using the Responses API MCP tool.
-- [How to run gpt-oss locally with LM Studio](https://developers.openai.com/cookbook/articles/gpt-oss/run-locally-lmstudio): LM Studio is a performant and friendly desktop application for running large language models (LLMs) on local hardware. This guide will walk you through how to s
 - [How to run gpt-oss locally with Ollama](https://developers.openai.com/cookbook/articles/gpt-oss/run-locally-ollama): Want to get OpenAI gpt-oss running on your own hardware? This guide will walk you through how to use Ollama to set up gpt-oss-20b or gpt-oss-120b locally, to ch
 - [How to use the Usage API and Cost API to monitor your OpenAI usage](https://developers.openai.com/cookbook/examples/completions_usage_api): Cookbook to fetch and visualize Completions Usage and cost data via API.
-- [Leveraging model distillation to fine-tune a model](https://developers.openai.com/cookbook/examples/leveraging_model_distillation_to_fine-tune_a_model): Cookbook to distill a larger model into a smaller fine-tuned model.
 - [Modernizing your Codebase with Codex](https://developers.openai.com/cookbook/examples/codex/code_modernization): Cookbook to modernize legacy codebases using the OpenAI Codex CLI.
-- [Multi-Agent Portfolio Collaboration with OpenAI Agents SDK](https://developers.openai.com/cookbook/examples/agents_sdk/multi-agent-portfolio-collaboration/multi_agent_portfolio_collaboration): Cookbook for multi-agent portfolio analysis workflows using the OpenAI Agents SDK.
-- [Multi-Language One-Way Translation with the Realtime API](https://developers.openai.com/cookbook/examples/voice_solutions/one_way_translation_using_realtime_api): Cookbook to build one-way speech translation with the Realtime API.
-- [Multi-Tool Orchestration with RAG approach using OpenAI's Responses API](https://developers.openai.com/cookbook/examples/responses_api/responses_api_tool_orchestration): Cookbook to route queries across tools with RAG using the Responses API.
-- [o3/o4-mini Function Calling Guide](https://developers.openai.com/cookbook/examples/o-series/o3o4-mini_prompting_guide): Cookbook to improve o3/o4-mini function calling with prompt best practices.
-- [Orchestrating Agents: Routines and Handoffs](https://developers.openai.com/cookbook/examples/orchestrating_agents): Cookbook for orchestrating agent workflows with routines and handoffs.
-- [Prompt Caching 101](https://developers.openai.com/cookbook/examples/prompt_caching101): Cookbook to reduce latency and cost using OpenAI prompt caching.
-- [Sora 2 Prompting Guide](https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide): Cookbook to craft effective video prompts for Sora 2 generation.
-- [Transcribing User Audio with a Separate Realtime Request](https://developers.openai.com/cookbook/examples/realtime_out_of_band_transcription): Cookbook to transcribe user audio using out-of-band Realtime sessions.
 - [Verifying gpt-oss implementations](https://developers.openai.com/cookbook/articles/gpt-oss/verifying-implementations): The OpenAI gpt-oss models are introducing a lot of new concepts to the open-model ecosystem and getting them to perform as expected might take some time. This g
 
 ## Docs

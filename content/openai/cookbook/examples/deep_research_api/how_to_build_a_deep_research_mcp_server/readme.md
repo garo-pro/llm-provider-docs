@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2025-06-25 by Kevin Alwell, Glory Jain. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/deep_research_api/how_to_build_a_deep_research_mcp_server/README.md)
 
 
 This is a minimal example of a Deep Research style MCP server for searching and fetching files from the OpenAI file storage service.
@@ -41,7 +41,7 @@ You should now be able to reach your local server from your client.
 
 ## Files
 
-- `main.py`: [Main server code](https://github.com/openai/openai-cookbook/blob/main/examples/deep_research_api/how_to_build_a_deep_research_mcp_server/main.py)
+- `main.py`: [Main server code](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/deep_research_api/how_to_build_a_deep_research_mcp_server/main.py)
 
 ## Example Flow diagram for MCP Server
 

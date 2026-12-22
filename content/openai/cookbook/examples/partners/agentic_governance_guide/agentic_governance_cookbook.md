@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2026-02-23 by Shikhar Kwatra, Pavan Kumar Muthozu, Frankie LaCarrubba. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/partners/agentic_governance_guide/agentic_governance_cookbook.ipynb)
 
 
 **A cookbook for enabling safe, scalable AI agent adoption in your organization**
@@ -1380,7 +1380,7 @@ The evaluation framework expects a JSONL file where each line contains:
 - `data`: The input text (plain string or multi-turn JSON)
 - `expected_triggers`: Dict mapping each guardrail name to `true`/`false`
 
-The full dataset (21 samples covering PII, moderation, jailbreak, off-topic, and mixed cases) is in [`eval_data/guardrail_test_data.jsonl`](https://developers.openai.com/cookbook/examples/partners/agentic_governance_guide/eval_data/guardrail_test_data.jsonl). Below we load it and inspect the coverage.
+The full dataset (21 samples covering PII, moderation, jailbreak, off-topic, and mixed cases) is in [`eval_data/guardrail_test_data.jsonl`](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/partners/agentic_governance_guide/eval_data/guardrail_test_data.jsonl). Below we load it and inspect the coverage.
 
 ```python
 import json

@@ -2,12 +2,12 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2022-10-20 by Colin Jarvis, Ted Sanders. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Clustering_for_transaction_classification.ipynb)
 
 
 This notebook covers use cases where your data is unlabelled but has features that can be used to cluster them into meaningful categories. The challenge with clustering is making the features that make those clusters stand out human-readable, and that is where we'll look to use GPT-3 to generate meaningful cluster descriptions for us. We can then use these to apply labels to a previously unlabelled dataset.
 
-To feed the model we use embeddings created using the approach displayed in the notebook [Multiclass classification for transactions Notebook](https://developers.openai.com/cookbook/examples/Multiclass_classification_for_transactions.ipynb), applied to the full 359 transactions in the dataset to give us a bigger pool for learning
+To feed the model we use embeddings created using the approach displayed in the notebook [Multiclass classification for transactions Notebook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Multiclass_classification_for_transactions.ipynb), applied to the full 359 transactions in the dataset to give us a bigger pool for learning
 
 ## Setup
 
@@ -43,7 +43,7 @@ embedding_path = "data/library_transactions_with_embeddings_359.csv"
 
 ## Clustering
 
-We'll reuse the approach from the [Clustering Notebook](https://developers.openai.com/cookbook/examples/Clustering.ipynb), using K-Means to cluster our dataset using the feature embeddings we created previously. We'll then use the Completions endpoint to generate cluster descriptions for us and judge their effectiveness
+We'll reuse the approach from the [Clustering Notebook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Clustering.ipynb), using K-Means to cluster our dataset using the feature embeddings we created previously. We'll then use the Completions endpoint to generate cluster descriptions for us and judge their effectiveness
 
 ```python
 df = pd.read_csv(embedding_path)

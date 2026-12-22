@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-09-04 by NirantK. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/fine-tuned_qa/ft_retrieval_augmented_generation_qdrant.ipynb)
 
 
 The aim of this notebook is to walk through a comprehensive example of how to fine-tune OpenAI models for Retrieval Augmented Generation (RAG). 
@@ -366,7 +366,7 @@ with open("local_cache/100_train.jsonl", "w") as f:
 
 **Tip: 💡 Verify the Fine-Tuning Data**
 
-You can see this [cookbook](https://github.com/openai/openai-cookbook/blob/main/examples/Chat_finetuning_data_prep.ipynb) for more details on how to prepare the data for fine-tuning.
+You can see this [cookbook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Chat_finetuning_data_prep.ipynb) for more details on how to prepare the data for fine-tuning.
 
 ### 4.2 Fine-Tune OpenAI Model
 

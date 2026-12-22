@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2022-06-10 by Ted Sanders, Mike Heaton. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Question_answering_using_embeddings.ipynb)
 
 
 GPT excels at answering questions, but only on topics it remembers from its training data.
@@ -308,7 +308,7 @@ The rest of this notebook shows how to automate this knowledge insertion with em
 
 To save you the time & expense, we've prepared a pre-embedded dataset of a few hundred Wikipedia articles about the 2022 Winter Olympics.
 
-To see how we constructed this dataset, or to modify it yourself, see [Embedding Wikipedia articles for search](https://developers.openai.com/cookbook/examples/Embedding_Wikipedia_articles_for_search.ipynb).
+To see how we constructed this dataset, or to modify it yourself, see [Embedding Wikipedia articles for search](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Embedding_Wikipedia_articles_for_search.ipynb).
 
 ```python
 # download pre-chunked text and pre-computed embeddings

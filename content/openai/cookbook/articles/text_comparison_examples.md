@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-01-20 by Ted Sanders. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/articles/text_comparison_examples.md)
 
 
 The [OpenAI API embeddings endpoint](https://beta.openai.com/docs/guides/embeddings) can be used to measure relatedness or similarity between pieces of text.
@@ -33,19 +33,19 @@ The simplest way to use embeddings for search is as follows:
   - Find the closest embeddings in your database
   - Return the top results
 
-An example of how to use embeddings for search is shown in [Semantic_text_search_using_embeddings.ipynb](https://developers.openai.com/cookbook/examples/Semantic_text_search_using_embeddings.ipynb).
+An example of how to use embeddings for search is shown in [Semantic_text_search_using_embeddings.ipynb](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Semantic_text_search_using_embeddings.ipynb).
 
 In more advanced search systems, the cosine similarity of embeddings can be used as one feature among many in ranking search results.
 
 ## Question answering
 
-The best way to get reliably honest answers from GPT-3 is to give it source documents in which it can locate correct answers. Using the semantic search procedure above, you can cheaply search through a corpus of documents for relevant information and then give that information to GPT-3 via the prompt to answer a question. We demonstrate this in [Question_answering_using_embeddings.ipynb](https://developers.openai.com/cookbook/examples/Question_answering_using_embeddings.ipynb).
+The best way to get reliably honest answers from GPT-3 is to give it source documents in which it can locate correct answers. Using the semantic search procedure above, you can cheaply search through a corpus of documents for relevant information and then give that information to GPT-3 via the prompt to answer a question. We demonstrate this in [Question_answering_using_embeddings.ipynb](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Question_answering_using_embeddings.ipynb).
 
 ## Recommendations
 
 Recommendations are quite similar to search, except that instead of a free-form text query, the inputs are items in a set.
 
-An example of how to use embeddings for recommendations is shown in [Recommendation_using_embeddings.ipynb](https://developers.openai.com/cookbook/examples/Recommendation_using_embeddings.ipynb).
+An example of how to use embeddings for recommendations is shown in [Recommendation_using_embeddings.ipynb](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Recommendation_using_embeddings.ipynb).
 
 Similar to search, these cosine similarity scores can either be used on their own to rank items or as features in larger ranking algorithms.
 
@@ -53,4 +53,4 @@ Similar to search, these cosine similarity scores can either be used on their ow
 
 Although OpenAI's embedding model weights cannot be fine-tuned, you can nevertheless use training data to customize embeddings to your application.
 
-In [Customizing_embeddings.ipynb](https://developers.openai.com/cookbook/examples/Customizing_embeddings.ipynb), we provide an example method for customizing your embeddings using training data. The idea of the method is to train a custom matrix to multiply embedding vectors by in order to get new customized embeddings. With good training data, this custom matrix will help emphasize the features relevant to your training labels. You can equivalently consider the matrix multiplication as (a) a modification of the embeddings or (b) a modification of the distance function used to measure the distances between embeddings.
+In [Customizing_embeddings.ipynb](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Customizing_embeddings.ipynb), we provide an example method for customizing your embeddings using training data. The idea of the method is to train a custom matrix to multiply embedding vectors by in order to get new customized embeddings. With good training data, this custom matrix will help emphasize the features relevant to your training labels. You can equivalently consider the matrix multiplication as (a) a modification of the embeddings or (b) a modification of the distance function used to measure the distances between embeddings.

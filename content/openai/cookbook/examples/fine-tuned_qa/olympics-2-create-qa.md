@@ -1,15 +1,15 @@
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2022-03-10 by Ted Sanders, BorisPower. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/fine-tuned_qa/olympics-2-create-qa.ipynb)
 
-<span style="color:orange; font-weight:bold">Note: To answer questions based on text documents, we recommend the procedure in <a href="https://github.com/openai/openai-cookbook/blob/main/examples/Question_answering_using_embeddings.ipynb">Question Answering using Embeddings</a>. Some of the code below may rely on <a href="https://github.com/openai/openai-cookbook/tree/main/transition_guides_for_deprecated_API_endpoints">deprecated API endpoints</a>.</span>
+<span style="color:orange; font-weight:bold">Note: To answer questions based on text documents, we recommend the procedure in <a href="https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Question_answering_using_embeddings.ipynb">Question Answering using Embeddings</a>. Some of the code below may rely on <a href="https://github.com/openai/openai-cookbook/tree/fd4e31bb000d4e86d5251d979ccff285160bc32d/transition_guides_for_deprecated_API_endpoints">deprecated API endpoints</a>.</span>
 
 # 2. Creating a synthetic Q&A dataset
 We use [`davinci-instruct-beta-v3`](https://beta.openai.com/docs/engines/instruct-series-beta), a model specialized in following instructions, to create questions based on the given context. Then we also use [`davinci-instruct-beta-v3`](https://beta.openai.com/docs/engines/instruct-series-beta) to answer those questions, given the same context. 
 
 This is expensive, and will also take a long time, as we call the davinci engine for each section. You can simply download the final dataset instead.
 
-We're using the dataset created using the [previous notebook](https://developers.openai.com/cookbook/examples/fine-tuned_qa/olympics-1-collect-data.ipynb)
+We're using the dataset created using the [previous notebook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/fine-tuned_qa/olympics-1-collect-data.ipynb)
 
 ## 2.1 Read in the data, and create a context
 Create a context by concatenating the title, the heading and the content of that section
@@ -177,7 +177,7 @@ These are the answers to the questions above based on the context around the hos
 We can see that answers 3-5 contain the correct answer, but instead of answering the question directly, the answer is a verbatim extraction. Despite these occasional lower quality answers, we will show that the model can learn the task reasonably well, given a high number of examples.
 
 ## 2.4 Save the Olympics Q&A dataset based on Wikipedia sections
-We save the file for use in the [next notebook](https://developers.openai.com/cookbook/examples/fine-tuned_qa/olympics-3-train-qa.ipynb)
+We save the file for use in the [next notebook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/fine-tuned_qa/olympics-3-train-qa.ipynb)
 
 ```python
 df.to_csv('olympics-data/olympics_qa.csv', index=False)
@@ -186,7 +186,7 @@ df.to_csv('olympics-data/olympics_qa.csv', index=False)
 ## 2.5 Search file (DEPRECATED)
 We create a search file ([API reference](https://beta.openai.com/docs/api-reference/files/list)), which can be used to retrieve the relevant context when a question is asked.
 
-<span style="color:orange; font-weight:bold">DEPRECATED: The /search endpoint is deprecated in favour of using embeddings. Embeddings are cheaper, faster and can support a better search experience. See <a href="https://github.com/openai/openai-cookbook/blob/main/examples/Question_answering_using_embeddings.ipynb">Question Answering Guide</a> for a search implementation using the embeddings</span>
+<span style="color:orange; font-weight:bold">DEPRECATED: The /search endpoint is deprecated in favour of using embeddings. Embeddings are cheaper, faster and can support a better search experience. See <a href="https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Question_answering_using_embeddings.ipynb">Question Answering Guide</a> for a search implementation using the embeddings</span>
 
 
 ```python

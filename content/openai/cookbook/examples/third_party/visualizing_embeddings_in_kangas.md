@@ -1,6 +1,6 @@
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This recipe is archived and may reference outdated models or APIs.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2023-07-11 by dsblank. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/third_party/Visualizing_embeddings_in_Kangas.ipynb)
 
 ## Visualizing the embeddings in Kangas
 
@@ -29,7 +29,7 @@ We create a Kangas Datagrid with the original data and the embeddings. The data 
 We use Kangas to read the CSV file into a DataGrid for further processing.
 
 ```python
-data = kg.read_csv("https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/data/fine_food_reviews_with_embeddings_1k.csv")
+data = kg.read_csv("https://raw.githubusercontent.com/openai/openai-cookbook/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/data/fine_food_reviews_with_embeddings_1k.csv")
 ```
 
 ```text

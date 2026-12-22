@@ -35,8 +35,3 @@
 - [CS agents demo](https://github.com/openai/openai-cs-agents-demo): Demo showcasing customer service agents orchestration.
 - [Realtime agents starter app](https://github.com/openai/openai-realtime-agents): Starter app demonstrating realtime agent capabilities.
 - [Support agent demo](https://github.com/openai/openai-support-agent-demo): Demo showing a customer support agent with a human in the loop.
-- [Multi-Agent Portfolio Collaboration with OpenAI Agents SDK](/cookbook/examples/agents_sdk/multi-agent-portfolio-collaboration/multi_agent_portfolio_collaboration): Cookbook for multi-agent portfolio analysis workflows using the OpenAI Agents SDK.
-- [o3/o4-mini Function Calling Guide](/cookbook/examples/o-series/o3o4-mini_prompting_guide): Cookbook to improve o3/o4-mini function calling with prompt best practices.
-- [Multi-Tool Orchestration with RAG approach using OpenAI's Responses API](/cookbook/examples/responses_api/responses_api_tool_orchestration): Cookbook to route queries across tools with RAG using the Responses API.
-- [Doing RAG on PDFs using File Search in the Responses API](/cookbook/examples/file_search_responses): Cookbook to search PDFs with the Responses API file search tool.
-- [Orchestrating Agents: Routines and Handoffs](/cookbook/examples/orchestrating_agents): Cookbook for orchestrating agent workflows with routines and handoffs.
