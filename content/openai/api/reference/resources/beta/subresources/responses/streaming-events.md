@@ -6949,7 +6949,7 @@ Schema name: `BetaResponseCreatedEvent`
     Keys are strings with a maximum length of 64 characters. Values are strings
     with a maximum length of 512 characters.
 
-  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more or string`
+  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more or string`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
@@ -6958,7 +6958,7 @@ Schema name: `BetaResponseCreatedEvent`
 
     For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
-    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more`
 
       Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
@@ -7014,6 +7014,8 @@ Schema name: `BetaResponseCreatedEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -18673,7 +18675,7 @@ Schema name: `BetaResponseInProgressEvent`
     Keys are strings with a maximum length of 64 characters. Values are strings
     with a maximum length of 512 characters.
 
-  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more or string`
+  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more or string`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
@@ -18682,7 +18684,7 @@ Schema name: `BetaResponseInProgressEvent`
 
     For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
-    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more`
 
       Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
@@ -18738,6 +18740,8 @@ Schema name: `BetaResponseInProgressEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -30397,7 +30401,7 @@ Schema name: `BetaResponseCompletedEvent`
     Keys are strings with a maximum length of 64 characters. Values are strings
     with a maximum length of 512 characters.
 
-  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more or string`
+  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more or string`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
@@ -30406,7 +30410,7 @@ Schema name: `BetaResponseCompletedEvent`
 
     For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
-    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more`
 
       Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
@@ -30462,6 +30466,8 @@ Schema name: `BetaResponseCompletedEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -42145,7 +42151,7 @@ Schema name: `BetaResponseFailedEvent`
     Keys are strings with a maximum length of 64 characters. Values are strings
     with a maximum length of 512 characters.
 
-  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more or string`
+  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more or string`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
@@ -42154,7 +42160,7 @@ Schema name: `BetaResponseFailedEvent`
 
     For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
-    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more`
 
       Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
@@ -42210,6 +42216,8 @@ Schema name: `BetaResponseFailedEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -53873,7 +53881,7 @@ Schema name: `BetaResponseIncompleteEvent`
     Keys are strings with a maximum length of 64 characters. Values are strings
     with a maximum length of 512 characters.
 
-  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more or string`
+  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more or string`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
@@ -53882,7 +53890,7 @@ Schema name: `BetaResponseIncompleteEvent`
 
     For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
-    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more`
 
       Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
@@ -53938,6 +53946,8 @@ Schema name: `BetaResponseIncompleteEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 
@@ -79645,7 +79655,7 @@ Schema name: `BetaResponseQueuedEvent`
     Keys are strings with a maximum length of 64 characters. Values are strings
     with a maximum length of 512 characters.
 
-  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more or string`
+  - `model: "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more or string`
 
     Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
     offers a wide range of models with different capabilities, performance
@@ -79654,7 +79664,7 @@ Schema name: `BetaResponseQueuedEvent`
 
     For [Daybreak](https://developers.openai.com/api/docs/guides/daybreak), use an explicit model ID approved for your project. Set `access_programs.cyber` to match your approved access.
 
-    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 32 more`
+    - `"gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 33 more`
 
       Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI
       offers a wide range of models with different capabilities, performance
@@ -79710,6 +79720,8 @@ Schema name: `BetaResponseQueuedEvent`
       - `"gpt-5.6-cyber"`
 
       - `"gpt-6-cyber"`
+
+      - `"gpt-6.2-cyber"`
 
       - `"gpt-rosalind-research"`
 

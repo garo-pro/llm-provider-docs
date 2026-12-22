@@ -6,7 +6,7 @@
 
 ### All Models
 
-- `AllModels = string or "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 17 more or "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
+- `AllModels = string or "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 17 more or "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 13 more`
 
   - `string`
 
@@ -52,7 +52,7 @@
 
     - `"gpt-5.2-pro-2025-12-11"`
 
-  - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
+  - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 13 more`
 
     - `"gpt-5.5-pro"`
 
@@ -61,6 +61,8 @@
     - `"gpt-5.6-cyber"`
 
     - `"gpt-6-cyber"`
+
+    - `"gpt-6.2-cyber"`
 
     - `"gpt-rosalind-research"`
 
@@ -713,7 +715,7 @@
 
 ### Responses Model
 
-- `ResponsesModel = string or "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 17 more or "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
+- `ResponsesModel = string or "gpt-6.3-astra" or "gpt-6-astra" or "gpt-6.2-astra" or 17 more or "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 13 more`
 
   - `string`
 
@@ -759,7 +761,7 @@
 
     - `"gpt-5.2-pro-2025-12-11"`
 
-  - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 12 more`
+  - `ResponsesOnlyModel = "gpt-5.5-pro" or "gpt-5.5-pro-2026-04-23" or "gpt-5.6-cyber" or 13 more`
 
     - `"gpt-5.5-pro"`
 
@@ -768,6 +770,8 @@
     - `"gpt-5.6-cyber"`
 
     - `"gpt-6-cyber"`
+
+    - `"gpt-6.2-cyber"`
 
     - `"gpt-rosalind-research"`
 

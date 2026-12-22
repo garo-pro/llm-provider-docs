@@ -68,7 +68,7 @@ Batch permissions include access required to prepare batch input files, execute 
 
 ## Setting up RBAC
 
-Allow up to **30 minutes** for role changes and group sync to propagate.
+Allow up to **15 minutes** for role changes and group sync to propagate.
 
 1. **Create groups**
    Add groups for teams (for example, **Data Science** and **Support**). If you use an IdP, enable SCIM sync so group membership stays current.

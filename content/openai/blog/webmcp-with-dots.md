@@ -24,7 +24,7 @@ The dot knows when the customer can make it to an appointment and whether they�
 | “Can you help me with a charge I don’t recognize?”               | Faster support           | Routes the case to the right team with a summary of what the customer has already tried. |
 | “Get me a handful of auto insurance quotes for my new DeLorean.” | Faster quoting           | Gathers the information insurers need to quote a policy.                                 |
 
-## A Thursday evening appointment
+## What to save and what to check again
 
 If you’ve ever refreshed a booking page hoping for a cancellation, you might add one more sentence to the first request in the table.
 
@@ -34,7 +34,7 @@ Your posted hours tell the dot that you take appointments on Thursday evenings. 
 
 For _this_ Thursday, though, the dot needs to know what’s still open. It follows the link to your booking page, where your agent can check the live schedule.
 
-### How your agent’s answer shapes the next visit
+### How a reply helps an agent decide whether to try again
 
 If you called the office and heard “No evening appointments,” you’d probably ask whether they meant this Thursday or every Thursday. Your agent can spare the dot that follow-up. “This Thursday evening is full” tells it that a cancellation could change the answer.
 
@@ -52,7 +52,7 @@ The customer has already asked the dot to try again tomorrow. If your agent save
   </figcaption>
 </figure>
 
-### When a time opens up
+### When an agent needs to ask for approval again
 
 The next day, the customer’s dot passes back the conversation ID your agent returned on the first visit. Your site verifies that the dot can access the saved request, and your agent checks the schedule again. A 6 p.m. appointment has opened up with no fee, so your agent sends back a booking link.
 
@@ -76,13 +76,13 @@ That lets the site’s agent decide when to check the schedule and when to invol
   </figcaption>
 </figure>
 
-### How the dot picks up the conversation
+### How agents pick up where they left off
 
 There’s a reason we make `conversation_id` optional when we [register the WebMCP tool](/codex/webmcp#add-webmcp-to-your-website). The first time the dot calls `message_agent`, it doesn’t have one yet. In the demo, `/api/chat` returns `c42` with the first reply.
 
-The next day, the dot sends `c42` along with “Any openings now?” The ID tells your server which conversation to look up. The server still has to verify that the dot can access it.
+The next day, the dot sends `c42` along with “Any openings now?” The ID tells your server which conversation to look up. The server still has to verify that the dot can access it. With the original request in front of it, your agent knows that “any” means “this Thursday after 5 p.m. if there’s no fee.”
 
-## What the first visit can’t tell you
+## What completion rates miss
 
 Suppose the dot heard “No evening appointments,” concluded that the office always closes at 5, and never came back. In your booking data, that first visit would look exactly like the one in the demo.
 
@@ -92,6 +92,12 @@ We’d try an A/B test with WebMCP added just for that exchange. Registering a t
 
 For this example, we’d look at the share of customers who found no openings on their first visit but booked within a week. How does that number compare for customers whose assistants followed up and those whose assistants didn’t?
 
-A 6 p.m. appointment with a fee would still count as a booking, even if the customer never agreed to pay it. So we’d also check whether the dot stuck to the customer’s terms and whether a retry led to a duplicate booking or charge.
+The customer asked the dot to book only if there was no fee. If a fee appeared at checkout and the dot booked without asking, we’d count that as a failure even though the site recorded a booking. We’d also check that a retry didn’t lead to a duplicate booking or charge.
+
+You can [add WebMCP to your site](/codex/webmcp#add-webmcp-to-your-website) and still have your agent answer “Any openings now?” with “What day were you looking for?”
+
+Give your agent the original request and access to the live schedule, and it can say, “Thursday at 6 just opened up, and there’s no fee.”
+
+If you’re wondering where to start, look for the places on your site where you tell people to “check back later.” What does your agent need to remember so a dot can pick up where the customer left off?
 
 To learn more about dots, visit our [dots training page](https://learn.chatgpt.com/training/dots).

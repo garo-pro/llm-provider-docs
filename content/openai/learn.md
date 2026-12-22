@@ -25,7 +25,6 @@ Curated resources are listed here with their canonical destination URLs.
 - [Realtime console](https://github.com/openai/openai-realtime-console): Console application demonstrating realtime API usage.
 - [Realtime solar system](https://github.com/openai/openai-realtime-solar-system): Demo of realtime agent interactions in a solar system example.
 - [Responses starter app](https://github.com/openai/openai-responses-starter-app): Starter application demonstrating OpenAI Responses API with tools.
-- [Sora starter app](https://github.com/openai/openai-sora-sample-app): Sample app showcasing integrations with Sora in the API.
 - [Structured outputs samples](https://github.com/openai/openai-structured-outputs-samples): Sample code demonstrating structured outputs with OpenAI APIs.
 - [Support agent demo](https://github.com/openai/openai-support-agent-demo): Demo showing a customer support agent with a human in the loop.
 

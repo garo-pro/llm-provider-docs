@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-22T07:10:09.208815Z",
+    "fetch_date": "2026-12-22T17:47:27.385747Z",
     "section": "all"
   },
   "items": [
@@ -440,6 +440,20 @@
       "size": 12982
     },
     {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models",
+      "status": "success",
+      "path": "anthropic/en/build-with-claude/structured-outputs/later-models.md",
+      "sha256": "2ba9fe3ad18f4023bf97b925078048f9784e9b95a60de0e07208a6c55d9d2491",
+      "size": 9274
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
+      "status": "success",
+      "path": "anthropic/en/build-with-claude/structured-outputs/output-that-never-matches.md",
+      "sha256": "72756e490d02c4a023389802fa93ae688d08ce94654a2b64509362e36defa292",
+      "size": 15368
+    },
+    {
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
       "status": "success",
       "path": "anthropic/en/build-with-claude/structured-outputs/troubleshooting.md",
@@ -816,6 +830,55 @@
       "path": "anthropic/en/agents-and-tools/tool-use/troubleshooting-tool-use.md",
       "sha256": "374c6934d2b6dae18e247a935931667a267e4e0aa08382ebc73f21f863beae79",
       "size": 9927
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools",
+      "status": "success",
+      "path": "anthropic/en/agents-and-tools/tool-use/async-tools.md",
+      "sha256": "8532fee146a196de31c4b5134c7bfad1ce6162c4ae8a988d38f9613a6032abba",
+      "size": 11344
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async",
+      "status": "success",
+      "path": "anthropic/en/agents-and-tools/tool-use/make-tool-calls-async.md",
+      "sha256": "c7587294fea67308cb25f8673bbc2e8944e50793b96c531bd8e8790f8c9fe447",
+      "size": 43340
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop",
+      "status": "success",
+      "path": "anthropic/en/agents-and-tools/tool-use/async-tool-loop.md",
+      "sha256": "c07dfcca9f09dae3a08f12c29303402cddf86f78ba6ee6e7376bd65f72f9140f",
+      "size": 79604
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely",
+      "status": "success",
+      "path": "anthropic/en/agents-and-tools/tool-use/handle-async-tool-output-safely.md",
+      "sha256": "1305fcb38d51323bb7f1cb8f6e0efc4b3612cfacb323925e337da67bb6d21650",
+      "size": 11679
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-async-tool-calls",
+      "status": "success",
+      "path": "anthropic/en/agents-and-tools/tool-use/manage-async-tool-calls.md",
+      "sha256": "a774dcec3253dac90d966a67a73216d5684d6ff8d58424c57a296901334b350d",
+      "size": 8537
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features",
+      "status": "success",
+      "path": "anthropic/en/agents-and-tools/tool-use/async-tools-with-other-features.md",
+      "sha256": "f5f06ad67dbd094f0222d39c0fb6d16847c25d20c9f098d50dadbf2c669e76bc",
+      "size": 15536
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-errors",
+      "status": "success",
+      "path": "anthropic/en/agents-and-tools/tool-use/async-tool-errors.md",
+      "sha256": "c9d2e9157d09800226e756d1a98f0936ed3b365827e0e8c175dfc352e3e10258",
+      "size": 21602
     },
     {
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference",
@@ -1579,6 +1642,62 @@
       "path": "anthropic/en/managed-agents/vaults.md",
       "sha256": "a64ad1e95092e36afff651e882a74473e90c3305c82e58e1995202d8a56cfdcf",
       "size": 56145
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools",
+      "status": "success",
+      "path": "anthropic/en/managed-agents/async-tools.md",
+      "sha256": "8cccd66d61fc4649aab67db104020f84f3bf2ac65e12cf8acd9d91e67ef742a3",
+      "size": 8810
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-run",
+      "status": "success",
+      "path": "anthropic/en/managed-agents/async-tools-run.md",
+      "sha256": "b94cbfa0317ad08765eefde5c742600431da351361c5fa60d2c8207c2c8df937",
+      "size": 16784
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-tutorial",
+      "status": "success",
+      "path": "anthropic/en/managed-agents/async-tools-tutorial.md",
+      "sha256": "b87e1a8f68d8f69f340bf9bc3f8a47d936e25ef5ab31001e4816fa4aa91c9098",
+      "size": 38771
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-safety",
+      "status": "success",
+      "path": "anthropic/en/managed-agents/async-tools-safety.md",
+      "sha256": "2889858a17c09c883a3064e0c39def1a8d252576f8003122da86b01d4d859c4f",
+      "size": 4908
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-manage",
+      "status": "success",
+      "path": "anthropic/en/managed-agents/async-tools-manage.md",
+      "sha256": "42651e9ad03b72087264e1c9f894ce6303d800879a6b4eeee5e4fcbb5407358c",
+      "size": 6627
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-features",
+      "status": "success",
+      "path": "anthropic/en/managed-agents/async-tools-features.md",
+      "sha256": "68297c7c559e8452ccbb5dc52c47a291c68394345c6f26e1e14e280d07a562da",
+      "size": 10089
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-rules",
+      "status": "success",
+      "path": "anthropic/en/managed-agents/async-tools-rules.md",
+      "sha256": "3b0ffb3e61b461a0e321a6cd944eb18bede05a44a8ac61713f193c10ed23fc92",
+      "size": 15834
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-errors",
+      "status": "success",
+      "path": "anthropic/en/managed-agents/async-tools-errors.md",
+      "sha256": "4c1862ed0816ef3b19329d0e6209c17eb56fdae85b33ecd3c34667595a9cdb4b",
+      "size": 5028
     },
     {
       "url": "https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants",
@@ -9092,69 +9211,6 @@
       "size": 37236
     },
     {
-      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-errors",
-      "status": "success",
-      "path": "anthropic/en/agents-and-tools/tool-use/async-tool-errors.md",
-      "sha256": "c9d2e9157d09800226e756d1a98f0936ed3b365827e0e8c175dfc352e3e10258",
-      "size": 21602
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop",
-      "status": "success",
-      "path": "anthropic/en/agents-and-tools/tool-use/async-tool-loop.md",
-      "sha256": "c07dfcca9f09dae3a08f12c29303402cddf86f78ba6ee6e7376bd65f72f9140f",
-      "size": 79604
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools",
-      "status": "success",
-      "path": "anthropic/en/agents-and-tools/tool-use/async-tools.md",
-      "sha256": "8532fee146a196de31c4b5134c7bfad1ce6162c4ae8a988d38f9613a6032abba",
-      "size": 11344
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features",
-      "status": "success",
-      "path": "anthropic/en/agents-and-tools/tool-use/async-tools-with-other-features.md",
-      "sha256": "f5f06ad67dbd094f0222d39c0fb6d16847c25d20c9f098d50dadbf2c669e76bc",
-      "size": 15536
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely",
-      "status": "success",
-      "path": "anthropic/en/agents-and-tools/tool-use/handle-async-tool-output-safely.md",
-      "sha256": "1305fcb38d51323bb7f1cb8f6e0efc4b3612cfacb323925e337da67bb6d21650",
-      "size": 11679
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async",
-      "status": "success",
-      "path": "anthropic/en/agents-and-tools/tool-use/make-tool-calls-async.md",
-      "sha256": "c7587294fea67308cb25f8673bbc2e8944e50793b96c531bd8e8790f8c9fe447",
-      "size": 43340
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-async-tool-calls",
-      "status": "success",
-      "path": "anthropic/en/agents-and-tools/tool-use/manage-async-tool-calls.md",
-      "sha256": "a774dcec3253dac90d966a67a73216d5684d6ff8d58424c57a296901334b350d",
-      "size": 8537
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models",
-      "status": "success",
-      "path": "anthropic/en/build-with-claude/structured-outputs/later-models.md",
-      "sha256": "2ba9fe3ad18f4023bf97b925078048f9784e9b95a60de0e07208a6c55d9d2491",
-      "size": 9274
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
-      "status": "success",
-      "path": "anthropic/en/build-with-claude/structured-outputs/output-that-never-matches.md",
-      "sha256": "72756e490d02c4a023389802fa93ae688d08ce94654a2b64509362e36defa292",
-      "size": 15368
-    },
-    {
       "url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks",
       "status": "success",
       "path": "anthropic/en/manage-claude/inference-hooks-file-checks.md",
@@ -9216,62 +9272,6 @@
       "path": "anthropic/en/manage-claude/oauth-apps/sign-in-with-claude-setup.md",
       "sha256": "b22b38833a9754b4c0acc32e6d96eeac681eae7908980b0f5773ef452d28fb1e",
       "size": 16604
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools",
-      "status": "success",
-      "path": "anthropic/en/managed-agents/async-tools.md",
-      "sha256": "8cccd66d61fc4649aab67db104020f84f3bf2ac65e12cf8acd9d91e67ef742a3",
-      "size": 8810
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-errors",
-      "status": "success",
-      "path": "anthropic/en/managed-agents/async-tools-errors.md",
-      "sha256": "4c1862ed0816ef3b19329d0e6209c17eb56fdae85b33ecd3c34667595a9cdb4b",
-      "size": 5028
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-features",
-      "status": "success",
-      "path": "anthropic/en/managed-agents/async-tools-features.md",
-      "sha256": "68297c7c559e8452ccbb5dc52c47a291c68394345c6f26e1e14e280d07a562da",
-      "size": 10089
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-manage",
-      "status": "success",
-      "path": "anthropic/en/managed-agents/async-tools-manage.md",
-      "sha256": "42651e9ad03b72087264e1c9f894ce6303d800879a6b4eeee5e4fcbb5407358c",
-      "size": 6627
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-rules",
-      "status": "success",
-      "path": "anthropic/en/managed-agents/async-tools-rules.md",
-      "sha256": "3b0ffb3e61b461a0e321a6cd944eb18bede05a44a8ac61713f193c10ed23fc92",
-      "size": 15834
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-run",
-      "status": "success",
-      "path": "anthropic/en/managed-agents/async-tools-run.md",
-      "sha256": "b94cbfa0317ad08765eefde5c742600431da351361c5fa60d2c8207c2c8df937",
-      "size": 16784
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-safety",
-      "status": "success",
-      "path": "anthropic/en/managed-agents/async-tools-safety.md",
-      "sha256": "2889858a17c09c883a3064e0c39def1a8d252576f8003122da86b01d4d859c4f",
-      "size": 4908
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/managed-agents/async-tools-tutorial",
-      "status": "success",
-      "path": "anthropic/en/managed-agents/async-tools-tutorial.md",
-      "sha256": "b87e1a8f68d8f69f340bf9bc3f8a47d936e25ef5ab31001e4816fa4aa91c9098",
-      "size": 38771
     },
     {
       "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/accept-workload-authorization-grants",
@@ -9613,22 +9613,22 @@
       "url": "https://code.claude.com/docs/en/code-review-pull-requests",
       "status": "success",
       "path": "anthropic/en/docs/claude-code/code-review-pull-requests.md",
-      "sha256": "a739f3fce3d52266d53c7b0822a69d8fd7fddf76dc3e91f89cf933c0188a2acc",
-      "size": 16269
+      "sha256": "e5f89c79d6fc3f642c026e42a1615f1582460d882d457a0e585b59216b99e52d",
+      "size": 16731
     },
     {
       "url": "https://code.claude.com/docs/en/code-review-costs",
       "status": "success",
       "path": "anthropic/en/docs/claude-code/code-review-costs.md",
-      "sha256": "55f7657cb9943dfe3b9c51263a2fa00df6a99b022ade7df9fec21e5a2b136c72",
-      "size": 7300
+      "sha256": "764a7864e1f7d005224e603ce6eff840614e57a04610d23ba719aaac96450d67",
+      "size": 7543
     },
     {
       "url": "https://code.claude.com/docs/en/code-review-troubleshooting",
       "status": "success",
       "path": "anthropic/en/docs/claude-code/code-review-troubleshooting.md",
-      "sha256": "bd269c451fc393a5782922791175d43b375ace97ae4d3cbfe03872c876bfc093",
-      "size": 12483
+      "sha256": "e3191eddedf0293b5b3c0ec5e5404c4673ee5ac3a736232ad00b1fd5384ec50e",
+      "size": 12785
     },
     {
       "url": "https://code.claude.com/docs/en/pr-steward",
@@ -9641,15 +9641,15 @@
       "url": "https://code.claude.com/docs/en/pr-steward-setup",
       "status": "success",
       "path": "anthropic/en/docs/claude-code/pr-steward-setup.md",
-      "sha256": "762d2fc5f2b59f75e8cbf3bff2d89ba7b935a1af45ac67362b84c897a7ce2a77",
-      "size": 29590
+      "sha256": "74e3073a128963e652d1a07786fcf950c8b6c08ee187a03e6a8bb1618320cce6",
+      "size": 32283
     },
     {
       "url": "https://code.claude.com/docs/en/pr-steward-pull-requests",
       "status": "success",
       "path": "anthropic/en/docs/claude-code/pr-steward-pull-requests.md",
-      "sha256": "b10ad5917cd0486c855ddf3f208650e987bc0ae2b4d7ad744dc32896baabd895",
-      "size": 16277
+      "sha256": "0d9e58bc1b5a34c65287cc0f042e71ffdc154dd13be6b9588c3aa46a9ba5a229",
+      "size": 17812
     },
     {
       "url": "https://code.claude.com/docs/en/pr-steward-security",
@@ -10439,8 +10439,8 @@
       "url": "https://code.claude.com/docs/en/permission-modes",
       "status": "success",
       "path": "anthropic/en/docs/claude-code/permission-modes.md",
-      "sha256": "3f0126be1b49a29fdaaad60328b4678660bff355110ada39a91f845bc7c87dbf",
-      "size": 130236
+      "sha256": "dd6ba78066cd9bb9ca14683400f95b7a14fc1e6bab04239f946bdd8e16f18632",
+      "size": 130695
     },
     {
       "url": "https://code.claude.com/docs/en/auto-mode-classifier-billing",
@@ -15682,8 +15682,8 @@
       "url": "https://www.anthropic.com/research/ai-changing-ai-research",
       "status": "success",
       "path": "anthropic/blog/research/ai-changing-ai-research.md",
-      "sha256": "26206bdcefce927276fda5adb06187c24f457b2d8d0c463d72e2787b837ee749",
-      "size": 46129
+      "sha256": "e3fcb4480cc29836d272831b9bed817eeb59168ba439a38be7dfa45e4d82f1dc",
+      "size": 46118
     },
     {
       "url": "https://www.anthropic.com/research/ai-expectations-gap",
@@ -17177,6 +17177,13 @@
       "size": 85673
     },
     {
+      "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+      "status": "success",
+      "path": "anthropic/blog/research/will-claude-discover-dark-matter.md",
+      "sha256": "86c1db429c1bda9693030b97918688c8f2cbfe68eeed62cb336237fa71a08300",
+      "size": 33182
+    },
+    {
       "url": "https://www.anthropic.com/research/working-papers/2026-01",
       "status": "success",
       "path": "anthropic/blog/research/working-papers/2026-01.md",
@@ -17936,8 +17943,8 @@
       "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6",
       "status": "success",
       "path": "anthropic/blog/claude-dev/getting-the-most-out-of-opus-5-6.md",
-      "sha256": "538980935d4382f182b1c16862829f52d40d1a447a285df73bca690b26d35f50",
-      "size": 36837
+      "sha256": "38c61d83cecb75c4909968501f73004f4fdc1066a1f301ab165527420d8cd3da",
+      "size": 37053
     },
     {
       "url": "https://claude.dev/blog/rethinking-claude-code-best-practices",
@@ -19749,8 +19756,8 @@
       "url": "https://claude.com/resources/articles/maximizing-the-value-of-your-claude-code-sessions",
       "status": "success",
       "path": "anthropic/blog/claude-com/maximizing-the-value-of-your-claude-code-sessions.md",
-      "sha256": "7f8f58b72ee6e412806f5cb185d5786a8dbb15e0757b96bee1d5847b02b0ded5",
-      "size": 16297
+      "sha256": "ac41fa3b089cd15d55c594e31239ec3e53589d4dfca4a0a6f930f3dd65f41c26",
+      "size": 16388
     },
     {
       "url": "https://claude.com/resources/articles/meet-the-winners-of-built-with-opus-4-7-claude-code-hackathon",
@@ -23638,6 +23645,13 @@
       "size": 5236
     },
     {
+      "url": "https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models",
+      "status": "success",
+      "path": "anthropic/support/16049681-why-claude-switched-models-in-your-conversation-with-opus-models.md",
+      "sha256": "afcc520a2c6213e98caf0b654eb3ddebbc031b9f86617e22c5567e5bc6d7ae09",
+      "size": 11478
+    },
+    {
       "url": "https://support.claude.com/en/articles/16059458-inference-hooks-overview",
       "status": "success",
       "path": "anthropic/support/16059458-inference-hooks-overview.md",
@@ -23839,6 +23853,13 @@
       "path": "anthropic/support/17154008-monthly-api-credits-for-max-ultra-and-team-plans.md",
       "sha256": "ccb52e23c87ed269449c96744e76008387a9797fb4626266fdac9b90d9df6529",
       "size": 8378
+    },
+    {
+      "url": "https://support.claude.com/en/articles/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-models",
+      "status": "success",
+      "path": "anthropic/support/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-models.md",
+      "sha256": "b689cf38c4c86c2d38386965e6aa901ba0b5994cbe5d365c6c9b679ceb8c506a",
+      "size": 10220
     },
     {
       "url": "https://support.claude.com/en/articles/17202708-cyber-verification-program-security-requirements",
@@ -24310,11 +24331,25 @@
       "size": 2740
     },
     {
+      "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+      "status": "success",
+      "path": "anthropic/support/19096155-holiday-2026-usage-promotion.md",
+      "sha256": "96c62988d1bd717dc8ca825c18fccb43b900663a8d2fcc7ae6f67ee740ab8a04",
+      "size": 4513
+    },
+    {
       "url": "https://support.claude.com/en/articles/19100238-get-started-with-smart-reports-mcp",
       "status": "success",
       "path": "anthropic/support/19100238-get-started-with-smart-reports-mcp.md",
       "sha256": "04fa22cd7166e75a91e95884eed276a10b2d1bd86629bafa03dcd9520bee3651",
       "size": 11743
+    },
+    {
+      "url": "https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds",
+      "status": "success",
+      "path": "anthropic/support/19151300-get-started-with-claude-3d-builds.md",
+      "sha256": "102de8e81f6e1ec05361c93c435af5d61cd55c82faa43c80d3ae7181dc4df933",
+      "size": 6598
     },
     {
       "url": "https://claude.com/docs/build/overview",
@@ -25433,8 +25468,8 @@
       "url": "https://claude.com/docs/connectors/getting-started",
       "status": "success",
       "path": "anthropic/claude/connectors/getting-started.md",
-      "sha256": "2d3e526f0d32be178b090f4a7b463de864c9cdd7c53d1e9e5bd0af2f8c8445c0",
-      "size": 10457
+      "sha256": "c87972f7062d82d208b8b81021d3e8587d05987ea86b0f8dc7bf43481596482d",
+      "size": 10671
     },
     {
       "url": "https://claude.com/docs/connectors/github",
@@ -25671,8 +25706,8 @@
       "url": "https://claude.com/docs/government/account/usage",
       "status": "success",
       "path": "anthropic/claude/government/account/usage.md",
-      "sha256": "484a6b3f90a703ede465ca88c41525b3a311910769faae28102610deb8a3f29e",
-      "size": 5146
+      "sha256": "8b0127e1a95a9dd24edcd89fb04b9708c9ab38baee4010ca7c9ab8d027d0afe7",
+      "size": 5724
     },
     {
       "url": "https://claude.com/docs/government/ask-claude",
@@ -25685,8 +25720,8 @@
       "url": "https://claude.com/docs/government/changelog",
       "status": "success",
       "path": "anthropic/claude/government/changelog.md",
-      "sha256": "fab0953fb82b04b258846e8347d7f8856ad6a169c638900e0a990a3d29ddf0aa",
-      "size": 61174
+      "sha256": "512661599a2f306ab26d13c4cd05c1bf7f12d15d4e0d427ea9f3dae230797326",
+      "size": 61406
     },
     {
       "url": "https://claude.com/docs/government/config/overview",
@@ -25762,8 +25797,8 @@
       "url": "https://claude.com/docs/government/desktop/import",
       "status": "success",
       "path": "anthropic/claude/government/desktop/import.md",
-      "sha256": "f026c6275452f07b0d4a06b9fa9c71831a62c21ec4af66824882df279ec7a5fc",
-      "size": 24851
+      "sha256": "a96972227f98c3a0303b477e2f32b62e7bf94a18c89c5b52cbcc6c984c60a361",
+      "size": 25059
     },
     {
       "url": "https://claude.com/docs/government/desktop/models",
@@ -25776,7 +25811,7 @@
       "url": "https://claude.com/docs/government/desktop/plugins",
       "status": "success",
       "path": "anthropic/claude/government/desktop/plugins.md",
-      "sha256": "8b52a418bf9004290734d83bd0aed8dbd6d1987465e18cfc8d4aeb7648977afe",
+      "sha256": "5269b507e0aa1f7e323b831304aa3234a347d96646a097117a948688ce0f0fad",
       "size": 4257
     },
     {
@@ -25790,15 +25825,15 @@
       "url": "https://claude.com/docs/government/desktop/video-walkthroughs",
       "status": "success",
       "path": "anthropic/claude/government/desktop/video-walkthroughs.md",
-      "sha256": "9d0c17a78439d4bb275fde7cdfe0b27a6fffac55cf28657fd8018c9f9cb3cb34",
+      "sha256": "4e3692eaa1f854dcae1033f9cd95d95b1c273e8cbc4e35af2553b2a4e7d7255b",
       "size": 15154
     },
     {
       "url": "https://claude.com/docs/government/moving-from-web",
       "status": "success",
       "path": "anthropic/claude/government/moving-from-web.md",
-      "sha256": "95c95bc8007d7dbfb5115f66ee26fa301bbb6d9a56dacb713a7d9cd3b174236a",
-      "size": 10005
+      "sha256": "5b3351d5d00007f94be01f42851d8bfc471cd9c9628ac1dc91100a76e90575bd",
+      "size": 10169
     },
     {
       "url": "https://claude.com/docs/government/org-admin/admin-api-keys",
@@ -25897,6 +25932,13 @@
       "path": "anthropic/claude/government/overview.md",
       "sha256": "f51bfba0eca7920d390b42dd75a27d0572d93aa874a50f2a0702859ead5fe2aa",
       "size": 6816
+    },
+    {
+      "url": "https://claude.com/docs/government/replace-shared-projects",
+      "status": "success",
+      "path": "anthropic/claude/government/replace-shared-projects.md",
+      "sha256": "395f478967bbf8c0190a0b902ce7dceffcee4cca331418bdd55922cdc82ef529",
+      "size": 17323
     },
     {
       "url": "https://claude.com/docs/government/security/security-and-data-handling",
@@ -26231,15 +26273,15 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/admin-console-claude-code.md",
-      "sha256": "d3afbd88ad9930d0d027c453e90207c4629dd32ab61ab404e1a2805ae8e65edc",
-      "size": 51896
+      "sha256": "13f1bb2b8c72ab7e0ad7a8ddcb56be55bb39839198f38d996fde55491c40e8bf",
+      "size": 53373
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-hooks",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/admin-console-claude-code-hooks.md",
-      "sha256": "a27d0455c9bcd5c98c321a6d44761246dc14abf664b328327873a3de1b51c291",
-      "size": 11893
+      "sha256": "ee6b42e0dc068eef80047e3865bd2e1c7d7abc1bdc758fc973fcd621d76575d3",
+      "size": 12372
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference",
@@ -26504,8 +26546,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/gateway",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/gateway.md",
-      "sha256": "4dc73eba83e9eb933d60c2420c55dc19fd9f8615fb224db4d78751bdbe64e94f",
-      "size": 29263
+      "sha256": "86e0a37ebc9c7c3475f8a11a291bbba83442036cfef54f02150b1cee533a09cf",
+      "size": 33007
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/gateway-auto-mode",
@@ -26546,8 +26588,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/gateway-troubleshooting",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/gateway-troubleshooting.md",
-      "sha256": "c7a791db5abf7015736241a1b41799c45e02422831079d0c3ab2492b5ade3dbb",
-      "size": 17824
+      "sha256": "c1f76331edd043788120a8c473c67dfb51bf870260ba69c77c6aebda397bb84b",
+      "size": 18603
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/google-cloud-anthropic-managed",
@@ -36052,8 +36094,8 @@
       "url": "https://developers.openai.com/learn",
       "status": "success",
       "path": "openai/learn.md",
-      "sha256": "882613f7f4d4b2e694aca29227cbd6834fe07724561bdd6f0f35843801c4f94a",
-      "size": 17850
+      "sha256": "c677cab302fb269db05f3c0178fe3dcaf33282b30804bc89e34fa7562bcab854",
+      "size": 17721
     },
     {
       "url": "https://developers.openai.com/blog",
@@ -36136,8 +36178,8 @@
       "url": "https://developers.openai.com/blog/webmcp-with-dots",
       "status": "success",
       "path": "openai/blog/webmcp-with-dots.md",
-      "sha256": "545e17fe6df605ec851f18946e2afb23e15a243f1073a9cf7900b25a0a89ff3c",
-      "size": 7468
+      "sha256": "ef163dffc25144eff3ed69a3fea030b0f3f87c27eef3c5f858e99e2f7b4fda8b",
+      "size": 8201
     },
     {
       "url": "https://developers.openai.com/blog/updates-audio-models",
@@ -36640,8 +36682,8 @@
       "url": "https://developers.openai.com/learn/code",
       "status": "success",
       "path": "openai/learn/code.md",
-      "sha256": "35f137f521fd4dc37e662cdde240116ecf9b526eddad18dfe02825c7811af16b",
-      "size": 2555
+      "sha256": "d3e877efd1171724790488cdbf0da2b40ed9fa2d876b3f92389483afb1d92b19",
+      "size": 2426
     },
     {
       "url": "https://developers.openai.com/learn/scaling",
@@ -36717,8 +36759,8 @@
       "url": "https://developers.openai.com/learn/videogen",
       "status": "success",
       "path": "openai/learn/videogen.md",
-      "sha256": "58e0ae3f92ea50ef0abdd057df4aff73880fe8989f64f6c83cf2454860604207",
-      "size": 559
+      "sha256": "e3e4e8ed932d3e2416980adba54ea95df4bf381fe73b9906a8fa47c2334edca3",
+      "size": 430
     },
     {
       "url": "https://openai.com/index/towards-safety-cases-for-frontier-ai-training",
@@ -37300,6 +37342,13 @@
       "path": "openai/news/roboschool.md",
       "sha256": "bbc50b5dfd161a2b5dc9fe95d2935597f08a1a71d5132996309da22d306b1596",
       "size": 6759
+    },
+    {
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "status": "success",
+      "path": "openai/news/introducing-gpt-6-2-cyber.md",
+      "sha256": "2ff772225fa025826f56c4ab7ab5154f5c35cb3d70922982b14e93b5e2b38700",
+      "size": 14519
     },
     {
       "url": "https://openai.com/index/gpt-5-3-instant",
@@ -37974,6 +38023,13 @@
       "size": 63252
     },
     {
+      "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber",
+      "status": "success",
+      "path": "openai/system-cards/gpt-6-2-cyber.md",
+      "sha256": "a884809621efb99ac5229bcc4e1f4cb161e6dec367ee32894bc99f453756f565",
+      "size": 28155
+    },
+    {
       "url": "https://deploymentsafety.openai.com/gpt-5-1-codex-max",
       "status": "success",
       "path": "openai/system-cards/gpt-5-1-codex-max.md",
@@ -38425,8 +38481,8 @@
       "url": "https://developers.openai.com/api/reference/overview",
       "status": "success",
       "path": "openai/api/reference/overview.md",
-      "sha256": "cbbd6c75da9ff94a6f4e9b793d6f66e983f38b488a3770c777dc557d87254f4a",
-      "size": 8373
+      "sha256": "78cd798ff56fde9dd881c4a163cf28af83b870824300a63f3c29700ac619c392",
+      "size": 8418
     },
     {
       "url": "https://developers.openai.com/api/reference/workload-identity-federation",
@@ -38502,8 +38558,8 @@
       "url": "https://developers.openai.com/api/reference/resources/responses",
       "status": "success",
       "path": "openai/api/reference/resources/responses.md",
-      "sha256": "6b1477da656b8df2be150c7e8837fac36df56c8166a801ba4a7641e21726de53",
-      "size": 7285554
+      "sha256": "2289dc170efaf0fcd30e326b9596ec56248b1869553b8897848c8bf9b099c304",
+      "size": 7285946
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/safety",
@@ -38516,8 +38572,8 @@
       "url": "https://developers.openai.com/api/reference/resources/$shared",
       "status": "success",
       "path": "openai/api/reference/resources/$shared.md",
-      "sha256": "6e513fe332ffc1f9b14060e63119f762203ae7805710b19a9c27306abd48e709",
-      "size": 20148
+      "sha256": "a44f877e43291a3dcd4b71e81199a7098ae20ce51a2e8fa8d879d8d32a677e64",
+      "size": 20198
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/webhooks",
@@ -38558,8 +38614,8 @@
       "url": "https://developers.openai.com/api/reference/resources/beta",
       "status": "success",
       "path": "openai/api/reference/resources/beta.md",
-      "sha256": "a5b5cd965b81aa3be0778c877cfe6eb87339570a3b8349af303ce8310c0c1d83",
-      "size": 11259245
+      "sha256": "ea5489d811de055d46095886213ad85ac42059c0a10f6f1b4973eb367dd9a7b5",
+      "size": 11259637
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/moderations",
@@ -38719,15 +38775,15 @@
       "url": "https://developers.openai.com/api/reference/resources/responses/streaming-events",
       "status": "success",
       "path": "openai/api/reference/resources/responses/streaming-events.md",
-      "sha256": "6cbf4da36de6cd8af6f5240faf8c40b881c1469ed755b2c329487b60f2018e67",
-      "size": 2284109
+      "sha256": "098660f1d5ec09b3bdfd06e309378146fc658f01a4aadbb532bb968d0e827591",
+      "size": 2284271
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/responses/websocket-events",
       "status": "success",
       "path": "openai/api/reference/resources/responses/websocket-events.md",
-      "sha256": "34b92633da6aa0e65c7b75c6447c9b4f3b056a1a103a524bac9a7d147e8a61b0",
-      "size": 2694599
+      "sha256": "0d0375d8bcc85af8ba2d3422ec0a8255cbc97af800beab8799da2fab61b4df0b",
+      "size": 2694786
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/images/edit-streaming-events",
@@ -39020,22 +39076,22 @@
       "url": "https://developers.openai.com/api/reference/resources/responses/methods/create",
       "status": "success",
       "path": "openai/api/reference/resources/responses/methods/create.md",
-      "sha256": "148291947aa063c188dfeb23301c6f53ced9aeb95b995a955a9eab94fb79e47e",
-      "size": 696921
+      "sha256": "e5171bfe2311623316dc51875565466177c8222103d91cf27894eb8f1798aa1b",
+      "size": 696973
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/responses/methods/cancel",
       "status": "success",
       "path": "openai/api/reference/resources/responses/methods/cancel.md",
-      "sha256": "10d8e469a947f4001921deab4cd6a4146bb197c1d87f1e52525d713d76528d63",
-      "size": 318112
+      "sha256": "205431b9b1c9a3331990b287ef67f30a50d6cab09da80c3ff64d5cfb66f80371",
+      "size": 318139
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/responses/methods/compact",
       "status": "success",
       "path": "openai/api/reference/resources/responses/methods/compact.md",
-      "sha256": "fb127b74991d2600a3d0f3cfdde03594267fbcbec377de64bca404ef706b7b32",
-      "size": 486099
+      "sha256": "841e6176abb6e0ff7e07db91eef3483409ca0e42231287a5ea2986d7cbf48972",
+      "size": 486124
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/responses/methods/connect",
@@ -39055,8 +39111,8 @@
       "url": "https://developers.openai.com/api/reference/resources/responses/methods/retrieve",
       "status": "success",
       "path": "openai/api/reference/resources/responses/methods/retrieve.md",
-      "sha256": "f9d4bb463f6c61cb31495447e28c09a00f76fc44eac21ededfce09f0b22b7b6e",
-      "size": 319711
+      "sha256": "f69917da2bcd86ff2d5d5f67d5f585f8aba5463b22d7ec689e88f505124cafd3",
+      "size": 319738
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/responses/subresources/input_items",
@@ -41344,8 +41400,8 @@
       "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses",
       "status": "success",
       "path": "openai/api/reference/resources/beta/subresources/responses.md",
-      "sha256": "bf1011f5aefd6f59195272e8ecc7845441dfbd6a4d4da73911ec34ea00c318e1",
-      "size": 8816487
+      "sha256": "8dc97fc2d6975c328769026a07ee25e39540f516755b46294289f74043de751a",
+      "size": 8816879
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/beta/subresources/agents",
@@ -41372,36 +41428,36 @@
       "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/streaming-events",
       "status": "success",
       "path": "openai/api/reference/resources/beta/subresources/responses/streaming-events.md",
-      "sha256": "f22217fb223bf34b7c83bd018684ccb5340f101279da2d47eae6e73663985fe9",
-      "size": 2550341
+      "sha256": "b04bf3ca35c102f9f8006cabb638d86c7dac80425031a56be00711f26d09c469",
+      "size": 2550503
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/websocket-events",
       "status": "success",
       "path": "openai/api/reference/resources/beta/subresources/responses/websocket-events.md",
-      "sha256": "2f7d814f8141ed47ba14dad22ee30b7f038bbb9f36aea1b88746b99470de9cc9",
-      "size": 3424983
+      "sha256": "357339aebb2ef73c1a5cc3d9191a98983ce87942a5a57babb07ce38706f35b02",
+      "size": 3425170
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/methods/create",
       "status": "success",
       "path": "openai/api/reference/resources/beta/subresources/responses/methods/create.md",
-      "sha256": "af69250df6f53720ddd00176dc9262907a881c7a9c307cc513e7ecceaebaf344",
-      "size": 773248
+      "sha256": "6e5a253238bead5f46b401a15f7743758a80d18e229e21c015e17b69315da655",
+      "size": 773300
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/methods/cancel",
       "status": "success",
       "path": "openai/api/reference/resources/beta/subresources/responses/methods/cancel.md",
-      "sha256": "824fa0fed690d932a9473eace8737a69913ced52fa3c52ff292c64eb3e87d1e2",
-      "size": 354906
+      "sha256": "3259b958363a12889d28993858cd45e830cf218a4ae4729fb4d18ff9e9853c26",
+      "size": 354933
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/methods/compact",
       "status": "success",
       "path": "openai/api/reference/resources/beta/subresources/responses/methods/compact.md",
-      "sha256": "b834e14413577dfc38494809a5ee7944cfda8e6b3be470e19208d028fd27459f",
-      "size": 540635
+      "sha256": "a6e4249cd732e3ba4b31fb4e5010b2341a74f8ef1976436035c0f833282648be",
+      "size": 540660
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/methods/connect",
@@ -41421,8 +41477,8 @@
       "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/methods/retrieve",
       "status": "success",
       "path": "openai/api/reference/resources/beta/subresources/responses/methods/retrieve.md",
-      "sha256": "c4152c213b9dfcda5d6ceb57e1b8c3526c7185fd8b9e3b1e59fce30c5c17eb95",
-      "size": 356509
+      "sha256": "79609bf8c1e8a36b746610a4d3541988d34cd7d65c1d37572e523120fd47e785",
+      "size": 356536
     },
     {
       "url": "https://developers.openai.com/api/reference/resources/beta/subresources/responses/subresources/input_items",
@@ -42772,8 +42828,8 @@
       "url": "https://developers.openai.com/api/docs/guides/voice-prompting",
       "status": "success",
       "path": "openai/api/docs/guides/voice-prompting.md",
-      "sha256": "49aa945e6a069251131748cc9398b26da7097afb12e8cff0a58e50c0cafda595",
-      "size": 115440
+      "sha256": "cfb5b0b5b58b2b67d80c962e2e61b75308696970ff185677a15bca23fe59434e",
+      "size": 115466
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/organization-blocking",
@@ -42891,7 +42947,7 @@
       "url": "https://developers.openai.com/api/docs/guides/secure-mcp-tunnels",
       "status": "success",
       "path": "openai/api/docs/guides/secure-mcp-tunnels.md",
-      "sha256": "7bd917c4ade48b1cdd3158302d5aa14b6de04cc770d790431418bfb6b86d9dc6",
+      "sha256": "c1b89d3c48553413d1e70774d14ca6cc78ad3b7ee1af1cea4cb4ac5dd0f361f0",
       "size": 22122
     },
     {
@@ -42954,8 +43010,8 @@
       "url": "https://developers.openai.com/api/docs/guides/production-best-practices",
       "status": "success",
       "path": "openai/api/docs/guides/production-best-practices.md",
-      "sha256": "37317ae0a6c0aeb28ad9ca267b479099a5a7b4aba658f65ec273cc99ddbf9bc7",
-      "size": 19700
+      "sha256": "01bd88a7a9918f8a6ac2d71c8e6366ed592791e4aee509074f82388c5a79e9a4",
+      "size": 19813
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/promptfoo-enterprise",
@@ -43059,8 +43115,8 @@
       "url": "https://developers.openai.com/api/docs/guides/image-generation",
       "status": "success",
       "path": "openai/api/docs/guides/image-generation.md",
-      "sha256": "539e5e58982ca1346d1b65f89d0832279961daf340b186a7483679fbf711603f",
-      "size": 148004
+      "sha256": "68915efa2d120e3f04213c6ebfc41fba60cd463d87d4ba91f10caba2586e45c5",
+      "size": 148067
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/moderation",
@@ -43080,8 +43136,8 @@
       "url": "https://developers.openai.com/api/docs/guides/rate-limits",
       "status": "success",
       "path": "openai/api/docs/guides/rate-limits.md",
-      "sha256": "f3aebc88d776cd1fa327526bcaab37fb679e4410046aea1d92337c31dbbbbd0f",
-      "size": 35171
+      "sha256": "22758a641b8f62d4b4aeef870760d185cfea0eaa9202a2816b91d1b955f0f905",
+      "size": 34840
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
@@ -43255,7 +43311,7 @@
       "url": "https://developers.openai.com/api/docs/guides/rbac",
       "status": "success",
       "path": "openai/api/docs/guides/rbac.md",
-      "sha256": "6503612b335b316c32bc9c2d108784c98b33241029067dd8900d2ffd09ac6a27",
+      "sha256": "ab2bf5461b2d91ecb9e1691bc30b1f18e40fe8c607343b52e812909555495c85",
       "size": 14317
     },
     {
@@ -43276,8 +43332,8 @@
       "url": "https://developers.openai.com/api/docs/guides/api-keys",
       "status": "success",
       "path": "openai/api/docs/guides/api-keys.md",
-      "sha256": "66628bba6fe00d22b47e104e5af201c9c49efbaaeec4906ba7db280e516620bc",
-      "size": 10567
+      "sha256": "346c3cbb1a742e930865c46369bd86386d178a80524952a112a77d83372c9cc2",
+      "size": 10726
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged",
@@ -43388,8 +43444,8 @@
       "url": "https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy",
       "status": "success",
       "path": "openai/api/docs/guides/optimizing-llm-accuracy.md",
-      "sha256": "3db3d8cb803ad4f8690d5e1a14a5c4736b6c8174dafbf3aa0eaf60edfb0c722a",
-      "size": 31132
+      "sha256": "65596c033ff652cb517fbc7d507a8543c85f8fc8f0328a808b046bed4c9ea685",
+      "size": 31227
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/terraform",
@@ -43430,8 +43486,8 @@
       "url": "https://developers.openai.com/api/docs/guides/embeddings",
       "status": "success",
       "path": "openai/api/docs/guides/embeddings.md",
-      "sha256": "0ba0fd0bdb44bc73c68887e5831e34fc74da6cc2bde1c4eb54a43af2787cdfae",
-      "size": 158733
+      "sha256": "07a08b229ad0abbd93f66f7987bc38f818cb66b042b6220fb7f7c56bd7e532b4",
+      "size": 158792
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning",
@@ -43444,8 +43500,8 @@
       "url": "https://developers.openai.com/api/docs/guides/text-to-speech",
       "status": "success",
       "path": "openai/api/docs/guides/text-to-speech.md",
-      "sha256": "84b3a1436291591925cefaf8eef61a3802f8a6ec6b5dab9b6b455155d17d647f",
-      "size": 15449
+      "sha256": "3d11e5a76d96906d1d3aedf78aad72f87e8b3ca5d079ccfa32c6403097b3e775",
+      "size": 15225
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/realtime-vad",
@@ -43493,8 +43549,8 @@
       "url": "https://developers.openai.com/api/docs/guides/flex-processing",
       "status": "success",
       "path": "openai/api/docs/guides/flex-processing.md",
-      "sha256": "02b9a1215fa0da1b314839616d6be042e16b22921a30bec7b8eb5377d72c6e0f",
-      "size": 7399
+      "sha256": "82a56e429321076191109861900e56fbfa88e7531b13152e71c0f98b90499952",
+      "size": 7385
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/image-cost-calculator",
@@ -43899,8 +43955,8 @@
       "url": "https://developers.openai.com/api/docs/guides/agents-api/quickstart",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/quickstart.md",
-      "sha256": "c59bde13c4cda9ddb6b5a18e72c04b384fa13f1d0a3561872d381a232d01e05a",
-      "size": 23000
+      "sha256": "55803676f9968c6c431c88c66c9c9623661821436752cf23b9a04a9478a2ee40",
+      "size": 23012
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/overview",
@@ -43913,8 +43969,8 @@
       "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/sessions.md",
-      "sha256": "d8a3c82119636ac5b42e5ff43c9b25006d519c436cd15297c8e10cf272858cdd",
-      "size": 24789
+      "sha256": "de4bbd2d84a9fe6a0bab6eca89ab2d50c6f8b9b18ce9b59e2b714fa86f196b5d",
+      "size": 24801
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/bedrock-managed-agents",
@@ -44102,8 +44158,8 @@
       "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/sessions/memory-and-history.md",
-      "sha256": "27959a41e6e6f3a01e6b50b18321a0dbf1560b5b55f4289785b58fe75cecd78b",
-      "size": 23334
+      "sha256": "02ac638e64056eba5c74c12831ef2445bcf070bf39f27d4ca0f69d9295550e13",
+      "size": 43661
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes",
@@ -46983,6 +47039,13 @@
       "size": 4325
     },
     {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/agents_sdk/agent_improvement/readme.md",
+      "sha256": "8839b9d159314873aaba19d1d289cdec9dd38ca56a4fecc8c27862f9c5f264de",
+      "size": 2191
+    },
+    {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/sandboxed-code-migration/sandboxed_code_migration_agent",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/sandboxed-code-migration/sandboxed_code_migration_agent.md",
@@ -47821,6 +47884,13 @@
       "path": "openai/cookbook/examples/partners/aws/chatgpt_agents_sdk_aws_agentcore_cookbook/notebooks/chatgpt_agents_sdk_aws_agentcore_cookbook.md",
       "sha256": "b2c016e1dc6cfc44033ab9decd2da4906470477eae68d0c9925347e5a36896f7",
       "size": 24808
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_api/migrate-from-claude-managed-agents/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/agents_api/migrate-from-claude-managed-agents/readme.md",
+      "sha256": "615e5571fab5d2726ee80ee8e14a46d1ef5057386c3ea41af03385139fd63bf1",
+      "size": 31468
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_api/apps/sev_bot/readme",
@@ -56461,20 +56531,6 @@
       "size": 170
     },
     {
-      "url": "https://developers.openai.com/cookbook/examples/agents_api/migrate-from-claude-managed-agents/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/agents_api/migrate-from-claude-managed-agents/readme.md",
-      "sha256": "615e5571fab5d2726ee80ee8e14a46d1ef5057386c3ea41af03385139fd63bf1",
-      "size": 31468
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/agents_sdk/agent_improvement/readme.md",
-      "sha256": "8839b9d159314873aaba19d1d289cdec9dd38ca56a4fecc8c27862f9c5f264de",
-      "size": 2191
-    },
-    {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/.codex/skills/docs-editor/SKILL.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/.codex/skills/docs-editor/SKILL.md",
@@ -59803,8 +59859,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-python/main/README.md",
       "status": "success",
       "path": "openai/github/openai-python/README.md",
-      "sha256": "e628fb76e60c1646793b3096517a32e680f3dd3a4e7d2840682c77ed286de3e2",
-      "size": 46503
+      "sha256": "d65c853253424ebb74b28f5ca816ea540c1cf2dd2f6441116c383003fcf63351",
+      "size": 49134
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-python/main/SECURITY.md",
@@ -60549,20 +60605,6 @@
       "size": 9017
     },
     {
-      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
-      "status": "success",
-      "path": "openai/news/introducing-gpt-6-2-cyber.md",
-      "sha256": "2ff772225fa025826f56c4ab7ab5154f5c35cb3d70922982b14e93b5e2b38700",
-      "size": 14519
-    },
-    {
-      "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber",
-      "status": "success",
-      "path": "openai/system-cards/gpt-6-2-cyber.md",
-      "sha256": "a884809621efb99ac5229bcc4e1f4cb161e6dec367ee32894bc99f453756f565",
-      "size": 28155
-    },
-    {
       "url": "https://raw.githubusercontent.com/zai-org/GLM-skills/main/.github/PULL_REQUEST_TEMPLATE.md",
       "status": "success",
       "path": "zai/github/GLM-skills/.github/PULL_REQUEST_TEMPLATE.md",
@@ -60771,14 +60813,6 @@
     {
       "url": "https://code.claude.com/docs/en/champion-kit",
       "reason": "moved -> https://claude.dev/champion-kit"
-    },
-    {
-      "url": "https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5",
-      "reason": "moved -> https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models"
-    },
-    {
-      "url": "https://support.claude.com/en/articles/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-5-5",
-      "reason": "moved -> https://support.claude.com/en/articles/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-models"
     },
     {
       "url": "https://platform.claude.com/docs/en/intro",
@@ -61973,6 +62007,10 @@
       "reason": "moved -> https://claude.com/docs/office-agents/third-party-platforms"
     },
     {
+      "url": "https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5",
+      "reason": "moved -> https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models"
+    },
+    {
       "url": "https://support.claude.com/en/articles/14855664-use-claude-for-outlook",
       "reason": "moved -> https://claude.com/docs/office-agents/outlook"
     },
@@ -62095,6 +62133,10 @@
     {
       "url": "https://support.claude.com/en/articles/14503643-set-up-scim-in-claude-for-government",
       "reason": "moved -> https://claude.com/docs/government/overview"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-5-5",
+      "reason": "moved -> https://support.claude.com/en/articles/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-models"
     },
     {
       "url": "https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-is-claude-api-usage-billed-separately-from-my-paid-claude-plan",
@@ -63782,8 +63824,8 @@
     }
   ],
   "summary": {
-    "total": 9435,
-    "downloaded": 8677,
+    "total": 9441,
+    "downloaded": 8683,
     "skipped": 0,
     "failed": 3,
     "dead": 755,

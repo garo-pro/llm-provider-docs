@@ -39,7 +39,7 @@ In this article, we're going to compare the two models on the same prompts so yo
 
 You can hand Opus 5.6 bigger tasks once you give it a way to check its own work. So start by handing it the full problem.
 
-Here's a prompt we gave to Claude Opus 5.5, Opus 5.6, and Fable 5.2 in Claude Code. Each had an hour, no internet, and no chess software installed.
+Here's a prompt we gave to Claude Opus 5.5, Opus 5.6, and Fable 5.2 in [Claude Code](https://claude.com/product/claude-code). Each had an hour, no internet, and no chess software installed.
 
 **Full prompt**
 
@@ -309,7 +309,7 @@ This deference can add up quickly. In one case we wrote about in [Evidence from 
 
 Also, write any key rules in your CLAUDE.md file rather than relying on another agent to relay them.
 
-Check your CLAUDE.md for old writing rules, too. A rule like "sacrifice grammar" can make Opus 5.6's replies hard to read. If you have one, take it out and keep the rest of your file. In the latest version of Claude Code, `/doctor prompt-audit` can find rules like that for you.
+[Check your CLAUDE.md](https://claude.dev/blog/rethinking-claude-code-best-practices/#remove-unnecessary-instructions) for old writing rules, too. A rule like "sacrifice grammar" can make Opus 5.6's replies hard to read. If you have one, take it out and keep the rest of your file. In the latest version of Claude Code, `/doctor prompt-audit` can find rules like that for you.
 
 Start with medium effort, which is the default. The levels don't map across models, so whatever you ended up using with Opus 5.5 should be retested. Try low on tasks that you can quickly check.
 
@@ -319,7 +319,7 @@ We saw less of a performance gap here, and it was fun to see them go head to hea
 
 [Video: Blue is Opus 5.6, red is Opus 5.5, and green is Fable 5.2. With no coaching, Opus 5.6's robots won 126 of 144 games against Opus 5.5's, and 112 of 144 against Fable 5.2's. The goals shown are hand-picked, and everything is simulated. The video was rendered with 3D software. Demo by Michael Giba.](https://claude.dev/media/d03b993e41514e7ccc251574a86b2200fc6e2b4f408d1818c39f152c032d884a.mp4) — A line at the bottom reads “Visuals made by Claude using 3D software.” for the whole video.
 
-Opus 5.6 won most of these games, but that doesn't make it the best pick for everything. Fable 5.2 is still our choice for leading other agents and for days of unattended work. Here's a rough guide to where to start:
+Opus 5.6 won most of these games, but that doesn't make it the best pick for everything. Fable 5.2 is still our choice for [leading other agents](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/) and for days of unattended work. Here's a rough guide to where to start:
 
 | Task                                                        | Start with              | Why                                                                                 |
 | ----------------------------------------------------------- | ----------------------- | ----------------------------------------------------------------------------------- |
