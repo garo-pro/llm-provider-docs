@@ -6,7 +6,7 @@ If you’ve built a plugin and want to share it more broadly, the plugin directo
 
 Submit the package you’ve already built as a ZIP, resolve automated findings, and submit it for review. Once approved, you choose when to publish.
 
-After initial publication, changes to your MCP server are picked up automatically, and eligible updates go live once they pass automated checks. There’s no need to upload a new plugin ZIP or publish each update; changes to plugin metadata or skills still require a new ZIP.
+After publication, OpenAI scans your hosted tools and makes eligible updates available automatically. To change the server URL or authentication settings, [stage an MCP update](#update-your-mcp-server). Changes to plugin metadata or skills still require a new ZIP and review.
 
 Before submitting, follow the [plugin package guide](https://developers.openai.com/plugins/build/plugins) and read the [plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines). For help preparing your submission, use [Plugin Creator](https://chatgpt.com/plugins/plugin_connector_1p_e1a10c53223481918a42f1510ec46c1e?open_in_app), available in the plugin directory.
 
@@ -89,12 +89,15 @@ If connecting or scanning fails, check endpoint availability and authentication,
 
 #### Configure authentication for submission
 
-For a new public submission, set `extensions["com.openai"].auth.type` on the
-remote server entry in `mcp.json` (Agent Plugins) or `.mcp.json` (Codex).
+For each remote MCP server with a fixed URL, set `extensions["com.openai"].auth.type`
+on the server entry in `mcp.json` (Agent Plugins) or `.mcp.json` (Codex).
+Include it in every ZIP you upload, including updates.
 
-- Use `"none"` if the server doesn't use authentication.
-- Use `"oauth"` if the server requires OAuth.
-- Use `"mixed"` if the server supports both anonymous and OAuth access.
+| `auth.type` | How users access tools                                                         |
+| ----------- | ------------------------------------------------------------------------------ |
+| `"none"`    | Users can call all tools without signing in.                                   |
+| `"mixed"`   | Users can call public tools without signing in. Protected tools require OAuth. |
+| `"oauth"`   | Users must sign in with OAuth to call any tool.                                |
 
 For `oauth` and `mixed`, include `authorizationUrl`, `tokenUrl`, and `client.mode`
 in `auth`, even if your provider publishes discovery metadata. All OAuth
@@ -113,7 +116,7 @@ in the dashboard if your client requires one. For `private_key_jwt`, enter the
 signing key when prompted. Never include client secrets or private keys in the ZIP.
 
 To correct the settings, edit the MCP file and upload the ZIP again. Check
-the saved settings under **MCPs**. A new upload may keep the existing OAuth client.
+the saved settings under **MCPs**. For a published plugin, [stage the changes](#update-your-mcp-server).
 
 If each customer supplies their own server URL, follow the
 [plugin template instructions](https://developers.openai.com/plugins/build/plugins#authentication-defaults).
@@ -182,26 +185,26 @@ After publishing, [use plugin analytics](https://developers.openai.com/plugins/d
 
 ## Update your published plugin
 
-To update metadata, assets, or bundled skills, upload a new ZIP to the existing plugin. This creates a package version with its own checks and review outcome. Changes to hosted tools are handled separately through [MCP scans](#update-to-your-mcp-server), so they don’t require a package upload.
+To update metadata, assets, or bundled skills, upload a new ZIP to the existing plugin. This creates a package version with its own checks and review outcome. For changes to hosted tools, use [MCP scans](#manage-mcp-tool-updates) without uploading a ZIP.
 
 If you submitted through the previous submission form, download your existing plugin as a ZIP to get started. Open the plugin, select the published package version, and choose **Download release ZIP** from the **…** menu. If you already maintain the package locally, you can use that source instead.
 
 1. Update the package contents and version number, then create a complete ZIP, including all components you intend to keep.
-2. Open the existing plugin and select **Upload plugin to make changes**.
-3. Confirm the selected package version in **Metadata &amp; Skills**. Review the new automated findings and resolve required issues.
+2. Open the existing plugin and select **Upload new version** or **Create draft from ZIP**, whichever appears.
+3. Confirm the selected package version in **Metadata &amp; skills**. Review the new automated findings and resolve required issues.
 4. Complete the applicable review steps and publish the approved package version.
 
-Use the same plugin when adding or removing skills. To change an existing MCP server’s URL, contact support; the current update flow does not support URL changes.
+Use the same plugin when adding or removing skills. If you also change the MCP server URL or authentication settings, [stage an MCP update](#update-your-mcp-server). Publishing the package alone doesn’t switch the live connection.
 
-## Update to your MCP server
+## Manage MCP tool updates
 
-After initial publication, OpenAI scans your hosted MCP server daily. Eligible updates become available after automated checks pass, without a new package version or a separate publish action. You can also request a scan immediately after deploying server changes.
+OpenAI scans your published MCP server daily. If you only change tools at the same URL with the same authentication settings, eligible updates go live after automated checks pass. You can also [request a scan](#scan-your-latest-changes) without uploading a ZIP.
 
 ### Scan your latest changes
 
 1. Deploy the changes to your MCP server.
-2. Open the existing plugin, select **MCPs**, and choose the connected server.
-3. Under **Issues**, select **Rescan**.
+2. Open the existing plugin and choose the connected MCP server.
+3. Select **Rescan**.
 4. Wait for the scan to finish and check the results and tool availability.
 
 ![MCP tools showing live availability, held updates, and scan findings.](https://cdn.openai.com/devhub/docs/plugins/submission/mcp-scan-overview-20260927.webp)
@@ -212,11 +215,11 @@ Rescan may be unavailable during another scan, an active appeal, or when the plu
 
 ### Find and resolve tool issues
 
-1. Open **Issues** and select an affected tool.
+1. Select an affected tool in the scan results.
 2. Read **Issues found** and inspect **Held update** to see the metadata that was evaluated. **Live definition** shows the metadata currently in use.
 3. Select **Copy issues** to bring the findings into your development workflow.
 4. Correct the tool metadata or implementation on your server and deploy the changes.
-5. Return to **Issues**, select **Rescan**, and check the updated results.
+5. Select **Rescan** and check the updated results.
 
 **Tip:** Ask Codex or ChatGPT to inspect your MCP server and the copied error. Ask it to explain the issue and suggest a fix.
 
@@ -228,7 +231,7 @@ Keep your MCP server compatible with the currently approved tool schemas until t
 
 If our automated review flags an annotation issue, you can submit an appeal with clarification or additional information.
 
-If you believe a tool finding is incorrect, select **Appeal** and explain why the review team should reconsider the findings. The review team considers the held tool changes from that scan together. If the finding is valid, correcting it on the server and rescanning is usually faster.
+If you believe a tool finding is incorrect, select **Request manual review** for the live server or **Appeal Held Tools** for a staged update. Explain why the review team should reconsider the finding. The review team considers the held tool changes from that scan together. If the finding is valid, correcting it on the server and rescanning is usually faster.
 
 ![Appeal dialog explaining that review covers the held tool changes from the scan.](https://cdn.openai.com/devhub/docs/plugins/submission/mcp-appeal-20260927.webp)
 
@@ -237,6 +240,81 @@ If you believe a tool finding is incorrect, select **Appeal** and explain why th
 Automatic MCP updates pause during an appeal. To make changes, select **Withdraw appeal**, update the server, and rescan. Appeals cover held tool changes, not package changes, authentication, or shared server instructions.
 
 For troubleshooting, see [submission errors](https://developers.openai.com/plugins/deploy/submission-errors). Include your plugin ID when contacting support.
+
+<a id="update-to-your-mcp-server"></a>
+
+## Update your MCP server
+
+1. Open your existing plugin and select **Upload new version**. Upload a ZIP with the updated MCP server URL, [authentication type](#configure-authentication-for-submission), OAuth provider, client, or scopes.
+2. Under **MCP**, select the server. If the uploaded configuration differs from the live one, the [**Stage Update**](#stage-an-mcp-update) button appears. Select it to stage the changes.
+3. Under **Staged**, review the configuration, connect to the server, and run a tool scan. You can resolve or appeal findings while users keep their current connection.
+4. When the update shows **Ready to publish**, select [**Publish**](#publish-your-mcp-update) in the plugin header. Review your selections and confirm what to publish.
+
+When you publish any staged MCP update, users connected through OAuth must reconnect, even if only the server URL changes. The next time they call a tool that needs fresh authorization, a reconnect widget in chat prompts them to sign in again.
+
+Switching from `"mixed"` or `"oauth"` to `"none"` is unsupported.
+
+
+
+![Live and staged MCP URLs and OAuth client IDs side by side. The update is ready to publish, with the Publish button in the upper right.](<https://developers.openai.com/images/apps-sdk/submission/avenlo-spend-staged-mcp.webp>)
+
+
+
+### Stage an MCP update
+
+1. Edit the [MCP configuration file](#remote-mcp-server-fields). Keep the same server key under `mcpServers` and include the full configuration. Staging won’t carry over settings you omit. For example, when adding a scope to `baseScopes`, include the scopes you want to keep.
+2. Upload the ZIP as a new version of the existing plugin. Under **MCP**, select the server and open **New configuration detected** to compare **Currently live** with **Uploaded ZIP**. Check for unintended changes to scopes, `resource`, and OpenID Connect settings, then select **Stage Update**.
+3. Open **Staged** and complete [domain verification](#domain-verification) if prompted. Select **Connect** or **Reconnect**. For a [registered client](#configure-authentication-for-submission), allow the staged callback URL at your provider and enter any required secret in the dashboard. Sign in with a test account if the server uses OAuth.
+4. Wait for the staged scan to finish. Under **Findings**, [resolve tool findings](#find-and-resolve-tool-issues) and select **Rescan**, or select [**Appeal Held Tools**](#appeal-an-automated-finding) to dispute an incorrect finding. Passing a scan or getting an appeal approved leaves the update staged.
+
+Staging doesn’t pause [scans of your live server](#manage-mcp-tool-updates). If you add or change tools on the live server and they pass the automated checks, they can become available before you publish the staged update. You can’t hold those updates back. To delay their release, keep them off the live server until you’re ready.
+
+If you upload another ZIP, check which configuration appears under **Staged** before you publish. To cancel the staged update, select **Discard update**.
+
+<a id="go-live-with-the-staged-configuration"></a>
+
+### Publish your MCP update
+
+When the staged configuration shows **Ready to publish**, select **Publish** in the plugin header. In **Publish changes**, check the server URL and how many tools are eligible or held. Choose what to publish. Unselected changes stay pending.
+
+
+
+  
+
+
+Select only the MCP server, then select **Publish MCP**. You can do this while the package is in review. The current listing stays live.
+
+
+
+![Publish changes dialog with the MCP update selected, metadata and skills in review, and a Publish MCP button.](<https://developers.openai.com/images/apps-sdk/submission/avenlo-spend-publish-mcp.webp>)
+
+
+
+  
+
+  
+
+
+Once you have an [approved package](#update-your-published-plugin), select the MCP server and **Metadata &amp; skills**, then select **Publish both**. The MCP update goes live first and stays live if the package fails to publish.
+
+
+
+![Publish changes dialog with both the MCP update and the approved package selected, and a Publish both button.](<https://developers.openai.com/images/apps-sdk/submission/avenlo-spend-publish-both.webp>)
+
+
+
+  
+
+
+
+
+You can select **Publish metadata &amp; skills** without publishing the MCP update if the MCP URL in the ZIP matches the live URL. If the URL changed, publish the matching MCP update first or publish both together.
+
+Publishing the MCP update switches existing installations to the staged configuration. All eligible staged tools go live together. You can’t hold back individual tools. Because of caching, some users may not see the updated MCP server immediately.
+
+The next time an OAuth user calls a tool that needs fresh authorization, a reconnect widget in chat prompts them to sign in again. Existing access tokens can keep working until they need to be refreshed. Users don’t need to reinstall the plugin.
+
+To correct a live MCP configuration, stage and publish another supported update.
 
 <a id="prepare-metadata-in-pluginjson"></a>
 
@@ -571,26 +649,26 @@ Use the [complete metadata examples](#complete-metadata-examples) as a starting 
 
 ### Manifest fields
 
-The requirement column distinguishes package-format requirements from submission requirements. Review details are optional in the ZIP; required materials must be present before submitting.
+The tables distinguish what your package format requires from what you need for public submission. For remote MCP servers, include the [server URL and authentication settings](#remote-mcp-server-fields) in the ZIP. You can supply [review materials](#configure-onboarding-review-and-publication) in the ZIP or complete them in **Review details** before submitting. Enter reviewer credentials only in the dashboard.
 
 #### Package identity and components
 
 These fields describe the package itself. Keep them at the root of either manifest, except where the table specifies an OpenAI extension field.
 
-| **Field**     | **Requirement**                                     | **Value and use**                                                                                                                                                                                                                                  |
-| ------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `$schema`     | Required for Agent Plugins; omit for Codex          | Required for the portable format: https://agent-plugins.org/schemas/1.0.0/plugin.schema.json. Omit it from a standalone Codex compatibility manifest.                                                                                              |
-| `name`        | Required                                            | Required stable identifier, at most 64 characters. Use lowercase letters, numbers, and single hyphens for packages you plan to submit. Keep it separate from the display name.                                                                     |
-| `version`     | Required for Codex; optional in the portable schema | Release version, such as 1.0.0. Optional in the portable schema; use an explicit semantic version for submission and updates. Required in the Codex format.                                                                                        |
-| `description` | Required for Codex; optional for Agent Plugins      | Package summary, at most 4000 characters. Optional in the portable schema and required in the Codex format.                                                                                                                                        |
-| `author`      | Required for Codex; optional for Agent Plugins      | Publisher object with name, optional email, and optional HTTPS `url`. The portable schema allows this object to be omitted; the Codex format requires `author.name`. Use at most 120 characters for the name, 320 for email, and 2048 for the URL. |
-| `homepage`    | Optional                                            | Optional HTTPS project homepage, at most 2048 characters. Set the listing’s `interface.websiteURL` separately.                                                                                                                                     |
-| `repository`  | Optional                                            | Optional source repository URL.                                                                                                                                                                                                                    |
-| `license`     | Optional                                            | Optional license identifier, such as MIT.                                                                                                                                                                                                          |
-| `keywords`    | Optional                                            | Array of discovery terms. Include at most 25 keywords when submitting a plugin or an update for public distribution.                                                                                                                               |
-| `extensions`  | Optional                                            | Settings grouped by namespace. Put OpenAI-specific settings under `com.openai`.                                                                                                                                                                    |
-| `skills`      | For Codex packages with skills                      | Codex only: a relative directory path or array of paths containing skills, such as `"./skills/"`. Portable packages discover `skills/` automatically.                                                                                              |
-| `mcpServers`  | For Codex packages with MCP servers                 | Codex only: `"./.mcp.json"` for bundled MCP server configuration. Portable packages discover root `mcp.json` automatically.                                                                                                                        |
+| **Field**     | **Requirement**                                | **Value and use**                                                                                                                                                                                                                                  |
+| ------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `$schema`     | Required for Agent Plugins; omit for Codex     | Required for the portable format: https://agent-plugins.org/schemas/1.0.0/plugin.schema.json. Omit it from a standalone Codex compatibility manifest.                                                                                              |
+| `name`        | Required                                       | Required stable identifier, at most 64 characters. Use lowercase letters, numbers, and single hyphens for packages you plan to submit. Keep it separate from the display name.                                                                     |
+| `version`     | Required for Codex and for public submission   | Use a semantic version such as `1.0.0` for submissions and updates. The portable schema allows packages without a version.                                                                                                                         |
+| `description` | Required for Codex; optional for Agent Plugins | Package summary, at most 4000 characters. Optional in the portable schema and required in the Codex format.                                                                                                                                        |
+| `author`      | Required for Codex; optional for Agent Plugins | Publisher object with name, optional email, and optional HTTPS `url`. The portable schema allows this object to be omitted; the Codex format requires `author.name`. Use at most 120 characters for the name, 320 for email, and 2048 for the URL. |
+| `homepage`    | Optional                                       | Optional HTTPS project homepage, at most 2048 characters. Set the listing’s `interface.websiteURL` separately.                                                                                                                                     |
+| `repository`  | Optional                                       | Optional source repository URL.                                                                                                                                                                                                                    |
+| `license`     | Optional                                       | Optional license identifier, such as MIT.                                                                                                                                                                                                          |
+| `keywords`    | Optional                                       | Array of discovery terms. Include at most 25 keywords when submitting a plugin or an update for public distribution.                                                                                                                               |
+| `extensions`  | Optional                                       | Settings grouped by namespace. Put OpenAI-specific settings under `com.openai`.                                                                                                                                                                    |
+| `skills`      | For Codex packages with skills                 | Codex only: a relative directory path or array of paths containing skills, such as `"./skills/"`. Portable packages discover `skills/` automatically.                                                                                              |
+| `mcpServers`  | Required for Codex packages with MCP servers   | Path to the MCP configuration file, such as `"./.mcp.json"`. Agent Plugins use `mcp.json` at the package root.                                                                                                                                     |
 
 Use these additional settings inside `extensions.com.openai` for portable packages, or at the root of a Codex compatibility manifest:
 
@@ -600,6 +678,24 @@ Use these additional settings inside `extensions.com.openai` for portable packag
 | `id`        | Optional                                       | Optional identity used by managed plugin catalogs. Preserve an assigned value. ZIP uploads use the dashboard’s plugin identity.                                                  |
 
 Portable packages always discover skills in `skills/` and MCP servers in `mcp.json`. A skills or `mcpServers` declaration in the inline extension or compatibility overlay can’t replace, disable, or add to those components. Those declarations apply only to packages without a recognized portable root manifest.
+
+#### Remote MCP server fields
+
+For each remote server with a fixed URL, include these fields in every ZIP, even if you only change metadata or skills. For customer-specific URLs, see [plugin templates](https://developers.openai.com/plugins/build/plugins#authentication-defaults).
+
+Use `mcp.json` for Agent Plugins or the file that `mcpServers` points to in the Codex manifest, such as `.mcp.json`. In each server entry, put `url` at the top level and `auth` under `extensions["com.openai"]`.
+
+| Field                   | When required       | Value                                                                                 |
+| ----------------------- | ------------------- | ------------------------------------------------------------------------------------- |
+| `url`                   | Always              | Public HTTPS URL of the MCP server.                                                   |
+| `auth.type`             | Always              | `"none"` for anonymous access, `"oauth"` for required sign-in, or `"mixed"` for both. |
+| `auth.authorizationUrl` | `oauth` and `mixed` | HTTPS authorization endpoint.                                                         |
+| `auth.tokenUrl`         | `oauth` and `mixed` | HTTPS token endpoint.                                                                 |
+| `auth.client.mode`      | `oauth` and `mixed` | `"provided"`, `"dcr"`, or `"cimd"`.                                                   |
+| `auth.client.clientId`  | `provided`          | Client ID from your OAuth provider.                                                   |
+| `auth.registrationUrl`  | `dcr`               | HTTPS registration endpoint.                                                          |
+
+Include the endpoints even if your provider publishes discovery metadata. To request scopes on every authorization, set `auth.baseScopes`. See the [OAuth configuration reference](https://developers.openai.com/plugins/build/plugins#oauth-configuration-reference) for other settings. Enter secrets and private keys only in the dashboard.
 
 #### Listing metadata
 
@@ -648,7 +744,7 @@ The optional `onboardingSkill` gives users a setup workflow to run after install
 | `review.commerce`                               | Optional                                                     | boolean          | Whether the app supports commerce. This declaration doesn’t accept legal terms.                                                                                                                                                |
 | `review.commerce_description`                   | Optional                                                     | String           | Explanation of the app’s commerce behavior.                                                                                                                                                                                    |
 | `publication.countries`                         | Optional                                                     | Array of strings | Availability allowlist of recognized uppercase country codes, such as US and GB. Omit it to preserve existing targeting; [] removes country restrictions. Applies when the plugin is published, including skills-only plugins. |
-| `publication.release_notes`                     | Optional                                                     | String           | Notes describing this version’s changes.                                                                                                                                                                                       |
+| `publication.release_notes`                     | Optional in ZIP, required for MCP review                     | String           | Notes describing this version’s changes.                                                                                                                                                                                       |
 | `publication.translations`                      | Optional                                                     | Object or null   | Optional map of locale keys to translated listing text. See [Translate listing text](#translate-listing-text).                                                                                                                 |
 | `publication.translations.<locale>.subtitle`    | Optional                                                     | String or null   | Optional translated subtitle, up to 30 characters.                                                                                                                                                                             |
 | `publication.translations.<locale>.description` | Optional                                                     | String or null   | Optional translated description, up to 4000 characters.                                                                                                                                                                        |

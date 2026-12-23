@@ -14,6 +14,8 @@ Get ads for the ad account, optionally filtered by ad group.
 
 - `include: optional array of AdsListIncludeParam`
 
+  - `"image_crops"`
+
   - `"serving_issues"`
 
 - `limit: optional integer`
@@ -61,6 +63,26 @@ Get ads for the ad account, optionally filtered by ad group.
       - `image_crop: optional AdImageCropBody`
 
         Normalized square crop for a chat_card creative, when present.
+
+        - `height: number`
+
+          Crop height as a fraction of the EXIF-oriented source image (0-1).
+
+        - `width: number`
+
+          Crop width as a fraction of the EXIF-oriented source image (0-1).
+
+        - `x: number`
+
+          Horizontal offset as a fraction of the EXIF-oriented source image (0-1).
+
+        - `y: number`
+
+          Vertical offset as a fraction of the EXIF-oriented source image (0-1).
+
+      - `image_crops: optional array of AdImageCropBody`
+
+        Saved normalized chat_card crops in square, then 16:9 order.
 
         - `height: number`
 
@@ -287,6 +309,14 @@ curl https://api.ads.openai.com/v1/ads \
           "x": 0,
           "y": 0
         },
+        "image_crops": [
+          {
+            "height": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        ],
         "image_url": "image_url",
         "images": [
           {

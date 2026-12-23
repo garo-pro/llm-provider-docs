@@ -75,7 +75,7 @@ Curated resources are listed here with their canonical destination URLs.
 - [Orchestrating multiple agents](https://openai.github.io/openai-agents-python/multi_agent/): Guide to coordinating multiple agents with shared context.
 - [Predicted outputs guide](https://platform.openai.com/docs/guides/predicted-outputs): Guide to understanding and using predicted outputs.
 - [Production best practices](https://platform.openai.com/docs/guides/production-best-practices): Guide on best practices for running AI applications in production
-- [Prompt engineering guide](https://platform.openai.com/docs/guides/realtime-transcription): Detailed guide on prompt engineering strategies.
+- [Prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering): Detailed guide on prompt engineering strategies.
 - [RAG technique overview](https://platform.openai.com/docs/guides/optimizing-llm-accuracy#retrieval-augmented-generation-rag): Overview of retrieval-augmented generation techniques.
 - [Rate limits guide](https://platform.openai.com/docs/guides/rate-limits): Guide to understanding and managing rate limits
 - [Realtime and audio guide](https://platform.openai.com/docs/guides/realtime): Guide to choosing realtime and audio build paths.

@@ -115,8 +115,6 @@ Done right, distillation lets you:
 - **Accelerate iteration**: Enable faster experimentation cycles with models that retrain or redeploy quickly.
 - **Stabilize production**: Reduce variability in response times for more predictable user experiences.
 
-Try distillation for a real-world example with the cookbook below.
-
 ### Fine-tuning best practices
 
 Fine-tuning involves multiple parameters, the most important being data quality and quantity.

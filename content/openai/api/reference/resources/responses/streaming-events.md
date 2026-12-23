@@ -467,11 +467,11 @@ Schema name: `ResponseCreatedEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -10791,11 +10791,11 @@ Schema name: `ResponseInProgressEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -21115,11 +21115,11 @@ Schema name: `ResponseCompletedEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -31463,11 +31463,11 @@ Schema name: `ResponseFailedEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -41791,11 +41791,11 @@ Schema name: `ResponseIncompleteEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 
@@ -51729,11 +51729,11 @@ Schema name: `ResponseOutputItemAddedEvent`
 
             - `end_index: integer`
 
-              The index of the last character of the URL citation in the message.
+              The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
             - `start_index: integer`
 
-              The index of the first character of the URL citation in the message.
+              Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
             - `title: string`
 
@@ -56842,11 +56842,11 @@ Schema name: `ResponseOutputItemDoneEvent`
 
             - `end_index: integer`
 
-              The index of the last character of the URL citation in the message.
+              The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
             - `start_index: integer`
 
-              The index of the first character of the URL citation in the message.
+              Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
             - `title: string`
 
@@ -61962,11 +61962,11 @@ Schema name: `ResponseContentPartAddedEvent`
 
         - `end_index: integer`
 
-          The index of the last character of the URL citation in the message.
+          The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
         - `start_index: integer`
 
-          The index of the first character of the URL citation in the message.
+          Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
         - `title: string`
 
@@ -62176,11 +62176,11 @@ Schema name: `ResponseContentPartDoneEvent`
 
         - `end_index: integer`
 
-          The index of the last character of the URL citation in the message.
+          The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
         - `start_index: integer`
 
-          The index of the first character of the URL citation in the message.
+          Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
         - `title: string`
 
@@ -63972,11 +63972,11 @@ Schema name: `ResponseOutputTextAnnotationAddedEvent`
 
     - `end_index: integer`
 
-      The index of the last character of the URL citation in the message.
+      The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
     - `start_index: integer`
 
-      The index of the first character of the URL citation in the message.
+      Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
     - `title: string`
 
@@ -64537,11 +64537,11 @@ Schema name: `ResponseQueuedEvent`
 
                 - `end_index: integer`
 
-                  The index of the last character of the URL citation in the message.
+                  The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
                 - `start_index: integer`
 
-                  The index of the first character of the URL citation in the message.
+                  Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
                 - `title: string`
 

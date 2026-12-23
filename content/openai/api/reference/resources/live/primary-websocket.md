@@ -3657,11 +3657,11 @@ Schema name: `LiveResponseItemCreateParam`
 
             - `end_index: integer`
 
-              The index of the last character of the URL citation in the message.
+              The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
 
             - `start_index: integer`
 
-              The index of the first character of the URL citation in the message.
+              Where the citation starts in this part's `text`. Count Unicode code points from zero.
 
             - `title: string`
 
@@ -13844,7 +13844,7 @@ Schema name: `LiveResponseEvent`
 
 ### session.usage.updated
 
-Reports cumulative Live audio usage and, when available, the most recent context-window usage. Delegated Responses token usage is reported separately in response.event events.
+Reports cumulative Live usage and, when available, the most recent context-window usage. Delegated Responses token usage is reported separately in response.event events.
 
 #### Schema
 
@@ -13862,7 +13862,7 @@ Schema name: `LiveSessionUsageUpdated`
 
 - `usage: SessionUsage`
 
-  The cumulative Live audio usage so far.
+  The cumulative Live usage so far.
 
   - `seconds: integer`
 
@@ -13875,6 +13875,10 @@ Schema name: `LiveSessionUsageUpdated`
   - `paused_seconds: optional integer`
 
     Billable time attributed to paused inference at the configured rate, rounded down to whole seconds.
+
+  - `video_seconds: optional integer`
+
+    Cumulative billable video duration in whole seconds. Video overlaps `seconds` and is charged separately. Omitted when video metering does not apply.
 
 - `client_event_id: optional string`
 
@@ -13907,7 +13911,7 @@ Schema name: `LiveSessionUsageUpdated`
 
 ### session.closed
 
-Returned after the Live session finishes finalizing, with the close reason, final session snapshot, and cumulative audio usage. A connection closing without this event does not confirm successful finalization.
+Returned after the Live session finishes finalizing, with the close reason, final session snapshot, and cumulative Live usage. A connection closing without this event does not confirm successful finalization.
 
 #### Schema
 
@@ -15379,7 +15383,7 @@ Schema name: `LiveSessionClosed`
 
 - `usage: SessionUsage`
 
-  The final cumulative Live audio usage after session finalization.
+  The final cumulative Live usage after session finalization.
 
   - `seconds: integer`
 
@@ -15392,6 +15396,10 @@ Schema name: `LiveSessionClosed`
   - `paused_seconds: optional integer`
 
     Billable time attributed to paused inference at the configured rate, rounded down to whole seconds.
+
+  - `video_seconds: optional integer`
+
+    Cumulative billable video duration in whole seconds. Video overlaps `seconds` and is charged separately. Omitted when video metering does not apply.
 
 - `client_event_id: optional string`
 

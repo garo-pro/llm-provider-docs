@@ -90,6 +90,50 @@ Content type: `application/json`
 
       Vertical offset as a fraction of the EXIF-oriented source image (0-1).
 
+  - `image_layouts: optional AdImageLayoutsParams`
+
+    Select automatic framing or a fixed rectangle for each requested aspect ratio. Requires file_id on a standard single-image chat_card. Do not combine with image_crop.
+
+    - `"16:9": optional SmartCropImageLayoutParams or FixedImageLayoutParams`
+
+      - `SmartCropImageLayoutParams object { strategy }`
+
+        - `strategy: "smart_crop" (default: "smart_crop")`
+
+          - `"smart_crop"`
+
+      - `FixedImageLayoutParams object { crop, strategy }`
+
+        - `crop: FixedImageLayoutCropParams`
+
+          Crop rectangle expressed as fractions of the EXIF-oriented original image.
+
+          - `height: number`
+
+            Crop height as a fraction of the EXIF-oriented source image (0-1).
+
+          - `width: number`
+
+            Crop width as a fraction of the EXIF-oriented source image (0-1).
+
+          - `x: number`
+
+            Horizontal offset as a fraction of the EXIF-oriented source image (0-1).
+
+          - `y: number`
+
+            Vertical offset as a fraction of the EXIF-oriented source image (0-1).
+
+        - `strategy: "fixed" (default: "fixed")`
+
+          - `"fixed"`
+
+    - `"1:1": optional SmartCropImageLayoutParams or FixedImageLayoutParams`
+
+      - `SmartCropImageLayoutParams object { strategy }`
+
+      - `FixedImageLayoutParams object { crop, strategy }`
+
   - `price: optional string`
 
     `maxLength: 100`
@@ -145,6 +189,26 @@ Content type: `application/json`
     - `image_crop: optional AdImageCropBody`
 
       Normalized square crop for a chat_card creative, when present.
+
+      - `height: number`
+
+        Crop height as a fraction of the EXIF-oriented source image (0-1).
+
+      - `width: number`
+
+        Crop width as a fraction of the EXIF-oriented source image (0-1).
+
+      - `x: number`
+
+        Horizontal offset as a fraction of the EXIF-oriented source image (0-1).
+
+      - `y: number`
+
+        Vertical offset as a fraction of the EXIF-oriented source image (0-1).
+
+    - `image_crops: optional array of AdImageCropBody`
+
+      Saved normalized chat_card crops in square, then 16:9 order.
 
       - `height: number`
 
@@ -372,6 +436,14 @@ curl https://api.ads.openai.com/v1/ads \
       "x": 0,
       "y": 0
     },
+    "image_crops": [
+      {
+        "height": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      }
+    ],
     "image_url": "image_url",
     "images": [
       {

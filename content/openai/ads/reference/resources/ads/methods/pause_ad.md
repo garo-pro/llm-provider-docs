@@ -54,6 +54,26 @@ Pause an ad
 
         Vertical offset as a fraction of the EXIF-oriented source image (0-1).
 
+    - `image_crops: optional array of AdImageCropBody`
+
+      Saved normalized chat_card crops in square, then 16:9 order.
+
+      - `height: number`
+
+        Crop height as a fraction of the EXIF-oriented source image (0-1).
+
+      - `width: number`
+
+        Crop width as a fraction of the EXIF-oriented source image (0-1).
+
+      - `x: number`
+
+        Horizontal offset as a fraction of the EXIF-oriented source image (0-1).
+
+      - `y: number`
+
+        Vertical offset as a fraction of the EXIF-oriented source image (0-1).
+
     - `image_url: optional string or null`
 
     - `images: optional array of AdCollectionImageBody`
@@ -254,6 +274,14 @@ curl https://api.ads.openai.com/v1/ads/$AD_ID/pause \
       "x": 0,
       "y": 0
     },
+    "image_crops": [
+      {
+        "height": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      }
+    ],
     "image_url": "image_url",
     "images": [
       {

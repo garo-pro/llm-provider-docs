@@ -791,7 +791,7 @@ List your organization's batches.
 ### Example
 
 ```http
-curl https://api.openai.com/v1/batches?limit=2 \
+curl "https://api.openai.com/v1/batches?limit=2" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "Content-Type: application/json"
 ```

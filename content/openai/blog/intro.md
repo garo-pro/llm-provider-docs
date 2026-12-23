@@ -10,7 +10,7 @@ When we ship new models or API features, we often want to highlight a few techni
 
 We also have developer resources beyond the models and API platform—dashboard features, Codex, etc. We hope our writing here helps you discover these tools and build a strong mental model for using them.
 
-Our first post, beyond this one, goes out today: [developer notes on the Realtime API](developers.openai.com/blog/realtime-api). It highlights a few important technical changes for anyone integrating with the GA Realtime API and new realtime models.
+Our first post, beyond this one, goes out today: [developer notes on the Realtime API](/blog/realtime-api). It highlights a few important technical changes for anyone integrating with the GA Realtime API and new realtime models.
 
 ## Who it's for
 
