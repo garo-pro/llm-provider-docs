@@ -48,6 +48,8 @@ A session keeps its own conversation history. A new session can copy the same [s
 
    **Application record**: `{"id":"note_export_columns","note":"Keep the nightly export columns named payment_id and amount. Finance reports look them up by name.","customer_id":"customer_a","source_session_id":"sess_a","source_turn_id":"turn_note","call_id":"call_save"}`
 
+   Learn more: [Save a correction](https://developers.openai.com/cookbook/examples/agents_api/apps/data_analyst/readme#try-the-live-demo)
+
 5. **Confirm the save to the agent** (Your app → OpenAI Agents API, `POST /v1/agents/sessions/sess_a/events`)
 
    **Your app**: Returns the saved record’s ID with the original turn and call IDs.
@@ -349,7 +351,7 @@ if __name__ == "__main__":
 
 
 
-Herringbone can keep a short set of notes for each integration in a database or a [Markdown file](https://developers.openai.com/cookbook/examples/agents_api/apps/data_analyst/readme#6-save-an-explicit-correction). For a larger collection, a [vector store](https://developers.openai.com/api/docs/guides/retrieval.md#vector-stores) indexes files so the backend can search them by meaning. A query about renaming fields could find the note about column names. The backend limits the search to the customer’s store or [filters files by the authorized customer’s ID](https://developers.openai.com/api/docs/guides/retrieval.md#attribute-filtering).
+Herringbone can keep a short set of notes for each integration in a database or a [JSON file](https://developers.openai.com/cookbook/examples/agents_api/apps/data_analyst/readme#how-the-analyst-works). For a larger collection, a [vector store](https://developers.openai.com/api/docs/guides/retrieval.md#vector-stores) indexes files so the backend can search them by meaning. A query about renaming fields could find the note about column names. The backend limits the search to the customer’s store or [filters files by the authorized customer’s ID](https://developers.openai.com/api/docs/guides/retrieval.md#attribute-filtering).
 
 The column names matter only to Customer A. A rule like “Include the name and result of each test you ran” applies to every integration review, so Herringbone adds it to the shared agent instructions.
 

@@ -2,12 +2,12 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This archived recipe is read-only. It may use outdated models or APIs. Published 2025-08-07 by Raj Pathak, Corwin Cheung. [View the original source](https://github.com/openai/openai-cookbook/blob/main/examples/gpt-5/prompt-optimization-cookbook.ipynb)
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2025-08-07 by Raj Pathak, Corwin Cheung. [View the original source](https://github.com/openai/openai-cookbook/blob/fc420a98b6ebef6d7b64a17206ca3317d021fb46/examples/gpt-5/prompt-optimization-cookbook.ipynb)
 
 
 > **Archived example.** GPT-5 and GPT-5 mini [retired on December 11, 2026](https://developers.openai.com/api/docs/deprecations), so this notebook no longer runs as written. You can still compare the original prompts and saved results. The screenshots show the Playground as it appeared during the experiment.
 
-For a new comparison, use the same supported model, test cases, and grading criteria for both prompts. See [how to replay saved evaluations](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo.md).
+For a new comparison, use the same supported model, test cases, and grading criteria for both prompts. See [how to replay saved evaluations](https://github.com/openai/openai-cookbook/blob/fc420a98b6ebef6d7b64a17206ca3317d021fb46/examples/evaluation/moving-from-openai-evals-to-promptfoo.md).
 
 ![Original Prompt Optimizer demo](https://developers.openai.com/cookbook/assets/images/prompt-optimizer-3-22s.gif)
 
@@ -15,7 +15,7 @@ For a new comparison, use the same supported model, test cases, and grading crit
 
 We compared two versions of a prompt on each of two tasks. For the coding task, we clarified how the program should process a stream of tokens. For financial question answering, we specified when the model should decline to answer.
 
-The original run required `OPENAI_API_KEY` and access to the models. The [companion directory](https://developers.openai.com/cookbook/examples/gpt-5/prompt-optimization-cookbook/) contains the helper scripts, grading criteria, and saved results. You can inspect those files without an API key.
+The original run required `OPENAI_API_KEY` and access to the models. The [companion directory](https://github.com/openai/openai-cookbook/tree/fc420a98b6ebef6d7b64a17206ca3317d021fb46/examples/gpt-5/prompt-optimization-cookbook/) contains the helper scripts, grading criteria, and saved results. You can inspect those files without an API key.
 
 The coding benchmark executes generated Python scripts in the notebook process. Review any generated code and use an isolated environment without credentials before running it.
 
