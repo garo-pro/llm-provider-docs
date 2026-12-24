@@ -24,6 +24,7 @@
 - [GPT-5 Troubleshooting Guide](/cookbook/examples/gpt-5/gpt-5_troubleshooting_guide.md)
 - [Fine-tune gpt-oss for better Korean language performance](/cookbook/articles/gpt-oss/fine-tune-korean.md)
 - [Using Evals API on Audio Inputs](/cookbook/examples/evaluation/use-cases/evalsapi_audio_inputs.md)
+- [GPT-5 prompt migration with the Prompt Optimizer](/cookbook/examples/gpt-5/prompt-optimization-cookbook.md)
 - [How to run gpt-oss locally with LM Studio](/cookbook/articles/gpt-oss/run-locally-lmstudio.md)
 - [Frontend coding with GPT-5](/cookbook/examples/gpt-5/gpt-5_frontend.md)
 - [GPT-5 New Params and Tools](/cookbook/examples/gpt-5/gpt-5_new_params_and_tools.md)

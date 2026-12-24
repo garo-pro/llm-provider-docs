@@ -29,11 +29,11 @@ Curated resources are listed here with their canonical destination URLs.
 - [Support agent demo](https://github.com/openai/openai-support-agent-demo): Demo showing a customer support agent with a human in the loop.
 
 ## Cookbook
-- [Codex Prompting Guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide): Codex models advance the frontier of intelligence and efficiency and our recommended agentic coding model. Follow this guide closely to ensure you’re getting th
+- [Codex Prompting Guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide): Prompt a coding agent to edit a React component, compare two tools in the Responses API, and verify the result without running generated code.
 - [Fine-tuning with gpt-oss and Hugging Face Transformers](https://developers.openai.com/cookbook/articles/gpt-oss/fine-tune-transfomers): Authored by: Edward Beeching, Quentin Gallouédec, and Lewis Tunstall Large reasoning models like OpenAI o3 generate a chain-of-thought to improve the accuracy a
 - [How to run gpt-oss locally with Ollama](https://developers.openai.com/cookbook/articles/gpt-oss/run-locally-ollama): Want to get OpenAI gpt-oss running on your own hardware? This guide will walk you through how to use Ollama to set up gpt-oss-20b or gpt-oss-120b locally, to ch
-- [How to use the Usage API and Cost API to monitor your OpenAI usage](https://developers.openai.com/cookbook/examples/completions_usage_api): Cookbook to fetch and visualize Completions Usage and cost data via API.
-- [Modernizing your Codebase with Codex](https://developers.openai.com/cookbook/examples/codex/code_modernization): Cookbook to modernize legacy codebases using the OpenAI Codex CLI.
+- [Modernizing your Codebase with Codex](https://developers.openai.com/cookbook/examples/codex/code_modernization): Find a rounding error with Codex, compare a new reporting job with a fixed reference, and plan a COBOL migration around parity tests.
+- [Monitor project usage and costs with the Admin API](https://developers.openai.com/cookbook/examples/completions_usage_api): Compare two days of completions usage and project costs, follow page cursors, and reconcile daily USD amounts with line items.
 - [Verifying gpt-oss implementations](https://developers.openai.com/cookbook/articles/gpt-oss/verifying-implementations): The OpenAI gpt-oss models are introducing a lot of new concepts to the open-model ecosystem and getting them to perform as expected might take some time. This g
 
 ## Docs

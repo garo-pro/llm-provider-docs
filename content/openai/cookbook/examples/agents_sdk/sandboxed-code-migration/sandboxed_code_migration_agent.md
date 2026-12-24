@@ -39,13 +39,11 @@ Flow:
 
 ## Requirements
 
-- Python 3.10+
-- Docker, running locally for the Docker sandbox example
-- An OpenAI API key, exported as `OPENAI_API_KEY`
-- The OpenAI Agents SDK with sandbox support
-- Optional: hosted sandbox provider credentials, such as `E2B_API_KEY` for E2B or a Cloudflare Worker URL and API key for Cloudflare
+- Python 3.10 or later
+- A local Docker daemon for the full run
+- An OpenAI API key in the host's `OPENAI_API_KEY` environment variable for the full run
 
-Keep API keys in the host environment. Do not add them to the mounted repo or sandbox manifest.
+Use the bundled fixtures. Keep credentials out of the files you copy into the sandbox. The agent sends fixture content to the model and writes tool activity to local audit logs. Treat those logs as private.
 
 ## Install dependencies
 
@@ -56,7 +54,9 @@ git clone https://github.com/openai/openai-cookbook.git
 cd openai-cookbook/examples/agents_sdk/sandboxed-code-migration
 ```
 
-Open `sandboxed_code_migration_agent.ipynb` from that directory and install the dependencies below. Start Docker before running the full agent demo.
+Open `sandboxed_code_migration_agent.ipynb` in this directory. The next cell installs the Agents SDK and the test tools. You can also use the [command-line instructions](https://developers.openai.com/cookbook/examples/agents_sdk/sandboxed-code-migration/README.md).
+
+Before the full run, start Docker locally and run `docker pull python:3.14-slim`. Running the agent uses the OpenAI API and incurs charges. You can check the fixtures offline without Docker or an API key.
 
 ```python
 %pip install -r requirements.txt --quiet
@@ -67,29 +67,21 @@ Open `sandboxed_code_migration_agent.ipynb` from that directory and install the 
 Import the small host-side runner used by this example. It creates sandbox sessions, starts the agent loop, writes returned artifacts, records an audit log, and keeps provider credentials out of the mounted repo. The full file is included at [`src/run_migration_agent.py`](https://developers.openai.com/cookbook/examples/agents_sdk/sandboxed-code-migration/src/run_migration_agent.py); the notebook pulls the important pieces into the walkthrough below.
 
 ```python
-from __future__ import annotations
-
+import inspect
 import os
 import subprocess
 import sys
 from pathlib import Path
 
-from agents import ModelSettings
-from agents.mcp import MCPServer
-from agents.sandbox import Manifest, SandboxAgent
-from agents.sandbox.capabilities import ApplyPatch, Shell
-from agents.sandbox.entries import LocalDir, LocalFile
-
 EXAMPLE_ROOT = Path.cwd()
 sys.path.insert(0, str(EXAMPLE_ROOT))
 
 from src.run_migration_agent import (
-    AGENT_INSTRUCTIONS,
     DEFAULT_MIGRATION_TASKS,
-    DEVELOPER_INSTRUCTIONS,
-    MigrationResult,
-    MigrationTask,
+    DEFAULT_MODEL,
     OPENAI_RESPONSES_MIGRATION_DOC_URL,
+    build_agent,
+    build_manifest,
     run_migration_campaign,
 )
 
@@ -104,7 +96,7 @@ print(f"\nInspecting first task: {task.name}")
 
 ## 1. Define the migration tasks
 
-This cookbook includes two small fixture repos in `repo_fixtures/`. If you run the notebook as-is, the host harness mounts each fixture repo into a fresh sandbox as `/workspace/repo` and asks the agent to follow that repo's `MIGRATION.md`.
+This cookbook includes two small fixture repos in `repo_fixtures/`. When you enable the full run, the host copies each fixture into its own sandbox at `/workspace/repo`. The agent follows the migration brief in that repo's `MIGRATION.md`.
 
 The task list points each migration shard at a local repo:
 
@@ -138,7 +130,7 @@ Inspect one task before the agent touches it: the migration brief, the OpenAI cl
 print(task.migration_brief_path.read_text())
 ```
 
-Now inspect the two main code targets: the OpenAI client wrapper and the application call site that uses it.
+Now inspect the OpenAI client wrapper and the application code that calls it.
 
 
 ```python
@@ -187,18 +179,7 @@ For a real migration, stage only the target checkout, task instructions, and fil
 
 
 ```python
-def build_manifest(task: MigrationTask | None = None) -> Manifest:
-    task = task or DEFAULT_MIGRATION_TASKS[0]
-    return Manifest(
-        root="/workspace",
-        entries={
-            "migration_agent/AGENTS.md": LocalFile(
-                src=EXAMPLE_ROOT / "migration_agent" / "AGENTS.md"
-            ),
-            "repo": LocalDir(src=task.repo_path),
-        },
-    )
-
+print(inspect.getsource(build_manifest))
 manifest = build_manifest(task)
 print(f"manifest root: {manifest.root}")
 for workspace_path in manifest.entries:
@@ -207,29 +188,11 @@ for workspace_path in manifest.entries:
 
 ## 4. Define the sandbox agent
 
-The agent gets two sandbox-facing capabilities: `Shell()` for terminal work and `ApplyPatch()` for file edits. Everything else in the definition stays with the host harness: instructions, model settings, MCP servers, and the typed output contract.
-
+The runner uses `Shell()` for terminal commands and `Filesystem()` for file operations, including the `apply_patch` tool. The host supplies the model, instructions, optional MCP servers and output schema. Inspect the same function that the full run calls.
 
 ```python
-def build_agent(
-    *,
-    model: str,
-    manifest: Manifest,
-    mcp_servers: list[MCPServer] | None = None,
-) -> SandboxAgent:
-    return SandboxAgent(
-        name="Code Migration Agent",
-        model=model,
-        instructions=AGENT_INSTRUCTIONS,
-        developer_instructions=DEVELOPER_INSTRUCTIONS,
-        default_manifest=manifest,
-        capabilities=[Shell(), ApplyPatch()],
-        mcp_servers=list(mcp_servers or []),
-        model_settings=ModelSettings(tool_choice="required"),
-        output_type=MigrationResult,
-    )
-
-agent = build_agent(model="gpt-5.4", manifest=manifest)
+print(inspect.getsource(build_agent))
+agent = build_agent(model=DEFAULT_MODEL, manifest=manifest)
 print(agent.name)
 print([capability.type for capability in agent.capabilities])
 print(agent.output_type)
@@ -294,7 +257,7 @@ if RUN_FULL_AGENT_DEMO:
     campaign = await run_migration_campaign(
         tasks=migration_tasks,
         backend=os.getenv("SANDBOX_BACKEND", "docker"),
-        model=os.getenv("OPENAI_MODEL", "gpt-5.4"),
+        model=os.getenv("OPENAI_MODEL", DEFAULT_MODEL),
         prompt=(
             "Migrate the mounted repo from Chat Completions to the Responses API. "
             "Follow migration_agent/AGENTS.md and repo/MIGRATION.md. "
@@ -348,65 +311,21 @@ else:
     print("Skipped. Run the full agent demo before running artifact evals.")
 ```
 
-## 7. Optional: swap sandbox providers
+## 7. Choose a sandbox provider
 
-This section shows three sandbox backends: Docker for local runs, E2B for a hosted sandbox, and Cloudflare for a hosted worker-backed sandbox. The pattern is the same: change the sandbox client, not the agent.
-
-Docker:
-
-```python
-client = DockerSandboxClient(docker.from_env())
-session = await client.create(
-    manifest=manifest,
-    options=DockerSandboxClientOptions(image="python:3.14-slim"),
-)
-```
-
-E2B:
-
-```python
-client = E2BSandboxClient()
-session = await client.create(
-    manifest=manifest,
-    options=E2BSandboxClientOptions(
-        sandbox_type=E2BSandboxType.E2B,
-    ),
-)
-```
-
-Run E2B from the CLI:
-
-```bash
-export E2B_API_KEY="..."
-python src/run_migration_agent.py --backend e2b
-```
-
-Cloudflare:
-
-```python
-client = CloudflareSandboxClient()
-session = await client.create(
-    manifest=manifest,
-    options=CloudflareSandboxClientOptions(
-        worker_url=os.environ["CLOUDFLARE_SANDBOX_WORKER_URL"],
-        api_key=os.environ.get("CLOUDFLARE_SANDBOX_API_KEY"),
-    ),
-)
-```
-
-Run Cloudflare from the CLI:
-
-```bash
-export CLOUDFLARE_SANDBOX_WORKER_URL="https://..."
-export CLOUDFLARE_SANDBOX_API_KEY="..."
-python src/run_migration_agent.py --backend cloudflare
-```
-
-Run Docker from the CLI:
+The [runner](https://developers.openai.com/cookbook/examples/agents_sdk/sandboxed-code-migration/src/run_migration_agent.py) creates a fresh session for each task. The default Docker configuration uses `network_mode="none"`. The host calls the API and the container runs the offline tests. To run both fixtures from the command line, use this command.
 
 ```bash
 python src/run_migration_agent.py --backend docker
 ```
+
+For Cloudflare, set `CLOUDFLARE_SANDBOX_WORKER_URL` and `CLOUDFLARE_SANDBOX_API_KEY` in the host environment for a worker you control. Check its access and network settings before sending any files. Then run the following command.
+
+```bash
+python src/run_migration_agent.py --backend cloudflare
+```
+
+E2B requires a separate provider installation and `E2B_API_KEY`. The default environment omits that extra. Use Docker to follow this walkthrough.
 
 ## Production notes
 

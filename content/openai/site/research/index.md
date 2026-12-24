@@ -3,6 +3,8 @@ Title: OpenAI Research
 URL Source: https://openai.com/research/index
 
 Markdown Content:
+A deeper preview of how artists can use AI to create and refine fully editable animations.
+
 OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.
 
 OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.
@@ -18,5 +20,3 @@ We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest wor
 Read the GPT‑6.3 Astra System Card on OpenAI’s Deployment Safety Hub.
 
 OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures.
-
-GPT-6 models design protein structures and sequences using reasoning and code. Lab tests found evidence of binding across five targets.

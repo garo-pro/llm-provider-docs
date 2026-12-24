@@ -2157,7 +2157,7 @@ This task is complex and requires a wide variety of model capabilities, includin
 
 To demonstrate concretely how this works, let's look at a sample image of an insurance form.
 
-![](https://developers.openai.com/cookbook/assets/archive/c57984af4a98bdca7fc46ac461f32e184ee98ad9/images/3C_insurance_form.png)
+![](https://developers.openai.com/cookbook/assets/images/3C_insurance_form.png)
 
 While the form itself is fairly straightforward, there is missing data and ambiguous information that will be difficult for a traditional OCR system to fill out correctly. First, notice that the zip code and county have been omitted. Second, the email address of the user is ambiguous \-- it could be `jsmith1@gmail.com` or `jsmithl@gmail.com`. In the following sections, we will walk through how a well-designed solution can handle these ambiguities and return the correct form results.
 

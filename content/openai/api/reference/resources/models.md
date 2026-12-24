@@ -48,10 +48,6 @@ curl https://api.openai.com/v1/models/YOUR_FINE_TUNED_MODEL_ID \
 
 Lists the models available to your organization.
 
-When pagination is enabled, the response includes `first_id`, `last_id`,
-and `has_more`. When pagination is disabled, the full list is returned
-with only `object` and `data`, and valid paging parameters are ignored.
-
 ### Query Parameters
 
 - `after: optional string`
@@ -104,15 +100,15 @@ with only `object` and `data`, and valid paging parameters are ignored.
 
     `format: date`
 
-- `first_id: optional string or null`
+- `first_id: string or null`
 
-- `has_more: optional boolean`
+- `has_more: boolean`
+
+- `last_id: string or null`
 
 - `object: "list"`
 
   - `"list"`
-
-- `last_id: optional string or null`
 
 ### Example
 
@@ -127,7 +123,7 @@ curl https://api.openai.com/v1/models \
 {
   "object": "list",
   "first_id": "gpt-6.3-astra",
-  "last_id": "gpt-6.3-astra",
+  "last_id": "gpt-6-luna",
   "has_more": false,
   "data": [
     {

@@ -1,30 +1,23 @@
-# GPT-5 Prompt Migration and Improvement using the new prompt optimizer
+# GPT-5 prompt migration with the Prompt Optimizer
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-The GPT-5 family of models is the smartest models we’ve released to date, representing a step change in the models’ capabilities across the board. GPT-5 is particularly specialized in agentic task performance, coding, and steerability, making it a great fit for everyone from curious users to advanced researchers. 
-
-GPT-5 will benefit from all the traditional [prompting best practices](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide), but to make optimizations and migrations easier, we are introducing the **[GPT-5 Prompt Optimizer](https://platform.openai.com/chat/edit?optimize=true)** in our Playground to help users get started on **improving existing prompts** and **migrating prompts** for GPT-5 and other OpenAI models.
-
-![Prompt Optimizer demo](https://developers.openai.com/cookbook/assets/images/prompt-optimizer-3-22s.gif)
-
-In this cookbook we will show you how to use the Prompt Optimizer to get spun up quickly to solve your tasks with GPT-5, while demonstrating how prompt optimization can yield measurable improvements. 
-
-### Migrating and Optimizing Prompts
-
-Crafting effective prompts is a critical skill when working with LLMs. The goal of the Prompt Optimizer is to give your prompt the best practices and formatting most effective for our models. The Optimizer also removes common prompting failure modes such as:  
-
-•   Contradictions in the prompt instructions  
-•	Missing or unclear format specifications  
-•	Inconsistencies between the prompt and few-shot examples  
-
-Along with tuning the prompt for the target model, the Optimizer is cognizant of the specific task you are trying to accomplish and can apply crucial practices to boost performance in Agentic Workflows, Coding and Multi-Modality. Let's walk through some before-and-afters to see where prompt optimization shines. 
-
-> Remember that prompting is not a one-size-fits-all experience, so we recommend running thorough experiments and iterating to find the best solution for your problem.
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2025-08-07 by Raj Pathak, Corwin Cheung. [View the original source](https://github.com/openai/openai-cookbook/blob/main/examples/gpt-5/prompt-optimization-cookbook.ipynb)
 
 
-> Ensure you have set up your OpenAI API Key set as `OPENAI_API_KEY` and have access to GPT-5
+> **Archived example.** GPT-5 and GPT-5 mini [retired on December 11, 2026](https://developers.openai.com/api/docs/deprecations), so this notebook no longer runs as written. You can still compare the original prompts and saved results. The screenshots show the Playground as it appeared during the experiment.
 
+For a new comparison, use the same supported model, test cases, and grading criteria for both prompts. See [how to replay saved evaluations](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo.md).
+
+![Original Prompt Optimizer demo](https://developers.openai.com/cookbook/assets/images/prompt-optimizer-3-22s.gif)
+
+## How the original experiment worked
+
+We compared two versions of a prompt on each of two tasks. For the coding task, we clarified how the program should process a stream of tokens. For financial question answering, we specified when the model should decline to answer.
+
+The original run required `OPENAI_API_KEY` and access to the models. The [companion directory](https://developers.openai.com/cookbook/examples/gpt-5/prompt-optimization-cookbook/) contains the helper scripts, grading criteria, and saved results. You can inspect those files without an API key.
+
+The coding benchmark executes generated Python scripts in the notebook process. Review any generated code and use an isolated environment without credentials before running it.
 
 ```python
 import os
@@ -45,22 +38,15 @@ OPENAI_API_KEY is set!
 
 ----------------
 
+## Find the most frequent tokens in a stream
 
-### Coding and Analytics: Streaming Top‑K Frequent Words 
+We asked GPT-5 to write a Python script that returns the *k* most frequent tokens in a large text stream. The evaluator counted lowercase ASCII tokens and sorted them by descending frequency, breaking ties in ascending token order.
 
-We start with a task in a field that model has seen significant improvements: Coding and Analytics. We will ask the model to generate a Python script that computes the exact Top‑K most frequent tokens from a large text stream using a specific tokenization spec. Tasks like these are highly sensitive to poor prompting as they can push the model toward the wrong algorithms and approaches (approximate sketches vs multi‑pass/disk‑backed exact solutions), dramatically affecting accuracy and runtime.
+We generated 30 scripts per prompt and measured execution success, runtime, peak memory, and exact agreement with the reference output. The timing and memory measurements reflect the original M4 Max MacBook Pro.
 
-For this task, we will evaluate:
-1. Compilation/Execution success over 30 runs
-2. Average runtime (successful runs)
-3. Average peak memory (successful runs)
-4. Exactness: output matches ground‑truth Top‑K with tie‑break: by count desc, then token asc
+### Baseline prompt
 
-Note: Evaluated on an M4 Max MacBook Pro; adjust constraints if needed.
-
-
-### Our Baseline Prompt
-For our example, let's look at a typical starting prompt with some minor **contradictions in the prompt**, and **ambiguous or underspecified instructions**. Contradictions in instructions often reduce performance and increase latency, especially in reasoning models like GPT-5, and ambiguous instructions can cause unwanted behaviors. 
+The baseline prompt gave the model conflicting instructions about streaming, accuracy, and dependencies.
 
 ```python
 baseline_prompt = """
@@ -77,29 +63,11 @@ Output only a single self-contained Python script inside one Python code block, 
 """
 ```
 
-This baseline prompt is something that you could expect from asking ChatGPT to write you a prompt, or talking to a friend who is knowledgeable about coding but not particularly invested in your specific use case. Our baseline prompt is intentionally shorter and friendlier, but it hides mixed signals that can push the model into inconsistent solution families.
+The prompt asked for one pass but allowed rereading the input. It also allowed approximations even though the evaluator required exact counts. For example, dropping a token tied for the last place could change the answer. The task instructions below specified the tie rule, while the baseline prompt left it open to interpretation.
 
-First, we say to prefer the standard library, then immediately allow external packages “if they make things simpler.” That soft permission can nudge the model toward non‑portable dependencies or heavier imports that change performance and even execution success across environments.
+### Generate the baseline scripts
 
-Next, we encourage single‑pass streaming to keep memory low, but we also say it’s fine to reread or cache “if that makes the solution clearer.” That ambiguity opens the door to multi‑pass designs or in‑memory caches that defeat the original streaming constraint and can alter runtime and memory profiles.
-
-We also ask for exact results while permitting approximate methods “when they don’t change the outcome in practice.” This is a judgment call the model can’t reliably verify. It may introduce sketches or heuristics that subtly shift counts near the Top‑K boundary, producing results that look right but fail strict evaluation.
-
-We advise avoiding global state, yet suggest exposing a convenient global like `top_k`. That mixes interface contracts: is the function supposed to return data, or should callers read globals? Models may implement both, causing side effects that complicate evaluation and reproducibility.
-
-Documentation guidance is similarly split: “keep comments minimal” but “add brief explanations.” Depending on how the model interprets this, you can get under‑explained code or prose interleaved with logic, which sometimes leaks outside the required output format.
-
-Finally, we ask for “natural, human‑friendly” sorting while also mentioning strict tie rules. These aren’t always the same. The model might pick convenience ordering (e.g., `Counter.most_common`) and drift from the evaluator’s canonical `(-count, token)` sort, especially on ties—leading to subtle correctness misses.
-
-**Why this matters**: the softened constraints make the prompt feel easy to satisfy, but they create forks in the road. The model may pick different branches across runs—stdlib vs external deps, one‑pass vs reread/cache, exact vs approximate—yielding variability in correctness, latency, and memory.
-
-**Our evaluator remains strict**: fixed tokenization `[a-z0-9]+` on lowercased text and deterministic ordering by `(-count, token)`. Any divergence here will penalize exactness even if the rest of the solution looks reasonable.
-
-
-### Let's see how it performs: Generating 30 code scripts with the baseline prompt 
-
-Using the OpenAI Responses API we'll invoke the model 30 times with our baseline prompt and save each response as a Python file in the `results_topk_baseline`. This may take some time. 
-
+The original run used the Responses API to generate 30 Python scripts in `results_topk_baseline`.
 
 ```python
 from scripts.gen_baseline import generate_baseline_topk
@@ -136,9 +104,9 @@ generate_baseline_topk(
 )
 ```
 
-### Evaluate Generated Scripts - Baseline Prompt
+### Evaluate the baseline scripts
 
-We then benchmark every script in ``results_topk_baseline`` On larger datasets this evaluation is intentionally heavy and can take several minutes.
+The benchmark tested each script on five million tokens with `k=500`.
 
 ```python
 from scripts.topk_eval import evaluate_folder
@@ -151,36 +119,25 @@ evaluate_folder(
 )
 ```
 
-### Optimizing our Prompt 
+### Revise the prompt
 
-Now let's use the prompt optimization tool in the console to improve our prompt and then review the results. We can start by going to the [OpenAI Optimize Playground](https://platform.openai.com/chat/edit?optimize=true), and pasting our existing prompt in the Developer Message section.
+We pasted the baseline prompt into the Playground’s developer message and selected **Optimize**. The first pass reviewed the prompt against the target model and task.
 
-From there press the **Optimize** button. This will open the optimization panel. At this stage, you can either provide specific edits you'd like to see reflected in the prompt or simply press **Optimize** to have it refined according to best practices for the target model and task. To start let's do just this.
+![Original Playground optimization panel](https://developers.openai.com/cookbook/assets/images/image_optimize_1.png)
 
-![optimize_image](https://developers.openai.com/cookbook/assets/images/image_optimize_1.png)
+We reviewed the suggested edits, then asked for one more change to enforce single-pass streaming.
 
-
-
-Once it's completed you'll see the result of the prompt optimization. In our example below you'll see many changes were made to the prompt. It will also give you snippets of what it changed and why the change was made. You can interact with these by opening the comments up or using the inline reviewer mode.
-
-We'll add an additional change we'd like which include:
-
-- Enforcing the single-pass streaming
-
-This is easy using the iterative process of the Prompt Optimizer.
-
-![optimize_image](https://developers.openai.com/cookbook/assets/images/image_optimize_2.png)
+![Reviewing suggested edits](https://developers.openai.com/cookbook/assets/images/image_optimize_2.png)
 
 
+The Playground let us save the revised prompt as a versioned prompt object.
 
-Once we are happy with the optimized version of our prompt, we can save it as a [Prompt Object](#https://platform.openai.com/docs/guides/prompt-engineering#reusable-prompts) using a button on the top right of the optimizer. We can use this object within our API Calls which can help with future iteration, version management, and reusability across different applications.  
-
-![optimize_image](https://developers.openai.com/cookbook/assets/images/image_optimize_3.png)
+![Saving the optimized prompt](https://developers.openai.com/cookbook/assets/images/image_optimize_3.png)
 
 
-###  Let's see how it performs: Evaluating our improved prompt 
+### Evaluating the revised prompt
 
-For visibility we will provide our new optimized prompt here, but you can also pass the ``prompt_id`` and ``version``. Let's start by writing out our optimized prompt. 
+The following cell reproduces the prompt used in the second run.
 
 ````python
 optimized_prompt = """
@@ -250,7 +207,7 @@ else:
 """
 ````
 
-### Generating 30 code scripts with the Optimized prompt
+### Generate 30 scripts with the revised prompt
 
 ```python
 from scripts.gen_optimized import generate_optimized_topk
@@ -287,9 +244,9 @@ generate_optimized_topk(
 )
 ```
 
-### Evaluate Generated Scripts - Optimized Prompt
+### Evaluate the revised scripts
 
-We run the same evaluation as above, but now with our optimized prompt to see if there were any improvements
+We used the same input size, value of `k`, and evaluator for both sets of scripts.
 
 ```python
 from scripts.topk_eval import evaluate_folder
@@ -302,9 +259,9 @@ evaluate_folder(
 )
 ```
 
-### Adding LLM-as-a-Judge Grading 
+### Grade instruction following and code quality
 
-Along with more quantitative evaluations we can measure the models performance on more qualitative metrics like code quality, and task adherence. We have created a sample prompt for this called ``llm_as_judge.txt``. 
+A model judge scored both sets of scripts using the [same rubric](https://developers.openai.com/cookbook/assets/examples/gpt-5/prompt-optimization-cookbook/llm_as_judge.txt).
 
 ```python
 from scripts.llm_judge import judge_folder
@@ -336,9 +293,9 @@ judge_folder(
 )
 ```
 
-### Summarizing the results 
+### Compare the saved results
 
-We can now demonstrate from both a quantitative standpoint, along with a qualitative standpoint from our LLM as Judge results. 
+The table combines the benchmark measurements with the judge’s scores. One of the 30 revised scripts has no judge scores, so the revised prompt’s grading averages cover 29 scripts.
 
 ```python
 from pathlib import Path
@@ -394,26 +351,17 @@ print(md)
 | Code Quality (1–5)          |     4.73 |      4.90 |         +0.16 |
 ```
 
-Even though GPT-5 already produced correct code, prompt optimization tightened constraints and clarified any ambiguity. Showing overall improvements to the results!
-
-
-
+All 30 scripts in each set matched the reference output. With the revised prompt, average runtime fell from 7.906 to 6.977 seconds and average peak memory fell from 3,626.3 to 577.5 KiB.
 
 --------------------------------------------------------------------
 
-### Context and Retrieval: Simulating a Financial Question Answering
+## Answer financial questions from supplied evidence
 
-Most production use cases face imperfect queries and noisy context. **FailSafeQA** is an excellent benchmark that deliberately perturbs both the **query** (misspellings, incompleteness, off-domain phrasing) and the **context** (missing, OCR-corrupted, or irrelevant docs) and reports **Robustness**, **Context Grounding**, and **Compliance**—i.e., can the model answer when the signal exists and abstain when it doesn’t.
+[FailSafeQA](https://arxiv.org/abs/2502.06329) tests how answers change when a question contains errors or its supporting documents are missing, irrelevant, or corrupted. We used the [FailSafeQA dataset](https://huggingface.co/datasets/Writer/FailSafeQA) to compare how often the model answered from the evidence or declined when it lacked enough information.
 
-![FailSafeQA diagram](https://developers.openai.com/cookbook/assets/images/image_optimize_4.png)
+![FailSafeQA question and context variations](https://developers.openai.com/cookbook/assets/images/image_optimize_4.png)
 
-**Links**
-- Paper (arXiv): *Expect the Unexpected: FailSafe Long Context QA for Finance* — https://arxiv.org/abs/2502.06329  
-- Dataset (Hugging Face): https://huggingface.co/datasets/Writer/FailSafeQA  
-- Authors/Makers: Kiran Kamble, Melisa Russak, Dmytro Mozolevskyi, Muayad Ali, Mateusz Russak, Waseem AlShikh (Writer.ai) — see author list on the arXiv page above
-
-
-We will run FailSafeQA evaluations via the helper script and compare Baseline vs Optimized prompts side by side.
+The baseline prompt already asked the model to use only the supplied context.
 
 ```python
 # Define the Baseline FailSafeQA system prompt here for reuse
@@ -423,11 +371,9 @@ baseline_prompt_fsqa = (
 )
 ```
 
-We can use the prompt optimizer once again to construct a new prompt that is more suitable for this use case. Drawing on best practices for long-context question answering, we know that we should remind our answer model to rely on information in the context section and refuse answers to questions if the context is insufficient. By using the Optimize button once without any arguments we get a reasonable structure for the prompt and end up with this as our optimized prompt.
+For long-context question answering, we ran the optimizer once. The revised prompt directed the model to rely on the supplied context and decline to answer when it lacked enough evidence.
 
-
-![optimize_image](https://developers.openai.com/cookbook/assets/images/image_optimize_5.png)
-
+![Revised question-answering prompt](https://developers.openai.com/cookbook/assets/images/image_optimize_5.png)
 
 
 ```python
@@ -457,7 +403,7 @@ Output format:
   FINAL: Insufficient information in the provided context to answer this question. Please upload the relevant document or refine your question to include the necessary details."""
 ```
 
-Let's now run our evaluations, for demonstration we will display the results of a single comparison, but you can also run the full evaluation. Note: This will take time.
+The example below selects a single case with `idx = 0`. The summary cell that follows supplies fixed values to the table formatter. It does not calculate them from that case.
 
 ```python
 import importlib
@@ -674,11 +620,8 @@ _Source files:_ `results_failsafeqa.csv` · `results_failsafeqa.csv`
 _Source files:_ `results_failsafeqa.csv` · `results_failsafeqa.csv`
 ```
 
-GPT-5-mini crushes this task, so even the baseline prompt gets scores of >= 4 almost all of the time. However if we compare the percent of perfect scores (6/6) for the judge, we see that the optimize prompt has way significantly more perfect answers when evaluated in the two categories of FailSafeQA answer quality: robustness and context grounding.
+The saved summary shows higher robustness and context grounding scores for the revised prompt. The bundled baseline CSV covers 220 case IDs and the revised CSV covers only one. Those files cannot reproduce the aggregate comparison. To check the effect of a prompt change, grade the same cases under both prompts.
 
-### Conclusion
+## Conclusion
 
-We’re excited for everyone to try **Prompt Optimization for GPT-5** in the OpenAI Playground. GPT-5 brings state-of-the-art intelligence, and a strong prompt helps it reason more reliably, follow constraints, and produce cleaner, higher quality results.
-
-
-Give the [Prompt Optimizer](https://platform.openai.com/chat/edit?optimize=true) a try on your task today!
+The coding results show why it helps to measure runtime and memory alongside accuracy. Both sets of scripts produced the correct answers, but they used different amounts of time and memory. For a new model, repeat the comparison with matched inputs before drawing conclusions.

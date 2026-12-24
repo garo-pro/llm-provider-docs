@@ -1,206 +1,97 @@
-# Evaluating Grounded Spatial Reasoning with GPT-5.5
+# Evaluate a floor plan with vision and Structured Outputs
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Computer vision systems have traditionally handled spatial understanding by decomposing it into narrower perception tasks: detecting objects, segmenting regions, classifying scenes, or grounding language to boxes and masks. That decomposition works well when the goal is localization. It is less direct when the task requires a model to interpret a visual scene, reason over what the structure means, apply constraints, and produce a plan that remains valid.
+A model can produce a convincing office layout with a desk that crosses a wall. It can also place every desk inside a room and still choose the wrong room. To tell these errors apart, ask the model for coordinates and check the answer against the drawing.
 
-Frontier multimodal models make a different workflow possible. Instead of training a task-specific model on many paired examples for one layout domain, we can test whether a reasoning-capable model like GPT-5.5 can solve more of the task directly when given enough scaffolding: clear visual context, an operating procedure, constrained objects, a structured output format, and evals that identify where the result breaks.
+This example uses [vision inputs](https://developers.openai.com/api/docs/guides/images-vision) to read a study in a synthetic apartment plan. You'll check a fixed proposal, then try a live one. The office case study below shows how these checks changed a larger experiment.
 
-The use case is office layout generation from an empty floorplan. Given an empty floorplan image, an office-layout SOP, and a furniture catalog, GPT-5.5 produces a structured layout spec that identifies spaces, infers room roles, applies numeric rules, places furniture, and records assumptions about the source drawing. The idea also came from a real office problem. Headcount in our New York office was growing fast enough that “could we fit a few more desks somewhere?” started to sound like a reasonable thing to ask a model.
+## Define the task
 
-We use an office floorplan as the test case because the failures are easy to inspect. GPT-5.5 receives an empty floorplan, a reusable layout SOP, and a small furniture catalog, then produces a structured layout spec. The spec identifies spaces, infers room roles, applies numeric rules, places furniture, and records assumptions about the source drawing.
+![Apartment drawing with a Study east of the Hall and north of Bedroom 2](https://developers.openai.com/cookbook/assets/examples/multimodal/images/apartment_floorplan.png)
 
-The experiment is built around evaluating that spec, not judging a rendered image alone. Each run can be checked for mechanical validity, semantic grounding, and similarity to a human-authored reference when one exists. This lets us separate failure modes that a visual mockup would collapse together: invalid geometry, wrong room interpretation, incorrect furniture program, and weak source grounding.
+Find the room labeled **Study**. Use its printed dimensions because the illustration isn't to scale. The study is 12 feet wide and 8 feet deep. Along its west wall, a door connects it to the Hall. The drawing supplies those facts. For this exercise, add three rules.
 
-## Task setup: from floorplan to layout spec
+1. Place two desks, each 4 feet wide and 2 feet deep, with the long edge running east to west.
+2. Leave a 3-foot strip clear along the entire wall with the Hall door.
+3. Keep both desks inside the room. Their edges may touch, but their interiors can't overlap.
 
-The generation step separates the problem into three inputs: 1) visual evidence from the floorplan, 2) planning policy from the SOP, and 3) object dimensions from the furniture catalog.
+Measure each desk's northwest corner in whole feet from the study's northwest corner. The x coordinate increases eastward and y increases southward. This simplified geometry ignores the door to Bedroom 2 and other circulation requirements.
 
-The visible evidence is the empty floorplan image, `empty.png`. The model infers walls, doors, stairs, restrooms, partitions, openings, and usable room shapes from the image itself. It does not see the filled reference image or the gold JSON during generation; those artifacts are held back for evaluation.
+## Check a known answer first
 
-<p align="center">
-  <img src="https://developers.openai.com/cookbook/assets/examples/multimodal/images/grounded_spatial_figure_1_empty_vs_reference.png" alt="Figure 1: empty floorplan and hand-filled reference" width="90%">
-</p>
-<p align="center"><em>Figure 1: The model sees only the empty floorplan during generation. The filled reference is reserved for evaluation and qualitative comparison.</em></p>
+From the root of a Cookbook checkout with Python 3.14 and [uv](https://docs.astral.sh/uv/), run the [Python example](https://github.com/openai/openai-cookbook/blob/main/examples/multimodal/floorplan/evaluate.py). It uses a fixed proposal by default and needs no API key.
 
-The reusable SOP in `constraints.json` defines the planning policy. It describes the functional spaces the layout should include, the anchor furniture required for those spaces, and the spatial rules the plan should try to satisfy.
-
-```json
-{
-  "profile_id": "office_furniture_sop_v1",
-  "client_brief": {
-    "required_spaces": [
-      { "semantic_type": "open_office", "count": 2 },
-      { "semantic_type": "reception", "count": 1 },
-      { "semantic_type": "executive_suite", "count": 1 }
-    ],
-    "required_objects": [
-      { "object_type": "reception_desk", "count": 1, "preferred_semantic_type": "reception" },
-      { "object_type": "executive_desk", "count": 1, "preferred_semantic_type": "executive_suite" },
-      { "object_type": "guest_chair", "count": 3, "preferred_semantic_type": "executive_suite" }
-    ]
-  },
-  "spatial_constraints": [
-    {
-      "id": "primary_circulation_clearance",
-      "enforcement": "hard",
-      "primary_path_min_clearance_in": 48,
-      "cluster_spacing_min_in": 42
-    },
-    {
-      "id": "workstation_cluster_size",
-      "enforcement": "soft",
-      "allowed_cluster_sizes": [4, 6]
-    },
-    {
-      "id": "storage_ratio",
-      "enforcement": "soft",
-      "rule": "Prefer roughly 1 storage cabinet for every 8 open-office workstations, rounded up."
-    }
-  ]
-}
+```bash
+cd examples/multimodal/floorplan
+uv run --no-env-file --python 3.14 --with-requirements requirements.txt python evaluate.py
 ```
-The furniture catalog supplies object dimensions. It turns labels like `workstation`, `reception_desk`, or `storage_cabinet` into objects with dimensions and simple placement priors, so the model has to reason about whether objects actually fit.
 
-```json
-{
-  "workstation": {
-    "dimensions_in": [60, 30],
-    "rules": ["keep grouped", "orient for circulation"]
-  },
-  "reception_desk": {
-    "dimensions_in": [72, 30],
-    "rules": ["place near entrance", "keep visitor path clear"]
-  },
-  "executive_desk": {
-    "dimensions_in": [84, 36],
-    "rules": ["prefer private enclosed room", "keep guest-facing approach clear"]
-  },
-  "guest_chair": {
-    "dimensions_in": [28, 28],
-    "rules": ["use for visitor seating", "keep balanced around executive or meeting furniture"]
-  },
-  "storage_cabinet": {
-    "dimensions_in": [48, 20],
-    "rules": ["prefer wall adjacency", "avoid circulation"]
-  }
-}
+The first desk starts at (3, 0) and ends at x = 7. The second starts at (7, 0) and ends at x = 11. They touch and both clear the door strip, so `violations` is empty.
+
+Try changing the second desk's position in the fixture. Each of these changes tests a different rule.
+
+| Second corner | Expected result | Reason |
+| --- | --- | --- |
+| (6, 0) | `overlap` | Both desks occupy the strip from x = 6 to x = 7. |
+| (9, 0) | `desk_b_bounds` | The desk extends a foot beyond the east wall. |
+| (2, 4) | `desk_b_clearance` | The desk intrudes into the reserved strip. |
+| (3, 2) | Pass | The desks share an edge along y = 2. |
+
+The [tests](https://github.com/openai/openai-cookbook/blob/main/examples/multimodal/floorplan/test_evaluate.py) include a proposal that misreads the room as larger than it is. Always check placement against the reference dimensions. Using the proposed width to score the proposal would let the model make space for an extra desk by moving a wall.
+
+## Ask the model for a layout
+
+The script uses [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) to request the dimensions, the wall with the Hall door, and two desk corners. It gives the model the drawing and the placement rules. It withholds the reference measurements and example solution.
+
+Set `OPENAI_API_KEY` in your environment for a project with access to `gpt-6.3-astra`. The next command sends the bundled drawing, prompt and schema in one paid Responses API request. It requires no file upload step or cleanup.
+
+```bash
+uv run --no-env-file --python 3.14 --with-requirements requirements.txt python evaluate.py --live
 ```
-This separation keeps the setup reusable across cases. A new floorplan can change the geometry while the SOP and catalog stay fixed, which makes the task more about spatial reasoning than case-specific prompting.
 
-In the current implementation, generation has two reasoning stages. First, GPT-5.5 grounds the room semantics from the image. Then it generates the final layout conditioned on that semantic room plan and the fixed anchor requirements. This split came from the hillclimb: recognizing the room program and placing furniture are related, but they are not identical reasoning problems.
+Check that `source` is `model`. A valid response can use different coordinates from the fixture. If you get `dimensions` or `hall_door`, investigate how the model read the drawing. If you get a bounds, clearance, or overlap error, inspect the two rectangles. The [README](https://github.com/openai/openai-cookbook/blob/main/examples/multimodal/floorplan/README.md) explains the exit codes and offline checks.
 
-The main output is `raw_layout.json`. It is a machine-checkable spatial specification that can be validated, repaired, compiled, and inspected before rendering. The spec includes a feasibility judgment, assumptions, unsatisfied constraints, semantic zones, furniture placements, and circulation paths. Placements include object type, center coordinates, dimensions, orthogonal rotation, zone membership, optional grouping, rationale, and confidence.
+## What changed in the office experiment
 
-All coordinates and dimensions are in inches, and rotations are discrete: `0`, `90`, `180`, or `270`. That keeps the output close to furniture-planning practice and makes it easier to validate with geometry checks.
+The [original GPT-5.5 case study](https://github.com/openai/openai-cookbook/blob/3e4ad91342e3c558d0156b7102ef1695cc6bfc82/examples/multimodal/grounded_spatial_reasoning_layouts.ipynb) used larger office plans. The results below came from that experiment. The runnable example above illustrates one part of the evaluation on a different drawing.
 
-Rendering is downstream. GPT Image 2 can use the original floorplan plus instructions derived from the structured spec to produce a visual inspection artifact. The render makes the plan easier for humans to review, but the source of truth is the spec. Evaluation stays spec-first because validity is geometric.
+![Empty office plan next to the furnished reference used for scoring](https://developers.openai.com/cookbook/assets/examples/multimodal/images/grounded_spatial_figure_1_empty_vs_reference.png)
 
-## Eval setup
+The model received an empty plan, a planning brief, and a catalog of furniture dimensions. The furnished reference stayed out of the prompt. The model wrote a layout specification with zones, placements, assumptions, dimensions in inches, and rotations in 90-degree steps. Promptfoo evaluated the saved specification. A render helped reviewers see why a check failed.
 
-Generation and evaluation are handled as separate stages. GPT-5.5 first produces a candidate layout spec `raw_layout.json` candidate. Promptfoo then runs the eval pass over that saved spec. The config uses an echo provider because the layout has already been generated; Promptfoo is not creating the plan, only coordinating checks over the candidate JSON.
+![Failed validity check with grounding score 0.775 and reference similarity 0.3962](https://developers.openai.com/cookbook/assets/examples/multimodal/images/grounded_spatial_failed_run_viewer.png)
 
-Each candidate is checked in three ways:
+The team tracked three signals separately.
 
-1. **validity — deterministic hard gate.**
-This is the only pass/fail gate. It checks whether the generated layout is mechanically valid against constraints.json and the source floorplan. The check covers hard spatial constraints such as source-wall collisions, object overlap, placements staying inside declared zones, and other geometry errors that would make the plan unusable regardless of how plausible the render looks.
+| Signal | Question | How the experiment used it |
+| --- | --- | --- |
+| Physical validity | Do objects fit their zones without crossing walls or each other? | A geometry violation failed the candidate. |
+| Grounding | Do room assignments match the drawing and brief? | Coverage checks and a model judgment helped diagnose missing or misidentified spaces. |
+| Reference similarity | How close is this proposal to the human example? | With a reference available, the team compared plans while allowing valid alternatives. |
 
-2. **grounded_program — semantic grounding score.**
-This score combines deterministic room-coverage checks with a GPT-5.5 judgment about whether the layout is faithful to the visible floorplan and the brief. It looks at whether the right kinds of rooms were recognized, whether major spaces were furnished appropriately, and whether the zoning interpretation is grounded in the drawing rather than invented. This is a score, not a hard reject rule, because semantic interpretation is harder to reduce to a single deterministic check.
+### Run 1 exposed a scoring problem
 
-3. **reference_similarity — deterministic gold-spec score.**
-When a golden JSON spec exists, this check compares the generated layout to the reference using zone agreement, furniture-program agreement, and tolerant placement proximity. This gives us a benchmark-style signal without making the human reference the only acceptable layout. It is useful for comparing candidates, but it is not the hard gate.
+![Run 1 showing the empty, furnished, and rendered plans](https://developers.openai.com/cookbook/assets/examples/multimodal/images/grounded_spatial_run_1_valid_layout.png)
 
-The outputs are written to `eval_results.json` for each run and surfaced in the trace viewer. The viewer is intentionally simple, but it makes the evaluation loop concrete: each run shows the case, model, reasoning setting, render status, validity result, semantic grounding score, and reference-similarity score in one place.
+The layout passed the geometry checks but scored just `0.0644` on furniture-mask intersection over union. Moving a desk to another valid position can eliminate most of the pixel overlap with a reference. The team moved comparisons to the structured plan.
 
-<p align="center">
-  <img src="https://developers.openai.com/cookbook/assets/examples/multimodal/images/grounded_spatial_failed_run_viewer.png" alt="Example failed run in the trace viewer" width="90%">
-</p>
-<p align="center"><em>An example failed run surfaced in the viewer.</em></p>
+### Run 2 exposed a room assignment error
 
-This candidate failed the hard `validity` gate because the executive desk and guest chair overlapped source wall or partition linework. It still received separate soft scores for `grounded_program` and `reference_similarity`, which makes the failure easier to diagnose than a single pass/fail label.
+![Run 2 showing a plausible layout with different room assignments](https://developers.openai.com/cookbook/assets/examples/multimodal/images/grounded_spatial_run_2_wrong_decomposition.png)
 
-This separation is a key design choice, since a run can be mechanically invalid but semantically informative. It can satisfy the hard geometry checks while still choosing the wrong room program. It can resemble the gold spec in furniture counts while drifting in placement or zoning. Keeping these signals separate lets us hillclimb the system: improve the prompt, revise the spec, add a validator, repair a placement issue, or collect a better gold reference depending on which layer failed.
+Reception landed in the wrong area, and the plan lost the private offices in the south. The team split the request into two calls. First identify the rooms from the image. Then place the furniture using those room assignments and an explicit brief.
 
-## Results: selected hillclimb checkpoints
+### Run 8 put 38 workstations in the plan
 
-The most useful runs were not a clean sequence of incremental improvements. They were checkpoints that exposed different problems in the workflow. The pattern was: wrong metric, wrong decomposition, wrong contract, then a better division of labor between model reasoning and deterministic geometry.
+![Run 8 with workstations filling too many spaces](https://developers.openai.com/cookbook/assets/examples/multimodal/images/grounded_spatial_run_8_overfilled_layout.png)
 
-### Run 1 - A valid layout exposed the wrong metric
+A rule for workstations applied to too many rooms. The team tied the requirements to specific spaces and left other placement decisions open. A detailed brief helps only if the evaluator can tell which room each rule applies to.
 
-One early case passed the hard checks and produced a coherent office plan. GPT-5.5 selected the large east room as the open-office zone, treated the central lobby as reception, and used a smaller north room as the executive suite. Under that interpretation, the layout was internally consistent.
+### Run 15 separated interpretation from repair
 
+![Run 15 showing the repaired layout and its trace](https://developers.openai.com/cookbook/assets/examples/multimodal/images/grounded_spatial_run_15_trace_viewer.png)
 
-<p align="center">
-  <img src="https://developers.openai.com/cookbook/assets/examples/multimodal/images/grounded_spatial_run_1_valid_layout.png" alt="Run 1: empty floorplan, filled floorplan, and rendered floorplan" width="90%">
-</p>
-<p align="center"><em>The generated plan looked plausible, but visual similarity to the human reference was the wrong primary metric.</em></p>
+A model revision addressed a zone boundary problem. Code then tried rotations and moved desks and storage to clear collisions. The plan passed the physical checks even though some room assignments still differed from the reference.
 
-The issue was the evaluation target. The run received a reference score of only `0.0644` because we were still comparing against the human image with furniture-mask IoU. That made the score too sensitive to pixel-level overlap, even when the generated plan was a coherent alternate layout.
-
-The JSON made the model’s interpretation easier to inspect than the render did:
-
-```json
-{
-  "assumptions": [
-    "The broad double doors at the south edge of the central lobby are treated as the primary public entrance.",
-    "The large east room is assigned as the usable open-office zone.",
-    "Other unlabeled large rooms are left unprogrammed rather than classified as open-office because the source image provides no room labels."
-  ],
-  "zones": [
-    {
-      "id": "zone_open_office_east",
-      "label": "East open-office room used for workstation density calculation"
-    }
-  ]
-}
-```
-This pushed the project toward spec-first evaluation. The render was still useful for inspection, but the primary object of evaluation had to be the structured plan: what zones the model selected, what program it assigned, and whether the layout was mechanically valid.
-
-### Run 2 - A plausible layout exposed the wrong decomposition
-
-On a more complex office floorplan, the generated furniture plan looked plausible, but the room interpretation was wrong. Reception moved to the wrong area, the south private-office region was not preserved, and the candidate produced a materially different room decomposition from the reference program.
-
-
-<p align="center">
-  <img src="https://developers.openai.com/cookbook/assets/examples/multimodal/images/grounded_spatial_run_2_wrong_decomposition.png" alt="Run 2: empty floorplan, filled floorplan, and rendered floorplan" width="90%">
-</p>
-<p align="center"><em>The visible furniture plan was plausible, but the room-program interpretation diverged before placement.</em></p>
-
-This changed the workflow. We split the task into two stages, and thus two LLM calls: first ground the room semantics from the image, then generate the furniture layout conditioned on that semantic room plan and the fixed anchor requirements. We also added an explicit client brief so the model did not have to infer the full business program from geometry alone.
-
-### Run 8 - An overfilled layout exposed the wrong contract
-
-After the split, the workflow became easier to inspect but briefly worse in a useful way. Deterministic furnishing logic produced a 38-workstation plan because requirements propagated too broadly across ambiguous `other` rooms.
-
-<p align="center">
-  <img src="https://developers.openai.com/cookbook/assets/examples/multimodal/images/grounded_spatial_run_8_overfilled_layout.png" alt="Run 8: overfilled rendered floorplan" width="75%">
-</p>
-<p align="center"><em>An over-specified furnishing contract propagated workstation requirements too broadly, leading to an unrealistic 38-workstation plan.</em></p>
-
-This exposed an over-specification problem. The model was no longer only solving a spatial task; the benchmark was starting to reward reproducing hidden allocation logic. The fix was to separate semantic room grounding from the furnishing contract, add brief-space bindings, and reduce reliance on broad labels like `other`.
-
-The goal became narrower: keep fixed anchors deterministic, but preserve enough design freedom for valid alternative layouts.
-
-### Run 15 - A valid end-to-end case clarified the division of labor
-
-In the strongest later case, the run reached physical validity, though some semantic disagreement with the reference room program still remained. The candidate reached `completed_valid` after one model repair for a zone-bounds issue, while deterministic geometry cleared residual desk and storage collisions through repair passes, orthogonal-rotation search, local repair, and a small joint-repack fallback.
-
-<p align="center">
-  <img src="https://developers.openai.com/cookbook/assets/examples/multimodal/images/grounded_spatial_run_15_trace_viewer.png" alt="Run 15: valid rendered floorplan and trace viewer" width="90%">
-</p>
-<p align="center"><em>The first physically valid result on the harder office-building case. GPT-5.5 produced the grounded layout plan, and deterministic repair cleared the last geometry errors.</em></p>
-
-This clarified the system boundary. GPT-5.5 was most useful for grounded semantic decisions: identifying room roles, assigning the program, and proposing a structured plan. Deterministic code was better for cheap geometric cleanup: bounds checks, object overlap, source-wall collisions, rotations, and repacking.
-
-That became the hillclimb. The model proposes a grounded layout spec. The eval stack identifies whether the failure is semantic, mechanical, or reference-level. Deterministic code repairs the parts that should not require another model call. The render remains useful for inspection, but progress is measured at the spec level.
-
-## Takeaways
-
-Frontier models meaningfully change what is practical in a grounded spatial-planning workflow. They can read a sparse floorplan, infer a room program, apply numeric layout rules, emit a structured spec, expose assumptions, and respond to eval feedback without task-specific fine-tuning for this exact layout problem.
-
-By requiring GPT-5.5 to emit a machine-checkable layout spec, the system turns spatial reasoning into an inspectable artifact: room roles, assumptions, constraints, placements, and repair points are made explicit before rendering.
-
-That representation also clarifies the right division of labor. GPT-5.5 contributes high-level interpretation: reading ambiguous geometry, assigning a room program, and proposing a coherent layout. Deterministic components enforce the parts of the task that should be exact, including boundary checks, collision detection, clearance rules, and local repair. Model reasoning is therefore not treated as self-validating; it is constrained, checked, and improved through the surrounding system.
-
-The remaining challenge is semantic grounding. The hardest floorplans are not those with no valid solution, but those with several plausible ones. In those cases, success depends on whether the system identifies the program intended by the drawing, not merely whether it can produce a physically valid arrangement. Future progress will depend on broader eval coverage, stronger source-geometry extraction, and more precise matching between visual zones and semantic roles. The broader conclusion is that GPT-5.5 can move more spatial-planning work into general multimodal reasoning.
+When you expand the small example, add reference drawings with different door positions and room sizes. Track reading errors separately from collisions, and keep failed proposals so you can compare changes to the prompt or scorer on the same inputs.
