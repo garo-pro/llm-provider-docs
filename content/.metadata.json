@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-25T07:11:46.249429Z",
+    "fetch_date": "2026-12-25T17:28:04.133151Z",
     "section": "all"
   },
   "items": [
@@ -9578,8 +9578,8 @@
       "url": "https://code.claude.com/docs/en/claude-projects",
       "status": "success",
       "path": "anthropic/en/docs/claude-code/claude-projects.md",
-      "sha256": "46b0384eeda04b8246cdb80bc5d3dcca7780d321ef1ac785d138080f8c4ded96",
-      "size": 72684
+      "sha256": "b86789a3d1810f414e07f013cdad792ef353dba446226e09117c6ddd3ef239b3",
+      "size": 74534
     },
     {
       "url": "https://code.claude.com/docs/en/mobile",
@@ -13719,335 +13719,6 @@
       "size": 18727
     },
     {
-      "url": "https://www.anthropic.com/news/100k-context-windows",
-      "status": "success",
-      "path": "anthropic/blog/news/100k-context-windows.md",
-      "sha256": "f65dc1d11b3d841315dce9d7b80d950174c8ba1e267675965ad542c4c8ea7b1c",
-      "size": 2646
-    },
-    {
-      "url": "https://www.anthropic.com/news/2026-us-midterms",
-      "status": "success",
-      "path": "anthropic/blog/news/2026-us-midterms.md",
-      "sha256": "efa5c21b1eccb5c27622fc7b9afea2a088715bf0b520c89f818210f5be9e8fde",
-      "size": 12624
-    },
-    {
-      "url": "https://www.anthropic.com/news/2026-usage-policy-update",
-      "status": "success",
-      "path": "anthropic/blog/news/2026-usage-policy-update.md",
-      "sha256": "7cf53fcbd5f04175a063f585f02c46cb9445fdf0b8936b3b0d92768f0a23858e",
-      "size": 7961
-    },
-    {
-      "url": "https://www.anthropic.com/news/2028-ai-leadership",
-      "status": "success",
-      "path": "anthropic/blog/news/2028-ai-leadership.md",
-      "sha256": "44001b04822415f32249c2d9e06ccb15df19e3e854522da28b761743f4389f73",
-      "size": 44435
-    },
-    {
-      "url": "https://www.anthropic.com/news/3-5-models-and-computer-use",
-      "status": "success",
-      "path": "anthropic/blog/news/3-5-models-and-computer-use.md",
-      "sha256": "1f057e612b705da3c5ef43fcca914ba631404de9980ee8915d2c3832218888f1",
-      "size": 8041
-    },
-    {
-      "url": "https://www.anthropic.com/news/a-new-initiative-for-developing-third-party-model-evaluations",
-      "status": "success",
-      "path": "anthropic/blog/news/a-new-initiative-for-developing-third-party-model-evaluations.md",
-      "sha256": "05888fde68da8a3620bf128bfcad30cc2a71addf178fc813b3c37b9e7b952fa1",
-      "size": 14028
-    },
-    {
-      "url": "https://www.anthropic.com/news/accenture-aws-anthropic",
-      "status": "success",
-      "path": "anthropic/blog/news/accenture-aws-anthropic.md",
-      "sha256": "999a69b2ad4c4fe103e80eefb3b15fd4b342b0d36038db33602f0ffbd322be8a",
-      "size": 2011
-    },
-    {
-      "url": "https://www.anthropic.com/news/accenture-embedded-evaluation",
-      "status": "success",
-      "path": "anthropic/blog/news/accenture-embedded-evaluation.md",
-      "sha256": "61ed400c028c9c690fac70ac93aa7e31bb59c9f8acb609c59f5ea5080f2d84be",
-      "size": 3282
-    },
-    {
-      "url": "https://www.anthropic.com/news/acquires-vercept",
-      "status": "success",
-      "path": "anthropic/blog/news/acquires-vercept.md",
-      "sha256": "97e561e45bbb12bc6a238ce48cc4fce07ca2ea6c05d75ee60679cdbcf79479d3",
-      "size": 2333
-    },
-    {
-      "url": "https://www.anthropic.com/news/activating-asl3-protections",
-      "status": "success",
-      "path": "anthropic/blog/news/activating-asl3-protections.md",
-      "sha256": "32a4581c6f0a58facddee353daca45bd09ffb7b13cdf8f2725b55e84174a913a",
-      "size": 8855
-    },
-    {
-      "url": "https://www.anthropic.com/news/advancing-claude-for-education",
-      "status": "success",
-      "path": "anthropic/blog/news/advancing-claude-for-education.md",
-      "sha256": "07e7c08781a47db5a95e036e2ae4641409830c5d59efc7884b7c2b7906d52a42",
-      "size": 6184
-    },
-    {
-      "url": "https://www.anthropic.com/news/advancing-claude-for-financial-services",
-      "status": "success",
-      "path": "anthropic/blog/news/advancing-claude-for-financial-services.md",
-      "sha256": "52ba2674a2cc98af88d732e8e1dbcb340d1c8281db94b369f4f4e544ac5acbbb",
-      "size": 7151
-    },
-    {
-      "url": "https://www.anthropic.com/news/AI-enabled-cyber-threats-mitre-attack",
-      "status": "success",
-      "path": "anthropic/blog/news/AI-enabled-cyber-threats-mitre-attack.md",
-      "sha256": "266ef37008af489d13693512c2bfcd01eef0e0adfddcab687399b9d9e2a38036",
-      "size": 7489
-    },
-    {
-      "url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
-      "status": "success",
-      "path": "anthropic/blog/news/ai-for-science-expands-foundations-research-institutions.md",
-      "sha256": "218035dcdd6c0a85b2dfc23448318cd43d110791c883fa656344afc151d8938e",
-      "size": 8716
-    },
-    {
-      "url": "https://www.anthropic.com/news/ai-for-science-program",
-      "status": "success",
-      "path": "anthropic/blog/news/ai-for-science-program.md",
-      "sha256": "76d8bb6514c1f590daeeebba559f3a71614e350f110d4a2169df2f3ec712d670",
-      "size": 2230
-    },
-    {
-      "url": "https://www.anthropic.com/news/alberta-government-claude-cybersecurity",
-      "status": "success",
-      "path": "anthropic/blog/news/alberta-government-claude-cybersecurity.md",
-      "sha256": "63551a931fb7f23e16290256d29e5eeb95bf39cc63a7ba793796f284e1231d0e",
-      "size": 6980
-    },
-    {
-      "url": "https://www.anthropic.com/news/an-ai-policy-tool-for-today-ambitiously-invest-in-nist",
-      "status": "success",
-      "path": "anthropic/blog/news/an-ai-policy-tool-for-today-ambitiously-invest-in-nist.md",
-      "sha256": "ad892bdd7a087b8fc4527b1bd53d6bfb537226e9b3a1568777674eeaeb7ae409",
-      "size": 7644
-    },
-    {
-      "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
-      "status": "success",
-      "path": "anthropic/blog/news/an-update-on-independent-evaluators.md",
-      "sha256": "327c005f27dec68f93948759d74bf1e741940cceb020580e7383ebc17fa95e24",
-      "size": 6918
-    },
-    {
-      "url": "https://www.anthropic.com/news/announcements",
-      "status": "success",
-      "path": "anthropic/blog/news/announcements.md",
-      "sha256": "02caa77d509bec6c96e07c8f2c66f6e960daa53a939c8c1ad6fcec025b458f52",
-      "size": 2722
-    },
-    {
-      "url": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy",
-      "status": "success",
-      "path": "anthropic/blog/news/announcing-our-updated-responsible-scaling-policy.md",
-      "sha256": "1cda432a70eeebcdcfb0103614d1a7f6e29c9f416239ac54fd998fa10716e244",
-      "size": 10276
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-accenture-partnership",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-accenture-partnership.md",
-      "sha256": "2d588b01d8bf55c1583ce19889e109fcd1f4963fe01e869c2f25f2ab4678168f",
-      "size": 7776
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-achieves-iso-42001-certification-for-responsible-ai",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-achieves-iso-42001-certification-for-responsible-ai.md",
-      "sha256": "addc08e9ab437de5bc523f316032dc694efe88c926b7520b25753c2a85a21249",
-      "size": 3019
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-acquires-bun-as-claude-code-reaches-usd1b-milestone",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-acquires-bun-as-claude-code-reaches-usd1b-milestone.md",
-      "sha256": "e0831147210a5c0b3ee1405a40855c2a8f242acd9bee1c12600b79deb74a6acc",
-      "size": 3980
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-acquires-stainless",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-acquires-stainless.md",
-      "sha256": "16208ae6a5bb7ed77cc149d4ca85a593cea96d3a18939f80e361bad5cb7514ad",
-      "size": 1855
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-amazon",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-amazon.md",
-      "sha256": "d6dec206a91685d9dcb0665934e8e1436b1f2b0421aecd0841e36e103b1294d9",
-      "size": 4719
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-amazon-compute.md",
-      "sha256": "59d798d0326f7fdac83c2f38bc1b913347ed7e1d9f1bc20cfe6982adbdf6db57",
-      "size": 4495
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-amazon-trainium",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-amazon-trainium.md",
-      "sha256": "e7b5485617b2a0a36c46dd336ad163b7f497bf11c9b77373eb4ac74137c22c9a",
-      "size": 3979
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-and-iceland-announce-one-of-the-world-s-first-national-ai-education-pilots",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-and-iceland-announce-one-of-the-world-s-first-national-ai-education-pilots.md",
-      "sha256": "5df3445a428c1fe9ad6dc190ffe6c9e98d2e3db547f005cb0d6af62336ae2cd6",
-      "size": 5167
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations.md",
-      "sha256": "07f97ced2a34e932b641beaac24398d4708a2819396e73fcf2c7c6cb6e584d70",
-      "size": 3751
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-appoints-irina-ghose-as-managing-director-of-india",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-appoints-irina-ghose-as-managing-director-of-india.md",
-      "sha256": "15a9ae6dcb8fb69f005039215719015a594830c2d2bfab9d13efcbc5241da2ff",
-      "size": 2202
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-bcg",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-bcg.md",
-      "sha256": "e088cd73976842c32ff715fb2304bc08f459b7ce0eecfb6540ff730dd229b697",
-      "size": 2317
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-codepath-partnership",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-codepath-partnership.md",
-      "sha256": "bd5edb794dcbfde8ee370e5d82e2e4ca42f05dc9a440d30816e5934a2323a1a6",
-      "size": 4418
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-cyber-mission",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-cyber-mission.md",
-      "sha256": "996d6b07cf79b137d407c5f92c0bc1bdd406bfc0f10a8968cbd406a8563c33ad",
-      "size": 11467
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-economic-index-connector",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-economic-index-connector.md",
-      "sha256": "54268413e010bda0981f140e0b57607f64d2b500e6f954f4a22fdffad42a0c63",
-      "size": 1917
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-expands-global-leadership-in-enterprise-ai-naming-chris-ciauri-as-managing-director-of",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-expands-global-leadership-in-enterprise-ai-naming-chris-ciauri-as-managing-director-of.md",
-      "sha256": "7112fa55d937dfd8a7104a01db942389151e09c324b2e0dbf5d8be0bc79170ff",
-      "size": 6052
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-higher-education-initiatives",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-higher-education-initiatives.md",
-      "sha256": "539cb039e0625069e5f52b75c672e67529b553dff9541afe9ad608cd0ff26722",
-      "size": 5499
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-infosys",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-infosys.md",
-      "sha256": "1beb30645bdcee9161db007127fc204106547e94a1fd97c118467e97446ab80c",
-      "size": 4647
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-institute-agenda",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-institute-agenda.md",
-      "sha256": "c999551ace301f7bd23e149981bb3e4c45ea8b398488057474e842837b7fa317",
-      "size": 18032
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-invests-50-billion-in-american-ai-infrastructure.md",
-      "sha256": "142bfd320b1a2ef4b4526692572ae3d78d719de20309e1eb252604fe8d1aec0e",
-      "size": 2564
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-is-endorsing-sb-53.md",
-      "sha256": "9a97b0a2450eeb84e6e34c9ed22f4f107c947d7a908389785fcff76ab0d5e890",
-      "size": 5967
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-kpmg",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-kpmg.md",
-      "sha256": "d714ccb7d4902454261efdd93fe83b46e63410907cde652ef5c456adb3bcd6d0",
-      "size": 5999
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-nec",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-nec.md",
-      "sha256": "234b838d906b2bd7fb2f6c1ce4a59dca84f8441b9553369bebe78283b0496e6c",
-      "size": 2885
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-partners-with-allen-institute-and-howard-hughes-medical-institute",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-partners-with-allen-institute-and-howard-hughes-medical-institute.md",
-      "sha256": "5dbd115592a93300ca5e497ffae6f298f6791e0cad847e165c949c91afad4a0e",
-      "size": 4917
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-partners-with-google-cloud",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-partners-with-google-cloud.md",
-      "sha256": "cb5d2e0363d358d470c4c44095c19394bbb7f58bfbabec5d41771da4471a7cf0",
-      "size": 1386
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-partners-with-menlo-ventures-to-launch-anthology-fund",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-partners-with-menlo-ventures-to-launch-anthology-fund.md",
-      "sha256": "0d90b31447463fd2c73ac55011265589ef47847dfb97f0b4fc4e3f46bcad52c3",
-      "size": 2147
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-partners-with-the-university-of-chicago-s-becker-friedman-institute-on-ai-economic",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-partners-with-the-university-of-chicago-s-becker-friedman-institute-on-ai-economic.md",
-      "sha256": "2a863e732f2f0cb8ac77f449de811db5a94641432875c742b71e3b8028330e72",
-      "size": 3013
-    },
-    {
-      "url": "https://www.anthropic.com/news/anthropic-partners-with-u-s-national-labs-for-first-1-000-scientist-ai-jam",
-      "status": "success",
-      "path": "anthropic/blog/news/anthropic-partners-with-u-s-national-labs-for-first-1-000-scientist-ai-jam.md",
-      "sha256": "72c957cb46d4205ee04a202e1175e5c2e65ca637365d72056ec3d288e4a252f8",
-      "size": 3223
-    },
-    {
       "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
       "status": "success",
       "path": "anthropic/blog/news/anthropic-prices-initial-public-offering.md",
@@ -15852,335 +15523,6 @@
       "path": "anthropic/blog/research/AI-resistant-technical-evaluations.md",
       "sha256": "4221ebd78be6c59fc8998a8dc847ce61c2f7eef62d46d200ed22ec8d77408656",
       "size": 17937
-    },
-    {
-      "url": "https://www.anthropic.com/research/aligning-claude",
-      "status": "success",
-      "path": "anthropic/blog/research/aligning-claude.md",
-      "sha256": "3b0a793c25b5b6c12c553f3d82d9664553847ab9f86509407c43831b62748cd8",
-      "size": 3069
-    },
-    {
-      "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
-      "status": "success",
-      "path": "anthropic/blog/research/alignment-assessment-cybersecurity-incidents.md",
-      "sha256": "619355d56298484c0b86bb4b69771027a0d47d456f339a80896640652ed903c3",
-      "size": 129345
-    },
-    {
-      "url": "https://www.anthropic.com/research/alignment-assessment-ukaisi",
-      "status": "success",
-      "path": "anthropic/blog/research/alignment-assessment-ukaisi.md",
-      "sha256": "67933029c216a8191bf232a113d47fdd02234e30b6f0893665c0c53ed09f6afb",
-      "size": 58847
-    },
-    {
-      "url": "https://www.anthropic.com/research/alignment-faking",
-      "status": "success",
-      "path": "anthropic/blog/research/alignment-faking.md",
-      "sha256": "debcdad7023af769ab84ff31ab74782099a297c4d922623012a86adb8815c7c0",
-      "size": 12177
-    },
-    {
-      "url": "https://www.anthropic.com/research/anthropic-economic-index-insights-from-claude-sonnet-3-7",
-      "status": "success",
-      "path": "anthropic/blog/research/anthropic-economic-index-insights-from-claude-sonnet-3-7.md",
-      "sha256": "d674e6f195a0abba912c20a86e6259c62b4f60bfea849520072256daaae9ec84",
-      "size": 15102
-    },
-    {
-      "url": "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report",
-      "status": "success",
-      "path": "anthropic/blog/research/anthropic-economic-index-january-2026-report.md",
-      "sha256": "6b7a5cb5f0d9523bbc362becf6ea0a719148eae413d8ad5b7382402d236bf048",
-      "size": 94041
-    },
-    {
-      "url": "https://www.anthropic.com/research/anthropic-economic-index-september-2025-report",
-      "status": "success",
-      "path": "anthropic/blog/research/anthropic-economic-index-september-2025-report.md",
-      "sha256": "e938d2b74cf3dab51a9872302394d03b76818c1c84d9875f98b571b679ba3fcb",
-      "size": 90220
-    },
-    {
-      "url": "https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude",
-      "status": "success",
-      "path": "anthropic/blog/research/anthropic-education-report-how-educators-use-claude.md",
-      "sha256": "c0033137e3897ead0b03c9aaee87b45eb37dcb40b622c58675a1bf418480468a",
-      "size": 16372
-    },
-    {
-      "url": "https://www.anthropic.com/research/anthropic-education-report-how-university-students-use-claude",
-      "status": "success",
-      "path": "anthropic/blog/research/anthropic-education-report-how-university-students-use-claude.md",
-      "sha256": "a7e406dc8804979345726614b3de8d01425b5a3ff148908164fba2c4241644c6",
-      "size": 18827
-    },
-    {
-      "url": "https://www.anthropic.com/research/anthropic-interviewer",
-      "status": "success",
-      "path": "anthropic/blog/research/anthropic-interviewer.md",
-      "sha256": "3aa985fabaeaedbc35e2c067a920a1783d6f0893afc6197b03425e6295e1a134",
-      "size": 36561
-    },
-    {
-      "url": "https://www.anthropic.com/research/anthropic-public-record",
-      "status": "success",
-      "path": "anthropic/blog/research/anthropic-public-record.md",
-      "sha256": "b883fdfb2efdcdd42e172e0ca4a4179fe0599aeb2cacca9408a0411586977dc9",
-      "size": 16786
-    },
-    {
-      "url": "https://www.anthropic.com/research/april-23-postmortem",
-      "status": "success",
-      "path": "anthropic/blog/research/april-23-postmortem.md",
-      "sha256": "5ceded5bba024bdf0445bd866773e433e4ed811105e7eb4ec0eda283e37c4837",
-      "size": 10965
-    },
-    {
-      "url": "https://www.anthropic.com/research/assistant-axis",
-      "status": "success",
-      "path": "anthropic/blog/research/assistant-axis.md",
-      "sha256": "93ffab6e1860e698c5a0cfdf70d1e8351c4ce9b462fb725d6408368627527234",
-      "size": 16625
-    },
-    {
-      "url": "https://www.anthropic.com/research/attack-navigator",
-      "status": "success",
-      "path": "anthropic/blog/research/attack-navigator.md",
-      "sha256": "c6f133899f0778b17be20d600f1f9d2b4529cea430419323ef202eed3ea8cc43",
-      "size": 28356
-    },
-    {
-      "url": "https://www.anthropic.com/research/attack-surface-reduction",
-      "status": "success",
-      "path": "anthropic/blog/research/attack-surface-reduction.md",
-      "sha256": "77e9e05ef811e1b54ddb0d42a12332e2d3c02f3fa919214a0d4822e5e10da46a",
-      "size": 16868
-    },
-    {
-      "url": "https://www.anthropic.com/research/auditing-hidden-objectives",
-      "status": "success",
-      "path": "anthropic/blog/research/auditing-hidden-objectives.md",
-      "sha256": "54a3248d780e486080aa7f26758096f17ae564c02ad72566dd760dc54d5c79a2",
-      "size": 17367
-    },
-    {
-      "url": "https://www.anthropic.com/research/automated-alignment-researchers",
-      "status": "success",
-      "path": "anthropic/blog/research/automated-alignment-researchers.md",
-      "sha256": "85186c3338bd0fc14d24358d86b9884598b822fef2cf3fa3effb6fd0861848d8",
-      "size": 12993
-    },
-    {
-      "url": "https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures",
-      "status": "success",
-      "path": "anthropic/blog/research/automated-researchers-mitigate-alignment-failures.md",
-      "sha256": "aba8d3e88bdc37a67b78be83359efc485972d73af0e787c21032e0fae055e023",
-      "size": 9219
-    },
-    {
-      "url": "https://www.anthropic.com/research/biorisk",
-      "status": "success",
-      "path": "anthropic/blog/research/biorisk.md",
-      "sha256": "8b34c0b4b97de8263835b3b8b23a1ebac22a8ae778b3cfe1d7a849bec91f7a20",
-      "size": 15926
-    },
-    {
-      "url": "https://www.anthropic.com/research/bloom",
-      "status": "success",
-      "path": "anthropic/blog/research/bloom.md",
-      "sha256": "b5aa99a8845682d1857714eed44ceb5a31319f39b526871a0eaa55a7abf31a14",
-      "size": 12700
-    },
-    {
-      "url": "https://www.anthropic.com/research/building-ai-cyber-defenders",
-      "status": "success",
-      "path": "anthropic/blog/research/building-ai-cyber-defenders.md",
-      "sha256": "99a77e8a46d39ec47e52a15732fb12fbefe06a159a48dad267a8f8d139817da8",
-      "size": 14907
-    },
-    {
-      "url": "https://www.anthropic.com/research/building-c-compiler",
-      "status": "success",
-      "path": "anthropic/blog/research/building-c-compiler.md",
-      "sha256": "da9d6dd0208dbed03eecf5a95b3829841b90eaaf250ab59bffe4a56977e0e8ff",
-      "size": 15102
-    },
-    {
-      "url": "https://www.anthropic.com/research/building-effective-agents",
-      "status": "success",
-      "path": "anthropic/blog/research/building-effective-agents.md",
-      "sha256": "77cccc608061e01540b7c24985a06bdcc4f8930ed263f54649df29ba8c5e3ae2",
-      "size": 19976
-    },
-    {
-      "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
-      "status": "success",
-      "path": "anthropic/blog/research/building-strong-safety-evaluations.md",
-      "sha256": "896f0ca1082d4f0303fab00c969d131f42b7741aa22b612644797ef8ef7104ef",
-      "size": 33722
-    },
-    {
-      "url": "https://www.anthropic.com/research/circuits-updates-april-2024",
-      "status": "success",
-      "path": "anthropic/blog/research/circuits-updates-april-2024.md",
-      "sha256": "9a4595422181f1de9c22ad06a23eed72577371516c591f765d28bd49191fd8f8",
-      "size": 683
-    },
-    {
-      "url": "https://www.anthropic.com/research/circuits-updates-august-2024",
-      "status": "success",
-      "path": "anthropic/blog/research/circuits-updates-august-2024.md",
-      "sha256": "a85694e3b954ce992b5ca32e41dbf3f432c3f5e0402a531a6d3fdc7c66726a94",
-      "size": 682
-    },
-    {
-      "url": "https://www.anthropic.com/research/circuits-updates-july-2024",
-      "status": "success",
-      "path": "anthropic/blog/research/circuits-updates-july-2024.md",
-      "sha256": "0feefd0ad3636abb0ff0b27b27996fe0176c77139f0058c1ee646df41186d8e1",
-      "size": 678
-    },
-    {
-      "url": "https://www.anthropic.com/research/circuits-updates-june-2024",
-      "status": "success",
-      "path": "anthropic/blog/research/circuits-updates-june-2024.md",
-      "sha256": "4993a99b735c311a28f7a7d1a6fe4458d655be464d664f530b4e613da62aa9d5",
-      "size": 681
-    },
-    {
-      "url": "https://www.anthropic.com/research/circuits-updates-may-2023",
-      "status": "success",
-      "path": "anthropic/blog/research/circuits-updates-may-2023.md",
-      "sha256": "30f46de5512b62f644ccb6ced9a6483d470a7fb8eb092ab09a30bc746587660b",
-      "size": 498
-    },
-    {
-      "url": "https://www.anthropic.com/research/circuits-updates-sept-2024",
-      "status": "success",
-      "path": "anthropic/blog/research/circuits-updates-sept-2024.md",
-      "sha256": "9906849bf8f7e8ae62ac4d7d5319165216795df13fc3691209066d0886a241c6",
-      "size": 686
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-4-cyber",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-4-cyber.md",
-      "sha256": "8c738e71c45f78e4822d10244175f2441ae2e6ac69c78d0dcb29820028ca50f8",
-      "size": 1384
-    },
-    {
-      "url": "https://www.anthropic.com/research/Claude-accelerates-protein-design",
-      "status": "success",
-      "path": "anthropic/blog/research/Claude-accelerates-protein-design.md",
-      "sha256": "7f0573d40f57f08d8781493bdaafae5c22536f4d5c0f4a62c94071beea41eb40",
-      "size": 23105
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-black-hole-physics",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-black-hole-physics.md",
-      "sha256": "c023b6ec8219d21c630b0e8a57316f882bd4ca563dd834d39bb93fca450ee6c3",
-      "size": 30487
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-character",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-character.md",
-      "sha256": "95c82ea7b4d486b3d95ef3617f2deb0aeb482f187838beb422437f5fbcbb5e0a",
-      "size": 10218
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-code-auto-mode",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-code-auto-mode.md",
-      "sha256": "c371b56da6d39ebc2ec44dbc8a7746a24772880ba7b7fe829b1033196d8870c7",
-      "size": 22860
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-code-best-practices",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-code-best-practices.md",
-      "sha256": "6916066d7495ed45c914f3e51fb17d9d2be5490b71b756e17feecb34742ba405",
-      "size": 27276
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-code-expertise",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-code-expertise.md",
-      "sha256": "c306a87a5129e9e0062b9478621fdd27142b3c984a6c708a1bd2d385fdfb2855",
-      "size": 27443
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-code-sandboxing",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-code-sandboxing.md",
-      "sha256": "baa9b72dcbe3f08d1ce8d9c3206382e6920f8ea30d1ec5204c5b43ef1fdfa3d1",
-      "size": 7812
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-discovers-novel-enzyme-system",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-discovers-novel-enzyme-system.md",
-      "sha256": "bd14335d0437a214f1d2de47ba9f48c806bb5f8e4fc1d79d549b3232ef54494a",
-      "size": 10334
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-electronics-design",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-electronics-design.md",
-      "sha256": "047767a3787dd2bc597bfe564bea36b7097f3dcd1300dbdc99b3f03e0b9d9cf4",
-      "size": 13242
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-personal-guidance",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-personal-guidance.md",
-      "sha256": "ebf8338d9503144e765c28e417242d17bc814833d4166d5e96ab4839b86fae23",
-      "size": 13891
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-plays-robotics",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-plays-robotics.md",
-      "sha256": "3a416f1ec2fb8fd49597984fc1cad6fa03b2190eae0d6072dc0cdeb664b5bd1e",
-      "size": 56135
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-scorpion-toxin-binder-design",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-scorpion-toxin-binder-design.md",
-      "sha256": "03eb35cfd2f56bf56b8efde4e0b4cab2bacca3312e08747d689a0f486d0dd8ce",
-      "size": 16477
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-shaped-science",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-shaped-science.md",
-      "sha256": "ef0bae9c3f4112a14b8aa522caaa2b66bdae8449e659ede42573526171a27b84",
-      "size": 28068
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-think-tool",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-think-tool.md",
-      "sha256": "d7b6668d111b1413c1771c6e0e2cef8ce0e667b2e927bb4ab3f93e3e59c116b3",
-      "size": 12336
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-uplifts-biomolecular-modeling.md",
-      "sha256": "9731cfccab301605125ef563e10249c052460201928fb8706e9533ed1c2c8849",
-      "size": 13924
-    },
-    {
-      "url": "https://www.anthropic.com/research/claude-values-models-languages",
-      "status": "success",
-      "path": "anthropic/blog/research/claude-values-models-languages.md",
-      "sha256": "c7cbc2392dc31b77d454718c6f8cb32edcf8eb67578ce6b4363621e13e02debd",
-      "size": 23393
     },
     {
       "url": "https://www.anthropic.com/research/clio",
@@ -24607,8 +23949,8 @@
       "url": "https://claude.com/docs/claude-science-in-claude/your-own-compute",
       "status": "success",
       "path": "anthropic/claude/claude-science-in-claude/your-own-compute.md",
-      "sha256": "fd6f2a8920ad416a31c41d8ae29c5f328895386d0156a7d285de1120b5645993",
-      "size": 26299
+      "sha256": "778972c89bd3a133d0a0f5706e1bb168252e839b1b8ea0a7c59a2e1fc35a3004",
+      "size": 26755
     },
     {
       "url": "https://claude.com/docs/claude-science/admin-controls",
@@ -26448,15 +25790,15 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-hooks",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/admin-console-claude-code-hooks.md",
-      "sha256": "cd923b1d749f5fc0931f668f59fa2454cc61ee5e8bb3fe01dee11de0f8646b5d",
-      "size": 12372
+      "sha256": "28706f1561d3268060d8e2577b639ae09558969625bd5a08575c47c31756ffd5",
+      "size": 12380
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/admin-console-claude-code-reference.md",
-      "sha256": "1581692f578cf104e3f104f8e922f7ad799b13287e37be500d82b85ea37c60a1",
-      "size": 68237
+      "sha256": "36bdfd46fe2e1c4763a803576429d3aea8df5a5b687336de8f769484ef47a980",
+      "size": 68245
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/admin-console-data",
@@ -26483,15 +25825,15 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/auto-mode",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/auto-mode.md",
-      "sha256": "b381c46171e8a68cdaf74157ae8537ad4d2ffc8165e7d452020ca905f58d3836",
-      "size": 18062
+      "sha256": "a2dbd2d9509976e0e1fc819ae3a4ed08a02264034f1a83d9d4e340bebb0fbd0a",
+      "size": 17893
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/bedrock",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/bedrock.md",
-      "sha256": "a69138030ad5664174a3fa73455a1a84b339ec7b43168054f6d77c9468745589",
-      "size": 35141
+      "sha256": "7118e5355c5a568d125250b97ed3f552793b492ece97ad716192dc99c518af49",
+      "size": 35142
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/bootstrap",
@@ -26539,8 +25881,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/code",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/code.md",
-      "sha256": "6a17023c9e1650ac22c84e0f8f21e072175eddc51f79ac38980a9d2367242d77",
-      "size": 20150
+      "sha256": "1fc0be23300c5eb4df868dc817d07d0b84b049618460201b0efb2a0dfaca5112",
+      "size": 20343
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/code-keys",
@@ -26553,15 +25895,22 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/code-launcher",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/code-launcher.md",
-      "sha256": "aa145c6beff37a2f51b3ef99b94531572c2235ce784b035569e5e6a6a4836235",
-      "size": 15408
+      "sha256": "84cc35641257e09f5ba6a0ae6869ca5a5880647d636f68c552ee67ad06930077",
+      "size": 15318
+    },
+    {
+      "url": "https://claude.com/docs/third-party/claude-desktop/code-managed-settings",
+      "status": "success",
+      "path": "anthropic/claude/third-party/claude-desktop/code-managed-settings.md",
+      "sha256": "ca85b5147dab9f95d9cd0984e6273f9e9f79c4de43e18800de3a9a140fd0f167",
+      "size": 6164
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/code-mods",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/code-mods.md",
-      "sha256": "c61f21eaaa2ee2c68dfa543b7accb3b14aba8548a9300d057c2791af89ba41d1",
-      "size": 7803
+      "sha256": "e97397bcd725267a8446153b93944242ed23c6ed2de02329b2f64f49a9049a0d",
+      "size": 7022
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/code-policy-status",
@@ -26581,8 +25930,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/configuration",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/configuration.md",
-      "sha256": "374b535f965f5912787e7ce8f2eddcc97783e42cece202751ae5430a544478f8",
-      "size": 243711
+      "sha256": "ad00432c39f4029f4ca857e8cac19f885609d6810c86ea23d009b71311fd2f71",
+      "size": 239234
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/configuration-changelog",
@@ -26595,8 +25944,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/configuration-format",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/configuration-format.md",
-      "sha256": "b74daaf83be09dd1cb8ea2a1690015010b351406ec1a22fe5861dd84e3f2fe27",
-      "size": 16689
+      "sha256": "f94562617d9c3084259d5ee1cda0e649dd4ceef904fdc2f0d361cf4a32cda8aa",
+      "size": 16691
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/connectors-box",
@@ -26665,8 +26014,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/data-storage",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/data-storage.md",
-      "sha256": "8dbe33a67f79ed8dc26717cef2825cc39ac28f068a7e6c9c825663dfbc8267f9",
-      "size": 71905
+      "sha256": "bf44992dba9600d3e297c5538c8c398586c5b0774981e5a9e3dd0da2caa8831a",
+      "size": 71837
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/design-and-slides",
@@ -26686,8 +26035,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/extensions",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/extensions.md",
-      "sha256": "e6d04cdb4d48eda5b7cec34c71079c3ef9a0fe668008ff680a53041a4a56b4bb",
-      "size": 29315
+      "sha256": "a9521b31a78f03e6f04630a30cb061d45624c2806b3d836142f7f1e09d6b7015",
+      "size": 29226
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/feature-matrix",
@@ -26714,8 +26063,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/gateway",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/gateway.md",
-      "sha256": "2148856d7a416913813581ee72c8905f3b5545e166df1a9a32f45a24c8989893",
-      "size": 33348
+      "sha256": "00d5a7ba7e5befefeb0fce1b87affa605293a6976895d7e2f035ddcafd4b1f2d",
+      "size": 32732
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/gateway-auto-mode",
@@ -26728,15 +26077,15 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/gateway-context-window",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/gateway-context-window.md",
-      "sha256": "29a5e2839d23737437bd726d10917d4582fe836134d69e0270a894780645123a",
-      "size": 8250
+      "sha256": "ddb58375b0605d9f0c2d46568146b468278d03444194f51799a9a7f06447d9d8",
+      "size": 7747
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/gateway-requirements",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/gateway-requirements.md",
-      "sha256": "4f5198f4432d706c529208c713c22441661f0c23c9e5be582d5ebe65d46e7e83",
-      "size": 17048
+      "sha256": "6b3d5516849882f5b829cb7514cf435d8a12649600e8696cdaf86a91aced8a99",
+      "size": 16796
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/gateway-spend-limits",
@@ -26770,8 +26119,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/hooks",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/hooks.md",
-      "sha256": "65df661887537dc5ba7c8999d42a57129a79013099c29228e19ba69aeeb91e44",
-      "size": 13807
+      "sha256": "032e86d45ea33ecf1be993b85ef2f06b8a6d50b080320c7042161e85c8a4ad6c",
+      "size": 13178
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/import",
@@ -26819,8 +26168,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/managed-mcp-servers",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/managed-mcp-servers.md",
-      "sha256": "2630dee4627d93f6052826232a9356b36b11a04f2ce0032ecff0cee9fefd418a",
-      "size": 17575
+      "sha256": "0f63658899bf401c241bab92b280791d838ee850ecc2c84400c72b2c84ebb3f7",
+      "size": 17606
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/mantle",
@@ -26833,22 +26182,22 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/mcp-sign-in",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/mcp-sign-in.md",
-      "sha256": "aa868bc2eeb53156b537e0333cf77b1a6fb5d56ac9bd41628117320ba8c4ca3c",
-      "size": 23659
+      "sha256": "5b16170f0f48964f48a306d1052d81b58429d34d9fb76a8ccf8650610f6c9a44",
+      "size": 23678
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/mdm",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/mdm.md",
-      "sha256": "4943bbaccb1b30386dd60505d23ce45d4591a8397597a48296e5e0cbc24f484d",
-      "size": 27518
+      "sha256": "11b705da6c54c873dbf0fa28d59f06028b0e63959b08bd0ad23222c804987ebf",
+      "size": 27492
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/models",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/models.md",
-      "sha256": "7d7bbf1f756bd52c97f05407c352fd394b43a6fd1ec6bfa3442a62c54e47789a",
-      "size": 15675
+      "sha256": "eed775c940b6fc208138e5c8e583f4b95c3068b435b93cc2dee4aaa3a2162de8",
+      "size": 15704
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/move-to-claude-enterprise",
@@ -26868,8 +26217,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/network-proxy",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/network-proxy.md",
-      "sha256": "cc5479a188c3ec398437d2ef4e75b3b21b92770e5e1d7bf405c3a2ca00bf031f",
-      "size": 32607
+      "sha256": "e44e1c49c3a7e15e4489222191ba2186be0d4ea1f75fcb5070da926c3b7bd0b8",
+      "size": 31803
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/offline-installation",
@@ -26896,8 +26245,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/overview",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/overview.md",
-      "sha256": "8700eb814cc0ebd9f929f5f999307f3925e6c351b2a361cf828ab53bf1206031",
-      "size": 17573
+      "sha256": "38038cb34d51f93ad4661e352e892c57692f2b65a87bce08014bb9c3ba3d875f",
+      "size": 17541
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/plugin-marketplaces",
@@ -26921,11 +26270,18 @@
       "size": 10084
     },
     {
+      "url": "https://claude.com/docs/third-party/claude-desktop/security-profiles",
+      "status": "success",
+      "path": "anthropic/claude/third-party/claude-desktop/security-profiles.md",
+      "sha256": "98d7d7665e681655cdd7b243f1295d0f3c7c54ee6073128c0ff80b678b6f8fea",
+      "size": 7770
+    },
+    {
       "url": "https://claude.com/docs/third-party/claude-desktop/ssh-access",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/ssh-access.md",
-      "sha256": "a8b2b2e2f93d827ae1c08908ee3c000fad9addd69bcb2132db843ef09519b20b",
-      "size": 23759
+      "sha256": "d972ac25eed34bd31c299984a2bdeb06b9e48a7044c9717b198cf9082ccc0e65",
+      "size": 22950
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/ssh-bedrock",
@@ -26945,8 +26301,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/ssh-disconnects",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/ssh-disconnects.md",
-      "sha256": "0c7927d5cfbb60b359be4c1f8fc163e7db1e569ea8754f932f82eef0737e7fff",
-      "size": 23341
+      "sha256": "ccbc5b0ebd01628d1db70781453a65e2d2cd29c5668a0b57f42983aabbc79f2c",
+      "size": 23190
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/ssh-hosts",
@@ -26959,8 +26315,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/ssh-plugins",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/ssh-plugins.md",
-      "sha256": "ec18090ab563376ce59f4ce1f080b444c65b847d308709ffea40b50ea7c74633",
-      "size": 18844
+      "sha256": "84322367d77447f6ba0fb66940397c002a5e2c87d5b56252511035ab91089d79",
+      "size": 18504
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/ssh-policy",
@@ -27001,8 +26357,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/telemetry",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/telemetry.md",
-      "sha256": "80ee87bac9ecde5c822eb1e69ca2b94de727cd76e5ed3f86118dd64841ba9057",
-      "size": 24370
+      "sha256": "40566b07560d37260229bb26d8e927058681e32ff6fc3166817a98dbcff901b0",
+      "size": 24358
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/telemetry-edr-events",
@@ -27015,8 +26371,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/telemetry-export",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/telemetry-export.md",
-      "sha256": "3a6a802920bf872d3c5e3519ccbe60e984084fafa994cd9629b8f3f8caae9bd7",
-      "size": 23818
+      "sha256": "8b5783f83f8e7e688afb64c42181a046a338849b9d8ce44b79dae632ae23a6f5",
+      "size": 23858
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/unified-claude",
@@ -27043,15 +26399,15 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/vertex",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/vertex.md",
-      "sha256": "e6df1bbb2d490faf9a5a3b5ec84baa6da5e8d4787112647c15894a012a89bc62",
-      "size": 34910
+      "sha256": "3b3a4d7820962f6a6ed9af358ec1642268a12d969e6d24d6f5ff7d031985c7e7",
+      "size": 35006
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/web-tools",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/web-tools.md",
-      "sha256": "3cd64de619bb23b2e5a847b2e84dbbbed31a7ca31d4af2657c51a78bb4461b4a",
-      "size": 32003
+      "sha256": "9fab67dfcfac935b116f76b54ad4a67360d7267584ebc94fc134bf3ef6eda88d",
+      "size": 31997
     },
     {
       "url": "https://code.claude.com/docs/en/slack",
@@ -48365,8 +47721,8 @@
       "url": "https://docs.z.ai/devpack/teamplan",
       "status": "success",
       "path": "zai/devpack/teamplan.md",
-      "sha256": "cd045213a9b777d8c17f5c38cce600157ff89e20be69e94f0879b8df5b52032d",
-      "size": 12004
+      "sha256": "7be2b40adb4f506af8fcce7f93b9bb71ff7c0482b039ed670c5c069c9dd32d19",
+      "size": 12015
     },
     {
       "url": "https://docs.z.ai/devpack/quick-start",
@@ -48400,8 +47756,8 @@
       "url": "https://docs.z.ai/devpack/notice/usage-revision",
       "status": "success",
       "path": "zai/devpack/notice/usage-revision.md",
-      "sha256": "6e5b032c75e08bc4c2fd2628dee5d25912e0f0ef9887fe110bcdff449c8e82c6",
-      "size": 9392
+      "sha256": "3a2b2f75dd5e44536885aa60063ac2f69385ea014f0632b617ec59ec817131a3",
+      "size": 9403
     },
     {
       "url": "https://docs.z.ai/devpack/resources/memory-mechanism",
@@ -56905,8 +56261,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/.github/ISSUE_TEMPLATE/get-help.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/.github/ISSUE_TEMPLATE/get-help.md",
-      "sha256": "0564934a87554ce50443860e73b7de5707601992a4b438f266fd6b0be5bc9b19",
-      "size": 891
+      "sha256": "78caca82a95e55580843bbe8c99335555c4c88105c14d89eb515185b4038c054",
+      "size": 800
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/.github/ISSUE_TEMPLATE/problem-report.md",
@@ -56919,8 +56275,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/.github/model-checks.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/.github/model-checks.md",
-      "sha256": "4489192a89ae6dfb5adc2224a506b9b7221f9a9870eaed15cf2e6af4189b13e4",
-      "size": 1803
+      "sha256": "4efd016d8d44e1b355e44f7748685b5d26affa6d680bc8a5912e1e0c204a9eca",
+      "size": 2831
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/.github/pull_request_template.md",
@@ -56940,22 +56296,22 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/AGENTS.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/AGENTS.md",
-      "sha256": "142eea9905ebbfef1e78462f75438152d689477a261c90dba82bef23d73e4847",
-      "size": 5670
+      "sha256": "39bf2097ade8490865728a0c38c6571ac096ef184de8537b54ba993da1433df7",
+      "size": 5689
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/CONTRIBUTING.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/CONTRIBUTING.md",
-      "sha256": "75305b970a2db8f85f3b4f97c7a46f85d8ff9242e935fcb472e808c676dbba1d",
-      "size": 9564
+      "sha256": "39dc9058dba58df762ab91e179f5c080e1eadee83a6d02e29d357afcd1c21879",
+      "size": 9839
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/README.md",
-      "sha256": "5eedb59be56dcec3edda5cfc024d9e8c46a49b397e84e96c66512dbb7f80190e",
-      "size": 1757
+      "sha256": "2233b19966ff6c91ff7b66cd47992b95e5f456d1a0959fbcfe1d879fab9e1efd",
+      "size": 1737
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/SECURITY.md",
@@ -56975,8 +56331,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/articles/gpt-oss-safeguard-guide.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/articles/gpt-oss-safeguard-guide.md",
-      "sha256": "1e4b89945d74aa27f794398a024ba9d642523cedfc9367313e529dd801ea001f",
-      "size": 32591
+      "sha256": "142b4b94f4633a32c070c05f4f710ba2d3c9d76b0c08630294dabaf16f23058c",
+      "size": 32595
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/articles/gpt-oss/build-your-own-fact-checker-cerebras.ipynb",
@@ -57017,15 +56373,15 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/articles/gpt-oss/verifying-implementations.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/articles/gpt-oss/verifying-implementations.md",
-      "sha256": "2739da26588a3705a13ea603baf2293149de0da8cb7e8637d2fe2187fbe0c6f1",
-      "size": 8159
+      "sha256": "ba72090112e331e7cbf1a58961f585c0545908d21e93aaecbc17e2a7f2a003d6",
+      "size": 8164
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/articles/openai-harmony.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/articles/openai-harmony.md",
-      "sha256": "8cc534d05bb9bd601b3d467c03e8bc22afdc5af596de58c8901360f1d01b36ef",
-      "size": 18342
+      "sha256": "feaf76373df0d73946f62816b6350093ad771bdc7773236750756b2400c46fa4",
+      "size": 18414
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/articles/per_run_spending_controller_responses_api.md",
@@ -57094,15 +56450,15 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_api/apps/github_issues/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_api/apps/github_issues/README.md",
-      "sha256": "bb11b6454ebfc901b9021e0d53c98a83e6ec3e76e6895bc17b66014705db3ec9",
-      "size": 8838
+      "sha256": "9d9b5b2cd0bd9007728e12e568215fa35f5fbe3dd69e48a196d1230cb93518c0",
+      "size": 9041
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_api/apps/sev_bot/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_api/apps/sev_bot/README.md",
-      "sha256": "efca2f0e32931ba3e430957a9eae21512b2bbdb21885f062e21cd89c44cadaf3",
-      "size": 18775
+      "sha256": "24de4ceafe180c6323a71d0ec78e246ebb531ffc67ad5b746716deea049e7f20",
+      "size": 19397
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_api/apps/sev_bot/runbooks/checkout-api.md",
@@ -57178,36 +56534,36 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_api/sandboxes/cloudflare/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_api/sandboxes/cloudflare/README.md",
-      "sha256": "f61e13519c2bb1496a4332bd745855c051624bc59b7f632be83ff4d3117de90c",
-      "size": 1264
+      "sha256": "2b18422ff022b5b131838f6b66f2ad7a522a2dca125d4321cca74e9df103853c",
+      "size": 1761
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_api/sandboxes/cloudflare/application_managed/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_api/sandboxes/cloudflare/application_managed/README.md",
-      "sha256": "0beaca29216bad6419327c11a65f174b39c3f109d8881644a855295ce0f5e609",
-      "size": 2476
+      "sha256": "dac7eafa9080eac1d0ce1b92afe5f7a3b2fa5c7d9321716fd14e3ffd7faa03fd",
+      "size": 2443
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_api/sandboxes/cloudflare/webhook_managed/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_api/sandboxes/cloudflare/webhook_managed/README.md",
-      "sha256": "acd5113aade9685ae49c7f59595a1314227b026df5746a8299839a3fae079e5c",
-      "size": 2846
+      "sha256": "befdd6ce0fcc1c0f5a09882ed09da5bb251bfaada6828b961befbda51a801155",
+      "size": 2778
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_api/sandboxes/databricks/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_api/sandboxes/databricks/README.md",
-      "sha256": "064ee81b03e4da92180c496c4c7eb26e3ffffa253b69715968b5f855a2d5e6bd",
-      "size": 7941
+      "sha256": "538e8165e24866dbfebabfa3af12b9ed48b5dbd73679dfff07abb85bc219698e",
+      "size": 7937
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_api/sandboxes/databricks/application_managed/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_api/sandboxes/databricks/application_managed/README.md",
-      "sha256": "ddaaa59ae2070c3c17240a374615c2243f30977cbb3fd82b3a27d9d6670dbff3",
-      "size": 3534
+      "sha256": "231ef883f71b158f253fe21ea3ce3949444e13ed36bfce940a1bd76bbd9af891",
+      "size": 3530
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_api/sandboxes/daytona/README.md",
@@ -57276,8 +56632,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_api/sandboxes/e2b/application_managed/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_api/sandboxes/e2b/application_managed/README.md",
-      "sha256": "fd42bec53aec7094f9d58d345ac693c1c4867b80ab0aabedeb4c9d1e4d3b6441",
-      "size": 1211
+      "sha256": "5d9727aff72d32fe1614f09ed3fabf7a8b2d29f04beac757fe563309d42b0c13",
+      "size": 1260
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_api/sandboxes/e2b/webhook_managed/README.md",
@@ -57332,8 +56688,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_api/sandboxes/vercel/application_managed/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_api/sandboxes/vercel/application_managed/README.md",
-      "sha256": "e73235afb11ce08e86f78e5bf5b3d15590a366fefd00390a1b1d9997ceacff11",
-      "size": 1463
+      "sha256": "c69c01eb1db2645d18801fd577ba4617288ccf0b89daa4a0967c020e12d2f042",
+      "size": 1467
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_api/sandboxes/vercel/webhook_managed/README.md",
@@ -57395,8 +56751,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_sdk/deployment_manager/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_sdk/deployment_manager/README.md",
-      "sha256": "5e2e22ef9c5ff7ab78baac52eda6358f1244df6590fc066f970f96307b3dd461",
-      "size": 4570
+      "sha256": "9ed4dcf5d9a269b46e4d93c3a9f7b8b47916f31ea1b90ea18358d50daab0f225",
+      "size": 5339
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_sdk/evidence_review/README.md",
@@ -57626,8 +56982,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/audio/duplex_voice_agent_evaluation/crawl_harness/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/audio/duplex_voice_agent_evaluation/crawl_harness/README.md",
-      "sha256": "d5acfb48e8da045940d330db005be5975d26653ff830608508ed1138a45d36d0",
-      "size": 13776
+      "sha256": "d6f302cfc27f79ce918560f99211ec0551a22b9589af558ac38df17d315f6bf8",
+      "size": 14534
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/audio/duplex_voice_agent_evaluation/docs/metrics-contract.md",
@@ -57717,15 +57073,15 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/azure/whisper.ipynb",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/azure/whisper.ipynb",
-      "sha256": "175fdf2d4d1709b1b274b7f2ae06f4cf587fd42bcdcc963dd30ec246f0d3fbe7",
-      "size": 7046
+      "sha256": "f1fce29b43d704e0221de269d4d2722bd887b2a1bfd7d7fc855fabede93d13f4",
+      "size": 7034
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/chatgpt/chatgpt_prompt_guide/chatgpt_prompt_guide.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/chatgpt/chatgpt_prompt_guide/chatgpt_prompt_guide.md",
-      "sha256": "30b75b330448b7149a90ad76efdb401f20bbd3a662a5a0843e568b1c055cb447",
-      "size": 25839
+      "sha256": "870257350d6d2875e2313ace9d90a7882b394003df60d87a4a270375a11179f2",
+      "size": 25847
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/chatgpt/daily_usage_limits/README.md",
@@ -57794,8 +57150,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/chatgpt/sharepoint_azure_function/Using_Azure_Functions_and_Microsoft_Graph_to_Query_SharePoint.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/chatgpt/sharepoint_azure_function/Using_Azure_Functions_and_Microsoft_Graph_to_Query_SharePoint.md",
-      "sha256": "883854990d14574331c1fef2d3e7b7f063ffe5fe1940f4af65369ac3b6afcbcf",
-      "size": 47991
+      "sha256": "36654d0371610e4632eae71c1f9b3054616483ff201f9f90935f98343541c310",
+      "size": 47468
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/chatgpt/sharepoint_site_access/sharepoint_site_access.md",
@@ -57826,6 +57182,13 @@
       "size": 10713
     },
     {
+      "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/codex/codex_prompting_guide.md",
+      "status": "success",
+      "path": "openai/github/openai-cookbook/examples/codex/codex_prompting_guide.md",
+      "sha256": "3245c7636dabc1334313eb464ef95bda1369278a491172eb83e130110e14d216",
+      "size": 9356
+    },
+    {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/codex/data/docs/getting_started_evals_pre_repair.ipynb",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/codex/data/docs/getting_started_evals_pre_repair.ipynb",
@@ -57850,8 +57213,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/codex/goals/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/codex/goals/README.md",
-      "sha256": "1eded57701f78145b7f0814d6e27155c4cc33afb4f027ca2f5f7f6f63566fa40",
-      "size": 3142
+      "sha256": "e28e74e63ccc030b672b0570da2942656e86e6416b63df780690e08d70c37e94",
+      "size": 3133
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/codex/iterating-development-workflows-with-codex.md",
@@ -57864,22 +57227,22 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/codex/iterative_repair/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/codex/iterative_repair/README.md",
-      "sha256": "ce8a3bdbfd802097df1738a69a8e00ae2cfa5e6b0c2ad62e7b107e60671c5a74",
-      "size": 3096
+      "sha256": "4352625f0268f11368b2229bf87040aacd6097c97a3b5118af3cd50b9fcc7d77",
+      "size": 3092
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/codex/prompting/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/codex/prompting/README.md",
-      "sha256": "8b221ef81e3223a4913d7727075df017f583bd869218508d93b0e7d36e9154e7",
-      "size": 2730
+      "sha256": "1955ac8e9c38b5c3cf638bfbfec5104483da221241b1db29d9614986dcb97067",
+      "size": 2721
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/codex/reporting_parity/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/codex/reporting_parity/README.md",
-      "sha256": "eb42c7208c3ac5e06ca82c92a3918eed0d3bac6b6ca0e145dcd05b6cccbf70d4",
-      "size": 3297
+      "sha256": "d33fbc1bad538ac7990b338ea88ddcfe30aa9aef12d59b7fb0e574f2cf32c72b",
+      "size": 3293
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/codex/secure_quality_gitlab.md",
@@ -57899,8 +57262,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/codex/workflow_review/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/codex/workflow_review/README.md",
-      "sha256": "261ba469af97c65140749f4850b8c1a17925bdf3f97c606cea2111df4c056cfa",
-      "size": 2983
+      "sha256": "5044f3f746b6f3a91a206b9151d5d4dec5363df17ebad099b37bc0feb52fb7a2",
+      "size": 2979
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/completions_usage_api.md",
@@ -58036,27 +57399,6 @@
       "size": 2393
     },
     {
-      "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/gpt-5/codex_prompting_guide.md",
-      "status": "success",
-      "path": "openai/github/openai-cookbook/examples/gpt-5/codex_prompting_guide.md",
-      "sha256": "3d83a57a200f369e861c7b3f819ff268d1d605111aa71c34132b826e8eebe837",
-      "size": 9027
-    },
-    {
-      "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/gpt-5/personalities/README.md",
-      "status": "success",
-      "path": "openai/github/openai-cookbook/examples/gpt-5/personalities/README.md",
-      "sha256": "c168e87045261952bce5cc7de4ba1e5a931df89c9a1fb9311503b6a6ecc287bd",
-      "size": 2794
-    },
-    {
-      "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/gpt-5/prompt_personalities.md",
-      "status": "success",
-      "path": "openai/github/openai-cookbook/examples/gpt-5/prompt_personalities.md",
-      "sha256": "7dc72c849a1adcc781d97e8cf008fbbb0acb49313491b9900176158649539c94",
-      "size": 4575
-    },
-    {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/gpt_live_guardrails/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/gpt_live_guardrails/README.md",
@@ -58144,8 +57486,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/README.md",
-      "sha256": "3e14f19564bff70760f71d28e8a25747ed672a564ef18a80a9f894bc70eb3449",
-      "size": 36858
+      "sha256": "1720938b4f45f658b084d25651cb37eb69e95364f8d1652c7c67e059bbc324a4",
+      "size": 36842
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-evaluation.md",
@@ -58235,7 +57577,7 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/partners/harness_aware_plugin_evals/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/partners/harness_aware_plugin_evals/README.md",
-      "sha256": "3f9c52e8b15a1eb862cdd7a4b8cd2e7bd6d2aee85f429b410a77723aa91e197a",
+      "sha256": "f9fe9991ea92e4d7eb7a37dbed5b468bb36f575bddcbbc7c13e90428b2df622d",
       "size": 4373
     },
     {
@@ -58295,6 +57637,20 @@
       "size": 8300
     },
     {
+      "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/prompting/personalities/README.md",
+      "status": "success",
+      "path": "openai/github/openai-cookbook/examples/prompting/personalities/README.md",
+      "sha256": "ea8590bea67460bf1a60aeaab274d328498a17dbb5461a6b3411fe718667a9b6",
+      "size": 2798
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/prompting/prompt_personalities.md",
+      "status": "success",
+      "path": "openai/github/openai-cookbook/examples/prompting/prompt_personalities.md",
+      "sha256": "41a444fc9875d900bd967587f79991d4c1a2f0c0e8cd9da688cfc44d68888c71",
+      "size": 4591
+    },
+    {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/responses/run_budget/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/responses/run_budget/README.md",
@@ -58319,8 +57675,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/vector_databases/oracle_db/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/vector_databases/oracle_db/README.md",
-      "sha256": "f367fb9e73bfde56107ea40552185affd098a28587557cda21173dcb4cebacbe",
-      "size": 6216
+      "sha256": "35c0198dce56e2a36c06768a29d4997e083f32a04d7d86c418728908ad102526",
+      "size": 6212
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/vector_databases/oracle_db/deep_research_openai_agents.ipynb",
@@ -58354,8 +57710,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/voice_solutions/realtime_translation_guide/twilio-translation-demo/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/voice_solutions/realtime_translation_guide/twilio-translation-demo/README.md",
-      "sha256": "877da3f57ecd2294639d5f0cec3f99eb09062967c79f06b45269cf9d5b56a878",
-      "size": 5934
+      "sha256": "eb7b69ae6cc6d2d62030ee4adbe26000bb46490593ee7f840accc55e0efa83dd",
+      "size": 6145
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-python/main/.github/codex/prompts/python-version-review.md",
@@ -59333,8 +58689,384 @@
   ],
   "failures": [
     {
+      "url": "https://www.anthropic.com/news/100k-context-windows",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/2026-us-midterms",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/2026-usage-policy-update",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/2028-ai-leadership",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/3-5-models-and-computer-use",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/a-new-initiative-for-developing-third-party-model-evaluations",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/accenture-aws-anthropic",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/accenture-embedded-evaluation",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/acquires-vercept",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/activating-asl3-protections",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/advancing-claude-for-education",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/advancing-claude-for-financial-services",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/AI-enabled-cyber-threats-mitre-attack",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/ai-for-science-program",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/alberta-government-claude-cybersecurity",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/an-ai-policy-tool-for-today-ambitiously-invest-in-nist",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/announcements",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-accenture-partnership",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-achieves-iso-42001-certification-for-responsible-ai",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-acquires-bun-as-claude-code-reaches-usd1b-milestone",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-acquires-stainless",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-amazon",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-amazon-trainium",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-and-iceland-announce-one-of-the-world-s-first-national-ai-education-pilots",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-appoints-irina-ghose-as-managing-director-of-india",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-bcg",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-codepath-partnership",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-cyber-mission",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-economic-index-connector",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-expands-global-leadership-in-enterprise-ai-naming-chris-ciauri-as-managing-director-of",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-higher-education-initiatives",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-infosys",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-institute-agenda",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-kpmg",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-nec",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-partners-with-allen-institute-and-howard-hughes-medical-institute",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-partners-with-google-cloud",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-partners-with-menlo-ventures-to-launch-anthology-fund",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-partners-with-the-university-of-chicago-s-becker-friedman-institute-on-ai-economic",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/news/anthropic-partners-with-u-s-national-labs-for-first-1-000-scientist-ai-jam",
+      "error": "HTTP 429"
+    },
+    {
       "url": "https://www.anthropic.com/research/a-mathematical-framework-for-transformer-circuits",
       "error": "extraction produced no usable content"
+    },
+    {
+      "url": "https://www.anthropic.com/research/aligning-claude",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/alignment-assessment-ukaisi",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/alignment-faking",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/anthropic-economic-index-insights-from-claude-sonnet-3-7",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/anthropic-economic-index-september-2025-report",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/anthropic-education-report-how-university-students-use-claude",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/anthropic-interviewer",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/anthropic-public-record",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/april-23-postmortem",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/assistant-axis",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/attack-navigator",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/attack-surface-reduction",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/auditing-hidden-objectives",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/automated-alignment-researchers",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/biorisk",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/bloom",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/building-ai-cyber-defenders",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/building-c-compiler",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/circuits-updates-april-2024",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/circuits-updates-august-2024",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/circuits-updates-july-2024",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/circuits-updates-june-2024",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/circuits-updates-may-2023",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/circuits-updates-sept-2024",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-4-cyber",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/Claude-accelerates-protein-design",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-black-hole-physics",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-character",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-code-auto-mode",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-code-best-practices",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-code-expertise",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-code-sandboxing",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-discovers-novel-enzyme-system",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-electronics-design",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-personal-guidance",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-plays-robotics",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-scorpion-toxin-binder-design",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-shaped-science",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-think-tool",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling",
+      "error": "HTTP 429"
+    },
+    {
+      "url": "https://www.anthropic.com/research/claude-values-models-languages",
+      "error": "HTTP 429"
     },
     {
       "url": "https://www.anthropic.com/research/in-context-learning-and-induction-heads",
@@ -62360,11 +62092,11 @@
     }
   ],
   "summary": {
-    "total": 9231,
-    "downloaded": 8475,
+    "total": 9233,
+    "downloaded": 8383,
     "skipped": 0,
-    "failed": 3,
+    "failed": 97,
     "dead": 753,
-    "success_rate": 100.0
+    "success_rate": 98.9
   }
 }

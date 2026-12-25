@@ -92,7 +92,7 @@ Plans are not switched automatically. You must subscribe or switch manually.
 
 > [!NOTE]
 >
-> **Limited-Time Offer:** From November 24 to December 24, all usage of GLM-5.3-Flash will be charged at 50% of the original quota consumption rate, effectively doubling your available quota.
+> **Limited-Time Offer:** From November 24, 2026 to January 31, 2027, all usage of GLM-5.3-Flash will be charged at 50% of the original quota consumption rate, effectively doubling your available quota.
 
 ### Legacy Plan V2
 
