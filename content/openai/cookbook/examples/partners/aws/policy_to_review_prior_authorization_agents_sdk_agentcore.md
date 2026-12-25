@@ -4,7 +4,7 @@
 
 This notebook shows how to turn a sample prior authorization submission and public Centers for Medicare & Medicaid Services (CMS) policy documents into a cited assessment for a human payer reviewer. The application assesses each policy criterion and selects a review queue. It does not issue a coverage decision.
 
-You will use the OpenAI Agents SDK with OpenAI models on Amazon Bedrock, retrieve policy text from a Bedrock Managed Knowledge Base, validate the result in application code, and deploy the same Python application to Amazon Bedrock AgentCore Runtime. The notebook and its adjacent [`prior_authorization_agentcore`](https://github.com/openai/openai-cookbook/tree/41a9e8b467384d77989d50778895fa86c3e4c578/examples/partners/AWS/prior_authorization_agentcore/) support folder do not require the companion workshop or its user interface.
+You will use the OpenAI Agents SDK with OpenAI models on Amazon Bedrock, retrieve policy text from a Bedrock Managed Knowledge Base, validate the result in application code, and deploy the same Python application to Amazon Bedrock AgentCore Runtime. The notebook and its adjacent [`prior_authorization_agentcore`](https://github.com/openai/openai-cookbook/tree/01653852827fde157bd7318a99415785899492fb/examples/partners/AWS/prior_authorization_agentcore/) support folder do not require the companion workshop or its user interface.
 
 The member, submission, and clinical evidence are synthetic. The CMS pages are public sources, but their mapping to the sample payer policy is specific to this example and should not be used as coverage guidance. Only a qualified reviewer can record the final disposition.
 
@@ -34,7 +34,7 @@ The application has no local retrieval fallback. If the Knowledge Base returns n
 
 ## 1. Configure the environment
 
-You need Python 3.12, Node.js 20 or later, `npm`, `npx`, and short-lived AWS credentials. Clone the repository and run the notebook from the repository root or `examples/partners/AWS` so it can import the adjacent [`prior_authorization_agentcore`](https://github.com/openai/openai-cookbook/tree/41a9e8b467384d77989d50778895fa86c3e4c578/examples/partners/AWS/prior_authorization_agentcore/) folder. The AWS identity must be able to use the services enabled in the cells you choose to run: CloudFormation, Amazon S3, Bedrock Managed Knowledge Bases, OpenAI models on Amazon Bedrock, and AgentCore Runtime. The setup cell installs the pinned Python dependencies, including `pypdf` for the sample attachment. Managed Knowledge Bases are not available in every AWS Region; this notebook defaults to `us-east-1`.
+You need Python 3.12, Node.js 20 or later, `npm`, `npx`, and short-lived AWS credentials. Clone the repository and run the notebook from the repository root or `examples/partners/AWS` so it can import the adjacent [`prior_authorization_agentcore`](https://github.com/openai/openai-cookbook/tree/01653852827fde157bd7318a99415785899492fb/examples/partners/AWS/prior_authorization_agentcore/) folder. The AWS identity must be able to use the services enabled in the cells you choose to run: CloudFormation, Amazon S3, Bedrock Managed Knowledge Bases, OpenAI models on Amazon Bedrock, and AgentCore Runtime. The setup cell installs the pinned Python dependencies, including `pypdf` for the sample attachment. Managed Knowledge Bases are not available in every AWS Region; this notebook defaults to `us-east-1`.
 
 Set `AWS_REGION` and, when needed, `AWS_PROFILE`. Then choose one Knowledge Base setup:
 
@@ -765,7 +765,7 @@ print({
 
 ## 5. Generate the AgentCore application
 
-The next cells load the application files from the adjacent [`prior_authorization_agentcore/runtime_source`](https://github.com/openai/openai-cookbook/tree/41a9e8b467384d77989d50778895fa86c3e4c578/examples/partners/AWS/prior_authorization_agentcore/runtime_source/) folder and create a standalone Python project. The project contains Pydantic request and response models, an application-owned policy registry, Bedrock Managed Knowledge Base retrieval, the three-agent OpenAI Agents SDK workflow, and an AgentCore Runtime entry point.
+The next cells load the application files from the adjacent [`prior_authorization_agentcore/runtime_source`](https://github.com/openai/openai-cookbook/tree/01653852827fde157bd7318a99415785899492fb/examples/partners/AWS/prior_authorization_agentcore/runtime_source/) folder and create a standalone Python project. The project contains Pydantic request and response models, an application-owned policy registry, Bedrock Managed Knowledge Base retrieval, the three-agent OpenAI Agents SDK workflow, and an AgentCore Runtime entry point.
 
 The request supplies only a policy ID and version. The application loads the corresponding criteria, retrieves CMS text with payer, plan, service-code, status, and effective-date filters, and checks the returned policy ID, version, authority, URL, and score before it configures a model. The models do not select the Knowledge Base, policy, source documents, agent order, or coverage disposition.
 
