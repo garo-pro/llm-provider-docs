@@ -29,7 +29,7 @@ Curated resources are listed here with their canonical destination URLs.
 - [Support agent demo](https://github.com/openai/openai-support-agent-demo): Demo showing a customer support agent with a human in the loop.
 
 ## Cookbook
-- [Codex Prompting Guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide): Prompt a coding agent to edit a React component, compare two tools in the Responses API, and verify the result without running generated code.
+- [Codex Prompting Guide](https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide): Prompt a coding agent to edit a React component, compare two tools in the Responses API, and verify the result without running generated code.
 - [Fine-tuning with gpt-oss and Hugging Face Transformers](https://developers.openai.com/cookbook/articles/gpt-oss/fine-tune-transfomers): Authored by: Edward Beeching, Quentin Gallouédec, and Lewis Tunstall Large reasoning models like OpenAI o3 generate a chain-of-thought to improve the accuracy a
 - [How to run gpt-oss locally with Ollama](https://developers.openai.com/cookbook/articles/gpt-oss/run-locally-ollama): Want to get OpenAI gpt-oss running on your own hardware? This guide will walk you through how to use Ollama to set up gpt-oss-20b or gpt-oss-120b locally, to ch
 - [Modernizing your Codebase with Codex](https://developers.openai.com/cookbook/examples/codex/code_modernization): Find a rounding error with Codex, compare a new reporting job with a fixed reference, and plan a COBOL migration around parity tests.

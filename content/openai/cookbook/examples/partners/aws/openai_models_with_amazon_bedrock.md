@@ -1345,7 +1345,9 @@ human-review rule: Escalate to a human if the delay exceeds policy thresholds, t
 
 Model controls travel alongside the normal input. This request combines `reasoning.effort`, `service_tier`, `prompt_cache_key`, and `prompt_cache_retention` so you can see how operational controls and prompt-cache metadata appear in the same response schema as ordinary text output. Inspect `service_tier`, `cached_input_tokens`, reasoning token metadata, and total token usage.
 
-Note: This notebook uses `PROMPT_CACHE_RETENTION` instead of hard-coding `prompt_cache_retention`. The value is `in_memory` for `openai.gpt-5.4`, and `24h` for `openai.gpt-5.5` and later models because those models require extended prompt caching.
+This short request shows where to find cache usage. Section 7 compares two requests to check for reuse.
+
+This notebook uses `PROMPT_CACHE_RETENTION` instead of hard-coding `prompt_cache_retention`. The value is `in_memory` for `openai.gpt-5.4`, and `24h` for `openai.gpt-5.5` because that model requires extended prompt caching.
 
 
 ```python
@@ -1371,7 +1373,6 @@ try:
     control_text = output_text(control_response).strip()
     require(control_text, "Control response did not return text.")
     status = "pass" if control_summary.get("status") in {None, "completed"} else "warn"
-    record_check("Prompt caching", "pass" if control_summary.get("cached_input_tokens") is not None else "warn", control_summary)
     record_check("Service tier", "pass" if control_summary.get("service_tier") is not None else "warn", control_summary)
     record_check("Reasoning effort", status, control_summary)
     record_response("Service tier and prompt cache request", "text", control_text)
@@ -1379,7 +1380,7 @@ try:
     print_response_summary(control_summary)
     print_key_takeaway('Model controls travel with the same request as normal input, while returned metadata can vary by endpoint.')
 except Exception as exc:
-    handle_example_error(["Prompt caching", "Service tier", "Reasoning effort"], exc)
+    handle_example_error(["Service tier", "Reasoning effort"], exc)
 ```
 
 <div style="font-weight:600; margin:8px 0 4px;">Request shape</div>
@@ -3396,13 +3397,13 @@ Reason: In a regulated support workflow, requiring names, order IDs, and refund 
 
 ## 7. Use Prompt Caching
 
-Prompt caching improves latency and cost when requests share an exact static prefix.
+[Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html#prompt-caching-openai) can reduce input costs and latency by reusing matching prefixes of at least 1,024 tokens for `openai.gpt-5.4` and `openai.gpt-5.5`. Caching is automatic. Put stable instructions first and the customer question last. If the question changes, the earlier policy text can still be eligible for reuse.
 
 ### 7.1 Compare Two Cache-Keyed Requests
 
-This cell places stable BrightCart policy text at the beginning of the input, sends the same request twice with a `prompt_cache_key`, and compares token metadata. Inspect `cached_input_tokens` on the second response when the endpoint returns cache details.
+Send the same BrightCart policy and question twice. A shared `prompt_cache_key` helps route related requests, but even identical requests can miss the cache. The first request can also hit a cache populated by an earlier run.
 
-Note: `PROMPT_CACHE_RETENTION` is selected from the active `MODEL_ID`. It uses `24h` for `openai.gpt-5.5` and later models, and `in_memory` for `openai.gpt-5.4`.
+Check `usage.input_tokens_details.cached_tokens`, shown here as `cached_input_tokens`. A positive count on the second request shows how many input tokens Bedrock reused. Zero means a cache miss. The comparison reports `warn` if either request fails to complete or the usage data can’t confirm the result.
 
 
 ```python
@@ -3431,8 +3432,6 @@ cache_input = [
     {"role": "system", "content": stable_support_policy},
     {"role": "user", "content": "Draft a two-sentence agent reply for Maya Chen about delayed replacement order ORDER-8831."},
 ]
-estimated_cache_input_words = len(json.dumps(cache_input).split())
-require(estimated_cache_input_words > 2048, f"Prompt-cache input should be over 2048 words; found {estimated_cache_input_words}.")
 cache_payload = {
     "model": MODEL_ID,
     "input": cache_input,
@@ -3442,40 +3441,61 @@ cache_payload = {
     "store": False,
 }
 
+
+def send_cache_request(payload: dict[str, Any]) -> dict[str, Any]:
+    # Inspect the original usage values before the SDK converts them to typed fields.
+    response = call_with_retries(
+        "responses.create", client.responses.with_raw_response.create, **payload
+    )
+    return response.http_response.json()
+
+
+def describe_cache_reuse(first: dict, second: dict) -> tuple[str, str]:
+    """Report the second request's cache usage without assuming the first was cold."""
+    if any(summary["status"] != "completed" for summary in (first, second)):
+        return "warn", "Cache comparison unavailable. Both requests must complete."
+
+    totals = (first["input_tokens"], second["input_tokens"])
+    if any(type(total) is not int or total < 1024 for total in totals):
+        return "warn", "Check that both requests report at least 1,024 input tokens."
+
+    cached = second["cached_input_tokens"]
+    total = second["input_tokens"]
+    if type(cached) is not int or not 0 <= cached <= total:
+        return "warn", "The second request has missing or inconsistent cache usage."
+    if cached == 0:
+        return "miss", "Cache miss. The second request reused no input tokens despite the identical prefix."
+    return "hit", f"Cache hit. The second request reused {cached:,} of {total:,} input tokens."
+
+
 print_request_shape(cache_payload)
-print_labeled_json("Prompt-cache input size", {"estimated_input_words": estimated_cache_input_words, "target_minimum_tokens": 2048})
 try:
-    cache_response_1 = create_response(**cache_payload)
-    cache_response_2 = create_response(**cache_payload)
+    cache_response_1 = send_cache_request(cache_payload)
+    cache_response_2 = send_cache_request(cache_payload)
     cache_summary_1 = summarize_response(cache_response_1)
     cache_summary_2 = summarize_response(cache_response_2)
     cache_comparison = pd.DataFrame([
         {
-            "request": "first",
-            "input_tokens": cache_summary_1.get("input_tokens"),
-            "cached_input_tokens": cache_summary_1.get("cached_input_tokens"),
-            "output_tokens": cache_summary_1.get("output_tokens"),
-            "total_tokens": cache_summary_1.get("total_tokens"),
-        },
-        {
-            "request": "second",
-            "input_tokens": cache_summary_2.get("input_tokens"),
-            "cached_input_tokens": cache_summary_2.get("cached_input_tokens"),
-            "output_tokens": cache_summary_2.get("output_tokens"),
-            "total_tokens": cache_summary_2.get("total_tokens"),
-        },
-    ])
-    record_check("Prompt caching", "pass" if cache_summary_2.get("cached_input_tokens") is not None else "warn", {"first": cache_summary_1, "second": cache_summary_2})
+            "request": label,
+            "input_tokens": summary["input_tokens"],
+            "cached_input_tokens": summary["cached_input_tokens"],
+            "output_tokens": summary["output_tokens"],
+            "total_tokens": summary["total_tokens"],
+        }
+        for label, summary in [("first", cache_summary_1), ("second", cache_summary_2)]
+    ], dtype=object)
+    cache_status, cache_detail = describe_cache_reuse(cache_summary_1, cache_summary_2)
     cache_reply = output_text(cache_response_2).strip()
     record_response("Prompt-cache token comparison", "table", cache_comparison)
-    record_response("Cached support-policy reply", "text", cache_reply)
+    record_response("Second support-policy reply", "text", cache_reply)
 
     print_labeled_text("Result", cache_reply)
     print_labeled_json("First request summary", cache_summary_1)
     print_labeled_json("Second request summary", cache_summary_2)
     print_label("Response summary")
     display_wrapped_table(cache_comparison, max_col_width_px=260)
-    print_key_takeaway('cached_input_tokens is the metadata field to inspect for prompt-cache reuse.')
+    print_key_takeaway(cache_detail)
+    record_check("Prompt caching", cache_status, cache_detail)
 except Exception as exc:
     handle_example_error("Prompt caching", exc)
 ```
@@ -3516,14 +3536,6 @@ except Exception as exc:
     </tr>
   </tbody>
 </table>
-
-<div style="border:1px solid #d0d7de; border-radius:6px; margin:8px 0; overflow:hidden; font-size:13px;">
-      <div style="padding:6px 8px; font-weight:600;">Prompt-cache input size</div>
-      <div style="padding:8px; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.45;">{
-  "estimated_input_words": 3016,
-  "target_minimum_tokens": 2048
-}</div>
-    </div>
 
 <div style="border:1px solid #d0d7de; border-radius:6px; margin:8px 0; overflow:hidden; font-size:13px;">
       <div style="padding:6px 8px; font-weight:600;">Result</div>
@@ -3596,7 +3608,7 @@ except Exception as exc:
   </tbody>
 </table>
 
-<div style="border-left:4px solid #1f6feb; padding:6px 10px; margin:8px 0;"><strong>Key takeaway:</strong> cached_input_tokens is the metadata field to inspect for prompt-cache reuse.</div>
+<div style="border-left:4px solid #1f6feb; padding:6px 10px; margin:8px 0;"><strong>Key takeaway:</strong> Cache miss. The second request reused no input tokens despite the identical prefix.</div>
 
 ## 8. Run Background Work
 
@@ -4094,11 +4106,6 @@ print_response_gallery()
       <td>{"id": "resp_cvhvh7y5ghwrpa35snvk4bzgcgthgxp4tgwkllmf5mrhs7dikfia", "model": "openai.gpt-5.4", "status": "completed", "output_item_types": ["message"], "input_tokens": 198, "output_tokens": 109, "total_tokens": 307, "cached_input_tokens": 0, "reasoning_output_tokens": 0, "service_tier": "default"}</td>
     </tr>
     <tr>
-      <td>Prompt caching</td>
-      <td>pass</td>
-      <td>{"id": "resp_q4akwbeynfwfwnt5i4tdwkpcgsffdu4lqvng7lnwaob53opswvwq", "model": "openai.gpt-5.4", "status": "completed", "output_item_types": ["reasoning", "message"], "input_tokens": 183, "output_tokens": 91, "total_tokens": 274, "cached_input_tokens": 0, "reasoning_output_tokens": 34, "service_tier": "default"}</td>
-    </tr>
-    <tr>
       <td>Service tier</td>
       <td>pass</td>
       <td>{"id": "resp_q4akwbeynfwfwnt5i4tdwkpcgsffdu4lqvng7lnwaob53opswvwq", "model": "openai.gpt-5.4", "status": "completed", "output_item_types": ["reasoning", "message"], "input_tokens": 183, "output_tokens": 91, "total_tokens": 274, "cached_input_tokens": 0, "reasoning_output_tokens": 34, "service_tier": "default"}</td>
@@ -4160,8 +4167,8 @@ print_response_gallery()
     </tr>
     <tr>
       <td>Prompt caching</td>
-      <td>pass</td>
-      <td>{"first": {"id": "resp_3w6r6ipbqa5z2max35awv3i23i5sjmfa33zzw3vhpgqxcvchhkgq", "model": "openai.gpt-5.4", "status": "completed", "output_item_types": ["message"], "input_tokens": 3970, "output_tokens": 66, "total_tokens": 4036, "cached_input_tokens": 0, "reasoning_output_tokens": 0, "service_tier": "default"}, "second": {"id": "resp_zzjeqttoswdjdwwl56xpolvly23w4h2n5dtsdoddgxqwfbkn7npq", "model": "openai.gpt-5.4", "status": "completed", "output_item_types": ["message"], "input_tokens": 3970, "outp...</td>
+      <td>miss</td>
+      <td>Cache miss. The second request reused no input tokens despite the identical prefix.</td>
     </tr>
     <tr>
       <td>Background mode</td>
@@ -4298,7 +4305,7 @@ print_response_gallery()
       <td>[\n  {\n    "request":"first",\n    "input_tokens":3970,\n    "cached_input_tokens":0,\n    "output_tokens":66,\n    "total_tokens":4036\n  },\n  {\n    "request":"second",\n    "input_tokens":3970,\n    "cached_input_tokens":0,\n    "output_tokens":48,\n    "total_tokens":4018\n  }\n]</td>
     </tr>
     <tr>
-      <td>Cached support-policy reply</td>
+      <td>Second support-policy reply</td>
       <td>text</td>
       <td>Hi Maya, I’m sorry your replacement order ORDER-8831 is delayed. I’m checking the latest replacement and carrier status now so I can confirm the best next step for you without making you wait longer than necessary.</td>
     </tr>
@@ -4436,7 +4443,7 @@ print_response_gallery()
     </tr>
     <tr>
       <th>17</th>
-      <td>Cached support-policy reply</td>
+      <td>Second support-policy reply</td>
       <td>text</td>
       <td>Hi Maya, I’m sorry your replacement order ORDER-8831 is delayed. I’m checking the latest replacement and carrier status now so I can confirm the best next step for you without making you wait longer than necessary.</td>
     </tr>

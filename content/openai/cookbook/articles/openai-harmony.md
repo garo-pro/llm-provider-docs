@@ -75,7 +75,7 @@ The `o200k_harmony` encoding in [tiktoken](https://github.com/openai/tiktoken) a
 
 A single generation can contain several messages. Each starts with a header.
 
-```
+```text
 <|start|>{header}<|message|>{content}<|end|>
 ```
 
@@ -87,7 +87,7 @@ The shortest chat prompt contains a user message and the start of the next assis
 
 #### Example input
 
-```
+```text
 <|start|>user<|message|>What is 2 + 2?<|end|>
 <|start|>assistant
 ```
@@ -96,7 +96,7 @@ A completion can contain several messages separated by `<|end|>`. Stop generatio
 
 #### Example output
 
-```
+```text
 <|channel|>analysis<|message|>User asks: "What is 2 + 2?" Simple arithmetic. Provide answer.<|end|>
 <|start|>assistant<|channel|>final<|message|>2 + 2 = 4.<|return|>
 ```
@@ -117,7 +117,7 @@ Use the system message to set these fields.
 
 The example uses a fixed date for reproducibility.
 
-```
+```text
 <|start|>system<|message|>You are ChatGPT, a large language model trained by OpenAI.
 Knowledge cutoff: 2024-06
 Current date: 2025-06-28
@@ -129,7 +129,7 @@ Reasoning: high
 
 When the developer message defines functions, add the routing instruction for the `functions` namespace.
 
-```
+```text
 <|start|>system<|message|>You are ChatGPT, a large language model trained by OpenAI.
 Knowledge cutoff: 2024-06
 Current date: 2025-06-28
@@ -144,7 +144,7 @@ Calls to these tools must go to the commentary channel: 'functions'.<|end|>
 
 The developer message contains application instructions and any [functions](#function-calling) or [response format](#structured-output). A message with only instructions looks like this.
 
-```
+```text
 <|start|>developer<|message|># Instructions
 
 {instructions}<|end|>
@@ -156,7 +156,7 @@ Replace `{instructions}` with the behavior you want from the assistant.
 
 The default reasoning effort is `medium`. To request more reasoning, include this line in the [system message](#system-message-format).
 
-```
+```text
 Reasoning: high
 ```
 
@@ -168,7 +168,7 @@ When the assistant finishes a turn with a `final` answer, remove that turn's `an
 
 The `completed_turn_history` function in `weather.py` shows this step. After two answers, the prompt for a third question includes both final answers and no private reasoning.
 
-```
+```text
 <|start|>user<|message|>What is 2 + 2?<|end|>
 <|start|>assistant<|channel|>final<|message|>2 + 2 = 4.<|end|>
 <|start|>user<|message|>What about 9 / 2?<|end|>
@@ -191,7 +191,7 @@ Define application functions in the `# Tools` section of the [developer message]
 
 This example defines a single-location forecast and a batch lookup.
 
-```
+```text
 <|start|>system<|message|>You are ChatGPT, a large language model trained by OpenAI.
 Knowledge cutoff: 2024-06
 Current date: 2025-06-28
@@ -233,7 +233,7 @@ format?: "celsius" | "fahrenheit", // default: celsius
 
 A function request includes a recipient such as `to=functions.get_current_weather`. The recipient can follow the role or the channel. The optional `<|constrain|>json` marker identifies the argument format. Keep `json` adjacent to the marker.
 
-```
+```text
 <|channel|>analysis<|message|>Need to use function get_current_weather.<|end|><|start|>assistant<|channel|>commentary to=functions.get_current_weather <|constrain|>json<|message|>{"location":"San Francisco"}<|call|>
 ```
 
@@ -241,19 +241,19 @@ A function request includes a recipient such as `to=functions.get_current_weathe
 
 Before executing a function, verify the recipient, the JSON arguments and the caller’s permissions. To continue the conversation, add a message from the named tool addressed to the assistant.
 
-```
+```text
 <|start|>{toolname} to=assistant<|channel|>commentary<|message|>{output}<|end|>
 ```
 
 For a weather lookup, the result can look like this.
 
-```
+```text
 <|start|>functions.get_current_weather to=assistant<|channel|>commentary<|message|>{"sunny": true, "temperature": 20}<|end|>
 ```
 
 Append the result after the call and render the prompt for the next assistant message.
 
-```
+```text
 <|start|>system<|message|>You are ChatGPT, a large language model trained by OpenAI.
 Knowledge cutoff: 2024-06
 Current date: 2025-06-28
@@ -297,7 +297,7 @@ The prompt preserves the current turn up to the tool call and inserts the result
 
 A preamble is a `commentary` message without a tool recipient. It can introduce a plan before the assistant requests a function.
 
-```
+```text
 <|channel|>analysis<|message|>{long chain of thought}<|end|><|start|>assistant<|channel|>commentary<|message|>**Action plan**:
 1. Generate an HTML file
 2. Write the JavaScript for the Node.js server
@@ -312,7 +312,7 @@ Route only the call with the function recipient to your tool handler.
 
 To request a JSON response, append a response format to the [developer message](#developer-message-format).
 
-```
+```text
 # Response Formats
 
 ## {format name}
@@ -323,7 +323,7 @@ To request a JSON response, append a response format to the [developer message](
 
 Choose a format name and describe the expected output with JSON Schema. This example asks for a shopping list.
 
-```
+```text
 <|start|>developer<|message|># Instructions
 
 You are a helpful shopping assistant
@@ -346,7 +346,7 @@ The gpt-oss models learned specific formats for browser and Python tools. Define
 
 The following system message defines three browser actions.
 
-```
+```text
 <|start|>system<|message|>You are ChatGPT, a large language model trained by OpenAI.
 Knowledge cutoff: 2024-06
 Current date: 2025-06-28
@@ -402,7 +402,7 @@ A browser request typically uses the `analysis` channel and a recipient such as 
 
 #### Python tool
 
-```
+```text
 <|start|>system<|message|>You are ChatGPT, a large language model trained by OpenAI.
 Knowledge cutoff: 2024-06
 Current date: 2025-06-28

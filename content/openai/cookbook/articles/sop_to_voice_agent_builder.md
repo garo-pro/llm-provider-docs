@@ -12,7 +12,7 @@ In a chained voice architecture, your application coordinates transcription, a m
 
 - **Recordings:** Nine short calls with a synthetic caller and GPT-Live. Each example says what to listen for, such as a replacement offer, a late handoff, or a cancellation.
 - **Diagrams and tool timelines:** The diagrams show how the app, voice model, and backend divide the work. The timelines put handoffs, tool arguments, and results next to the recording so you can jump to the moment they happened.
-- **Runnable examples:** The [companion package](https://github.com/openai/openai-cookbook/blob/01653852827fde157bd7318a99415785899492fb/examples/audio/sop_voice_workflows/README.md) contains the two apps, their prompts and tools, and instructions for replaying a case offline or trying a call with your microphone.
+- **Runnable examples:** The [companion package](https://github.com/openai/openai-cookbook/blob/e7e844b72556f3709f23e6aff8b70dd20462c4c5/examples/audio/sop_voice_workflows/README.md) contains the two apps, their prompts and tools, and instructions for replaying a case offline or trying a call with your microphone.
 
 ## Manage workflows during a live call
 

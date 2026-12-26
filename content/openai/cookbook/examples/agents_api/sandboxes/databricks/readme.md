@@ -70,7 +70,7 @@ async with AsyncOpenAI(api_key=app_key) as client:
             ...  # agent runs tools in the sandbox and streams output
 ```
 
-See the complete, runnable example in the [application-managed example](https://github.com/openai/openai-cookbook/blob/01653852827fde157bd7318a99415785899492fb/examples/agents_api/sandboxes/databricks/application_managed/README.md).
+See the complete, runnable example in the [application-managed example](https://github.com/openai/openai-cookbook/blob/e7e844b72556f3709f23e6aff8b70dd20462c4c5/examples/agents_api/sandboxes/databricks/application_managed/README.md).
 
 ## Prerequisites and limits
 
@@ -115,5 +115,5 @@ You can examine the state of a sandbox with `w.sandbox.get_sandbox(name).status.
 
 - [Databricks Sandbox documentation](https://docs.databricks.com/aws/en/compute/serverless/sandbox)
 - [Sandbox SDK on databricks-sdk for Python](https://databricks-sdk-py.readthedocs.io/en/latest/workspace/sandbox/sandbox.html)
-- [Running commands in sandboxes](https://databricks-sdk-py.readthedocs.io/en/latest/sandbox-command-execution.html)
+- [Running commands in sandboxes](https://databricks-sdk-py.readthedocs.io/en/latest/sandbox.html#run-a-command)
 - [OpenAI Agents API, self-hosted sandboxes](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted)

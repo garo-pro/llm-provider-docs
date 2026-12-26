@@ -5,7 +5,7 @@
 > Curated agents resources for OpenAI developers.
 
 - [API deployment checklist](/api/docs/guides/deployment-checklist): Checklist for tuning Responses API applications before launch.
-- [Codex Prompting Guide](/cookbook/examples/gpt-5/codex_prompting_guide): Prompt a coding agent to edit a React component, compare two tools in the Responses API, and verify the result without running generated code.
+- [Codex Prompting Guide](/cookbook/examples/codex/codex_prompting_guide): Prompt a coding agent to edit a React component, compare two tools in the Responses API, and verify the result without running generated code.
 - [Context Engineering & Coding Agents with Cursor](https://www.youtube.com/watch?v=3KAI__5dUn0): Session on structuring context for agent workflows inside the Cursor editor.
 - [Live Demo Showcase: Tools That 10x Your Codebase](https://www.youtube.com/watch?v=-l0OqapibAA): Live walkthrough of Codex-powered tooling that accelerates software delivery.
 - [ChatKit advanced samples](https://github.com/openai/openai-chatkit-advanced-samples): Advanced samples showcasing the capabilities of ChatKit (part of AgentKit).

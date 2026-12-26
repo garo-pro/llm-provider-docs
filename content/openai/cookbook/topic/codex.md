@@ -10,6 +10,6 @@
 - [Turn agent feedback into regression tests for Codex](/cookbook/examples/agents_sdk/agent_improvement_loop.md): Compare two prompts on the same five cases, check the answers and citations with Promptfoo, and give Codex a list of regressions to investigate.
 - [Build iterative repair loops with Codex](/cookbook/examples/codex/build_iterative_repair_loops_with_codex.md): Use Codex to select reviewed fixes for three stale Python examples, check the results locally, and retry only the examples that still fail.
 - [Using Goals in Codex](/cookbook/examples/codex/using_goals_in_codex.md): Set a measurable goal in Codex, verify a latency benchmark with Python, and use the results to steer the next turn.
-- [Codex Prompting Guide](/cookbook/examples/gpt-5/codex_prompting_guide.md): Prompt a coding agent to edit a React component, compare two tools in the Responses API, and verify the result without running generated code.
+- [Codex Prompting Guide](/cookbook/examples/codex/codex_prompting_guide.md): Prompt a coding agent to edit a React component, compare two tools in the Responses API, and verify the result without running generated code.
 - [Modernizing your Codebase with Codex](/cookbook/examples/codex/code_modernization.md): Find a rounding error with Codex, compare a new reporting job with a fixed reference, and plan a COBOL migration around parity tests.
 - [Automating Code Quality and Security Fixes with Codex CLI on GitLab](/cookbook/examples/codex/secure_quality_gitlab.md)

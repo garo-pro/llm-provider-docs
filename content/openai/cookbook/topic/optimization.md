@@ -26,10 +26,10 @@
 - [Build iterative repair loops with Codex](/cookbook/examples/codex/build_iterative_repair_loops_with_codex.md): Use Codex to select reviewed fixes for three stale Python examples, check the results locally, and retry only the examples that still fail.
 - [Migrate a Legacy Codebase with Sandbox Agents](/cookbook/examples/agents_sdk/sandboxed-code-migration/sandboxed_code_migration_agent.md): Migrate two Python services to the Responses API with the Agents SDK. Review the patches and check the reported test results.
 - [Read documents and check visual evidence with the Responses API](/cookbook/examples/multimodal/document_and_multimodal_understanding_tips.md): Extract handwritten fields, read a chart, and verify a small region with a second image request.
-- [Codex Prompting Guide](/cookbook/examples/gpt-5/codex_prompting_guide.md): Prompt a coding agent to edit a React component, compare two tools in the Responses API, and verify the result without running generated code.
+- [Codex Prompting Guide](/cookbook/examples/codex/codex_prompting_guide.md): Prompt a coding agent to edit a React component, compare two tools in the Responses API, and verify the result without running generated code.
 - [Run a CSV analysis skill with hosted shell](/cookbook/examples/skills_in_api.md): Package a Python script as a skill, mount a specific version, and check a CSV report and histogram.
 - [Image Evals for Image Generation and Editing Use Cases](/cookbook/examples/multimodal/image_evals.md): Grade generated images and edits with four Python examples that check layout, text and preservation of reference details.
 - [Realtime Eval Guide](/cookbook/examples/realtime_eval_guide.md)
-- [Prompt Personalities](/cookbook/examples/gpt-5/prompt_personalities.md): Compare four styles of instructions on one Responses API question and check whether the facts stay consistent.
+- [Prompt Personalities](/cookbook/examples/prompting/prompt_personalities.md): Compare four styles of instructions on one Responses API question and check whether the facts stay consistent.
 - [Answer questions with a time-aware knowledge graph](/cookbook/examples/partners/temporal_agents_with_knowledge_graphs/temporal_agents.md): Build a small graph from earnings call excerpts, follow two relationships and verify which reports were available on each date.
 - [Monitor project usage and costs with the Admin API](/cookbook/examples/completions_usage_api.md): Compare two days of completions usage and project costs, follow page cursors, and reconcile daily USD amounts with line items.
