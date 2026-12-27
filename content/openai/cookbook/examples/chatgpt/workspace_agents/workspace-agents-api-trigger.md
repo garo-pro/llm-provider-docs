@@ -4,19 +4,29 @@
 
 Workspace Agents let teams save repeatable work in ChatGPT: instructions, connected context, app actions, approvals, and output format. API triggers let another system start that saved workflow when work begins outside ChatGPT.
 
-In this notebook, you send one source event, confirm the trigger was accepted, and verify the result in the agent's destination. The API starts the run. The instructions, app permissions, and approval settings control what happens next.
+In this example, you send one source event, confirm the trigger was accepted, and verify the result in the agent's destination. The API starts the run. The instructions, app permissions, and approval settings control what happens next.
 
 *API-triggered runs are asynchronous. The endpoint queues the run, but it does not return the completed agent response.*
 
+## Run the example locally
+
+Use Python 3.12. From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/main/examples/chatgpt/workspace_agents/trigger.py).
+
+```bash
+cd examples/chatgpt/workspace_agents
+python3 trigger.py --save event.json
+python3 test_workspace_agent_trigger.py
+```
+
+The preview prints the request and its idempotency key with `queued` set to `false`. It creates a new file and refuses to overwrite an existing event. This sample needs only the standard library.
 
 ## What you will build
 
 By the end, you will have a saved Workspace Agent, an API channel with an `agtch_...` trigger ID, and a Python trigger call that can run live against your agent.
 
-
 ## Prerequisites
 
-Before running the live trigger cell, you need:
+Before running the live trigger step, you need:
 
 | You need | Use this doc |
 | --- | --- |
@@ -24,12 +34,11 @@ Before running the live trigger cell, you need:
 | A saved Workspace Agent with one destination it can write to | [Create and manage Workspace Agents](https://help.openai.com/en/articles/20001143-chatgpt-workspace-agents-for-enterprise-and-business) |
 | An API channel on that agent and its `agtch_...` trigger ID | [Trigger workspace agent runs](https://developers.openai.com/workspace-agents/trigger-runs) |
 | A Workspace Agent access token with the Workspace Agents scope | [Authenticate with Workspace Agent access tokens](https://developers.openai.com/workspace-agents/authentication) |
-| A notebook or backend environment that can send HTTPS `POST` requests | This notebook uses Python's standard library. No OpenAI Platform SDK is required. |
+| A Python environment that can send HTTPS `POST` requests | This example uses Python's standard library. No OpenAI Platform SDK is required. |
 
 One async detail matters: the HTTP request returns before the agent finishes. The destination can be any connected app or surface the agent can write to, such as a channel, document, email, or ticket.
 
 Check the Help Center for current plan and regional availability.
-
 
 ## Architecture
 
@@ -40,7 +49,6 @@ The source system decides when work starts. The Workspace Agent decides how the 
 </p>
 
 *The backend starts the run. The agent follows the saved workflow and writes the result.*
-
 
 ## 1. Write the agent instructions
 
@@ -60,9 +68,7 @@ For this demo, the instructions should be narrow: read the source event, write o
 
 *Use the instructions section to make the destination, write behavior, and approval expectations clear.*
 
-
-```python
-agent_builder_prompt = """
+```text
 Create a Workspace Agent that writes API-triggered updates to the configured destination.
 
 When the agent receives an API-triggered run:
@@ -75,13 +81,9 @@ When the agent receives an API-triggered run:
 Use the exact destination named in the input or saved in these instructions.
 Do not assume the API-triggered run has a current chat, channel, thread, or document context.
 If write approval is required, request approval. If the destination is unavailable, say that the output destination could not be reached.
-""".strip()
-
-print(agent_builder_prompt)
 ```
 
 Test the exact behavior in Preview before adding the API trigger. Paste a sample message with a request ID, destination, and update text. If Preview cannot write to the destination, the API trigger will not either.
-
 
 ## 2. Connect one output destination
 
@@ -94,23 +96,6 @@ Auto-approved writes are useful for low-risk demo destinations. Riskier writes s
 | End-user account | Each person running the agent should use their own app permissions | API-triggered workflows may need the caller to have the right app access |
 | Agent-owned account | The workflow needs a consistent shared connection, such as a team channel, shared document, or shared inbox | Use a service account when possible. Avoid personal accounts unless you understand the risk |
 
-
-```python
-api_output_instructions = """
-When triggered by API, write one short update to the configured destination.
-Always include the request ID from the trigger input.
-
-Start the update with: Workspace Agent API demo received: <Request ID>
-Include the source system, submitted timestamp, and update text if present.
-Use the exact destination named in the input or saved in these instructions.
-Do not assume the API-triggered run has a current chat, channel, thread, or document context.
-If writes are auto-approved for this destination, write immediately. If approval is required, request approval.
-After the write succeeds, stop.
-""".strip()
-
-print(api_output_instructions)
-```
-
 ## 3. Add an API channel
 
 Open the agent in the Workspace Agent builder. Add an API channel, save the agent, copy the trigger ID, and confirm the ID starts with `agtch_`.
@@ -122,7 +107,6 @@ Share the agent with the user whose access token will call the API. The trigger 
 </p>
 
 *Use this API channel ID in the trigger endpoint.*
-
 
 ## 4. Configure the live call
 
@@ -139,115 +123,19 @@ Use a Workspace Agent access token for `https://api.chatgpt.com`, not an OpenAI 
   <img src="https://developers.openai.com/cookbook/assets/images/access_token.png" alt="Access token settings with Workspace Agents scope" width="80%" />
 </p>
 
-*Store the token as a secret. Do not paste it into notebook code.*
+*Store the token as a secret. Do not paste it into example code.*
 
-
-For a live run, export the values before opening the notebook:
-
-```bash
-export WORKSPACE_AGENT_TRIGGER_ID="agtch_..."
-export WORKSPACE_AGENT_ACCESS_TOKEN="<workspace-agent-access-token>"
-export WORKSPACE_AGENT_OUTPUT_DESTINATION="output-destination"
-
-jupyter notebook  # or jupyter lab
-```
-
-`WORKSPACE_AGENT_OUTPUT_DESTINATION` is optional. It labels the destination in the trigger input; access still comes from the agent's connected app.
-
-
-```python
-import json
-import os
-import textwrap
-import urllib.error
-import urllib.request
-from datetime import datetime, timezone
-from http.client import HTTPException
-from uuid import uuid4
-
-
-def read_env(name: str, default: str = "") -> tuple[str, str]:
-    value = os.environ.get(name, "").strip()
-    if value:
-        return value, "environment"
-    return default, "default" if default else "missing"
-
-
-TRIGGER_ID, trigger_id_source = read_env("WORKSPACE_AGENT_TRIGGER_ID")
-ACCESS_TOKEN, access_token_source = read_env("WORKSPACE_AGENT_ACCESS_TOKEN")
-OUTPUT_DESTINATION, output_destination_source = read_env(
-    "WORKSPACE_AGENT_OUTPUT_DESTINATION",
-    "the agent's configured destination",
-)
-API_BASE = "https://api.chatgpt.com/v1"
-
-print(f"Trigger ID configured: {bool(TRIGGER_ID)} ({trigger_id_source})")
-print(f"Access token configured: {bool(ACCESS_TOKEN)} ({access_token_source})")
-print(f"Output destination label: {OUTPUT_DESTINATION} ({output_destination_source})")
-
-if ACCESS_TOKEN.startswith("sk-"):
-    print("Warning: this looks like an OpenAI Platform API key. Create a ChatGPT Workspace Agent access token from Admin > Access tokens instead.")
-
-if OUTPUT_DESTINATION == "the agent's configured destination":
-    print("Tip: set WORKSPACE_AGENT_OUTPUT_DESTINATION when you want the API input to name a specific destination.")
-```
+Export `WORKSPACE_AGENT_TRIGGER_ID` and `WORKSPACE_AGENT_ACCESS_TOKEN` securely. To name a specific destination, set `WORKSPACE_AGENT_OUTPUT_DESTINATION` before saving the event. Use a trusted event file and a test destination. The agent may write there and consume workspace credits.
 
 ## 5. Send one source event
 
-Keep the first input small: a source system sends an event, and the Workspace Agent writes one update to its destination.
-
-Run the next cell once per new event. To retry, reuse the same `source_event` so its request ID and idempotency key stay the same. With both credentials set, step 6 sends a real request. To test the notebook offline, run `python test_workspace_agent_trigger.py` from this directory with Python 3.11 or later. The tests use only the standard library.
-
-```python
-source_event = {
-    "request_id": f"DEMO-{uuid4().hex}",
-    "submitted_at": datetime.now(timezone.utc).isoformat(),
-    "source_system": "notebook demo",
-    "update_text": "The API trigger reached the Workspace Agent and asked it to write this update.",
-    "output_destination": OUTPUT_DESTINATION,
-}
-
-source_event
-```
+Inspect the saved event and confirm the destination. Use `python3 trigger.py --event event.json` to preview it again. Do not edit a previously submitted event.
 
 Map the source event into plain text before calling the trigger endpoint. The API passes the event to the agent. The agent's saved instructions, app permissions, and approval settings control the write.
-
-
-```python
-def build_agent_input(event: dict) -> str:
-    return textwrap.dedent(f"""
-    Request ID: {event['request_id']}
-    Source system: {event['source_system']}
-    Submitted at: {event['submitted_at']}
-    Output destination: {event['output_destination']}
-    Update text: {event['update_text']}
-
-    Please write this update to the configured destination.
-    Start with exactly: Workspace Agent API demo received: {event['request_id']}
-    """).strip()
-
-
-agent_input = build_agent_input(source_event)
-print(agent_input)
-```
 
 Use `conversation_key` when multiple events should continue the same agent conversation, such as several updates for the same request.
 
 For retries, send an `Idempotency-Key` header. Reuse the same key only when retrying the same source event.
-
-
-```python
-conversation_key = f"workspace-agent-api-demo-{source_event['request_id']}"
-idempotency_key = f"workspace-agent-api-demo-{source_event['request_id']}-v1"
-
-payload = {
-    "conversation_key": conversation_key,
-    "input": agent_input,
-}
-
-print(json.dumps(payload, indent=2))
-print("Idempotency-Key:", idempotency_key)
-```
 
 ## 6. Trigger the agent from the API
 
@@ -268,131 +156,15 @@ Required and recommended request fields:
 | Body | `input` | Yes | Message text passed to the agent as trigger input |
 | Body | `conversation_key` | No | Caller-defined stable ID for continuing the same agent conversation |
 
-
-```python
-def trigger_workspace_agent(trigger_id: str, access_token: str, payload: dict, idempotency_key: str) -> dict:
-    url = f"{API_BASE}/workspace_agents/{trigger_id}/trigger"
-    body = json.dumps(payload).encode("utf-8")
-    request = urllib.request.Request(
-        url,
-        data=body,
-        method="POST",
-        headers={
-            "Authorization": f"Bearer {access_token}",
-            "Content-Type": "application/json",
-            "Idempotency-Key": idempotency_key,
-        },
-    )
-
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            if response.status != 202:
-                return {
-                    "ok": False,
-                    "status": response.status,
-                    "error": {"message": "Expected HTTP 202 Accepted."},
-                }
-            # Once we have a 202, a lost response body does not undo acceptance.
-            result = {"ok": True, "status": 202, "error": None}
-            try:
-                accepted = json.loads(response.read())
-            except (ValueError, OSError, HTTPException, RecursionError):
-                return result
-            url = accepted.get("conversation_url") if isinstance(accepted, dict) else None
-            if (
-                isinstance(url, str)
-                and url.startswith("https://chatgpt.com/")
-                and url.isprintable()
-                and access_token not in url
-            ):
-                result["conversation_url"] = url
-            return result
-    except urllib.error.HTTPError as exc:
-        with exc:
-            try:
-                body = json.loads(exc.read().decode("utf-8", errors="replace"))
-            except (ValueError, OSError, HTTPException, RecursionError):
-                body = None
-        error = body.get("error") if isinstance(body, dict) else None
-        parsed_error = {"message": "No error message returned."}
-        if isinstance(error, dict):
-            for key in ("message", "code"):
-                value = error.get(key)
-                if isinstance(value, str) and value.strip():
-                    parsed_error[key] = value.replace(access_token, "[redacted]")
-        return {"ok": False, "status": exc.code, "error": parsed_error}
-    except (OSError, HTTPException):
-        # A timeout can happen after the server accepts the event.
-        return {
-            "ok": False,
-            "status": None,
-            "error": {"message": "Delivery is unknown. Retry with the same idempotency key."},
-        }
-
-
-def print_trigger_error(result: dict) -> None:
-    status = result.get("status")
-    error = result.get("error") or {}
-    message = error.get("message", "Unknown error")
-    code = error.get("code")
-
-    if status is None:
-        print(message)
-        return
-    print(f"Workspace Agent trigger failed: HTTP {status}")
-    print("Message:", message)
-    if code:
-        print("Code:", code)
-
-    if status == 401:
-        print()
-        print("Fix: create a fresh ChatGPT Workspace Agent access token from Admin > Access tokens with the Workspace Agents scope.")
-        print("Do not use an OpenAI Platform API key from platform.openai.com for this endpoint.")
-    elif status == 403:
-        print()
-        print("Fix: the token is valid, but the token owner cannot trigger this agent. Share the agent with that user or use a token from an allowed owner.")
-    elif status == 404:
-        print()
-        print("Fix: confirm the API channel trigger ID starts with agtch_ and belongs to an agent visible to the token owner.")
-    elif status == 409:
-        print()
-        if code == "insufficient_workspace_credits":
-            print("Ask a workspace admin to check the credit balance and spending settings.")
-        else:
-            print("Confirm the agent is published and the API channel is active and runnable.")
-
-
-if not TRIGGER_ID or not ACCESS_TOKEN:
-    print("No live request sent.")
-    print("Set WORKSPACE_AGENT_TRIGGER_ID and WORKSPACE_AGENT_ACCESS_TOKEN before starting the kernel.")
-else:
-    result = trigger_workspace_agent(TRIGGER_ID, ACCESS_TOKEN, payload, idempotency_key)
-    if not result["ok"]:
-        print_trigger_error(result)
-    else:
-        status = result["status"]
-        print("HTTP status:", status)
-        print("Trigger accepted. Look in the configured destination for the result.")
-        if result.get("conversation_url"):
-            print("Open the conversation:", result["conversation_url"])
-        print("Search for request ID:", source_event["request_id"])
-        print("Expected output destination:", source_event["output_destination"])
+```bash
+python3 trigger.py --event event.json --live
 ```
 
-A `202 Accepted` confirms that the event is queued. Open the conversation using the `conversation_url` printed above, then check the configured destination for the result. If no link appears after a 202, the event is still queued. You can find its result at the destination by request ID.
-
-To track progress from code, see the optional [run status polling beta](https://developers.openai.com/workspace-agents/trigger-runs#track-run-status).
-
-For the first live run, look for three things: `HTTP status: 202`, a unique request ID, and an update in the destination that starts with `Workspace Agent API demo received:`.
-
-If the run has finished but the destination is still empty, check which destination the agent was instructed to use, whether the connected app can write there, and whether a write needs approval.
-
-To retry after a timeout, rerun only the trigger cell in step 6. This reuses the event and its idempotency key. To send a new event, start again at step 5.
-
+A `202 Accepted` confirms queuing. The conversation link is optional. If delivery is uncertain, rerun the same command with the same unmodified file. For a new event, use `--save` with a new filename.
 
 ## 7. Adapt the call for a backend worker
 
-The live call above is the minimal test. The helper below wraps the same request shape for a backend worker, scheduled job, or workflow engine.
+The live call above is the minimal test. The `handle_source_event` helper wraps the same request shape for a backend worker, scheduled job, or workflow engine.
 
 If the worker times out, the API may already have queued the event. Retry with the original event, `conversation_key`, and `Idempotency-Key` so the retry cannot start a second run.
 
@@ -404,62 +176,7 @@ For a live call, use `queued` to decide what to do next.
 | `False` | A documented rejection (401, 403, 404, or 409) | Check the status and error code before retrying. |
 | `None` | No reply or an unexpected status | Keep the same key for any retry. |
 
-
-```python
-def build_backend_trigger_request(event: dict) -> dict:
-    """Create the Workspace Agent trigger request from a source-system event."""
-    request_id = event["request_id"]
-    return {
-        "trigger_id": TRIGGER_ID,
-        "payload": {
-            "conversation_key": f"workspace-agent-api-demo-{request_id}",
-            "input": build_agent_input(event),
-        },
-        "idempotency_key": f"workspace-agent-api-demo-{request_id}-v1",
-    }
-
-
-def handle_source_event(event: dict, *, live: bool = False) -> dict:
-    """Preview or send the backend trigger call."""
-    trigger_request = build_backend_trigger_request(event)
-    result = {
-        "request_id": event["request_id"],
-        "conversation_key": trigger_request["payload"]["conversation_key"],
-        "idempotency_key": trigger_request["idempotency_key"],
-        "queued": False,
-        "status": None,
-    }
-
-    if live:
-        if not TRIGGER_ID or not ACCESS_TOKEN:
-            raise RuntimeError("Set WORKSPACE_AGENT_TRIGGER_ID and WORKSPACE_AGENT_ACCESS_TOKEN before live=True.")
-        trigger_result = trigger_workspace_agent(
-            trigger_request["trigger_id"],
-            ACCESS_TOKEN,
-            trigger_request["payload"],
-            trigger_request["idempotency_key"],
-        )
-        result["status"] = trigger_result["status"]
-        if result["status"] == 202:
-            result["queued"] = True
-        elif result["status"] in {401, 403, 404, 409}:
-            result["queued"] = False
-        else:
-            result["queued"] = None
-        if trigger_result.get("conversation_url"):
-            result["conversation_url"] = trigger_result["conversation_url"]
-        if not trigger_result["ok"]:
-            result["error"] = trigger_result["error"]
-
-    return result
-
-
-backend_preview = handle_source_event(source_event, live=False)
-print(json.dumps(backend_preview, indent=2))
-```
-
 In production, log the source request ID, trigger ID, idempotency key, timestamp, and HTTP status. Do not log the access token or sensitive request details.
-
 
 ## 8. Verify the destination action
 
@@ -471,8 +188,7 @@ The API does not return the completed response, so verify the action in the agen
 
 *The HTTP response tells you the trigger was received. Verify the actual work in the destination.*
 
-
-Search the configured destination for the generated request ID printed by the live trigger cell. The update should start with:
+Search the configured destination for the generated request ID printed by the live trigger step. The update should start with:
 
 ```text
 Workspace Agent API demo received: DEMO-2f41897292884411b5a9be271248f092
@@ -484,26 +200,24 @@ If the trigger succeeds but no output appears, check these first:
 
 | Check | What to verify |
 | --- | --- |
-| Preview | Paste the exact `agent_input` text and confirm the agent writes to the destination |
-| Destination | Set `WORKSPACE_AGENT_OUTPUT_DESTINATION` to the exact destination name before starting the kernel |
+| Preview | Paste the exact `input` text printed by the preview and confirm the agent writes to the destination |
+| Destination | Set `WORKSPACE_AGENT_OUTPUT_DESTINATION` to the exact destination name before saving the event |
 | Permissions | Confirm the connected app can write to that destination during API-triggered runs |
 | Approval | Confirm the write action is auto-approved if the demo should write automatically |
 | Access | Confirm the token owner can run the agent and the saved API channel is active |
 
-From there, replace `source_event` with any backend event. The API call stays the same. The agent owner updates the instructions, destination, and approval behavior in ChatGPT.
-
+For a backend integration, map your event to the fields in `new_event()` and pass it to `handle_source_event()`. The API call stays the same. The agent owner updates the instructions, destination, and approval behavior in ChatGPT.
 
 Before rollout, run a small test matrix:
 
 | Test | Expected result |
 | --- | --- |
 | Happy path | Agent writes `Workspace Agent API demo received: <request_id>` to the configured destination |
-| Missing request ID | Agent asks for a request ID and does not write an ambiguous update |
+| Missing request ID | The backend rejects the event before sending it to the agent |
 | Duplicate retry with same idempotency key | API returns the original accepted outcome instead of enqueueing a second trigger event |
 | Token from unshared user | API returns `403 Forbidden` |
 | Wrong trigger ID | API returns `404 Not Found` |
 | Agent or destination not runnable | API returns `409 Conflict` |
-
 
 ## Error handling
 
@@ -520,7 +234,6 @@ The trigger endpoint can return:
 
 For transient network failures, retry with the same `Idempotency-Key` for the same source event. For a different source event, generate a new idempotency key.
 
-
 ## Production checklist
 
 Before expanding beyond a pilot, lock down four things:
@@ -534,7 +247,6 @@ Before expanding beyond a pilot, lock down four things:
 
 Auto-approve only low-risk writes. Keep sensitive writes approval-gated until the workflow is reviewed with the business owner.
 
-
 ## When to use this pattern
 
 Use API triggers when a business-owned Workspace Agent should do the work, but another system starts it.
@@ -547,7 +259,6 @@ Use API triggers when a business-owned Workspace Agent should do the work, but a
 | Instructions and approval settings can safely control the write behavior. | The workflow is high-impact and lacks review, audit, or rollback paths. |
 
 That is the ownership split: business teams refine the agent in ChatGPT, while engineering keeps the source-system trigger stable.
-
 
 ## Adapt this pattern
 
@@ -564,10 +275,11 @@ Use the same pattern when work starts outside ChatGPT but should run through a r
 
 Start with one narrow workflow, one clear source event, and one output destination. After the agent behaves consistently, add more destinations, richer context, or additional approval-gated actions.
 
-
 ## Further reading
 
 - [Building workspace agents in ChatGPT to complete repeatable, end-to-end work](https://developers.openai.com/cookbook/articles/chatgpt-agents-sales-meeting-prep)
 - [ChatGPT Workspace Agents for Enterprise and Business](https://help.openai.com/en/articles/20001143-chatgpt-workspace-agents-for-enterprise-and-business)
 - [Trigger workspace agent runs](https://developers.openai.com/workspace-agents/trigger-runs)
 - [Authenticate with Workspace Agent access tokens](https://developers.openai.com/workspace-agents/authentication)
+
+[View the original notebook and its saved content](https://github.com/openai/openai-cookbook/blob/06e8eb7f290531f69c21ef2fee1648733d3cae63/examples/chatgpt/workspace_agents/workspace-agents-api-trigger.ipynb).

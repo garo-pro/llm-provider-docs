@@ -116,11 +116,10 @@ Ollama doesn’t (yet) support the **Responses API** natively.
 
 If you do want to use the Responses API you can use [**Hugging Face’s `Responses.js` proxy**](https://github.com/huggingface/responses.js) to convert Chat Completions to Responses API.
 
-For basic use cases you can also [**run our example Python server with Ollama as the backend.**](https://github.com/openai/gpt-oss?tab=readme-ov-file#responses-api) This server is a basic example server and does not have the
+For basic use cases you can also [**run our example Python server with Ollama as the backend.**](https://github.com/openai/gpt-oss?tab=readme-ov-file#responses-api) Use [uv](https://docs.astral.sh/uv/getting-started/installation/) to run it in an isolated environment.
 
 ```shell
-pip install gpt-oss
-python -m gpt_oss.responses_api.serve \
+uv run --with gpt-oss python -m gpt_oss.responses_api.serve \
     --inference_backend=ollama \
     --checkpoint gpt-oss:20b
 ```
@@ -133,6 +132,12 @@ Both Agents SDK enable you to override the OpenAI base client to point to Ollama
 
 - **Python:** Use [LiteLLM](https://openai.github.io/openai-agents-python/models/litellm/) to proxy to Ollama through LiteLLM
 - **TypeScript:** Use [AI SDK](https://openai.github.io/openai-agents-js/extensions/ai-sdk/) with the [ollama adapter](https://ai-sdk.dev/providers/community-providers/ollama)
+
+Install the Agents SDK with its LiteLLM integration:
+
+```bash
+pip install 'openai-agents[litellm]'
+```
 
 Here’s a Python Agents SDK example using LiteLLM:
 
@@ -149,11 +154,11 @@ def get_weather(city: str):
     return f"The weather in {city} is sunny."
 
 
-async def main(model: str, api_key: str):
+async def main():
     agent = Agent(
         name="Assistant",
         instructions="You only respond in haikus.",
-        model=LitellmModel(model="ollama/gpt-oss:120b", api_key=api_key),
+        model=LitellmModel(model="ollama/gpt-oss:120b"),
         tools=[get_weather],
     )
 

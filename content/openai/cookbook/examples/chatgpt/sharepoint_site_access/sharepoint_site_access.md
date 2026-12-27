@@ -7,7 +7,7 @@ SharePoint site collections. This example resolves ordinary SharePoint URLs into
 Microsoft Graph site-collection identifiers, previews changes, and manages the
 workspace allowlist through the ChatGPT Admin API.
 
-The accompanying [administration script](https://github.com/openai/openai-cookbook/blob/e7e844b72556f3709f23e6aff8b70dd20462c4c5/examples/chatgpt/sharepoint_site_access/sharepoint_site_access_admin.py) uses
+The accompanying [administration script](https://github.com/openai/openai-cookbook/blob/fde7395c9b9a7a73334fa81e4d9eff4d19119307/examples/chatgpt/sharepoint_site_access/sharepoint_site_access_admin.py) uses
 only the Python standard library. It accepts multiple URLs or a CSV/text file,
 deduplicates site collections, preserves existing allowlist entries when adding
 new collections, supports optional idempotency keys, and requires explicit
