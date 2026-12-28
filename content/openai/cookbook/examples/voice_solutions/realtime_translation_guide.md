@@ -31,16 +31,16 @@ You will build three ways to add live translation to existing audio paths:
 
 The complete demo apps live in the accompanying folders:
 
-- [Browser tab translation](https://github.com/openai/openai-cookbook/tree/main/examples/voice_solutions/realtime_translation_guide/browser-translation-demo)
-- [Twilio phone translation](https://github.com/openai/openai-cookbook/tree/main/examples/voice_solutions/realtime_translation_guide/twilio-translation-demo)
-- [LiveKit video translation](https://github.com/openai/openai-cookbook/tree/main/examples/voice_solutions/realtime_translation_guide/livekit-translation-demo)
+- [Browser tab translation](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/voice_solutions/realtime_translation_guide/browser-translation-demo)
+- [Twilio phone translation](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/voice_solutions/realtime_translation_guide/twilio-translation-demo)
+- [LiveKit video translation](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/voice_solutions/realtime_translation_guide/livekit-translation-demo)
 
 ## Prerequisites
 
 You need:
 
 - An OpenAI API key.
-- Node.js for the browser demo. The Twilio demo requires Node.js 26.
+- Desktop Chrome and Node.js 22 (22.12.0 or later), 24, or 26 for the browser demo. The Twilio demo requires Node.js 26.
 - A Twilio phone number if you want to run the phone-call demo.
 - A LiveKit project or self-hosted LiveKit server if you want to run the video-room demo.
 
@@ -79,13 +79,13 @@ Let's start with a small browser app for one-way live translation. The app captu
 
 This pattern is useful when the original experience is already happening in the browser: a public meeting, livestream, conference talk, online class, or video without built-in live dubbing. Instead of rebuilding the player or publishing separate language feeds, the app sits alongside the page and gives listeners translated audio and subtitles in real time.
 
-![Browser tab translation architecture](https://github.com/openai/openai-cookbook/blob/main/images/realtime_translation_guide/browser-tab-translation.png?raw=true)
+![Browser tab translation architecture](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/images/realtime_translation_guide/browser-tab-translation.png?raw=true)
 
 ### How it works
 
-1. Your server creates a short-lived translation client secret.
-2. The browser captures tab audio with `getDisplayMedia()`.
-3. The browser creates an `RTCPeerConnection`, adds the captured audio track, and opens an `oai-events` data channel.
+1. The browser captures tab audio with `getDisplayMedia()`.
+2. Your server creates a short-lived translation client secret.
+3. The OpenAI SDK creates a peer connection and opens the `oai-events` data channel. The app adds the captured audio track.
 4. The browser posts its SDP offer to the Realtime Translation call endpoint with the client secret.
 5. The model returns translated audio on the remote WebRTC audio track and sends transcript deltas on the data channel.
 
@@ -94,33 +94,26 @@ This pattern is useful when the original experience is already happening in the 
 Create the client secret on your server so your standard OpenAI API key never reaches the browser. The model and output language live in the client-secret request.
 
 ```ts
-const TRANSLATION_CLIENT_SECRET_URL =
-  "https://api.openai.com/v1/realtime/translations/client_secrets";
+import OpenAI from "openai";
+
+const client = new OpenAI();
 
 app.post("/session", async (req, res) => {
   const language = req.body.targetLanguage ?? "es";
-
-  const response = await fetch(TRANSLATION_CLIENT_SECRET_URL, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      session: {
-        model: "gpt-realtime-translate",
-        audio: {
-          input: {
-            transcription: { model: "gpt-realtime-whisper" },
-            noise_reduction: { type: "near_field" },
-          },
-          output: { language },
+  const { value } = await client.realtime.translations.clientSecrets.create({
+    session: {
+      model: "gpt-realtime-translate",
+      audio: {
+        input: {
+          transcription: { model: "gpt-realtime-whisper" },
+          noise_reduction: null,
         },
+        output: { language },
       },
-    }),
+    },
   });
 
-  res.status(response.status).json(await response.json());
+  res.set("Cache-Control", "no-store").json({ client_secret: value });
 });
 ```
 
@@ -128,26 +121,27 @@ The complete browser demo validates target language codes before making the Open
 
 ### Capture tab audio
 
-Use `getDisplayMedia()` so the user explicitly picks the source tab. When supported, request `suppressLocalAudioPlayback` so the listener does not hear the original and translated audio at the same time.
+Call `getDisplayMedia()` from a click handler. Chrome treats the requested display surface as a hint, so check the video track to confirm the user shared a tab before sending any audio. The demo requests `suppressLocalAudioPlayback` to avoid playing the original twice when it mixes the two audio streams.
 
 ```ts
 async function captureTabAudio() {
-  const audio = {
-    echoCancellation: false,
-    noiseSuppression: false,
-    autoGainControl: false,
-  };
-
-  if (navigator.mediaDevices.getSupportedConstraints?.().suppressLocalAudioPlayback) {
-    audio.suppressLocalAudioPlayback = true;
-  }
-
-  const stream = await navigator.mediaDevices.getDisplayMedia({
-    video: true,
-    audio,
-  });
-
-  if (!stream.getAudioTracks().length) {
+  const options = {
+    video: { displaySurface: "browser" },
+    audio: {
+      echoCancellation: false,
+      noiseSuppression: false,
+      autoGainControl: false,
+      suppressLocalAudioPlayback: true,
+    },
+    systemAudio: "exclude",
+    monitorTypeSurfaces: "exclude",
+    selfBrowserSurface: "exclude",
+  } as const;
+  const stream = await navigator.mediaDevices.getDisplayMedia(options);
+  const [video] = stream.getVideoTracks();
+  const [audio] = stream.getAudioTracks();
+  const liveTab = video?.readyState === "live" && video.getSettings().displaySurface === "browser";
+  if (!liveTab || audio?.readyState !== "live") {
     stream.getTracks().forEach((track) => track.stop());
     throw new Error("Choose a browser tab and enable tab audio.");
   }
@@ -158,76 +152,83 @@ async function captureTabAudio() {
 
 ### Open the WebRTC translation session
 
-Use the short-lived client secret to post the browser's SDP offer to the Realtime Translation call endpoint. Audio output arrives as a remote track. Translation and input transcript deltas arrive on the data channel.
+The [browser demo's SDK helper](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/voice_solutions/realtime_translation_guide/browser-translation-demo/src/public/realtime.ts) requests a short-lived secret from the local `/session` route. It uses that secret to initialize the browser client and omits the SDK telemetry headers that the translation endpoint's cross-origin policy rejects. Never pass your standard API key to browser code.
+
+`OpenAIRealtimeWebRTC` manages the peer connection and the `oai-events` data channel. Supply an `exchangeSdp` callback that posts the Session Description Protocol (SDP) offer to the translation endpoint with the SDK's `client.post()`. The standard `client.realtime.calls.create()` method targets a different endpoint.
+
+Call `translateTab` from a click handler so Chrome can open the tab picker. Pass a callback that appends each caption to your transcript. In React, you can use `(delta) => setTranscript((text) => text + delta)`.
 
 ```ts
-const sessionResponse = await fetch("/session", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ targetLanguage }),
-});
+import { OpenAIRealtimeWebRTC } from "openai/realtime/webrtc";
+import { createTranslationClient } from "./realtime.ts";
 
-const session = await sessionResponse.json();
+async function translateTab(onCaption: (delta: string) => void) {
+  const controller = new AbortController();
+  const { signal } = controller;
+  const sourceStream = await captureTabAudio();
+  for (const track of sourceStream.getTracks()) {
+    track.addEventListener("ended", () => controller.abort(), { signal });
+  }
+  const translatedAudio = new Audio();
+  translatedAudio.autoplay = true;
+  signal.addEventListener("abort", () => {
+    for (const track of sourceStream.getTracks()) track.stop();
+    translatedAudio.srcObject = null;
+  });
 
-const pc = new RTCPeerConnection();
-const events = pc.createDataChannel("oai-events");
+  try {
+    const client = await createTranslationClient("es", signal);
+    signal.throwIfAborted();
+    const connection = new OpenAIRealtimeWebRTC();
+    signal.addEventListener("abort", () => connection.close());
+    const peer = connection.peerConnection;
+    for (const track of sourceStream.getAudioTracks()) {
+      peer.addTrack(track, sourceStream);
+    }
+    peer.ontrack = ({ streams, track }) => {
+      translatedAudio.srcObject = streams[0] ?? new MediaStream([track]);
+    };
+    connection.onEvent(({ type, delta }: { type: string; delta?: unknown }) => {
+      if (type === "session.output_transcript.delta" && typeof delta === "string") {
+        onCaption(delta);
+      }
+    });
 
-for (const track of sourceStream.getAudioTracks()) {
-  pc.addTrack(track, sourceStream);
+    await connection.connect({
+      signal,
+      exchangeSdp: (offer, { signal }) => client.post<string>("/realtime/translations/calls", {
+        body: offer,
+        headers: { "Content-Type": "application/sdp", Accept: "application/sdp" },
+        signal,
+      }),
+    });
+    return () => controller.abort();
+  } catch (error) {
+    controller.abort();
+    throw error;
+  }
 }
-
-pc.ontrack = ({ streams }) => {
-  translatedAudio.srcObject = streams[0];
-};
-
-events.onmessage = ({ data }) => {
-  const event = JSON.parse(data);
-
-  if (event.type === "session.output_transcript.delta") {
-    translatedSubtitles.textContent += event.delta;
-  }
-
-  if (event.type === "session.input_transcript.delta") {
-    sourceTranscript.textContent += event.delta;
-  }
-};
-
-const offer = await pc.createOffer();
-await pc.setLocalDescription(offer);
-
-const sdpResponse = await fetch(
-  "https://api.openai.com/v1/realtime/translations/calls",
-  {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${session.client_secret}`,
-      "Content-Type": "application/sdp",
-    },
-    body: offer.sdp,
-  }
-);
-
-await pc.setRemoteDescription({
-  type: "answer",
-  sdp: await sdpResponse.text(),
-});
 ```
 
-Run the complete demo:
+Call the returned function to stop sharing and close the connection. The [React hook](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/voice_solutions/realtime_translation_guide/browser-translation-demo/src/public/useTranslation.ts) also supports stopping during setup and releases the tracks when the component unmounts.
+
+Use desktop Chrome and a supported Node.js version from the [prerequisites](#prerequisites). Set `OPENAI_API_KEY` in your shell or in a private `.env` file in the demo folder. Live translation and transcription incur API charges.
 
 ```bash
 cd examples/voice_solutions/realtime_translation_guide/browser-translation-demo
 npm install
-npm run dev
+npm start
 ```
 
-Then open the local URL, choose a tab with audio, pick the target language, and start translation.
+Open the local URL and play the **English sample** in a second tab. Return to the demo, pick a target language, and select **Choose tab to start translating**. Share the sample tab with tab audio enabled. Select **Stop** to end translation.
+
+To test without an API key, run `npm run verify`, `npm run setup:browser`, and `npm run test:browser` in the demo folder.
 
 ## Phone calls with Twilio
 
 Next, let's put `gpt-realtime-translate` into a Twilio call path. Conversational translation works best when each participant has a distinct audio stream. Twilio Media Streams gives your backend a server-side WebSocket for phone audio, and your server handles the format boundary: receiving caller audio, converting it for Realtime Translation, then converting translated audio back into Twilio media messages.
 
-![Twilio phone translation architecture](https://github.com/openai/openai-cookbook/blob/main/images/realtime_translation_guide/twilio-phone-translation.png?raw=true)
+![Twilio phone translation architecture](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/images/realtime_translation_guide/twilio-phone-translation.png?raw=true)
 
 ### How it works
 
@@ -309,7 +310,7 @@ session.socket.once("open", () => {
 
 ### Bridge Twilio audio into Realtime Translation
 
-Twilio sends base64-encoded 8 kHz μ-law audio. Convert each `media.payload` to 24 kHz PCM16 before appending it to the session. The [translation bridge](https://github.com/openai/openai-cookbook/blob/fde7395c9b9a7a73334fa81e4d9eff4d19119307/examples/voice_solutions/realtime_translation_guide/twilio-translation-demo/src/realtime-translation.ts) queues frames until the session opens and sends the configuration first. Keep sending audio continuously, including silence.
+Twilio sends base64-encoded 8 kHz μ-law audio. Convert each `media.payload` to 24 kHz PCM16 before appending it to the session. The [translation bridge](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/voice_solutions/realtime_translation_guide/twilio-translation-demo/src/realtime-translation.ts) queues frames until the session opens and sends the configuration first. Keep sending audio continuously, including silence.
 
 ```ts
 import { twilioMediaToRealtimeAudio } from "./src/audio.ts";
@@ -343,7 +344,7 @@ function sendTranslationToTwilio(session: OpenAIRealtimeTranslationWS, socket: W
 
 ### Pair callers and create one session per direction
 
-The [translation room](https://github.com/openai/openai-cookbook/blob/fde7395c9b9a7a73334fa81e4d9eff4d19119307/examples/voice_solutions/realtime_translation_guide/twilio-translation-demo/src/room.ts) pairs two callers and starts a session in each direction. Each session translates into the listener's language. If either connection fails, the room closes both sessions and both Twilio streams so the callers can retry.
+The [translation room](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/voice_solutions/realtime_translation_guide/twilio-translation-demo/src/room.ts) pairs two callers and starts a session in each direction. Each session translates into the listener's language. If either connection fails, the room closes both sessions and both Twilio streams so the callers can retry.
 
 Use Node.js 26 to set up the Twilio demo from the Cookbook root.
 
@@ -361,7 +362,7 @@ Run `npm start` and configure the Twilio number's Voice webhook to send a POST r
 
 Finally, let's integrate `gpt-realtime-translate` into a group video conference. Use this pattern when you already have a video room and want to add live interpretation to the conversation. [LiveKit](https://docs.livekit.io/) handles rooms, participants, microphone tracks, camera tracks, device selection, and reconnect behavior. Realtime Translation acts as an interpreter layer attached to the audio tracks that each listener receives.
 
-![LiveKit video translation architecture](https://github.com/openai/openai-cookbook/blob/main/images/realtime_translation_guide/livekit-video-translation.png?raw=true)
+![LiveKit video translation architecture](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/images/realtime_translation_guide/livekit-video-translation.png?raw=true)
 
 ### How it works
 
@@ -471,12 +472,11 @@ For a two-person room, each participant translates the other participant's micro
 
 Browser-side translation is the simplest architecture: each listener creates translation sidecars for the remote speakers they want translated. For larger rooms in production, move the work into a LiveKit worker or server-side participant that subscribes to room audio, translates each source speaker once per target language, and republishes translated tracks back into the room.
 
-Run the complete demo:
+Use Node.js 26 and follow the [LiveKit demo setup](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/voice_solutions/realtime_translation_guide/livekit-translation-demo#setup) to install dependencies, build the app, and configure your credentials. LiveKit and OpenAI usage charges may apply.
 
 ```bash
 cd examples/voice_solutions/realtime_translation_guide/livekit-translation-demo
-pnpm install
-pnpm dev
+npm start
 ```
 
 Use the same meeting code in two browser windows to join the same LiveKit room. Enable translation in one window, choose the language that listener wants to hear, and speak from the other window.

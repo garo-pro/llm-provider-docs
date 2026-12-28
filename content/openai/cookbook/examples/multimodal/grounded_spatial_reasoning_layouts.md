@@ -20,11 +20,11 @@ Measure each desk's northwest corner in whole feet from the study's northwest co
 
 ## Check a known answer first
 
-From the root of a Cookbook checkout with Python 3.14 and [uv](https://docs.astral.sh/uv/), run the [Python example](https://github.com/openai/openai-cookbook/blob/main/examples/multimodal/floorplan/evaluate.py). It uses a fixed proposal by default and needs no API key.
+From the root of a Cookbook checkout with Python 3.14 and [uv](https://docs.astral.sh/uv/), run the [Python example](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/multimodal/floorplan/evaluate.py). It uses a fixed proposal by default and needs no API key.
 
 ```bash
 cd examples/multimodal/floorplan
-uv run --no-env-file --python 3.14 --with-requirements requirements.txt python evaluate.py
+uv run --no-env-file --python 3.14 --locked python evaluate.py
 ```
 
 The first desk starts at (3, 0) and ends at x = 7. The second starts at (7, 0) and ends at x = 11. They touch and both clear the door strip, so `violations` is empty.
@@ -38,7 +38,7 @@ Try changing the second desk's position in the fixture. Each of these changes te
 | (2, 4) | `desk_b_clearance` | The desk intrudes into the reserved strip. |
 | (3, 2) | Pass | The desks share an edge along y = 2. |
 
-The [tests](https://github.com/openai/openai-cookbook/blob/main/examples/multimodal/floorplan/test_evaluate.py) include a proposal that misreads the room as larger than it is. Always check placement against the reference dimensions. Using the proposed width to score the proposal would let the model make space for an extra desk by moving a wall.
+The [tests](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/multimodal/floorplan/test_evaluate.py) include a proposal that misreads the room as larger than it is. Always check placement against the reference dimensions. Using the proposed width to score the proposal would let the model make space for an extra desk by moving a wall.
 
 ## Ask the model for a layout
 
@@ -47,10 +47,10 @@ The script uses [Structured Outputs](https://developers.openai.com/api/docs/guid
 Set `OPENAI_API_KEY` in your environment for a project with access to `gpt-6.3-astra`. The next command sends the bundled drawing, prompt and schema in one paid Responses API request. It requires no file upload step or cleanup.
 
 ```bash
-uv run --no-env-file --python 3.14 --with-requirements requirements.txt python evaluate.py --live
+uv run --no-env-file --python 3.14 --locked python evaluate.py --live
 ```
 
-Check that `source` is `model`. A valid response can use different coordinates from the fixture. If you get `dimensions` or `hall_door`, investigate how the model read the drawing. If you get a bounds, clearance, or overlap error, inspect the two rectangles. The [README](https://github.com/openai/openai-cookbook/blob/main/examples/multimodal/floorplan/README.md) explains the exit codes and offline checks.
+Check that `source` is `model`. A valid response can use different coordinates from the fixture. If you get `dimensions` or `hall_door`, investigate how the model read the drawing. If you get a bounds, clearance, or overlap error, inspect the two rectangles. The [README](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/multimodal/floorplan/README.md) explains the exit codes and offline checks.
 
 ## What changed in the office experiment
 

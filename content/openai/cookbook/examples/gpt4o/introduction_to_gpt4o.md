@@ -33,7 +33,7 @@ To setup the client for our use, we need to create an API key to use with our re
 You can get an API key by following these steps:
 1. [Create a new project](https://help.openai.com/en/articles/9186755-managing-your-work-in-the-api-platform-with-projects)
 2. [Generate an API key in your project](https://platform.openai.com/api-keys)
-3. (RECOMMENDED, BUT NOT REQUIRED) [Setup your API key for all projects as an env var](https://platform.openai.com/docs/quickstart/step-2-set-up-your-api-key)
+3. (RECOMMENDED, BUT NOT REQUIRED) [Setup your API key for all projects as an env var](https://developers.openai.com/api/docs/quickstart#create-and-export-an-api-key)
 
 Once we have this setup, let's start with a simple {text} input to the model for our first request. We'll use both `system` and `user` messages for our first request, and we'll receive a response from the `assistant` role.
 

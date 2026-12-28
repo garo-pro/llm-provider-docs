@@ -77,7 +77,7 @@ For this guide, we narrow the scope of the regulatory authoring agent to focus o
 
 For the remainder of this cookbook, we implemented a simplified version of the Summarizer agent (see the section **Agent Setup** below). Alternatively, you can reuse the code for the agent created with AgentBuilder. If you’d like to reproduce the agent directly from the AgentBuilder UI, here are the key prompts and parameters used:
 
-- **Summarizer agent:** This agent used the file search tool, where the [CMC PDF](https://developers.openai.com/cookbook/assets/examples/partners/self_evolving_agents/data/c13_pyruvate_sample_CMC_from_UCSF.pdf) was uploaded to the vector store.
+- **Summarizer agent:** This agent used the file search tool, where the [CMC PDF](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/partners/self_evolving_agents/data/c13_pyruvate_sample_CMC_from_UCSF.pdf) was uploaded to the vector store.
 > _Prompt:_ "Summarize section {{workflow.input_as_text}} from {{state.cmc_pdf}} uploaded to the vector store."
 
 - **Compliance Checker agent:**
@@ -1457,7 +1457,7 @@ Given any section of text, generate a concise and accurate summary that includes
 
 ### b. Prompt Optimization with Genetic-Pareto (GEPA)
 
-We've demonstrated that the self-evolving loop works and that a prompt can be improved autonomously using Evals. However, we relied on a relatively straightforward, static metaprompt to improve our system prompt. In this section, we explore a more dynamic and reflexive method by using Genetic-Pareto (GEPA) [[1]](##Citations) — a framework that samples agent trajectories, reflects on them in natural language, proposes prompt revisions, and evolves the system through iterative feedback loops. 
+We've demonstrated that the self-evolving loop works and that a prompt can be improved autonomously using Evals. However, we relied on a relatively straightforward, static metaprompt to improve our system prompt. In this section, we explore a more dynamic and reflexive method by using Genetic-Pareto (GEPA) [[1]](#citations) — a framework that samples agent trajectories, reflects on them in natural language, proposes prompt revisions, and evolves the system through iterative feedback loops. 
 
 The GEPA method, described in the paper available [here](https://doi.org/10.48550/arXiv.2507.19457), offers an compelling blueprint for continuous, self-improving prompt optimization. The code below draws generously on the GEPA Github repository available [here](https://github.com/gepa-ai/gepa).
 

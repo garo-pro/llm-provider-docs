@@ -14,7 +14,7 @@ This page provides an instruction & guide for developers building a GPT Action f
 * [Example of Building a GPT Action from Scratch](https://platform.openai.com/docs/actions/getting-started)
 
 
-This guide provides details on how to connect ChatGPT with a Snowflake Data Warehouse for the purposes of returning a SQL query to ChatGPT for use with [Data Analysis](https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt). The GPT requires an action that interfaces with middleware (ie Azure function) so that the action can properly format the response from Snowflake for use in the Python notebook environment. Data must be [returned as a file](https://platform.openai.com/docs/actions/sending-files/returning-files), so the middleware function should transform the SQL response into a CSV/Excel file, under 10MB in size.
+This guide provides details on how to connect ChatGPT with a Snowflake Data Warehouse for the purposes of returning a SQL query to ChatGPT for use with [Data Analysis](https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt). The GPT requires an action that interfaces with middleware (ie Azure function) so that the action can properly format the response from Snowflake for use in the Python notebook environment. Data must be [returned as a file](https://developers.openai.com/api/docs/actions/sending-files#returning-files), so the middleware function should transform the SQL response into a CSV/Excel file, under 10MB in size.
 
 This document will outline the Middleware function GPT action. For setting up the middleware function itself, see [GPT Actions library (Middleware) - Azure Functions](https://developers.openai.com/cookbook/examples/chatgpt/gpt_actions_library/gpt_middleware_azure_function). You can combine this Snowflake middleware action with an action to Snowflake Directly to enable a GPT that can form and test SQL queries prior to executing them.
 
@@ -142,7 +142,7 @@ You’ll need to setup the following flows in your Azure Function App:
 * Generating a pre-signed URL to access that CSV securely*
 * Responding with an openaiFileResponse
 
-*These steps may not be required if you use the [file stream](https://platform.openai.com/docs/actions/getting-started/inline-option) option instead of the [url](https://platform.openai.com/docs/actions/getting-started/url-option) option for returning files to your GPT. More on this below.
+*These steps may not be required if you use the [file stream](https://developers.openai.com/api/docs/actions/sending-files#inline-option) option instead of the [url](https://developers.openai.com/api/docs/actions/sending-files#url-option) option for returning files to your GPT. More on this below.
 
 Ensure you have the necessary libraries installed and imported into your script. In addition to Python standard libraries, this sample script leveraged the following:
 
@@ -223,7 +223,7 @@ def write_results_to_csv(results, column_names):
 
 #### Storing the file in Blob Storage
 
-There are 2 methods for returning files to ChatGPT for processing. You can either [stream](https://platform.openai.com/docs/actions/getting-started/inline-option) the base64 encoded data along with the mimeType and file name in the openaiFileResponse list response, or you can return a [list of URLs](https://platform.openai.com/docs/actions/getting-started/url-option). In this solution we’ll focus on the latter.
+There are 2 methods for returning files to ChatGPT for processing. You can either [stream](https://developers.openai.com/api/docs/actions/sending-files#inline-option) the base64 encoded data along with the mimeType and file name in the openaiFileResponse list response, or you can return a [list of URLs](https://developers.openai.com/api/docs/actions/sending-files#url-option). In this solution we’ll focus on the latter.
 
 To do this, you’ll need to upload the CSV to Azure Blob Storage and return a pre-signed URL for accessing that file securely in ChatGPT. It is important to note that in order to download a URL in ChatGPT, you’ll need to ensure that URL includes a content_type and content_disposition, as in the below example. If you’d like to inspect whether a URL has the necessary headers, you can use ``curl -I <url>`` from any terminal.
 
@@ -268,7 +268,7 @@ def upload_csv_to_azure(file_path, container_name, blob_name, connect_str):
 
 #### Format openaiFileResponse
 
-Lastly, you’ll need to format the response appropriately to instruct ChatGPT to process that response as a file or series of files. The openaiFileResponse is a list which can include up to 10 URLs (or base64 encodings if using the [inline option](https://platform.openai.com/docs/actions/getting-started/inline-option)).
+Lastly, you’ll need to format the response appropriately to instruct ChatGPT to process that response as a file or series of files. The openaiFileResponse is a list which can include up to 10 URLs (or base64 encodings if using the [inline option](https://developers.openai.com/api/docs/actions/sending-files#inline-option)).
 
 ```python
 # Format the response so ChatGPT treats it as a file

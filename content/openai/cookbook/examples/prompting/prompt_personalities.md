@@ -8,7 +8,7 @@ This exercise uses the [Responses API](https://developers.openai.com/api/docs/gu
 
 ## Start with one question
 
-The [Python example](https://github.com/openai/openai-cookbook/blob/main/examples/prompting/personalities/compare.py) uses this fictional policy and question.
+The [Python example](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/prompting/personalities/compare.py) uses this fictional policy and question.
 
 > Our fictional travel policy says meals are reimbursed up to $75 per day and require itemized receipts. My only meal today cost $82. How much can I claim, what should I submit, and when will I be paid?
 
@@ -25,7 +25,7 @@ The shared instructions tell the model to use the supplied facts, name the amoun
 | Fact-based | Separate evidence from gaps under Known and Unknown. | The payment date is clearly marked as unknown. |
 | Exploratory | Show the calculation and suggest a question for finance. | The $7 difference is explained and the follow-up is useful. |
 
-The [script](https://github.com/openai/openai-cookbook/blob/main/examples/prompting/personalities/compare.py) sends each request independently. The previous answer never becomes input to the next one. The example needs no web search because all four answers draw on the same fictional policy.
+The [script](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/prompting/personalities/compare.py) sends each request independently. The previous answer never becomes input to the next one. The example needs no web search because all four answers draw on the same fictional policy.
 
 ```python
 response = client.responses.create(
@@ -46,16 +46,16 @@ From a Cookbook checkout with Python 3.14 and [uv](https://docs.astral.sh/uv/), 
 
 ```bash
 cd examples/prompting/personalities
-uv run --no-env-file --python 3.14 --with-requirements requirements.txt python compare.py
+uv run --no-env-file --python 3.14 --locked python compare.py
 ```
 
 To get the four answers, set `OPENAI_API_KEY` in your shell and run the following command from the same directory. It makes four billable requests on a successful run and needs access to `gpt-6.3-astra`.
 
 ```bash
-uv run --no-env-file --python 3.14 --with-requirements requirements.txt python compare.py --live
+uv run --no-env-file --python 3.14 --locked python compare.py --live
 ```
 
-The output is a JSON object keyed by style. Compare the answers as plain text. The [README](https://github.com/openai/openai-cookbook/blob/main/examples/prompting/personalities/README.md) explains how to run the offline tests and troubleshoot a failed request.
+The output is a JSON object keyed by style. Compare the answers as plain text. The [README](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/prompting/personalities/README.md) explains how to run the offline tests and troubleshoot a failed request.
 
 ## Decide which style helps
 

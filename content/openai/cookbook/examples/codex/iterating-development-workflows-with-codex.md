@@ -8,18 +8,18 @@ You could correct the list once. In this walkthrough, you'll turn that correctio
 
 ## Check a proposal before writing files
 
-The [Python example](https://github.com/openai/openai-cookbook/tree/main/examples/codex/workflow_review) uses a small, fixed project. The team has agreed on four phases and two shared files. `PLANS.md` describes the order of work. `harness/build-log.md` records what actually happened. Each phase gets a plan under `harness/build/`. Phase-specific context waits until work starts.
+The [Python example](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/workflow_review) uses a small, fixed project. The team has agreed on four phases and two shared files. `PLANS.md` describes the order of work. `harness/build-log.md` records what actually happened. Each phase gets a plan under `harness/build/`. Phase-specific context waits until work starts.
 
 ### Reproduce the mistake
 
-In a Cookbook checkout, run the following commands with Python 3.14. The [checker](https://github.com/openai/openai-cookbook/blob/main/examples/codex/workflow_review/review_plan.py) uses the standard library. No Codex account is needed for this step.
+In a Cookbook checkout, run the following commands with Python 3.14. The [checker](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/workflow_review/review_plan.py) uses the standard library. No Codex account is needed for this step.
 
 ```bash
 cd examples/codex/workflow_review
 python3 review_plan.py --check < proposal.txt
 ```
 
-This first check should exit with status 1. Compare the output with [the proposal](https://github.com/openai/openai-cookbook/blob/main/examples/codex/workflow_review/proposal.txt). It lacks `PLANS.md` and `harness/build-log.md`. The extra file is a context record for phase 00. Adding the missing files alone would still leave the proposal outside the agreed scope.
+This first check should exit with status 1. Compare the output with [the proposal](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/workflow_review/proposal.txt). It lacks `PLANS.md` and `harness/build-log.md`. The extra file is a context record for phase 00. Adding the missing files alone would still leave the proposal outside the agreed scope.
 
 ### Ask Codex to revise the list
 
@@ -39,7 +39,7 @@ Use Bash and a current, signed-in [Codex CLI](https://developers.openai.com/code
 )
 ```
 
-The command runs Codex in an empty temporary directory with a read-only sandbox. The Git check is skipped because that directory is outside the repository. If your account lacks access to `gpt-6.3-astra`, select an available Codex model. See the [README](https://github.com/openai/openai-cookbook/blob/main/examples/codex/workflow_review/README.md) for setup and troubleshooting.
+The command runs Codex in an empty temporary directory with a read-only sandbox. The Git check is skipped because that directory is outside the repository. If your account lacks access to `gpt-6.3-astra`, select an available Codex model. See the [README](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/workflow_review/README.md) for setup and troubleshooting.
 
 The checker should print six paths. Their order can vary.
 
@@ -893,7 +893,7 @@ Finish by reporting:
 
 ### Test the skill on the original failure
 
-Give the skill the same [incomplete proposal](https://github.com/openai/openai-cookbook/blob/main/examples/codex/workflow_review/proposal.txt). Ask it to propose a correction without creating any files.
+Give the skill the same [incomplete proposal](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/workflow_review/proposal.txt). Ask it to propose a correction without creating any files.
 
 ```text
 Review this planning proposal before writing anything. Include PLANS.md,

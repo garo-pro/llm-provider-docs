@@ -254,7 +254,7 @@ Depending on the client library you have implemented, your middleware may receiv
 
 ### 5) Middleware converts records into base64-encoded CSV file
 
-In order for ChatGPT to analyze large numbers of records, it needs access to data in a CSV format. The GPT Actions interface allows GPTs to [receive base64-encoded files](https://platform.openai.com/docs/actions/sending-files/returning-files) of up to 10mb in size.
+In order for ChatGPT to analyze large numbers of records, it needs access to data in a CSV format. The GPT Actions interface allows GPTs to [receive base64-encoded files](https://developers.openai.com/api/docs/actions/sending-files#returning-files) of up to 10mb in size.
 
 Your middleware needs to perform two actions:
 
@@ -317,7 +317,7 @@ print(encoded_string)
 
 ### 6) Middleware returns base64-encoded CSV file to GPT
 
-In order for the GPT Actions interface to process the base-64 encoded CSV file, the response returned by your middleware must contain an `openaiFileResponse` parameter. The value provided must be an array of file objects or links to files (see the [Actions documentation](https://platform.openai.com/docs/actions/sending-files/returning-files) for more details). For the purposes of this example, we will work with an array of file objects.
+In order for the GPT Actions interface to process the base-64 encoded CSV file, the response returned by your middleware must contain an `openaiFileResponse` parameter. The value provided must be an array of file objects or links to files (see the [Actions documentation](https://developers.openai.com/api/docs/actions/sending-files#returning-files) for more details). For the purposes of this example, we will work with an array of file objects.
 
 Here is an example of what a valid response body looks like:
 

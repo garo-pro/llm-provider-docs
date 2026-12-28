@@ -32,5 +32,5 @@ Besides vector storage and search, Typesense also offers the following features:
 
 ## How To
 
-- To learn more about how to use Typesense with OpenAI embeddings, see the notebook here for an example: [examples/vector_databases/Using_vector_databases_for_embeddings_search.ipynb](https://developers.openai.com/examples/vector_databases/Using_vector_databases_for_embeddings_search.ipynb)
+- To learn more about how to use Typesense with OpenAI embeddings, see the notebook here for an example: [Using Typesense for embeddings search](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/typesense/Using_Typesense_for_embeddings_search.ipynb)
 - To learn more about Typesense's vector search feature, read the docs here: [https://typesense.org/docs/0.24.1/api/vector-search.html](https://typesense.org/docs/0.24.1/api/vector-search.html).

@@ -8,14 +8,14 @@ Start with the bundled examples. The original GPT Image 2 assets and screenshots
 
 ## Open the local review page
 
-Use Python 3.14, [uv](https://docs.astral.sh/uv/), a browser and a checkout of the [Cookbook](https://github.com/openai/openai-cookbook). From the repository root, run the commands below. The first run installs the [dependencies](https://github.com/openai/openai-cookbook/blob/main/examples/multimodal/transparent_assets/requirements.txt). You don't need an API key for the bundled examples.
+Use Python 3.14, [uv](https://docs.astral.sh/uv/), a browser and a checkout of the [Cookbook](https://github.com/openai/openai-cookbook). From the repository root, run the commands below. The first run installs the [dependencies](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/multimodal/transparent_assets/pyproject.toml). You don't need an API key for the bundled examples.
 
 ```bash
 cd examples/multimodal/transparent_assets
-uv run --no-env-file --python 3.14 --with-requirements requirements.txt python assets.py
+uv run --no-env-file --python 3.14 --locked python assets.py
 ```
 
-Open the `index.html` path that the command prints. The page shows the same print over two garments, followed by a light and dark comparison for each image. The [runner](https://github.com/openai/openai-cookbook/blob/main/examples/multimodal/transparent_assets/assets.py) creates a new `png-review-*` directory for each run and keeps the original files intact.
+Open the `index.html` path that the command prints. The page shows the same print over two garments, followed by a light and dark comparison for each image. The [runner](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/multimodal/transparent_assets/assets.py) creates a new `png-review-*` directory for each run and keeps the original files intact.
 
 ## Generate one example from each group
 
@@ -24,10 +24,10 @@ To use the API, set `OPENAI_API_KEY` in your shell for a project with access to 
 It makes **four paid requests**, one for each name after `--generate`. You can reduce the cost by choosing just one name. Only the prompts and generation options go to the API. Remove the output directory when you finish comparing the images. If a request fails, check the partial output before trying again. A new run requests every selected asset again.
 
 ```bash
-uv run --no-env-file --python 3.14 --with-requirements requirements.txt python assets.py --generate botanical-oil quarterly-revenue-growth design-sticker merchandise-design
+uv run --no-env-file --python 3.14 --locked python assets.py --generate botanical-oil quarterly-revenue-growth design-sticker merchandise-design
 ```
 
-If you run the command as shown, look for the model name on four cards in the new gallery. The other eight use the bundled PNGs. In [prompts.py](https://github.com/openai/openai-cookbook/blob/main/examples/multimodal/transparent_assets/prompts.py), each name maps to a prompt and the dimensions for a new image. The request asks for a transparent background and a file format that preserves the alpha channel.
+If you run the command as shown, look for the model name on four cards in the new gallery. The other eight use the bundled PNGs. In [prompts.py](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/multimodal/transparent_assets/prompts.py), each name maps to a prompt and the dimensions for a new image. The request asks for a transparent background and a file format that preserves the alpha channel.
 
 ```python
 result = client.images.generate(
@@ -74,14 +74,14 @@ For a PowerPoint draft, give Codex the two chart files and the verified data.
 
 ### 3. Inspect a sticker and fine details
 
-The design examples include an app icon, a strawberry sticker and a botanical decoration. Look for a close-fitting sticker border and transparent gaps between the leaves. Compare the cards with the [bundled template demo](https://github.com/openai/openai-cookbook/blob/main/examples/multimodal/transparent-design-template-demo.html). Open that file in your local checkout to try the background controls. It uses the original files.
+The design examples include an app icon, a strawberry sticker and a botanical decoration. Look for a close-fitting sticker border and transparent gaps between the leaves. Compare the cards with the [bundled template demo](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/multimodal/transparent-design-template-demo.html). Open that file in your local checkout to try the background controls. It uses the original files.
 
 ![Historical template preview showing the icon, strawberry sticker and decoration](https://developers.openai.com/cookbook/assets/examples/multimodal/images/transparent-image-assets/design-template-studio.png)
 
 ### 4. Place one print on two garments
 
-The [review page template](https://github.com/openai/openai-cookbook/blob/main/examples/multimodal/transparent_assets/preview.html) places the same `merchandise-design.png` over a T-shirt and a sweatshirt using CSS. The two mockups reference the current run's PNGs directly. Check that the artwork sits below each neckline and fits between the seams. Adjust the CSS position if a new garment has different margins.
+The [review page template](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/multimodal/transparent_assets/preview.html) places the same `merchandise-design.png` over a T-shirt and a sweatshirt using CSS. The two mockups reference the current run's PNGs directly. Check that the artwork sits below each neckline and fits between the seams. Adjust the CSS position if a new garment has different margins.
 
 ![Original outdoor print over a T-shirt and a sweatshirt](https://developers.openai.com/cookbook/assets/examples/multimodal/images/transparent-image-assets/merchandise-print-mockups.png)
 
-The mockups show approximate placement. Check the print dimensions and color requirements with your supplier before production. The [README](https://github.com/openai/openai-cookbook/blob/main/examples/multimodal/transparent_assets/README.md) includes the regression tests and links to all source files.
+The mockups show approximate placement. Check the print dimensions and color requirements with your supplier before production. The [README](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/multimodal/transparent_assets/README.md) includes the regression tests and links to all source files.

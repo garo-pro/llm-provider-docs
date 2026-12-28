@@ -4,7 +4,7 @@
 
 Start with two questions. Do you have the entire recording? When does your application need the first words?
 
-A meeting recorder can upload a finished file and still display text as it arrives. A captioning app needs to send audio while someone is speaking. The [Python example](https://github.com/openai/openai-cookbook/tree/main/examples/audio/transcription_migration) compares both approaches on the same short recording.
+A meeting recorder can upload a finished file and still display text as it arrives. A captioning app needs to send audio while someone is speaking. The [Python example](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/transcription_migration) compares both approaches on the same short recording.
 
 ## Choose a migration path
 
@@ -19,20 +19,20 @@ OpenAI has [scheduled the shutdown of `whisper-1`](https://developers.openai.com
 
 ## Run the same clip four ways
 
-Use Python 3.14 and [uv](https://docs.astral.sh/uv/) from a checkout of [openai-cookbook](https://github.com/openai/openai-cookbook). The [README](https://github.com/openai/openai-cookbook/blob/main/examples/audio/transcription_migration/README.md) includes a free offline check.
+Use Python 3.14 and [uv](https://docs.astral.sh/uv/) from a checkout of [openai-cookbook](https://github.com/openai/openai-cookbook). The [README](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/transcription_migration/README.md) includes a free offline check.
 
 For the live comparison, set `OPENAI_API_KEY` in your shell with access to both models. The following command incurs charges for two file transcriptions and two Realtime turns. It uses a public recording from the repository. It needs no microphone, closes both sessions and prints the results without saving them.
 
 ```bash
 cd examples/audio/transcription_migration
-uv run --no-env-file --python 3.14 --with-requirements requirements.txt python transcribe.py --live
+uv run --no-env-file --python 3.14 --locked python transcribe.py --live
 ```
 
 Look for the same details in each result. The caller wants a table for **two**, under **Maya**, on **August 7** at **7 p.m.** The sample counts partial updates in `deltas`. The count can change between runs. Differences like “7” and “seven” preserve the booking details.
 
 ## Migrate file uploads
 
-Keep `POST /v1/audio/transcriptions`. In [`transcribe_file`](https://github.com/openai/openai-cookbook/blob/main/examples/audio/transcription_migration/transcribe.py), the same SDK call handles both file modes.
+Keep `POST /v1/audio/transcriptions`. In [`transcribe_file`](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/transcription_migration/transcribe.py), the same SDK call handles both file modes.
 
 1. Replace the old model ID with `gpt-transcribe` and request JSON.
 2. Replace the old single `language` hint with `languages`, such as `["en", "fr"]` for a bilingual conversation. Send only one of these fields. The sample uses `["en"]`.

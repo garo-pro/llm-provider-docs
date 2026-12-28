@@ -168,6 +168,6 @@ In general, the input prompt is the best lever for improving model outputs. You 
 [OpenAI Customer Stories]: https://openai.com/customer-stories
 [Large language models Blog Post]: https://openai.com/research/better-language-models
 [GitHub Copilot]: https://github.com/features/copilot/
-[GPT-4 and GPT-4 Turbo]: https://platform.openai.com/docs/models/gpt-4-and-gpt-4-turbo
+[GPT-4 and GPT-4 Turbo]: https://developers.openai.com/api/docs/models/gpt-4
 [GPT3 Apps Blog Post]: https://openai.com/blog/gpt-3-apps/
 [OpenAI Examples]: https://platform.openai.com/examples

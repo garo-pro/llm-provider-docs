@@ -5,7 +5,7 @@
 > This archived recipe is read-only. It may use outdated models or APIs. Published 2025-04-23 by atroyn, Brandon Baker. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/chroma/hyde-with-chroma-and-openai.ipynb)
 
 
-This notebook guides you step-by-step through answering questions about a collection of data, using [Chroma](https://trychroma.com), an open-source embeddings database, along with OpenAI's [text embeddings](https://platform.openai.com/docs/guides/embeddings/use-cases) and [chat completion](https://platform.openai.com/docs/guides/chat) API's. 
+This notebook guides you step-by-step through answering questions about a collection of data, using [Chroma](https://trychroma.com), an open-source embeddings database, along with OpenAI's [text embeddings](https://developers.openai.com/api/docs/guides/embeddings#use-cases) and [chat completion](https://platform.openai.com/docs/guides/chat) API's. 
 
 Additionally, this notebook demonstrates some of the tradeoffs in making a question answering system more robust. As we shall see, *simple querying doesn't always create the best results*! 
 

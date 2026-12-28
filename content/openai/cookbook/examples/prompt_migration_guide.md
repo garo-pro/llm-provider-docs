@@ -31,10 +31,10 @@ This notebook uses the following approach:
 
 - [Step 1. Input your original prompt](#step-1-input-your-original-prompt)  
 - [Step 2. Identify all instructions in your prompt](#step-2-identify-all-instructions-in-your-prompt)  
-- [Step 3. Ask GPT-4.1 to *critique* the prompt](#step-3-ask-gpt-4-1-to-critique-the-prompt)  
-- [Step 4. Auto-generate a revised system prompt](#step-4-auto-generate-a-revised-system-prompt)  
+- [Step 3. Ask GPT-4.1 to *critique* the prompt](#step-3-ask-gpt-41-to-critique-the-prompt)  
+- [Step 4. Auto-generate a revised system prompt](#step-4-autogenerate-a-revised-system-prompt)  
 - [Step 5. Evaluate and iterate](#step-5-evaluate-and-iterate)  
-- [Step 6. (Optional) Automatically apply GPT-4.1 best practices](#step-6-optional-automatically-apply-gpt-4-1-best-practices)
+- [Step 6. (Optional) Automatically apply GPT-4.1 best practices](#step-6-optional-automatically-apply-gpt41-best-practices)
 
 **Prerequisites**
 - The `openai` Python package and `OPENAI_API_KEY`

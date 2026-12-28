@@ -13,7 +13,7 @@ In this guide, we’ll walk you through the steps to fine-tune GPT-4o with multi
 
 Whether you're looking to build smarter defect detection models for manufacturing, enhance complex document processing and diagram understanding, or develop applications with better visual comprehension for a variety of other use cases, this guide will show you just how fast and easy it is to get started.
 
-For more information, check out the full [Documentation](https://platform.openai.com/docs/guides/fine-tuning/vision).
+For more information, check out the full [Documentation](https://developers.openai.com/api/docs/guides/vision-fine-tuning).
 
 ```python
 from openai import OpenAI, ChatCompletion

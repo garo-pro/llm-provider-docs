@@ -5,7 +5,7 @@
 > This archived recipe is read-only. It may use outdated models or APIs. Published 2024-09-26 by Eric Ning. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/o1/Using_chained_calls_for_o1_structured_outputs.ipynb)
 
 
-The initially released versions (September 2024) of [o1](https://openai.com/index/introducing-openai-o1-preview/) reasoning models have advanced capabilities but do not have [structured outputs](https://platform.openai.com/docs/guides/structured-outputs/examples) support. 
+The initially released versions (September 2024) of [o1](https://openai.com/index/introducing-openai-o1-preview/) reasoning models have advanced capabilities but do not have [structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs#examples) support. 
 
 This means that requests with o1 don't have reliable type-safety and rely on the prompt itself to return a useful JSON. 
 
@@ -90,7 +90,7 @@ print(o1_response.choices[0].message.content)
 
 Note that the response is already quite good - it returns the JSON with the appropriate responses. However, it runs into the same pitfalls as existing use-cases of prompt-only JSON inference: 
 - You must manually process this JSON into your type-safe structure
-- Model refusals are not [explicitly returned from the API as a separate structure](https://platform.openai.com/docs/guides/structured-outputs/refusals)
+- Model refusals are not [explicitly returned from the API as a separate structure](https://developers.openai.com/api/docs/guides/structured-outputs#refusals)
 
 # Structured Outputs
 

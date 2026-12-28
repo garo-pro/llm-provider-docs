@@ -90,7 +90,7 @@ import OpenAI from "https://esm.sh/openai@4";
 
 > In this example we import from https://esm.sh which is a CDN that automatically fetches the respective NPM module for you and serves it over HTTP.
 
-Next we'll generate an OpenAI embedding using [`text-embedding-3-small`](https://platform.openai.com/docs/guides/embeddings/embedding-models):
+Next we'll generate an OpenAI embedding using [`text-embedding-3-small`](https://developers.openai.com/api/docs/guides/embeddings#embedding-models):
 
 ```js
 const openai = new OpenAI();

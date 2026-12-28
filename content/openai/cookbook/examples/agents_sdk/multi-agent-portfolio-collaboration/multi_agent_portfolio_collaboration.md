@@ -35,7 +35,7 @@ By the end of this guide, you'll have a clear blueprint for building your own mu
 4. [Supported Tool Types](#supported-tool-types)
 5. [Setup](#setup)
 6. [Running the Workflow](#running-the-workflow)
-7. [The Head Portfolio Manager (PM) Agent](#the-head-portfolio-manager-pm-agent)
+7. [The Head Portfolio Manager (PM) Agent](#breaking-down-the-head-portfolio-manager-agent)
 8. [Breaking Down the Head Portfolio Manager Agent](#breaking-down-the-head-portfolio-manager-agent)
 9. [Example Output](#example-output)
 10. [Best Practices When Building Agents](#best-practices-when-building-agents)

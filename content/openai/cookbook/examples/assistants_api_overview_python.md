@@ -1195,7 +1195,7 @@ There's a few sections we didn't cover for the sake of brevity, so here's a few 
 
 - [Annotations](https://platform.openai.com/docs/assistants/how-it-works/managing-threads-and-messages): parsing file citations
 - [Files](https://platform.openai.com/docs/api-reference/assistants/file-object): Thread scoped vs Assistant scoped
-- [Parallel Function Calls](https://platform.openai.com/docs/guides/function-calling/parallel-function-calling): calling multiple tools in a single Step
+- [Parallel Function Calls](https://developers.openai.com/api/docs/guides/function-calling#parallel-function-calling): calling multiple tools in a single Step
 - Multi-Assistant Thread Runs: single Thread with Messages from multiple Assistants
 - Streaming: coming soon!
 

@@ -1134,7 +1134,7 @@ training_examples_unformatted = create_commands(input_objects)
 {'name': 'reject_request', 'arguments': {}}
 ```
 
-Now let's format the training examples properly. For more documentation on the proper training data formatting for fine tuning for function calling, see here: https://platform.openai.com/docs/guides/fine-tuning/fine-tuning-examples
+Now let's format the training examples properly. For more documentation on the proper training data formatting for fine tuning for function calling, see here: https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data
 
 
 ```python

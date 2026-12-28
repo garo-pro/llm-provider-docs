@@ -791,9 +791,21 @@
       "since": "2026-09-17",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/cookbook/examples/agent_optimization/optimizing_agents_for_cost_and_quality": {
+      "since": "2026-12-28",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agent_optimization/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/agents_sdk/sandboxed-code-migration/sandboxed_code_migration_agent": {
+      "since": "2026-12-28",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/sandboxed-code-migration/readme"
+    },
     "https://developers.openai.com/cookbook/examples/decisions/customer_request_routing": {
       "since": "2026-11-02",
       "reason": "HTTP 404"
+    },
+    "https://developers.openai.com/cookbook/examples/decisions/product_content_review/product_content_review": {
+      "since": "2026-12-28",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/decisions/product_content_review/readme"
     },
     "https://developers.openai.com/cookbook/examples/fine-tuned_qa/reinforcement_finetuning_healthbench": {
       "since": "2026-11-06",
@@ -807,13 +819,41 @@
       "since": "2026-12-26",
       "reason": "moved -> https://developers.openai.com/cookbook/examples/prompting/prompt_personalities"
     },
+    "https://developers.openai.com/cookbook/examples/gpt_live_guardrails/gpt_live_guardrails": {
+      "since": "2026-12-28",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/gpt_live_guardrails/readme"
+    },
     "https://developers.openai.com/cookbook/examples/multimodal/image-gen-1.5-prompting_guide": {
       "since": "2026-12-01",
       "reason": "moved -> https://developers.openai.com/api/docs/guides/image-prompting"
     },
+    "https://developers.openai.com/cookbook/examples/partners/aws/controlled_agentic_commerce_with_agentcore_payments/controlled_agentic_commerce": {
+      "since": "2026-12-28",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/aws/controlled_agentic_commerce_with_agentcore_payments/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/harness_aware_plugin_evals": {
+      "since": "2026-12-28",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/partners/macro_evals_for_agentic_systems/macro_evals_for_agentic_systems": {
+      "since": "2026-12-28",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/macro_evals_for_agentic_systems/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/partners/schemaflow_design_guide/schemaflow_cookbook": {
+      "since": "2026-12-28",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/schemaflow_design_guide/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/partners/temporal_agents_with_knowledge_graphs/temporal_agents": {
+      "since": "2026-12-28",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/temporal_agents_with_knowledge_graphs/readme"
+    },
     "https://developers.openai.com/cookbook/examples/reinforcement_fine_tuning": {
       "since": "2026-11-06",
       "reason": "moved -> https://developers.openai.com/api/reference/resources/fine_tuning"
+    },
+    "https://developers.openai.com/cookbook/examples/responses/run_budget/readme": {
+      "since": "2026-12-28",
+      "reason": "moved -> https://developers.openai.com/cookbook/articles/per_run_spending_controller_responses_api"
     },
     "https://developers.openai.com/modretro": {
       "since": "2026-09-30",

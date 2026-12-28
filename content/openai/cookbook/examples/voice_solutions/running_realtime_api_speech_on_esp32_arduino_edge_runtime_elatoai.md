@@ -238,7 +238,7 @@ lib_deps =
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](https://developers.openai.com/cookbook/examples/voice_solutions/LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](https://github.com/akdeb/ElatoAI/blob/984311e29d831d13084ff2ce6481a6fba353b67e/LICENSE) file for details.
 
 ---
 

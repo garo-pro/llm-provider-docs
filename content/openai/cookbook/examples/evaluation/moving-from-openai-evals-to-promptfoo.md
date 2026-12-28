@@ -10,7 +10,7 @@ The [OpenAI Evals API and dashboard shut down on November 30, 2026](https://deve
 
 ## Recover a small evaluation
 
-The [example inventory](https://github.com/openai/openai-cookbook/blob/main/examples/evaluation/promptfoo_migration/verify.py) has three fictional requests and one exact match grader. Each case has a stable ID.
+The [example inventory](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/evaluation/promptfoo_migration/verify.py) has three fictional requests and one exact match grader. Each case has a stable ID.
 
 | ID | Request | Expected | Saved answer | Saved grade |
 | --- | --- | --- | --- | --- |

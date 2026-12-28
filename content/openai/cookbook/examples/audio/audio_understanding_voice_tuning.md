@@ -4,7 +4,7 @@
 
 A transcript can spell *Lakshmi* correctly while the speaker pronounces the last syllable like “my.” To test a fix, keep the sentence and voice fixed, change one pronunciation instruction, and listen to the two readings in a random order.
 
-Start with three recorded examples. Then run a short live trial or use the same method to compare prompts over a conversation. The [Python example](https://github.com/openai/openai-cookbook/blob/main/examples/audio/audio_understanding_voice_tuning/README.md) contains the recordings, prompts, grading rules and tests.
+Listen to the Hindi, Spanish and Arabic recordings below without an API key. You can also [open the HTML files offline](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/audio_understanding_voice_tuning/README.md#quick-start) or [run the local Vite player](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/audio_understanding_voice_tuning/README.md#run-the-local-listening-app) to switch between Hindi and Arabic in one window.
 
 ## Check the saved results
 
@@ -15,7 +15,7 @@ cd examples/audio/audio_understanding_voice_tuning
 python voice_tuning.py
 ```
 
-The command checks the recording hashes and saved evidence, then prints the original model judgments. Listen before you look at the scores. Try to identify a word, a timestamp and the change you hear.
+The command checks the recording hashes and saved evidence, then prints the original model judgments in the terminal. Use the players below to listen. Try to identify a word, a timestamp and the change you hear before checking the scores.
 
 ### Hindi pronunciation
 
@@ -59,11 +59,10 @@ The offline command also prints a **separate short test** of two assistant recor
 
 ## Try one live pronunciation change
 
-Use [uv](https://docs.astral.sh/uv/getting-started/installation/) to install the Live client in a Python virtual environment. Set `OPENAI_API_KEY` in your environment for a project with access to `gpt-live-1.2` for speech and `gpt-6.3-astra` for audio evaluation. The live command incurs API usage. It uses the stock voice `nira` and a single mention of *Lakshmi* in a short Hindi sentence. It generates at most two recordings.
+Run the next command from `examples/audio/audio_understanding_voice_tuning`. [uv](https://docs.astral.sh/uv/getting-started/installation/) installs the Live client in a Python virtual environment. Set `OPENAI_API_KEY` in your environment for a project with access to `gpt-live-1.2` for speech and `gpt-6.3-astra` for audio evaluation. The live command incurs API usage. It uses the stock voice `nira` and a single mention of *Lakshmi* in a short Hindi sentence. It generates at most two recordings. Choose a new output directory for each run.
 
 ```sh
-uv pip install -r requirements.txt
-python voice_tuning.py --live --output local-runs/hindi-01
+uv run --locked python voice_tuning.py --live --output local-runs/hindi-01
 ```
 
 Open `local-runs/hindi-01/before.wav`. The example asks for a transcript without showing the expected sentence to the transcriber. It checks the surrounding words locally, then asks for pronunciation evidence against the reference.
@@ -74,13 +73,13 @@ Look for `report.json` in the same directory.
 - **A cue passed validation.** Listen to `after.wav`. The evaluator gets two clips labeled A and B without knowing which is the retry. Use `assignment` to map its preferences back to the recordings. Check for new issues as well as improvements.
 - **The run stopped early.** A failed transcription, invalid assessment or connection error can leave audio without a final report. Preserve those files for diagnosis and choose a fresh output folder for another run.
 
-Keep local audio, transcripts and prompts private. Use only recordings you have permission to process. The [setup instructions](https://github.com/openai/openai-cookbook/blob/main/examples/audio/audio_understanding_voice_tuning/README.md#run-one-live-trial) explain model overrides, dependencies and credential handling.
+Keep local audio, transcripts and prompts private. Use only recordings you have permission to process. The [setup instructions](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/audio_understanding_voice_tuning/README.md#run-one-live-trial) explain model overrides, dependencies and credential handling.
 
 ## Compare voices and prompts
 
 A shopping assistant might pronounce every word well but answer in the wrong language after a product lookup. Turn that failure into a test with an expected language, an expected fact and an explicit switch point. The bundled English and Arabic scripts use fixed product facts so a change in the backend cannot explain a difference between two replies.
 
-Preview a comparison offline from the example directory. The following plan holds the stock voice fixed and varies only the behavioral prompt.
+From `examples/audio/audio_understanding_voice_tuning`, start `python` and paste the following code to preview a comparison offline. The plan holds the stock voice fixed and varies only the behavioral prompt.
 
 ```python
 from experiments import conversation_suite, matrix
@@ -95,7 +94,7 @@ for case in suite["cases"]:
     print(case["split"], case["id"], len(case["turns"]))
 ```
 
-Each configuration has two six-turn development cases, two eight-turn held-out cases and two 25-turn stress cases per repeat. To [run the comparison](https://github.com/openai/openai-cookbook/blob/main/examples/audio/audio_understanding_voice_tuning/README.md#plan-a-conversation-comparison), work in stages.
+Each configuration has two six-turn development cases, two eight-turn held-out cases and two 25-turn stress cases per repeat. To [run the comparison](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/audio_understanding_voice_tuning/README.md#plan-a-conversation-comparison), work in stages.
 
 1. **Freeze the inputs.** Record each caller line once, check its meaning and reuse that audio for every candidate. Listen to a few representative conversations with another reviewer to calibrate your rubric.
 2. **Change one control.** Put language selection, fact delivery and interruption behavior in the system prompt. Test delivery or accent changes on the same voice first. If you try a new voice description, preserve the original voice and the exact creation inputs.

@@ -12,7 +12,7 @@ A parity check feeds the same input to two implementations and compares the obse
 
 ### Reproduce the failure
 
-From a Cookbook checkout, run the [Python example](https://github.com/openai/openai-cookbook/blob/main/examples/codex/reporting_parity/report.py) with Python 3.14. It uses the standard library.
+From a Cookbook checkout, run the [Python example](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/reporting_parity/report.py) with Python 3.14. It uses the standard library.
 
 ```bash
 cd examples/codex/reporting_parity
@@ -47,7 +47,7 @@ Use Bash and a current, signed-in [Codex CLI](https://developers.openai.com/code
 )
 ```
 
-[`codex exec`](https://developers.openai.com/codex/non-interactive-mode) runs in an empty temporary directory with a read-only sandbox. It reads the prompt from standard input and sends the answer to the checker. If the tested model is unavailable, choose one you can access. See the [README](https://github.com/openai/openai-cookbook/blob/main/examples/codex/reporting_parity/README.md) for setup and tests.
+[`codex exec`](https://developers.openai.com/codex/non-interactive-mode) runs in an empty temporary directory with a read-only sandbox. It reads the prompt from standard input and sends the answer to the checker. If the tested model is unavailable, choose one you can access. See the [README](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/reporting_parity/README.md) for setup and tests.
 
 ### Verify the result independently
 
@@ -59,7 +59,7 @@ You can verify this locally without Codex.
 printf 'account away\n' | python3 report.py --check
 ```
 
-Expect `All 4 accounts match with rule: account away`. Try `row away` as a control. It fixes both ties but leaves account `0003` wrong. The [tests](https://github.com/openai/openai-cookbook/blob/main/examples/codex/reporting_parity/test_report.py) check all four combinations, missing and extra accounts, and changes in formatting.
+Expect `All 4 accounts match with rule: account away`. Try `row away` as a control. It fixes both ties but leaves account `0003` wrong. The [tests](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/reporting_parity/test_report.py) check all four combinations, missing and extra accounts, and changes in formatting.
 
 This rule matches the synthetic reference. A real migration needs evidence from the original program for the actual input ranges, precision, encodings and error behavior.
 
@@ -162,4 +162,4 @@ need a new reference before another team can reuse them.
 
 ![A possible project layout for the plan, reporting documents, implementation and parity tests.](https://developers.openai.com/cookbook/assets/images/pilot-folder-structure.png)
 
-The [original walkthrough](https://github.com/openai/openai-cookbook/blob/3e4ad91342e3c558d0156b7102ef1695cc6bfc82/examples/codex/code_modernization.md) includes more prompts for design documents, API specifications and handoff. For the executable example, return to the [reporting README](https://github.com/openai/openai-cookbook/blob/main/examples/codex/reporting_parity/README.md).
+The [original walkthrough](https://github.com/openai/openai-cookbook/blob/3e4ad91342e3c558d0156b7102ef1695cc6bfc82/examples/codex/code_modernization.md) includes more prompts for design documents, API specifications and handoff. For the executable example, return to the [reporting README](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/reporting_parity/README.md).

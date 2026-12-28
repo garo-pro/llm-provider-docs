@@ -8,11 +8,11 @@
 In this example notebook, we showcase how to perform financial analysis over [**10-K**](https://en.wikipedia.org/wiki/Form_10-K) documents with the [**LlamaIndex**](https://gpt-index.readthedocs.io/en/latest/) framework with just a few lines of code.
 
 ## Notebook Outline
-* [Introduction](#Introduction)
-* [Setup](#Setup)
-* [Data Loading & Indexing](#Data-Loading-and-Indexing)
-* [Simple QA](#Simple-QA)
-* [Advanced QA - Compare and Contrast](#Advanced-QA---Compare-and-Contrast)
+* [Introduction](#introduction)
+* [Setup](#setup)
+* [Data Loading & Indexing](#data-loading-and-indexing)
+* [Simple QA](#simple-qa)
+* [Advanced QA - Compare and Contrast](#advanced-qa---compare-and-contrast)
 
 
 ## Introduction

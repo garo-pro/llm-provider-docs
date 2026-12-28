@@ -12,7 +12,7 @@ In a chained voice architecture, your application coordinates transcription, a m
 
 - **Recordings:** Nine short calls with a synthetic caller and GPT-Live. Each example says what to listen for, such as a replacement offer, a late handoff, or a cancellation.
 - **Diagrams and tool timelines:** The diagrams show how the app, voice model, and backend divide the work. The timelines put handoffs, tool arguments, and results next to the recording so you can jump to the moment they happened.
-- **Runnable examples:** The [companion package](https://github.com/openai/openai-cookbook/blob/fde7395c9b9a7a73334fa81e4d9eff4d19119307/examples/audio/sop_voice_workflows/README.md) contains the two apps, their prompts and tools, and instructions for replaying a case offline or trying a call with your microphone.
+- **Runnable examples:** The [companion package](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/sop_voice_workflows/README.md) contains the two apps, their prompts and tools, and instructions for replaying a case offline or trying a call with your microphone.
 
 ## Manage workflows during a live call
 
@@ -27,7 +27,7 @@ In a [GPT-Live session](https://developers.openai.com/api/docs/guides/live-conve
 
 ## Prerequisites and setup
 
-Play the recordings inline on the Cookbook site, or use the WebM download links when reading on GitHub. Use [uv](https://docs.astral.sh/uv/getting-started/installation/) to set up Python 3.12 for the [companion package](https://github.com/openai/openai-cookbook/blob/main/examples/audio/sop_voice_workflows/README.md). Run the following commands from the root of your OpenAI Cookbook clone. Use a fresh output directory for each run. The recordings below come from earlier runs. A new call can sound different.
+Play the recordings inline on the Cookbook site, or use the WebM download links when reading on GitHub. Use [uv](https://docs.astral.sh/uv/getting-started/installation/) to set up Python 3.12 for the [companion package](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/sop_voice_workflows/README.md). Run the following commands from the root of your OpenAI Cookbook clone. Use a fresh output directory for each run. The recordings below come from earlier runs. A new call can sound different.
 
 ```sh
 cd examples/audio/sop_voice_workflows
@@ -45,7 +45,7 @@ python -m delivery.runner --reference --out runs/blossom-reference
 **Talk to Blossom Store.** This is a paid voice call. Use fictional details, connect headphones, and set `OPENAI_API_KEY` for a project with access to `gpt-live-1.2` and `gpt-6.1-terra`. Keep the run directory private. It contains audio and order details. When you see “Connected. Speak now,” try “My desk lamp arrived with a cracked base. Can I get a replacement?” Use Ctrl-C to finish. In `runs/blossom-mic/final-state.json`, check `store.effects` to see whether the store created a replacement. Asking about one leaves the order unchanged until you accept the offer.
 
 ```sh
-uv pip install -r requirements.txt
+uv sync --locked
 python -m delivery_voice --mic --output runs/blossom-mic
 ```
 
@@ -235,7 +235,7 @@ We [tested this check](https://github.com/openai/openai-cookbook/blob/b71327cc37
 python -m delivery.runner --live --ids status_to_damage --out runs/blossom-terra
 ```
 
-Open `status_to_damage__gpt-6.1-terra__1.json` in the output directory to see the tool calls, their results, and the grade. A passing run records one replacement. You can also [run the case with both backends](https://github.com/openai/openai-cookbook/blob/main/examples/audio/sop_voice_workflows/delivery/REPORT.md#try-the-same-case).
+Open `status_to_damage__gpt-6.1-terra__1.json` in the output directory to see the tool calls, their results, and the grade. A passing run records one replacement. You can also [run the case with both backends](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/sop_voice_workflows/delivery/REPORT.md#try-the-same-case).
 
 ## Example 2: Structured interviewing
 

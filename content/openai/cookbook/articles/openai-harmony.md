@@ -30,21 +30,20 @@ An assistant message also has a channel. Check the channel and recipient togethe
 
 ## Harmony renderer library
 
-Try the [Python example](https://github.com/openai/openai-cookbook/tree/main/examples/harmony_response_format) to see which tokens belong to the prompt and which belong to the completion. It uses the official [Harmony library](https://github.com/openai/harmony) to render a weather request and parse a tool call and a final answer. The replies and temperature are fixed so you can check the exact result without model weights, a GPU or an API key.
+Try the [Python example](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/harmony_response_format) to see which tokens belong to the prompt and which belong to the completion. It uses the official [Harmony library](https://github.com/openai/harmony) to render a weather request and parse a tool call and a final answer. The replies and temperature are fixed so you can check the exact result without model weights, a GPU or an API key.
 
-From a Cookbook checkout, use [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python 3.11 through 3.14. The first run downloads and caches the tokenizer vocabulary. For Windows activation or offline setup, see the [README](https://github.com/openai/openai-cookbook/blob/main/examples/harmony_response_format/README.md).
+From a Cookbook checkout, use [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python 3.11 through 3.14. The first run downloads and caches the tokenizer vocabulary. For Windows activation or offline setup, see the [README](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/harmony_response_format/README.md).
 
 ```sh
 cd examples/harmony_response_format
-uv venv
+uv sync --locked
 source .venv/bin/activate
-uv pip install -r requirements.txt
 python weather.py
 ```
 
 The script prints `The temperature in Tokyo is 20 degrees Celsius.` only after both parsers agree on the tool call and the answer.
 
-Follow the flow in [weather.py](https://github.com/openai/openai-cookbook/blob/main/examples/harmony_response_format/weather.py).
+Follow the flow in [weather.py](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/harmony_response_format/weather.py).
 
 1. `render_conversation_for_completion` ends the prompt with `<|start|>assistant`. A model would start generating after that prefix.
 2. The example uses `render_conversation_for_training` to create a complete sequence from a known reply. It checks the prompt prefix and removes it to get just the new tokens. With a running model, use its generated tokens instead.

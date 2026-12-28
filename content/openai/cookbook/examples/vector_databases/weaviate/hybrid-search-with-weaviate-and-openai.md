@@ -161,7 +161,7 @@ else:
 
 In this section, we will:
 
-1. test env variable `OPENAI_API_KEY` – **make sure** you completed the step in [#Prepare-your-OpenAI-API-key](#Prepare-your-OpenAI-API-key)
+1. test env variable `OPENAI_API_KEY` – **make sure** you completed the step in [#Prepare-your-OpenAI-API-key](#prepare-your-openai-api-key)
 2. connect to your Weaviate your `OpenAI API Key`
 3. and test the client connection
 

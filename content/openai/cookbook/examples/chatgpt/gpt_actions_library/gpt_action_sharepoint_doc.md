@@ -35,7 +35,7 @@ This solution uses a Node.js Azure Function to, based on the logged in user:
 
 2. For each file that is found, convert it to a base64 string.
 
-3. Format the data in the structure ChatGPT is expecting [here](https://platform.openai.com/docs/actions/sending-files/inline-option).
+3. Format the data in the structure ChatGPT is expecting [here](https://developers.openai.com/api/docs/actions/sending-files#inline-option).
 
 4. Return that to ChatGPT. The GPT then can use those files as if you had uploaded it to the conversation.
 
@@ -60,7 +60,7 @@ Before you get started, make sure you go through the following steps in your app
 
 If you follow the [search concept files guide](https://learn.microsoft.com/en-us/graph/search-concept-files), the [Microsoft Graph Search API](https://learn.microsoft.com/en-us/graph/search-concept-files) returns references to files that fit the criteria, but not the file contents themselves. Therefore, middleware is required, rather than hitting the MSFT endpoints directly.
 
-We need to restructure the response from that API so that it matches the expected structure in `openaiFileResponse` outlined [here](https://platform.openai.com/docs/actions/getting-started/inline-option).
+We need to restructure the response from that API so that it matches the expected structure in `openaiFileResponse` outlined [here](https://developers.openai.com/api/docs/actions/sending-files#inline-option).
 
 ### Additional Steps
 
@@ -305,7 +305,7 @@ Below are some potential areas to customize. 
 
 ### Considerations
 
-Note that all the same limitations of Actions apply here, with regards to returning 100K characters or less and the [45 second timeout](https://platform.openai.com/docs/actions/production/timeouts).
+Note that all the same limitations of Actions apply here, with regards to returning 100K characters or less and the [45 second timeout](https://developers.openai.com/api/docs/actions/production#timeouts).
 
 - Make sure you read the documentation here around [returning files](https://platform.openai.com/docs/actions/sending-files) and [file uploads](https://help.openai.com/en/articles/8555545-file-uploads-faq), as those limitations apply here.
 
@@ -420,7 +420,7 @@ Below are instructions on setting up authentication with this 3rd party applicat
 
 - Why are you using the Microsoft Graph API in your code instead of the [SharePoint API](https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/get-to-know-the-sharepoint-rest-service?tabs=csom)?
 
-  - The SharePoint API is legacy - per the Microsoft documentation [here](https://learn.microsoft.com/en-us/sharepoint/dev/apis/sharepoint-rest-graph), “For SharePoint Online, innovation using a REST API against SharePoint is driven via the Microsoft Graph REST API's.” The Graph API gives us more flexibility, and the SharePoint API still runs into the same file issues listed in the [Why is this necessary instead of interacting with the Microsoft Graph API directly?](#why-is-this-necessary-instead-of-interacting-with-the-microsoft-api-directly) section.
+  - The SharePoint API is legacy - per the Microsoft documentation [here](https://learn.microsoft.com/en-us/sharepoint/dev/apis/sharepoint-rest-graph), “For SharePoint Online, innovation using a REST API against SharePoint is driven via the Microsoft Graph REST API's.” The Graph API gives us more flexibility, and the SharePoint API still runs into the same file issues listed in the [Why is this necessary instead of interacting with the Microsoft Graph API directly?](#middleware-information) section.
 
 - What types of files does this support?
 

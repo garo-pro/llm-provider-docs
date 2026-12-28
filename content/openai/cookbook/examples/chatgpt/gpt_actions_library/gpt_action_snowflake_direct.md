@@ -141,7 +141,7 @@ Below are instructions on setting up authentication with this 3rd party applicat
 Snowflake accounts with network policies that limit connections by IP, may require exceptions to be added for ChatGPT.
 * Review the Snowflake documentation on [Network Policies](https://docs.snowflake.com/en/user-guide/network-policies)
 * Go to the Snowflake Worksheets
-* Create a network rule with the ChatGPT IP egress ranges listed [here](https://platform.openai.com/docs/actions/production/ip-egress-ranges#ip-egress-ranges)
+* Create a network rule with the ChatGPT IP egress ranges listed [here](https://developers.openai.com/api/docs/actions/production#ip-egress-ranges)
 * Create a corresponding Network Policy
 
 ```python

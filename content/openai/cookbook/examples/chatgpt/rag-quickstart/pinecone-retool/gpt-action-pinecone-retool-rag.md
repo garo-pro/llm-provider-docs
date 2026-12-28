@@ -24,7 +24,7 @@ This notebook provides a step-by-step guide for using Pinecone as a vector datab
 3. [Prepare Data](#prepare-data)
 4. [Create a Pinecone Index](#create-a-pinecone-index)
 5. [Populate the Pinecone Index](#populate-the-pinecone-index)
-4. [Create a Retool Workflow](#create-a-retool-app)
+4. [Create a Retool Workflow](#create-a-retool-workflow)
 5. [Create a Custom GPT Action](#create-a-custom-gpt-action)
 
 

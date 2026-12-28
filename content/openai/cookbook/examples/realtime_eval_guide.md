@@ -4,7 +4,7 @@
 
 A support agent answers quickly and sounds confident. Did it check the right order? To find out, replay a call with a known order ID, inspect the tool arguments, and listen to the reply. Each step catches a different kind of failure.
 
-The [Python example](https://github.com/openai/openai-cookbook/tree/main/examples/evals/realtime_evals) includes three ways to test a [voice agent](https://developers.openai.com/api/docs/guides/voice-agents). Start with a recording, change the caller's words, then try a conversation that depends on a tool result. You can run all three from a terminal.
+The [Python example](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/evals/realtime_evals) includes three ways to test a [voice agent](https://developers.openai.com/api/docs/guides/voice-agents). Start with a recording, change the caller's words, then try a conversation that depends on a tool result. You can run all three from a terminal.
 
 ![A checklist, a timer, and a chart represent the checks for a voice evaluation.](https://developers.openai.com/cookbook/assets/images/realtime_eval_page_01_image_01.png)
 
@@ -60,9 +60,9 @@ These choices are independent. For example, start a multi-turn test with clean s
 
 | Test | What stays fixed | What you learn |
 | --- | --- | --- |
-| [Crawl](https://github.com/openai/openai-cookbook/tree/main/examples/evals/realtime_evals/crawl_harness) | A line of text and an expected action | Whether the agent routes a spoken request correctly |
-| [Walk](https://github.com/openai/openai-cookbook/tree/main/examples/evals/realtime_evals/walk_harness) | The bytes of the caller's saved recording | Whether a prompt or model change helps on the same input |
-| [Run](https://github.com/openai/openai-cookbook/tree/main/examples/evals/realtime_evals/run_harness) | A caller goal, mock tools, and a grading rubric | Whether the agent uses a tool result and completes the task |
+| [Crawl](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/evals/realtime_evals/crawl_harness) | A line of text and an expected action | Whether the agent routes a spoken request correctly |
+| [Walk](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/evals/realtime_evals/walk_harness) | The bytes of the caller's saved recording | Whether a prompt or model change helps on the same input |
+| [Run](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/evals/realtime_evals/run_harness) | A caller goal, mock tools, and a grading rubric | Whether the agent uses a tool result and completes the task |
 
 ![Three test designs pair a scripted request, a recorded turn, or a simulated dialogue with a different goal.](https://developers.openai.com/cookbook/assets/images/realtime_eval_page_05_image_02.png)
 
@@ -130,4 +130,4 @@ The first simulation uses a different fictional order, `ORD-1001`. Two Realtime 
 
 Compare the spoken reply with the mock result. Check `goal_completion_grade` on the last row and read its rationale. If the agent claims a refund that the tool never issued, add a case with a rejected refund and check what it promises the caller. For a payment or another sensitive action, review the full sequence and enforce authorization in the application.
 
-The [setup and testing instructions](https://github.com/openai/openai-cookbook/blob/main/examples/evals/realtime_evals/README.md) cover custom datasets, local tests, and the optional results viewer.
+The [setup and testing instructions](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/evals/realtime_evals/README.md) cover custom datasets, local tests, and the optional results viewer.

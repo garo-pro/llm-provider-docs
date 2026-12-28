@@ -18,11 +18,11 @@ Start in a Cookbook checkout with Python 3.14 and [uv](https://docs.astral.sh/uv
 
 ```bash
 cd examples/agents_sdk/evidence_review
-uv run --no-env-file --python 3.14 --with-requirements requirements.txt python evidence_review.py remember --out outputs/offline-layout
-uv run --no-env-file --python 3.14 --with-requirements requirements.txt python evidence_review.py review --preference outputs/offline-layout/preference.json --out outputs/offline-case
+uv run --no-env-file --python 3.14 --locked python evidence_review.py remember --out outputs/offline-layout
+uv run --no-env-file --python 3.14 --locked python evidence_review.py review --preference outputs/offline-layout/preference.json --out outputs/offline-case
 ```
 
-Open `outputs/offline-case/review.json`. The open question comes first. Compare its quote with `ACME-B2-001` in [documents.json](https://github.com/openai/openai-cookbook/blob/main/examples/agents_sdk/evidence_review/documents.json). Internal Audit asked for confirmation. The document gives no answer. The expected value for `subsequent_review` is `unknown`.
+Open `outputs/offline-case/review.json`. The open question comes first. Compare its quote with `ACME-B2-001` in [documents.json](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_sdk/evidence_review/documents.json). Internal Audit asked for confirmation. The document gives no answer. The expected value for `subsequent_review` is `unknown`.
 
 ## Save a reusable preference
 
@@ -31,7 +31,7 @@ Set `OPENAI_API_KEY` for a project that can use `gpt-6.3-astra` and Responses co
 The reviewer wants unanswered questions at the top. Send that feedback in one request.
 
 ```bash
-uv run --no-env-file --python 3.14 --with-requirements requirements.txt python evidence_review.py remember --live --out outputs/layout
+uv run --no-env-file --python 3.14 --locked python evidence_review.py remember --live --out outputs/layout
 ```
 
 Inspect `outputs/layout/preference.json` before using it. Expect `{"layout": "questions_first"}`. The only other allowed value is `chronological`. The application rejects extra fields and maps each value to a fixed instruction. This keeps investigation details and free-form instructions out of reusable memory.
@@ -43,10 +43,10 @@ For workflows that need a sandbox to maintain its own memory files, see [sandbox
 Start a separate process with the reviewed preference. The next command makes three agent calls and one compaction request.
 
 ```bash
-uv run --no-env-file --python 3.14 --with-requirements requirements.txt python evidence_review.py review --live --preference outputs/layout/preference.json --out outputs/case
+uv run --no-env-file --python 3.14 --locked python evidence_review.py review --live --preference outputs/layout/preference.json --out outputs/case
 ```
 
-In [evidence_review.py](https://github.com/openai/openai-cookbook/blob/main/examples/agents_sdk/evidence_review/evidence_review.py), the first call reviews the payment policy and exception note. The second adds the audit request and the approval thread. The code then forces a checkpoint in the same session.
+In [evidence_review.py](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_sdk/evidence_review/evidence_review.py), the first call reviews the payment policy and exception note. The second adds the audit request and the approval thread. The code then forces a checkpoint in the same session.
 
 ```python
 before = await session.get_items()
@@ -64,4 +64,4 @@ Open `outputs/case/review.json`. Look for the open question first, followed by t
 - The approval thread identifies Legal's approval. Finance Ops approval was pending at release.
 - The remediation plan calls for reconciliation. It doesn't establish whether anyone completed the later review.
 
-The sample checks each source ID, literal quote, and the two expected statuses for this fixture. A person still needs to decide whether the text supports each assessment. The [sample README](https://github.com/openai/openai-cookbook/blob/main/examples/agents_sdk/evidence_review/README.md) explains how to test the checkpoint and diagnose a failed review.
+The sample checks each source ID, literal quote, and the two expected statuses for this fixture. A person still needs to decide whether the text supports each assessment. The [sample README](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_sdk/evidence_review/README.md) explains how to test the checkpoint and diagnose a failed review.

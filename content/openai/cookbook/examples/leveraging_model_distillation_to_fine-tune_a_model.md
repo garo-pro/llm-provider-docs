@@ -285,7 +285,7 @@ print(total_gpt4o_mini_cost)
 
 Because the response must be one of a fixed set of grape varieties, we'll use structured outputs to constrain the model to that set. This gives us a deterministic value to compare with the expected variety and prevents answers outside the dataset.
 
-If you want to know more on Structured Outputs you can read this [cookbook](https://developers.openai.com/cookbook/examples/structured_outputs_intro) and this [documentation guide](https://platform.openai.com/docs/guides/structured-outputs/introduction).
+If you want to know more on Structured Outputs you can read this [cookbook](https://developers.openai.com/cookbook/examples/structured_outputs_intro) and this [documentation guide](https://developers.openai.com/api/docs/guides/structured-outputs).
 
 ```python
 response_format = {

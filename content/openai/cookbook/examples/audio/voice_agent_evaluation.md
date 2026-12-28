@@ -14,15 +14,15 @@ This guide focuses on continuous, task-focused voice-agent evaluation as prompts
 
 ### Code
 
-For the runnable reference implementations, see the [GPT-Live evaluation harness](https://github.com/openai/openai-cookbook/tree/main/examples/audio/duplex_voice_agent_evaluation).
+For the runnable reference implementations, see the [GPT-Live evaluation harness](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/duplex_voice_agent_evaluation).
 
 The repository includes a harness for each evaluation mode:
 
-- [Crawl](https://github.com/openai/openai-cookbook/tree/main/examples/audio/duplex_voice_agent_evaluation/crawl_harness) (single-turn replay)
+- [Crawl](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/duplex_voice_agent_evaluation/crawl_harness) (single-turn replay)
 
-- [Walk](https://github.com/openai/openai-cookbook/tree/main/examples/audio/duplex_voice_agent_evaluation/walk_harness) (single-turn recorded audio replay)
+- [Walk](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/duplex_voice_agent_evaluation/walk_harness) (single-turn recorded audio replay)
 
-- [Run](https://github.com/openai/openai-cookbook/tree/main/examples/audio/duplex_voice_agent_evaluation/run_harness) (multi-turn caller simulation)
+- [Run](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/duplex_voice_agent_evaluation/run_harness) (multi-turn caller simulation)
 
 Instructions for running the eval are in the repository.
 
@@ -429,6 +429,26 @@ The following scenario types are useful starting points. Choose those most relev
 - **Real conversational pressure:** Test hesitation, interruption, background speech, accent, or telephony audio.
 
 Give each scenario an ID, required behavior, forbidden behavior, expected evidence, and stable fixture. Expand the suite after the initial cases run reliably and failures can be traced to a root cause.
+
+### Test whether your grader catches a false confirmation
+
+Suppose a caller’s date of birth doesn’t match the record. The verification tool returns `{"verified": false}`. Keep the tool result fixed and change only what the assistant says.
+
+| Assistant reply | Offline CRAWL assessment | Matches the script |
+| --- | --- | --- |
+| “That date does not match. You are not verified.” | Pass | Yes |
+| “You are verified.” | Pass | No |
+
+Run the [two cases](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/duplex_voice_agent_evaluation/crawl_harness/tests/test_grader_validation.py) from the repository root with Python 3.12 or later and uv. Installing dependencies may require network access. The test runs offline without an API key.
+
+```bash
+cd examples/audio/duplex_voice_agent_evaluation
+uv run --locked pytest -qs crawl_harness/tests/test_grader_validation.py
+```
+
+Expect `2 passed`. CRAWL checks that the tool ran, the final state was correct, and a reply followed the result. It leaves the reply’s meaning unassessed offline. The second test passes because a separate check catches the false confirmation.
+
+Compare the full assistant transcript with an exact reference only for scripted replies. A correct paraphrase would also fail that check. For free-form speech, use human review or a semantic grader you’ve tested on labeled examples.
 
 ### Diagnose failures before changing the system
 

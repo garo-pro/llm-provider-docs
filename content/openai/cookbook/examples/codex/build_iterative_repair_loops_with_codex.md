@@ -10,13 +10,13 @@ Build a loop that makes that second repair possible. Codex reviews a Python exam
 
 ## Try the checks first
 
-With Python 3.14, run the [offline tests](https://github.com/openai/openai-cookbook/blob/main/examples/codex/test_iterative_repair.py) from the repository root.
+With Python 3.14, run the [offline tests](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/test_iterative_repair.py) from the repository root.
 
 ```bash
 python3 examples/codex/test_iterative_repair.py -v
 ```
 
-The tests use fixed review decisions and run the actual local checks. The three [input notebooks](https://github.com/openai/openai-cookbook/tree/main/examples/codex/data/docs) preserve intentionally outdated examples. The runner reads their code cells as data. You don't need a Jupyter kernel, API access, or extra Python packages.
+The tests use fixed review decisions and run the actual local checks. The three [input notebooks](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/data/docs) preserve intentionally outdated examples. The runner reads their code cells as data. You don't need a Jupyter kernel, API access, or extra Python packages.
 
 | Input | What needs repair | How to check the result |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ The tests use fixed review decisions and run the actual local checks. The three 
 
 ## Review one issue at a time
 
-The [runner](https://github.com/openai/openai-cookbook/blob/main/examples/codex/iterative_repair/repair.py) asks [Codex in non-interactive mode](https://developers.openai.com/codex/non-interactive-mode) to inspect the current Python, prior edits, and failed checks. The output schema asks for a finding and the name of one edit. A typical choice for the scoring example looks like this.
+The [runner](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/iterative_repair/repair.py) asks [Codex in non-interactive mode](https://developers.openai.com/codex/non-interactive-mode) to inspect the current Python, prior edits, and failed checks. The output schema asks for a finding and the name of one edit. A typical choice for the scoring example looks like this.
 
 ```json
 {
@@ -39,7 +39,7 @@ A schema constrains the answer's shape. It can't tell you whether an edit applie
 
 ## Build a copy from reviewed operations
 
-[The edit menu](https://github.com/openai/openai-cookbook/blob/main/examples/codex/iterative_repair/cases.py) defines each change in Python. For example, `eval_requests` builds one request body per SQL question. `score_locally` compares two fixed answers with the references. That exact comparison makes a useful regression check here. Equivalent SQL can have different spellings, so use a stronger grading method for a real benchmark.
+[The edit menu](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/iterative_repair/cases.py) defines each change in Python. For example, `eval_requests` builds one request body per SQL question. `score_locally` compares two fixed answers with the references. That exact comparison makes a useful regression check here. Equivalent SQL can have different spellings, so use a stronger grading method for a real benchmark.
 
 On each pass, the runner verifies the input digest and rebuilds a script from the original cells plus the accepted edits. Codex can choose an operation. It can't supply the Python, a file path, or a shell command. This design works when you know which migrations you want to allow. For an unfamiliar failure, hand the example to a maintainer who can review a new operation and test it.
 
@@ -47,10 +47,10 @@ On each pass, the runner verifies the input digest and rebuilds a script from th
 
 The runner executes the script with an empty environment, checks the exit code and output, and lists any missing edits. Only then does a separate Codex invocation judge the API shapes, local setup and teaching purpose. The case passes only if every check passes and the judge lists no further work. If the judge rejects a fully edited example, the runner saves the record and stops for human review.
 
-These checks exercise the examples locally. They don't establish whether an external vector database, a hosted model endpoint or a remote evaluation service will accept a request. The [README](https://github.com/openai/openai-cookbook/blob/main/examples/codex/iterative_repair/README.md) lists the CLI version, access requirements, costs and cleanup steps for the paid Codex run.
+These checks exercise the examples locally. They don't establish whether an external vector database, a hosted model endpoint or a remote evaluation service will accept a request. The [README](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/iterative_repair/README.md) lists the CLI version, access requirements, costs and cleanup steps for the paid Codex run.
 
 ## Read the repair history
 
-Follow the [live instructions](https://github.com/openai/openai-cookbook/blob/main/examples/codex/iterative_repair/README.md#run-with-codex) and open the `record.json` and `example.py` files for each pass. In one successful run, the search example passed first. The second pass finished scoring, and the third finished retrieval. That order reflects the number of edits in the fixtures. It doesn't measure Codex's general repair ability.
+Follow the [live instructions](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/iterative_repair/README.md#run-with-codex) and open the `record.json` and `example.py` files for each pass. In one successful run, the search example passed first. The second pass finished scoring, and the third finished retrieval. That order reflects the number of edits in the fixtures. It doesn't measure Codex's general repair ability.
 
 For another workflow, start with an outcome you can check outside the model. For example, when migrating a parser, compare the records it returns on a fixed input. Keep the original input, the repair decision and the result together so someone else can reproduce a failure.

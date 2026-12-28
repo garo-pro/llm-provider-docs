@@ -22,11 +22,11 @@ If the benchmark is unavailable, ask Codex to name the missing input and say whi
 
 ## Run a goal you can verify
 
-The [exercise](https://github.com/openai/openai-cookbook/tree/main/examples/codex/goals) uses fixed, synthetic results for four checkout configurations. Your task is to find the **smallest worker count** with p95 latency strictly below 120 ms and no failed correctness tests. The script supplies the measurements. You don't need to run a service or share a real customer workload.
+The [exercise](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/goals) uses fixed, synthetic results for four checkout configurations. Your task is to find the **smallest worker count** with p95 latency strictly below 120 ms and no failed correctness tests. The script supplies the measurements. You don't need to run a service or share a real customer workload.
 
 ### Generate the goal
 
-In a Cookbook checkout, use Python 3.14 to run [checkout.py](https://github.com/openai/openai-cookbook/blob/main/examples/codex/goals/checkout.py). It uses only the standard library and prints the goal for you to inspect.
+In a Cookbook checkout, use Python 3.14 to run [checkout.py](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/goals/checkout.py). It uses only the standard library and prints the goal for you to inspect.
 
 ```bash
 cd examples/codex/goals
@@ -90,4 +90,4 @@ A research task can end with a useful result even when some evidence is missing.
 
 For example, if you can rebuild a hedge and compare prices but lack the original seeds and checkpoints, report the price comparison and mark exact training replay as blocked. That gives the next researcher a concrete starting point.
 
-The [original notebook](https://github.com/openai/openai-cookbook/blob/3e4ad91342e3c558d0156b7102ef1695cc6bfc82/examples/codex/using_goals_in_codex.ipynb) preserves the full case study and diagrams. For setup, tests, and a second way to run the checkout exercise using the app server, see the [example README](https://github.com/openai/openai-cookbook/blob/main/examples/codex/goals/README.md).
+The [original notebook](https://github.com/openai/openai-cookbook/blob/3e4ad91342e3c558d0156b7102ef1695cc6bfc82/examples/codex/using_goals_in_codex.ipynb) preserves the full case study and diagrams. For setup, tests, and a second way to run the checkout exercise using the app server, see the [example README](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/codex/goals/README.md).

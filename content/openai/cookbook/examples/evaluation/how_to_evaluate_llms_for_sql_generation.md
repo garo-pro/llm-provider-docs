@@ -29,10 +29,10 @@ We will use two versions of a prompt to perform SQL generation.  We will then us
 
 ## Table of contents
 
-1. **[Setup](#Setup):** Install required libraries, download data consisting of SQL queries and corresponding natural language translations.
-2. **[Test Development](#Test-development):** Create unit tests and define evaluation metrics for the SQL generation process.
-3. **[Evaluation](#Evaluation):** Conduct tests using different prompts to assess the impact on performance.
-4. **[Reporting](#Report):** Compile a report that succinctly presents the performance differences observed across various tests.
+1. **[Setup](#setup):** Install required libraries, download data consisting of SQL queries and corresponding natural language translations.
+2. **[Test Development](#test-development):** Create unit tests and define evaluation metrics for the SQL generation process.
+3. **[Evaluation](#evaluation):** Conduct tests using different prompts to assess the impact on performance.
+4. **[Reporting](#reporting):** Compile a report that succinctly presents the performance differences observed across various tests.
 
 ## Setup
 

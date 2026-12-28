@@ -84,8 +84,8 @@ workspace. Send `stop` to cancel an active request.
 
 ## Follow the implementation
 
-The snippets below show the main steps in [main.py](https://github.com/openai/openai-cookbook/blob/main/examples/agents_api/apps/slack_bot/main.py), [agent.py](https://github.com/openai/openai-cookbook/blob/main/examples/agents_api/apps/slack_bot/agent.py),
-and [connections.py](https://github.com/openai/openai-cookbook/blob/main/examples/agents_api/apps/slack_bot/connections.py). Run the application above for the complete
+The snippets below show the main steps in [main.py](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/apps/slack_bot/main.py), [agent.py](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/apps/slack_bot/agent.py),
+and [connections.py](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/apps/slack_bot/connections.py). Run the application above for the complete
 event handling and cleanup; the snippets are not a second application.
 
 ### 1. Map each Slack thread to a session
@@ -113,7 +113,7 @@ or cancellation.
 
 ### 2. Give the agent scoped tools
 
-Slack tools run in your application with the bot token. [tools.py](https://github.com/openai/openai-cookbook/blob/main/examples/agents_api/apps/slack_bot/tools.py)
+Slack tools run in your application with the bot token. [tools.py](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/apps/slack_bot/tools.py)
 provides four functions: `search_slack_messages`, `read_slack_channel`,
 `find_teammate`, and `list_slack_files`. Message and file access is bound to the
 channel that triggered the request, not a model-selected channel.
@@ -171,12 +171,14 @@ sessions[thread_id] = session.id
 ```
 
 Start `codex exec-server` using the returned connection URL and environment ID.
-Only the restricted executor key enters the container.
+Only the restricted executor key enters the container. Wait for the session to
+become idle before submitting the first turn.
 
 ```python
 import asyncio
 import os
 import docker
+from examples.agents_api.executor_connection import wait_for_executor
 
 environment = session.environment
 assert environment.type == "self_hosted"
@@ -193,6 +195,7 @@ container = await asyncio.to_thread(
     auto_remove=True,
     init=True,
 )
+await wait_for_executor(client, session.id)
 ```
 
 ### 4. Stream the investigation into Slack
@@ -249,7 +252,7 @@ and workspace.
 ### 6. Release the conversation's resources
 
 Keep the sandbox for follow-ups, then delete the session and remove the
-container when the conversation expires. [SlackBot.close()](https://github.com/openai/openai-cookbook/blob/main/examples/agents_api/apps/slack_bot/agent.py) does this
+container when the conversation expires. [SlackBot.close()](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/apps/slack_bot/agent.py) does this
 on application shutdown. Add an expiry policy when deploying a long-running bot.
 
 ```python
@@ -335,7 +338,7 @@ Restarting the bot reuses the stored OAuth credential instead of replacing refre
 
 ## Files
 
-- [main.py](https://github.com/openai/openai-cookbook/blob/main/examples/agents_api/apps/slack_bot/main.py): Slack events and application startup.
-- [agent.py](https://github.com/openai/openai-cookbook/blob/main/examples/agents_api/apps/slack_bot/agent.py): Agent sessions, sandboxes, streaming, and cleanup.
-- [tools.py](https://github.com/openai/openai-cookbook/blob/main/examples/agents_api/apps/slack_bot/tools.py): Slack search, channel, teammate, and file tools.
-- [connections.py](https://github.com/openai/openai-cookbook/blob/main/examples/agents_api/apps/slack_bot/connections.py): MCP connections and vault credentials.
+- [main.py](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/apps/slack_bot/main.py): Slack events and application startup.
+- [agent.py](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/apps/slack_bot/agent.py): Agent sessions, sandboxes, streaming, and cleanup.
+- [tools.py](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/apps/slack_bot/tools.py): Slack search, channel, teammate, and file tools.
+- [connections.py](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/apps/slack_bot/connections.py): MCP connections and vault credentials.

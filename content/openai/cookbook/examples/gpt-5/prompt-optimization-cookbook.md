@@ -261,7 +261,7 @@ evaluate_folder(
 
 ### Grade instruction following and code quality
 
-A model judge scored both sets of scripts using the [same rubric](https://developers.openai.com/cookbook/assets/examples/gpt-5/prompt-optimization-cookbook/llm_as_judge.txt).
+A model judge scored both sets of scripts using the [same rubric](https://github.com/openai/openai-cookbook/blob/fc420a98b6ebef6d7b64a17206ca3317d021fb46/examples/gpt-5/prompt-optimization-cookbook/llm_as_judge.txt).
 
 ```python
 from scripts.llm_judge import judge_folder

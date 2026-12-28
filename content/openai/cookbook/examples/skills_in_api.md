@@ -12,7 +12,7 @@ A skill is a directory of instructions, scripts, and supporting files for a repe
 
 Use application instructions for rules that apply to every task, such as which data the assistant may use. Enable a tool for the capability the model needs, such as running a command. Give the skill a narrow job and package the files it needs to do that job.
 
-The [CSV example](https://github.com/openai/openai-cookbook/tree/main/examples/csv_insights_skill) puts three files under one top-level folder in the ZIP.
+The [CSV example](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/csv_insights_skill) puts three files under one top-level folder in the ZIP.
 
 ```text
 csv-insights/
@@ -24,7 +24,7 @@ csv-insights/
 
 ### SKILL.md frontmatter
 
-The name and description in [SKILL.md](https://github.com/openai/openai-cookbook/blob/main/examples/csv_insights_skill/SKILL.md) tell the model when to use the skill. The body explains how to run the script and when to expect a histogram. Keep the description specific enough to distinguish the skill from other ways to analyze a spreadsheet.
+The name and description in [SKILL.md](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/csv_insights_skill/SKILL.md) tell the model when to use the skill. The body explains how to run the script and when to expect a histogram. Keep the description specific enough to distinguish the skill from other ways to analyze a spreadsheet.
 
 ## Establish the expected result
 
@@ -32,13 +32,13 @@ From the root of the Cookbook checkout, use Python 3.14 and [uv](https://docs.as
 
 ```bash
 cd examples/csv_insights_skill
-uv run --no-env-file --python 3.14 --with-requirements requirements.txt python run.py --input assets/example.csv --outdir output
-uv run --no-env-file --python 3.14 --with-requirements requirements.txt python demo.py
+uv run --no-env-file --python 3.14 --locked python run.py --input assets/example.csv --outdir output
+uv run --no-env-file --python 3.14 --locked python demo.py
 ```
 
 Check `output/report.md` for three rows, three columns, and one missing `quantity`. The last order has a price but no quantity. The text histogram in `output/histogram.txt` should include only the quantities 2 and 3. Remove the output directory when you're finished.
 
-The second command builds a ZIP in memory. [demo.py](https://github.com/openai/openai-cookbook/blob/main/examples/csv_insights_skill/demo.py) names each file explicitly so local results, credentials, and tests stay out of the archive. Review the three files before uploading. Only run code you trust.
+The second command builds a ZIP in memory. [demo.py](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/csv_insights_skill/demo.py) names each file explicitly so local results, credentials, and tests stay out of the archive. Review the three files before uploading. Only run code you trust.
 
 ## Mount a specific version
 
@@ -59,10 +59,10 @@ The script passes the container ID to the shell tool as a `container_reference`.
 
 ## Verify the hosted outputs
 
-The following command incurs model and container charges. Set `OPENAI_API_KEY` in your environment for a project with access to Skills, Containers, and `gpt-6.3-astra` with hosted shell. It uploads the three files, runs a single Responses API request, and retrieves the report and histogram in memory. The script attempts to delete the container and skill on exit. If interrupted, check for resources from your run and follow the [cleanup instructions](https://github.com/openai/openai-cookbook/blob/main/examples/csv_insights_skill/README.md).
+The following command incurs model and container charges. Set `OPENAI_API_KEY` in your environment for a project with access to Skills, Containers, and `gpt-6.3-astra` with hosted shell. It uploads the three files, runs a single Responses API request, and retrieves the report and histogram in memory. The script attempts to delete the container and skill on exit. If interrupted, check for resources from your run and follow the [cleanup instructions](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/csv_insights_skill/README.md).
 
 ```bash
-uv run --no-env-file --python 3.14 --with-requirements requirements.txt python demo.py --live
+uv run --no-env-file --python 3.14 --locked python demo.py --live
 ```
 
 ## Operational best practices

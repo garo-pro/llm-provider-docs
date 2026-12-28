@@ -66,7 +66,7 @@ If you print the data source list, each item should be of a similar form to:
 
 ## Eval Configuration
 
-Now that we have our data source and task, we will create our evals. For the OpenAI Evals API docs, visit [API docs](https://platform.openai.com/docs/evals/overview).
+Now that we have our data source and task, we will create our evals. For the OpenAI Evals API docs, visit [API docs](https://developers.openai.com/api/reference/resources/evals).
 
 
 ```python

@@ -9,7 +9,7 @@
 
 At DevDay 2025 we launched [AgentKit](https://openai.com/index/introducing-agentkit/), a complete set of tools for developers and enterprises to build, deploy, and optimize agents. AgentKit is a set of interconnected building blocks:
 
-* [Agent Builder](https://platform.openai.com/docs/guides/agents/agent-builder): visually build and iterate on agent workflows  
+* [Agent Builder](https://developers.openai.com/api/docs/guides/agent-builder): visually build and iterate on agent workflows  
 * [ChatKit](https://platform.openai.com/docs/guides/chatkit): easily embed chat-based workflows into your app  
 * [Evals](https://platform.openai.com/docs/guides/evals?api-mode=responses): improve the performance of your LLM-powered apps
 

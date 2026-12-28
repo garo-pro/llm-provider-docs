@@ -15,7 +15,7 @@ This cookbook serves as your practical guide to selecting, prompting, and deploy
 
 This cookbook is organized into distinct sections to help you quickly find the information you need. Each section covers a specific aspect of model selection, implementation, and deployment.
 
-1. **[Purpose & Audience](#purpose-audience)**: An overview of who this cookbook is for and what it covers.
+1. **[Purpose & Audience](#purpose--audience)**: An overview of who this cookbook is for and what it covers.
 2. **[Model Guide](#model-guide)**: A quick reference to help you select the right model for your needs, including model comparisons and evolution diagrams based on mapping different use-case scenarios.
 3. **Use Cases**:
    - **[3A. Long-Context RAG for Legal Q&A](#3a-use-case-long-context-rag-for-legal-qa)**: Building an agentic system to answer questions from complex legal documents.

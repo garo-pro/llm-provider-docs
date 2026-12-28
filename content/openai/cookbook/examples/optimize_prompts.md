@@ -34,8 +34,8 @@ This notebook follows this structure:
 - [Step 2. Data Models](#2-data-models) - Understand the data structures used by the system
 - [Step 3. Defining the Agents](#3-defining-the-agents) - Look at agents that analyze and improve prompts
 - [Step 4. Evaluations](#4-using-evaluations-to-arrive-at-these-agents) - Use Evals to verify our agent model choice and instructions
-- [Step 5. Run Optimization Workflow](#4-run-optimization-workflow) - See how the workflow hands off the prompts
-- [Step 6. Examples](#5-examples) - Explore real-world examples of prompt optimization
+- [Step 5. Run Optimization Workflow](#5-run-optimization-workflow) - See how the workflow hands off the prompts
+- [Step 6. Examples](#6-examples) - Explore real-world examples of prompt optimization
 
 **Prerequisites**
 - The `openai` Python package 

@@ -4,7 +4,7 @@
 
 A customer asks about order A104, then asks which order they mentioned. The assistant gives two correct answers. Did it remember the order or query your database twice?
 
-The [Python example](https://github.com/openai/openai-cookbook/blob/main/examples/agents_api/migrate-from-claude-managed-agents/orders.py) checks both the answers and the calls to your order service. You'll reuse the lookup function and its access checks, translate the tool schema, and run two turns in a single [OpenAI Agents API session](https://developers.openai.com/api/docs/guides/agents-api/overview).
+The [Python example](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/migrate-from-claude-managed-agents/orders.py) checks both the answers and the calls to your order service. You'll reuse the lookup function and its access checks, translate the tool schema, and run two turns in a single [OpenAI Agents API session](https://developers.openai.com/api/docs/guides/agents-api/overview).
 
 If your application runs its own agent loop with the Claude Agent SDK, follow the [Agents SDK migration guide](https://developers.openai.com/cookbook/examples/agents_sdk/migrate-from-claude-agent-sdk/readme) instead.
 
@@ -30,10 +30,10 @@ python3 orders.py
 
 The script checks that the local fixture returns `shipped` for A104. This first command uses the Python standard library and makes no network requests.
 
-Next, replay fictional events through the Python SDK. This command installs the pinned SDK and runs the [tests](https://github.com/openai/openai-cookbook/blob/main/examples/agents_api/migrate-from-claude-managed-agents/test_orders.py) without an API key.
+Next, replay fictional events through the Python SDK. This command installs the pinned SDK and runs the [tests](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/migrate-from-claude-managed-agents/test_orders.py) without an API key.
 
 ```bash
-uv run --no-env-file --python 3.12 --with-requirements requirements.txt python -m unittest discover -s . -p test_orders.py -v
+uv run --no-env-file --python 3.12 --locked python -m unittest discover -s . -p test_orders.py -v
 ```
 
 The replay sends two notifications for one tool call. The test checks that the SDK submits one result with the original turn and call IDs. It also checks that an early answer followed by a failure, cancellation or disconnect can't pass.
@@ -59,7 +59,33 @@ The SDK handles [function calls](https://developers.openai.com/api/docs/guides/a
 
 ### Keep both turns in one session
 
-![The application looks up A104 and sends the result to the Agents API with the turn and call IDs. The assistant answers the follow-up in the same session without another lookup.](https://developers.openai.com/cookbook/assets/examples/agents_api/migrate-from-claude-managed-agents/assets/order-lookup-sequence.png)
+```mermaid openai
+---
+title: One session, two turns
+---
+sequenceDiagram
+    accTitle: One session, two turns
+    accDescr: The application looks up A104 once and sends the result to the Agents API with the turn and call IDs. The assistant replies "shipped" and answers the follow-up with "A104" in the same session without another lookup.
+    participant API as OpenAI Agents API
+    participant App as Your application
+    participant Orders as Order service
+    properties API: {"icon":"openai"}
+    properties App: {"icon":"code"}
+    properties Orders: {"icon":"cube","accent":"green"}
+
+    Note over API,Orders: Turn 1 · Start a session
+    App->>API: Has order A104 shipped?
+    API->>App: requires_action
+    App->>Orders: lookup_order("A104")
+    Orders->>App: shipped
+    App->>API: tool_result(turn_id, call_id)
+    API->>App: shipped
+
+    Note over API,Orders: Turn 2 · Continue in the same session
+    App->>API: Which order was that?
+    Note over Orders: No lookup
+    API->>App: A104
+```
 
 1. In `orders.py`, `session` starts a stream with the first question. It enables result collection before reading events, then saves the session ID for cleanup.
 2. `run_orders` checks that the application looked up A104 once and the reply was `shipped`. The second question has no order ID in it.
@@ -73,7 +99,7 @@ Set `OPENAI_API_KEY` in your shell to an [application API key](https://developer
 Each `--live` command creates **one billable OpenAI session** and runs only the named example. The script requests a $1 session budget and a 15-minute inactivity timeout. [Budget checks](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage) can lag behind usage, so charges can exceed $1. The script attempts to delete the session after each run, including when a check fails.
 
 ```bash
-uv run --no-env-file --python 3.12 --with-requirements requirements.txt python orders.py --live orders
+uv run --no-env-file --python 3.12 --locked python orders.py --live orders
 ```
 
 A passing run prints `Turn 1: shipped (one lookup). Turn 2: A104 (no lookup).` If the assistant gives a different answer or the saved calls don't match the baseline, the command exits with an error.
@@ -85,7 +111,7 @@ If the connection drops, check session state before you retry. A new run creates
 The order lookup runs in your application. What changes if a customer sends a CSV? This optional command starts a billable [OpenAI-hosted sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted) with outbound network access disabled.
 
 ```bash
-uv run --no-env-file --python 3.12 --with-requirements requirements.txt python orders.py --live csv
+uv run --no-env-file --python 3.12 --locked python orders.py --live csv
 ```
 
 The script supplies a fictional `/workspace/orders.csv` with a fresh reference that appears only in the file. The agent must return both the status and that reference. Guessing `shipped` alone fails.
@@ -97,7 +123,7 @@ Keep different customers in isolated workspaces. If you [prepare workspaces in a
 Can the customer change the shipping address? When can they return the item? The [original multi-agent example](https://github.com/openai/openai-cookbook/blob/4daef606756d479637819cfabd4fe913684fcadd/examples/agents_api/migrate-from-claude-managed-agents/README.md#migrating-a-multi-agent-workflow) delegates the questions to separate reviewers. [OpenAI subagents](https://developers.openai.com/api/docs/guides/agents-api/multi-agent) can't call function tools directly. Look up the order once in your application and share only its status.
 
 ```bash
-uv run --no-env-file --python 3.12 --with-requirements requirements.txt python orders.py --live policies
+uv run --no-env-file --python 3.12 --locked python orders.py --live policies
 ```
 
 This optional run uses a coordinator and two subagents. Setting `max_concurrent_subagents` to two limits concurrency without guaranteeing delegation. The script lists the subagents and checks that two distinct reviewers each completed their latest turn. It also checks the coordinator's decision. A104 has already shipped, so the customer can't change the address. The 30-day return window starts on delivery.

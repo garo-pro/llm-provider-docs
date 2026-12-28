@@ -330,7 +330,7 @@ df
 
 ## 4. Fine-tuning and Answering using Fine-tuned model
 
-For the complete fine-tuning process, please refer to the [OpenAI Fine-Tuning Docs](https://platform.openai.com/docs/guides/fine-tuning/use-a-fine-tuned-model).
+For the complete fine-tuning process, please refer to the [OpenAI Fine-Tuning Docs](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#try-using-your-fine-tuned-model).
 
 ### 4.1 Prepare the Fine-Tuning Data
 
