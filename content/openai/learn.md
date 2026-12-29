@@ -29,12 +29,12 @@ Curated resources are listed here with their canonical destination URLs.
 - [Support agent demo](https://github.com/openai/openai-support-agent-demo): Demo showing a customer support agent with a human in the loop.
 
 ## Cookbook
-- [Codex Prompting Guide](https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide): Prompt a coding agent to edit a React component, compare two tools in the Responses API, and verify the result without running generated code.
-- [Fine-tuning with gpt-oss and Hugging Face Transformers](https://developers.openai.com/cookbook/articles/gpt-oss/fine-tune-transfomers): Authored by: Edward Beeching, Quentin Gallouédec, and Lewis Tunstall Large reasoning models like OpenAI o3 generate a chain-of-thought to improve the accuracy a
-- [How to run gpt-oss locally with Ollama](https://developers.openai.com/cookbook/articles/gpt-oss/run-locally-ollama): Use Ollama to run OpenAI’s gpt-oss models on your PC or Mac. You can chat with the model in a terminal, call it from Python, or connect it to the OpenAI Agents 
-- [Modernizing your Codebase with Codex](https://developers.openai.com/cookbook/examples/codex/code_modernization): Find a rounding error with Codex, compare a new reporting job with a fixed reference, and plan a COBOL migration around parity tests.
-- [Monitor project usage and costs with the Admin API](https://developers.openai.com/cookbook/examples/completions_usage_api): Compare two days of completions usage and project costs, follow page cursors, and reconcile daily USD amounts with line items.
-- [Verifying gpt-oss implementations](https://developers.openai.com/cookbook/articles/gpt-oss/verifying-implementations): The OpenAI gpt-oss models are introducing a lot of new concepts to the open-model ecosystem and getting them to perform as expected might take some time. This g
+- [Codex Prompting Guide](https://developers.openai.com/cookbook/examples/codex/prompting/readme): Prompt a coding agent to edit a React component, compare two tools in the Responses API, and verify the result without running generated code.
+- [Fine-tuning with gpt-oss and Hugging Face Transformers](https://developers.openai.com/cookbook/examples/gpt-oss/fine_tuning/readme): Authored by: Edward Beeching, Quentin Gallouédec, and Lewis Tunstall Large reasoning models like OpenAI o3 generate a chain-of-thought to improve the accuracy a
+- [How to run gpt-oss locally with Ollama](https://developers.openai.com/cookbook/articles/gpt-oss/run-locally-ollama/readme): Use Ollama to run OpenAI’s gpt-oss models on your PC or Mac. You can chat with the model in a terminal, call it from Python, or connect it to the OpenAI Agents 
+- [Modernizing your Codebase with Codex](https://developers.openai.com/cookbook/examples/codex/reporting_parity/readme): Find a rounding error with Codex, compare a new reporting job with a fixed reference, and plan a COBOL migration around parity tests.
+- [Monitor project usage and costs with the Admin API](https://developers.openai.com/cookbook/examples/completions_usage_api/readme): Compare two days of completions usage and project costs, follow page cursors, and reconcile daily USD amounts with line items.
+- [Verifying gpt-oss implementations](https://developers.openai.com/cookbook/articles/gpt-oss/verifying-implementations/readme): The OpenAI gpt-oss models are introducing a lot of new concepts to the open-model ecosystem and getting them to perform as expected might take some time. This g
 
 ## Docs
 - [Docs MCP](https://developers.openai.com/learn/docs-mcp.md): Search and read OpenAI developer docs from your editor using MCP.
@@ -64,7 +64,7 @@ Curated resources are listed here with their canonical destination URLs.
 - [Get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex): Set up repeatable evaluations with Promptfoo.
 - [Graders](https://platform.openai.com/docs/guides/graders): Guide to using graders for fine-tuning.
 - [Image generation guide](https://platform.openai.com/docs/guides/image-generation): Guide to generating images using OpenAI models.
-- [Keep costs low & accuracy high](https://platform.openai.com/docs/guides/reasoning-best-practices#how-to-keep-costs-low-and-accuracy-high): Guide on balancing cost efficiency with model accuracy.
+- [Keep costs low & accuracy high](https://developers.openai.com/api/docs/guides/reasoning?api-mode=responses#controlling-costs): Guide on balancing cost efficiency with model accuracy.
 - [Latency optimization guide](https://developers.openai.com/api/docs/guides/latency-optimization): Best practices for reducing model response latency.
 - [LLM correctness and consistency](https://platform.openai.com/docs/guides/optimizing-llm-accuracy): Best practices for achieving accurate and consistent model outputs.
 - [MCP guide](https://platform.openai.com/docs/guides/tools-remote-mcp): Guide to using the Model Context Protocol for portable tools.
@@ -84,7 +84,7 @@ Curated resources are listed here with their canonical destination URLs.
 - [Realtime tool delegation guide](https://openai.github.io/openai-agents-js/guides/voice-agents/build/#delegation-through-tools): Guide on delegating tasks through tools in realtime agents.
 - [Realtime transcription guide](https://platform.openai.com/docs/guides/realtime-transcription): Guide for implementing streaming realtime speech transcription.
 - [Realtime translation guide](https://platform.openai.com/docs/guides/realtime-translation): Guide to performing realtime speech translation.
-- [Reasoning best practices](https://platform.openai.com/docs/guides/reasoning-best-practices): Prompting and optimization tips for reasoning models
+- [Reasoning best practices](https://developers.openai.com/api/docs/guides/reasoning?api-mode=responses#advice-on-prompting): Prompting and optimization tips for reasoning models
 - [Reasoning guide](https://platform.openai.com/docs/guides/reasoning?api-mode=responses): Overview of what reasoning is and how to prompt reasoning models
 - [Responses vs. chat completions guide](https://platform.openai.com/docs/guides/responses-vs-chat-completions): Comparison of the Responses API and Chat Completions.
 - [Speech-to-text guide](https://platform.openai.com/docs/guides/speech-to-text): Guide for building speech recognition pipelines.

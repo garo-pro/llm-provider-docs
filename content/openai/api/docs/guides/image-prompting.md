@@ -310,7 +310,7 @@ Favor simplicity over detail so it reads clearly at small and large sizes. Flat 
 Fully transparent background. Deliver a single centered logo with generous padding, clean alpha edges, and no solid backdrop, scenery, checkerboard, or watermark.
 ```
 
-For a raster logo you can place on another background, use `output_format="png"` and `background="transparent"`. See the [Cookbook example on generating transparent image assets](https://developers.openai.com/cookbook/examples/multimodal/transparent-image-assets-for-campaigns-and-presentations).
+For a raster logo you can place on another background, use `output_format="png"` and `background="transparent"`. See the [Cookbook example on generating transparent image assets](https://developers.openai.com/cookbook/examples/multimodal/transparent_assets/readme).
 
 Each model used `size="1024x1536"`, `quality="medium"`, and `n=1` for the prompt above. Increase `n` if you want more raster variations.
 

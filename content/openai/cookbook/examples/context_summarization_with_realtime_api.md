@@ -25,7 +25,7 @@ Build an end‑to‑end **voice bot** that listens to your mic, speaks back in
 
 
 **Need help setting up the key?**  
-> Follow the [official quick‑start guide](https://platform.openai.com/docs/quickstart#step-2-set-your-api-key).
+> Follow the [official quick‑start guide](https://developers.openai.com/api/docs/quickstart#create-and-export-an-api-key).
 
 
 *Notes:*
@@ -136,7 +136,7 @@ The pipeline is: mic ─► async.Queue ─► WebSocket ─► Realtime API
 #### 3.2.1 Capture Microphone Input
 We’ll start with a coroutine that:
 
-* Opens the default mic at **24 kHz, mono, PCM‑16** (one of the [format](https://platform.openai.com/docs/api-reference/realtime-sessions/create#realtime-sessions-create-input_audio_format) Realtime accepts).  
+* Opens the default mic at **24 kHz, mono, PCM‑16** (one of the [format](https://developers.openai.com/api/reference/resources/realtime/subresources/sessions/methods/create#%28resource%29%20realtime.sessions%20%3E%20%28method%29%20create%20%3E%20%28params%29%200%20%3E%20%28param%29%20input_audio_format%20%3E%20%28schema%29) Realtime accepts).  
 * Slices the stream into **≈ 40 ms** blocks.  
 * Dumps each block into an `asyncio.Queue` so another task (next section) can forward it to OpenAI.
 

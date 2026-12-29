@@ -151,7 +151,7 @@ sam deploy --template-file template.yaml --stack-name aws-middleware --capabilit
 
 Once you have this deployed, you can go check out the application on AWS Lambda:
 
-![/cookbook/assets/images/aws_lambda_1.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_1.png)
+![../../../images/aws_lambda_1.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_1.png)
 
 You can confirm that the function is not reachable unless authenticated by running a curl command without any authentication:
 
@@ -177,35 +177,35 @@ aws cognito-idp admin-create-user \
 
 Let's now make sure we create a webpage/domain on which we can log-in. Go to AWS Cognito, select the newly created user pool & go to App Integration tab:
 
-![/cookbook/assets/images/aws_lambda_3.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_3.png)
+![../../../images/aws_lambda_3.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_3.png)
 
 Create a Cognito Domain by clicking on "Domains" then "Create Cognito Domain"
 
-![/cookbook/assets/images/aws_lambda_8.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_8.png)
+![../../../images/aws_lambda_8.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_8.png)
 
 Scroll down to `App client list` on the App Integration page of your User Pool:
 
-![/cookbook/assets/images/aws_lambda_9.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_9.png)
+![../../../images/aws_lambda_9.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_9.png)
 
 Select your app client and edit the Hosted UI:
 
-![/cookbook/assets/images/aws_lambda_10.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_10.png)
+![../../../images/aws_lambda_10.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_10.png)
 
 And add a callback URL, Authorization Scheme and OAuth scope:
 
-![/cookbook/assets/images/aws_lambda_11.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_11.png)
+![../../../images/aws_lambda_11.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_11.png)
 
 _Note that you'll come back to this step when ChatGPT will generate a callback URL for the authentication of your action. The postman URL, should be used only for development purpose._
 
 You can try this connection in Postman, under Authorization for your `<api_url>`, copy/paste the value from AWS for the client_id, client_secret and the URL you set up for the auth domain, make sure to add `openid` in the scope to get a valid access_token:
 
-![/cookbook/assets/images/aws_lambda_12.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_12.png)
+![../../../images/aws_lambda_12.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_12.png)
 
-![/cookbook/assets/images/aws_lambda_13.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_13.png)
+![../../../images/aws_lambda_13.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_13.png)
 
 If you're now doing the request on Postman, using the access_token you just retrieve, you'll get a success JSON returned:
 
-![/cookbook/assets/images/aws_lambda_14.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_14.png)
+![../../../images/aws_lambda_14.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_14.png)
 
 ## Create Action in ChatGPT
 
@@ -248,13 +248,13 @@ Let's now add authentication in the action.
 Click on Authentication > OAuth.
 We'll now need to fetch AWS Cognito's variables. Let's go on your User Pool > User Pool App Client. From there you can retrieve your client ID and client Secret.
 
-![/cookbook/assets/images/aws_lambda_15.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_15.png)
+![../../../images/aws_lambda_15.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_15.png)
 
 Copy paste those values in ChatGPT. Now let's add the Token URLs.
 
 From your User Pool you'll find the URL you've previously created for the hosted domain.
 
-![/cookbook/assets/images/aws_lambda_16.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_16.png)
+![../../../images/aws_lambda_16.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_16.png)
 
 We'll take this URL and append [AWS routes for OAuth](https://docs.aws.amazon.com/cognito/latest/developerguide/federation-endpoints.html).
 
@@ -269,23 +269,23 @@ In scope, add openid and click on Save.
 
 Now go back on your GPT (moving out of the action subview), and you'll see a callback URL provided by ChatGPT for the Authentication:
 
-![/cookbook/assets/images/aws_lambda_17.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_17.png)
+![../../../images/aws_lambda_17.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_17.png)
 
 Get this URL and edit the hosted UI of your User Pool App client & save the changes:
 
-![/cookbook/assets/images/aws_lambda_18.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_18.png)
+![../../../images/aws_lambda_18.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_18.png)
 
 ## Testing the function
 
 You can now test this action again:
 
-![/cookbook/assets/images/aws_lambda_19.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_19.png)
+![../../../images/aws_lambda_19.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_19.png)
 
 You will be redirected to AWS Cognito page, which you can log in with the credentials previously set-up.
 
 If you now ask the GPT to run the same action, it will answer correctly as you're now authenticated and able to run this function!
 
-![/cookbook/assets/images/aws_lambda_20.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_20.png)
+![../../../images/aws_lambda_20.png](https://developers.openai.com/cookbook/assets/images/aws_lambda_20.png)
 
 # Conclusion
 

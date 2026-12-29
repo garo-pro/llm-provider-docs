@@ -8,14 +8,14 @@ To discover what to test, follow the [agent improvement loop](https://developers
 
 ## Find the failed check
 
-From an [OpenAI Cookbook checkout](https://github.com/openai/openai-cookbook), run the [replay script](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_sdk/agent_improvement/replay.py).
+From an [OpenAI Cookbook checkout](https://github.com/openai/openai-cookbook), run the [replay script](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/agent_improvement/replay.py).
 
 ```bash
 cd examples/agents_sdk/agent_improvement
 python3 replay.py
 ```
 
-The [saved example](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_sdk/agent_improvement/demo.json) has two checks. One passed. In the other, the agent claimed an audit had finished. Look for `audit-status`, trace `demo-2`, and the grader's explanation. Ask the agent to cite the audit stage before claiming completion, then compare the same checks after the change.
+The [saved example](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/agent_improvement/demo.json) has two checks. One passed. In the other, the agent claimed an audit had finished. Look for `audit-status`, trace `demo-2`, and the grader's explanation. Ask the agent to cite the audit stage before claiming completion, then compare the same checks after the change.
 
 ## Audit the edits you held back
 
@@ -63,7 +63,7 @@ Wesley Pasfield's [proposal in #3470](https://github.com/openai/openai-cookbook/
 
 ## Inspect a new run
 
-Return to `examples/agents_sdk/agent_improvement` in your checkout for the rest of this guide. Open `../agent_prompt_comparison.md` for the [prompt comparison](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_sdk/agent_prompt_comparison.md). Use Python 3.14, [uv](https://docs.astral.sh/uv/), and Node.js 24.x starting at 24.15 with npm. The demo grades fixed answers locally with the locked Promptfoo CLI. Use a new output directory each time.
+Return to `examples/agents_sdk/agent_improvement` in your checkout for the rest of this guide. Use the [prompt comparison](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/agent_improvement/guides/agent_prompt_comparison/README.md) to compare prompts or the [improvement loop](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/agent_improvement/guides/agent_improvement_loop/README.md) to turn failures into test cases. Use Python 3.14, [uv](https://docs.astral.sh/uv/), and Node.js 24.x starting at 24.15 with npm. The demo grades fixed answers locally with the locked Promptfoo CLI. Use a new output directory each time.
 
 ```bash
 npm ci --ignore-scripts --include=dev --include=optional --no-audit --no-fund
@@ -97,7 +97,7 @@ python3 loop.py --out outputs/saved
 uv run --project halo --python 3.12 --locked --no-env-file python halo/diagnose.py outputs/saved
 ```
 
-Look for five passing grades and an unexplained $2.2 million. The second command installs HALO separately and checks its index without calling a model. The five case records contain the published answer excerpts, feedback, generated expectations, examples and grades. Only the first trace had a displayed model critique and six saved artifacts. Inspect those in [saved](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_sdk/agent_improvement/saved). The historical handoff contains the published recommendations and evidence summary. This replay cannot recover the original SDK spans.
+Look for five passing grades and an unexplained $2.2 million. The second command installs HALO separately and checks its index without calling a model. The five case records contain the published answer excerpts, feedback, generated expectations, examples and grades. Only the first trace had a displayed model critique and six saved artifacts. Inspect those in [saved](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/agent_improvement/saved). The historical handoff contains the published recommendations and evidence summary. This replay cannot recover the original SDK spans.
 
 For fresh traces and a new diagnosis, follow the [paid run instructions](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop#generate-a-new-run). The collector uses the same locked Promptfoo installation as the comparison. HALO uses a separate Python 3.12 environment because it pins older SDK versions. Only the exported JSONL file crosses between the two environments.
 

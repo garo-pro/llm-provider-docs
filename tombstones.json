@@ -1,7 +1,7 @@
 {
   "version": 1,
   "note": "URLs confirmed gone upstream. Kept so a page that died once does not report as a fresh failure on every later run, which would bury the failure that is actually new. An entry clears itself if the URL answers again -- but only while something still probes it. Entries whose local file was removed are no longer fetched, so they stay as a record of the restructure rather than a live check.",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "urls": {
     "https://alignment.openai.com/about": {
       "since": "2026-11-21",
@@ -539,6 +539,10 @@
       "since": "2026-09-17",
       "reason": "moved -> https://developers.openai.com/api/docs/guides/latest-model"
     },
+    "https://developers.openai.com/api/docs/guides/reasoning-best-practices": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/api/docs/guides/reasoning"
+    },
     "https://developers.openai.com/api/docs/guides/reinforcement-fine-tuning": {
       "since": "2026-11-06",
       "reason": "moved -> https://developers.openai.com/api/reference/resources/fine_tuning"
@@ -791,13 +795,145 @@
       "since": "2026-09-17",
       "reason": "HTTP 404"
     },
+    "https://developers.openai.com/cookbook/articles/chatgpt-agents-sales-meeting-prep": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/articles/chatgpt-agents-sales-meeting-prep/readme"
+    },
+    "https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide/readme"
+    },
+    "https://developers.openai.com/cookbook/articles/gpt-oss/build-your-own-fact-checker-cerebras": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/gpt-oss/fact_checker/readme"
+    },
+    "https://developers.openai.com/cookbook/articles/gpt-oss/fine-tune-transfomers": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/gpt-oss/fine_tuning/readme"
+    },
+    "https://developers.openai.com/cookbook/articles/gpt-oss/handle-raw-cot": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/articles/gpt-oss/handle-raw-cot/readme"
+    },
+    "https://developers.openai.com/cookbook/articles/gpt-oss/run-locally-ollama": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/articles/gpt-oss/run-locally-ollama/readme"
+    },
+    "https://developers.openai.com/cookbook/articles/gpt-oss/run-transformers": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/articles/gpt-oss/run-transformers/readme"
+    },
+    "https://developers.openai.com/cookbook/articles/gpt-oss/verifying-implementations": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/articles/gpt-oss/verifying-implementations/readme"
+    },
+    "https://developers.openai.com/cookbook/articles/openai-harmony": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/harmony_response_format/readme"
+    },
+    "https://developers.openai.com/cookbook/articles/per_run_spending_controller_responses_api": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/responses/run_budget/readme"
+    },
+    "https://developers.openai.com/cookbook/articles/sop_to_voice_agent_builder": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/audio/sop_voice_workflows/readme"
+    },
     "https://developers.openai.com/cookbook/examples/agent_optimization/optimizing_agents_for_cost_and_quality": {
       "since": "2026-12-28",
       "reason": "moved -> https://developers.openai.com/cookbook/examples/agent_optimization/readme"
     },
+    "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/guides/agent_improvement_loop/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/agents_sdk/agent_prompt_comparison": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/guides/agent_prompt_comparison/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/agents_sdk/building_reliable_agents_memory_compaction": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/evidence_review/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/agents_sdk/computer_use_with_daytona/computer_use_with_daytona": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/computer_use_with_daytona/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/agents_sdk/context_personalization": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/context_personalization/readme"
+    },
     "https://developers.openai.com/cookbook/examples/agents_sdk/sandboxed-code-migration/sandboxed_code_migration_agent": {
       "since": "2026-12-28",
       "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/sandboxed-code-migration/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/agents_sdk/security_scanners_with_agents_sdk": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/security_scanners/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/agents_sdk/session_memory": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/session_memory/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning/guides/voice-tuning/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning_guide": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning/guides/conversation-evaluation/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/audio/diarization/audio_understanding_diarization": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/audio/diarization/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/audio/speaker_aware_meeting_intelligence/speaker_aware_meeting_intelligence": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/audio/speaker_aware_meeting_intelligence/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/chatgpt_prompt_guide": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/chatgpt/sharepoint_site_access/sharepoint_site_access": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/chatgpt/sharepoint_site_access/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/chatgpt/workspace_agents/workspace-agents-api-trigger": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/chatgpt/workspace_agents/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/codex/iterative_repair/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/codex/code_modernization": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/codex/reporting_parity/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/codex/prompting/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/codex/workflow_review/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/codex/secure_quality_gitlab": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/codex/secure_quality_gitlab/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/codex/goals/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/completions_usage_api": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/completions_usage_api/readme"
     },
     "https://developers.openai.com/cookbook/examples/decisions/customer_request_routing": {
       "since": "2026-11-02",
@@ -806,6 +942,10 @@
     "https://developers.openai.com/cookbook/examples/decisions/product_content_review/product_content_review": {
       "since": "2026-12-28",
       "reason": "moved -> https://developers.openai.com/cookbook/examples/decisions/product_content_review/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/evaluation/promptfoo_migration/readme"
     },
     "https://developers.openai.com/cookbook/examples/fine-tuned_qa/reinforcement_finetuning_healthbench": {
       "since": "2026-11-06",
@@ -823,13 +963,49 @@
       "since": "2026-12-28",
       "reason": "moved -> https://developers.openai.com/cookbook/examples/gpt_live_guardrails/readme"
     },
+    "https://developers.openai.com/cookbook/examples/migrating_from_whisper_to_gpt_transcribe": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/audio/transcription_migration/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/multimodal/document_and_multimodal_understanding_tips": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/multimodal/document_understanding/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/multimodal/grounded_spatial_reasoning_layouts": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/multimodal/floorplan/readme"
+    },
     "https://developers.openai.com/cookbook/examples/multimodal/image-gen-1.5-prompting_guide": {
       "since": "2026-12-01",
       "reason": "moved -> https://developers.openai.com/api/docs/guides/image-prompting"
     },
+    "https://developers.openai.com/cookbook/examples/multimodal/image_evals": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/evals/imagegen_evals/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/multimodal/transparent-image-assets-for-campaigns-and-presentations": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/multimodal/transparent_assets/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/partners/aws/chatgpt_agents_sdk_aws_agentcore_cookbook/notebooks/chatgpt_agents_sdk_aws_agentcore_cookbook": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/aws/chatgpt_agents_sdk_aws_agentcore_cookbook/readme"
+    },
     "https://developers.openai.com/cookbook/examples/partners/aws/controlled_agentic_commerce_with_agentcore_payments/controlled_agentic_commerce": {
       "since": "2026-12-28",
       "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/aws/controlled_agentic_commerce_with_agentcore_payments/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/partners/aws/evidence_grounded_aml_agent_with_bedrock": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/aws/evidence_grounded_aml_agent_with_bedrock/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/partners/aws/openai_models_with_amazon_bedrock": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/aws/openai_models_with_amazon_bedrock/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/partners/aws/policy_to_review_prior_authorization_agents_sdk_agentcore": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/aws/policy_to_review_prior_authorization_agents_sdk_agentcore/readme"
     },
     "https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/harness_aware_plugin_evals": {
       "since": "2026-12-28",
@@ -847,13 +1023,29 @@
       "since": "2026-12-28",
       "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/temporal_agents_with_knowledge_graphs/readme"
     },
+    "https://developers.openai.com/cookbook/examples/prompting/prompt_personalities": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/prompting/personalities/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/realtime_eval_guide": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/evals/realtime_evals/readme"
+    },
     "https://developers.openai.com/cookbook/examples/reinforcement_fine_tuning": {
       "since": "2026-11-06",
       "reason": "moved -> https://developers.openai.com/api/reference/resources/fine_tuning"
     },
-    "https://developers.openai.com/cookbook/examples/responses/run_budget/readme": {
-      "since": "2026-12-28",
-      "reason": "moved -> https://developers.openai.com/cookbook/articles/per_run_spending_controller_responses_api"
+    "https://developers.openai.com/cookbook/examples/skills_in_api": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/csv_insights_skill/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/vector_databases/oracle_db/deep_research_openai_agents": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/vector_databases/oracle_db/deep_research_openai_agents/readme"
+    },
+    "https://developers.openai.com/cookbook/examples/voice_solutions/realtime_translation_guide": {
+      "since": "2026-12-29",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/voice_solutions/realtime_translation_guide/readme"
     },
     "https://developers.openai.com/modretro": {
       "since": "2026-09-30",

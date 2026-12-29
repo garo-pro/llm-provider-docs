@@ -163,11 +163,10 @@ In addition to plain text, you can also have the model return structured data in
 
 ## Choosing a model
 
-A key choice to make when generating content through the API is which model you want to use - the `model` parameter of the code samples above. [You can find a full listing of available models here](https://developers.openai.com/api/docs/models). Here are a few factors to consider when choosing a model for text generation.
+Use the `model` parameter to select a model for text generation. Compare [available models](https://developers.openai.com/api/docs/models) on examples from your application.
 
-- **[Reasoning models](https://developers.openai.com/api/docs/guides/reasoning.md)** generate an internal chain of thought to analyze the input prompt, and excel at understanding complex tasks and multi-step planning. They are also generally slower and more expensive to use than GPT models.
-- **GPT models** are fast, cost-efficient, and highly intelligent, but benefit from more explicit instructions around how to accomplish tasks.
-- **Large and small (mini or nano) models** offer trade-offs for speed, cost, and intelligence. Large models are more effective at understanding prompts and solving problems across domains, while small models are generally faster and cheaper to use.
+- **Reasoning effort** can affect accuracy, latency, and cost. For tasks that require planning or combining evidence, try a [reasoning model](https://developers.openai.com/api/docs/guides/reasoning.md) and test different effort settings.
+- **Model size** affects speed and cost. Smaller models are generally faster and cheaper. Larger models can handle more complex instructions.
 
 When in doubt, [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra) offers a strong default for general-purpose text generation and prompt iteration.
 
@@ -177,10 +176,10 @@ When in doubt, [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/g
 
 Because the content generated from a model is non-deterministic, prompting to get your desired output is a mix of art and science. However, you can apply techniques and best practices to get good results consistently.
 
-Some prompt engineering techniques work with every model, like using message roles. But different model types (like reasoning versus GPT models) might need to be prompted differently to produce the best results. Even different snapshots of models within the same family could produce different results. As you build more complex applications, we strongly recommend:
+Prompt behavior can vary across models and even across snapshots of the same model. To make changes easier to evaluate, take two steps.
 
-- Pinning your production applications to specific [model snapshots](https://developers.openai.com/api/docs/models) (like `gpt-4.1-2025-04-14` for example) to ensure consistent behavior
-- Building tests and evaluation suites that measure prompt behavior so you can monitor performance as you iterate, or when you change and upgrade model versions
+1. Pin your production application to a specific [model snapshot](https://developers.openai.com/api/docs/models), such as `gpt-5.5-2026-04-23`.
+2. Run [evals](https://developers.openai.com/api/docs/guides/evals.md) when you change the prompt or switch snapshots. Compare the results with your production baseline.
 
 Now, let's examine some tools and techniques available to you to construct prompts.
 
@@ -857,7 +856,7 @@ The technique of adding additional relevant context to the model generation requ
 
 Models can only handle so much data within the context they consider during a generation request. This memory limit is called a **context window**, which is defined in terms of [tokens](https://blogs.nvidia.com/blog/ai-tokens-explained) (chunks of data you pass in, from text to images).
 
-Models have different context window sizes from the low 100k range up to one million tokens for newer GPT-4.1 models. [Refer to the model docs](https://developers.openai.com/api/docs/models) for specific context window sizes per model.
+Check the [model catalog](https://developers.openai.com/api/docs/models) for context and input limits. For example, [`gpt-6-luna`](https://developers.openai.com/api/docs/models/gpt-6-luna) has a 1,050,000-token context window and accepts up to 922,000 input tokens.
 
 
 
@@ -923,7 +922,7 @@ When you ask GPT-6.3 Astra to build a frontend, specify any libraries your proje
 
 **Zero-to-one web apps**
 
-GPT-5 can generate front-end web apps from a single prompt, no examples needed. Here's a sample prompt:
+For a web app, describe the interface, interactions, and visual requirements in your prompt. The following example specifies all three.
 
 ```bash
 You are a world class web developer, capable of producing stunning, interactive, and innovative websites from scratch in a single prompt. You excel at delivering top-tier one-shot solutions.
@@ -1002,14 +1001,9 @@ See [how to prompt GPT-6.3 for progress updates](https://developers.openai.com/a
 
 ## Prompting reasoning models
 
-Consider the differences when prompting a [reasoning model](https://developers.openai.com/api/docs/guides/reasoning.md) versus prompting a GPT model. Generally speaking, reasoning models will provide better results on tasks with only high-level guidance. This differs from GPT models, which benefit from precise instructions.
+Give a [reasoning model](https://developers.openai.com/api/docs/guides/reasoning.md) a clear goal, constraints, and the output format you need. Let the model choose the intermediate steps. For example, when you ask for a migration plan, specify the downtime limit and ask for a rollback procedure.
 
-You could think about the difference between reasoning and GPT models like this.
-
-- A reasoning model is like a senior co-worker. You can give them a goal to achieve and trust them to work out the details.
-- A GPT model is like a junior coworker. They'll perform best with explicit instructions to create a specific output.
-
-For more information on best practices when using reasoning models, [refer to this guide](https://developers.openai.com/api/docs/guides/reasoning-best-practices.md).
+See [Advice on prompting](https://developers.openai.com/api/docs/guides/reasoning.md?api-mode=responses#advice-on-prompting) for more guidance and examples.
 
 ## Next steps
 

@@ -205,7 +205,7 @@ In turn 2, any reasoning items from turn 1 are ignored and removed, since the mo
 
 ## Encrypted Reasoning Items
 
-Some organizations—such as those with [Zero Data Retention (ZDR)](https://openai.com/enterprise-privacy/) requirements—cannot use the Responses API in a stateful way due to compliance or data retention policies. To support these cases, OpenAI offers [encrypted reasoning items](https://platform.openai.com/docs/guides/reasoning?api-mode=responses#encrypted-reasoning-items), allowing you to keep your workflow stateless while still benefiting from reasoning items.
+Some organizations—such as those with [Zero Data Retention (ZDR)](https://openai.com/enterprise-privacy/) requirements—cannot use the Responses API in a stateful way due to compliance or data retention policies. To support these cases, OpenAI offers [encrypted reasoning items](https://developers.openai.com/api/docs/guides/reasoning#preserve-reasoning-without-stored-responses), allowing you to keep your workflow stateless while still benefiting from reasoning items.
 
 To use encrypted reasoning items:
 - Add `["reasoning.encrypted_content"]` to the `include` field in your API call.

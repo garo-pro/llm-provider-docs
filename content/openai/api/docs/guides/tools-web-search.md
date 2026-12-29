@@ -400,7 +400,7 @@ Run longer web searches
 
 ```typescript
 import OpenAI from "openai";
-import { Agent } from "undici";
+import { Agent, fetch } from "undici";
 
 // Allow long research runs without automatic request retries.
 const timeout = 15 * 60 * 1000;
@@ -411,6 +411,7 @@ const dispatcher = new Agent({
 const client = new OpenAI({
   timeout,
   maxRetries: 0,
+  fetch: fetch as unknown as typeof globalThis.fetch,
   fetchOptions: { dispatcher },
 });
 

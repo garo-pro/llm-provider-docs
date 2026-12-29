@@ -428,63 +428,51 @@ If a local image edit upload fails with an `UploadFile` type error, update the C
 
 ## Speech
 
-These Speech API examples use the deprecated `gpt-4o-mini-tts` model, which
-  will shut down on **January 6, 2027**. Migrate to `gpt-realtime-2.1-mini`
-  using the [Realtime API](https://developers.openai.com/api/docs/guides/realtime.md). Changing only the model
-  ID in `openai audio:speech create` isn't supported. See the [deprecation
-  notice](https://developers.openai.com/api/docs/deprecations.md#2026-10-01-text-to-speech-models).
-
-Create an MP3 locally with the speech API:
-
-Command:
-
-Legacy command
+Use `openai audio speak` to turn text into a WAV file. With `gpt-realtime-2.1-mini`, the CLI opens a [Realtime API](https://developers.openai.com/api/docs/guides/realtime.md) session and saves the completed recording to `speech.wav`.
 
 ```bash
-openai audio:speech create \
-  --model gpt-4o-mini-tts \
+openai audio speak \
+  --model gpt-realtime-2.1-mini \
   --voice marin \
   --input "The OpenAI CLI can call the API from ordinary shell scripts." \
-  --output speech.mp3
+  --response-format wav \
+  --output speech.wav
 ```
 
-
-Output:
 
 ```text
-Wrote output to: speech.mp3
+Wrote output to: speech.wav
 ```
 
-Play it with whatever local audio tool is available on your machine. On macOS:
+On macOS, play the recording with `afplay speech.wav`. For raw PCM audio, use `--response-format pcm` and save the file with a `.pcm` extension. If you need an MP3, convert the WAV file locally.
+
+Use `--input` for the script and `--instructions` to guide the delivery. This example asks for a quick whisper and saves the result to `reminder.wav`.
 
 ```bash
-afplay speech.mp3
-```
-
-Use `--instructions` to shape delivery and `--input` for the words that should be spoken. Instructions work well for cues such as pace, energy, warmth, formality, emphasis, or audience:
-
-Legacy command
-
-```bash
-openai audio:speech create \
-  --model gpt-4o-mini-tts \
+openai audio speak \
+  --model gpt-realtime-2.1-mini \
   --voice marin \
   --instructions "Whisper very quickly, like a hurried stage cue, while staying clear and intelligible." \
   --input "The launch checklist is ready. Please send final feedback by Friday at noon." \
-  --output reminder.mp3
+  --response-format wav \
+  --output reminder.wav
 ```
 
 
+Realtime can change the wording. If the words must match exactly, check the complete recording against the script before sharing it with listeners. Tell listeners that the voice is AI-generated.
+
+The legacy Speech API models [shut down on January 6,
+  2027](https://developers.openai.com/api/docs/deprecations.md#2026-10-01-text-to-speech-models). The
+  `/v1/audio/speech` endpoint doesn't support `gpt-realtime-2.1-mini`.
+
 ## Transcription
 
-Print plain transcript text for shell pipelines:
-
-Command:
+To print a plain-text transcript for a shell pipeline, use `speech.wav` from the [first speech example](#speech) or pass your own audio file to `--file`.
 
 ```bash
 openai audio:transcriptions create \
   --model gpt-transcribe \
-  --file ./speech.mp3 \
+  --file ./speech.wav \
   --transform text \
   --raw-output
 ```
@@ -519,7 +507,7 @@ Legacy command
 ```bash
 openai audio:transcriptions create \
   --model whisper-1 \
-  --file ./speech.mp3 \
+  --file ./speech.wav \
   --response-format verbose_json \
   --timestamp-granularity word \
   --format json
@@ -551,7 +539,7 @@ Legacy command
 ```bash
 openai audio:transcriptions create \
   --model gpt-4o-transcribe-diarize \
-  --file ./speech.mp3 \
+  --file ./speech.wav \
   --response-format diarized_json \
   --format json
 ```

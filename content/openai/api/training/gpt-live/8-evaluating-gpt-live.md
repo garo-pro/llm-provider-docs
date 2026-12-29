@@ -105,7 +105,7 @@ With the metrics and scenarios in place, let’s look at how we’ll run the tes
 
 
 
-The [GPT-Live evaluation cookbook](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) goes into more detail on these metrics and includes a runnable [evaluation harness](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/duplex_voice_agent_evaluation) for all three stages.
+The [GPT-Live evaluation cookbook](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) goes into more detail on these metrics and includes a runnable [evaluation harness](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation) for all three stages.
 
 #### Crawl
 
@@ -165,7 +165,7 @@ Use the prompt below to evaluate the food delivery application from [the previou
 **Evaluate the food delivery application:**
 
 ```text
-[@OpenAI Developers](plugin://openai-developers@openai-curated), help me evaluate the food delivery application from Lesson 7 (https://developers.openai.com/api/training/gpt-live/7-client-delegation.md) using this evaluation lesson and the GPT-Live evaluation harness at https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/audio/duplex_voice_agent_evaluation. Review the application’s prompt and backend, create representative scenarios and graders, and help me run Crawl, Walk and Run. Measure conversation quality and task completion across repeated attempts, along with cost and latency. Summarize the results and suggest what to improve.
+[@OpenAI Developers](plugin://openai-developers@openai-curated), help me evaluate the food delivery application from Lesson 7 (https://developers.openai.com/api/training/gpt-live/7-client-delegation.md) using this evaluation lesson and the GPT-Live evaluation harness at https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation. Review the application’s prompt and backend, create representative scenarios and graders, and help me run Crawl, Walk and Run. Measure conversation quality and task completion across repeated attempts, along with cost and latency. Summarize the results and suggest what to improve.
 
 Lesson 8: https://developers.openai.com/api/training/gpt-live/8-evaluating-gpt-live.md
 ```

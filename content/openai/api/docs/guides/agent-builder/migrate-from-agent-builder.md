@@ -81,4 +81,4 @@ For an SDK or API implementation, run the same cases in your application. Verify
 - [Custom ChatKit integration](https://developers.openai.com/api/docs/guides/custom-chatkit.md)
 - [Compare agent runtimes](https://developers.openai.com/api/docs/guides/agents.md)
 - [Agents SDK quickstart](https://developers.openai.com/api/docs/guides/agents/quickstart.md)
-- [Build workspace agents in ChatGPT for repeatable work](https://developers.openai.com/cookbook/articles/chatgpt-agents-sales-meeting-prep)
+- [Build workspace agents in ChatGPT for repeatable work](https://developers.openai.com/cookbook/articles/chatgpt-agents-sales-meeting-prep/readme)

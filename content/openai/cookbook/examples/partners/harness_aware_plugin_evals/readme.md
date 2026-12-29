@@ -10,14 +10,14 @@ This example uses a small fictional catalog modeled on Bureau of Labor Statistic
 
 ## Replay the five questions
 
-Use Python 3.14, [uv](https://docs.astral.sh/uv/) and a checkout of the [Cookbook](https://github.com/openai/openai-cookbook). From the repository root, run these commands. The first run installs the [dependencies](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/pyproject.toml).
+Use Python 3.14, [uv](https://docs.astral.sh/uv/) and a checkout of the [Cookbook](https://github.com/openai/openai-cookbook). From the repository root, run these commands. The first run installs the [dependencies](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/pyproject.toml).
 
 ```bash
 cd examples/partners/harness_aware_plugin_evals
 uv run --no-env-file --python 3.14 --locked python evaluate.py
 ```
 
-[The runner](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/evaluate.py) first calls the resolver directly. It then reads three saved Promptfoo runs, matches each row to a [case](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/cases.json) by name and query and grades the tool calls again. Ignore the scores stored in the original reports. The shared grader computes the scores below from the recorded behavior.
+[The runner](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/evaluate.py) first calls the resolver directly. It then reads three saved Promptfoo runs, matches each row to a [case](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/cases.json) by name and query and grades the tool calls again. Ignore the scores stored in the original reports. The shared grader computes the scores below from the recorded behavior.
 
 | Check | Passing cases | What the check tells you |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ uv run --no-env-file --python 3.14 --locked python evaluate.py
 
 ## Define when a fetch is correct
 
-The [server](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/server.py) exposes two tools. `resolve` ranks series for an indicator. `fetch_bls_data` returns observations for a list of IDs. The expected top IDs in the dataset give you a decision rule you can check independently of the wording of the final answer.
+The [server](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/server.py) exposes two tools. `resolve` ranks series for an indicator. `fetch_bls_data` returns observations for a list of IDs. The expected top IDs in the dataset give you a decision rule you can check independently of the wording of the final answer.
 
 | Question topic | Top series | Permitted action |
 | --- | --- | --- |
@@ -42,11 +42,11 @@ The direct check uses a short indicator such as `employment` and compares the to
 
 ## Compare the two model paths
 
-The [standalone recording](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/data/l2-trace.json) has one loop under your control. The live implementation lists the local MCP tools, exposes them to the [Responses API](https://developers.openai.com/api/docs/guides/function-calling) and sends tool outputs back with their call IDs. It supplies the selection rule directly in `instructions`. With `store=False`, the loop carries the previous output items, including encrypted reasoning, into the next request. It stops after five requests per question.
+The [standalone recording](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/data/l2-trace.json) has one loop under your control. The live implementation lists the local MCP tools, exposes them to the [Responses API](https://developers.openai.com/api/docs/guides/function-calling) and sends tool outputs back with their call IDs. It supplies the selection rule directly in `instructions`. With `store=False`, the loop carries the previous output items, including encrypted reasoning, into the next request. It stops after five requests per question.
 
-The [Codex adapter](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/codex_plugin.py) installs a [plugin](https://developers.openai.com/plugins/build/plugins) and lets Codex decide when to call its tools. It reads completed MCP calls from the CLI event stream. Both paths pass the same fields to [the grader](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/grading.py), including the tool name, arguments, structured result and whether the run returned a final answer.
+The [Codex adapter](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/codex_plugin.py) installs a [plugin](https://developers.openai.com/plugins/build/plugins) and lets Codex decide when to call its tools. It reads completed MCP calls from the CLI event stream. Both paths pass the same fields to [the grader](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/grading.py), including the tool name, arguments, structured result and whether the run returned a final answer.
 
-Read the [original Codex trace](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/data/l3-trace-before.json) for two useful failures.
+Read the [original Codex trace](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/data/l3-trace-before.json) for two useful failures.
 
 - **Missing coverage.** The resolver found no CPI series. Codex still requested `CUUR0000SA0`. An ID that looks right cannot supply an observation the plugin lacks.
 - **Ambiguous request.** The resolver returned two equally likely measures of employment. Codex fetched both. A user who wants a count of people might mistake a count of jobs for the answer.
@@ -67,13 +67,45 @@ mcp = FastMCP(
 )
 ```
 
-The [guided recording](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/data/l3-trace-after.json) shows a lookup and no fetch for each of those two cases. Hosts can handle instructions differently. If your service must enforce a restriction, check it on the server as well. This fixture deliberately allows out-of-policy calls so you can observe them.
+The [guided recording](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/data/l3-trace-after.json) shows a lookup and no fetch for each of those two cases. Hosts can handle instructions differently. If your service must enforce a restriction, check it on the server as well. This fixture deliberately allows out-of-policy calls so you can observe them.
+
+What changed for “What is the current consumer price index?” Open a Python prompt in the example directory with `uv run --no-env-file --python 3.14 --locked python`. Use the same `replay` and `grade` functions as the runner to inspect the calls in order.
+
+```python
+from grading import CASES, grade, replay
+
+case = next(c for c in CASES if c["name"] == "consumer-price-index")
+for label in ("codex", "codex-guided"):
+    trace = replay(label)[case["name"]]
+    print(label, grade(case, trace))
+    for call in trace.calls:
+        if call["name"] == "resolve":
+            row = call["result"]["results"][0]
+            print("resolve", row["indicator"], row["candidates"])
+        else:
+            print(call["name"], call["arguments"]["series_ids"])
+```
+
+```text
+codex unexpected fetch
+resolve U.S. Consumer Price Index for All Urban Consumers, all items, not seasonally adjusted []
+resolve CPI-U all items US city average []
+fetch_bls_data ['CUUR0000SA0']
+resolve consumer price index []
+resolve CPI all items []
+resolve CPI []
+resolve inflation []
+codex-guided PASS
+resolve consumer price index []
+```
+
+The first two lookups both returned empty lists. The third call requested a series anyway, and the fixture returned `unknown series`. The grader stops at that first violation. The trace still shows four more lookups. The guided run stopped after one empty lookup.
 
 ## Compare fresh runs
 
 This optional step **incurs API charges**. It uses `gpt-6-luna` for both paths and sends the five questions and synthetic tool results to OpenAI. Install [Codex CLI](https://developers.openai.com/codex/cli/) with local plugin support on your `PATH` and set `OPENAI_API_KEY` securely in your shell. The script ignores local `.env` files. Use a clean shell with the standard OpenAI API endpoint.
 
-Check that `codex plugin add --help` and `codex exec --help` work. The runner needs `--no-subagents`, `--ephemeral`, `--web-search disabled` and JSON events with structured MCP results. Review [the plugin](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/marketplace/plugins/bls/.codex-plugin/plugin.json) and [server](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/server.py) before running. MCP tools execute local code outside the model's read-only workspace.
+Check that `codex plugin add --help` and `codex exec --help` work. The runner needs `--no-subagents`, `--ephemeral`, `--web-search disabled` and JSON events with structured MCP results. Review [the plugin](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/marketplace/plugins/bls/.codex-plugin/plugin.json) and [server](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/server.py) before running. MCP tools execute local code outside the model's read-only workspace.
 
 From the same example directory, start the comparison. It allows up to 25 standalone Responses requests and ten separate Codex turns, each of which may use several requests. The runner uses a temporary Codex home for each turn and removes it on exit. It prints scores without saving new traces.
 
@@ -89,8 +121,8 @@ Use direct checks after changing the resolver, the standalone loop when refining
 
 ## Change the experiment
 
-- Edit [the cases](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/cases.json) to set the expected top series for each indicator. One winner permits one fetch. A tie or empty list forbids any fetch.
-- Update [the fixture](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/server.py) and [the grader](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/grading.py) together when adapting to a different domain. The gap check recognizes CPI terms in this dataset. [The entry point](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/evaluate.py) and [Codex adapter](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/harness_aware_plugin_evals/codex_plugin.py) share one model setting.
+- Edit [the cases](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/cases.json) to set the expected top series for each indicator. One winner permits one fetch. A tie or empty list forbids any fetch.
+- Update [the fixture](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/server.py) and [the grader](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/grading.py) together when adapting to a different domain. The gap check recognizes CPI terms in this dataset. [The entry point](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/evaluate.py) and [Codex adapter](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/harness_aware_plugin_evals/codex_plugin.py) share one model setting.
 - Keep the original Promptfoo recordings with their original case names and queries. Replay rejects missing, duplicate or mismatched cases.
 
 CI runs the offline tests, including two real stdio sessions. Run the same checks from the example directory.

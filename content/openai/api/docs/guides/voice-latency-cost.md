@@ -100,7 +100,7 @@ backend cost measurements.
 
 See [Reduce backend latency](https://developers.openai.com/api/docs/guides/live-delegation.md#reduce-backend-latency)
 for model, connection, streaming, and tool optimizations. Validate useful spoken
-response time and task success with [voice agent evaluations](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation).
+response time and task success with [voice agent evaluations](https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme).
 
 #### Close the session during long tasks
 
@@ -164,7 +164,7 @@ and the voice-session savings exceed its additional token costs. A cheaper
 model can cost more overall if it takes longer, repeats tool calls, or fails
 the task.
 
-Compare cost per successful task alongside completion rate and time to completion. Include failed attempts and retries in the total so a cheaper configuration does not look better because it completes less work. Use the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) when planning your comparison.
+Compare cost per successful task alongside completion rate and time to completion. Include failed attempts and retries in the total so a cheaper configuration does not look better because it completes less work. Use the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme) when planning your comparison.
 
 ### Monitor actual usage
 
@@ -203,7 +203,7 @@ together with task success.
 
 ## Realtime API costs
 
-This document describes how Realtime API billing works and offers strategies for optimizing costs. Voice-agent sessions accrue input and output tokens across text, audio, and image modalities. Streaming translation and streaming transcription sessions are billed by audio duration. Prices vary per model, with prices listed on the model pages (for example, [`gpt-realtime-2`](https://developers.openai.com/api/docs/models/gpt-realtime-2), [`gpt-realtime-translate`](https://developers.openai.com/api/docs/models/gpt-realtime-translate), [`gpt-realtime-whisper`](https://developers.openai.com/api/docs/models/gpt-realtime-whisper), and [`gpt-realtime`](https://developers.openai.com/api/docs/models/gpt-realtime)).
+This document describes how Realtime API billing works and offers strategies for optimizing costs. Voice-agent sessions accrue input and output tokens across text, audio, and image modalities. Streaming translation and streaming transcription sessions are billed by audio duration. See the <a href={RECOMMENDED_MODEL_REFERENCES.latestRealtimeVoiceModel.href}>`gpt-realtime-2.1` model page</a> for voice pricing and [API pricing](https://developers.openai.com/api/docs/pricing.md) for transcription and translation rates.
 
 Conversational Realtime API sessions are a series of _turns_, where the user adds input that triggers a _Response_ to produce the model output. The server maintains a _Conversation_, which is a list of _Items_ that form the input for the next turn. When a Response is returned, the output is automatically added to the Conversation.
 
@@ -270,18 +270,17 @@ To maximize cache hits, keep the conversation history unchanged. If you remove o
 
 ## Truncation
 
-When the number of tokens in a conversation exceeds the model's input token limit the conversation be truncated, meaning messages (starting from the oldest) will be dropped from the Response input. A 32k context model with 4,096 max output tokens can only include 28,224 tokens in the context before truncation occurs.
+By default, when a conversation exceeds the model's input token limit, the Realtime API drops the oldest messages from the input to the next response. Dropping messages changes the start of the conversation and can reduce [prompt cache](https://developers.openai.com/api/docs/guides/prompt-caching.md) hits.
 
-Clients can set a smaller token window than the model’s maximum, which is a good way to control token usage and cost. This is controlled with the `token_limits.post_instructions` configuration (if you configure truncation with a `retention_ratio` type as shown below). As the name indicates, this controls the maximum number of input tokens for a Response, except for the instruction tokens. Setting `post_instructions` to 1,000 means that items over the 1,000 input token limit won't be sent to the model for a Response.
+To truncate less often, set `session.truncation.type` to `retention_ratio`. Use `token_limits.post_instructions` to limit the conversation tokens after the instructions and tool definitions.
 
-Truncation busts the cache near the beginning of the conversation, and if truncation occurs on every turn then the cache rate will be low. To mitigate this issue clients can configure truncation to drop more messages than necessary, which will extend the headroom before another truncation is needed. This can be controlled with the `session.truncation.retention_ratio` setting. The server defaults to a value of `1.0` , meaning truncation will remove only the items necessary. A value of `0.8` means a truncation would retain 80% of the maximum, dropping an additional 20%.
-
-If you’re attempting to reduce Realtime API cost per session (for a given model), we recommend reducing limiting the number of tokens and setting a `retention_ratio` less than 1, as in the following example. Remember that there may be a tradeoff here in terms of lower cost but lower model memory for a given turn.
+This example sets an 8,000-token limit. When the conversation exceeds that limit, the API drops the oldest messages until at most 6,400 tokens remain (80% of 8,000). This leaves room for new turns, but the model loses access to the messages the API drops.
 
 ```json
 {
-  "event": "session.update",
+  "type": "session.update",
   "session": {
+    "type": "realtime",
     "truncation": {
       "type": "retention_ratio",
       "retention_ratio": 0.8,
@@ -293,12 +292,13 @@ If you’re attempting to reduce Realtime API cost per session (for a given mode
 }
 ```
 
-Truncation can also be completely disabled, as shown below. When disabled an error will be returned if the Conversation is too long to create a Response. This may be useful if you intend to manage the Conversation size manually.
+To manage the conversation history yourself, disable truncation. If the conversation exceeds the input limit, the API returns an error.
 
 ```json
 {
-  "event": "session.update",
+  "type": "session.update",
   "session": {
+    "type": "realtime",
     "truncation": "disabled"
   }
 }

@@ -67,7 +67,7 @@ ws.socket.on("open", () => {
   });
 });
 
-process.stdin.on("data", (chunk) => {
+process.stdin.on("data", (chunk: Buffer) => {
   if (!started || closing || ws.socket.readyState !== 1) return;
   const bytes = Buffer.concat([pendingByte, chunk]);
   const completeLength = bytes.length - (bytes.length % 2);

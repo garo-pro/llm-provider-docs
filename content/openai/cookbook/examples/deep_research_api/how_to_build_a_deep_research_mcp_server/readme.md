@@ -45,7 +45,7 @@ You should now be able to reach your local server from your client.
 
 ## Example Flow diagram for MCP Server
 
-![/cookbook/assets/images/mcp_dr.png](https://developers.openai.com/cookbook/assets/images/mcp_dr.png)
+![../../../images/mcp_dr.png](https://developers.openai.com/cookbook/assets/images/mcp_dr.png)
 
 ## Example request
 

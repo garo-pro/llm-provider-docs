@@ -10,7 +10,7 @@ In this macro evaluation, you'll group runs by how agents passed work to one ano
 
 ## Reproduce the analysis
 
-Start at the root of an [OpenAI Cookbook checkout](https://github.com/openai/openai-cookbook) with [uv](https://docs.astral.sh/uv/) and Python 3.14. The [example](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/macro_evals_for_agentic_systems) includes synthetic orders, traces, and grades. After installing the dependencies, you can run the default analysis without network access or an API key.
+Start at the root of an [OpenAI Cookbook checkout](https://github.com/openai/openai-cookbook) with [uv](https://docs.astral.sh/uv/) and Python 3.14. The [example](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/macro_evals_for_agentic_systems) includes synthetic orders, traces, and grades. After installing the dependencies, you can run the default analysis without network access or an API key.
 
 ```bash
 cd examples/partners/macro_evals_for_agentic_systems
@@ -31,11 +31,11 @@ The 539 failures describe the 992 graded traces. Track runner reliability separa
 
 ## Group the traces without using the answers
 
-[The loader](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/macro_evals_for_agentic_systems/helpers/data_prep.py) reads each bundle directly from the ZIP file. It checks the run ID against the inventory and validates the saved grades. If you have no grades, pass `--ungraded` to ignore the label file and rank clusters by size. A `null` failure count means unknown.
+[The loader](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/macro_evals_for_agentic_systems/helpers/data_prep.py) reads each bundle directly from the ZIP file. It checks the run ID against the inventory and validates the saved grades. If you have no grades, pass `--ungraded` to ignore the label file and rank clusters by size. A `null` failure count means unknown.
 
 For each trace, count each directed handoff. Two requests from pricing to compliance and one request in the other direction give a different pattern from three requests in one direction. Sorting the counts keeps parallel agents from creating different patterns just because they finished in a different order. This also loses sequence information. A late handoff can look identical to an early one.
 
-The [clustering code](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/macro_evals_for_agentic_systems/helpers/macro_eval_pipeline.py) treats each directed handoff as a term in a document. TF-IDF gives less weight to terms that occur across many runs. HDBSCAN groups similar vectors and leaves some orders unassigned. Neither the scenario name nor the grade is a feature. All 992 traces participate, including the passing controls.
+The [clustering code](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/macro_evals_for_agentic_systems/helpers/macro_eval_pipeline.py) treats each directed handoff as a term in a document. TF-IDF gives less weight to terms that occur across many runs. HDBSCAN groups similar vectors and leaves some orders unassigned. Neither the scenario name nor the grade is a feature. All 992 traces participate, including the passing controls.
 
 ## Choose a pattern to investigate
 
@@ -64,6 +64,37 @@ Open the matching `trace_bundles/<run_id>.json` files in the archive. Compare `r
 
 For example, search for the run IDs starting with `run_0099f287` and `run_25791bbb`. Both orders had a wheel and trim conflict. Both review packets recommended `request_changes`, and the simulation automatically approved both. The first decision failed with a score of 0.10. The second passed with 0.82.
 
+How much of that difference can you see in the handoffs? From the example directory, open a Python prompt with `uv run --no-env-file --python 3.14 --locked python`. Compare the same counts the local clustering code uses, then look up the grades separately.
+
+```python
+from collections import Counter
+
+from helpers.data_prep import DATA, index, load_traces, records
+
+traces, _ = load_traces()
+grades = index(records(DATA / "eval_labels.jsonl"))
+edge = "BuildabilityValidationAgent to HumanEscalationAgent"
+counts = {}
+print("Run           Escalations  Score")
+for prefix in ("run_0099f287", "run_25791bbb"):
+    trace = next(t for t in traces if t.run_id.startswith(prefix))
+    counts[prefix] = Counter(trace.handoffs)
+    scores = grades[trace.run_id]["promptfoo_check_scores"]
+    score = scores["final_decision_quality"]
+    print(f"{prefix}  {counts[prefix][edge]:>11}  {score:.2f}")
+
+print("Same handoff counts:", counts["run_0099f287"] == counts["run_25791bbb"])
+```
+
+```text
+Run           Escalations  Score
+run_0099f287            2  0.10
+run_25791bbb            2  0.82
+Same handoff counts: True
+```
+
+The buildability agent escalated twice in each run. That handoff adds two to the count used for clustering, but each order contributes just once to `in_group`. The two runs have identical counts across all 28 handoffs.
+
 Would you accept either approval? Check the policy and both grading rationales. Once you have a confirmed mistake and a comparable order that followed policy, use the pair in a regression test.
 
 ## Try a different representation
@@ -82,7 +113,7 @@ Use `embedding_tokens` to check reported usage. See [evaluation best practices](
 
 ## Check the results
 
-The [loader](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/macro_evals_for_agentic_systems/helpers/data_prep.py) verifies the packaged archive digest and reads members in memory. The CI suite checks the entire dataset. It also tests malformed responses, missing grades, time ordering, repeated handoffs, and traces that don't fit any group. From the example directory, run the tests and check the code with Ruff.
+The [loader](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/macro_evals_for_agentic_systems/helpers/data_prep.py) verifies the packaged archive digest and reads members in memory. The CI suite checks the entire dataset. It also tests malformed responses, missing grades, time ordering, repeated handoffs, and traces that don't fit any group. From the example directory, run the tests and check the code with Ruff.
 
 ```bash
 uv run --no-env-file --python 3.14 --locked python -m unittest discover -s . -p test_macro.py -v

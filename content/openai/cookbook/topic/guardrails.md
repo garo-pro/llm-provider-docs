@@ -5,4 +5,4 @@
 > Guardrails ensure your agents behave safely, consistently, and within intended boundaries.
 
 - [Building Guardrails for GPT-Live Voice Agents](/cookbook/examples/gpt_live_guardrails/readme.md): Compare prompting with input and output guardrails for a GPT-Live cooking assistant, including safety checks, audio buffering, and audio quality checks.
-- [User guide for gpt-oss-safeguard](/cookbook/articles/gpt-oss-safeguard-guide.md)
+- [User guide for gpt-oss-safeguard](/cookbook/articles/gpt-oss-safeguard-guide/readme.md)

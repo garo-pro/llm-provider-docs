@@ -250,7 +250,7 @@ show_json(run)
 
 Unlike creating a completion in the Chat Completions API, **creating a Run is an asynchronous operation**. It will return immediately with the Run's metadata, which includes a `status` that will initially be set to `queued`. The `status` will be updated as the Assistant performs operations (like using tools and adding messages).
 
-To know when the Assistant has completed processing, we can poll the Run in a loop. (Support for streaming is coming soon!) While here we are only checking for a `queued` or `in_progress` status, in practice a Run may undergo a [variety of status changes](https://platform.openai.com/docs/api-reference/runs/object#runs/object-status) which you can choose to surface to the user. (These are called Steps, and will be covered later.)
+To know when the Assistant has completed processing, we can poll the Run in a loop. (Support for streaming is coming soon!) While here we are only checking for a `queued` or `in_progress` status, in practice a Run may undergo a [variety of status changes](https://developers.openai.com/api/reference/resources/beta/subresources/threads/subresources/runs/methods/retrieve#%28resource%29%20beta.threads.runs%20%3E%20%28model%29%20run%20%3E%20%28schema%29%20%3E%20%28property%29%20status) which you can choose to surface to the user. (These are called Steps, and will be covered later.)
 
 
 ```python

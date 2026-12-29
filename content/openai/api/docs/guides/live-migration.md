@@ -26,7 +26,7 @@ Record the requirements your migrated application must preserve:
 - **Durable state:** Identify the records, task progress, and pending actions your application must keep across disconnects and new sessions.
 - **Baseline conversations:** Save representative conversations and their starting state, expected tool actions, final application state, and spoken responses from your current application.
 
-Use [Getting started](https://developers.openai.com/api/docs/guides/live.md) for session setup and the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) to plan your comparison.
+Use [Getting started](https://developers.openai.com/api/docs/guides/live.md) for session setup and the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme) to plan your comparison.
 
 ## Choose your delegation mode
 
@@ -730,4 +730,4 @@ Compare the migrated assistant with representative conversations from your curre
 - **Interruptions:** Speak while the assistant is talking or working. Verify the conversation, audio playback, and backend task state independently.
 - **Failures and reconnects:** Test tool errors, lost results, and disconnects. If a booking request loses its response, check whether the booking succeeded before retrying. Start the next voice session with the saved task context and verify that it continues from the established outcome.
 
-Use [Reduce backend latency](https://developers.openai.com/api/docs/guides/live-delegation.md#reduce-backend-latency) to tune the migrated backend. Compare useful spoken response time and task success with the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation), and use [Cost optimization](https://developers.openai.com/api/docs/guides/voice-latency-cost.md) to compare usage and cost.
+Use [Reduce backend latency](https://developers.openai.com/api/docs/guides/live-delegation.md#reduce-backend-latency) to tune the migrated backend. Compare useful spoken response time and task success with the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme), and use [Cost optimization](https://developers.openai.com/api/docs/guides/voice-latency-cost.md) to compare usage and cost.

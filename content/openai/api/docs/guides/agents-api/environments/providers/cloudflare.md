@@ -4,7 +4,7 @@
 
 This guide uses **webhook-managed provisioning** with Cloudflare's reference Worker.
 
-See the [application-managed](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/sandboxes/cloudflare/application_managed) and [webhook-managed](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/sandboxes/cloudflare/webhook_managed) examples in the OpenAI Cookbook.
+See the [application-managed](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/sandboxes/cloudflare/application_managed) and [webhook-managed](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/sandboxes/cloudflare/webhook_managed) examples in the OpenAI Cookbook.
 
 ## How it works
 

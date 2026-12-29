@@ -71,10 +71,10 @@ Flask with the existing assets. As you edit the UI, run `npm run build` in a
 second terminal and reload the browser. Use `npm run typecheck` to check
 types without rebuilding.
 
-Start with [App.tsx](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_sdk/deployment_manager/frontend/src/App.tsx) to see how the views fit together.
-The [components](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_sdk/deployment_manager/frontend/src/components/) render each view. The
-[hooks](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_sdk/deployment_manager/frontend/src/hooks/) manage data, polling, and navigation. The
-[frontend tests](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_sdk/deployment_manager/tests/) use the built-in Node.js test runner.
+Start with [App.tsx](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/deployment_manager/frontend/src/App.tsx) to see how the views fit together.
+The [components](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/deployment_manager/frontend/src/components/) render each view. The
+[hooks](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/deployment_manager/frontend/src/hooks/) manage data, polling, and navigation. The
+[frontend tests](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/deployment_manager/tests/) use the built-in Node.js test runner.
 
 ## Screenshots
 

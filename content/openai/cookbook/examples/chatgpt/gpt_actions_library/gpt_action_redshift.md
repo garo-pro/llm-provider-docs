@@ -428,4 +428,4 @@ paths:
 
 You now have deployed a GPT that uses a middleware in AWS, in an authenticated manner, that's able to connect to Redsfhit. Users with access (that are in Cognito) can now query your databases to perform data analysis task:
 
-![/cookbook/assets/images/redshift_gpt.png](https://developers.openai.com/cookbook/assets/images/redshift_gpt.png)
+![../../../images/redshift_gpt.png](https://developers.openai.com/cookbook/assets/images/redshift_gpt.png)

@@ -262,7 +262,7 @@ DESCRIBE SECURITY INTEGRATION CHATGPT_INTEGRATION;
 You’ll find the required information in these 3 rows:
 
 
-![/cookbook/assets/images/snowflake_direct_oauth.png](https://developers.openai.com/cookbook/assets/images/snowflake_direct_oauth.png)
+![../../../images/snowflake_direct_oauth.png](https://developers.openai.com/cookbook/assets/images/snowflake_direct_oauth.png)
 
 
 * Retrieve your OAuth Client Secret using SHOW_OAUTH_CLIENT_SECRETS

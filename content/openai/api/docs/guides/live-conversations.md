@@ -596,7 +596,7 @@ A fork starts a new session from a saved voice conversation. Use it to run sever
 
 Suppose you want to test how your agent handles a caller changing an order. Record the setup once, through the point where the caller has identified the order. End and finalize that session before the caller asks to change it. Each evaluation can then fork the same reference session and receive the same next caller audio: “Actually, can you send it to my office instead?”
 
-For each trial, restore the same test order and application state, supply the next caller input, and evaluate the new response and tool actions. You can repeat the scenario or compare supported Responses backend settings. Measure fork startup separately from response time. See the [GPT-Live evaluation guide](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) for choosing scenarios and measuring results.
+For each trial, restore the same test order and application state, supply the next caller input, and evaluate the new response and tool actions. You can repeat the scenario or compare supported Responses backend settings. Measure fork startup separately from response time. See the [GPT-Live evaluation guide](https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme) for choosing scenarios and measuring results.
 
 Forks inherit the GPT-Live model, voice, speech eagerness, and original instructions. A session stored before this setting was available uses `"medium"`. To compare models, voices, speech eagerness settings, or startup prompts, create new sessions for each configuration. The fork API uses the completed source recording, so end the reference session where you want the evaluation to begin.
 

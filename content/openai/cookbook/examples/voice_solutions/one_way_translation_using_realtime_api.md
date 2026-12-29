@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-> This archived recipe is read-only. It may use outdated models or APIs. [See the current guide](https://developers.openai.com/cookbook/examples/voice_solutions/realtime_translation_guide). Published 2025-03-24 by Erika Kettleson. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/voice_solutions/one_way_translation_using_realtime_api.mdx)
+> This archived recipe is read-only. It may use outdated models or APIs. Published 2025-03-24 by Erika Kettleson. [View the original source](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/voice_solutions/one_way_translation_using_realtime_api.mdx)
 
 
 One of the most exciting things about the Realtime API is that the emotion, tone and pace of speech are all passed to the model for inference. Traditional cascaded voice systems (involving STT and TTS) introduce an intermediate transcription step, relying on SSML or prompting to approximate prosody, which inherently loses fidelity. The speaker's expressiveness is literally lost in translation. Because it can process raw audio, the Realtime API preserves those audio attributes through inference, minimizing latency and enriching responses with tonal and inflectional cues. Because of this, the Realtime API makes LLM-powered speech translation closer to a live interpreter than ever before. 
@@ -105,7 +105,7 @@ const connectConversation = useCallback(async () => {
 
 Sending audio with WebSockets requires work to manage the inbound and outbound PCM16 audio streams ([more details on that](https://platform.openai.com/docs/guides/realtime-model-capabilities#handling-audio-with-websockets)). We abstract that using wavtools, a library for both recording and streaming audio data in the browser. Here we use `WavRecorder` for capturing audio in the browser.
 
-This demo supports both [manual and voice activity detection (VAD)](https://platform.openai.com/docs/guides/realtime-model-capabilities#voice-activity-detection-vad) modes for recording that can be toggled by the speaker. For cleaner audio capture we recommend using manual mode here. 
+This demo supports both [manual and voice activity detection (VAD)](https://developers.openai.com/api/docs/guides/realtime-conversations#voice-activity-detection) modes for recording that can be toggled by the speaker. For cleaner audio capture we recommend using manual mode here. 
 
 ```js
 const startRecording = async () => {

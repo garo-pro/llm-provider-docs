@@ -10,7 +10,7 @@ The `tts-1`, `tts-1-hd`, and `gpt-4o-mini-tts` models are deprecated and will
   shutdown. See the [deprecation
   notice](https://developers.openai.com/api/docs/deprecations.md#2026-10-01-text-to-speech-models).
 
-For new integrations, use the [Realtime API](https://developers.openai.com/api/docs/guides/realtime.md). For existing integrations, the Audio API [`speech`](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create) endpoint supports [GPT-4o mini TTS](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts), `tts-1`, and `tts-1-hd`. [Available voices](#voice-options) depend on the model. You can use the endpoint to:
+For new integrations, [generate speech with Realtime](#generate-speech-with-realtime). For existing integrations, the Audio API [`speech`](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create) endpoint supports [GPT-4o mini TTS](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts), `tts-1`, and `tts-1-hd`. [Available voices](#voice-options) depend on the model. You can use the endpoint to:
 
 - Narrate a written blog post
 - Produce spoken audio in multiple languages
@@ -22,7 +22,421 @@ Our [usage policies](https://openai.com/policies/usage-policies) require you
   to provide a clear disclosure to end users that the TTS voice they are hearing
   is AI-generated and not a human voice.
 
+## Generate speech with Realtime
+
+To turn a short script into speech without a microphone, connect to `gpt-realtime-2.1-mini` over a WebSocket. Set `OPENAI_API_KEY` on your server.
+
+If your SDK needs an extra WebSocket dependency, install it before you run the example.
+
+- Python: `pip install "openai[realtime]"`
+- TypeScript (Node.js): `npm install openai ws`
+- Ruby: `gem install openai async-websocket`
+
+Send the script in a `response.create` event. Collect the audio chunks from `response.output_audio.delta` events in order. When `response.done` reports a `completed` status, save the audio as `speech.wav`, a mono, 24 kHz WAV file.
+
+Generate a WAV file with the Realtime API
+
+```typescript
+import { writeFile } from "node:fs/promises";
+import { OpenAIRealtimeWS } from "openai/realtime/ws";
+
+const connection = new OpenAIRealtimeWS({ model: "gpt-realtime-2.1-mini" });
+const chunks: Buffer[] = [];
+try {
+  await new Promise<void>((resolve, reject) => {
+    connection.on("error", reject);
+    connection.socket.once("close", () =>
+      reject(new Error("Connection closed before response.done"))
+    );
+    connection.on("response.output_audio.delta", ({ delta }) => {
+      chunks.push(Buffer.from(delta, "base64"));
+    });
+    connection.on("response.done", ({ response }) => {
+      if (response.status === "completed") resolve();
+      else reject(new Error("The response did not complete."));
+    });
+    connection.socket.once("open", () => {
+      connection.send({
+        type: "response.create",
+        response: {
+          output_modalities: ["audio"],
+          audio: { output: { format: { type: "audio/pcm", rate: 24000 } } },
+          instructions: "Read the supplied text aloud exactly as written.",
+          input: [
+            {
+              type: "message",
+              role: "user",
+              content: [
+                { type: "input_text", text: "The blue circle is on the left." },
+              ],
+            },
+          ],
+        },
+      });
+    });
+  });
+} finally {
+  connection.close();
+}
+
+const pcm = Buffer.concat(chunks);
+if (!pcm.length || pcm.length % 2 !== 0)
+  throw new Error("Incomplete PCM audio.");
+const header = Buffer.alloc(44);
+header.write("RIFF");
+header.writeUInt32LE(36 + pcm.length, 4);
+header.write("WAVEfmt ", 8);
+header.writeUInt32LE(16, 16);
+header.writeUInt16LE(1, 20); // PCM
+header.writeUInt16LE(1, 22); // Mono
+header.writeUInt32LE(24000, 24);
+header.writeUInt32LE(48000, 28);
+header.writeUInt16LE(2, 32);
+header.writeUInt16LE(16, 34);
+header.write("data", 36);
+header.writeUInt32LE(pcm.length, 40);
+await writeFile("speech.wav", Buffer.concat([header, pcm]));
+```
+
+```python
+import base64
+import wave
+
+from openai import OpenAI
+
+client = OpenAI()
+pcm = bytearray()
+
+with client.realtime.connect(model="gpt-realtime-2.1-mini") as connection:
+    connection.response.create(
+        response={
+            "output_modalities": ["audio"],
+            "audio": {"output": {"format": {"type": "audio/pcm", "rate": 24000}}},
+            "instructions": "Read the supplied text aloud exactly as written.",
+            "input": [
+                {
+                    "type": "message",
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "input_text",
+                            "text": "The blue circle is on the left.",
+                        }
+                    ],
+                }
+            ],
+        }
+    )
+    while True:
+        event = connection.recv()
+        if event.type == "response.output_audio.delta":
+            pcm.extend(base64.b64decode(event.delta))
+        elif event.type == "error":
+            raise RuntimeError(event.error.message)
+        elif event.type == "response.done":
+            if event.response.status != "completed" or not pcm or len(pcm) % 2:
+                raise RuntimeError("The response did not produce complete audio.")
+            break
+
+with wave.open("speech.wav", "wb") as output:
+    output.setparams((1, 2, 24000, 0, "NONE", "not compressed"))
+    output.writeframes(pcm)
+```
+
+```go
+package main
+
+import (
+	"bytes"
+	"context"
+	"encoding/base64"
+	"encoding/binary"
+	"fmt"
+	"log"
+	"os"
+	"time"
+
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/realtime"
+)
+
+func main() {
+	if err := speak(); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func speak() error {
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	client := openai.NewClient()
+	conn, err := client.Realtime.Connect(ctx, realtime.RealtimeConnectionOptions{},
+		option.WithQuery("model", "gpt-realtime-2.1-mini"))
+	if err != nil {
+		return err
+	}
+	defer conn.Close()
+
+	request := realtime.ResponseCreateEventParam{
+		Response: realtime.RealtimeResponseCreateParams{
+			Instructions:     openai.String("Read the supplied text aloud exactly as written."),
+			OutputModalities: []string{"audio"},
+			Audio: realtime.RealtimeResponseCreateAudioOutputParam{
+				Output: realtime.RealtimeResponseCreateAudioOutputOutputParam{
+					Format: realtime.RealtimeAudioFormatsUnionParam{
+						OfAudioPCM: &realtime.RealtimeAudioFormatsAudioPCMParam{Type: "audio/pcm", Rate: 24000},
+					},
+				},
+			},
+		},
+	}
+	message := realtime.ConversationItemUnionParam{
+		OfRealtimeUserMessageItem: &realtime.RealtimeConversationItemUserMessageParam{
+			Content: []realtime.RealtimeConversationItemUserMessageContentParam{
+				{Type: "input_text", Text: openai.String("The blue circle is on the left.")},
+			},
+		},
+	}
+	if err := conn.SendResponseCreate(ctx, request, []realtime.ResponseInput{realtime.ResponseInputItem(message)}); err != nil {
+		return err
+	}
+
+	var pcm bytes.Buffer
+	for {
+		event, err := conn.Recv(ctx)
+		if err != nil {
+			return err
+		}
+		switch event.Type {
+		case "error":
+			return fmt.Errorf("Realtime API error: %s", event.OfRealtimeErrorEvent.Error.Message)
+		case "response.output_audio.delta":
+			chunk, err := base64.StdEncoding.DecodeString(event.OfResponseAudioDeltaEvent.Delta)
+			if err != nil {
+				return err
+			}
+			pcm.Write(chunk)
+		case "response.done":
+			if event.OfResponseDoneEvent.Response.Status != "completed" || pcm.Len() == 0 || pcm.Len()%2 != 0 {
+				return fmt.Errorf("the response did not produce complete audio")
+			}
+			return saveWAV(pcm.Bytes())
+		}
+	}
+}
+
+func saveWAV(pcm []byte) error {
+	size := uint32(len(pcm))
+	wav := binary.LittleEndian.AppendUint32([]byte("RIFF"), 36+size)
+	wav = append(wav, "WAVEfmt "...)
+	wav = binary.LittleEndian.AppendUint32(wav, 16) // Format chunk size
+	wav = binary.LittleEndian.AppendUint16(wav, 1)  // PCM
+	wav = binary.LittleEndian.AppendUint16(wav, 1)  // Mono
+	wav = binary.LittleEndian.AppendUint32(wav, 24000)
+	wav = binary.LittleEndian.AppendUint32(wav, 48000) // Bytes per second
+	wav = binary.LittleEndian.AppendUint16(wav, 2)     // Bytes per frame
+	wav = binary.LittleEndian.AppendUint16(wav, 16)    // Bits per sample
+	wav = append(wav, "data"...)
+	wav = binary.LittleEndian.AppendUint32(wav, size)
+	return os.WriteFile("speech.wav", append(wav, pcm...), 0600)
+}
+```
+
+```java
+import com.openai.client.okhttp.OkHttpClient;
+import com.openai.core.ClientOptions;
+import com.openai.core.JsonValue;
+import com.openai.helpers.RealtimeConnection;
+import com.openai.helpers.RealtimeWebSocketOptions;
+import com.openai.models.realtime.*;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.util.Base64;
+import java.util.List;
+import java.util.Map;
+import javax.sound.sampled.*;
+
+public final class RealtimeGenerateSpeechExample {
+  public static void main(String[] args) throws Exception {
+    var http = OkHttpClient.builder().build();
+    var options = ClientOptions.builder().fromEnv().httpClient(http).build();
+    var pcm = new ByteArrayOutputStream();
+    try (http;
+        var connection =
+            RealtimeConnection.connect(
+                options,
+                RealtimeWebSocketOptions.builder().model("gpt-realtime-2.1-mini").build())) {
+      var script = Map.of("type", "input_text", "text", "The blue circle is on the left.");
+      var message = Map.of("type", "message", "role", "user", "content", List.of(script));
+      var format = Map.of("type", "audio/pcm", "rate", 24000);
+      var response =
+          RealtimeResponseCreateParams.builder()
+              .instructions("Read the supplied text aloud exactly as written.")
+              .addOutputModality(RealtimeResponseCreateParams.OutputModality.AUDIO)
+              .putAdditionalProperty("input", JsonValue.from(List.of(message)))
+              .putAdditionalProperty(
+                  "audio", JsonValue.from(Map.of("output", Map.of("format", format))))
+              .build();
+      connection.send(
+          RealtimeClientEvent.ofResponseCreate(
+              ResponseCreateEvent.builder().response(response).build()));
+      while (true) {
+        var event = connection.receive();
+        if (event.error().isPresent())
+          throw new IllegalStateException(event.error().get().toString());
+        event
+            .responseOutputAudioDelta()
+            .ifPresent(delta -> pcm.writeBytes(Base64.getDecoder().decode(delta.delta())));
+        if (event.responseDone().isPresent()) {
+          var result = event.responseDone().orElseThrow().response();
+          if (!result.status().filter(RealtimeResponse.Status.COMPLETED::equals).isPresent()) {
+            throw new IllegalStateException(
+                "Response ended with status " + result.status() + ": " + result.statusDetails());
+          }
+          break;
+        }
+      }
+    }
+
+    if (pcm.size() == 0 || pcm.size() % 2 != 0)
+      throw new IllegalStateException("Incomplete PCM audio");
+    var audioFormat = new AudioFormat(24000, 16, 1, true, false);
+    try (var audio =
+        new AudioInputStream(
+            new ByteArrayInputStream(pcm.toByteArray()), audioFormat, pcm.size() / 2)) {
+      AudioSystem.write(audio, AudioFileFormat.Type.WAVE, new File("speech.wav"));
+    }
+  }
+}
+```
+
+```csharp
+using System.ClientModel.Primitives;
+using System.Text;
+using OpenAI.Realtime;
+
+#pragma warning disable OPENAI002
+
+string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
+RealtimeClient client = new(key);
+
+using CancellationTokenSource timeout = new(TimeSpan.FromMinutes(1));
+using RealtimeSessionClient session = await client.StartConversationSessionAsync("gpt-realtime-2.1-mini", cancellationToken: timeout.Token);
+await session.SendCommandAsync(BinaryData.FromObjectAsJson(new
+{
+    type = "response.create",
+    response = new
+    {
+        output_modalities = new List<string> { "audio" },
+        audio = new { output = new { format = new { type = "audio/pcm", rate = 24000 } } },
+        instructions = "Read the supplied text aloud exactly as written.",
+        input = new[]
+        {
+            new
+            {
+                type = "message",
+                role = "user",
+                content = new[] { new { type = "input_text", text = "The blue circle is on the left." } }
+            }
+        }
+    }
+}), new RequestOptions { CancellationToken = timeout.Token });
+
+using MemoryStream pcm = new();
+await foreach (RealtimeServerUpdate update in session.ReceiveUpdatesAsync(timeout.Token))
+{
+    if (update is RealtimeServerUpdateError error)
+        throw new InvalidOperationException(error.Error.Message);
+    if (update is RealtimeServerUpdateResponseOutputAudioDelta delta)
+        pcm.Write(delta.Delta.ToArray());
+    if (update is RealtimeServerUpdateResponseDone done)
+    {
+        if (done.Response.Status != RealtimeResponseStatus.Completed || pcm.Length == 0 || pcm.Length % 2 != 0)
+            throw new InvalidOperationException("The response did not produce complete audio.");
+
+        using BinaryWriter wav = new(File.Create("speech.wav"));
+        wav.Write(Encoding.ASCII.GetBytes("RIFF"));
+        wav.Write(36 + (int)pcm.Length);
+        wav.Write(Encoding.ASCII.GetBytes("WAVEfmt "));
+        wav.Write(16);
+        wav.Write((short)1); // PCM
+        wav.Write((short)1); // Mono
+        wav.Write(24000);
+        wav.Write(48000);
+        wav.Write((short)2);
+        wav.Write((short)16);
+        wav.Write(Encoding.ASCII.GetBytes("data"));
+        wav.Write((int)pcm.Length);
+        wav.Write(pcm.ToArray());
+        return;
+    }
+}
+throw new InvalidOperationException("Connection closed before response.done.");
+```
+
+```ruby
+require "base64"
+require "openai"
+
+pcm = String.new(encoding: Encoding::BINARY)
+client = OpenAI::Client.new
+client.realtime.connect(model: "gpt-realtime-2.1-mini") do |connection|
+  connection.response.create(
+    output_modalities: [:audio],
+    audio: {
+      output: {
+        format: {
+          type: "audio/pcm",
+          rate: 24_000
+        }
+      }
+    },
+    instructions: "Read the supplied text aloud exactly as written.",
+    input: [
+      {
+        type: :message,
+        role: :user,
+        content: [
+          {
+            type: :input_text,
+            text: "The blue circle is on the left."
+          }
+        ]
+      }
+    ]
+  )
+
+  done = connection.find do |event|
+    case event
+    when OpenAI::Realtime::ResponseAudioDeltaEvent
+      pcm << Base64.strict_decode64(event.delta)
+      false
+    when OpenAI::Realtime::RealtimeErrorEvent
+      raise event.error.message
+    when OpenAI::Realtime::ResponseDoneEvent
+      raise "Response failed: #{event.response.status}" unless event.response.status == :completed
+
+      true
+    end
+  end
+  unless done && !pcm.empty? && pcm.bytesize.even?
+    raise "The response did not produce complete audio."
+  end
+end
+
+# Mono, 24 kHz PCM16.
+header = ["RIFF", 36 + pcm.bytesize, "WAVEfmt ", 16, 1, 1, 24_000, 48_000, 2, 16, "data", pcm.bytesize]
+File.binwrite("speech.wav", header.pack("a4Va8VvvVVvva4V") + pcm)
+```
+
+
+Listen to the recording before sharing it. The model can change the wording even when you ask it to read the text exactly.
+
 ## Quickstart
+
+The following examples show how existing integrations use the deprecated text-to-speech models with the Speech API.
 
 The `speech` endpoint takes three key inputs:
 

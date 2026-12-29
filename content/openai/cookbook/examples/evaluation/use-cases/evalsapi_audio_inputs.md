@@ -46,7 +46,7 @@ dataset = dataset.cast_column("audio", Audio(decode=True))
 
 We extract the relevant fields and put them in a JSON-like format to pass in as a data source in the Evals API. Input audio data must be in the form of a base64-encoded string. We process the data in the audio file and convert it to base64.
 
-Note: Audio models currently support WAV, MP3, FLAC, Opus, or PCM16 formats. See [audio inputs](https://platform.openai.com/docs/api-reference/chat/create#chat_create-audio) for details.
+Note: Audio models currently support WAV, MP3, FLAC, Opus, or PCM16 formats. See [audio inputs](https://developers.openai.com/api/docs/guides/audio-chat-completions) for details.
 
 ```python
 # Audio helpers: file/array to base64

@@ -38,7 +38,7 @@ In both modes, your application tracks task progress and checks permissions and 
 
 Client delegation also requires your application to [maintain conversation context](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=client#keep-the-conversation-context-in-your-application). The delegation event contains metadata, not task text; use transcript events and application state to prepare the backend request.
 
-Compare latency, task success, and cost on your own workload when [evaluating your voice agent](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation). For guidance specific to your existing architecture, see [Migrate to GPT-Live](https://developers.openai.com/api/docs/guides/live-migration.md#choose-your-delegation-mode).
+Compare latency, task success, and cost on your own workload when [evaluating your voice agent](https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme). For guidance specific to your existing architecture, see [Migrate to GPT-Live](https://developers.openai.com/api/docs/guides/live-migration.md#choose-your-delegation-mode).
 
 Choose the mode when you create the session; to change modes, start a new session.
 
@@ -1064,7 +1064,7 @@ Keep backend image input separate from `session.input`, which seeds the Live fro
 
 ## Reduce backend latency
 
-Reduce the time between a request for backend work and a useful result for the conversation. Measure [latency at each stage](https://developers.openai.com/api/docs/guides/voice-agents.md#measure-latency) to locate delays. Compare useful spoken response time and task success on the same scenarios, and see the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) for evaluation guidance.
+Reduce the time between a request for backend work and a useful result for the conversation. Measure [latency at each stage](https://developers.openai.com/api/docs/guides/voice-agents.md#measure-latency) to locate delays. Compare useful spoken response time and task success on the same scenarios, and see the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme) for evaluation guidance.
 
 
 
@@ -1139,4 +1139,4 @@ Verify that the backend completed the intended action and that the client played
 
 Track each application action with its own operation ID and each changed request with a task revision, alongside the GPT-Live delegation ID. Use those records to recognize completed work after reconnects or retries and to discard results for outdated requests.
 
-Use [Evaluating voice agents](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) for repeatable tests. For an existing Realtime tool loop or chained backend, follow [Migrate to GPT-Live](https://developers.openai.com/api/docs/guides/live-migration.md).
+Use [Evaluating voice agents](https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme) for repeatable tests. For an existing Realtime tool loop or chained backend, follow [Migrate to GPT-Live](https://developers.openai.com/api/docs/guides/live-migration.md).

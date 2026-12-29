@@ -104,7 +104,7 @@ This simple taxonomy gives us a clear, quantitative picture of our system's prim
 
 ## Adding robustness with automatic graders
 
-Armed with our taxonomy and dataset, we’re now ready to start automating the evaluation flywheel. The OpenAI Platform supports [a variety of grader types](https://platform.openai.com/docs/guides/graders) (including Python graders and LLM graders) that can be run in bulk on our dataset (learn more [here](https://platform.openai.com/docs/guides/evaluation-getting-started#adding-graders)). For this example, we can build and run LLM graders for the following:
+Armed with our taxonomy and dataset, we’re now ready to start automating the evaluation flywheel. The OpenAI Platform supports [a variety of grader types](https://platform.openai.com/docs/guides/graders) (including Python graders and LLM graders) that can be run in bulk on our dataset (learn more [here](https://developers.openai.com/api/docs/guides/graders#archive)). For this example, we can build and run LLM graders for the following:
 
 * **Formatting grader:** assess whether the model's response matches the desired format
 * **Availability accuracy grader:** compares the availability returned by the model to a ground truth value you specify in your dataset

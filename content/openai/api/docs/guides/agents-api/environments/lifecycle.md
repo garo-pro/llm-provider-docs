@@ -13,7 +13,7 @@ An agent session can outlive its environment. Your application manages the compu
 
 Your application can start compute after creating a session. Use your [provider's SDK or API](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#sandbox-providers), then [connect the executor](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md) with the session's environment ID and an environment key.
 
-See the [application-managed sandbox examples](https://github.com/openai/openai-cookbook/tree/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/sandboxes) in the OpenAI Cookbook.
+See the [application-managed sandbox examples](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/sandboxes) in the OpenAI Cookbook.
 
 <picture>
   <source
@@ -39,7 +39,7 @@ Use one component to manage each session's environment. Store the mapping betwee
 
 You can also wait until input needs an environment connection. The API emits `agent.session.action_required` with `required_action.type: "environment_connection"` before waiting for the executor. Your webhook handler starts or reconnects the environment.
 
-See the [webhook-managed sandbox examples](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/agents_api/sandboxes/webhook_managed.md) in the OpenAI Cookbook.
+See the [webhook-managed sandbox examples](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/sandboxes/webhook_managed.md) in the OpenAI Cookbook.
 
 <picture>
   <source

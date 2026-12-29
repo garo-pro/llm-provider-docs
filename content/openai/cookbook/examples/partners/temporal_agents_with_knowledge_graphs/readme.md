@@ -10,14 +10,14 @@ In this example, you’ll build a small graph from six earnings call excerpts. Y
 
 ## Run the example
 
-Use Python 3.14, [uv](https://docs.astral.sh/uv/) and a checkout of the [Cookbook](https://github.com/openai/openai-cookbook). From the repository root, run these commands. The first run installs the [Python dependencies](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/temporal_agents_with_knowledge_graphs/pyproject.toml). The local example uses reviewed facts and an in-memory SQLite database. It needs no API key and makes no model calls.
+Use Python 3.14, [uv](https://docs.astral.sh/uv/) and a checkout of the [Cookbook](https://github.com/openai/openai-cookbook). From the repository root, run these commands. The first run installs the [Python dependencies](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/temporal_agents_with_knowledge_graphs/pyproject.toml). The local example uses reviewed facts and an in-memory SQLite database. It needs no API key and makes no model calls.
 
 ```bash
 cd examples/partners/temporal_agents_with_knowledge_graphs
 uv run --no-env-file --python 3.14 --locked python temporal_agents.py
 ```
 
-Read the source IDs beside the amounts. All figures are USD millions as reported in the selected [historical excerpts](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/temporal_agents_with_knowledge_graphs/excerpts.json).
+Read the source IDs beside the amounts. All figures are USD millions as reported in the selected [historical excerpts](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/temporal_agents_with_knowledge_graphs/excerpts.json).
 
 | Information available through | Previous balance | Latest balance | Change |
 | --- | --- | --- | ---: |
@@ -28,17 +28,31 @@ The Q3 figure refers to a quarter that had already ended. The Q3 call entered th
 
 ## Separate what happened from when you learned it
 
-The [source records](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/temporal_agents_with_knowledge_graphs/excerpts.json) preserve the issuer, fiscal quarter, call date and a short passage from each transcript. The call date is the first day a statement can appear in this exercise. Treat the whole day as available. For a question about a particular hour, you’d need a timestamp, a time zone and a record of when your system received the report.
+The [source records](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/temporal_agents_with_knowledge_graphs/excerpts.json) preserve the issuer, fiscal quarter, call date and a short passage from each transcript. The call date is the first day a statement can appear in this exercise. Treat the whole day as available. For a question about a particular hour, you’d need a timestamp, a time zone and a record of when your system received the report.
+
+Start with AMD’s July 25 call (`s3`).
+
+> In our server business, last month, we launched our EPYC family of high-performance data center processors, reentering the incredibly important $16 billion data center market and setting several new industry performance records.
 
 Use `s3` to connect EPYC to AMD. The passage mentions a launch “last month.” It supports the relationship by the call date. It doesn’t give an exact launch day.
 
-Use `s1` to distinguish the current balance from a comparison. It mentions both $1.41 billion and $1.44 billion. The first is the balance for Q1 2017. The second describes an earlier period. The [reviewed extraction](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/temporal_agents_with_knowledge_graphs/expected.json) records 1,410 for `s1`. The model never receives the reviewed labels. Two other excerpts contain forecasts. They contribute no balance.
+Now read the May 1 call (`s1`). Which amount would you attach to the first quarter?
+
+> Long-term debt on the balance sheet was $1.41 billion, down from $1.44 billion at year-end, primarily due to debt reduction activities.
+
+Use `s1` to distinguish the current balance from a comparison. It mentions both $1.41 billion and $1.44 billion. The first is the balance for Q1 2017. The second describes an earlier period. The [reviewed extraction](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/temporal_agents_with_knowledge_graphs/expected.json) records 1,410 for `s1`. The model never receives the reviewed labels. Two other excerpts contain forecasts. They contribute no balance.
 
 For this dataset, a sentence is enough context for each extraction. When working with full transcripts, keep the speaker and reporting period with each chunk. Preserve the original quote and a stable source ID so reviewers can check every number. Resolve company names to a stable identifier before joining statements from different calls.
 
 ## Keep the old facts
 
-The [graph](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/temporal_agents_with_knowledge_graphs/graph.py) uses one SQLite table for launches and another for balances. Each edge carries a source ID and report date. A new balance ends the previous balance’s time as the **latest known report**. Both records remain available for historical questions.
+The [graph](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/temporal_agents_with_knowledge_graphs/graph.py) uses one SQLite table for launches and another for balances. Each edge carries a source ID and report date. A new balance ends the previous balance’s time as the **latest known report**. Both records remain available for historical questions.
+
+Consider the change of CEO in the original notebook. When the new CEO takes office, the old relationship gains an end date. You can still answer who ran the company the year before.
+
+![The previous CEO’s term ends on December 31, 2023, and the new CEO’s term starts on January 1, 2024.](https://developers.openai.com/cookbook/assets/images/03_statement_invalidation.png)
+
+For the debt question, we care about when a reader could have learned each balance. Each call date marks the point when a new balance supersedes the previous one.
 
 Filter the reports by issuer and cutoff before computing the next disclosure date.
 
@@ -53,11 +67,43 @@ LIMIT 2
 
 For the first question, the Q2 row has no known successor. For the second, Q2 has a successor dated October 24. Computing `LEAD` across the entire history before filtering would reveal the next report date even if you hid its balance.
 
+Trace both lookups in the same database. From the example directory, run `uv run --no-env-file --python 3.14 --locked python`. Load the reviewed extractions, including Q3, before asking either question.
+
+```python
+import sqlite3
+from contextlib import closing
+from datetime import date
+
+from graph import balances_for, issuer_for, load_examples, populate
+from temporal_agents import HERE
+
+with closing(sqlite3.connect(":memory:")) as db:
+    populate(db, *load_examples(HERE))
+    for day in (date(2017, 10, 23), date(2017, 10, 24)):
+        launch = issuer_for(db, "EPYC", day)
+        latest, previous = balances_for(db, launch["issuer"], day)
+        change = latest["usd_millions"] - previous["usd_millions"]
+        print(day, launch["issuer"], launch["source"], change)
+        for row in (previous, latest):
+            print(row["source"], row["reported_on"], row["superseded_on"])
+```
+
+```text
+2017-10-23 AMD s3 -30
+s1 2017-05-01 2017-07-25
+s4 2017-07-25 None
+2017-10-24 AMD s3 -20
+s4 2017-07-25 2017-10-24
+s6 2017-10-24 None
+```
+
+Follow `s4` across the two answers. Its report date stays July 25. On October 23 the graph returns `None` for its successor date. A day later `s6` supplies that date and `s4` becomes the previous balance. Exit Python to return to the shell.
+
 The example rejects conflicting reports for the same issuer and day or quarter. If you need to handle restatements, store each version with its own publication time and the period it corrects. Decide which version was visible at the requested instant before you calculate a change.
 
 ## Ask the model to extract facts and cite its sources
 
-The optional live run uses `gpt-6-luna`. [The runner](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/temporal_agents_with_knowledge_graphs/temporal_agents.py) calls the Responses API once to classify all six passages using [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs). It checks the resulting source IDs, statement types, product name and amounts against the reviewed labels before building the graph. The launch in this dataset uses a single uppercase product code. The schema rejects a phrase such as `EPYC family`. An unrelated code can still match that format, so the label check matters.
+The optional live run uses `gpt-6-luna`. [The runner](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/temporal_agents_with_knowledge_graphs/temporal_agents.py) calls the Responses API once to classify all six passages using [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs). It checks the resulting source IDs, statement types, product name and amounts against the reviewed labels before building the graph. The launch in this dataset uses a single uppercase product code. The schema rejects a phrase such as `EPYC family`. An unrelated code can still match that format, so the label check matters.
 
 The historical questions each start with a fresh conversation.
 
@@ -77,7 +123,7 @@ The SDK runs with retries disabled and `store=False`. Each run starts with a fre
 
 ## Test the cutoff
 
-The [regression tests](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/temporal_agents_with_knowledge_graphs/test_temporal_agents.py) build a second graph that never received the Q3 disclosure. Its answer for October 23 must match the complete graph’s answer, including the dates and source IDs returned by the tool. The tests also reverse ingestion order and reject a future citation, a wrong amount and an extra tool argument.
+The [regression tests](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/temporal_agents_with_knowledge_graphs/test_temporal_agents.py) build a second graph that never received the Q3 disclosure. Its answer for October 23 must match the complete graph’s answer, including the dates and source IDs returned by the tool. The tests also reverse ingestion order and reject a future citation, a wrong amount and an extra tool argument.
 
 Test the first step of the lookup, too. The July 25 call describes a launch that happened “last month.” From the example directory, ask which company launched EPYC using only the reports available on each day.
 
@@ -108,7 +154,7 @@ The six excerpts come from four calls in the [earnings call dataset](https://hug
 
 In `excerpts.json`, the `transcript` number matches the filename in the [historical snapshot](https://github.com/openai/openai-cookbook/tree/b5521a531be298393de15fc74f814ae0330b5c1d/examples/partners/temporal_agents_with_knowledge_graphs/transcripts). Keep the historical serialized files out of the runtime. The sample reads only JSON.
 
-CI runs the offline [tests](https://github.com/openai/openai-cookbook/blob/734cbd73bdef658cfbaae403aaa4232244d5beab/examples/partners/temporal_agents_with_knowledge_graphs/test_temporal_agents.py), Ruff lint and formatting. You can run the same checks here.
+CI runs the offline [tests](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/temporal_agents_with_knowledge_graphs/test_temporal_agents.py), Ruff lint and formatting. You can run the same checks here.
 
 ```bash
 uv run --no-env-file --python 3.14 --locked python -m unittest discover -s . -p test_temporal_agents.py -v

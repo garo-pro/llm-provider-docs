@@ -4,7 +4,7 @@
 
 # Upgrading to GPT-5.5
 
-Use this guide when the user explicitly asks to upgrade an existing integration to GPT-5.5. Pair it with current OpenAI docs lookups. The default target string is `gpt-5.5`.
+Use this guide when the user explicitly asks to upgrade an existing integration to GPT-5.5. Pair it with current OpenAI docs lookups. The default target string is `gpt-5.5`. For other upgrades, see the [latest model guide](https://developers.openai.com/api/docs/guides/latest-model.md).
 
 ## Upgrade posture
 
@@ -20,7 +20,7 @@ Upgrade with the narrowest safe change set:
 
 1. Inventory current model usage.
    - Search for model strings, client calls, and prompt-bearing files.
-   - Include inline prompts, prompt templates, YAML or JSON configs, Markdown docs, and saved prompts when they are clearly tied to a model usage site.
+   - Include inline prompts, prompt templates, YAML or JSON configs, Markdown docs, and saved prompts when you can trace them to a model call.
 2. Pair each model usage with its prompt surface.
    - Prefer the closest prompt surface first: inline system or developer text, then adjacent prompt files, then shared templates.
    - If you cannot confidently tie a prompt to the model usage, say so instead of guessing.
@@ -68,7 +68,7 @@ Choose this when:
 - the source model is GPT-5.4
 - the existing prompts are already short, explicit, and task-bounded
 - the workflow does not rely on strict output formats, tool-call behavior, batch completeness, or long-horizon execution that should be validated after the upgrade
-- there are no obvious compatibility blockers
+- the review finds no compatibility blockers
 
 Default action:
 
@@ -99,7 +99,7 @@ Default action:
 - for coding or terminal workflows, add repo-specific constraints, acceptance criteria, and concrete validation commands
 - for multi-agent support or triage workflows, add task ownership, handoff, completeness, and stopping criteria
 - for long-running Responses agents with preambles or multiple assistant messages, explicitly review whether `phase` is already handled; if adding or preserving `phase` would require code edits, mark the path as `blocked`
-- do not classify a coding or tool-using Responses workflow as `blocked` just because the visible snippet is minimal; prefer `model string + light prompt rewrite` unless the repo clearly shows that a safe GPT-5.5 path would require host-side code changes
+- do not classify a coding or tool-using Responses workflow as `blocked` just because the visible snippet is minimal; prefer `model string + light prompt rewrite` unless the repository shows that a safe GPT-5.5 path would require host-side code changes
 
 ### `blocked`
 

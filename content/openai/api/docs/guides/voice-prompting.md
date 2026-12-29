@@ -934,7 +934,7 @@ Realtime models benefit from prompting techniques that wouldn't directly apply t
   - Example: For unclear audio instruction, we swapped “inaudible” → “unintelligible” which improved noisy input handling.
 - **Prefer bullets over paragraphs**: Clear, short bullets outperform long paragraphs.
 - **Guide with examples**: The model closely follows sample phrases.
-- **Be precise**: Ambiguity or conflicting instructions = degraded performance similar to GPT-5.
+- **Be precise**: Remove ambiguity and contradictory instructions.
 - **Control language**: Pin output to a target language if you see unwanted language switching.
 - **Reduce repetition**: Add a Variety rule to reduce robotic phrasing.
 - **Use capitalized text for emphasis**: Capitalizing key rules makes them stand out and easier for the model to follow.
@@ -1264,14 +1264,14 @@ For earlier examples of how to write specific instructions, see the [archived GP
 
 ### Instruction Following
 
-Like GPT-4.1 and GPT-5, if the instructions are conflicting, ambiguous, or unclear, `gpt-realtime-1.5` will perform worse.
+Conflicting or ambiguous instructions make it harder for `gpt-realtime-1.5` to follow the prompt.
 
 - **When to use**: Outputs drift from rules, skip phases, or misuse tools.
 - **What it does**: Uses an LLM to point out ambiguity, conflicts, and missing definitions before you ship.
 
 #### **Instructions Quality Prompt (can be used in ChatGPT or with API)**
 
-Use the following prompt with GPT-5 to identify problematic areas in your prompt that you can fix.
+Use the following prompt with `gpt-6.3-astra` to identify conflicts and missing instructions.
 
 ```text
 ## Role & Objective
@@ -1307,7 +1307,7 @@ Review the prompt that is meant for an LLM to follow and identify the following 
 
 #### **Prompt Optimization Meta Prompt (can be used in ChatGPT or with API)**
 
-This meta-prompt helps you improve your base system prompt by targeting a specific failure mode. Provide the current prompt and describe the issue you’re seeing, the model (GPT-5) will suggest refined variants that tighten constraints and reduce the problem.
+Give `gpt-6.3-astra` your current system prompt and describe the behavior you want to change. The following prompt asks for revisions that address that behavior.
 
 ```text
 Here's my current prompt to an LLM:
@@ -2730,41 +2730,27 @@ end
 
 ## Safety & Escalation
 
-Often with Realtime voice agents, having a reliable way to escalate to a human is important. In this section, you should modify the instructions on WHEN to escalate depending on your use case.
-
-- **When to use**: Model is struggling to determine when to properly escalate to a human or fallback system
-- **What it does**: Defines fast, reliable escalation and what to say.
-- **How to adapt**: Insert your own thresholds and what the model has to say.
+Tell the agent when to stop troubleshooting, which tool to call, and what to tell the caller. Match the thresholds to your support policy and register `escalate_to_human` as a tool in your application.
 
 #### Example
 
 ```text
-# Safety & Escalation
-When to escalate (no extra troubleshooting):
-- Safety risk (self-harm, threats, harassment)
-- User explicitly asks for a human
-- Severe dissatisfaction (e.g., “extremely frustrated,” repeated complaints, profanity)
-- **2** failed tool attempts on the same task **or** **3** consecutive no-match/no-input events
-- Out-of-scope or restricted (e.g., real-time news, financial/legal/medical advice)
+# Safety and escalation
+Stop troubleshooting and call escalate_to_human if any of these conditions apply.
+- The caller asks for a person or reports a safety risk.
+- The caller expresses severe frustration or repeats a complaint.
+- Two attempts to complete the same task with a tool have failed.
+- You get no input or no match three times in a row.
+- The request falls outside your scope, such as a request for legal advice.
 
-What to say at the same time as calling the escalate_to_human tool (MANDATORY):
-- “Thanks for your patience—I’m connecting you with a specialist now.”
-- Then call the tool: `escalate_to_human`
-
-Examples that would require escalation:
-- “This is the third time the reset didn’t work. Just get me a person.”
-- “I am extremely frustrated!”
+When you call the tool, say “Thanks for your patience. I’ll try to connect you with a specialist now.”
+Wait for the tool result before saying the transfer succeeded.
+If the transfer fails, explain what happened and offer another available support option.
 ```
 
-The first example shows conversation responses from `gpt-4o-realtime-preview-2025-06-03` using the instruction.
+Test both sides of the threshold. If the first password reset fails and the caller says “Can you try again?”, the agent can retry. If the second attempt fails, the agent should call `escalate_to_human`. If the caller says “Get me a person” at any point, the agent should call the tool immediately.
 
-![escalate 06](https://raw.githubusercontent.com/openai/openai-cookbook/dfd760b4de0bd175b51ad05b9b5260c36dfea09c/images/escalate_06.png)
-
-The second example shows conversation responses from `gpt-realtime-1.5` using the instruction.
-
-![escalate 07](https://raw.githubusercontent.com/openai/openai-cookbook/dfd760b4de0bd175b51ad05b9b5260c36dfea09c/images/escalate_07.png)
-
-`gpt-realtime-1.5` is able to follow the instruction and escalate to a human more reliably.
+Check the tool call and its result in the event log. A spoken promise to transfer the call doesn't confirm that the transfer succeeded.
 
 
 
@@ -2779,6 +2765,6 @@ For GPT-Live:
 For Realtime:
 
 - See the [archived Realtime prompting guide](https://developers.openai.com/cookbook/examples/realtime_prompting_guide) for examples of pronunciation and tool instructions.
-- Review the [Realtime eval guide](https://developers.openai.com/cookbook/examples/realtime_eval_guide) to test representative voice-agent behavior.
+- Review the [Realtime eval guide](https://developers.openai.com/cookbook/examples/evals/realtime_evals/readme) to test representative voice-agent behavior.
 - Connect with [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime), [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=realtime), or [SIP](https://developers.openai.com/api/docs/guides/voice-sip.md?api=realtime).
 - Learn the [Realtime conversation lifecycle](https://developers.openai.com/api/docs/guides/realtime-conversations.md) and review [Realtime costs](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=realtime).

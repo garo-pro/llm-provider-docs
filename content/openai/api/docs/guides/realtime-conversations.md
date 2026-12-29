@@ -1372,7 +1372,9 @@ raise "Connection closed before the response completed" unless response_done
 
 ## Image inputs
 
-`gpt-realtime-2` and `gpt-realtime` also support image input. You can attach an image as a content part in a user message, and the model can incorporate what’s in the image when it responds.
+`gpt-realtime-2.1`
+supports image input. You can attach an image as a content part in a user
+message, and the model can incorporate what’s in the image when it responds.
 
 Add an image to the conversation
 

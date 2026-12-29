@@ -2057,18 +2057,14 @@ Content type: `multipart/form-data`
 
 - `file: string`
 
-  The audio file object (not file name) translate, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm. The request must include enough format metadata for the file to be identified. We recommend an extension-bearing filename and an appropriate content type.
+  The audio file to translate, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm. The request must include enough format metadata for the file to be identified. We recommend an extension-bearing filename and an appropriate content type.
 
-- `model: string or AudioModel`
+- `model: "whisper-1"`
 
   This legacy endpoint accepts only `whisper-1` and is scheduled to shut down on February 26, 2027.
   For streaming translation, use `gpt-realtime-translate` on `/v1/realtime/translations`.
 
-  - `string`
-
-  - `AudioModel = "gpt-transcribe"`
-
-    - `"gpt-transcribe"`
+  - `"whisper-1"`
 
 - `prompt: optional string`
 

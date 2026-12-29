@@ -13,7 +13,7 @@ By the end, you will be able to select and use the appropriate transcription met
 
 *Note:*
 - *This notebook uses WAV audio files for simplicity. It does **not** demonstrate real-time microphone streaming (such as from a web app or direct mic input).*
-- *This notebook uses WebSockets to connect to the Realtime API. Alternatively, you can use WebRTC, see the [OpenAI docs](https://platform.openai.com/docs/guides/realtime#connect-with-webrtc) for details.*
+- *This notebook uses WebSockets to connect to the Realtime API. Alternatively, you can use WebRTC, see the [OpenAI docs](https://developers.openai.com/api/docs/guides/voice-webrtc?voice-api=realtime#connecting-using-the-unified-interface) for details.*
 
 ### 📊 Quick-look
 | Mode                           | Latency to **first token** | Best for (real examples)                                     | Advantages | Key limitations                |

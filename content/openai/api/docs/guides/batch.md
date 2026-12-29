@@ -135,7 +135,7 @@ var file =
                 .purpose(FilePurpose.BATCH)
                 .build());
 
-System.out.println(file.id());
+System.out.println(file.idOrThrow());
 ```
 
 ```csharp
@@ -243,7 +243,7 @@ var batch =
                 .completionWindow(BatchCreateParams.CompletionWindow._24H)
                 .build());
 
-System.out.println(batch.id());
+System.out.println(batch.idOrThrow());
 ```
 
 ```ruby
@@ -348,7 +348,7 @@ String batchId = "batch_abc123";
 
 var batch = client.batches().retrieve(batchId);
 
-System.out.println(batch.status());
+System.out.println(batch.statusOrThrow());
 ```
 
 ```ruby
@@ -559,7 +559,7 @@ import com.openai.client.okhttp.OpenAIOkHttpClient;
 
 String batchId = "batch_abc123";
 
-System.out.println(client.batches().cancel(batchId).status());
+System.out.println(client.batches().cancel(batchId).statusOrThrow());
 ```
 
 ```ruby
@@ -641,7 +641,7 @@ client
     .batches()
     .list(BatchListParams.builder().limit(10).build())
     .autoPager()
-    .forEach(batch -> System.out.println(batch.id()));
+    .forEach(batch -> System.out.println(batch.idOrThrow()));
 ```
 
 ```csharp

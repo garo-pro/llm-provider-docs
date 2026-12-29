@@ -1250,15 +1250,11 @@ You can use `input_transformations` in the response to diagnose unintended remov
 
 ## Reasoning summaries
 
-While we don't expose the raw reasoning tokens emitted by the model, you can view a summary of the model's reasoning using the `summary` parameter. See our [model documentation](https://developers.openai.com/api/docs/models) to check which reasoning models support summaries.
+For models that support reasoning summaries, set `reasoning.summary` to `auto` to request the most detailed summary available for the model. The API doesn't expose raw reasoning tokens.
 
-Different models support different reasoning summary settings. For example, our computer use model supports the `concise` summarizer, while o4-mini supports `detailed`. To access the most detailed summarizer available for a model, set the value of this parameter to `auto`. `auto` will be equivalent to `detailed` for most reasoning models today, but there may be more granular settings in the future.
+Look for `summary_text` entries in the [`summary` array](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28model%29%20response_output_item%20%3E%20%28schema%29%20%3E%20%28variant%29%207%20%3E%20%28property%29%20summary) of each `reasoning` output item. Even with `auto`, the model can return an answer without a reasoning item or with an empty `summary` array. Handle the assistant message independently so your application can display the answer even when there's no summary.
 
-Reasoning summary output is part of the [`summary` array](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28model%29%20response_output_item%20%3E%20%28schema%29%20%3E%20%28variant%29%207%20%3E%20%28property%29%20summary) in the `reasoning` output item. This output will not be included unless you explicitly opt in to including reasoning summaries.
-
-The example below shows how to make an API request that includes a reasoning summary.
-
-Include a reasoning summary with the API response
+Request a reasoning summary
 
 ```typescript
 import OpenAI from "openai";
@@ -1404,7 +1400,7 @@ curl https://api.openai.com/v1/responses \
 ```
 
 
-This API request will return an output array with both an assistant message and a summary of the model's reasoning in generating that response.
+The Java example prints only summary text, so it prints nothing when the response has no summary. When a summary is available, the `output` array can contain both a reasoning item and the assistant message, as shown below.
 
 ```json
 [
@@ -1618,13 +1614,13 @@ puts(response.output_text)
 
 ## Advice on prompting
 
-Consider these differences when prompting a reasoning model. Reasoning-capable GPT-5 models usually work best when you give them a clear goal, strong constraints, and an explicit output contract without prescribing every intermediate step.
+Give the model a clear goal, constraints, and the output format you need. Let it choose the intermediate steps.
 
-- Give the model the task, constraints, and desired output format.
-- Treat `reasoning.effort` as a tuning knob, not the primary way to recover quality.
-- For agentic or research-heavy workflows, define what counts as done and how the model should verify its work.
-
-For more information on best practices when using reasoning models, [refer to this guide](https://developers.openai.com/api/docs/guides/reasoning-best-practices.md).
+- Separate instructions from source material with headings or XML tags.
+- Start without examples. If the output misses a requirement, add a few examples that follow your instructions.
+- For ambiguous tasks, tell the model when to ask a clarifying question.
+- For agents and research tasks, define what counts as done and how to verify the result.
+- Test different `reasoning.effort` settings on representative tasks. Compare answer quality, latency, and cost.
 
 ### Prompt examples
 
@@ -2198,6 +2194,58 @@ puts(response.output_text)
 
 
 ## Use case examples
+
+Use reasoning for tasks that require connecting several pieces of evidence, such as tracing an intermittent bug to its root cause, weighing conflicting evidence to explain a drop in sales, or planning a database migration that keeps an application online. An agent can plan which tools to call, evaluate their results, and decide what to do next. For images, select a model that supports vision and ask it to inspect the relevant details.
+
+For an evaluation task, define the grading criteria and compare the model's judgments with expert labels. Measure quality, cost, and latency on examples from your workload before choosing a model or reasoning effort.
+
+
+
+### Historical customer examples with earlier reasoning models
+
+
+
+These customers described results from the model versions named in their accounts.
+
+> “o1’s reasoning capabilities enable our multi-agent platform Matrix to produce exhaustive, well-formatted, and detailed responses when processing complex documents. For example, o1 enabled Matrix to easily identify baskets available under the restricted payments capacity in a credit agreement, with a basic prompt. No former models are as performant. o1 yielded stronger results on 52% of complex prompts on dense Credit Agreements compared to other models.”
+>
+> —[Hebbia](https://www.hebbia.com/), AI knowledge platform company for legal and finance
+
+> "To analyze a company's acquisition, o1 reviewed dozens of company documents—like contracts and leases—to find any tricky conditions that might affect the deal. The model was tasked with flagging key terms and in doing so, identified a crucial "change of control" provision in the footnotes: if the company was sold, it would have to pay off a $75 million loan immediately. o1's extreme attention to detail enables our AI agents to support finance professionals by identifying mission-critical information."
+>
+> —[Endex](https://endex.ai/), AI financial intelligence platform
+
+> “Tax research requires synthesizing multiple documents to produce a final, cogent answer. We swapped GPT-4o for o1 and found that o1 was much better at reasoning over the interplay between documents to reach logical conclusions that were not evident in any one single document. As a result, we saw a 4x improvement in end-to-end performance by switching to o1—incredible.”
+>
+> —[Blue J](https://www.bluej.com/), AI platform for tax research
+
+> "In financial analyses, analysts often tackle complex scenarios around shareholder equity and need to understand the relevant legal intricacies. We tested about 10 models from different providers with a challenging but common question: how does a fundraise affect existing shareholders, especially when they exercise their anti-dilution privileges? This required reasoning through pre- and post-money valuations and dealing with circular dilution loops—something top financial analysts would spend 20-30 minutes to figure out. We found that o1 and o3-mini can do this flawlessly! The models even produced a clear calculation table showing the impact on a $100k shareholder."
+>
+> –[BlueFlame AI](https://www.blueflame.ai/), AI platform for investment management
+
+> “We use o1 as the planner in our agent infrastructure, letting it orchestrate other models in the workflow to complete a multistep task. We find o1 is really good at selecting data types and breaking down big questions into smaller chunks, enabling other models to focus on execution.”
+>
+> —[Argon AI](https://argon-ai.com/), AI knowledge platform for the pharmaceutical industry
+
+> “o1 powers many of our agentic workflows at Lindy, our AI assistant for work. The model uses function calling to pull information from your calendar or email and then can automatically help you schedule meetings, send emails, and manage other parts of your day-to-day tasks. We switched all of our agentic steps that used to cause issues to o1 and observing our agents becoming basically flawless overnight!”
+>
+> —[Lindy.AI](http://Lindy.AI), AI assistant for work
+
+> “We automate risk and compliance reviews for millions of products online, including luxury jewelry dupes, endangered species, and controlled substances. GPT-4o reached 50% accuracy on our hardest image classification tasks. o1 achieved an impressive 88% accuracy without any modifications to our pipeline.”
+>
+> —[SafetyKit](https://www.safetykit.com/), AI-powered risk and compliance platform
+
+> “We deliver automated AI Code Reviews on platforms like GitHub and GitLab. While code review process is not inherently latency-sensitive, it does require understanding the code diffs across multiple files. This is where o1 really shines—it's able to reliably detect minor changes to a codebase that could be missed by a human reviewer. We were able to increase product conversion rates by 3x after switching to o-series models.”
+>
+> —[CodeRabbit](https://www.coderabbit.ai/), AI code review startup
+
+> “o3-mini consistently produces high-quality, conclusive code, and very frequently arrives at the correct solution when the problem is well-defined, even for very challenging coding tasks. While other models may only be useful for small-scale, quick code iterations, o3-mini excels at planning and executing complex software design systems.”
+>
+> —[Windsurf](https://codeium.com/), collaborative agentic AI-powered IDE, built by Codeium
+
+> "Many customers use LLM-as-a-judge as part of their eval process in Braintrust. For example, a healthcare company might summarize patient questions using a workhorse model like gpt-4o, then assess the summary quality with o1. One Braintrust customer saw the F1 score of a judge go from 0.12 with 4o to 0.74 with o1! In these use cases, they’ve found o1’s reasoning to be a game-changer in finding nuanced differences in completions, for the hardest and most complex grading tasks."
+>
+> —[Braintrust](https://www.braintrust.dev/), AI evals platform
 
 Find current examples in the [OpenAI Cookbook](https://developers.openai.com/cookbook). These archived notebooks show how `o1-preview` handled two tasks.
 
