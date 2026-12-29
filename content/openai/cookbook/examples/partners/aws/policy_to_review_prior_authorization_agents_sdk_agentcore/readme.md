@@ -4,13 +4,13 @@
 
 This example shows how to turn a sample prior authorization submission and public Centers for Medicare & Medicaid Services (CMS) policy documents into a cited assessment for a human payer reviewer. The application assesses each policy criterion and selects a review queue. It does not issue a coverage decision.
 
-You will use the OpenAI Agents SDK with OpenAI models on Amazon Bedrock, retrieve policy text from a Bedrock Managed Knowledge Base, validate the result in application code, and deploy the same Python application to Amazon Bedrock AgentCore Runtime. The example and its adjacent [`prior_authorization_agentcore`](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/AWS/prior_authorization_agentcore/) support folder do not require the companion workshop or its user interface.
+You will use the OpenAI Agents SDK with OpenAI models on Amazon Bedrock, retrieve policy text from a Bedrock Managed Knowledge Base, validate the result in application code, and deploy the same Python application to Amazon Bedrock AgentCore Runtime. The example and its adjacent [`prior_authorization_agentcore`](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/partners/AWS/prior_authorization_agentcore/) support folder do not require the companion workshop or its user interface.
 
 The member, submission, and clinical evidence are synthetic. The CMS pages are public sources, but their mapping to the sample payer policy is specific to this example and should not be used as coverage guidance. Only a qualified reviewer can record the final disposition.
 
 ## Run the example locally
 
-Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/AWS/prior_authorization.py).
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/partners/AWS/prior_authorization.py).
 
 ```bash
 cd examples/partners/AWS
@@ -119,7 +119,7 @@ The step does not modify an existing Knowledge Base. A later retrieval check con
 
 ## 5. Generate the AgentCore application
 
-The script loads the application files from the adjacent [`runtime_source`](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/AWS/prior_authorization_agentcore/runtime_source/) folder and creates a standalone Python project. The project contains Pydantic request and response models, an application-owned policy registry, Bedrock Managed Knowledge Base retrieval, the three-agent OpenAI Agents SDK workflow, and an AgentCore Runtime entry point.
+The script loads the application files from the adjacent [`runtime_source`](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/partners/AWS/prior_authorization_agentcore/runtime_source/) folder and creates a standalone Python project. The project contains Pydantic request and response models, an application-owned policy registry, Bedrock Managed Knowledge Base retrieval, the three-agent OpenAI Agents SDK workflow, and an AgentCore Runtime entry point.
 
 The request supplies only a policy ID and version. The application loads the corresponding criteria, retrieves CMS text with payer, plan, service-code, status, and effective-date filters, and checks the returned policy ID, version, authority, URL, and score before it configures a model. The models do not select the Knowledge Base, policy, source documents, agent order, or coverage disposition.
 
@@ -212,7 +212,7 @@ Use these checkpoints to verify a run:
 
 - [OpenAI Agents SDK for Python](https://openai.github.io/openai-agents-python/)
 - [Evaluate agent workflows](https://developers.openai.com/api/docs/guides/agent-evals)
-- [OpenAI models on Amazon Bedrock](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/AWS/openai_models_with_amazon_bedrock/README.md)
+- [OpenAI models on Amazon Bedrock](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/partners/AWS/openai_models_with_amazon_bedrock/README.md)
 - [IAM permissions for AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-permissions.html)
 - [Security best practices for AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-security-best-practices.html)
 - [Direct code deployment for Python](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-code-deploy-python.html)

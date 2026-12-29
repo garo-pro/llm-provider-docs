@@ -33,7 +33,7 @@ For the purposes of this exercise we need to prepare a couple of things:
 
 1. Tair cloud server instance.
 2. The 'tair' library to interact with the tair database.
-3. An [OpenAI API key](https://beta.openai.com/account/api-keys).
+3. An [OpenAI API key](https://platform.openai.com/api-keys).
 
 
 
@@ -79,7 +79,7 @@ Requirement already satisfied: aiosignal>=1.1.2 in /root/anaconda3/envs/notebook
 
 The OpenAI API key is used for vectorization of the documents and queries.
 
-If you don't have an OpenAI API key, you can get one from [https://beta.openai.com/account/api-keys](https://beta.openai.com/account/api-keys).
+If you don't have an OpenAI API key, you can get one from [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys).
 
 Once you get your key, please add it by getpass.
 

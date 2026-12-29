@@ -330,6 +330,22 @@ Pass the call ID to your server-side session update function:
 
 
 
+Install the Python SDK with WebSocket support using `python -m pip install "openai[realtime]"`. Set `OPENAI_API_KEY` for the project that owns the call.
+
+
+
+
+
+
+
+Install the Ruby SDK and its WebSocket transport with `gem install openai async-websocket`. Set `OPENAI_API_KEY` and set `OPENAI_CALL_ID` to the active call ID.
+
+
+
+
+
+
+
 Install `openai` and the `ws` WebSocket package with `npm install openai ws`. Set `OPENAI_API_KEY` for the project that owns the active call. Save the [complete TypeScript program](https://developers.openai.com/api/docs/samples/typescript/realtime/connect-sideband-websocket.ts), then run `node --experimental-strip-types connect-sideband-websocket.ts <call-id>` to update that call's instructions.
 
 

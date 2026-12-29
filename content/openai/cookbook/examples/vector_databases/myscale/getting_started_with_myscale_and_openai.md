@@ -28,7 +28,7 @@ To follow this guide, you will need to have the following:
 
 1. A MyScale cluster deployed by following the [quickstart guide](https://docs.myscale.com/en/quickstart/).
 2. The 'clickhouse-connect' library to interact with MyScale.
-3. An [OpenAI API key](https://beta.openai.com/account/api-keys) for vectorization of queries.
+3. An [OpenAI API key](https://platform.openai.com/api-keys) for vectorization of queries.
 
 ### Install requirements
 

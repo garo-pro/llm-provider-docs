@@ -459,4 +459,4 @@ In this notebook you explored multiple ways to convert speech to text with the O
 * Explore the [Transcriptions API docs](https://platform.openai.com/docs/api-reference/audio).
 * Read the [Realtime guide](https://platform.openai.com/docs/guides/realtime?use-case=transcription).
 * Explore the [Agents SDK reference](https://openai.github.io/openai-agents-python/).
-* Explore the [Agents SDK Voice Pipeline reference](https://openai.github.io/openai-agents-python/voice/)
+* Explore the [Agents SDK Voice Pipeline reference](https://openai.github.io/openai-agents-python/ref/voice/pipeline/)

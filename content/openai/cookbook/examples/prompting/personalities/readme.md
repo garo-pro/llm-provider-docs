@@ -8,7 +8,7 @@ This exercise uses the [Responses API](https://developers.openai.com/api/docs/gu
 
 ## Start with one question
 
-The [Python example](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/prompting/personalities/compare.py) uses this fictional policy and question.
+The [Python example](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/prompting/personalities/compare.py) uses this fictional policy and question.
 
 > Our fictional travel policy says meals are reimbursed up to $75 per day and require itemized receipts. My only meal today cost $82. How much can I claim, what should I submit, and when will I be paid?
 
@@ -25,7 +25,7 @@ The shared instructions tell the model to use the supplied facts, name the amoun
 | Fact-based | Separate evidence from gaps under Known and Unknown. | The payment date is clearly marked as unknown. |
 | Exploratory | Show the calculation and suggest a question for finance. | The $7 difference is explained and the follow-up is useful. |
 
-The [script](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/prompting/personalities/compare.py) sends each request independently. The previous answer never becomes input to the next one. The example needs no web search because all four answers draw on the same fictional policy.
+The [script](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/prompting/personalities/compare.py) sends each request independently. The previous answer never becomes input to the next one. The example needs no web search because all four answers draw on the same fictional policy.
 
 ```python
 response = client.responses.create(
@@ -44,14 +44,14 @@ In this excerpt, `client` is the OpenAI client and `style` is one entry from the
 
 ### Preview without API access
 
-From a Cookbook checkout with Python 3.14 and [uv](https://docs.astral.sh/uv/), preview the question and prompts without an API key. The first run may download packages. The script uses the [OpenAI Python SDK](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/prompting/personalities/pyproject.toml) and the standard library.
+From a Cookbook checkout with Python 3.14 and [uv](https://docs.astral.sh/uv/), preview the question and prompts without an API key. The first run may download packages. The script uses the [OpenAI Python SDK](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/prompting/personalities/pyproject.toml) and the standard library.
 
 ```bash
 cd examples/prompting/personalities
 uv run --no-env-file --python 3.14 --locked python compare.py
 ```
 
-The preview prints the input, shared instructions and style prompts. To check that only the instructions vary across requests, run the [offline tests](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/prompting/personalities/test_compare.py) from the same directory. They use a fake client.
+The preview prints the input, shared instructions and style prompts. To check that only the instructions vary across requests, run the [offline tests](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/prompting/personalities/test_compare.py) from the same directory. They use a fake client.
 
 ```bash
 uv run --no-env-file --python 3.14 --locked python -m unittest discover -s . -p test_compare.py -v

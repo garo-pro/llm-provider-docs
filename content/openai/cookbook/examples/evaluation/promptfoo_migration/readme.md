@@ -10,7 +10,7 @@ The [OpenAI Evals API and dashboard shut down on November 30, 2026](https://deve
 
 ## Recover a small evaluation
 
-The [example inventory](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/evaluation/promptfoo_migration/verify.py) has three fictional requests and one exact match grader. Each case has a stable ID.
+The [example inventory](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/evaluation/promptfoo_migration/verify.py) has three fictional requests and one exact match grader. Each case has a stable ID.
 
 | ID | Request | Expected | Saved answer | Saved grade |
 | --- | --- | --- | --- | --- |
@@ -94,4 +94,4 @@ The example uses fixed, trusted inputs and a single exact match grader. Review a
 
 ## Maintenance
 
-This candidate supports [Migrate from OpenAI Evals](https://developers.openai.com/api/docs/guides/evals). A maintainer and review date still need confirmation before it can land. Repeat the tests and the live comparison after changes to the model, Promptfoo version, prompt, or cases. Update the expected grades only after checking each saved answer by hand.
+This example accompanies [Migrate from OpenAI Evals](https://developers.openai.com/api/docs/guides/evals). The maintainer and next review date are still unconfirmed. Repeat the tests and the live comparison after changes to the model, Promptfoo version, prompt, or cases. Update the expected grades only after checking each saved answer by hand.

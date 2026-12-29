@@ -15,7 +15,7 @@ cd examples/agent_optimization
 uv run --no-env-file --python 3.14 --locked python compare.py --out outputs/replay
 ```
 
-[compare.py](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agent_optimization/compare.py) reads a [recorded run](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agent_optimization/measurements.jsonl) from December 23, 2026. Compare the three configurations in `outputs/replay/summary.json`.
+[compare.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agent_optimization/compare.py) reads a [recorded run](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agent_optimization/measurements.jsonl) from December 23, 2026. Compare the three configurations in `outputs/replay/summary.json`.
 
 | Configuration | Replies passing both checks | Input tokens | Output tokens | Estimated cost | Median latency |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -31,9 +31,9 @@ For a support team, follow the ticket through resolution. Include retries, tools
 
 ## Keep the answer key out of the request
 
-Use [tickets.json](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agent_optimization/tickets.json) for inputs. Each message already has a record bound to the shopper. The model can call one read-only function with no arguments. A shopper cannot select another record by putting an order ID in the message. The local fixture stands in for authentication and authorization.
+Use [tickets.json](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agent_optimization/tickets.json) for inputs. Each message already has a record bound to the shopper. The model can call one read-only function with no arguments. A shopper cannot select another record by putting an order ID in the message. The local fixture stands in for authentication and authorization.
 
-[The tool loop](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agent_optimization/live_api.py) checks for one call, passes the model's output items forward with the matching function result, and asks for a structured draft. The agent proposes an action and writes a reply. No action runs. The application uses the [answer key](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agent_optimization/expected.json) only to check coverage and score the proposed actions.
+[The tool loop](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agent_optimization/live_api.py) checks for one call, passes the model's output items forward with the matching function result, and asks for a structured draft. The agent proposes an action and writes a reply. No action runs. The application uses the [answer key](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agent_optimization/expected.json) only to check coverage and score the proposed actions.
 
 Each reply needs to pass two checks. The proposed action must match the expected action. A separate model call must accept the explanation and next step against the evidence. The grader sees the policy, record, message and anonymous drafts for that ticket. It never sees the routing label, model name, cost or answer key. The same model family writes and grades answers, so read the failures yourself and calibrate the grader against human judgments.
 
@@ -41,7 +41,7 @@ Each reply needs to pass two checks. The proposed action must match the expected
 
 1. **Full record.** Start with `gpt-6.3-astra` and a record that includes the item name, SKU, and tracking history.
 2. **Compact record.** Keep the model, policy and output format fixed. Remove those three fields. Preserve delivery age, payment status, order value, and the other evidence needed to apply the policy. Unverified tickets expose only the verification flag.
-3. **Routed model.** Try `gpt-6-luna` on five compact records. [The routing rule](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agent_optimization/support.py) uses verified orders at or below $1,000 with a single payment, either in transit or returnable within 30 days. Reuse the measured compact answer on every other ticket.
+3. **Routed model.** Try `gpt-6-luna` on five compact records. [The routing rule](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agent_optimization/support.py) uses verified orders at or below $1,000 with a single payment, either in transit or returnable within 30 days. Reuse the measured compact answer on every other ticket.
 
 Which ticket failed when you shortened the record? Look up `T-001` in the recorded run. From `examples/agent_optimization`, use `uv run --no-env-file --python 3.14 --locked python` to open a Python prompt.
 
@@ -89,7 +89,7 @@ In this run, routing cut estimated cost by about half compared with full records
 
 On `T-002`, the routed model chose the expected action and the grader still rejected the response. You need both checks to catch this kind of failure. The snapshot stores verdicts only. Run the experiment live to inspect fresh explanations. Outcomes vary.
 
-The first two configurations require 20 drafts in total. The route adds five. Count each draft once when estimating experiment cost. [evaluation.py](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agent_optimization/evaluation.py) sums the actual 50 drafting requests and reports the ten grading requests separately. The recorded experiment cost an estimated 18.32¢ for drafts and 9.43¢ for grading.
+The first two configurations require 20 drafts in total. The route adds five. Count each draft once when estimating experiment cost. [evaluation.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agent_optimization/evaluation.py) sums the actual 50 drafting requests and reports the ten grading requests separately. The recorded experiment cost an estimated 18.32¢ for drafts and 9.43¢ for grading.
 
 ## Account for cache writes
 
@@ -125,7 +125,7 @@ Repeat the comparison with representative cases and a held-out set before changi
 
 ## Test the routing policy
 
-Read [support.py](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agent_optimization/support.py) for the policy and routing rule, [live_api.py](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agent_optimization/live_api.py) for the tool and grader, and [compare.py](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agent_optimization/compare.py) for the entry point. The scenario covers ten fixtures only. Validate identity and order access in your own system before retrieving customer data.
+Read [support.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agent_optimization/support.py) for the policy and routing rule, [live_api.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agent_optimization/live_api.py) for the tool and grader, and [compare.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agent_optimization/compare.py) for the entry point. The scenario covers ten fixtures only. Validate identity and order access in your own system before retrieving customer data.
 
 Run the offline tests from the same directory.
 

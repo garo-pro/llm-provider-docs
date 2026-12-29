@@ -4,7 +4,7 @@
 
 A transcript can spell *Lakshmi* correctly while the speaker pronounces the last syllable like “my.” To test a fix, keep the sentence and voice fixed, change one pronunciation instruction, and listen to the two readings in a random order.
 
-Listen to the Hindi, Spanish and Arabic recordings below without an API key. You can also [open the HTML files offline](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/audio_understanding_voice_tuning/README.md#quick-start) or [run the local Vite player](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/audio_understanding_voice_tuning/README.md#run-the-local-listening-app) to switch between Hindi and Arabic in one window.
+Listen to the Hindi, Spanish and Arabic recordings below without an API key. You can also [open the HTML files offline](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/audio_understanding_voice_tuning/README.md#quick-start) or [run the local Vite player](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/audio_understanding_voice_tuning/README.md#run-the-local-listening-app) to switch between Hindi and Arabic in one window.
 
 ## Check the saved results
 
@@ -73,7 +73,7 @@ Look for `report.json` in the same directory.
 - **A cue passed validation.** Listen to `after.wav`. The evaluator gets two clips labeled A and B without knowing which is the retry. Use `assignment` to map its preferences back to the recordings. Check for new issues as well as improvements.
 - **The run stopped early.** A failed transcription, invalid assessment or connection error can leave audio without a final report. Preserve those files for diagnosis and choose a fresh output folder for another run.
 
-Keep local audio, transcripts and prompts private. Use only recordings you have permission to process. The [setup instructions](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/audio_understanding_voice_tuning/README.md#run-one-live-trial) explain model overrides, dependencies and credential handling.
+Keep local audio, transcripts and prompts private. Use only recordings you have permission to process. The [setup instructions](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/audio_understanding_voice_tuning/README.md#run-one-live-trial) explain model overrides, dependencies and credential handling.
 
 ## Compare voices and prompts
 
@@ -94,7 +94,17 @@ for case in suite["cases"]:
     print(case["split"], case["id"], len(case["turns"]))
 ```
 
-Each configuration has two six-turn development cases, two eight-turn held-out cases and two 25-turn stress cases per repeat. To [run the comparison](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/audio_understanding_voice_tuning/README.md#plan-a-conversation-comparison), work in stages.
+```text
+stock__baseline ['stock__baseline', 'stock__revised']
+development english-first 6
+development arabic-first 6
+heldout new-product-english 8
+heldout new-product-arabic 8
+stress long-en-first 25
+stress long-ar-first 25
+```
+
+Each configuration has two six-turn development cases, two eight-turn held-out cases and two 25-turn stress cases per repeat. To [run the comparison](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/audio_understanding_voice_tuning/README.md#plan-a-conversation-comparison), work in stages.
 
 1. **Freeze the inputs.** Record each caller line once, check its meaning and reuse that audio for every candidate. Listen to a few representative conversations with another reviewer to calibrate your rubric.
 2. **Change one control.** Put language selection, fact delivery and interruption behavior in the system prompt. Test delivery or accent changes on the same voice first. If you try a new voice description, preserve the original voice and the exact creation inputs.
@@ -104,6 +114,43 @@ Each configuration has two six-turn development cases, two eight-turn held-out c
 ### Read the scorecard
 
 Start with the number of planned turns. For example, the two development cases with one repeat contain 12 replies per configuration. If a call disconnects after four turns, the two missing replies still count toward the 12. Report the coverage gap alongside the errors you could evaluate. The comparison withholds the difference in language errors until both configurations have complete, matched coverage.
+
+Suppose you recorded both configurations but reviewed only the baseline. These are simulated results for one development repeat. The preview above makes no calls.
+
+```text
+Measure                       stock__baseline   stock__revised
+Replies captured / planned         12 / 12          12 / 12
+Replies reviewed / captured        12 / 12           0 / 12
+Wrong language / reviewed           1 / 12      Unavailable
+Naturalness rated / planned        11 / 12           0 / 12
+```
+
+The baseline answered once in the wrong language. Even a natural-sounding reply in that language can't tell you how the voice sounds in the requested language. That leaves 11 replies to rate for naturalness.
+
+To reproduce the candidate column, continue in the same Python session. Pass the two development calls to [`scorecard`](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/audio_understanding_voice_tuning/conversation_eval.py) with every recording pending review and no grades.
+
+```python
+from conversation_eval import scorecard
+
+records = []
+for case in suite["cases"]:
+    if case["split"] == "development":
+        turns = [{"id": turn["id"], "review": "pending"} for turn in case["turns"]]
+        run = {"case": case, "turns": turns, "status": "captured_requires_review"}
+        records.append((run, None))
+
+candidate = scorecard(records)
+language = candidate["language_all"]
+print("Unknown language verdicts:", language["unknown"], "of", language["planned"])
+print("Naturalness ratings:", candidate["quality"]["naturalness"]["rated"])
+```
+
+```text
+Unknown language verdicts: 12 of 12
+Naturalness ratings: 0
+```
+
+With no reviewed replies, you can't conclude that the revised prompt fixed the language error.
 
 Read language consistency, requested switches, delivery of product facts and voice quality separately. If the total error count falls, check the results for each language. The candidate could still be worse for an Arabic-speaking caller.
 

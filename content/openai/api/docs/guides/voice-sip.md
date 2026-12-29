@@ -444,6 +444,14 @@ These `realtime.call.incoming` handlers accept an incoming call and greet the ca
 
 
 
+Install the webhook server dependencies with `python -m pip install openai flask requests "websockets>=14"`. Set `OPENAI_API_KEY` and `OPENAI_WEBHOOK_SECRET` before starting Flask.
+
+
+
+
+
+
+
 For the Ruby example, set the `OPENAI_API_KEY` and `OPENAI_WEBHOOK_SECRET`
 environment variables, then install the required dependencies with
 `gem install openai webrick async-websocket`.

@@ -10,7 +10,7 @@ Start with a local simulation of a supplier purchase. Then follow the same x402 
 
 ## Run the example locally
 
-Use Python 3.12 and [uv](https://docs.astral.sh/uv/). The project supports Python 3.11 through 3.13. The first `uv run` resolves dependencies and creates the environment because this example has no committed lockfile. From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/AWS/controlled_agentic_commerce_with_agentcore_payments/purchase.py).
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/). The project supports Python 3.11 through 3.13. The first `uv run` resolves dependencies and creates the environment because this example has no committed lockfile. From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/partners/AWS/controlled_agentic_commerce_with_agentcore_payments/purchase.py).
 
 ```bash
 cd examples/partners/AWS/controlled_agentic_commerce_with_agentcore_payments
@@ -52,7 +52,7 @@ The application is the boundary between the model and the payment infrastructure
 
 ## 1. Set up the supplier research example
 
-Open [purchase.py](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/AWS/controlled_agentic_commerce_with_agentcore_payments/purchase.py) to follow how the runner sets up the supplier, merchant and approval. The [application package](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/AWS/controlled_agentic_commerce_with_agentcore_payments/src/agentic_commerce/) implements the policy checks and payment adapters. Both the agent and the direct Responses example use the same local merchant and payment policy.
+Open [purchase.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/partners/AWS/controlled_agentic_commerce_with_agentcore_payments/purchase.py) to follow how the runner sets up the supplier, merchant and approval. The [application package](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/partners/AWS/controlled_agentic_commerce_with_agentcore_payments/src/agentic_commerce/) implements the policy checks and payment adapters. Both the agent and the direct Responses example use the same local merchant and payment policy.
 
 ## 2. Defining supplier requests and spending limits
 
@@ -214,7 +214,7 @@ The connected supplier research workflow uses a Bedrock-hosted OpenAI model, Age
 
 *The local simulation and AWS testnet workflow share the same application controls. AgentCore Payments provides bounded payment sessions in the connected environment.*
 
-The original validation used `bedrock-agentcore==1.18.1` on August 10, 2026. The [project dependencies](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/AWS/controlled_agentic_commerce_with_agentcore_payments/pyproject.toml) now specify a newer SDK. Recheck the preview API and supported AWS Regions before a live run. This example covers testnet payments only.
+The original validation used `bedrock-agentcore==1.18.1` on August 10, 2026. The [project dependencies](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/partners/AWS/controlled_agentic_commerce_with_agentcore_payments/pyproject.toml) now specify a newer SDK. Recheck the preview API and supported AWS Regions before a live run. This example covers testnet payments only.
 
 Keep every live gate disabled until the merchant, amount, network, asset,
 wallet provider, payment instrument, and short-lived session are reviewed.

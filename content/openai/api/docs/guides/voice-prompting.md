@@ -2213,6 +2213,8 @@ This approach reduces the model’s cognitive load, making it easier for it to h
 Build the conversation state
 
 ```typescript
+import type { RealtimeClientEvent } from "openai/resources/realtime/realtime";
+
 type State = "verify" | "resolve";
 const transitions: Record<State, State[]> = {
   verify: ["resolve"],

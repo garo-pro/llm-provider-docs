@@ -33,7 +33,7 @@ For the purposes of this exercise we need to prepare a couple of things:
 
 1. Hologres cloud server instance.
 2. The 'psycopg2-binary' library to interact with the vector database. Any other postgresql client library is ok.
-3. An [OpenAI API key](https://beta.openai.com/account/api-keys).
+3. An [OpenAI API key](https://platform.openai.com/api-keys).
 
 
 
@@ -53,7 +53,7 @@ This notebook obviously requires the `openai` and `psycopg2-binary` packages, bu
 
 The OpenAI API key is used for vectorization of the documents and queries.
 
-If you don't have an OpenAI API key, you can get one from [https://beta.openai.com/account/api-keys](https://beta.openai.com/account/api-keys).
+If you don't have an OpenAI API key, you can get one from [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys).
 
 Once you get your key, please add it to your environment variables as `OPENAI_API_KEY`.
 

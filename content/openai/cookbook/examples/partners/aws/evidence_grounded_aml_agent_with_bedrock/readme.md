@@ -8,7 +8,7 @@ An alert starts an investigation. It does not prove wrongdoing. The model propos
 
 ## Run the example locally
 
-Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/partners/AWS/aml_review.py).
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/partners/AWS/aml_review.py).
 
 ```bash
 cd examples/partners/AWS

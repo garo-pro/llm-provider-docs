@@ -28,7 +28,7 @@ Use WebSockets when your server already receives raw audio, such as Twilio Media
 
 ## Create a browser WebRTC session
 
-For browser apps, create a short-lived client secret on your server. Don't expose your standard API key in the browser.
+For browser apps, create a short-lived client secret on your server. Keep your standard API key on the server. In your Express app, enable `express.json()` and authenticate each request before it reaches the `POST /session` handler. Replace `hashed-user-id` with a stable hash of the signed-in user's ID.
 
 Create a translation client secret
 
@@ -56,6 +56,7 @@ app.post("/session", async (req, res) => {
     }
   );
 
+  res.set("Cache-Control", "no-store");
   res.status(response.status).json(await response.json());
 });
 ```
@@ -66,11 +67,16 @@ In the browser, capture audio, create a peer connection, and post the SDP offer 
 Connect a browser translation call
 
 ```typescript
-const { value: clientSecret } = await fetch("/session", {
+const tokenResponse = await fetch("/session", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ targetLanguage: "es" }),
-}).then((response) => response.json());
+});
+if (!tokenResponse.ok) {
+  throw new Error("Token request failed: " + tokenResponse.status);
+}
+const { value: clientSecret } = await tokenResponse.json();
+if (!clientSecret) throw new Error("Missing client secret");
 
 const sourceStream = await navigator.mediaDevices.getUserMedia({
   audio: true,
@@ -84,6 +90,9 @@ translatedAudio.autoplay = true;
 pc.ontrack = ({ streams }) => {
   translatedAudio.srcObject = streams[0];
 };
+
+const subtitles = document.createElement("p");
+document.body.append(subtitles);
 
 const events = pc.createDataChannel("oai-events");
 events.onmessage = ({ data }) => {
@@ -142,7 +151,7 @@ Before running this example, install `websocket-client` and `sounddevice` for Py
 
 
 
-Before running this example, install `openai` and `async-websocket` for Ruby (`gem install openai` and `gem install async-websocket`).
+Install the Ruby dependencies with `gem install openai async-websocket base64`. If you use Bundler, include all three gems in your `Gemfile`.
 
 
 
@@ -433,6 +442,14 @@ end
 
 
 Listen for translated audio and transcripts:
+
+
+
+
+Provide two callbacks in your app. In `playPcm16`, decode the base64-encoded audio and play mono PCM16 at 24 kHz. In `updateSourceTranscript`, append each text delta to the source transcript.
+
+
+
 
 Listen for translated audio and transcripts
 

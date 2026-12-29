@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-29T07:49:37.316590Z",
+    "fetch_date": "2026-12-29T18:23:26.275074Z",
     "section": "all"
   },
   "items": [
@@ -9697,8 +9697,8 @@
       "url": "https://code.claude.com/docs/en/desktop-ios-simulator",
       "status": "success",
       "path": "anthropic/en/docs/claude-code/desktop-ios-simulator.md",
-      "sha256": "0bdcb1e6e9dcacd612d22667d80d519c6a38fba30d0e052506b555e490f77627",
-      "size": 26842
+      "sha256": "ff8b868b66ffe9946cab519c70b226fa3e3a6df7a09bf0dac756c1d357b44c86",
+      "size": 26641
     },
     {
       "url": "https://code.claude.com/docs/en/vs-code",
@@ -10362,8 +10362,8 @@
       "url": "https://code.claude.com/docs/en/sandbox-admin-config",
       "status": "success",
       "path": "anthropic/en/docs/claude-code/sandbox-admin-config.md",
-      "sha256": "1b7bc98ea7da2c1a0347ac56efd9fd56e59aa471bf6b531f5f08ca6ee46b596a",
-      "size": 18172
+      "sha256": "8faa94ece801746f7f49a3e2cad540dad1b240b7434dfcfa71b13ac4c021c6fc",
+      "size": 18364
     },
     {
       "url": "https://code.claude.com/docs/en/third-party-integrations",
@@ -10572,8 +10572,8 @@
       "url": "https://code.claude.com/docs/en/settings-reference",
       "status": "success",
       "path": "anthropic/en/docs/claude-code/settings-reference.md",
-      "sha256": "004163a3213075be9f8140c1526a6145fde6de78d563873ad78846dee8637cbf",
-      "size": 503435
+      "sha256": "dfa75c4ae85f5602f397cfabc2d9370905f453160bcbab7f41bcd814d204773a",
+      "size": 503448
     },
     {
       "url": "https://code.claude.com/docs/en/settings-example",
@@ -24525,6 +24525,13 @@
       "path": "anthropic/support/19151300-get-started-with-claude-3d-builds.md",
       "sha256": "102de8e81f6e1ec05361c93c435af5d61cd55c82faa43c80d3ae7181dc4df933",
       "size": 6598
+    },
+    {
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "status": "success",
+      "path": "anthropic/support/19289096-removing-a-fraud-prevention-test-from-claude.md",
+      "sha256": "a46be2f235bd7661611cc68f26ed46994b3c5f4e8d7ba3277f54acd118bf6201",
+      "size": 6083
     },
     {
       "url": "https://claude.com/docs/build/overview",
@@ -38600,7 +38607,7 @@
       "url": "https://developers.openai.com/api/training/gpt-live",
       "status": "success",
       "path": "openai/api/training/gpt-live.md",
-      "sha256": "3fd1d121611c929598f563a2fca98b6ed00aa65a7019b0414193a53f72044ead",
+      "sha256": "de73a673c6e48037e16f4bbed9a1bc94e8c7b410cac3cd4e3603923402b6876c",
       "size": 217074
     },
     {
@@ -42877,8 +42884,8 @@
       "url": "https://developers.openai.com/api/docs/guides/realtime",
       "status": "success",
       "path": "openai/api/docs/guides/realtime.md",
-      "sha256": "f15fd3d298da1098b06405fe645213a50a3c788cb31aae8e82fecb1be740b323",
-      "size": 9182
+      "sha256": "10393af9a70c7f023c89e2e1ade37083cbff0526fa86569c3f1c1388e1ec91d1",
+      "size": 10702
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/custom-mcp-server",
@@ -42975,8 +42982,8 @@
       "url": "https://developers.openai.com/api/docs/guides/voice-webrtc",
       "status": "success",
       "path": "openai/api/docs/guides/voice-webrtc.md",
-      "sha256": "95516eef515e86d8b0a4e9dd73ff15e204acbe49ed4bd4605eaa23bad21bb388",
-      "size": 79200
+      "sha256": "d421b4e7dbb4e61f3025bd36b93a8753ac7be52483369f74db10b71feed0c7b4",
+      "size": 79873
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/health-alerts",
@@ -42989,8 +42996,8 @@
       "url": "https://developers.openai.com/api/docs/guides/realtime-transcription",
       "status": "success",
       "path": "openai/api/docs/guides/realtime-transcription.md",
-      "sha256": "f8d1691a98c1ed9c30c7d18f60b8cbd1ba8878eba915a99dabe8391ac406cc80",
-      "size": 69541
+      "sha256": "7fdd0add71e3f6c84fc5a8292435dff0b892314a69304c9e7d9a5770732f0015",
+      "size": 71414
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/tools-computer-use",
@@ -43003,8 +43010,8 @@
       "url": "https://developers.openai.com/api/docs/guides/realtime-webrtc-warp",
       "status": "success",
       "path": "openai/api/docs/guides/realtime-webrtc-warp.md",
-      "sha256": "60159918ac807cb20954c0c6ce55b0347d2731389b9200ec350467d87a16ee38",
-      "size": 27674
+      "sha256": "3baa03061a301a9beff1250c28a02c65d3dace7019913c66811525adb51f8c83",
+      "size": 27936
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/video-generation",
@@ -43031,8 +43038,8 @@
       "url": "https://developers.openai.com/api/docs/guides/realtime-translation",
       "status": "success",
       "path": "openai/api/docs/guides/realtime-translation.md",
-      "sha256": "b7f6104d8156aa1fe099371e5f550a9d74934f3d09cb767d9055e6f6ce39368b",
-      "size": 26666
+      "sha256": "9b99da3b801cbb535ac4ca9b87b79d259b579f322d6d8250102c14277b5fe8bb",
+      "size": 27348
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/code-generation",
@@ -43059,8 +43066,8 @@
       "url": "https://developers.openai.com/api/docs/guides/voice-server-controls",
       "status": "success",
       "path": "openai/api/docs/guides/voice-server-controls.md",
-      "sha256": "82348a065e3ac005dcd495c43e0f9062a18e863447e99394a40f1d1b8cea3a59",
-      "size": 34808
+      "sha256": "6fbc3e8633ef4d30f3bb1625aa89e9e108049683a25f9a081ffcd5e4aef02f1b",
+      "size": 35136
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/conversation-state",
@@ -43080,8 +43087,8 @@
       "url": "https://developers.openai.com/api/docs/guides/voice-prompting",
       "status": "success",
       "path": "openai/api/docs/guides/voice-prompting.md",
-      "sha256": "0fd46d06b3abdb33321394882de0738128dda7b54fd76a87ac8a0cdd0b4f1ef5",
-      "size": 114854
+      "sha256": "2453c338444aa69d5094378318fe580e3d78c784ffe5ee4a4e9cccd6b8a4b76a",
+      "size": 114934
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/organization-blocking",
@@ -43164,8 +43171,8 @@
       "url": "https://developers.openai.com/api/docs/guides/realtime-conversations",
       "status": "success",
       "path": "openai/api/docs/guides/realtime-conversations.md",
-      "sha256": "f54d3264cd1e9bf2c8f02cce2d896f3cccf4af53cf2f6ae8234834f3a8666e76",
-      "size": 102927
+      "sha256": "7688fccf296abca52641ba148dc6033c925d1d3b824e22793a1ad419e6cd4683",
+      "size": 103594
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/latest-model",
@@ -43353,8 +43360,8 @@
       "url": "https://developers.openai.com/api/docs/guides/reasoning",
       "status": "success",
       "path": "openai/api/docs/guides/reasoning.md",
-      "sha256": "26df0d5d3de6abe8befc9fcc7412261d733973c321d3b5977a93391ddabf14be",
-      "size": 82802
+      "sha256": "f256bcfd0e6dc68993f80a767a056c93cb004454eff3fe4aeb5f832a5606aa4c",
+      "size": 83229
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/voice-latency-cost",
@@ -43416,8 +43423,8 @@
       "url": "https://developers.openai.com/api/docs/guides/voice-sip",
       "status": "success",
       "path": "openai/api/docs/guides/voice-sip.md",
-      "sha256": "2f73944718927d1c550bc733bb3a3de5ecd2fdb25ec31f913385fb6adcda3a04",
-      "size": 44392
+      "sha256": "6d70244c0265c08a863dd1060af1eb914a0650f4bd2edb7a78282c9a2d506fc2",
+      "size": 44580
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/model-selection",
@@ -43486,8 +43493,8 @@
       "url": "https://developers.openai.com/api/docs/guides/voice-websockets",
       "status": "success",
       "path": "openai/api/docs/guides/voice-websockets.md",
-      "sha256": "bbf8c1e2023144bfb5650b7196994d390390dd0dc36096efe3b3eb97bb0ae13b",
-      "size": 38541
+      "sha256": "a1e1680042a6afd63cec58b963882e4b9ca7c0c04e8cdea6ce442085f0c6c9cc",
+      "size": 38597
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/tools",
@@ -43752,8 +43759,8 @@
       "url": "https://developers.openai.com/api/docs/guides/text-to-speech",
       "status": "success",
       "path": "openai/api/docs/guides/text-to-speech.md",
-      "sha256": "a1ab384d5caf295f125535265d6f8ddbe349c7331951ec7c731cca5598f9af6a",
-      "size": 29278
+      "sha256": "15f7b3ac8e14fe735fa5091e47968ae377c08919e822eb2d0ec3ad20c9d56cf9",
+      "size": 29644
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/realtime-vad",
@@ -43899,8 +43906,8 @@
       "url": "https://developers.openai.com/api/docs/guides/voice-agents",
       "status": "success",
       "path": "openai/api/docs/guides/voice-agents.md",
-      "sha256": "ddd9ba4797621ed14ee3cc2f4e6eb0dbf38735a1d5c6318ba50b0eea5d5fdb5f",
-      "size": 10142
+      "sha256": "819d873f5ea83ac97efcbd52521b006d7297ee15ff15210420149912f13aa2c0",
+      "size": 10301
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/custom-voices",
@@ -44214,7 +44221,7 @@
       "url": "https://developers.openai.com/api/docs/guides/agents-api/overview",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/overview.md",
-      "sha256": "efeb83a8bbf84be78e74390d0c2bc4710e7bdc5f1d67012043579b01bf0c3d9b",
+      "sha256": "a3d27d7e9437f4eec4eb0eef4791091c628a4953a08d88150a6364ef88ee4aa6",
       "size": 15682
     },
     {
@@ -44452,7 +44459,7 @@
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/lifecycle.md",
-      "sha256": "12688d8ade007e97806dd3d111df4e15581a5ab2f27702b50cf2685b38932d61",
+      "sha256": "381ecd5de4228ed2e489a40f452e356e6fa376cbce12eb096df11fb20772bbe9",
       "size": 6747
     },
     {
@@ -44487,70 +44494,70 @@
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/cloudflare",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/cloudflare.md",
-      "sha256": "50dcaeedc0728beb100a7491631a916d0547d20142456c3bd0c3ca27476bbede",
+      "sha256": "b24c34dc5b7f691818d0bfc5a9a81142ac4c21a1ea7c3f1f9ac897ecbdf6a186",
       "size": 13688
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/daytona",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/daytona.md",
-      "sha256": "585d1d0047952fe878967465d857dcb28b2b01d3a8131271cab03808d0763177",
+      "sha256": "47cf29c09587c49c37f61a28d539561fd90f174204327d4c39389e2a566e5fd5",
       "size": 4357
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/digitalocean",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/digitalocean.md",
-      "sha256": "20cc781b86fee864c629305f9a51611d032da8f6237db806b8bcfea7bd55469c",
+      "sha256": "eb87f56fb0b90988fef513d854a444fe0ded7ff54207593eecae1d77d4d93e77",
       "size": 10928
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/e2b",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/e2b.md",
-      "sha256": "934824449a336ee0838715af9dc05418ce5fcc8e4c74fed9c0f36db305fb861e",
+      "sha256": "026d0ed6b371c262c3a8cfdf62bd991985cacf60f357507c3ce76c911deaca7c",
       "size": 3136
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/databricks",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/databricks.md",
-      "sha256": "eb1746b7cac9b43535f340d1f25aec9c3255db68e431c6785756fc5ef637bb31",
+      "sha256": "73f9a093632ba796b0217a843ce511d16f69f5a8dac18797485b2ad79d869f1e",
       "size": 2323
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/oci",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/oci.md",
-      "sha256": "1a5300af572b969cd83ef5c6adc061446f530af57b6b3026353008c40bdfcb8c",
+      "sha256": "87bd16082d13033d05ac36f46883d23474b78e38ec4fbf5af1a92ad7befc0366",
       "size": 5692
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/blaxel",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/blaxel.md",
-      "sha256": "882bf40177b5d07b1bcef951a280ae78796072174c6f24d0fb888970a4de8c1c",
+      "sha256": "4beb35d22735c19c238500fbd30fbde7eeba8944981b3eb66eba8c22384d090f",
       "size": 4095
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/aws",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/aws.md",
-      "sha256": "8d1b6b6d6ffcf437833893b9d50d284181000c7a90021b89852bbe943d9a3649",
+      "sha256": "05fe1cdd48c3f845ad773e33c937ab5bead10e1cf422fb9043a4026865fd47cd",
       "size": 16373
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/modal",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/modal.md",
-      "sha256": "194f29b27a49782e8695e3251fa302fe82da5211809e85330de190f6d74b2d59",
+      "sha256": "d1d7d7872ef7892b56266c8abfc20afdb12fab73b74108c1a95fd9f78f0e2eb4",
       "size": 2762
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/vercel",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/vercel.md",
-      "sha256": "bca406791cfed0444a1796869f3549a45cbdfce8b722c7f24dedf4c4bfce80c0",
+      "sha256": "ecf17d06d017bccd8244c2dbaf1d5ab5d34d78224dfaafe12069abd00a4cd63e",
       "size": 3060
     },
     {
@@ -44669,7 +44676,7 @@
       "url": "https://developers.openai.com/api/training/gpt-live/8-evaluating-gpt-live",
       "status": "success",
       "path": "openai/api/training/gpt-live/8-evaluating-gpt-live.md",
-      "sha256": "9c7a271ee4f4e6086c3a091e061f6d57430b9984484b9a7a6103548aa91595c0",
+      "sha256": "67b2c1603c9b673e74c4ce27001125679c620fd61d65a8001334ef546733270d",
       "size": 10628
     },
     {
@@ -45922,8 +45929,8 @@
       "url": "https://developers.openai.com/cookbook/articles/text_comparison_examples",
       "status": "success",
       "path": "openai/cookbook/articles/text_comparison_examples.md",
-      "sha256": "0ec89d8a9e08a281955ababdeb6e2f4635cc12c45e10c236c116c0fb128a98f3",
-      "size": 4373
+      "sha256": "039cd669fe139eb439073206e2c0ff12b101e5d1b50a41cb876118b76175e341",
+      "size": 4383
     },
     {
       "url": "https://developers.openai.com/cookbook/articles/what_is_new_with_dalle_3",
@@ -45971,8 +45978,8 @@
       "url": "https://developers.openai.com/cookbook/examples/embedding_long_inputs",
       "status": "success",
       "path": "openai/cookbook/examples/embedding_long_inputs.md",
-      "sha256": "afacf5b36c8895e79f5efacca013a2140486102fda00710b55d734b0ebf8c8c1",
-      "size": 7122
+      "sha256": "142a0aa41b777f902d9c585bd70fa60e95bad2f9fd3e033fed6369611a7d98e2",
+      "size": 7132
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/using_tool_required_for_customer_service",
@@ -46279,8 +46286,8 @@
       "url": "https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken",
       "status": "success",
       "path": "openai/cookbook/examples/how_to_count_tokens_with_tiktoken.md",
-      "sha256": "8fb6d088224b71b4dc221cdfd382a525d9962b556a3e74948b329cb564e948f5",
-      "size": 21156
+      "sha256": "c8945452f22bbe033886e248d1f0183ce8bd6c4e93ff03effc721db4bb3221dc",
+      "size": 21160
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/batch_processing",
@@ -46377,8 +46384,8 @@
       "url": "https://developers.openai.com/cookbook/examples/speech_transcription_methods",
       "status": "success",
       "path": "openai/cookbook/examples/speech_transcription_methods.md",
-      "sha256": "6c164b817db6f8c7a3a97c636c2ac63f9c6269b843a980044111da6bbce2155a",
-      "size": 459596
+      "sha256": "76e3cebe018d011c67fcbf3d40a8d7f7d5d99319cdb527b29d169409cc132f5b",
+      "size": 459609
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/realtime_out_of_band_transcription",
@@ -46510,8 +46517,8 @@
       "url": "https://developers.openai.com/cookbook/examples/how_to_stream_completions",
       "status": "success",
       "path": "openai/cookbook/examples/how_to_stream_completions.md",
-      "sha256": "82f885dfca925cb2704f0fbc5c4b4cae3389ebf0bde3f0f9fd779971090e8b48",
-      "size": 26485
+      "sha256": "8cfaba809f4c569c7469dbd418600e88bff46802b80e0971a29f77451293f1ab",
+      "size": 26483
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/function_calling_with_an_openapi_spec",
@@ -46633,6 +46640,13 @@
       "size": 18586
     },
     {
+      "url": "https://developers.openai.com/cookbook/examples/csv_insights_skill/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/csv_insights_skill/readme.md",
+      "sha256": "0034b1dae4414e77f4af13b2fe37d9e41a679a6958b1c5eb55bb71f87204309e",
+      "size": 7898
+    },
+    {
       "url": "https://developers.openai.com/cookbook/examples/dalle/how_to_create_dynamic_masks_with_dall-e_and_segment_anything",
       "status": "success",
       "path": "openai/cookbook/examples/dalle/how_to_create_dynamic_masks_with_dall-e_and_segment_anything.md",
@@ -46643,8 +46657,8 @@
       "url": "https://developers.openai.com/cookbook/examples/dalle/image_generations_edits_and_variations_with_dall-e",
       "status": "success",
       "path": "openai/cookbook/examples/dalle/image_generations_edits_and_variations_with_dall-e.md",
-      "sha256": "36d77a416813eb0f0e97d8d79200bcee68ea95cd77c94db0250acee61c72879f",
-      "size": 12266
+      "sha256": "af1e982acfce729a4e5294885032aeda29b7ed400a0cfd5ae7af794c352a8dd9",
+      "size": 12386
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/azure/chat_with_your_own_data",
@@ -46769,8 +46783,15 @@
       "url": "https://developers.openai.com/cookbook/examples/agent_optimization/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agent_optimization/readme.md",
-      "sha256": "673af4c4ced0d0c07d7f0c87782a00db653b6d9f51f4b9d008422a48da964839",
+      "sha256": "20ec41773e7b3665a1e54458abd323cc8477d534579a72745d72dbb4c079c935",
       "size": 12080
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/completions_usage_api/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/completions_usage_api/readme.md",
+      "sha256": "fdcdabfe081dd0c1fa912c677c83d946696d43f4383ebbc5ba0fcfa1cf4a82a4",
+      "size": 12239
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agentkit/agentkit_walkthrough",
@@ -46860,15 +46881,15 @@
       "url": "https://developers.openai.com/cookbook/examples/fine-tuned_qa/olympics-2-create-qa",
       "status": "success",
       "path": "openai/cookbook/examples/fine-tuned_qa/olympics-2-create-qa.md",
-      "sha256": "764e99f2b80ef159d04658075120c9a7fe9bf4ded8c3d295a99a3c62d7e7cb95",
-      "size": 22400
+      "sha256": "08576a9b58599e8064a912983a27079941e791f493a6a5f7ffa4d058bca2859b",
+      "size": 22407
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/fine-tuned_qa/olympics-3-train-qa",
       "status": "success",
       "path": "openai/cookbook/examples/fine-tuned_qa/olympics-3-train-qa.md",
-      "sha256": "87b7516c76bc89f35c0d2ae58e14a1b84526317602622451422ffc3cd4d7913c",
-      "size": 15942
+      "sha256": "39e56c982cd345cb6df0991803a16aa35da0d26c2b538301d41812fae8b82a00",
+      "size": 15971
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/fine-tuned_qa/ft_retrieval_augmented_generation_qdrant",
@@ -46972,7 +46993,7 @@
       "url": "https://developers.openai.com/cookbook/examples/gpt_live_guardrails/readme",
       "status": "success",
       "path": "openai/cookbook/examples/gpt_live_guardrails/readme.md",
-      "sha256": "a57cf61439ab2b395989b4f01231052b932ec7ce34a58a0dcf796e2b977f6fee",
+      "sha256": "59829cb5cadf441d7b7097665c191418527d16958ee545c0d21ee2a742f1e9ef",
       "size": 19408
     },
     {
@@ -46988,6 +47009,13 @@
       "path": "openai/cookbook/examples/object_oriented_agentic_approach/secure_code_interpreter_tool_for_llm_agents.md",
       "sha256": "1ba83e9ecf251e0ab095795d66a714d4f9025bcb44451869ffb8aff3eb884c0b",
       "size": 35319
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/harmony_response_format/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/harmony_response_format/readme.md",
+      "sha256": "4e4f1725619cac6eba9cc2a70666d966a99568a15aa712cee94e60a60b0fa5a2",
+      "size": 23512
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/mcp/databricks_mcp_cookbook",
@@ -47035,8 +47063,8 @@
       "url": "https://developers.openai.com/cookbook/examples/o1/using_reasoning_for_routine_generation",
       "status": "success",
       "path": "openai/cookbook/examples/o1/using_reasoning_for_routine_generation.md",
-      "sha256": "97cc9eb368d6956317c04869d45b05164cfda4d3e997f2e9cc1a41d850b7aac0",
-      "size": 31669
+      "sha256": "384c98ed8d4101a47af17ecfd3ab1d7770701c74f943d3291bd83078ddf7c8c6",
+      "size": 31662
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/o1/using_reasoning_for_data_validation",
@@ -47056,8 +47084,22 @@
       "url": "https://developers.openai.com/cookbook/examples/responses/run_budget/readme",
       "status": "success",
       "path": "openai/cookbook/examples/responses/run_budget/readme.md",
-      "sha256": "e8d7a478b33e5383885474431b102d6c9c2a5c0e41bbbacd09bcd03bdba0f02f",
+      "sha256": "3e12cda6de80c54786abfdbf375dd6a565fff425895c7597b6c8b96d9690b645",
       "size": 11259
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/gpt-oss/fact_checker/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/gpt-oss/fact_checker/readme.md",
+      "sha256": "fb87069eb0a5f5d2a24a658b2db28c2ce62cb381c3c15376db17b2c4784b7519",
+      "size": 4827
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/gpt-oss/fine_tuning/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/gpt-oss/fine_tuning/readme.md",
+      "sha256": "b471e7246435e3075565150e7a7d0e3840352d66cd601374a19a51e27d4961c1",
+      "size": 7849
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/deep_research_api/how_to_build_a_deep_research_mcp_server/readme",
@@ -47065,6 +47107,34 @@
       "path": "openai/cookbook/examples/deep_research_api/how_to_build_a_deep_research_mcp_server/readme.md",
       "sha256": "92c61b2d36a9c7f1c34ac4111cf2be7f042a0afc7af0db10f99de2657922efed",
       "size": 4365
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/evals/realtime_evals/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/evals/realtime_evals/readme.md",
+      "sha256": "a53cb767689f5423719c8c5e8ae897dfa13a37ceb4bbf68285efc4380f83ead0",
+      "size": 18091
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/evals/imagegen_evals/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/evals/imagegen_evals/readme.md",
+      "sha256": "cdfd17468c18758237e2e89d7ac2bacd4b49cc8116a4c43ce41ffd75d2b55df5",
+      "size": 11587
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/context_personalization/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/agents_sdk/context_personalization/readme.md",
+      "sha256": "93dcbabc522ae1aca60369512d623d31e09f0fa5a85b6b8ee4c624e7ec7c0665",
+      "size": 9436
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/computer_use_with_daytona/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/agents_sdk/computer_use_with_daytona/readme.md",
+      "sha256": "f0c61c4f54b6312f5aa53060e8e9bc383775089aad092f336a1868bd7f9b6bc4",
+      "size": 9220
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/multi-agent-portfolio-collaboration/multi_agent_portfolio_collaboration",
@@ -47077,43 +47147,78 @@
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/migrate-from-claude-agent-sdk/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/migrate-from-claude-agent-sdk/readme.md",
-      "sha256": "e6df2c822d1f41154090851b091653ff3b9012f2e136613dcf893d07aa5f4526",
+      "sha256": "8e896557031c36da93ee532de5123e59739a9adf91b1263d8787065a6808909d",
       "size": 13898
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/deployment_manager/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/deployment_manager/readme.md",
-      "sha256": "3f8ac927fc041784a3b37809a06289e0017cb211654e425c0151a1c364cd3e61",
+      "sha256": "0070bd6fca9f7493e304b00fed5f09861cf0bfa830dc0182a269c2fa5a74b305",
       "size": 11163
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/session_memory/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/agents_sdk/session_memory/readme.md",
+      "sha256": "8164c43eda371a9fba020488c6d27c233d1afa50e96a4bf49f0a9554a61f13e8",
+      "size": 11505
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/tool_recovery/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/tool_recovery/readme.md",
-      "sha256": "8b9157cb449fae03c3c03b31a762f7d5ce6edf9e2beb8f7dd1644868d0ed2f48",
+      "sha256": "f703903b6e2a877eae89ae71f81a7724b6eb39555df724a347013e13e74cb3f3",
       "size": 6421
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/evidence_review/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/agents_sdk/evidence_review/readme.md",
+      "sha256": "cbe10bd86cbf664e6d5f28ce9b230c11057b15ac61b6dafc861b3c711ca7d757",
+      "size": 8229
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/agent_improvement/readme.md",
-      "sha256": "990dad21c326062ffd201cbe31fe071259cf0dd0c32ac2ce740529ada054a39a",
+      "sha256": "fefbd66306b56474525ea088f04e0333d25287d66f4b7993d46acba4b8dbd8d8",
       "size": 11018
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/security_scanners/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/agents_sdk/security_scanners/readme.md",
+      "sha256": "5f736a6a9527921732f4fdd6517d64411ce86e69937abea0ee391d6078bd058c",
+      "size": 9476
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/sandboxed-code-migration/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/sandboxed-code-migration/readme.md",
-      "sha256": "e92fc8e15b6e37007d05f613da959c1d72e4e4ad981bbef5365bc542f30cd977",
+      "sha256": "05650568db35a73a99fbfb8c2da5b0412d89a464755f1c94756dae0565f5e8b8",
       "size": 9435
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/guides/agent_prompt_comparison/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/agents_sdk/agent_improvement/guides/agent_prompt_comparison/readme.md",
+      "sha256": "2085706826e1cd46fa3a12392c8bd0864d3398eaf4b5311607655c23cb19a877",
+      "size": 7366
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/guides/agent_improvement_loop/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/agents_sdk/agent_improvement/guides/agent_improvement_loop/readme.md",
+      "sha256": "bc578174be32d7dca497b3bb7a33064c681057f2b50acf769ba07b5bf2cf4b71",
+      "size": 32443
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/evaluation/use-cases/web-search-evaluation",
       "status": "success",
       "path": "openai/cookbook/examples/evaluation/use-cases/web-search-evaluation.md",
-      "sha256": "4307e577784660ad437d806ed54ca88af3f5ae924e89af589006f32c54efc8f8",
-      "size": 13976
+      "sha256": "e79d729961070484111b31e7437b69e8668213308bedaa198e83a7041aba2b39",
+      "size": 13983
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/evaluation/use-cases/mcp_eval_notebook",
@@ -47177,6 +47282,27 @@
       "path": "openai/cookbook/examples/evaluation/use-cases/evalsapi_audio_inputs.md",
       "sha256": "891a713301727729a15dec23df8185103d5d821e6825e8c5bc738ed41f91853b",
       "size": 14209
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/evaluation/promptfoo_migration/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/evaluation/promptfoo_migration/readme.md",
+      "sha256": "cb917b49aec57d4f50c18047c716a585491377df0083c52971e07afd3fb6f0fd",
+      "size": 6755
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/chatgpt/chatgpt_prompt_guide/readme.md",
+      "sha256": "161c9da82261b8b3a6a2feca682768122f266e778a5e5b86b48c9a8d08ab550e",
+      "size": 26006
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/chatgpt/workspace_agents/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/chatgpt/workspace_agents/readme.md",
+      "sha256": "27ae4247b1cd06036e7ead175e8b0290d1c79639011ea402165ca0ea3bf50ec5",
+      "size": 18988
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/chatgpt/compliance_api/logs_platform",
@@ -47385,8 +47511,15 @@
       "url": "https://developers.openai.com/cookbook/examples/chatgpt/daily_usage_limits/readme",
       "status": "success",
       "path": "openai/cookbook/examples/chatgpt/daily_usage_limits/readme.md",
-      "sha256": "76926f4275ea8c40c1b8804985afb9878a7c804b692c87bedc717165227f3c52",
+      "sha256": "511a96b9df8e9145947a3342f79f0da20428b9214e3fc9fb0b0b8be85c384625",
       "size": 14414
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/chatgpt/sharepoint_site_access/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/chatgpt/sharepoint_site_access/readme.md",
+      "sha256": "0a8ab55b4aa7839cd1885c8bdc5be2b5ca5490ae80cdab89f65899c037d5a1fe",
+      "size": 8805
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/chatgpt/rag-quickstart/gcp/getting_started_with_bigquery_vector_search_and_openai",
@@ -47413,8 +47546,57 @@
       "url": "https://developers.openai.com/cookbook/examples/decisions/product_content_review/readme",
       "status": "success",
       "path": "openai/cookbook/examples/decisions/product_content_review/readme.md",
-      "sha256": "81e1c0fa9ceaa4195602f9ef82faf12904151073567e011fc08c0f9c7aeeae10",
+      "sha256": "ab536adb31a45676d6f9740ebf28150ba774995e1dc17e91d246ecb7b3d69f4b",
       "size": 11846
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/audio/transcription_migration/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/audio/transcription_migration/readme.md",
+      "sha256": "d719f5802bc8c38299bda4bc6871ba7c109e7139083d8e842489909c212a2b9b",
+      "size": 13241
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/audio/speaker_aware_meeting_intelligence/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/audio/speaker_aware_meeting_intelligence/readme.md",
+      "sha256": "1f7e1d65620ac8c77f74f338501868236c773670672673d629b7ff75b3eb92cd",
+      "size": 8682
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/audio/diarization/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/audio/diarization/readme.md",
+      "sha256": "0e95297a3d117988fbd4e4d1546e31bb078b558de08593ad785c29c75034e5cd",
+      "size": 10348
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/audio/sop_voice_workflows/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/audio/sop_voice_workflows/readme.md",
+      "sha256": "b00233e8915b601c8ef57e82aff853d60f288def3d8f7c806b1e87d1f2edf3c2",
+      "size": 40931
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/audio/duplex_voice_agent_evaluation/readme.md",
+      "sha256": "f2cd833d9399a76731a7b381129410fbfc1fed81d93c7b1191e844a1fb89faee",
+      "size": 98826
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning/guides/voice-tuning/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/audio/audio_understanding_voice_tuning/guides/voice-tuning/readme.md",
+      "sha256": "ed54907ae00edbe8f85f6fe01edf1af331763d7160225682cdeed346c39dcdd1",
+      "size": 12303
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning/guides/conversation-evaluation/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/audio/audio_understanding_voice_tuning/guides/conversation-evaluation/readme.md",
+      "sha256": "44763892e6f7d5ba242261ce5447971fed6618067c9d0ee563f97b7397a91455",
+      "size": 31652
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/typesense/readme",
@@ -47455,8 +47637,8 @@
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/tair/getting_started_with_tair_and_openai",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/tair/getting_started_with_tair_and_openai.md",
-      "sha256": "77e9d7057112b6fd2fa5cff635cd844e4b912252232faad6f57c5cff946b97fd",
-      "size": 13581
+      "sha256": "691a992e93034f99e160f1c7398517ef5f804a8eb96f9d28250fa9f8fb5d3213",
+      "size": 13569
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/cassandra_astradb/philosophical_quotes_cassio",
@@ -47511,8 +47693,8 @@
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/myscale/getting_started_with_myscale_and_openai",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/myscale/getting_started_with_myscale_and_openai.md",
-      "sha256": "353511bc70dba3f77de828ef123832ad65ec13d843bc79f9876a6d9581b86774",
-      "size": 6696
+      "sha256": "9108b9fb2475d3951d4e898db1325d7bce26247375d4d3e9e3999c2d3533086c",
+      "size": 6692
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/myscale/using_myscale_for_embeddings_search",
@@ -47525,8 +47707,8 @@
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/polardb/getting_started_with_polardb_and_openai",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/polardb/getting_started_with_polardb_and_openai.md",
-      "sha256": "e5c3aa73122ccee8a6ab4f564efb7f2f05c15845d4c7f80490efb9c22649e0dd",
-      "size": 11245
+      "sha256": "c3f8237af9d2593e0cf07f5a35351693d330edca9c8940a1ecdaae11cff4328d",
+      "size": 11237
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/kusto/getting_started_with_kusto_and_openai_embeddings",
@@ -47609,8 +47791,8 @@
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/chroma/hyde-with-chroma-and-openai",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/chroma/hyde-with-chroma-and-openai.md",
-      "sha256": "9889ef255d6ea1edd2c10500ad885234107ce77abfa37f1dfdc930c8665f5fb4",
-      "size": 24415
+      "sha256": "1f5ad69cc24d2ffe2f898b5748f75662e05aabb08061efd90b3e597faf777f3d",
+      "size": 24407
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/singlestoredb/openai_wikipedia_semantic_search",
@@ -47679,22 +47861,22 @@
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/redis/redis-hybrid-query-examples",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/redis/redis-hybrid-query-examples.md",
-      "sha256": "cbca064da8674c0b1b11f96f22eb5d395f907a25f1d7075724aca8b9720c95c9",
-      "size": 23606
+      "sha256": "6a8c4d3a5a6a4623c97bddd9a89de0760dae514208cbbae39fca06c2a1fe5f82",
+      "size": 23594
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/redis/getting-started-with-redis-and-openai",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/redis/getting-started-with-redis-and-openai.md",
-      "sha256": "f3291ea88c5749a07964930680eb59155c94e29c7d330594cbf14bd282267353",
-      "size": 21345
+      "sha256": "c2258eb77796634f6db50a9ad0da393b67ea9266e17e52d147ab8675d2dbb3df",
+      "size": 21333
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/analyticdb/getting_started_with_analyticdb_and_openai",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/analyticdb/getting_started_with_analyticdb_and_openai.md",
-      "sha256": "ee1afe6fcf6f1f1685093323ff9a0bf5ce7805219b9e6faf409db89845c48bf5",
-      "size": 11400
+      "sha256": "9d64195adff5696374d15c73fce5f0fc9c3724164098effe4de842b7a0c4d015",
+      "size": 11388
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/analyticdb/qa_with_langchain_analyticdb_and_openai",
@@ -47707,8 +47889,8 @@
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/qdrant/qa_with_langchain_qdrant_and_openai",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/qdrant/qa_with_langchain_qdrant_and_openai.md",
-      "sha256": "69bd05f9e8f45f75a78d0d165e352b3da008ab89adf61734e29096a9481979a9",
-      "size": 16427
+      "sha256": "18ac3ba3101c2e594ca70ee4781c65731950c9e1a92dd54feb11e88cef8149a0",
+      "size": 16415
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/qdrant/using_qdrant_for_embeddings_search",
@@ -47721,8 +47903,8 @@
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/qdrant/getting_started_with_qdrant_and_openai",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/qdrant/getting_started_with_qdrant_and_openai.md",
-      "sha256": "e71aa4275db3d4a7dcbe2d1ad848bb371986c56fed2045ef9a105d977a6287f5",
-      "size": 12476
+      "sha256": "08831efa0ac0f041caa472d8f1db50ea861f425b36f033d6b4276db4cec16663",
+      "size": 12468
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/weaviate/using_weaviate_for_embeddings_search",
@@ -47735,22 +47917,22 @@
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/weaviate/getting-started-with-weaviate-and-openai",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/weaviate/getting-started-with-weaviate-and-openai.md",
-      "sha256": "1cb0fd72ee75c49339774319347122c3720bee8c801b028f9862786e38e38f58",
-      "size": 15168
+      "sha256": "ae275087db9bb20722ead7015c9ed476787f1eb16ce627e4dad1268ad27bab80",
+      "size": 15156
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/weaviate/question-answering-with-weaviate-and-openai",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/weaviate/question-answering-with-weaviate-and-openai.md",
-      "sha256": "85aaeb333cd2510e257511f7c3da612e0e48ba15427887cf33f652921f77008f",
-      "size": 15838
+      "sha256": "2f8a5fb8fc41d35f75c39212e33b994afbd54dd0c4126ce0822176d1aa4638d9",
+      "size": 15852
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/weaviate/hybrid-search-with-weaviate-and-openai",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/weaviate/hybrid-search-with-weaviate-and-openai.md",
-      "sha256": "62e71993e7919cb3dc2e0a05ae017c378ef2921118cbaf6b6c33f66019571464",
-      "size": 15396
+      "sha256": "5a0b3d72ba4162ea70e100bfa6dde5ed2931f2691837ca31cd37c0f9287b3b9c",
+      "size": 15384
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/weaviate/readme",
@@ -47763,15 +47945,15 @@
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/weaviate/generative-search-with-weaviate-and-openai",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/weaviate/generative-search-with-weaviate-and-openai.md",
-      "sha256": "72566a9f5e4cf9e34800135be93fae8f8e8fe290682f37c5f634d1cfa420dcbc",
-      "size": 6764
+      "sha256": "6eb16b28cf1a93b2e78308518ff2bc9247afff9513bef681816cae5aa0f70f04",
+      "size": 6752
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/hologres/getting_started_with_hologres_and_openai",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/hologres/getting_started_with_hologres_and_openai.md",
-      "sha256": "fd68727e929fe356e004f79dae28d1ea5a9152e48386484eeb981eae430efe61",
-      "size": 17485
+      "sha256": "49f72cac4a9483c42ecceab346dd901d9b3c7c7f6a510bd14cedbad81e692c0d",
+      "size": 17473
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/neon/neon-postgres-vector-search-pgvector",
@@ -47802,10 +47984,17 @@
       "size": 19222
     },
     {
+      "url": "https://developers.openai.com/cookbook/examples/vector_databases/oracle_db/deep_research_openai_agents/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/vector_databases/oracle_db/deep_research_openai_agents/readme.md",
+      "sha256": "237f3716c0324319da2fb20a8d8c3bcf74f3c080934d88b6465b8dccc74f19df",
+      "size": 15937
+    },
+    {
       "url": "https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/readme",
       "status": "success",
       "path": "openai/cookbook/examples/partners/harness_aware_plugin_evals/readme.md",
-      "sha256": "2921d76e2431a8045bd7fad5ab7217cb92fcbfad6a7edc1cd3492d29873b16f9",
+      "sha256": "9766643828986fd660896feaa0fc4572a6db7fe3589510fd9ad8328ead7b3ac1",
       "size": 13582
     },
     {
@@ -47819,7 +48008,7 @@
       "url": "https://developers.openai.com/cookbook/examples/partners/macro_evals_for_agentic_systems/readme",
       "status": "success",
       "path": "openai/cookbook/examples/partners/macro_evals_for_agentic_systems/readme.md",
-      "sha256": "f55677ac67b4b938ddb61abf239f798aeee1bf5453f83c14a10b3c0f18981ef1",
+      "sha256": "46b8aabb541cf017802e4ea3a078c98fcdb89b13428a97d95277a22dc43ccb32",
       "size": 10712
     },
     {
@@ -47847,7 +48036,7 @@
       "url": "https://developers.openai.com/cookbook/examples/partners/temporal_agents_with_knowledge_graphs/readme",
       "status": "success",
       "path": "openai/cookbook/examples/partners/temporal_agents_with_knowledge_graphs/readme.md",
-      "sha256": "10cdd9e9cecddfd1c28bfe30b67ed7cfab67445fc4ec8ed9dc9e72d953761b73",
+      "sha256": "2d436ced0ec0f16adae1059b6d8e94c0d6713e4ab6f2a9bfafc044753defa428",
       "size": 13351
     },
     {
@@ -47861,57 +48050,155 @@
       "url": "https://developers.openai.com/cookbook/examples/partners/schemaflow_design_guide/readme",
       "status": "success",
       "path": "openai/cookbook/examples/partners/schemaflow_design_guide/readme.md",
-      "sha256": "1a5427f2f2a53dec7e34fedb1f406d4dc2a4fbc069f39e12154da7749bb06ff6",
+      "sha256": "c8f4a7a86d3e7667a8845752bbc8c1418f5806e3b4a851f8b835b11123927e98",
       "size": 12868
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/partners/aws/evidence_grounded_aml_agent_with_bedrock/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/partners/aws/evidence_grounded_aml_agent_with_bedrock/readme.md",
+      "sha256": "ebf0793c26d0db31ff1ac76ab39897258bfd4b404a0c671f4a96f760fbac8783",
+      "size": 12175
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/partners/aws/chatgpt_agents_sdk_aws_agentcore_cookbook/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/partners/aws/chatgpt_agents_sdk_aws_agentcore_cookbook/readme.md",
+      "sha256": "44c9919af30e18f461c02bb8e6e9ba22189ece487c21c665f8cb0eb2beeb6098",
+      "size": 61642
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/partners/aws/openai_models_with_amazon_bedrock/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/partners/aws/openai_models_with_amazon_bedrock/readme.md",
+      "sha256": "13d7f55347756bb47c99aeeaabe52bd8ad70e2a9106576174e1241772e40b4b6",
+      "size": 24638
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/partners/aws/policy_to_review_prior_authorization_agents_sdk_agentcore/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/partners/aws/policy_to_review_prior_authorization_agents_sdk_agentcore/readme.md",
+      "sha256": "c647ce52482225afe19bd17e5e9965a6c1ca1a7cb01849a437ceafa311ec5f97",
+      "size": 19636
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/partners/aws/controlled_agentic_commerce_with_agentcore_payments/readme",
       "status": "success",
       "path": "openai/cookbook/examples/partners/aws/controlled_agentic_commerce_with_agentcore_payments/readme.md",
-      "sha256": "843146cdfae702a628bfbea42dc7ab34538a5a8a562ea430b8e8a5b5ce986930",
+      "sha256": "7c427fbf1171c7961adfc0e3ce980fec5545f37d6da3147d50bb4e707302481a",
       "size": 26391
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/prompting/personalities/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/prompting/personalities/readme.md",
+      "sha256": "5b7445f419b9067d6cb85da4807091f6029a679437181c71f8f2badfe4f80a32",
+      "size": 7296
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/voice_solutions/realtime_translation_guide/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/voice_solutions/realtime_translation_guide/readme.md",
+      "sha256": "5e6b461fc016a574ae8f8388fa5e301fa0bb149a296bc1b84fb29604b08786e8",
+      "size": 32614
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_api/migrate-from-claude-managed-agents/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_api/migrate-from-claude-managed-agents/readme.md",
-      "sha256": "38ed4c6159f8123ba8ef638db433fa6e883de4beef6ec5c61afb5cd4b57d02ee",
+      "sha256": "f91a188cebc9b6317b95207c1d692a4d0f733a6c27c52bd61658eec52630df51",
       "size": 16546
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_api/apps/sev_bot/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_api/apps/sev_bot/readme.md",
-      "sha256": "e394e6102cc94d05d57f5e82469abf9a306edb196614faf653142517010dcd60",
+      "sha256": "a55f88f2c670b45202451f53195f42b92bde89d722af3bd4403ba9d2a16b10fe",
       "size": 20233
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_api/apps/slack_bot/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_api/apps/slack_bot/readme.md",
-      "sha256": "f5bb0e9508acf5ee710ddd56e00172ba76614518dc029b1788a7e845b3e82b93",
+      "sha256": "9191a438399f6d7edcb19bc976069f15f22be84f7a43969f30bc0ef4ed2f8a69",
       "size": 14188
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_api/apps/data_analyst/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_api/apps/data_analyst/readme.md",
-      "sha256": "91e0c807e98b773cb86a58040db17cbeeb96b67754221d72a0b161879c486f99",
+      "sha256": "3cbd47ac181230527026ff892897ac540f92eb3e8eee07a15305151ebc196316",
       "size": 12131
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_api/sandboxes/aws/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_api/sandboxes/aws/readme.md",
-      "sha256": "eb26a3d97adaf584392f78deb0883f6b3db2e235e6dc3a2d202c146a58ac3116",
+      "sha256": "a960e4b3d8e7b5fa9a2494820243785ad73ab99e9c6ac5e3db520e738cec5f84",
       "size": 14770
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_api/sandboxes/databricks/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_api/sandboxes/databricks/readme.md",
-      "sha256": "330b770599c5f832aa90a46283b9801ca1e038333f6830ddfe777169f5d44987",
+      "sha256": "62e5fb61b190213080463c730aaf5b1212b6921cf9703da99b93560c0abba38c",
       "size": 8312
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/multimodal/floorplan/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/multimodal/floorplan/readme.md",
+      "sha256": "372b31d418057c6458074a54eb8afdcc4b2e5dc92550c7229a0138d970eccea3",
+      "size": 9026
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/multimodal/document_understanding/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/multimodal/document_understanding/readme.md",
+      "sha256": "97e3daabce5dd92bfc8afaa152e568a431577547f28eae64f4edce5911b98705",
+      "size": 11915
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/multimodal/transparent_assets/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/multimodal/transparent_assets/readme.md",
+      "sha256": "f52e6db3b4e1c8120c9286f9ed9135cf712ba3d215d6621f244a09fb74608c72",
+      "size": 14537
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/codex/goals/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/codex/goals/readme.md",
+      "sha256": "1250ed385d3aab01ec594b215a0df9f5ea6ef38ccc345ee23d557ec648836203",
+      "size": 8831
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/codex/iterative_repair/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/codex/iterative_repair/readme.md",
+      "sha256": "86807fe11b2f8e6dc182f68270fe7c960a81552edd9200825cafba76ad933877",
+      "size": 9892
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/codex/reporting_parity/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/codex/reporting_parity/readme.md",
+      "sha256": "f89ee9e0b9769f8420f40dcf8c84409f92490eedc53e40aebd2e2bc8d72ce6e8",
+      "size": 12914
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/codex/prompting/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/codex/prompting/readme.md",
+      "sha256": "75313983ff9216c8ad816b08e8b0c682248c55cf339e04a3ecad3f63e8128c9a",
+      "size": 13022
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/codex/workflow_review/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/codex/workflow_review/readme.md",
+      "sha256": "fe8aa028d4e8c84603c9c459e464d738ca1938da2f635022d170375325c90b9a",
+      "size": 49150
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/codex/codex_mcp_agents_sdk/building_consistent_workflows_codex_cli_agents_sdk",
@@ -47919,6 +48206,27 @@
       "path": "openai/cookbook/examples/codex/codex_mcp_agents_sdk/building_consistent_workflows_codex_cli_agents_sdk.md",
       "sha256": "d5e38d486436fee103eaed977f544504faf50c0045d36fd6dffdc3d0e5720d82",
       "size": 32212
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/codex/secure_quality_gitlab/readme",
+      "status": "success",
+      "path": "openai/cookbook/examples/codex/secure_quality_gitlab/readme.md",
+      "sha256": "5cf879567e4c1b44195bb8f055607b6007c33ae0f81929dcbe498b7747b5c553",
+      "size": 31602
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide/readme",
+      "status": "success",
+      "path": "openai/cookbook/articles/gpt-oss-safeguard-guide/readme.md",
+      "sha256": "ce2b30d848a698cf142aeebd0cd65b2e1435e695ca9384e37bfda048547071e6",
+      "size": 32820
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/chatgpt-agents-sales-meeting-prep/readme",
+      "status": "success",
+      "path": "openai/cookbook/articles/chatgpt-agents-sales-meeting-prep/readme.md",
+      "sha256": "50ab8d34ba871fba6f06addb6140c2739ba77da7e25796024bd6c7815e78382e",
+      "size": 12903
     },
     {
       "url": "https://developers.openai.com/cookbook/articles/gpt-oss/run-colab",
@@ -47954,6 +48262,34 @@
       "path": "openai/cookbook/articles/gpt-oss/fine-tune-korean.md",
       "sha256": "c71f323bd97a854683f58571e817f873a306c938043c5996f0f7a84adcd86ff5",
       "size": 31762
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/run-locally-ollama/readme",
+      "status": "success",
+      "path": "openai/cookbook/articles/gpt-oss/run-locally-ollama/readme.md",
+      "sha256": "007cff224338085d27fc5a66402d25eba58ba77e24da07b2026cd508e26efa8b",
+      "size": 5700
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/run-transformers/readme",
+      "status": "success",
+      "path": "openai/cookbook/articles/gpt-oss/run-transformers/readme.md",
+      "sha256": "4cef42ef2b2489cc9ebd83284c2726f9256528cd5750be22cefb9e60c0bebcac",
+      "size": 8988
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/verifying-implementations/readme",
+      "status": "success",
+      "path": "openai/cookbook/articles/gpt-oss/verifying-implementations/readme.md",
+      "sha256": "4d390d4f9eba1a44df4908da6d85495b413bed982cce89c139a4bfb10c3e2863",
+      "size": 8356
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/handle-raw-cot/readme",
+      "status": "success",
+      "path": "openai/cookbook/articles/gpt-oss/handle-raw-cot/readme.md",
+      "sha256": "72cef9e72feccdcbc87c344bf6138fbdaee0cfc573a8fb7e8d4f0914ac9d459b",
+      "size": 5495
     },
     {
       "url": "https://docs.z.ai/help/faq",
@@ -56573,335 +56909,6 @@
       "size": 170
     },
     {
-      "url": "https://developers.openai.com/cookbook/articles/chatgpt-agents-sales-meeting-prep/readme",
-      "status": "success",
-      "path": "openai/cookbook/articles/chatgpt-agents-sales-meeting-prep/readme.md",
-      "sha256": "50ab8d34ba871fba6f06addb6140c2739ba77da7e25796024bd6c7815e78382e",
-      "size": 12903
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide/readme",
-      "status": "success",
-      "path": "openai/cookbook/articles/gpt-oss-safeguard-guide/readme.md",
-      "sha256": "ce2b30d848a698cf142aeebd0cd65b2e1435e695ca9384e37bfda048547071e6",
-      "size": 32820
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/handle-raw-cot/readme",
-      "status": "success",
-      "path": "openai/cookbook/articles/gpt-oss/handle-raw-cot/readme.md",
-      "sha256": "72cef9e72feccdcbc87c344bf6138fbdaee0cfc573a8fb7e8d4f0914ac9d459b",
-      "size": 5495
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/run-locally-ollama/readme",
-      "status": "success",
-      "path": "openai/cookbook/articles/gpt-oss/run-locally-ollama/readme.md",
-      "sha256": "007cff224338085d27fc5a66402d25eba58ba77e24da07b2026cd508e26efa8b",
-      "size": 5700
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/run-transformers/readme",
-      "status": "success",
-      "path": "openai/cookbook/articles/gpt-oss/run-transformers/readme.md",
-      "sha256": "4cef42ef2b2489cc9ebd83284c2726f9256528cd5750be22cefb9e60c0bebcac",
-      "size": 8988
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/verifying-implementations/readme",
-      "status": "success",
-      "path": "openai/cookbook/articles/gpt-oss/verifying-implementations/readme.md",
-      "sha256": "4d390d4f9eba1a44df4908da6d85495b413bed982cce89c139a4bfb10c3e2863",
-      "size": 8356
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/guides/agent_improvement_loop/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/agents_sdk/agent_improvement/guides/agent_improvement_loop/readme.md",
-      "sha256": "3257fab86dbc4c1d4f810a102525ab93e1d09257ee84ef1dc9ac8ea91c8f77e0",
-      "size": 32443
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/guides/agent_prompt_comparison/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/agents_sdk/agent_improvement/guides/agent_prompt_comparison/readme.md",
-      "sha256": "cccf2a9a7dfeb6892d71568219ee14a74a1eddd9aaa061834b797b2ec4791cfd",
-      "size": 7366
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/computer_use_with_daytona/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/agents_sdk/computer_use_with_daytona/readme.md",
-      "sha256": "caee79cbc35f9a66bae6d25495bba327a0a9880c7a2e21db5793a059ee002cac",
-      "size": 9220
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/context_personalization/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/agents_sdk/context_personalization/readme.md",
-      "sha256": "62cbe645d46396e79f32a6a7790eee3f9e9fb3150eb06b8eb7e470ea83071fe4",
-      "size": 9436
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/evidence_review/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/agents_sdk/evidence_review/readme.md",
-      "sha256": "a3c5cd0ebf0234328d3ca600f330370d4d193323ffde3d7ec17b64cad56a2c19",
-      "size": 8380
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/security_scanners/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/agents_sdk/security_scanners/readme.md",
-      "sha256": "4728e2f64acb517cb2b990a53444607014bcd25d3fb47eefdecc90d7003a5c09",
-      "size": 10681
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/session_memory/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/agents_sdk/session_memory/readme.md",
-      "sha256": "90e35c9e1653cc900dd41526cab10948f1df54e04d02ce1a15db0d0ec5563548",
-      "size": 11505
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning/guides/conversation-evaluation/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/audio/audio_understanding_voice_tuning/guides/conversation-evaluation/readme.md",
-      "sha256": "264f445c5488557d0e004f796a10cbd2029d91839fe8fd6beca9c307e250735f",
-      "size": 31652
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning/guides/voice-tuning/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/audio/audio_understanding_voice_tuning/guides/voice-tuning/readme.md",
-      "sha256": "309b51e10712d8f4bcf54aeb591a99a4c18260800e49717adbdcdaef87b73f74",
-      "size": 10319
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/audio/diarization/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/audio/diarization/readme.md",
-      "sha256": "f4db83550ea0b9f0fcd6fe164e91e968f947c1e686f4b9da0256c778e470f51a",
-      "size": 10348
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/audio/duplex_voice_agent_evaluation/readme.md",
-      "sha256": "26c88c28288d8515ffc43f8349fcf272ac860939ed803121ebefe0712d8be5bc",
-      "size": 97904
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/audio/sop_voice_workflows/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/audio/sop_voice_workflows/readme.md",
-      "sha256": "1c11ec209f851efda247e74cbed0dbd15b76d3c75a9195d9e5db88d30f66d458",
-      "size": 41898
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/audio/speaker_aware_meeting_intelligence/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/audio/speaker_aware_meeting_intelligence/readme.md",
-      "sha256": "81fb036bd65a73bca773efba2b0606448480836b8d0f17b5525b0f09a2cb828c",
-      "size": 8682
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/audio/transcription_migration/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/audio/transcription_migration/readme.md",
-      "sha256": "e8ec7186914c5488cadfe58732995e78ab48f88dc8125b394bca8f7bae024f25",
-      "size": 13970
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/chatgpt/chatgpt_prompt_guide/readme.md",
-      "sha256": "161c9da82261b8b3a6a2feca682768122f266e778a5e5b86b48c9a8d08ab550e",
-      "size": 26006
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/chatgpt/sharepoint_site_access/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/chatgpt/sharepoint_site_access/readme.md",
-      "sha256": "9462fffa815187ff448f56fb8eb55501e6cd9d469ab94c732eff078923907698",
-      "size": 8805
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/chatgpt/workspace_agents/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/chatgpt/workspace_agents/readme.md",
-      "sha256": "ad4fa27b7d3211b68806d6ba0ee391465504f454642f711d613b3cb197489c60",
-      "size": 18988
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/codex/goals/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/codex/goals/readme.md",
-      "sha256": "7c00e754e5416df0f537ff60505f78a2dba5c021a79c3a31b66545cf0ba33754",
-      "size": 8831
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/codex/iterative_repair/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/codex/iterative_repair/readme.md",
-      "sha256": "b582f5507d4af7526dd366785dedb895550264a6ba4110edd06d91651b2a4426",
-      "size": 9892
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/codex/prompting/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/codex/prompting/readme.md",
-      "sha256": "a09c0ab13a4d2a86f5675b723bea11321984cb11f7fbf56ec2ce0eeefbdc6f3f",
-      "size": 12190
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/codex/reporting_parity/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/codex/reporting_parity/readme.md",
-      "sha256": "923a618b27ffb2055a8ffea435f94ce2db726c34774239a60c226893dd22913b",
-      "size": 12914
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/codex/secure_quality_gitlab/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/codex/secure_quality_gitlab/readme.md",
-      "sha256": "5cf879567e4c1b44195bb8f055607b6007c33ae0f81929dcbe498b7747b5c553",
-      "size": 31602
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/codex/workflow_review/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/codex/workflow_review/readme.md",
-      "sha256": "138a2320bd0c4f0af0d914bf8e667c9d5132c4738de5b7763d3eaff34aba9eae",
-      "size": 49150
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/completions_usage_api/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/completions_usage_api/readme.md",
-      "sha256": "e730dfbb47e49db13b1702b5f371eea60aa271b46c624d875a14088a277e75fc",
-      "size": 12239
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/csv_insights_skill/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/csv_insights_skill/readme.md",
-      "sha256": "498fa7fe51887024bd0b52c2f70965b815cb1ed820c47ceb53a4df46e85b2311",
-      "size": 8330
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/evals/imagegen_evals/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/evals/imagegen_evals/readme.md",
-      "sha256": "3dbcde9f72d05516240b848074ef069fc783a50b1b389a66fad164ff3fd91311",
-      "size": 12480
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/evals/realtime_evals/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/evals/realtime_evals/readme.md",
-      "sha256": "91d67726883c80bee131f6601b066fe439cf12b21e8c77ac67ab28245a2df7ac",
-      "size": 19012
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/evaluation/promptfoo_migration/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/evaluation/promptfoo_migration/readme.md",
-      "sha256": "b33c62b13308e54ff8fc7ccebc1d1543c0bf52ef991b80fd337ec15fc832b351",
-      "size": 6768
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/gpt-oss/fact_checker/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/gpt-oss/fact_checker/readme.md",
-      "sha256": "45f644083a91ceef066c45160c810d051e052d9e347b2e9562ffe89cfd4ddc0e",
-      "size": 4827
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/gpt-oss/fine_tuning/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/gpt-oss/fine_tuning/readme.md",
-      "sha256": "0368cdf4d1189d428305b159ac632bea2938ca55455081c15567f68894b2baa1",
-      "size": 7849
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/harmony_response_format/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/harmony_response_format/readme.md",
-      "sha256": "0ab0df307ba5bfbf29e78da03cb450ce39430163c47166e5bc8c1b9765da2669",
-      "size": 21785
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/multimodal/document_understanding/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/multimodal/document_understanding/readme.md",
-      "sha256": "da06ca6985c47342ef0584018f263bcf49fa2177a6a7c09bdc5d5ee5259e6d7e",
-      "size": 11915
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/multimodal/floorplan/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/multimodal/floorplan/readme.md",
-      "sha256": "1a37b4ec47c419db949c9257d69d2f07e7cbc0d54478924c644b89eddcbeecab",
-      "size": 9929
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/multimodal/transparent_assets/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/multimodal/transparent_assets/readme.md",
-      "sha256": "c2f33fe66550329acceb885b49c7fa5af7bc6f4b2355a51e7bf1875f2e017d30",
-      "size": 16489
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/partners/aws/chatgpt_agents_sdk_aws_agentcore_cookbook/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/partners/aws/chatgpt_agents_sdk_aws_agentcore_cookbook/readme.md",
-      "sha256": "4d43aad43066c85a628913b97b9b046c70b6eeef3c725f142fb5f97f4f075a03",
-      "size": 61642
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/partners/aws/evidence_grounded_aml_agent_with_bedrock/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/partners/aws/evidence_grounded_aml_agent_with_bedrock/readme.md",
-      "sha256": "f4658acb6083112f397371bdfcb78e6739d674cfb070d1f0947104612f02c064",
-      "size": 12175
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/partners/aws/openai_models_with_amazon_bedrock/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/partners/aws/openai_models_with_amazon_bedrock/readme.md",
-      "sha256": "58872ed0bdfdb2b7e8a10abe0f0c02d921bb2791dcdfb474ecff16881fff355d",
-      "size": 24638
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/partners/aws/policy_to_review_prior_authorization_agents_sdk_agentcore/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/partners/aws/policy_to_review_prior_authorization_agents_sdk_agentcore/readme.md",
-      "sha256": "c325ca5b653ffb2a50f90f8db3fb522dba606fedf1bcf380576ceca5c5e6874c",
-      "size": 19636
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/prompting/personalities/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/prompting/personalities/readme.md",
-      "sha256": "30b29e279ac6f78cd525b99da742a20d0eebefa79ddd16b6d1856bcc6e8aafad",
-      "size": 7296
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/vector_databases/oracle_db/deep_research_openai_agents/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/vector_databases/oracle_db/deep_research_openai_agents/readme.md",
-      "sha256": "6c962259ea0cb1411a7ecd8c00a369db0765dcf21b373044e30d37ce3756e277",
-      "size": 15937
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/voice_solutions/realtime_translation_guide/readme",
-      "status": "success",
-      "path": "openai/cookbook/examples/voice_solutions/realtime_translation_guide/readme.md",
-      "sha256": "b46bb9c5fe89855e48566f1d8557fa90186cecf43c35fdc2c7cf6e9903f25807",
-      "size": 32614
-    },
-    {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/.codex/skills/docs-editor/SKILL.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/.codex/skills/docs-editor/SKILL.md",
@@ -57493,8 +57500,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_sdk/evidence_review/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_sdk/evidence_review/README.md",
-      "sha256": "7e7fa51698de096f65aef46f8fd3e7893371a8701f17188d5a53addeb014e7a2",
-      "size": 9354
+      "sha256": "70d324041f432258fd94f13cc0dc8c5c53c7b77234475c6ab44da7e5c0d087d1",
+      "size": 7723
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_sdk/migrate-from-claude-agent-sdk/README.md",
@@ -57556,8 +57563,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_sdk/security_scanners/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_sdk/security_scanners/README.md",
-      "sha256": "b9608d9d7d77926dd452f656a9c716751373a432b9b09f57dea1317a88639770",
-      "size": 10732
+      "sha256": "b0a297e5c8db2940e3163a3ad4d1d686a8962ffaf923459ec2c0c13bc05f42b1",
+      "size": 9047
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_sdk/security_scanners_with_agents_sdk.md",
@@ -57710,8 +57717,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/audio/duplex_voice_agent_evaluation/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/audio/duplex_voice_agent_evaluation/README.md",
-      "sha256": "48d3acbababa54e8a83ffb3f99301fdb3ede61e4950039abf91efb3f762ecc7b",
-      "size": 94604
+      "sha256": "fb5d3dc7c08273cb8f45c833456db803d56d97b5482716ba6c3b42802ae52896",
+      "size": 95526
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/audio/duplex_voice_agent_evaluation/assistants/README.md",
@@ -57745,8 +57752,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/audio/duplex_voice_agent_evaluation/crawl_harness/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/audio/duplex_voice_agent_evaluation/crawl_harness/README.md",
-      "sha256": "d6f302cfc27f79ce918560f99211ec0551a22b9589af558ac38df17d315f6bf8",
-      "size": 14534
+      "sha256": "dc8fffc97fe54bd547d3ecc7955634223af7187cd4f60d4466b34c6b4f8c7e15",
+      "size": 14602
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/audio/duplex_voice_agent_evaluation/docs/metrics-contract.md",
@@ -57780,15 +57787,15 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/audio/duplex_voice_agent_evaluation/walk_harness/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/audio/duplex_voice_agent_evaluation/walk_harness/README.md",
-      "sha256": "773b74b2aaedafe92b3e6b9f0945076f541e4ae1728b53aa99f3bd108e295bfa",
-      "size": 16257
+      "sha256": "8ebe6f979bc995bd94269294f365ffa6766a9f6726a96d2a695a9eb6735a4d88",
+      "size": 16562
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/audio/sop_voice_workflows/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/audio/sop_voice_workflows/README.md",
-      "sha256": "6fadc9a08c75f3c57429f340c0156282fdb36f8128f06476886bd4e9af268070",
-      "size": 38450
+      "sha256": "0376b3a658825a07a9b9b0f4374254e19d234ec65c63e3599ba968bea62d9c62",
+      "size": 37483
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/audio/sop_voice_workflows/delivery/REPORT.md",
@@ -57829,8 +57836,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/audio/transcription_migration/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/audio/transcription_migration/README.md",
-      "sha256": "c99e68f5bf86b25bb5ff686e96a99c66e12ae169f42ddd9619e9661f939c9337",
-      "size": 13645
+      "sha256": "ba858e3b34e3ff2d05c794b7fbf8ee53ffd0b92924685835289717fcb14837d2",
+      "size": 12840
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/audio/voice_agent_evaluation.md",
@@ -58025,8 +58032,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/codex/prompting/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/codex/prompting/README.md",
-      "sha256": "ed341211e7696e7a0391aa55f186bc5b7d725539e2fc2f6fb92e307907b466a1",
-      "size": 12432
+      "sha256": "09831ea4782ae079a1f3076aa29f34ab59b33e8f938d43e32d7bf89b920dfa1c",
+      "size": 12433
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/codex/reporting_parity/README.md",
@@ -58081,8 +58088,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/csv_insights_skill/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/csv_insights_skill/README.md",
-      "sha256": "6697cc47cc6bc9ae14fc1842f43366b904c4316e6ea4e0ca0c96f13431e2f3a3",
-      "size": 8485
+      "sha256": "c4887e378ef792e53b8b3c245b4d7fcabd9a078783755f814e3292bb615b7fd9",
+      "size": 7327
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/csv_insights_skill/SKILL.md",
@@ -58116,8 +58123,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/evals/imagegen_evals/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/evals/imagegen_evals/README.md",
-      "sha256": "160a2c8d66ed39ece41687c386f46c76cf84b8ea1f4867ef3ca830a5d74248dc",
-      "size": 11682
+      "sha256": "6fe9dcc2eb6422b349998a65de41bfd9274207b07639f8e0e9abda3346b93458",
+      "size": 10789
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/evals/imagegen_evals/editing_harness/README.md",
@@ -58137,8 +58144,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/evals/realtime_evals/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/evals/realtime_evals/README.md",
-      "sha256": "ab28acb7f1489cea8de668279dce9c28f576a94b7ca88f08acb285f27e6bcab9",
-      "size": 17601
+      "sha256": "323d16a6acc9ebbfe79b078eb961596fb0c4cea090a2f8603107ea3eb1be9ff6",
+      "size": 16680
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/evals/realtime_evals/crawl_harness/README.md",
@@ -58193,8 +58200,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/evaluation/promptfoo_migration/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/evaluation/promptfoo_migration/README.md",
-      "sha256": "ef4d0cea277884ea8f17fc58c2ce874d2c48f02453b509f7f9d1dac07d132d40",
-      "size": 6573
+      "sha256": "a8d4e835027e525b6a889660b9ff94a7117bd0d089553c2be24404894683256e",
+      "size": 6560
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/gpt-oss/fact_checker/README.md",
@@ -58256,8 +58263,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/multimodal/floorplan/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/multimodal/floorplan/README.md",
-      "sha256": "938d48c0d39128448cd341e2be93d85cce2163539b9ab9aeb9bdfc57f6d19ff5",
-      "size": 9257
+      "sha256": "f8d6705e968554bd97771913f57b3a8cb3f1b54d136c19498f02b42fb4487e71",
+      "size": 8354
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/multimodal/grounded_spatial_reasoning_layouts.md",
@@ -58284,8 +58291,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/multimodal/transparent_assets/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/multimodal/transparent_assets/README.md",
-      "sha256": "6619344918d0d0ff3616430bb49d9655f04e6c1cfd5e036f7a23b15ad7e76d68",
-      "size": 14670
+      "sha256": "572276f9d5e036633ced148c317008627b46d6fa1b48d0432e6268fb9c7e5ec1",
+      "size": 12883
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/parallel_requests/README.md",
@@ -59542,202 +59549,6 @@
     {
       "url": "https://www.anthropic.com/research/in-context-learning-and-induction-heads",
       "error": "extraction produced no usable content"
-    },
-    {
-      "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
-      "error": "moved to https://developers.openai.com/api/docs/guides/reasoning.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/per_run_spending_controller_responses_api",
-      "error": "moved to https://developers.openai.com/cookbook/examples/responses/run_budget/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide",
-      "error": "moved to https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/openai-harmony",
-      "error": "moved to https://developers.openai.com/cookbook/examples/harmony_response_format/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/chatgpt-agents-sales-meeting-prep",
-      "error": "moved to https://developers.openai.com/cookbook/articles/chatgpt-agents-sales-meeting-prep/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/sop_to_voice_agent_builder",
-      "error": "moved to https://developers.openai.com/cookbook/examples/audio/sop_voice_workflows/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/realtime_eval_guide",
-      "error": "moved to https://developers.openai.com/cookbook/examples/evals/realtime_evals/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/migrating_from_whisper_to_gpt_transcribe",
-      "error": "moved to https://developers.openai.com/cookbook/examples/audio/transcription_migration/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/skills_in_api",
-      "error": "moved to https://developers.openai.com/cookbook/examples/csv_insights_skill/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/completions_usage_api",
-      "error": "moved to https://developers.openai.com/cookbook/examples/completions_usage_api/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex",
-      "error": "moved to https://developers.openai.com/cookbook/examples/codex/goals/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex",
-      "error": "moved to https://developers.openai.com/cookbook/examples/codex/workflow_review/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/codex/secure_quality_gitlab",
-      "error": "moved to https://developers.openai.com/cookbook/examples/codex/secure_quality_gitlab/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
-      "error": "moved to https://developers.openai.com/cookbook/examples/codex/iterative_repair/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/codex/code_modernization",
-      "error": "moved to https://developers.openai.com/cookbook/examples/codex/reporting_parity/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide",
-      "error": "moved to https://developers.openai.com/cookbook/examples/codex/prompting/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/multimodal/image_evals",
-      "error": "moved to https://developers.openai.com/cookbook/examples/evals/imagegen_evals/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/multimodal/transparent-image-assets-for-campaigns-and-presentations",
-      "error": "moved to https://developers.openai.com/cookbook/examples/multimodal/transparent_assets/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/multimodal/grounded_spatial_reasoning_layouts",
-      "error": "moved to https://developers.openai.com/cookbook/examples/multimodal/floorplan/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/multimodal/document_and_multimodal_understanding_tips",
-      "error": "moved to https://developers.openai.com/cookbook/examples/multimodal/document_understanding/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/voice_solutions/realtime_translation_guide",
-      "error": "moved to https://developers.openai.com/cookbook/examples/voice_solutions/realtime_translation_guide/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/prompting/prompt_personalities",
-      "error": "moved to https://developers.openai.com/cookbook/examples/prompting/personalities/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation",
-      "error": "moved to https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning_guide",
-      "error": "moved to https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning/guides/conversation-evaluation/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning",
-      "error": "moved to https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning/guides/voice-tuning/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo",
-      "error": "moved to https://developers.openai.com/cookbook/examples/evaluation/promptfoo_migration/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_prompt_comparison",
-      "error": "moved to https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/guides/agent_prompt_comparison/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/session_memory",
-      "error": "moved to https://developers.openai.com/cookbook/examples/agents_sdk/session_memory/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/building_reliable_agents_memory_compaction",
-      "error": "moved to https://developers.openai.com/cookbook/examples/agents_sdk/evidence_review/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/security_scanners_with_agents_sdk",
-      "error": "moved to https://developers.openai.com/cookbook/examples/agents_sdk/security_scanners/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop",
-      "error": "moved to https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/guides/agent_improvement_loop/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/context_personalization",
-      "error": "moved to https://developers.openai.com/cookbook/examples/agents_sdk/context_personalization/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/computer_use_with_daytona/computer_use_with_daytona",
-      "error": "moved to https://developers.openai.com/cookbook/examples/agents_sdk/computer_use_with_daytona/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/chatgpt_prompt_guide",
-      "error": "moved to https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/chatgpt/workspace_agents/workspace-agents-api-trigger",
-      "error": "moved to https://developers.openai.com/cookbook/examples/chatgpt/workspace_agents/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/chatgpt/sharepoint_site_access/sharepoint_site_access",
-      "error": "moved to https://developers.openai.com/cookbook/examples/chatgpt/sharepoint_site_access/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/audio/speaker_aware_meeting_intelligence/speaker_aware_meeting_intelligence",
-      "error": "moved to https://developers.openai.com/cookbook/examples/audio/speaker_aware_meeting_intelligence/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/audio/diarization/audio_understanding_diarization",
-      "error": "moved to https://developers.openai.com/cookbook/examples/audio/diarization/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/vector_databases/oracle_db/deep_research_openai_agents",
-      "error": "moved to https://developers.openai.com/cookbook/examples/vector_databases/oracle_db/deep_research_openai_agents/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/partners/aws/openai_models_with_amazon_bedrock",
-      "error": "moved to https://developers.openai.com/cookbook/examples/partners/aws/openai_models_with_amazon_bedrock/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/partners/aws/policy_to_review_prior_authorization_agents_sdk_agentcore",
-      "error": "moved to https://developers.openai.com/cookbook/examples/partners/aws/policy_to_review_prior_authorization_agents_sdk_agentcore/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/partners/aws/evidence_grounded_aml_agent_with_bedrock",
-      "error": "moved to https://developers.openai.com/cookbook/examples/partners/aws/evidence_grounded_aml_agent_with_bedrock/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/examples/partners/aws/chatgpt_agents_sdk_aws_agentcore_cookbook/notebooks/chatgpt_agents_sdk_aws_agentcore_cookbook",
-      "error": "moved to https://developers.openai.com/cookbook/examples/partners/aws/chatgpt_agents_sdk_aws_agentcore_cookbook/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/verifying-implementations",
-      "error": "moved to https://developers.openai.com/cookbook/articles/gpt-oss/verifying-implementations/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/build-your-own-fact-checker-cerebras",
-      "error": "moved to https://developers.openai.com/cookbook/examples/gpt-oss/fact_checker/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/handle-raw-cot",
-      "error": "moved to https://developers.openai.com/cookbook/articles/gpt-oss/handle-raw-cot/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/fine-tune-transfomers",
-      "error": "moved to https://developers.openai.com/cookbook/examples/gpt-oss/fine_tuning/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/run-transformers",
-      "error": "moved to https://developers.openai.com/cookbook/articles/gpt-oss/run-transformers/readme.md"
-    },
-    {
-      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/run-locally-ollama",
-      "error": "moved to https://developers.openai.com/cookbook/articles/gpt-oss/run-locally-ollama/readme.md"
     },
     {
       "url": "https://openai.com/safety-alignment",
@@ -61622,6 +61433,10 @@
       "reason": "moved -> https://developers.openai.com/api/docs/guides/model-optimization"
     },
     {
+      "url": "https://developers.openai.com/api/docs/guides/reasoning-best-practices",
+      "reason": "moved -> https://developers.openai.com/api/docs/guides/reasoning"
+    },
+    {
       "url": "https://developers.openai.com/api/docs/guides/developer-mode",
       "reason": "moved -> https://developers.openai.com/api/docs/guides/custom-mcp-server"
     },
@@ -61826,12 +61641,96 @@
       "reason": "moved -> https://developers.openai.com/ads/reference/resources/ads"
     },
     {
+      "url": "https://developers.openai.com/cookbook/articles/per_run_spending_controller_responses_api",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/responses/run_budget/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide",
+      "reason": "moved -> https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/openai-harmony",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/harmony_response_format/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/chatgpt-agents-sales-meeting-prep",
+      "reason": "moved -> https://developers.openai.com/cookbook/articles/chatgpt-agents-sales-meeting-prep/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/sop_to_voice_agent_builder",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/audio/sop_voice_workflows/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/realtime_eval_guide",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/evals/realtime_evals/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/migrating_from_whisper_to_gpt_transcribe",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/audio/transcription_migration/readme"
+    },
+    {
       "url": "https://developers.openai.com/cookbook/examples/reinforcement_fine_tuning",
       "reason": "moved -> https://developers.openai.com/api/reference/resources/fine_tuning"
     },
     {
+      "url": "https://developers.openai.com/cookbook/examples/skills_in_api",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/csv_insights_skill/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/completions_usage_api",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/completions_usage_api/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/codex/goals/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/codex/workflow_review/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/codex/secure_quality_gitlab",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/codex/secure_quality_gitlab/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/codex/iterative_repair/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/codex/code_modernization",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/codex/reporting_parity/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/codex/prompting/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/multimodal/image_evals",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/evals/imagegen_evals/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/multimodal/transparent-image-assets-for-campaigns-and-presentations",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/multimodal/transparent_assets/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/multimodal/grounded_spatial_reasoning_layouts",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/multimodal/floorplan/readme"
+    },
+    {
       "url": "https://developers.openai.com/cookbook/examples/multimodal/image-gen-1.5-prompting_guide",
       "reason": "moved -> https://developers.openai.com/api/docs/guides/image-prompting"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/multimodal/document_and_multimodal_understanding_tips",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/multimodal/document_understanding/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/voice_solutions/realtime_translation_guide",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/voice_solutions/realtime_translation_guide/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/prompting/prompt_personalities",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/prompting/personalities/readme"
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agent_optimization/optimizing_agents_for_cost_and_quality",
@@ -61846,6 +61745,18 @@
       "reason": "moved -> https://developers.openai.com/cookbook/examples/codex/prompting/readme"
     },
     {
+      "url": "https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning_guide",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning/guides/conversation-evaluation/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning/guides/voice-tuning/readme"
+    },
+    {
       "url": "https://developers.openai.com/cookbook/examples/decisions/customer_request_routing",
       "reason": "HTTP 404"
     },
@@ -61854,16 +61765,84 @@
       "reason": "moved -> https://developers.openai.com/api/reference/resources/fine_tuning"
     },
     {
+      "url": "https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/evaluation/promptfoo_migration/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_prompt_comparison",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/guides/agent_prompt_comparison/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/session_memory",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/session_memory/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/building_reliable_agents_memory_compaction",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/evidence_review/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/security_scanners_with_agents_sdk",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/security_scanners/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/guides/agent_improvement_loop/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/context_personalization",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/context_personalization/readme"
+    },
+    {
       "url": "https://developers.openai.com/cookbook/examples/gpt_live_guardrails/gpt_live_guardrails",
       "reason": "moved -> https://developers.openai.com/cookbook/examples/gpt_live_guardrails/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/computer_use_with_daytona/computer_use_with_daytona",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/computer_use_with_daytona/readme"
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/sandboxed-code-migration/sandboxed_code_migration_agent",
       "reason": "moved -> https://developers.openai.com/cookbook/examples/agents_sdk/sandboxed-code-migration/readme"
     },
     {
+      "url": "https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/chatgpt_prompt_guide",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/chatgpt/workspace_agents/workspace-agents-api-trigger",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/chatgpt/workspace_agents/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/chatgpt/sharepoint_site_access/sharepoint_site_access",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/chatgpt/sharepoint_site_access/readme"
+    },
+    {
       "url": "https://developers.openai.com/cookbook/examples/decisions/product_content_review/product_content_review",
       "reason": "moved -> https://developers.openai.com/cookbook/examples/decisions/product_content_review/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/audio/speaker_aware_meeting_intelligence/speaker_aware_meeting_intelligence",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/audio/speaker_aware_meeting_intelligence/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/audio/diarization/audio_understanding_diarization",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/audio/diarization/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/vector_databases/oracle_db/deep_research_openai_agents",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/vector_databases/oracle_db/deep_research_openai_agents/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/partners/aws/openai_models_with_amazon_bedrock",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/aws/openai_models_with_amazon_bedrock/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/partners/aws/policy_to_review_prior_authorization_agents_sdk_agentcore",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/aws/policy_to_review_prior_authorization_agents_sdk_agentcore/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/partners/aws/evidence_grounded_aml_agent_with_bedrock",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/aws/evidence_grounded_aml_agent_with_bedrock/readme"
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/harness_aware_plugin_evals",
@@ -61884,6 +61863,34 @@
     {
       "url": "https://developers.openai.com/cookbook/examples/partners/aws/controlled_agentic_commerce_with_agentcore_payments/controlled_agentic_commerce",
       "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/aws/controlled_agentic_commerce_with_agentcore_payments/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/partners/aws/chatgpt_agents_sdk_aws_agentcore_cookbook/notebooks/chatgpt_agents_sdk_aws_agentcore_cookbook",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/partners/aws/chatgpt_agents_sdk_aws_agentcore_cookbook/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/verifying-implementations",
+      "reason": "moved -> https://developers.openai.com/cookbook/articles/gpt-oss/verifying-implementations/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/build-your-own-fact-checker-cerebras",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/gpt-oss/fact_checker/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/handle-raw-cot",
+      "reason": "moved -> https://developers.openai.com/cookbook/articles/gpt-oss/handle-raw-cot/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/fine-tune-transfomers",
+      "reason": "moved -> https://developers.openai.com/cookbook/examples/gpt-oss/fine_tuning/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/run-transformers",
+      "reason": "moved -> https://developers.openai.com/cookbook/articles/gpt-oss/run-transformers/readme"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/gpt-oss/run-locally-ollama",
+      "reason": "moved -> https://developers.openai.com/cookbook/articles/gpt-oss/run-locally-ollama/readme"
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/model-guidance",
@@ -62803,8 +62810,8 @@
     }
   ],
   "summary": {
-    "total": 9320,
-    "downloaded": 8504,
+    "total": 9321,
+    "downloaded": 8505,
     "skipped": 0,
     "failed": 3,
     "dead": 813,

@@ -33,7 +33,7 @@ First we make sure the python dependencies we need are installed.
 Note: you may need to restart the kernel to use updated packages.
 ```
 
-We use OpenAI's API's throughout this notebook. You can get an API key from [https://beta.openai.com/account/api-keys](https://beta.openai.com/account/api-keys)
+We use OpenAI's API's throughout this notebook. You can get an API key from [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys)
 
 You can add your API key as an environment variable by executing the command `export OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx` in a terminal. Note that you will need to reload the notebook if the environment variable wasn't set yet. Alternatively, you can set it in the notebook, see below. 
 

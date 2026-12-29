@@ -14,17 +14,56 @@ The usual browser flow is:
 
 1. Your application server creates an ephemeral client secret for the Realtime session.
 2. Your frontend creates a `RealtimeSession`.
-3. The session connects over WebRTC in the browser or WebSocket on the server.
+3. The session connects over WebRTC in the browser.
 4. The agent handles audio turns, tools, interruptions, and handoffs inside that session.
+
+
+
+
+Install the Agents SDK with `npm install @openai/agents zod`. On your server, [create an authenticated `/token` endpoint](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime#creating-an-ephemeral-token) that returns a fresh client secret. Keep your standard API key on the server. Start the browser session from a user action and allow microphone access. For Node.js, set `OPENAI_REALTIME_EPHEMERAL_KEY` to a fresh client secret.
+
+
+
+
+
+
+
+Install the Agents SDK with `python -m pip install openai-agents`. Set `OPENAI_REALTIME_EPHEMERAL_KEY` to a [short-lived client secret](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime#creating-an-ephemeral-token). With Python 3.11 or later, this example connects over WebSocket, verifies the session settings, and closes without recording audio.
+
+
+
 
 Start a realtime voice session
 
 ```typescript
 import { RealtimeAgent, RealtimeSession } from "@openai/agents/realtime";
 
-const ephemeralKey = process.env.OPENAI_REALTIME_EPHEMERAL_KEY;
-if (!ephemeralKey)
-  throw new Error("Set OPENAI_REALTIME_EPHEMERAL_KEY from your server.");
+// In a browser, get a fresh client secret from your application server.
+async function getClientSecret() {
+  if (!("window" in globalThis)) {
+    // Read the Node.js environment without requiring Node types in the browser.
+    const env = Reflect.get(globalThis, "process")?.env;
+    const key = env?.OPENAI_REALTIME_EPHEMERAL_KEY;
+    if (typeof key !== "string" || !key) {
+      throw new Error("Set OPENAI_REALTIME_EPHEMERAL_KEY.");
+    }
+    return key;
+  }
+
+  const response = await fetch("/token", { cache: "no-store" });
+  if (!response.ok) throw new Error("Could not create a client secret.");
+  const data = await response.json();
+  if (
+    !data ||
+    typeof data !== "object" ||
+    !("value" in data) ||
+    typeof data.value !== "string" ||
+    !data.value
+  ) {
+    throw new Error("Missing client secret.");
+  }
+  return data.value;
+}
 
 const agent = new RealtimeAgent({
   name: "Assistant",
@@ -36,7 +75,7 @@ const session = new RealtimeSession(agent, {
 });
 
 await session.connect({
-  apiKey: ephemeralKey,
+  apiKey: await getClientSecret(),
 });
 ```
 

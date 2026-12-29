@@ -722,6 +722,7 @@ It is possible to use WebSocket in browsers with an ephemeral API token as shown
       `ws` module (Node.js)
     
 
+    Install the WebSocket client with `npm install ws`.
     Connect using the ws module (Node.js)
 
 ```typescript

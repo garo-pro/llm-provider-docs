@@ -34,7 +34,7 @@ Before we start this project, we need to set up the following:
 * start a Redis database with RediSearch (redis-stack)
 * install libraries
     * [Redis-py](https://github.com/redis/redis-py)
-* get your [OpenAI API key](https://beta.openai.com/account/api-keys)
+* get your [OpenAI API key](https://platform.openai.com/api-keys)
 
 ===========================================================
 
@@ -63,7 +63,7 @@ Redis-Py is the python client for communicating with Redis. We will use this to 
 
 The `OpenAI API key` is used for vectorization of query data.
 
-If you don't have an OpenAI API key, you can get one from [https://beta.openai.com/account/api-keys](https://beta.openai.com/account/api-keys).
+If you don't have an OpenAI API key, you can get one from [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys).
 
 Once you get your key, please add it to your environment variables as `OPENAI_API_KEY` by using following command:
 

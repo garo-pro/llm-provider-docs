@@ -75,7 +75,7 @@ Before we start this project, we need setup the following:
     * `weaviate-client`
     * `datasets`
     * `apache-beam`
-* get your [OpenAI API key](https://beta.openai.com/account/api-keys)
+* get your [OpenAI API key](https://platform.openai.com/api-keys)
 
 ===========================================================
 ### Create a Weaviate instance
@@ -134,7 +134,7 @@ To load sample data, you need the `datasets` library and its dependency `apache-
 
 The `OpenAI API key` is used for vectorization of your data at import, and for running queries.
 
-If you don't have an OpenAI API key, you can get one from [https://beta.openai.com/account/api-keys](https://beta.openai.com/account/api-keys).
+If you don't have an OpenAI API key, you can get one from [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys).
 
 Once you get your key, please add it to your environment variables as `OPENAI_API_KEY`.
 

@@ -24,7 +24,7 @@ Look for `OK` at the end of the test run. You can follow the Python examples bel
 
 ### Compare live responses
 
-The offline tests exercise the SDK runner with in-memory SQLite and scripted replies. Check [the locked project dependencies](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/session_memory/pyproject.toml) if setup fails.
+The offline tests exercise the SDK runner with in-memory SQLite and scripted replies. Check [the locked project dependencies](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/session_memory/pyproject.toml) if setup fails.
 
 To try the live comparison, set `OPENAI_API_KEY` in your shell. The command makes three paid model calls with synthetic support messages. It uses two separate in-memory SQLite sessions and closes both when the demo finishes.
 
@@ -48,7 +48,7 @@ summarize {"error_code":"E42","light":"amber","restarted":true}
 
 ## Keep complete turns
 
-Open [session_memory.py](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/session_memory/session_memory.py) and follow `answer()`. The SDK passes the stored history and new question to `RunConfig.session_input_callback`. The callback selects recent turns and, when needed, summarizes older reports before the SDK saves the question.
+Open [session_memory.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/session_memory/session_memory.py) and follow `answer()`. The SDK passes the stored history and new question to `RunConfig.session_input_callback`. The callback selects recent turns and, when needed, summarizes older reports before the SDK saves the question.
 
 A turn starts with a user message and includes everything up to the next user message. Cutting the history after a fixed number of items can separate a tool result from the call that produced it. Instead, `split_turns()` finds user messages and slices at a turn boundary. With `keep=2`, the current question counts as one turn.
 
@@ -190,7 +190,7 @@ This example recomputes a summary when the window overflows. For long conversati
 
 ## Handle failures and deletion
 
-If summary validation fails, the session callback raises before the SDK saves the question. You can retry that question on the unchanged session. The [offline tests](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/session_memory/test_session_memory.py) compare the retry with a clean run. With `keep=2`, the model still sees the customer's amber-light report and one copy of the question.
+If summary validation fails, the session callback raises before the SDK saves the question. You can retry that question on the unchanged session. The [offline tests](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/session_memory/test_session_memory.py) compare the retry with a clean run. With `keep=2`, the model still sees the customer's amber-light report and one copy of the question.
 
 This example processes one request at a time per session. A later failure, such as a timeout during the final model call, can leave the question in the transcript. Inspect `await session.get_items()` before retrying in that case. In a service, track request IDs so you can distinguish a retry from a new question with identical text.
 

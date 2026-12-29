@@ -23,7 +23,7 @@ For the purposes of this exercise we need to prepare a couple of things:
 1. Qdrant server instance. In our case a local Docker container.
 2. The [qdrant-client](https://github.com/qdrant/qdrant_client) library to interact with the vector database.
 3. [Langchain](https://github.com/hwchase17/langchain) as a framework.
-3. An [OpenAI API key](https://beta.openai.com/account/api-keys).
+3. An [OpenAI API key](https://platform.openai.com/api-keys).
 
 ### Start Qdrant server
 
@@ -61,7 +61,7 @@ This notebook obviously requires the `openai`, `langchain` and `qdrant-client` p
 
 The OpenAI API key is used for vectorization of the documents and queries.
 
-If you don't have an OpenAI API key, you can get one from [https://beta.openai.com/account/api-keys](https://beta.openai.com/account/api-keys).
+If you don't have an OpenAI API key, you can get one from [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys).
 
 Once you get your key, please add it to your environment variables as `OPENAI_API_KEY` by running following command:
 

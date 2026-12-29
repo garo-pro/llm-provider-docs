@@ -149,6 +149,30 @@ Use the [unified WebRTC connection flow](https://developers.openai.com/api/docs/
 
 These protocol-level signaling examples support standard WebRTC and WARP. Python and TypeScript use HTTP requests directly. Go, Ruby, and Java use SDK call-creation methods with generic query options to forward `dcid`; these options are not typed WARP helpers. In every language, the server forwards the data-channel ID negotiated by the browser. Omitting `dcid` uses standard WebRTC signaling:
 
+
+
+
+Install Express on the server with `npm install express`.
+
+
+
+
+
+
+
+Install Requests on the server with `python -m pip install requests`.
+
+
+
+
+
+
+
+Install the server dependencies with `gem install openai webrick`.
+
+
+
+
 ```typescript
 import express from "express";
 
@@ -577,9 +601,11 @@ const dataChannelId = 4;
 const pc = new RTCPeerConnection();
 
 // Set up to play remote audio from the model
-audioElement.current = document.createElement("audio");
-audioElement.current.autoplay = true;
-pc.ontrack = (e) => (audioElement.current.srcObject = e.streams[0]);
+const audioElement = new Audio();
+audioElement.autoplay = true;
+pc.ontrack = ({ streams }) => {
+  audioElement.srcObject = streams[0];
+};
 
 // Add local audio track for microphone input in the browser
 const ms = await navigator.mediaDevices.getUserMedia({
@@ -591,7 +617,7 @@ pc.addTrack(ms.getTracks()[0]);
 // WARP only: pre-negotiate the channel using the selected data-channel ID.
 const dc = pc.createDataChannel(
   "events",
-  useWarp ? { negotiated: true, id: dataChannelId } : undefined,
+  useWarp ? { negotiated: true, id: dataChannelId } : undefined
 );
 
 // Start the session using the Session Description Protocol (SDP)
@@ -613,11 +639,14 @@ const sdpResponse = await fetch(endpoint, {
   },
 });
 
-const answer = {
+if (!sdpResponse.ok) {
+  throw new Error("Session creation failed: " + sdpResponse.status);
+}
+
+await pc.setRemoteDescription({
   type: "answer",
   sdp: await sdpResponse.text(),
-};
-await pc.setRemoteDescription(answer);
+});
 ```
 
 

@@ -5,7 +5,7 @@
 <span style="color:orange; font-weight:bold">Note: To answer questions based on text documents, we recommend the procedure in <a href="https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Question_answering_using_embeddings.ipynb">Question Answering using Embeddings</a>. Some of the code below may rely on <a href="https://github.com/openai/openai-cookbook/tree/fd4e31bb000d4e86d5251d979ccff285160bc32d/transition_guides_for_deprecated_API_endpoints">deprecated API endpoints</a>.</span>
 
 # 2. Creating a synthetic Q&A dataset
-We use [`davinci-instruct-beta-v3`](https://beta.openai.com/docs/engines/instruct-series-beta), a model specialized in following instructions, to create questions based on the given context. Then we also use [`davinci-instruct-beta-v3`](https://beta.openai.com/docs/engines/instruct-series-beta) to answer those questions, given the same context. 
+We use [`davinci-instruct-beta-v3`](https://openai.com/index/instruction-following/), a model specialized in following instructions, to create questions based on the given context. Then we also use [`davinci-instruct-beta-v3`](https://openai.com/index/instruction-following/) to answer those questions, given the same context. 
 
 This is expensive, and will also take a long time, as we call the davinci engine for each section. You can simply download the final dataset instead.
 
@@ -184,7 +184,7 @@ df.to_csv('olympics-data/olympics_qa.csv', index=False)
 ```
 
 ## 2.5 Search file (DEPRECATED)
-We create a search file ([API reference](https://beta.openai.com/docs/api-reference/files/list)), which can be used to retrieve the relevant context when a question is asked.
+We create a search file ([API reference](https://developers.openai.com/api/reference/resources/files/methods/list)), which can be used to retrieve the relevant context when a question is asked.
 
 <span style="color:orange; font-weight:bold">DEPRECATED: The /search endpoint is deprecated in favour of using embeddings. Embeddings are cheaper, faster and can support a better search experience. See <a href="https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/Question_answering_using_embeddings.ipynb">Question Answering Guide</a> for a search implementation using the embeddings</span>
 
@@ -202,7 +202,7 @@ olympics_search_fileid = search_file['id']
 
 ## 2.6 Answer questions based on the context provided
 
-We will use a simple implementation of the answers endpoint. This works by simply using the [/search endpoint](https://beta.openai.com/docs/api-reference/searches), which searches over an indexed file to obtain the relevant sections which can be included in the context, following by a question and answering prompt given a specified model.
+We will use a simple implementation of the answers endpoint. This works by simply using the [/search endpoint](https://developers.openai.com/api/docs/deprecations#2022-06-03-legacy-endpoints), which searches over an indexed file to obtain the relevant sections which can be included in the context, following by a question and answering prompt given a specified model.
 
 ```python
 from answers_with_ft import create_context, answer_question
@@ -236,7 +236,7 @@ answer_question(olympics_search_fileid, "davinci-instruct-beta-v3",
 ' Japan National Stadium'
 ```
 
-After we fine-tune the model for Q&A we'll be able to use it instead of [`davinci-instruct-beta-v3`](https://beta.openai.com/docs/engines/instruct-series-beta), to obtain better answers when the question can't be answered based on the context. We see a downside of [`davinci-instruct-beta-v3`](https://beta.openai.com/docs/engines/instruct-series-beta), which always attempts to answer the question, regardless of the relevant context being present or not. (Note the second question is asking about a future event, set in 2024.)
+After we fine-tune the model for Q&A we'll be able to use it instead of [`davinci-instruct-beta-v3`](https://openai.com/index/instruction-following/), to obtain better answers when the question can't be answered based on the context. We see a downside of [`davinci-instruct-beta-v3`](https://openai.com/index/instruction-following/), which always attempts to answer the question, regardless of the relevant context being present or not. (Note the second question is asking about a future event, set in 2024.)
 
 ```python
 answer_question(olympics_search_fileid, "davinci-instruct-beta-v3", 

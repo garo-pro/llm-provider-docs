@@ -33,7 +33,7 @@ For the purposes of this exercise we need to prepare a couple of things:
 
 1. PolarDB-PG cloud server instance.
 2. The 'psycopg2' library to interact with the vector database. Any other postgresql client library is ok.
-3. An [OpenAI API key](https://beta.openai.com/account/api-keys).
+3. An [OpenAI API key](https://platform.openai.com/api-keys).
 
 We might validate if the server was launched successfully by running a simple curl command:
 
@@ -49,7 +49,7 @@ This notebook obviously requires the `openai` and `psycopg2` packages, but there
 Prepare your OpenAI API key
 The OpenAI API key is used for vectorization of the documents and queries.
 
-If you don't have an OpenAI API key, you can get one from https://beta.openai.com/account/api-keys.
+If you don't have an OpenAI API key, you can get one from https://platform.openai.com/api-keys.
 
 Once you get your key, please add it to your environment variables as OPENAI_API_KEY.
 

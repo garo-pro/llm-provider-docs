@@ -30,7 +30,7 @@ An assistant message also has a channel. Check the channel and recipient togethe
 
 ## Harmony renderer library
 
-Try the [Python example](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/harmony_response_format) to see which tokens belong to the prompt and which belong to the completion. It uses the official [Harmony library](https://github.com/openai/harmony) to render a weather request and parse a tool call and a final answer. The replies and temperature are fixed so you can check the exact result without model weights, a GPU or an API key.
+Try the [Python example](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/harmony_response_format) to see which tokens belong to the prompt and which belong to the completion. It uses the official [Harmony library](https://github.com/openai/harmony) to render a weather request and parse a tool call and a final answer. The replies and temperature are fixed so you can check the exact result without model weights, a GPU or an API key.
 
 From a Cookbook checkout, use [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python 3.11 through 3.14. The first run downloads and caches the tokenizer vocabulary. For Windows activation or offline setup, see the [local setup instructions](#run-the-example).
 
@@ -43,12 +43,65 @@ python weather.py
 
 The script prints `The temperature in Tokyo is 20 degrees Celsius.` only after both parsers agree on the tool call and the answer.
 
-Follow the flow in [weather.py](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/harmony_response_format/weather.py).
+Follow the flow in [weather.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/harmony_response_format/weather.py).
 
 1. `render_conversation_for_completion` ends the prompt with `<|start|>assistant`. A model would start generating after that prefix.
 2. The example uses `render_conversation_for_training` to create a complete sequence from a known reply. It checks the prompt prefix and removes it to get just the new tokens. With a running model, use its generated tokens instead.
 3. `parse_messages_from_completion_tokens` reads the completion in one batch. `StreamableParser.process` consumes the same tokens one at a time. Both start with `Role.ASSISTANT` because the prompt already supplied the role.
 4. The example checks the exact call to `functions.get_current_weather`, appends a fixed tool result addressed to the assistant, then repeats the process for the final answer.
+
+To see where the completion starts, open `python` in the same environment and directory. Use the fixed Tokyo request from `weather.py`. Give both renders the same settings so they agree on the history leading up to the call.
+
+```python
+from openai_harmony import (
+    Conversation,
+    HarmonyEncodingName,
+    Message,
+    RenderConversationConfig,
+    Role,
+    load_harmony_encoding,
+)
+from weather import RECIPIENT, parse_completion, weather_prompt
+
+encoding = load_harmony_encoding(HarmonyEncodingName.HARMONY_GPT_OSS)
+history = weather_prompt()
+request = (
+    Message.from_role_and_content(Role.ASSISTANT, '{"location":"Tokyo"}')
+    .with_channel("commentary")
+    .with_recipient(RECIPIENT)
+    .with_content_type("<|constrain|>json")
+)
+config = RenderConversationConfig(auto_drop_analysis=False)
+prompt = encoding.render_conversation_for_completion(
+    Conversation.from_messages(history), Role.ASSISTANT, config=config
+)
+complete = encoding.render_conversation_for_training(
+    Conversation.from_messages([*history, request]), config=config
+)
+if complete[: len(prompt)] != prompt:
+    raise ValueError("The example completion does not extend the prompt.")
+
+tokens = complete[len(prompt) :]
+call = parse_completion(encoding, tokens)
+print(call.recipient, call.content[0].text, encoding.decode(tokens[-1:]))
+```
+
+```text
+functions.get_current_weather {"location":"Tokyo"} <|call|>
+```
+
+Now drop the last token. The arguments still look like valid JSON, but `parse_completion` can no longer tell that the model finished the call.
+
+```python
+try:
+    parse_completion(encoding, tokens[:-1])
+except ValueError as error:
+    print(error)
+```
+
+```text
+Expected a complete assistant action including its stop token.
+```
 
 This example keeps the action stop token and expects one message per completion. A real completion may contain several messages. If your engine strips a confirmed stop token, use `process_eos()` to finish the streaming parser. A timeout or token limit can leave an incomplete call. Never execute a partial request.
 
@@ -423,7 +476,7 @@ Python calls typically use the `analysis` channel with `python` as the recipient
 
 ## Run the example
 
-[weather.py](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/harmony_response_format/weather.py) uses the official [Harmony renderer](https://github.com/openai/harmony/tree/v0.0.8) with fixed messages. The weather and both assistant replies are examples. The script runs no model, contacts no weather service and needs no API key or GPU.
+[weather.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/harmony_response_format/weather.py) uses the official [Harmony renderer](https://github.com/openai/harmony/tree/v0.0.8) with fixed messages. The weather and both assistant replies are examples. The script runs no model, contacts no weather service and needs no API key or GPU.
 
 Use [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python 3.11 through 3.14. In PowerShell, activate with `.venv\Scripts\Activate.ps1` instead of the `source` command.
 

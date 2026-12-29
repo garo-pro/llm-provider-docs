@@ -21,14 +21,14 @@ Checklist:
 * completed [Getting Started cookbook](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/vector_databases/weaviate/getting-started-with-weaviate-and-openai.ipynb),
 * created a `Weaviate` instance,
 * imported data into your `Weaviate` instance,
-* you have an [OpenAI API key](https://beta.openai.com/account/api-keys)
+* you have an [OpenAI API key](https://platform.openai.com/api-keys)
 
 ===========================================================
 ## Prepare your OpenAI API key
 
 The `OpenAI API key` is used for vectorization of your data at import, and for running queries.
 
-If you don't have an OpenAI API key, you can get one from [https://beta.openai.com/account/api-keys](https://beta.openai.com/account/api-keys).
+If you don't have an OpenAI API key, you can get one from [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys).
 
 Once you get your key, please add it to your environment variables as `OPENAI_API_KEY`.
 

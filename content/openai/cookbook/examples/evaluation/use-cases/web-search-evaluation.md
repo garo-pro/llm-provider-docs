@@ -399,7 +399,7 @@ display(df)
 
 You can visualize the results in the evals dashboard by going to https://platform.openai.com/evaluations as shown in the image below:
 
-![evals-websearch-dashboard](https://developers.openai.com/cookbook/images/evals_websearch_dashboard.png)
+![evals-websearch-dashboard](https://developers.openai.com/cookbook/assets/images/evals_websearch_dashboard.png)
 
 
 In this notebook, we demonstrated a workflow for evaluating the web search capabilities of language models using the OpenAI Evals framework.

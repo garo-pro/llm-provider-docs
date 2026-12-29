@@ -10,7 +10,7 @@ In this example, we show how OpenAI's open-weight reasoning model [OpenAI gpt-os
 
 ## Run the example locally
 
-Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/gpt-oss/finetune.py).
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/gpt-oss/finetune.py).
 
 ```bash
 cd examples/gpt-oss

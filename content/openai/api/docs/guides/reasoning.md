@@ -1325,21 +1325,31 @@ import com.openai.models.Reasoning;
 import com.openai.models.ReasoningEffort;
 import com.openai.models.responses.ResponseCreateParams;
 
-ResponseCreateParams params =
-    ResponseCreateParams.builder()
-        .model("gpt-6.3-astra")
-        .input("What is the capital of France?")
-        .reasoning(
-            Reasoning.builder()
-                .effort(ReasoningEffort.LOW)
-                .summary(Reasoning.Summary.AUTO)
-                .build())
-        .build();
+public final class ReasoningReasoningGenerateSummaryResponsesApiExample {
+  private ReasoningReasoningGenerateSummaryResponsesApiExample() {}
 
-client.responses().create(params).output().stream()
-    .flatMap(item -> item.reasoning().stream())
-    .flatMap(reasoning -> reasoning.summary().stream())
-    .forEach(summary -> System.out.println(summary.text()));
+  public static void main(String[] args) {
+    OpenAIClient client = OpenAIOkHttpClient.fromEnv();
+
+    ResponseCreateParams params =
+        ResponseCreateParams.builder()
+            .model("gpt-6.3-astra")
+            .input("What is the capital of France?")
+            .reasoning(
+                Reasoning.builder()
+                    .effort(ReasoningEffort.LOW)
+                    .summary(Reasoning.Summary.AUTO)
+                    .build())
+            .build();
+
+    client.responses().create(params)._output().asKnown().orElseThrow().stream()
+        .flatMap(item -> item.reasoning().stream())
+        .flatMap(reasoning -> reasoning._summary().asKnown().stream())
+        .flatMap(java.util.List::stream)
+        .flatMap(summary -> summary._text().asKnown().stream())
+        .forEach(System.out::println);
+  }
+}
 ```
 
 ```csharp
@@ -1400,7 +1410,15 @@ curl https://api.openai.com/v1/responses \
 ```
 
 
-The Java example prints only summary text, so it prints nothing when the response has no summary. When a summary is available, the `output` array can contain both a reasoning item and the assistant message, as shown below.
+
+
+
+The Java example prints only summary text, so it prints nothing when the response has no summary.
+
+
+
+
+When a summary is available, the `output` array can contain both a reasoning item and the assistant message, as shown below.
 
 ```json
 [

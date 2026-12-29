@@ -24,7 +24,7 @@ Open the local URL Vite prints in your terminal. If port 8000 is busy, run `npm 
 
 **Without an API key**, the app runs three fixed SQLite queries on synthetic data. Click the example buttons to check the results. Of eight signups, five were paid. Two paid signups came from mobile and three from the web. Three paid signups were enterprise customers. You can also save and remove temporary notes.
 
-Choose **How many signups were paid?** The [offline demo](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/apps/data_analyst/server.ts) runs this query.
+Choose **How many signups were paid?** The [offline demo](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/data_analyst/server.ts) runs this query.
 
 ```sql
 SELECT COUNT(*) AS signups
@@ -48,7 +48,7 @@ WHERE paid = 1 AND segment = 'enterprise'
 Paid signups: 3
 ```
 
-What would happen if the analyst kept only `segment = 'enterprise'`? You’d get **4**. The [demo table](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/apps/data_analyst/sqlite.ts) includes one unpaid mobile signup in that segment. The offline buttons use fixed queries. In a live session, check that the follow-up still includes `paid = 1`.
+What would happen if the analyst kept only `segment = 'enterprise'`? You’d get **4**. The [demo table](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/data_analyst/sqlite.ts) includes one unpaid mobile signup in that segment. The offline buttons use fixed queries. In a live session, check that the follow-up still includes `paid = 1`.
 
 ## Try the live demo
 
@@ -80,9 +80,9 @@ Use a dedicated PostgreSQL role with `SELECT` access only to approved views or t
 
 Review what you can share before connecting a warehouse. Tool results can include column names, returned rows, definitions, saved notes and query history. The sample runs on the loopback interface for one local analyst. Keep it private. A shared service needs authentication, access checks, separate storage and limits on usage.
 
-Warehouse mode requires both `OPENAI_API_KEY` and `WAREHOUSE_URL`. Use your PostgreSQL connection string for `WAREHOUSE_URL`. Export the variables in your shell or copy [the example environment file](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/apps/data_analyst/.env.example) to `.env` in the sample directory and fill in the values locally. Keep credentials out of source control. Demo mode skips this file.
+Warehouse mode requires both `OPENAI_API_KEY` and `WAREHOUSE_URL`. Use your PostgreSQL connection string for `WAREHOUSE_URL`. Export the variables in your shell or copy [the example environment file](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/data_analyst/.env.example) to `.env` in the sample directory and fill in the values locally. Keep credentials out of source control. Demo mode skips this file.
 
-Optionally set `DATA_AGENT_CONTEXT` to the path of a reviewed JSON file. Adapt [the sample context](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/apps/data_analyst/context.example.json) to your schema. Use fully qualified table names, describe metric filters, and review historical queries before relying on them. A query that counts all signups needs a date filter to answer a weekly question.
+Optionally set `DATA_AGENT_CONTEXT` to the path of a reviewed JSON file. Adapt [the sample context](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/data_analyst/context.example.json) to your schema. Use fully qualified table names, describe metric filters, and review historical queries before relying on them. A query that counts all signups needs a date filter to answer a weekly question.
 
 Start Vite in warehouse mode to connect to PostgreSQL. To query an existing SQLite file instead, set `WAREHOUSE_URL` to its absolute URL, such as `sqlite:///tmp/signups.db`. The app opens the file read-only. SQLite integers outside JavaScript's safe range are returned as decimal strings to preserve all digits.
 
@@ -99,9 +99,9 @@ npm start -- --prompt \
 
 ## How the analyst works
 
-The [Vite configuration](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/apps/data_analyst/vite.config.ts) serves the UI and attaches the [analyst API](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/apps/data_analyst/server.ts) to the same origin in development and preview. The browser sends questions to `/api/ask`. The OpenAI key, warehouse connection and saved notes file stay on the server.
+The [Vite configuration](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/data_analyst/vite.config.ts) serves the UI and attaches the [analyst API](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/data_analyst/server.ts) to the same origin in development and preview. The browser sends questions to `/api/ask`. The OpenAI key, warehouse connection and saved notes file stay on the server.
 
-[The application](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/apps/data_analyst/main.ts) creates the OpenAI client and configures the warehouse. [The analyst](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/apps/data_analyst/agent.ts) registers four tools.
+[The application](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/data_analyst/main.ts) creates the OpenAI client and configures the warehouse. [The analyst](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/data_analyst/agent.ts) registers four tools.
 
 | Tool | What the application does |
 | --- | --- |
@@ -140,9 +140,9 @@ if (!previous) {
 const result = await stream.finalResult();
 ```
 
-The app records the session ID as soon as the creation event arrives so it can clean up even after a disconnect. It displays `result.output_text` with the SQL executed during this turn. Check that SQL against [the warehouse implementation](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/apps/data_analyst/warehouse.ts) and your data.
+The app records the session ID as soon as the creation event arrives so it can clean up even after a disconnect. It displays `result.output_text` with the SQL executed during this turn. Check that SQL against [the warehouse implementation](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/data_analyst/warehouse.ts) and your data.
 
-A session carries conversation history. [The memory store](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/apps/data_analyst/memory.ts) keeps corrections across conversations. Use **Save for the team** to write a shared note directly from the local form. In warehouse mode, notes persist in `examples/agents_api/apps/data_analyst/memories.json`. Remove a correction from the panel when it no longer applies. Removing a note does not erase information already included in an API session.
+A session carries conversation history. [The memory store](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/data_analyst/memory.ts) keeps corrections across conversations. Use **Save for the team** to write a shared note directly from the local form. In warehouse mode, notes persist in `examples/agents_api/apps/data_analyst/memories.json`. Remove a correction from the panel when it no longer applies. Removing a note does not erase information already included in an API session.
 
 ## Maintenance
 
@@ -150,4 +150,4 @@ Run `npm test` to check the signup counts, query limits, read-only access, sessi
 
 If the build fails, confirm that `node --version` reports Node.js 26, then rerun `npm ci --ignore-scripts` and `npm run build` in the sample directory. The dev server works without a build. If the preview reports missing assets, rebuild before restarting it.
 
-Check the offline tests and both live demo counts when the model or SDK changes. The [sample catalog](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/.github/sample-catalog.json) lists this example as a candidate pending a confirmed maintainer and next review date.
+Check the offline tests and both live demo counts when the model or SDK changes. The [sample catalog](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/.github/sample-catalog.json) lists this example as a candidate pending a confirmed maintainer and next review date.

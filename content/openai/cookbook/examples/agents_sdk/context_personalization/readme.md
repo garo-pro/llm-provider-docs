@@ -54,7 +54,7 @@ Keep the trip separate from the profile. That way, you can drop temporary choice
 
 ## Decide what the agent sees
 
-Open [concierge.py](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/context_personalization/concierge.py) and follow `demo()`. The sample keeps a small profile in memory across trips in the same process. It starts empty each time you run the script.
+Open [concierge.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/context_personalization/concierge.py) and follow `demo()`. The sample keeps a small profile in memory across trips in the same process. It starts empty each time you run the script.
 
 1. **Set the defaults.** The application creates a `Traveler` and records two explicit settings, an aisle seat and a standard meal. `Preferences` limits each field to known choices or `None`.
 2. **Apply a temporary change.** A `Trip` carries its own overrides. Before each request, `with_updates()` copies the saved values and replaces only the fields specified for that trip. The original profile stays intact.
@@ -155,7 +155,7 @@ Lima {'seat': None, 'meal': None}
 
 Try changing the Paris override in `demo()` and running the offline tests again. The test checks the defaults sent to the model on each trip, so it can catch an incorrect input even if the scripted model returns the expected answer.
 
-The [tests](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/context_personalization/test_concierge.py) also cover malformed responses, attempts to change saved choices through a prompt, corrections, and separate traveler profiles. A valid suggestion can still be wrong. Confirm any consequential action with the traveler.
+The [tests](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/context_personalization/test_concierge.py) also cover malformed responses, attempts to change saved choices through a prompt, corrections, and separate traveler profiles. A valid suggestion can still be wrong. Confirm any consequential action with the traveler.
 
 For a persistent service, look up the profile using the authenticated account on the server. Keep one traveler's data out of another's session. Give people a way to inspect, correct and delete saved preferences. Define how deletion works for existing sessions, backups and logs. This demo disables SDK tracing and sets `store=False` for model responses. It does not implement a database, authentication or a retention policy.
 

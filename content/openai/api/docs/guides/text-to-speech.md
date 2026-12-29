@@ -26,11 +26,29 @@ Our [usage policies](https://openai.com/policies/usage-policies) require you
 
 To turn a short script into speech without a microphone, connect to `gpt-realtime-2.1-mini` over a WebSocket. Set `OPENAI_API_KEY` on your server.
 
-If your SDK needs an extra WebSocket dependency, install it before you run the example.
 
-- Python: `pip install "openai[realtime]"`
-- TypeScript (Node.js): `npm install openai ws`
-- Ruby: `gem install openai async-websocket`
+
+
+Run `python -m pip install "openai[realtime]"` to install the Python SDK with WebSocket support.
+
+
+
+
+
+
+
+Run `npm install openai ws` to install the Node.js SDK and its WebSocket client. For TypeScript type checking, run `npm install -D @types/node @types/ws`. On Node.js 24 or later, save the example as `speech.mts` and run `node speech.mts`.
+
+
+
+
+
+
+
+Run `gem install openai async-websocket` to install the Ruby SDK with WebSocket support. If you use Bundler, add both gems to your `Gemfile` instead.
+
+
+
 
 Send the script in a `response.create` event. Collect the audio chunks from `response.output_audio.delta` events in order. When `response.done` reports a `completed` status, save the audio as `speech.wav`, a mono, 24 kHz WAV file.
 
@@ -288,9 +306,12 @@ public final class RealtimeGenerateSpeechExample {
           throw new IllegalStateException(event.error().get().toString());
         event
             .responseOutputAudioDelta()
-            .ifPresent(delta -> pcm.writeBytes(Base64.getDecoder().decode(delta.delta())));
+            .ifPresent(
+                delta ->
+                    pcm.writeBytes(
+                        Base64.getDecoder().decode(delta._delta().asKnown().orElseThrow())));
         if (event.responseDone().isPresent()) {
-          var result = event.responseDone().orElseThrow().response();
+          var result = event.responseDone().orElseThrow()._response().asKnown().orElseThrow();
           if (!result.status().filter(RealtimeResponse.Status.COMPLETED::equals).isPresent()) {
             throw new IllegalStateException(
                 "Response ended with status " + result.status() + ": " + result.statusDetails());
@@ -377,7 +398,6 @@ throw new InvalidOperationException("Connection closed before response.done.");
 ```
 
 ```ruby
-require "base64"
 require "openai"
 
 pcm = String.new(encoding: Encoding::BINARY)
@@ -411,7 +431,7 @@ client.realtime.connect(model: "gpt-realtime-2.1-mini") do |connection|
   done = connection.find do |event|
     case event
     when OpenAI::Realtime::ResponseAudioDeltaEvent
-      pcm << Base64.strict_decode64(event.delta)
+      pcm << event.delta.unpack1("m0")
       false
     when OpenAI::Realtime::RealtimeErrorEvent
       raise event.error.message

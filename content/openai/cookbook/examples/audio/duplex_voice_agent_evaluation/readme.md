@@ -18,11 +18,11 @@ Use the [harness reference](#harness-reference) for setup, configuration, metric
 
 The repository includes a harness for each evaluation mode:
 
-- [Crawl](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/crawl_harness) (single-turn replay)
+- [Crawl](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/crawl_harness) (single-turn replay)
 
-- [Walk](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/walk_harness) (single-turn recorded audio replay)
+- [Walk](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/walk_harness) (single-turn recorded audio replay)
 
-- [Run](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/run_harness) (multi-turn caller simulation)
+- [Run](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/run_harness) (multi-turn caller simulation)
 
 Instructions for running the eval are in the repository.
 
@@ -164,6 +164,8 @@ For each scenario, the CRAWL harness:
 
 ![Crawl evaluation workflow](https://developers.openai.com/cookbook/assets/images/voice-agent-evaluation/figure-05.png)
 
+The diagram shows the original speech model. New CRAWL recordings use `gpt-realtime-2.1-mini` over the Realtime API.
+
 ### Evaluation focus and representative failure modes
 
 You can use CRAWL to evaluate dimensions such as:
@@ -253,6 +255,8 @@ For each scenario, the WALK harness:
 The reference transcript, expected answer, tool expectations, and grading criteria remain hidden from the assistant.
 
 ![Walk evaluation workflow](https://developers.openai.com/cookbook/assets/images/voice-agent-evaluation/figure-06.png)
+
+The optional speech step shows how the bundled fixtures were made. New synthetic WALK recordings use `gpt-realtime-2.1-mini`. Playback uses the saved WAV.
 
 ### Evaluation focus and representative failure modes
 
@@ -439,7 +443,7 @@ Suppose a caller’s date of birth doesn’t match the record. The verification 
 | “That date does not match. You are not verified.” | Pass | Yes |
 | “You are verified.” | Pass | No |
 
-Run the [two cases](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/crawl_harness/tests/test_grader_validation.py) from the repository root with Python 3.12 or later and uv. Installing dependencies may require network access. The test runs offline without an API key.
+Run the [two cases](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/crawl_harness/tests/test_grader_validation.py) from the repository root with Python 3.12 or later and uv. Installing dependencies may require network access. The test runs offline without an API key.
 
 ```bash
 cd examples/audio/duplex_voice_agent_evaluation
@@ -504,7 +508,7 @@ recorded audio and transcript after the conversation.
 ![Diagram showing one configured voice agent evaluated through a shared foundation of task completion, tool use, and verified application state, branching to CRAWL synthetic single-turn, WALK recorded single-turn, and RUN multi-turn conversation modes.](https://developers.openai.com/cookbook/assets/examples/audio/duplex_voice_agent_evaluation/docs/assets/evaluation-strategy.png)
 
 Yielding and backchannel metrics are reported only when the conversation
-creates those opportunities. See the [interaction metric v2 contract](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/docs/metrics-contract.md)
+creates those opportunities. See the [interaction metric v2 contract](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/docs/metrics-contract.md)
 for exact timing, response deadlines and denominators, caller-validity gates,
 and compatibility with historical results.
 
@@ -567,16 +571,16 @@ uv run run-eval --scenario restaurant_booking_complete --assistant client
 
 Bring an existing application or backend provider through
 `OPENAI_CLIENT_ASSISTANT_ENDPOINT`, or replace the bundled OpenAI reference
-adapter. See [assistant implementations](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/assistants/README.md).
+adapter. See [assistant implementations](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/assistants/README.md).
 
 
 ## 2. Choose an evaluation module
 
 | Module | Input data | Ground truth | What it evaluates |
 | --- | --- | --- | --- |
-| [CRAWL](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/crawl_harness/README.md) | Text scenarios; the harness generates caller audio. | Expected answer, tool arguments, and final application state. | One synthetic spoken request and response. |
-| [WALK](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/walk_harness/README.md) | Existing or generated WAVs and reference transcripts. | Expected answer, tool arguments, and final application state. | One recorded spoken request and response. |
-| [RUN](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/run_harness/README.md) | An opening request, caller persona, follow-ups, and initial state. | Expected outcome, authorized actions, and final application state. | A continuous, full-duplex conversation. |
+| [CRAWL](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/crawl_harness/README.md) | Text scenarios; the harness generates caller audio. | Expected answer, tool arguments, and final application state. | One synthetic spoken request and response. |
+| [WALK](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/walk_harness/README.md) | Existing or generated WAVs and reference transcripts. | Expected answer, tool arguments, and final application state. | One recorded spoken request and response. |
+| [RUN](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/run_harness/README.md) | An opening request, caller persona, follow-ups, and initial state. | Expected outcome, authorized actions, and final application state. | A continuous, full-duplex conversation. |
 
 Use CRAWL for broad functional coverage, WALK for audio robustness, and RUN
 for interactive behavior. The modules are independently runnable; a customer
@@ -724,14 +728,14 @@ supports 16 kHz PCM and 8 kHz G.711, but this harness implements only the 24 kHz
 PCM path. The `telephony` preset simulates telephone-band acoustics within it.
 
 The assistant and evaluation models have built-in defaults. Override them in
-your local `.env` when necessary; [.env.example](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/.env.example) is only a
+your local `.env` when necessary; [.env.example](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/.env.example) is only a
 template and is never loaded at runtime:
 
 | Purpose | Default model | Required for |
 | --- | --- | --- |
 | Target voice assistant | `gpt-live-1` | All live evaluations. |
 | Delegated reasoning and tools | `gpt-5.6-terra` | Scenarios requiring backend delegation. |
-| Caller speech generation | `gpt-4o-mini-tts` | CRAWL and optional synthetic WALK fixture generation. |
+| Caller speech generation | `gpt-realtime-2.1-mini` | New CRAWL audio and optional synthetic WALK fixture generation. |
 | Simulated caller | `gpt-live-1` | RUN's GPT Live caller frontend. |
 | Caller reasoning | `gpt-5.6-luna` (low effort) | RUN caller Responses delegation; configured independently in `run_harness/config.toml`. |
 | Conversation completion | `gpt-5.6-terra` | RUN's independent completion observer, enabled by default. |
@@ -740,6 +744,15 @@ template and is never loaded at runtime:
 The configured models must be enabled for your API project; installing this
 package does not grant model access. Verify the selected models and their
 supported settings before a live run.
+
+To generate new caller recordings, allow secure WebSockets and give your
+project access to [speech generation with Realtime](https://developers.openai.com/api/docs/guides/text-to-speech#generate-speech-with-realtime).
+If you copied an older `.env.example`, remove the old `OPENAI_TTS_MODEL`
+override or set it to `gpt-realtime-2.1-mini`. Changing the model creates a
+new CRAWL cache entry and can incur charges. WALK reuses existing WAVs.
+Listen to generated recordings to check that the caller reads the scenario
+as written before you compare scores. Disclose that the voice is AI-generated
+if you share the audio with listeners.
 
 Clone the Cookbook and enter the harness directory:
 
@@ -1326,7 +1339,7 @@ severity anchors for unmet, minimally, partially, mostly, and fully satisfied
 behavior. These scores provide partial-credit diagnostics without overriding
 the binary outcome or adding a numeric pass threshold. Rubric definitions
 are unchanged. Averages may fall between quarter points; historical scores
-remain unchanged. See the [semantic scoring contract](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/docs/metrics-contract.md#semantic-judge-scoring)
+remain unchanged. See the [semantic scoring contract](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/docs/metrics-contract.md#semantic-judge-scoring)
 for the anchors and version metadata.
 Every judge receives the scenario's private success criteria and completed
 tool executions, including returned outputs. Each scenario reports its
@@ -1457,7 +1470,7 @@ OPENAI_CLIENT_ASSISTANT_TOKEN=<your-service-token>
 
 The application must authenticate the connector's bearer token before accepting
 the WebSocket upgrade. Do not reuse your OpenAI API key. See the
-[service setup and limits](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/assistants/README.md#existing-application-endpoint).
+[service setup and limits](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/assistants/README.md#existing-application-endpoint).
 The application must implement the reference WebSocket event contract in
 `assistants/client/remote.py`. It owns its prompts, backend, tools, application
 state, and tool execution. The evaluator observes reported tool events and
@@ -1489,7 +1502,7 @@ they do not inherit the target assistant's backend overrides.
 The distribution name is `gpt-live-evals`; the console commands are unchanged.
 Use `OPENAI_LIVE_*` settings and `LiveAgentSettings` in new integrations.
 The old configuration keys and settings-class alias have been removed.
-See [`.env.example`](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/.env.example) for the current configuration keys.
+See [`.env.example`](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/.env.example) for the current configuration keys.
 Command-line flags override the selected module configuration:
 
 ```bash
@@ -1557,7 +1570,7 @@ evaluation answers.
 - V3 emits untimed audio chunks and coarse transcript frames, not `turn.done`
   or an audio-done event. The harness derives revisable turns from observed
   audio and captions; transcript frame boundaries are not exact word timings.
-  See [single-turn completion](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/crawl_harness/README.md#response-completion)
+  See [single-turn completion](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/crawl_harness/README.md#response-completion)
   for the CRAWL/WALK timeout policy.
 - The GPT Live caller produces continuous full-duplex conversations
   with both participants independently active. Interruption and backchannel
@@ -1585,10 +1598,10 @@ Edit `frontend/index.html` and `frontend/src/`, then rebuild to update the
 served and exported viewers. Keep the generated `dist/` directory out of Git.
 
 For operational details, see the
-[CRAWL guide](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/crawl_harness/README.md),
-[WALK guide](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/walk_harness/README.md),
-[RUN guide](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/run_harness/README.md),
-and the [shared infrastructure guide](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/audio/duplex_voice_agent_evaluation/shared/README.md).
+[CRAWL guide](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/crawl_harness/README.md),
+[WALK guide](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/walk_harness/README.md),
+[RUN guide](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/run_harness/README.md),
+and the [shared infrastructure guide](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/duplex_voice_agent_evaluation/shared/README.md).
 The RUN guide explains the continuous timeline, completion policy, caller models,
 and assistant configuration.
 

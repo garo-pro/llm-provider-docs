@@ -31,9 +31,9 @@ You will build three ways to add live translation to existing audio paths:
 
 The complete demo apps live in the accompanying folders:
 
-- [Browser tab translation](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/voice_solutions/realtime_translation_guide/browser-translation-demo)
-- [Twilio phone translation](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/voice_solutions/realtime_translation_guide/twilio-translation-demo)
-- [LiveKit video translation](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/voice_solutions/realtime_translation_guide/livekit-translation-demo)
+- [Browser tab translation](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/voice_solutions/realtime_translation_guide/browser-translation-demo)
+- [Twilio phone translation](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/voice_solutions/realtime_translation_guide/twilio-translation-demo)
+- [LiveKit video translation](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/voice_solutions/realtime_translation_guide/livekit-translation-demo)
 
 ## Prerequisites
 
@@ -79,7 +79,7 @@ Let's start with a small browser app for one-way live translation. The app captu
 
 This pattern is useful when the original experience is already happening in the browser: a public meeting, livestream, conference talk, online class, or video without built-in live dubbing. Instead of rebuilding the player or publishing separate language feeds, the app sits alongside the page and gives listeners translated audio and subtitles in real time.
 
-![Browser tab translation architecture](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/images/realtime_translation_guide/browser-tab-translation.png?raw=true)
+![Browser tab translation architecture](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/images/realtime_translation_guide/browser-tab-translation.png?raw=true)
 
 ### How it works
 
@@ -152,7 +152,7 @@ async function captureTabAudio() {
 
 ### Open the WebRTC translation session
 
-The [browser demo's SDK helper](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/voice_solutions/realtime_translation_guide/browser-translation-demo/src/public/realtime.ts) requests a short-lived secret from the local `/session` route. It uses that secret to initialize the browser client and omits the SDK telemetry headers that the translation endpoint's cross-origin policy rejects. Never pass your standard API key to browser code.
+The [browser demo's SDK helper](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/voice_solutions/realtime_translation_guide/browser-translation-demo/src/public/realtime.ts) requests a short-lived secret from the local `/session` route. It uses that secret to initialize the browser client and omits the SDK telemetry headers that the translation endpoint's cross-origin policy rejects. Never pass your standard API key to browser code.
 
 `OpenAIRealtimeWebRTC` manages the peer connection and the `oai-events` data channel. Supply an `exchangeSdp` callback that posts the Session Description Protocol (SDP) offer to the translation endpoint with the SDK's `client.post()`. The standard `client.realtime.calls.create()` method targets a different endpoint.
 
@@ -210,7 +210,7 @@ async function translateTab(onCaption: (delta: string) => void) {
 }
 ```
 
-Call the returned function to stop sharing and close the connection. The [React hook](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/voice_solutions/realtime_translation_guide/browser-translation-demo/src/public/useTranslation.ts) also supports stopping during setup and releases the tracks when the component unmounts.
+Call the returned function to stop sharing and close the connection. The [React hook](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/voice_solutions/realtime_translation_guide/browser-translation-demo/src/public/useTranslation.ts) also supports stopping during setup and releases the tracks when the component unmounts.
 
 Use desktop Chrome and a supported Node.js version from the [prerequisites](#prerequisites). Set `OPENAI_API_KEY` in your shell or in a private `.env` file in the demo folder. Live translation and transcription incur API charges.
 
@@ -228,7 +228,7 @@ To test without an API key, run `npm run verify`, `npm run setup:browser`, and `
 
 Next, let's put `gpt-realtime-translate` into a Twilio call path. Conversational translation works best when each participant has a distinct audio stream. Twilio Media Streams gives your backend a server-side WebSocket for phone audio, and your server handles the format boundary: receiving caller audio, converting it for Realtime Translation, then converting translated audio back into Twilio media messages.
 
-![Twilio phone translation architecture](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/images/realtime_translation_guide/twilio-phone-translation.png?raw=true)
+![Twilio phone translation architecture](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/images/realtime_translation_guide/twilio-phone-translation.png?raw=true)
 
 ### How it works
 
@@ -310,7 +310,7 @@ session.socket.once("open", () => {
 
 ### Bridge Twilio audio into Realtime Translation
 
-Twilio sends base64-encoded 8 kHz μ-law audio. Convert each `media.payload` to 24 kHz PCM16 before appending it to the session. The [translation bridge](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/voice_solutions/realtime_translation_guide/twilio-translation-demo/src/realtime-translation.ts) queues frames until the session opens and sends the configuration first. Keep sending audio continuously, including silence.
+Twilio sends base64-encoded 8 kHz μ-law audio. Convert each `media.payload` to 24 kHz PCM16 before appending it to the session. The [translation bridge](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/voice_solutions/realtime_translation_guide/twilio-translation-demo/src/realtime-translation.ts) queues frames until the session opens and sends the configuration first. Keep sending audio continuously, including silence.
 
 ```ts
 import { twilioMediaToRealtimeAudio } from "./src/audio.ts";
@@ -344,7 +344,7 @@ function sendTranslationToTwilio(session: OpenAIRealtimeTranslationWS, socket: W
 
 ### Pair callers and create one session per direction
 
-The [translation room](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/voice_solutions/realtime_translation_guide/twilio-translation-demo/src/room.ts) pairs two callers and starts a session in each direction. Each session translates into the listener's language. If either connection fails, the room closes both sessions and both Twilio streams so the callers can retry.
+The [translation room](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/voice_solutions/realtime_translation_guide/twilio-translation-demo/src/room.ts) pairs two callers and starts a session in each direction. Each session translates into the listener's language. If either connection fails, the room closes both sessions and both Twilio streams so the callers can retry.
 
 Use Node.js 26 to set up the Twilio demo from the Cookbook root.
 
@@ -362,7 +362,7 @@ Run `npm start` and configure the Twilio number's Voice webhook to send a POST r
 
 Finally, let's integrate `gpt-realtime-translate` into a group video conference. Use this pattern when you already have a video room and want to add live interpretation to the conversation. [LiveKit](https://docs.livekit.io/) handles rooms, participants, microphone tracks, camera tracks, device selection, and reconnect behavior. Realtime Translation acts as an interpreter layer attached to the audio tracks that each listener receives.
 
-![LiveKit video translation architecture](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/images/realtime_translation_guide/livekit-video-translation.png?raw=true)
+![LiveKit video translation architecture](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/images/realtime_translation_guide/livekit-video-translation.png?raw=true)
 
 ### How it works
 
@@ -472,7 +472,7 @@ For a two-person room, each participant translates the other participant's micro
 
 Browser-side translation is the simplest architecture: each listener creates translation sidecars for the remote speakers they want translated. For larger rooms in production, move the work into a LiveKit worker or server-side participant that subscribes to room audio, translates each source speaker once per target language, and republishes translated tracks back into the room.
 
-Use Node.js 26 and follow the [LiveKit demo setup](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/voice_solutions/realtime_translation_guide/livekit-translation-demo#setup) to install dependencies, build the app, and configure your credentials. LiveKit and OpenAI usage charges may apply.
+Use Node.js 26 and follow the [LiveKit demo setup](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/voice_solutions/realtime_translation_guide/livekit-translation-demo#setup) to install dependencies, build the app, and configure your credentials. LiveKit and OpenAI usage charges may apply.
 
 ```bash
 cd examples/voice_solutions/realtime_translation_guide/livekit-translation-demo

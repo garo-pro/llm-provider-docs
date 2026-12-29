@@ -15,7 +15,7 @@ To stream completions, set `stream=True` when calling the chat completions or co
 
 ## Downsides
 
-Note that using `stream=True` in a production application makes it more difficult to moderate the content of the completions, as partial completions may be more difficult to evaluate. This may have implications for [approved usage](https://beta.openai.com/docs/usage-guidelines).
+Note that using `stream=True` in a production application makes it more difficult to moderate the content of the completions, as partial completions may be more difficult to evaluate. This may have implications for [approved usage](https://openai.com/policies/usage-policies/).
 
 ## Example code
 

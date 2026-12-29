@@ -4,7 +4,7 @@
 
 A customer asks about order A104, then asks which order they mentioned. The assistant gives two correct answers. Did it remember the order or query your database twice?
 
-The [Python example](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/migrate-from-claude-managed-agents/orders.py) checks both the answers and the calls to your order service. You'll reuse the lookup function and its access checks, translate the tool schema, and run two turns in a single [OpenAI Agents API session](https://developers.openai.com/api/docs/guides/agents-api/overview).
+The [Python example](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/migrate-from-claude-managed-agents/orders.py) checks both the answers and the calls to your order service. You'll reuse the lookup function and its access checks, translate the tool schema, and run two turns in a single [OpenAI Agents API session](https://developers.openai.com/api/docs/guides/agents-api/overview).
 
 If your application runs its own agent loop with the Claude Agent SDK, follow the [Agents SDK migration guide](https://developers.openai.com/cookbook/examples/agents_sdk/migrate-from-claude-agent-sdk/readme) instead.
 
@@ -78,7 +78,7 @@ function lookup_order
 
 ### Match each result to the right call
 
-Next, replay fictional events through the Python SDK. This command installs the pinned SDK and runs the [tests](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_api/migrate-from-claude-managed-agents/test_orders.py) without an API key.
+Next, replay fictional events through the Python SDK. This command installs the pinned SDK and runs the [tests](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/migrate-from-claude-managed-agents/test_orders.py) without an API key.
 
 ```bash
 uv run --no-env-file --python 3.12 --locked python -m unittest discover -s . -p test_orders.py -v

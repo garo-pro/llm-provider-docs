@@ -45,6 +45,8 @@ Use the chained path when you want to inspect or transform text between speech r
 2. The agent workflow itself
 3. Text-to-speech
 
+Install the voice dependencies, including NumPy, with `python -m pip install "openai-agents[voice]"`. Set `OPENAI_API_KEY` before running the Python example.
+
 Run a chained voice pipeline
 
 ```python

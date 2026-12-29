@@ -4,7 +4,7 @@
 
 If your project's costs changed yesterday, start with two questions. Did the number of tokens change? Which line items contributed to the total?
 
-The [Python example](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/completions_usage_api/report.py) reads [completions usage](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/completions) and [costs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/costs) over the same two complete UTC days. The usage endpoint reports activity. The costs endpoint reports charges and credits that can include services beyond completions. Keep the two measurements separate when you build a dashboard.
+The [Python example](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/completions_usage_api/report.py) reads [completions usage](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/completions) and [costs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/costs) over the same two complete UTC days. The usage endpoint reports activity. The costs endpoint reports charges and credits that can include services beyond completions. Keep the two measurements separate when you build a dashboard.
 
 ## Inspect a small report
 
@@ -17,7 +17,7 @@ cd examples/completions_usage_api
 uv run --no-env-file --python 3.14 --locked python report.py
 ```
 
-The [synthetic fixture](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/completions_usage_api/sample.json) contains two models and a credit. Its daily totals are easy to check by hand.
+The [synthetic fixture](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/completions_usage_api/sample.json) contains two models and a credit. Its daily totals are easy to check by hand.
 
 | UTC day | Input tokens | Output tokens | USD |
 | --- | ---: | ---: | ---: |

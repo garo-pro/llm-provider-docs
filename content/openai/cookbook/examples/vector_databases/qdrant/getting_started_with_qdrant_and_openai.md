@@ -74,7 +74,7 @@ This notebook obviously requires the `openai` and `qdrant-client` packages, but 
 
 The OpenAI API key is used for vectorization of the documents and queries.
 
-If you don't have an OpenAI API key, you can get one from [https://beta.openai.com/account/api-keys](https://beta.openai.com/account/api-keys).
+If you don't have an OpenAI API key, you can get one from [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys).
 
 Once you get your key, please add it to your environment variables as `OPENAI_API_KEY` by running following command:
 

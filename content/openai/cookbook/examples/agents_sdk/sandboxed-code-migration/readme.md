@@ -10,7 +10,7 @@ Use the [OpenAI Agents SDK](https://developers.openai.com/api/docs/guides/agents
 
 ## 1. Establish a baseline
 
-Start at the root of an [OpenAI Cookbook checkout](https://github.com/openai/openai-cookbook). Use [uv](https://docs.astral.sh/uv/getting-started/installation/) with Python 3.10 or newer. Create a virtual environment and install the [dependencies](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/sandboxed-code-migration/pyproject.toml). The offline tests need no API key or Docker daemon.
+Start at the root of an [OpenAI Cookbook checkout](https://github.com/openai/openai-cookbook). Use [uv](https://docs.astral.sh/uv/getting-started/installation/) with Python 3.10 or newer. Create a virtual environment and install the [dependencies](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/sandboxed-code-migration/pyproject.toml). The offline tests need no API key or Docker daemon.
 
 ```bash
 cd examples/agents_sdk/sandboxed-code-migration
@@ -20,7 +20,7 @@ python -m pytest -q tests
 ruff check --select E4,E7,E9,F,I,B,UP --target-version py310 src tests evals.py
 ```
 
-Read the [support service brief](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/sandboxed-code-migration/repo_fixtures/support_reply_service/MIGRATION.md). The caller should still pass the same case ID and customer message to `draft_reply`. The [client wrapper](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/sandboxed-code-migration/repo_fixtures/support_reply_service/customer_support_bot/client.py) is where the API call changes. Its target implementation passes the two messages as `input` and reads the answer from `output_text`.
+Read the [support service brief](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/sandboxed-code-migration/repo_fixtures/support_reply_service/MIGRATION.md). The caller should still pass the same case ID and customer message to `draft_reply`. The [client wrapper](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/sandboxed-code-migration/repo_fixtures/support_reply_service/customer_support_bot/client.py) is where the API call changes. Its target implementation passes the two messages as `input` and reads the answer from `output_text`.
 
 ```python
 def complete_support_prompt(client, *, model, input_items):
@@ -32,11 +32,11 @@ def complete_support_prompt(client, *, model, input_items):
     return response.output_text
 ```
 
-The [case summary brief](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/sandboxed-code-migration/repo_fixtures/case_summary_service/MIGRATION.md) asks for the same change while preserving `summarize_case`. Both services use fake clients in their tests. This lets you check the request and the returned text without making a network call from the sandbox.
+The [case summary brief](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/sandboxed-code-migration/repo_fixtures/case_summary_service/MIGRATION.md) asks for the same change while preserving `summarize_case`. Both services use fake clients in their tests. This lets you check the request and the returned text without making a network call from the sandbox.
 
 ## 2. Give each task a separate workspace
 
-In the [Python runner](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/sandboxed-code-migration/src/run_migration_agent.py), `build_manifest` stages just the selected service at `/workspace/repo` and the [migration instructions](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/sandboxed-code-migration/migration_agent/AGENTS.md) at `/workspace/migration_agent/AGENTS.md`. Keep the fixture directories free of secrets and unrelated files.
+In the [Python runner](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/sandboxed-code-migration/src/run_migration_agent.py), `build_manifest` stages just the selected service at `/workspace/repo` and the [migration instructions](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/sandboxed-code-migration/migration_agent/AGENTS.md) at `/workspace/migration_agent/AGENTS.md`. Keep the fixture directories free of secrets and unrelated files.
 
 `build_agent` gives the agent shell and filesystem tools. The host creates a sandbox, passes the session to `Runner.run_streamed`, records tool activity and deletes the sandbox in a `finally` block. The default Docker setup disables container networking. The host still calls the OpenAI API. Code, tool input and output can appear in model requests and the local audit log.
 
@@ -53,7 +53,7 @@ The runner processes the services in sequence. It writes `outputs/batch_summary.
 
 ## 4. Check the proposed changes
 
-Run the [artifact checker](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/sandboxed-code-migration/evals.py) in the same directory only after the runner succeeds. If the runner rejects an existing directory, the files there belong to a previous run.
+Run the [artifact checker](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/sandboxed-code-migration/evals.py) in the same directory only after the runner succeeds. If the runner rejects an existing directory, the files there belong to a previous run.
 
 ```bash
 python evals.py
@@ -76,7 +76,7 @@ For each service, examine the four files in its output directory.
 
 The checker rejects failed, skipped or ambiguous results. It compares the saved report and patch with the structured result and applies the edits to copies of the four expected files in memory. A passing check confirms the shape of the proposal. The commands and outcomes are still the agent’s account of what happened.
 
-For example, the [artifact tests](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/agents_sdk/sandboxed-code-migration/tests/test_artifacts.py) build a synthetic patch for the support service. It passes the checker. Here’s the entire edit to `customer_support_bot/replies.py` in that fixture.
+For example, the [artifact tests](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/sandboxed-code-migration/tests/test_artifacts.py) build a synthetic patch for the support service. It passes the checker. Here’s the entire edit to `customer_support_bot/replies.py` in that fixture.
 
 ```diff
 -        messages=[

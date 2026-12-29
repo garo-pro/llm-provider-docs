@@ -7,7 +7,7 @@
 
 This notebook is prepared for a scenario where:
 * Your data is not vectorized
-* You want to run Q&A ([learn more](https://weaviate.io/developers/weaviate/modules/reader-generator-modules/qna-openai)) on your data based on the [OpenAI completions](https://beta.openai.com/docs/api-reference/completions) endpoint.
+* You want to run Q&A ([learn more](https://weaviate.io/developers/weaviate/modules/reader-generator-modules/qna-openai)) on your data based on the [OpenAI completions](https://developers.openai.com/api/reference/resources/completions/methods/create) endpoint.
 * You want to use Weaviate with the OpenAI module ([text2vec-openai](https://weaviate.io/developers/weaviate/modules/retriever-vectorizer-modules/text2vec-openai)), to generate vector embeddings for you.
 
 This notebook takes you through a simple flow to set up a Weaviate instance, connect to it (with OpenAI API key), configure data schema, import data (which will automatically generate vector embeddings for your data), and run question answering.
@@ -74,7 +74,7 @@ Before we start this project, we need setup the following:
     * `weaviate-client`
     * `datasets`
     * `apache-beam`
-* get your [OpenAI API key](https://beta.openai.com/account/api-keys)
+* get your [OpenAI API key](https://platform.openai.com/api-keys)
 
 ===========================================================
 ### Create a Weaviate instance
@@ -133,7 +133,7 @@ To load sample data, you need the `datasets` library and its' dependency `apache
 
 The `OpenAI API key` is used for vectorization of your data at import, and for queries.
 
-If you don't have an OpenAI API key, you can get one from [https://beta.openai.com/account/api-keys](https://beta.openai.com/account/api-keys).
+If you don't have an OpenAI API key, you can get one from [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys).
 
 Once you get your key, please add it to your environment variables as `OPENAI_API_KEY`.
 

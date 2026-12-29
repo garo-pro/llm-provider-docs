@@ -10,7 +10,7 @@ Suppose you ask an agent to “add a cancel button.” Should it navigate back, 
 
 This guide is for developers who build coding agents with the Responses API. If you use Codex directly, see [Prompting](https://developers.openai.com/codex/prompting) for examples you can try in a session.
 
-The [runnable Python example](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/codex/prompting) gives `gpt-6.3-astra` the same small task twice. In one request the model proposes a patch. In the other it supplies a single line to a custom tool. Both start from the same file. You can inspect the prompt without an API key.
+The [runnable Python example](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/codex/prompting) gives `gpt-6.3-astra` the same small task twice. In one request the model proposes a patch. In the other it supplies a single line to a custom tool. Both start from the same file. You can inspect the prompt without an API key.
 
 ## Prompting
 
@@ -27,7 +27,7 @@ Run the relevant checks and inspect the final diff.
 Report what changed, the checks you ran, and anything you couldn't verify.
 ```
 
-For the button example, the application already has the complete file and handles verification. The model needs just the task, the file, and one tool. Here's the task from [prompting.py](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/codex/prompting/prompting.py).
+For the button example, the application already has the complete file and handles verification. The model needs just the task, the file, and one tool. Here's the task from [prompting.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/codex/prompting/prompting.py).
 
 ```text
 In app/page.tsx, insert a Cancel button immediately after Click me.
@@ -77,7 +77,27 @@ The [custom tool](https://developers.openai.com/api/docs/guides/function-calling
 
 Follow the [setup and run instructions](#preview-and-test) for Python 3.14 and uv. Preview the input and run the offline tests first. The optional `--live` command requires `OPENAI_API_KEY` and makes two paid requests. Success means both results match the expected file exactly. The example never runs the generated code. It checks the text of the handler, so it doesn't test a browser click.
 
-Try changing the expected event name in the test fixture alone. The check should fail even though the output still looks like a button. For a real component, also test the user interaction in an isolated environment.
+After the [offline setup](#preview-and-test), start `uv run --no-env-file --python 3.14 --locked python` in `examples/codex/prompting`. Use the [test helpers](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/codex/prompting/test_prompting.py) to simulate two proposals. Keep the Cancel label and change just the event the handler logs.
+
+```python
+from prompting import INSERT, checked_page
+from test_prompting import insert, response
+
+button = '<button onClick={() => console.log("cancel clicked")}>Cancel</button>'
+for line in (button, button.replace("cancel clicked", "cancelled")):
+    try:
+        checked_page(response(insert(line)), INSERT)
+        print("Accepted")
+    except ValueError as error:
+        print(error)
+```
+
+```text
+Accepted
+Unexpected page contents
+```
+
+Both lines fit the grammar. Comparing the entire file catches the wrong event. For a real component, also test the user interaction in an isolated environment.
 
 ## Running a longer task
 
@@ -116,7 +136,7 @@ Save a few representative tasks and their acceptance checks. Change one instruct
 
 The [original notebook](https://github.com/openai/openai-cookbook/blob/1cb765677a840c887cdc5e18ca619ab89f2fc598/examples/gpt-5/codex_prompting_guide.ipynb) preserves the earlier starter prompt and tool definitions. The [standalone patch script](https://github.com/openai/openai-cookbook/blob/06e8eb7f290531f69c21ef2fee1648733d3cae63/examples/gpt-5/apply_patch.py) is archived for reference.
 
-For new integrations, follow the [current Python example](https://github.com/openai/openai-cookbook/tree/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/codex/prompting), which applies diffs in memory with the Agents SDK.
+For new integrations, follow the [current Python example](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/codex/prompting), which applies diffs in memory with the Agents SDK.
 
 ## Preview and test
 
@@ -125,7 +145,7 @@ Use the same React component to compare a model-generated diff with a single JSX
 Start in the root of an OpenAI Cookbook checkout with [uv](https://docs.astral.sh/uv/)
 and Python 3.14. The first run may download packages. The Python example uses
 `openai` for the API and `openai-agents` for its in-memory diff parser.
-[pyproject.toml](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/codex/prompting/pyproject.toml) pins both versions. You don't need Node or a Codex installation.
+[pyproject.toml](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/codex/prompting/pyproject.toml) specifies compatible ranges for both packages. [uv.lock](https://developers.openai.com/cookbook/examples/codex/prompting/uv.lock) records the exact versions. You don't need Node or a Codex installation.
 
 ```bash
 cd examples/codex/prompting
@@ -156,7 +176,7 @@ apply_patch: verified one Cancel button and no other changes.
 insert_button: verified one Cancel button and no other changes.
 ```
 
-[The script](https://github.com/openai/openai-cookbook/blob/80a1e008b0a86cea672346288f12fd1012e6b8b7/examples/codex/prompting/prompting.py) compares each resulting file with the expected
+[The script](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/codex/prompting/prompting.py) compares each resulting file with the expected
 component, including whitespace. A semantically equivalent edit with different
 quotes fails this exercise. If validation fails, check the failing tool's
 instructions against the expected line and run the offline tests before retrying.
@@ -165,7 +185,6 @@ Each live retry incurs new usage for requests that run.
 
 ## Maintenance
 
-This Python-only sample is a candidate pending an owner and a review date.
 The repository runs offline tests and Ruff on relevant pull requests and weekly.
 Recheck both live edits after model, SDK, or prompt changes. If support ends,
 point readers to the Apply Patch guide and update the walkthrough links.

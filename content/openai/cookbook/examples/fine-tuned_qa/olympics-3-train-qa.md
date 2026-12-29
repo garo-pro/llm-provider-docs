@@ -329,7 +329,7 @@ The above function illustrates how to potentially combine a discriminator and a 
 We'll now take a look on how answers endpoint works - combining search to retrieve the relevant context from a knowledge base, and then using the fine-tuned Q&A model to answer the question.
 
 ## 3.4 Answering the question based on a knowledge base
-Finally we can use a logic similar to the [/answers](https://beta.openai.com/docs/api-reference/answers) endpoint, where we first search for the relevant context, and then ask a Q&A model to answer the question given that context. If you'd like to see the implementation details, check out the [`answers_with_ft.py`](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/fine-tuned_qa/answers_with_ft.py) file.
+Finally we can use a logic similar to the [/answers](https://developers.openai.com/api/docs/deprecations#2022-06-03-legacy-endpoints) endpoint, where we first search for the relevant context, and then ask a Q&A model to answer the question given that context. If you'd like to see the implementation details, check out the [`answers_with_ft.py`](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/fine-tuned_qa/answers_with_ft.py) file.
 
 ```python
 from answers_with_ft import answer_question

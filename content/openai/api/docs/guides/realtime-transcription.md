@@ -385,9 +385,36 @@ A completion event contains the final transcript for the committed item:
 
 Ordering between completion events from different speech turns isn't guaranteed. Use `item_id` to match transcription events to committed input items.
 
-After configuring a transcription session, use this function to send mono PCM16 audio at 24 kHz, commit the turn, and match the final transcript to the committed item:
+Send mono PCM16 audio at 24 kHz, commit the turn, and match the final transcript to the committed item. For manual commits, set `session.audio.input.turn_detection` to `null`.
+
+
+
+
+Install the Node.js SDK and WebSocket transport with `npm install openai ws`. Pass an open `OpenAIRealtimeWS` connection configured with `intent: "transcription"`. Wait for `session.updated` before sending audio. The raw `ws` socket from the streaming example uses a different interface.
+
+
+
+
+
+
+
+Install the SDK with `python -m pip install "openai[realtime]"`. Use Python 3.11 or later, set `OPENAI_API_KEY`, and save the raw audio as `speech.pcm`.
+
+
+
+
+
+
+
+Install the Ruby dependencies with `gem install openai async-websocket base64`. If you use Bundler, include all three gems in your Gemfile. Set `OPENAI_API_KEY` and save the raw audio as `speech.pcm`.
+
+
+
 
 ```typescript
+import { OpenAIRealtimeWS } from "openai/realtime/ws";
+import type { RealtimeServerEvent } from "openai/resources/realtime/realtime";
+
 // Use a transcription session configured for 24 kHz mono PCM16 and manual commits.
 function transcribeTurn(
   connection: OpenAIRealtimeWS,
@@ -944,11 +971,58 @@ When `gpt-transcribe` can't make a reliable language prediction, `languages` is 
 
 Record mono PCM16 audio at 24 kHz. Keep the WebSocket open after stopping the microphone so you can commit the turn and receive the final transcript.
 
-- For functions that take `transcriptionModel`, pass `"gpt-transcribe"`. Use Linux with FFmpeg and a default ALSA microphone. For C#, also install `setsid` from util-linux. Press <kbd>Ctrl</kbd>+<kbd>&nbsp;C&nbsp;</kbd> to stop recording and commit the turn.
-- For TypeScript, Go, and Ruby, pass an open transcription connection to the recording function. Use FFmpeg with ALSA for TypeScript or PortAudio for Go and Ruby. After recording, send `input_audio_buffer.commit`.
-- For Python, import `asyncio`, `base64`, `json`, `logging`, `websockets`, and `sounddevice as sd`. Set `SAMPLE_RATE = 24000` and `CHUNK_SIZE = 2400`. Run the loop in an async function with the configured WebSocket as `ws`. Break out of the loop at the end of the turn and send `input_audio_buffer.commit`.
+
+
+
+Install `openai` and `ws` with `npm install openai ws`. Use FFmpeg with a default ALSA microphone on Linux. Pass an open `OpenAIRealtimeWS` transcription connection. Press <kbd>Ctrl</kbd>+<kbd>&nbsp;C&nbsp;</kbd> to stop recording, then send `input_audio_buffer.commit`.
+
+
+
+
+
+
+
+Install PortAudio and its development headers. Pass an open transcription connection to `recordMicrophone`. Press <kbd>Ctrl</kbd>+<kbd>&nbsp;C&nbsp;</kbd> to stop recording, then send `input_audio_buffer.commit`.
+
+
+
+
+
+
+
+Install PortAudio and run `gem install openai async-websocket base64 ffi-portaudio`. If you use Bundler, include all four gems in your Gemfile. Pass an open transcription connection to `record_microphone`. Press <kbd>Ctrl</kbd>+<kbd>&nbsp;C&nbsp;</kbd> to stop recording, then send `input_audio_buffer.commit`.
+
+
+
+
+
+
+
+Pass `"gpt-transcribe"` as `transcriptionModel`. Use Linux with FFmpeg and a default ALSA microphone. Press <kbd>Ctrl</kbd>+<kbd>&nbsp;C&nbsp;</kbd> to stop recording and commit the turn.
+
+
+
+
+
+
+
+Pass `"gpt-transcribe"` as `transcriptionModel`. Use Linux with FFmpeg, a default ALSA microphone, and `setsid` from util-linux. Press <kbd>Ctrl</kbd>+<kbd>&nbsp;C&nbsp;</kbd> to stop recording and commit the turn.
+
+
+
+
+
+
+
+Install `websockets`, `sounddevice`, and NumPy with `python -m pip install websockets sounddevice numpy`. On Linux, if PortAudio is missing, install it with your system package manager. On Debian or Ubuntu, install `libportaudio2`.
+
+Import `asyncio`, `base64`, `json`, `logging`, `websockets`, and `sounddevice as sd`. Set `SAMPLE_RATE = 24000` and `CHUNK_SIZE = 2400`. Run the loop in an async function with the configured WebSocket as `ws`. When the user stops recording, break out of the loop and send `input_audio_buffer.commit` on the open socket.
+
+
+
 
 ```typescript
+import { OpenAIRealtimeWS } from "openai/realtime/ws";
 import { spawn } from "node:child_process";
 
 // Linux example: FFmpeg reads the default ALSA microphone as mono PCM16.

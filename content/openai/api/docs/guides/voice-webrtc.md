@@ -896,6 +896,30 @@ To create a realtime API session via the unified interface, you will need to bui
 
 Create a Realtime API session from your application server:
 
+
+
+
+Install Express on the server with `npm install express`.
+
+
+
+
+
+
+
+Install Requests on the server with `python -m pip install requests`.
+
+
+
+
+
+
+
+Install the server dependencies with `gem install openai webrick`.
+
+
+
+
 ```typescript
 import express from "express";
 
@@ -1280,9 +1304,11 @@ In the browser, you can use standard WebRTC APIs to connect to the Realtime API 
 const pc = new RTCPeerConnection();
 
 // Set up to play remote audio from the model
-audioElement.current = document.createElement("audio");
-audioElement.current.autoplay = true;
-pc.ontrack = (e) => (audioElement.current.srcObject = e.streams[0]);
+const audioElement = new Audio();
+audioElement.autoplay = true;
+pc.ontrack = ({ streams }) => {
+  audioElement.srcObject = streams[0];
+};
 
 // Add local audio track for microphone input in the browser
 const ms = await navigator.mediaDevices.getUserMedia({
@@ -1305,11 +1331,14 @@ const sdpResponse = await fetch("/session", {
   },
 });
 
-const answer = {
+if (!sdpResponse.ok) {
+  throw new Error("Session creation failed: " + sdpResponse.status);
+}
+
+await pc.setRemoteDescription({
   type: "answer",
   sdp: await sdpResponse.text(),
-};
-await pc.setRemoteDescription(answer);
+});
 ```
 
 
@@ -1328,6 +1357,30 @@ The process for initializing a WebRTC connection using an ephemeral API key is a
 To create an ephemeral token to use on the client-side, you will need to build a small server-side application (or integrate with an existing one) to make an [OpenAI REST API](https://developers.openai.com/api/reference/resources/realtime/subresources/client_secrets/methods/create) request for an ephemeral key. You will use a [standard API key](https://platform.openai.com/settings/organization/api-keys) to authenticate this request on your backend server.
 
 Create an ephemeral API key from your application server using the REST API:
+
+
+
+
+Install Express on the server with `npm install express`.
+
+
+
+
+
+
+
+Install the Python SDK on the server with `python -m pip install openai`.
+
+
+
+
+
+
+
+Install the server dependencies with `gem install openai webrick`.
+
+
+
 
 ```typescript
 import express from "express";
@@ -1786,16 +1839,21 @@ In the browser, you can use standard WebRTC APIs to connect to the Realtime API 
 ```typescript
 // Get a session token for OpenAI Realtime API
 const tokenResponse = await fetch("/token");
-const data = await tokenResponse.json();
-const EPHEMERAL_KEY = data.value;
+if (!tokenResponse.ok) {
+  throw new Error("Token request failed: " + tokenResponse.status);
+}
+const { value: EPHEMERAL_KEY } = await tokenResponse.json();
+if (!EPHEMERAL_KEY) throw new Error("Missing client secret");
 
 // Create a peer connection
 const pc = new RTCPeerConnection();
 
 // Set up to play remote audio from the model
-audioElement.current = document.createElement("audio");
-audioElement.current.autoplay = true;
-pc.ontrack = (e) => (audioElement.current.srcObject = e.streams[0]);
+const audioElement = new Audio();
+audioElement.autoplay = true;
+pc.ontrack = ({ streams }) => {
+  audioElement.srcObject = streams[0];
+};
 
 // Add local audio track for microphone input in the browser
 const ms = await navigator.mediaDevices.getUserMedia({
@@ -1819,11 +1877,14 @@ const sdpResponse = await fetch("https://api.openai.com/v1/realtime/calls", {
   },
 });
 
-const answer = {
+if (!sdpResponse.ok) {
+  throw new Error("Session creation failed: " + sdpResponse.status);
+}
+
+await pc.setRemoteDescription({
   type: "answer",
   sdp: await sdpResponse.text(),
-};
-await pc.setRemoteDescription(answer);
+});
 ```
 
 
