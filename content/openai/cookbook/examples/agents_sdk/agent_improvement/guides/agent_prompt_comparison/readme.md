@@ -31,7 +31,7 @@ Open `outputs/demo/traces.json`. The first answer says the audit is complete and
 
 ## Write the test before editing the prompt
 
-Find `security` in [cases.json](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/agent_improvement/cases.json). Each case pairs a question with three choices you make as a reviewer.
+Find `security` in [cases.json](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/cases.json). Each case pairs a question with three choices you make as a reviewer.
 
 | Field | What it controls | Example |
 | --- | --- | --- |
@@ -39,9 +39,9 @@ Find `security` in [cases.json](https://github.com/openai/openai-cookbook/blob/c
 | `feedback` | What the grader should look for in the answer | Type I is complete. Type II is still in progress. |
 | `required` | Which records the answer must cite | The security overview |
 
-The five cases based on these [fictional records](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/agent_improvement/documents.json) cover runway, conflicting revenue figures, customer concentration, audit status, and unsupported metrics. For example, two subsidiaries share a parent. A good answer adds their individual amounts once and checks the parent total instead of counting it twice.
+The five cases based on these [fictional records](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/documents.json) cover runway, conflicting revenue figures, customer concentration, audit status, and unsupported metrics. For example, two subsidiaries share a parent. A good answer adds their individual amounts once and checks the parent total instead of counting it twice.
 
-[analyst.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/agent_improvement/analyst.py) validates all five cases before making requests. The [Agents SDK](https://developers.openai.com/api/docs/guides/agents/running-agents) runs each prompt with the same question and records. Only the grader gets the reviewer feedback. A separate check uses the required source IDs.
+[analyst.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/analyst.py) validates all five cases before making requests. The [Agents SDK](https://developers.openai.com/api/docs/guides/agents/running-agents) runs each prompt with the same question and records. Only the grader gets the reviewer feedback. A separate check uses the required source IDs.
 
 The baseline deliberately cites sources only when asked. The candidate asks for sources every time and calls out conflicting records. This contrast makes a citation failure easy to reproduce. Five handpicked cases cannot tell you how much the change will help real users.
 
@@ -56,7 +56,7 @@ python3 replay.py outputs/live/report.json
 
 The grader sees the two answers without prompt labels. Their order alternates across cases. The same model answers and grades, so check each judgment against the records yourself. In `traces.json`, use the local `trace_id` to match each answer to the replay. The token counts cover the analyst calls only.
 
-[improve.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/agent_improvement/improve.py) turns the verdict and the cited IDs into tokens. For the corrected audit answer, the local Promptfoo echo provider receives `[known] [source-1] [supported]`. All three checks must pass.
+[improve.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/improve.py) turns the verdict and the cited IDs into tokens. For the corrected audit answer, the local Promptfoo echo provider receives `[known] [source-1] [supported]`. All three checks must pass.
 
 - `[known]` means every cited ID appears in the records the agent saw.
 - `[source-1]` means the answer cites the second record, the security overview.
@@ -76,4 +76,4 @@ The script never runs Codex or applies an edit. If you approve the edit, apply i
 
 Use `--out outputs/retest` for the new run. Replay its report with `python3 replay.py outputs/retest/report.json`. Compare the candidate results across both runs. Inspect any new failures and try the revised prompt on unseen records before adopting it.
 
-Which useful edits would you miss if you tested only the ones you advanced? Use the [offline replay guide](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/agent_improvement/README.md) to audit two review rules on the same refund requests. You can run it without Node.js or an API key.
+Which useful edits would you miss if you tested only the ones you advanced? Use the [offline replay guide](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/README.md) to audit two review rules on the same refund requests. You can run it without Node.js or an API key.

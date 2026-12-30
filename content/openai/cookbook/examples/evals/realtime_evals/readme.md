@@ -4,7 +4,7 @@
 
 A support agent answers quickly and sounds confident. Did it check the right order? To find out, replay a call with a known order ID, inspect the tool arguments, and listen to the reply. Each step catches a different kind of failure.
 
-The [Python example](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/realtime_evals) includes three ways to test a [voice agent](https://developers.openai.com/api/docs/guides/voice-agents). Start with a recording, change the caller's words, then try a conversation that depends on a tool result. You can run all three from a terminal.
+The [Python example](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/evals/realtime_evals) includes three ways to test a [voice agent](https://developers.openai.com/api/docs/guides/voice-agents). Start with a recording, change the caller's words, then try a conversation that depends on a tool result. You can run all three from a terminal.
 
 ![A checklist, a timer, and a chart represent the checks for a voice evaluation.](https://developers.openai.com/cookbook/assets/images/realtime_eval_page_01_image_01.png)
 
@@ -64,9 +64,9 @@ These choices are independent. For example, start a multi-turn test with clean s
 
 | Test | What stays fixed | What you learn |
 | --- | --- | --- |
-| [Crawl](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/realtime_evals/crawl_harness) | A line of text and an expected action | Whether the agent routes a spoken request correctly |
-| [Walk](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/realtime_evals/walk_harness) | The bytes of the caller's saved recording | Whether a prompt or model change helps on the same input |
-| [Run](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/realtime_evals/run_harness) | A caller goal, mock tools, and a grading rubric | Whether the agent uses a tool result and completes the task |
+| [Crawl](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/evals/realtime_evals/crawl_harness) | A line of text and an expected action | Whether the agent routes a spoken request correctly |
+| [Walk](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/evals/realtime_evals/walk_harness) | The bytes of the caller's saved recording | Whether a prompt or model change helps on the same input |
+| [Run](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/evals/realtime_evals/run_harness) | A caller goal, mock tools, and a grading rubric | Whether the agent uses a tool result and completes the task |
 
 ![Three test designs pair a scripted request, a recorded turn, or a simulated dialogue with a different goal.](https://developers.openai.com/cookbook/assets/images/realtime_eval_page_05_image_02.png)
 
@@ -162,11 +162,11 @@ For the run harness, the same integer rule applies to `total_simulations` and ea
 
 | Runner | What you send | What to check |
 | --- | --- | --- |
-| [Crawl](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/realtime_evals/crawl_harness/README.md) | A Realtime caller reads a line of text for each case. A second session receives the resulting speech. | Did the assistant choose the correct tool and arguments? |
-| [Walk](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/realtime_evals/walk_harness/README.md) | A saved 8 kHz G.711 μ-law WAV plays once per case. | How does a prompt change affect identical audio? |
-| [Run](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/realtime_evals/run_harness/README.md) | Two Realtime sessions simulate a call. The assistant receives mock tool results. A text model grades the dialogue. | Did the agent use the result and resolve the request? |
+| [Crawl](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/evals/realtime_evals/crawl_harness/README.md) | A Realtime caller reads a line of text for each case. A second session receives the resulting speech. | Did the assistant choose the correct tool and arguments? |
+| [Walk](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/evals/realtime_evals/walk_harness/README.md) | A saved 8 kHz G.711 μ-law WAV plays once per case. | How does a prompt change affect identical audio? |
+| [Run](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/evals/realtime_evals/run_harness/README.md) | Two Realtime sessions simulate a call. The assistant receives mock tool results. A text model grades the dialogue. | Did the agent use the result and resolve the request? |
 
-The caller and assistant default to `gpt-realtime-2.1`. The multi-turn example uses `gpt-6.3-astra` as the judge. Optional transcription helpers in [shared/graders.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/realtime_evals/shared/graders.py) use `gpt-transcribe`. They make separate paid requests when you call them.
+The caller and assistant default to `gpt-realtime-2.1`. The multi-turn example uses `gpt-6.3-astra` as the judge. Optional transcription helpers in [shared/graders.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/evals/realtime_evals/shared/graders.py) use `gpt-transcribe`. They make separate paid requests when you call them.
 
 Use `--data-csv` for a trusted custom dataset. Each ID must be unique and safe to use as a filename. Pass `--results-dir` to change the output root or `--run-name` to choose a new directory name. Reusing an existing run directory fails before any API call.
 
@@ -196,6 +196,6 @@ make lint typecheck test
 
 To plot a saved run without another API call, pass its directory to `uv run --locked --group dev python plot_eval_results.py --run-dir`. For plots during a new run, replace `--no-dev` with `--group dev` in the replay command. Use `--skip-plots` to skip rendering even when the plotting tools are installed.
 
-Start the [local results viewer](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/realtime_evals/results_viewer/README.md) with `make streamlit`. Open the local URL it prints. Compare scores across runs, then inspect individual conversations. Stop the viewer with Ctrl+C. The viewer reads saved files without calling the models.
+Start the [local results viewer](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/evals/realtime_evals/results_viewer/README.md) with `make streamlit`. Open the local URL it prints. Compare scores across runs, then inspect individual conversations. Stop the viewer with Ctrl+C. The viewer reads saved files without calling the models.
 
 Run `uv sync --locked --no-dev` to return to the runtime dependencies when you're done. This removes other packages from the project environment, including the development tools.

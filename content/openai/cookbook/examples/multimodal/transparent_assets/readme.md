@@ -8,18 +8,18 @@ Start with the bundled examples. The original GPT Image 2 assets and screenshots
 
 ## Open the local review page
 
-Use Python 3.14, [uv](https://docs.astral.sh/uv/), a browser and a checkout of the [Cookbook](https://github.com/openai/openai-cookbook). Keep the [example directory](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/multimodal/transparent_assets) and its sibling `images/transparent-image-assets` directory together. Start at the repository root. The first run installs the dependencies. The default command uses only the bundled files, ignores `RUN_IMAGE_GENERATION` and needs no API key.
+Use Python 3.14, [uv](https://docs.astral.sh/uv/), a browser and a checkout of the [Cookbook](https://github.com/openai/openai-cookbook). Keep the [example directory](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/multimodal/transparent_assets) and its sibling `images/transparent-image-assets` directory together. Start at the repository root. The first run installs the dependencies. The default command uses only the bundled files, ignores `RUN_IMAGE_GENERATION` and needs no API key.
 
 ```bash
 cd examples/multimodal/transparent_assets
 uv run --no-env-file --python 3.14 --locked python assets.py
 ```
 
-Open the `index.html` path that the command prints. The page shows the same print over two garments, followed by twelve pairs of images on cream and navy. Each pair uses one PNG. [preview.html](https://developers.openai.com/cookbook/assets/examples/multimodal/transparent_assets/preview.html) supplies the backgrounds and positions the print with CSS. The [runner](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/multimodal/transparent_assets/assets.py) creates a new `png-review-*` directory for each run and keeps the original files intact.
+Open the `index.html` path that the command prints. The page shows the same print over two garments, followed by twelve pairs of images on cream and navy. Each pair uses one PNG. [preview.html](https://developers.openai.com/cookbook/assets/examples/multimodal/transparent_assets/preview.html) supplies the backgrounds and positions the print with CSS. The [runner](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/multimodal/transparent_assets/assets.py) creates a new `png-review-*` directory for each run and keeps the original files intact.
 
 ### Inspect the bundled products
 
-The [prompt catalog](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/multimodal/transparent_assets/prompts.py) combines a description of each product with a shared STILLROOM brief. These are the original four PNGs.
+The [prompt catalog](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/multimodal/transparent_assets/prompts.py) combines a description of each product with a shared STILLROOM brief. These are the original four PNGs.
 
 | Wild Fig Eau de Parfum | Meadow Botanical Oil |
 | --- | --- |
@@ -75,7 +75,7 @@ Exit Python to return to your shell.
 
 To use the API, set `OPENAI_API_KEY` in your shell for a project with access to [GPT-Image-2.6 Flare](https://developers.openai.com/api/docs/guides/gpt-image-2.6). Keep the key out of files and command history. Run the following command from the same directory.
 
-It makes **four paid requests** at high quality, one for each name after `--generate`. For one request, keep only `merchandise-design`. See [prompts.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/multimodal/transparent_assets/prompts.py) or use `--help` for the full set of names. Only the prompts and generation options go to the API.
+It makes **four paid requests** at high quality, one for each name after `--generate`. For one request, keep only `merchandise-design`. See [prompts.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/multimodal/transparent_assets/prompts.py) or use `--help` for the full set of names. Only the prompts and generation options go to the API.
 
 ```bash
 uv run --no-env-file --python 3.14 --locked python assets.py --generate botanical-oil quarterly-revenue-growth design-sticker merchandise-design
@@ -85,7 +85,7 @@ If you run the command as shown, look for the model name on four cards in the ne
 
 If a request, image check or save fails, inspect the new `png-review-*` directory before retrying. The runner keeps earlier validated PNGs and gives each file its final name only after writing and closing it. Ignore leftover `.tmp` files. A request may have been billed. The runner disables SDK retries. A new run uses a fresh directory and requests every selected asset again.
 
-The `generate` function in [assets.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/multimodal/transparent_assets/assets.py) looks up each prompt and size, requests a transparent PNG from `gpt-image-2.6-flare` and checks the response before decoding it.
+The `generate` function in [assets.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/multimodal/transparent_assets/assets.py) looks up each prompt and size, requests a transparent PNG from `gpt-image-2.6-flare` and checks the response before decoding it.
 
 ```python
 def generate(client: OpenAI, name: str) -> bytes:
@@ -147,7 +147,7 @@ For a PowerPoint draft, give Codex the two chart files and the verified data.
 
 ### 3. Inspect a sticker and fine details
 
-The design examples include an app icon, a strawberry sticker and a botanical decoration. Look for a close-fitting sticker border and transparent gaps between the leaves. Compare the cards with the [bundled template demo](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/multimodal/transparent-design-template-demo.html). Open that file in your local checkout to try the background controls. It uses the original files.
+The design examples include an app icon, a strawberry sticker and a botanical decoration. Look for a close-fitting sticker border and transparent gaps between the leaves. Compare the cards with the [bundled template demo](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/multimodal/transparent-design-template-demo.html). Open that file in your local checkout to try the background controls. It uses the original files.
 
 | App icon | Transparent sticker | Decorative element |
 | --- | --- | --- |
@@ -161,7 +161,7 @@ The design examples include an app icon, a strawberry sticker and a botanical de
 | --- | --- | --- |
 | ![Transparent outdoor apparel illustration with mountains, pine trees, and a setting sun](https://developers.openai.com/cookbook/assets/examples/multimodal/images/transparent-image-assets/merchandise-design.png) | ![Transparent product photograph of a blank ivory crew-neck T-shirt](https://developers.openai.com/cookbook/assets/examples/multimodal/images/transparent-image-assets/merchandise-blank-tshirt.png) | ![Transparent product photograph of a blank forest-green crew-neck sweatshirt](https://developers.openai.com/cookbook/assets/examples/multimodal/images/transparent-image-assets/merchandise-blank-sweatshirt.png) |
 
-The [review page template](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/multimodal/transparent_assets/preview.html) places the same `merchandise-design.png` over a T-shirt and a sweatshirt using CSS. The two mockups reference the current run's PNGs directly. Check that the artwork sits below each neckline and fits between the seams. Adjust the CSS position if a new garment has different margins.
+The [review page template](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/multimodal/transparent_assets/preview.html) places the same `merchandise-design.png` over a T-shirt and a sweatshirt using CSS. The two mockups reference the current run's PNGs directly. Check that the artwork sits below each neckline and fits between the seams. Adjust the CSS position if a new garment has different margins.
 
 ![Original outdoor print over a T-shirt and a sweatshirt](https://developers.openai.com/cookbook/assets/examples/multimodal/images/transparent-image-assets/merchandise-print-mockups.png)
 

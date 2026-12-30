@@ -23,7 +23,7 @@ The focus is spoken language, pronunciation, dialect and delivery. For evaluatio
 
 The [Audio Understanding example](https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning) puts this process into practice with runnable examples for conversation evaluation, voice design and pronunciation correction.
 
-You can listen in this guide or [open the three recorded examples offline](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/audio_understanding_voice_tuning/README.md#quick-start) without an API key. The optional [Vite player](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/audio_understanding_voice_tuning/README.md#run-the-local-listening-app) brings the Hindi and Arabic comparisons together without Python. To generate and evaluate new audio, follow the [live trial setup](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/audio_understanding_voice_tuning/README.md#run-one-live-trial).
+You can listen in this guide or [open the three recorded examples offline](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/audio/audio_understanding_voice_tuning/README.md#quick-start) without an API key. The optional [Vite player](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/audio/audio_understanding_voice_tuning/README.md#run-the-local-listening-app) brings the Hindi and Arabic comparisons together without Python. To generate and evaluate new audio, follow the [live trial setup](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/audio/audio_understanding_voice_tuning/README.md#run-one-live-trial).
 
 ## The audio evaluation loop
 
@@ -504,7 +504,7 @@ Two other labels handle cases where a verdict would be misleading. **Insufficien
 
 > **Keep the comparison consistent.** Once the rubric and evaluator settings are settled, they stay fixed for the comparison. A later rubric change requires both baseline and candidate to be graded again.
 
-In our example, the shopping assistant’s [profile](https://developers.openai.com/cookbook/assets/examples/audio/audio_understanding_voice_tuning/fixtures/evaluation_profile.json) supplies its language policy and Khaleeji target. The [judge instructions](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/audio_understanding_voice_tuning/prompts/conversation_judge.md) connect that profile to the evaluation.
+In our example, the shopping assistant’s [profile](https://developers.openai.com/cookbook/assets/examples/audio/audio_understanding_voice_tuning/fixtures/evaluation_profile.json) supplies its language policy and Khaleeji target. The [judge instructions](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/audio/audio_understanding_voice_tuning/prompts/conversation_judge.md) connect that profile to the evaluation.
 
 ### 3. Diagnose audible failures and choose a prompt edit
 

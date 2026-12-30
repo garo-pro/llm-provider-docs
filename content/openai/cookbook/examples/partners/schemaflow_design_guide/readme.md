@@ -6,7 +6,7 @@ A customer used to have a Bronze loyalty tier. Today the customer has Gold. Both
 
 The change request says to use only the current row. A SQL statement can run successfully and still copy the wrong value if it drops that condition. SchemaFlow checks the request, the proposed plan, and the resulting rows separately.
 
-This example handles one synthetic change. Three agents propose typed values. The application checks those values against the [mapping specification](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/schemaflow_design_guide/data/sample_customer_loyalty_ifd.pdf). The [reviewed contract](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/schemaflow_design_guide/contract.py) defines which proposal can use the checked-in SQL script. A separate rehearsal tests it on an isolated PostgreSQL instance.
+This example handles one synthetic change. Three agents propose typed values. The application checks those values against the [mapping specification](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/schemaflow_design_guide/data/sample_customer_loyalty_ifd.pdf). The [reviewed contract](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/schemaflow_design_guide/contract.py) defines which proposal can use the checked-in SQL script. A separate rehearsal tests it on an isolated PostgreSQL instance.
 
 ## Read the request
 
@@ -18,7 +18,7 @@ The mapping also lists two downstream consumers, `CORE.VW_CUSTOMER_PROFILE` and 
 
 ## Start with a known proposal
 
-Use Python 3.14 and [uv](https://docs.astral.sh/uv/). Start the [SchemaFlow example](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/schemaflow_design_guide) at the root of an OpenAI Cookbook checkout. Run the following commands in the same shell. Choose a new output directory each time.
+Use Python 3.14 and [uv](https://docs.astral.sh/uv/). Start the [SchemaFlow example](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/schemaflow_design_guide) at the root of an OpenAI Cookbook checkout. Run the following commands in the same shell. Choose a new output directory each time.
 
 ```bash
 cd examples/partners/schemaflow_design_guide
@@ -49,7 +49,7 @@ CORE.DIM_CUSTOMER CUSTOMER_ID True
 check_inputs → add_column → backfill → create_index → verify → rollback
 ```
 
-Exit Python. In the [fixture](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/schemaflow_design_guide/fixture.sql), the last field is `is_current`. Matching on `customer_id` alone would give customer 1 two possible values.
+Exit Python. In the [fixture](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/schemaflow_design_guide/fixture.sql), the last field is `is_current`. Matching on `customer_id` alone would give customer 1 two possible values.
 
 ```sql
 INSERT INTO core.dim_customer VALUES
@@ -93,7 +93,7 @@ Use macOS or Linux with Bash and a local PostgreSQL installation that includes t
 bash check_postgres.sh out-demo/review.sql
 ```
 
-[The script](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/schemaflow_design_guide/check_postgres.sh) compares the draft byte for byte with [the reviewed SQL](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/schemaflow_design_guide/rehearsal.sql). It runs only the checked-in SQL against a new cluster with a private Unix socket and no TCP listener. It checks the rows, the column type, the index, and that rollback removed the column and index. It also tests two requests that must fail.
+[The script](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/schemaflow_design_guide/check_postgres.sh) compares the draft byte for byte with [the reviewed SQL](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/schemaflow_design_guide/rehearsal.sql). It runs only the checked-in SQL against a new cluster with a private Unix socket and no TCP listener. It checks the rows, the column type, the index, and that rollback removed the column and index. It also tests two requests that must fail.
 
 After checking the values, column and index, the transaction returns the counts and individual rows, then rolls back.
 
@@ -133,7 +133,7 @@ The rehearsal takes strong locks and assumes a new column. Keep it in the dispos
 
 ## Try the agents
 
-Set `OPENAI_API_KEY` in your shell for the following paid run. It sends the synthetic request and the bundled PDF to OpenAI. It needs access to `gpt-6-luna`, files, and vector stores. The [live example](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/schemaflow_design_guide/live.py) verifies the PDF checksum before upload, requests expiration, and checks that OpenAI confirms deletion of the temporary index and file. The example disables SDK tracing and sets `store=False` on model requests. API usage and storage can incur charges. The file expires one hour after creation and the index one day after its last activity. If interrupted, check your project’s files and vector stores for the sample PDF and `SchemaFlow synthetic mapping`.
+Set `OPENAI_API_KEY` in your shell for the following paid run. It sends the synthetic request and the bundled PDF to OpenAI. It needs access to `gpt-6-luna`, files, and vector stores. The [live example](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/schemaflow_design_guide/live.py) verifies the PDF checksum before upload, requests expiration, and checks that OpenAI confirms deletion of the temporary index and file. The example disables SDK tracing and sets `store=False` on model requests. API usage and storage can incur charges. The file expires one hour after creation and the index one day after its last activity. If interrupted, check your project’s files and vector stores for the sample PDF and `SchemaFlow synthetic mapping`.
 
 ```bash
 uv run --no-env-file --python 3.14 --locked python schemaflow.py --live --out out-live
@@ -146,7 +146,7 @@ The [Agents SDK](https://developers.openai.com/api/docs/guides/agents/quickstart
 2. **Check the impact.** Use [vector store search](https://developers.openai.com/api/docs/guides/retrieval) to retrieve the relevant mapping. Restrict the evidence to hits from the uploaded file. Verify both downstream objects and the rules for unmatched, duplicate, and oversized values.
 3. **Order the steps.** Require prechecks, column creation, backfill, indexing, verification, and rollback in that order. A syntactically valid response that skips verification still fails.
 
-Inside [`stage()`](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/schemaflow_design_guide/live.py), `output_type` constrains the shape of the reply. `require_match()` checks its values. An answer can supply a valid Boolean for `only_current` and still get the join wrong.
+Inside [`stage()`](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/schemaflow_design_guide/live.py), `output_type` constrains the shape of the reply. `require_match()` checks its values. An answer can supply a valid Boolean for `only_current` and still get the join wrong.
 
 ```python
 async def stage(
@@ -179,7 +179,7 @@ The live JSON includes token counts for the three agent calls. The default and p
 
 ## Evaluate the report
 
-Use Node.js 26 and npm to run [the field checks](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/schemaflow_design_guide/check_fields.ts). SchemaFlow shares a Promptfoo installation with the [agent improvement example](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/agent_improvement). From the SchemaFlow directory, install Promptfoo once, then run the five offline checks on the saved report.
+Use Node.js 26 and npm to run [the field checks](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/schemaflow_design_guide/check_fields.ts). SchemaFlow shares a Promptfoo installation with the [agent improvement example](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement). From the SchemaFlow directory, install Promptfoo once, then run the five offline checks on the saved report.
 
 ```bash
 npm ci --prefix ../../agents_sdk/agent_improvement --ignore-scripts --include=dev --include=optional --no-audit --no-fund

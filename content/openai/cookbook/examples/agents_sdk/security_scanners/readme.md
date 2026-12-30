@@ -10,7 +10,7 @@ Use the [Agents SDK](https://developers.openai.com/api/docs/guides/agents/guardr
 
 ## Run both scanners offline
 
-Use Python 3.14, [uv](https://docs.astral.sh/uv/), and a local checkout of the [Cookbook](https://github.com/openai/openai-cookbook). On macOS or Linux, start at the root of the checkout. Keep the [runner](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/security_scanners/review.py) and [evidence module](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/security_scanners/evidence.py) together in the [example directory](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/security_scanners).
+Use Python 3.14, [uv](https://docs.astral.sh/uv/), and a local checkout of the [Cookbook](https://github.com/openai/openai-cookbook). On macOS or Linux, start at the root of the checkout. Keep the [runner](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/security_scanners/review.py) and [evidence module](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/security_scanners/evidence.py) together in the [example directory](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/security_scanners).
 
 ```bash
 cd examples/agents_sdk/security_scanners
@@ -23,7 +23,7 @@ The first run installs dependencies. The default example needs no credentials. T
 return requests.get(url, verify=False)
 ```
 
-Both scanners flag a missing timeout and disabled certificate verification. The JSON report should show `alerts` equal to 4, one call, and two observations with status `scanner_only`. The application never executes the sample request.
+Both scanners flag a missing timeout and disabled certificate verification. The JSON report should show `alerts` equal to 4, one call, and two observations with status `scanner_only`. This offline run never executes the sample request, calls a model or suggests a task.
 
 To see which alerts refer to the same problem, start `uv run --no-env-file --python 3.14 --locked python` in the same directory. Run the scanners on the fixture and print the rule IDs for each observation.
 
@@ -96,20 +96,19 @@ Only corroborated observations can appear in a proposed Codex `/goal`. The appli
 
 Before handing work to another reviewer, confirm that you have permission to examine the code, check the revision, and decide which observations need a test. Keep disputed observations on your review list.
 
-The [local setup section](#start-offline) includes the offline regression suite. The [original notebook](https://github.com/openai/openai-cookbook/blob/b5521a531be298393de15fc74f814ae0330b5c1d/examples/agents_sdk/security_scanners_with_agents_sdk.ipynb) and [companion helper](https://github.com/openai/openai-cookbook/blob/b5521a531be298393de15fc74f814ae0330b5c1d/examples/agents_sdk/security_review_helpers.py) preserve the Java and JavaScript examples, Semgrep rules, and model-directed specialist selection. The runnable version here focuses on three Python files and routes by rule so the expected evidence is small enough to inspect by hand.
+The [original notebook](https://github.com/openai/openai-cookbook/blob/b5521a531be298393de15fc74f814ae0330b5c1d/examples/agents_sdk/security_scanners_with_agents_sdk.ipynb) and [companion helper](https://github.com/openai/openai-cookbook/blob/b5521a531be298393de15fc74f814ae0330b5c1d/examples/agents_sdk/security_review_helpers.py) preserve the Java and JavaScript examples, Semgrep rules, and model-directed specialist selection. The runnable version here focuses on three Python files and routes by rule so the expected evidence is small enough to inspect by hand.
 
-## Start offline
+## Run the offline tests
 
-Run the regression suite from the repository root. It needs no API key.
+From the same example directory, run the regression suite and lint checks. They need no API key.
 
 ```bash
-cd examples/agents_sdk/security_scanners
 uv run --no-env-file --python 3.14 --locked python -m unittest discover -s . -p test_review.py -v
 uv run --no-env-file --project ../../../ci --locked ruff check --select E4,E7,E9,F,I,B,UP --target-version py314 .
 uv run --no-env-file --project ../../../ci --locked ruff format --check .
 ```
 
-The [offline example](#run-both-scanners-offline) runs both scanners on the same short text fixture. Expect four alerts, two observations on one call, no model, and no suggested task. The [tests](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/security_scanners/test_review.py) include scanner failures, digest drift, invalid references, reviewer disagreement, credential isolation and the real local scanner commands.
+Look for `OK` at the end of the test run. The [tests](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/security_scanners/test_review.py) include scanner failures, digest drift, invalid references, reviewer disagreement, credential isolation and the real local scanner commands.
 
 ## Maintain the example
 

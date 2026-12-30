@@ -19,7 +19,7 @@ For a quick local check, follow the walkthrough below. For AWS permissions, inst
 
 ## Run the example locally
 
-Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the root of your Cookbook checkout, change into the AgentCore project’s `notebooks` directory and run the [Python example](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/flight_demo.py).
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the root of your Cookbook checkout, change into the AgentCore project’s `notebooks` directory and run the [Python example](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/flight_demo.py).
 
 ```bash
 cd examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/notebooks
@@ -65,7 +65,7 @@ Two options build on the default path shown above:
 - An existing **AgentCore Runtime**, AWS's managed agent hosting service, can run the workflow instead of your workstation. Its owner supplies the Runtime's **Amazon Resource Name (ARN)**, an AWS resource identifier, and an invoke-only role. The owner manages deployment, credentials, and operations.
 - `COOKBOOK_TRACING_MODE=dual` adds OpenAI Traces alongside AWS observability. It requires a separate OpenAI Platform trace key. The default, `aws`, exports only to AWS.
 
-Your Platform administrator must provision the hosted tunnel and associate it with your OpenAI organization and ChatGPT workspace. Follow the [permission matrix](#enterprise-least-privilege-matrix) before any credentialed step. Your team also owns identity, secret delivery, hosting, and retention. The [architecture guide](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/openai-agentkit-cookbook.md#architecture-boundaries) covers those responsibilities in detail.
+Your Platform administrator must provision the hosted tunnel and associate it with your OpenAI organization and ChatGPT workspace. Follow the [permission matrix](#enterprise-least-privilege-matrix) before any credentialed step. Your team also owns identity, secret delivery, hosting, and retention. The [architecture guide](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/openai-agentkit-cookbook.md#architecture-boundaries) covers those responsibilities in detail.
 
 ## Prerequisites
 
@@ -84,7 +84,7 @@ npm --prefix ../mcp-adapter ci
 
 ## 2. Follow a request through the agent
 
-A **schema** defines the fields and values a request or response accepts. [RuntimeRequest](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/schemas.py) validates the action and its arguments before any tool runs. For `search_flights`, it requires an origin, destination, and travel date.
+A **schema** defines the fields and values a request or response accepts. [RuntimeRequest](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/schemas.py) validates the action and its arguments before any tool runs. For `search_flights`, it requires an origin, destination, and travel date.
 
 In `flight_demo.py`, `check_flight` uses the flight number and origin from the first match for the status request. The Python request uses `flight_number`, while the serialized response uses `flightNumber`.
 
@@ -118,7 +118,7 @@ print(answer["data"]["flight"]["status"])
 
 This excerpt runs from `../runtime-agent` in its Python environment and prints `ON_TIME`. The script also checks that the status belongs to the selected flight and date before returning it.
 
-[build_agent](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/agent.py) maps that action to a function tool, a Python function exposed to the model through the Agents SDK. It supplies only the tool for the requested action and tells the model to call it once. The core configuration in `agent.py` is:
+[build_agent](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/agent.py) maps that action to a function tool, a Python function exposed to the model through the Agents SDK. It supplies only the tool for the requested action and tells the model to call it once. The core configuration in `agent.py` is:
 
 ```python
 Agent(
@@ -139,7 +139,7 @@ Here, `tools` contains the selected function and `tool_choice` is its name. `sto
 
 By default, `build_bedrock_model()` uses the Amazon Bedrock model ID `openai.gpt-oss-120b`. To select a different model, set `OPENAI_AGENTS_MODEL` in the runtime environment. If you pass a model directly to `build_agent()`, it uses that model.
 
-Run the [developer checks](#developer-checks) for the agent and adapter. The local command calls the deterministic implementation directly. The production path uses the Agents SDK to select the tool and return its result.
+The local command calls the deterministic implementation directly. The production path uses the Agents SDK to select the tool and return its result.
 
 ## 3. Call the runtime HTTP interface locally
 
@@ -161,7 +161,7 @@ The adapter exposes `search_flights`, `get_upcoming_status`, and `get_live_statu
 
 The TypeScript tests exercise tool discovery, calls, response validation, and the AWS invocation code with a fake AWS sender. They also check the widget's versioned resource URI, content type (MIME type), and **Content Security Policy (CSP)**, which restricts the resources it can load. The widget uses `textContent` to display result text without treating it as HTML. These tests make no live AWS calls.
 
-The [adapter](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/mcp-adapter/server.ts) returns validated data as `structuredContent`. The [widget](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/mcp-adapter/widget/flight-widget.ts) renders it when it receives `ui/notifications/tool-result`. Both `npm test` and `npm run build` bundle the widget into [the HTML template](https://developers.openai.com/cookbook/assets/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/mcp-adapter/widget/flight-widget.html) and write `public/flight-widget.html` without external scripts.
+The [adapter](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/mcp-adapter/server.ts) returns validated data as `structuredContent`. The [widget](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/mcp-adapter/widget/flight-widget.ts) renders it when it receives `ui/notifications/tool-result`. Both `npm test` and `npm run build` bundle the widget into [the HTML template](https://developers.openai.com/cookbook/assets/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/mcp-adapter/widget/flight-widget.html) and write `public/flight-widget.html` without external scripts.
 
 ```bash
 npm --prefix ../mcp-adapter run typecheck
@@ -175,7 +175,7 @@ npm --prefix ../mcp-adapter run build
 
 ![Promptfoo scores fresh agent responses before release. AWS receives traces by default, with OpenAI Traces available in dual mode. An optional AWS evaluation path scores a dedicated Runtime's completed spans.](https://developers.openai.com/cookbook/assets/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/notebooks/images/tracing-evaluation-paths.svg)
 
-[Promptfoo](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/promptfooconfig.agent.ts) sends three flight scenarios through the local Agents SDK workflow, then checks each response's structure and expected behavior. **AWS Distro for OpenTelemetry (ADOT)** instruments the agent to record spans and export them to AWS. `COOKBOOK_TRACING_MODE=aws` is the default; `dual` also sends traces to OpenAI using a separate `OPENAI_TRACE_API_KEY`.
+[Promptfoo](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/promptfooconfig.agent.ts) sends three flight scenarios through the local Agents SDK workflow, then checks each response's structure and expected behavior. **AWS Distro for OpenTelemetry (ADOT)** instruments the agent to record spans and export them to AWS. `COOKBOOK_TRACING_MODE=aws` is the default; `dual` also sends traces to OpenAI using a separate `OPENAI_TRACE_API_KEY`.
 
 From the `notebooks` directory, validate the evaluation configuration and replay stored positive and negative examples through an echo provider. Neither command invokes an agent or requires credentials.
 
@@ -184,7 +184,15 @@ npm --prefix ../runtime-agent run eval:agent:validate
 npm --prefix ../runtime-agent run eval:run
 ```
 
-To evaluate fresh agent responses, configure the [local agent credentials](#standard-local-agent-path) in `../.env` and [sign in to AWS](#5-sign-in-to-aws-and-run-the-preflight). Set `AWS_PROFILE` in your shell if your account uses a named profile. Exported variables take precedence over values in the file. Leave the evaluation guard disabled in `../.env` and enable it only for this command. This step can incur model and telemetry charges. To run fewer cases, set `PROMPTFOO_AGENT_EVALUATION_CASE_IDS`.
+**You can stop here for an offline run.** For a full local test suite, see the [developer checks](#developer-checks).
+
+To continue with live calls, run `cd ..` to reach the project root. Follow the [setup and operations reference](#setup-and-operations-reference) through the [AWS preflight](#5-sign-in-to-aws-and-run-the-preflight). After the preflight, return to `notebooks` in the same shell before running any smoke tests.
+
+### Evaluate fresh responses from the local agent
+
+Skip this evaluation if you only have access to an existing Runtime. Choose either the Python command below or the [npm alternative](#recommended-promptfoo-actual-agent-evaluation) in the reference. Both run the same evaluation. Each run can incur model and telemetry charges.
+
+Leave the evaluation guard disabled in `../.env` and enable it only for this command. By default it runs all three cases. For a single case, use the filtered npm command in the reference. Exported variables take precedence over values in the file.
 
 ```bash
 RUN_PROMPTFOO_AGENT_EVALUATION=1 uv run --project ../runtime-agent --python 3.12 --locked --extra dev --env-file ../.env python ../runtime-agent/flight_demo.py --evaluate
@@ -192,21 +200,23 @@ RUN_PROMPTFOO_AGENT_EVALUATION=1 uv run --project ../runtime-agent --python 3.12
 
 The example passes only the required settings and credentials to the evaluation process and summarizes the new report. Reports stay in the ignored `runtime-agent/evals/results/` directory. Promptfoo sharing, telemetry, and remote generation are disabled.
 
-A passing report does not confirm trace delivery. After building the adapter and configuring credentials, run one representative status request from `notebooks`. This command uses the selected local or hosted route and can incur AWS and model charges.
+### Send one request to check tracing
+
+A passing report does not confirm trace delivery. If you are in the project root, run `cd notebooks` first. With the adapter built and credentials configured, run one representative status request from `notebooks`. This command uses the selected local or hosted route and can incur AWS and model charges.
 
 ```bash
 npm --prefix ../runtime-agent run --silent trace:run
 ```
 
-Use `correlation_id` and `started_at` from that run with the [AWS trace checker](#generate-and-verify-one-trace). Allow time for ingestion. If the reported tracing mode is `unknown`, ask the Runtime owner to confirm the mode. In dual mode, also find the matching ID in OpenAI Traces. See the [trace verification instructions](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/tracing-and-publication.md#trace-verification-is-a-separate-step) for both tracing modes.
+Save `correlation_id` and `started_at` from that run for the [AWS trace checker](#generate-and-verify-one-trace) in the reference. Allow time for ingestion. If the reported tracing mode is `unknown`, ask the Runtime owner to confirm the mode. In dual mode, also find the matching ID in OpenAI Traces. See the [trace verification instructions](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/tracing-and-publication.md#trace-verification-is-a-separate-step) for both tracing modes.
 
-[AgentCore Evaluations](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-evaluation.md) provides an optional AWS-native alternative. It invokes a dedicated non-production Runtime, waits for completed CloudWatch spans, and scores them with built-in evaluators. Those evaluators need prompt, response, and tool content, so the Runtime owner must approve and enable content capture there. Evaluation runs separately from ordinary ChatGPT requests.
+[AgentCore Evaluations](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-evaluation.md) provides an optional AWS-native alternative. It invokes a dedicated non-production Runtime, waits for completed CloudWatch spans, and scores them with built-in evaluators. Those evaluators need prompt, response, and tool content, so the Runtime owner must approve and enable content capture there. Evaluation runs separately from ordinary ChatGPT requests.
 
 ## 6. Optionally invoke an existing AWS Runtime
 
-Skip this step if you are following the default local path. For an existing Runtime, this step makes two real `InvokeAgentRuntime` calls through the AWS SDK: a DAL-to-MDW search, followed by a status check for the first result. It validates both responses and checks that the flight and date stay the same. Trace and session identifiers are omitted from this step's output.
+Skip this step if you are following the default local path or already ran `smoke:live` for this Runtime. For an existing Runtime, this step makes two real `InvokeAgentRuntime` calls through the AWS SDK: a DAL-to-MDW search, followed by a status check for the first result. It validates both responses and checks that the flight and date stay the same. Trace and session identifiers are omitted from this step's output.
 
-Follow the [existing runtime setup](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/existing-agentcore-runtime.md) and configure `AWS_PROFILE`, `AGENTCORE_RUNTIME_AGENT_ARN` and `AGENTCORE_RUNTIME_REGION`. After building the adapter, run this command from `notebooks`. These AWS calls can incur charges.
+Check `AWS_PROFILE`, `AGENTCORE_RUNTIME_AGENT_ARN` and `AGENTCORE_RUNTIME_REGION` against the [existing Runtime configuration](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/existing-agentcore-runtime.md#required-configuration). Run this command from `notebooks` with the built adapter. These AWS calls can incur charges.
 
 ```bash
 uv run --project ../runtime-agent --python 3.12 --locked --extra dev --env-file ../.env python ../runtime-agent/flight_demo.py --live
@@ -214,7 +224,7 @@ uv run --project ../runtime-agent --python 3.12 --locked --extra dev --env-file 
 
 ## 7. Test the plugin connection in ChatGPT through Secure MCP Tunnel
 
-Use the [connection walkthrough](#7-connect-the-mcp-server-to-chatgpt) after the local checks pass. If you chose an existing Runtime, complete step 6 first.
+If you chose an existing Runtime, complete step 6 first. After the checks pass, run `cd ..` from `notebooks` to return to the project root. Use this checklist alongside the [server instructions](#6-start-and-test-the-mcp-server) and [connection walkthrough](#7-connect-the-mcp-server-to-chatgpt). You only need to create the connection once.
 
 1. Start the private MCP server with `npm start` from `mcp-adapter/`; it listens on `http://127.0.0.1:8787/mcp`.
 2. Confirm that a Platform administrator created the hosted tunnel, associated it with the correct OpenAI organization and ChatGPT workspace, and gave you the complete tunnel ID and a runtime key with **Tunnels Read + Use**. Then configure an OpenAI `tunnel-client` profile with that tunnel ID and the loopback MCP URL.
@@ -227,7 +237,7 @@ Use the [connection walkthrough](#7-connect-the-mcp-server-to-chatgpt) after the
 
 The tunnel client opens the connection outbound. Keep the MCP server on loopback; do not publish port 8787 or add an inbound firewall rule. This step tests the connection in ChatGPT; it does not validate other OpenAI product surfaces.
 
-A successful test gives you a working private plugin connection. Before a public release, your team still needs to arrange a public service endpoint and resolve operating and publishing ownership, licensing, privacy and security reviews, and any required submission approval. The repository's MIT License covers the code; it does not provide release approval. See [publication requirements](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/tracing-and-publication.md#private-testing-is-not-public-distribution).
+A successful test gives you a working private plugin connection. Before a public release, your team still needs to arrange a public service endpoint and resolve operating and publishing ownership, licensing, privacy and security reviews, and any required submission approval. The repository's MIT License covers the code; it does not provide release approval. See [publication requirements](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/tracing-and-publication.md#private-testing-is-not-public-distribution).
 
 ## Conclusion
 
@@ -237,12 +247,12 @@ The local checks validate the sample logic and integration contracts without clo
 
 To adapt the example:
 
-1. Replace the sample functions in [tools.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/tools.py) with read-only calls to an approved service, such as an inventory or order-status API.
-2. Update the [Python schemas](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/schemas.py), [MCP tool registrations](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/mcp-adapter/server.ts), [MCP response schemas](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/mcp-adapter/schemas/flight.ts), and [widget](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/mcp-adapter/widget/flight-widget.ts) together. Preserve strict validation, read-only annotations, and credential isolation.
-3. Add representative successes, malformed inputs, and unsupported actions to the [evaluation fixtures](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/evals/fixtures/flight-status-results.jsonl). Run local checks before evaluating the real agent.
+1. Replace the sample functions in [tools.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/tools.py) with read-only calls to an approved service, such as an inventory or order-status API.
+2. Update the [Python schemas](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/schemas.py), [MCP tool registrations](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/mcp-adapter/server.ts), [MCP response schemas](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/mcp-adapter/schemas/flight.ts), and [widget](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/mcp-adapter/widget/flight-widget.ts) together. Preserve strict validation, read-only annotations, and credential isolation.
+3. Add representative successes, malformed inputs, and unsupported actions to the [evaluation fixtures](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/evals/fixtures/flight-status-results.jsonl). Run local checks before evaluating the real agent.
 4. Configure your approved Bedrock model, tunnel, and tracing destinations. Your team can keep the agent local or supply an existing Runtime for hosted execution.
 
-Stop the MCP server and tunnel client when you finish testing; see the [operating instructions](#10-everyday-operation). The [architecture guide](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/openai-agentkit-cookbook.md) and [AWS IAM guide](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-iam.md) cover the hosting and access decisions for your own service.
+Stop the MCP server and tunnel client when you finish testing; see the [operating instructions](#10-everyday-operation). The [architecture guide](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/openai-agentkit-cookbook.md) and [AWS IAM guide](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-iam.md) cover the hosting and access decisions for your own service.
 
 ## Contributors
 
@@ -257,7 +267,7 @@ This cookbook is a joint collaboration between OpenAI and Eliza.
 
 ## Setup and operations reference
 
-The [AgentCore project root](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook) contains `notebooks`, `runtime-agent` and `mcp-adapter`. If you just ran the walkthrough from `notebooks`, run `cd ..` to return to the project root.
+The [AgentCore project root](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook) contains `notebooks`, `runtime-agent` and `mcp-adapter`. If you are still in `notebooks`, run `cd ..` to return to the project root.
 
 The tunnel client opens an outbound HTTPS connection. The MCP server remains on
 loopback and does not require a public URL or inbound firewall rule. Real agent
@@ -310,7 +320,7 @@ To adapt the cookbook, replace the sample tool implementations and data in
 then change the widget copy and rendering for your domain. Configure your own
 Bedrock Region/model, tunnel placement, and tracing destination without putting
 credentials in the widget or source tree. The deeper component and trust-boundary
-explanation is in [Architecture and trust boundaries](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/openai-agentkit-cookbook.md).
+explanation is in [Architecture and trust boundaries](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/openai-agentkit-cookbook.md).
 
 ## Command conventions
 
@@ -346,8 +356,8 @@ and rollback. Do not copy local `dist/` artifacts into a Cookbook submission.
 | What the developer will use | Minimum developer access | What enterprise IT or an administrator must provide |
 | --- | --- | --- |
 | Local agent and Amazon Bedrock model | Approved AWS login/profile, model entitlement, and an Amazon Bedrock API key for `bedrock-mantle` | AWS account ID, Region, login method, enabled `openai.gpt-oss-120b`, and the API key or permission to create it |
-| AWS telemetry from the local agent | `logs:DescribeLogStreams`, `logs:CreateLogStream`, and `logs:PutLogEvents` for `/aws/bedrock-agentcore/runtimes/chatgpt-agentcore-cookbook-local`; `xray:PutTraceSegments`, `xray:PutTelemetryRecords`, `xray:GetSamplingRules`, `xray:GetSamplingTargets`, and `xray:GetSamplingStatisticSummaries`; `cloudwatch:PutMetricData` restricted to the `bedrock-agentcore` namespace | Create the log group, enable CloudWatch Transaction Search, configure span ingestion and the X-Ray trace destination, and attach the scoped publishing policy from [AWS IAM details](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-iam.md#local-agent-telemetry-publisher) |
-| Required observability preflight | `xray:GetTraceSegmentDestination`, `logs:DescribeResourcePolicies`, `logs:DescribeLogGroups`, and `servicequotas:ListServiceQuotas` with `Resource: "*"`; `logs:DescribeLogStreams` on the configured verification group (`aws/spans` by default) | Attach the [preflight reader policy](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-iam.md#observability-preflight-reader) to the identity running preflight, or provide a separate approved reader profile for that command |
+| AWS telemetry from the local agent | `logs:DescribeLogStreams`, `logs:CreateLogStream`, and `logs:PutLogEvents` for `/aws/bedrock-agentcore/runtimes/chatgpt-agentcore-cookbook-local`; `xray:PutTraceSegments`, `xray:PutTelemetryRecords`, `xray:GetSamplingRules`, `xray:GetSamplingTargets`, and `xray:GetSamplingStatisticSummaries`; `cloudwatch:PutMetricData` restricted to the `bedrock-agentcore` namespace | Create the log group, enable CloudWatch Transaction Search, configure span ingestion and the X-Ray trace destination, and attach the scoped publishing policy from [AWS IAM details](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-iam.md#local-agent-telemetry-publisher) |
+| Required observability preflight | `xray:GetTraceSegmentDestination`, `logs:DescribeResourcePolicies`, `logs:DescribeLogGroups`, and `servicequotas:ListServiceQuotas` with `Resource: "*"`; `logs:DescribeLogStreams` on the configured verification group (`aws/spans` by default) | Attach the [preflight reader policy](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-iam.md#observability-preflight-reader) to the identity running preflight, or provide a separate approved reader profile for that command |
 | Existing AgentCore Runtime instead of the local agent | `bedrock-agentcore:InvokeAgentRuntime` on the exact parent Runtime ARN and selected endpoint ARN | Runtime ARN, endpoint ARN, qualifier, Region, assumable invoke-only role, and confirmation that the Runtime owner manages deployment, credentials, and observability |
 | Optional dual-mode OpenAI trace export and OpenAI Traces console | OpenAI organization **Reader**, project **Member** for the project associated with `OPENAI_TRACE_API_KEY`, and that project's trace API key | Add the developer to the organization and project; provide the key or permission to create it. Organization Owner and project Owner are not required for project trace use |
 | Secure MCP Tunnel runtime | Platform principal with **Tunnels Read + Use**, its runtime API key, and ChatGPT Developer mode/plugin creation access | A Platform administrator with **Tunnels Read + Manage** creates the hosted tunnel, associates it with the exact Platform organization and ChatGPT workspace, and returns the complete `tunnel_...` ID |
@@ -363,9 +373,9 @@ Two IAM details matter:
   `logs:GetQueryResults`; the latter accepts a query ID and therefore requires
   `Resource: "*"`.
 
-Full policy shapes are in [AWS IAM and permissions](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-iam.md). The
+Full policy shapes are in [AWS IAM and permissions](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-iam.md). The
 copyable request for the optional AWS evaluation role is in
-[AWS evaluation access request](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-evaluation.md#what-to-request-from-your-aws-administrator).
+[AWS evaluation access request](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-evaluation.md#what-to-request-from-your-aws-administrator).
 
 The keys are not interchangeable:
 
@@ -399,14 +409,23 @@ curl --version
 
 ## 3. Clone and install the project
 
-If you already have a Cookbook checkout, start in the project root and skip the first two lines. Otherwise, start in the directory where you want to clone the repository.
+If you already have a Cookbook checkout, start in the project root and skip this block. Otherwise, start in the directory where you want to clone the repository.
 
 ```bash
 git clone https://github.com/openai/openai-cookbook.git
 cd openai-cookbook/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook
+```
+
+Prepare the configuration file in the project root. This keeps any existing settings.
+
+```bash
 test -f .env || install -m 600 .env.example .env
 chmod 600 .env
+```
 
+If you finished the offline walkthrough, you already installed the dependencies and built the adapter. Continue to [configuration](#4-configure-the-selected-execution-path). Otherwise, run the following commands from the project root.
+
+```bash
 cd runtime-agent
 uv sync --locked --extra dev
 npm ci
@@ -489,7 +508,7 @@ AGENTCORE_RUNTIME_QUALIFIER=DEFAULT
 The developer's profile must assume the invoke-only role from the permission
 matrix. The Runtime—not the developer workstation—owns model credentials and
 AWS telemetry publishing in this path. See
-[existing Runtime setup](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/existing-agentcore-runtime.md) for endpoint
+[existing Runtime setup](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/existing-agentcore-runtime.md) for endpoint
 details.
 
 ### Verify configuration without printing secrets
@@ -534,7 +553,7 @@ If the enterprise uses the default AWS credential chain, omit `AWS_PROFILE`.
 Run the read-only observability preflight before a credentialed invocation:
 
 The identity running this command needs the
-[preflight reader policy](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-iam.md#observability-preflight-reader).
+[preflight reader policy](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-iam.md#observability-preflight-reader).
 The telemetry publisher, Runtime invoke-only role, and Logs Insights query
 permissions alone are insufficient.
 
@@ -554,10 +573,12 @@ while preserving `AWS_PROFILE` from the shell. It checks the selected account
 and Region, Transaction Search destination,
 log-group/stream and resource-policy visibility, and the CloudWatch Logs quota
 catalog. It does not create, modify, deploy, or invoke anything. See
-[tracing and publication boundaries](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/tracing-and-publication.md) for how
+[tracing and publication boundaries](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/tracing-and-publication.md) for how
 to interpret a failed check.
 
-Run the smoke test for the selected path.
+If you came from the offline walkthrough, run `cd notebooks` now and return to [the live steps](#evaluate-fresh-responses-from-the-local-agent).
+
+Otherwise, choose one smoke test for the selected path. Both tests make live calls and can incur charges. Skip `smoke:live` if you already ran `flight_demo.py --live` against the same Runtime.
 
 For the local path:
 
@@ -571,8 +592,8 @@ For the existing-Runtime path:
 npm --prefix mcp-adapter run smoke:live
 ```
 
-Run only the command matching `.env`. The smoke searches DAL to MDW for the
-configured future demo date, then checks the first result's live status. Resolve
+Each smoke test searches DAL to MDW for the configured future demo date,
+then checks the first result's live status. Resolve
 that date at any time with `npm --prefix runtime-agent run --silent demo-date`.
 Expected output contains `executionMode: "local"` or `executionMode: "deployed"`
 accordingly.
@@ -625,7 +646,7 @@ The list must include:
 - `get_upcoming_status`
 - `get_live_status`
 
-Make one real tool call:
+In terminal 2, stay in `mcp-adapter` and make one real tool call. This can incur charges.
 
 ```bash
 DEMO_TRAVEL_DATE="$(npm --prefix ../runtime-agent run --silent demo-date)"
@@ -746,9 +767,9 @@ hosted tunnel or repair an organization-to-workspace association.
 You now have a private plugin connection for testing in ChatGPT Developer mode.
 Before making it publicly available, your team needs a public service endpoint,
 an operating and publishing owner, product and security/privacy reviews, and
-any required listing approval. The [MIT License](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/LICENSE) covers this
+any required listing approval. The [MIT License](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/LICENSE) covers this
 repository's code; it does not provide release approval. See the
-[publication requirements](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/tracing-and-publication.md#private-testing-is-not-public-distribution).
+[publication requirements](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/tracing-and-publication.md#private-testing-is-not-public-distribution).
 
 ## 8. Verify sessions and traces
 
@@ -793,15 +814,13 @@ Do not send API keys. CloudWatch ingestion can take several minutes. A
 successful agent response does not prove that either exporter accepted the
 trace. Use the one trace-smoke sequence below; it generates the real correlation
 values that the bounded AWS checker needs. Record any dual-mode OpenAI
-confirmation separately as described in [tracing and publication boundaries](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/tracing-and-publication.md#trace-verification-is-a-separate-step).
+confirmation separately as described in [tracing and publication boundaries](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/tracing-and-publication.md#trace-verification-is-a-separate-step).
 
 ### Generate and verify one trace
 
-With dependencies installed and the selected `.env`, build the adapter and run
-one representative live-status request through the same route as the MCP server:
+If you already [sent a trace request](#send-one-request-to-check-tracing), use its output below. Otherwise, with the adapter built and the selected `.env` configured, run one live-status request from the project root. This uses the same route as the MCP server and can incur AWS and model charges.
 
 ```bash
-npm --prefix mcp-adapter run build
 npm --prefix runtime-agent run --silent trace:run
 ```
 
@@ -845,7 +864,7 @@ All evaluation paths use
 `runtime-agent/evals/fixtures/flight-status-results.jsonl`. They do not create a
 dataset in Promptfoo, OpenAI, or AWS.
 
-Run every command in this table from `runtime-agent/`.
+Choose the check you need. The table shows commands for `runtime-agent/`. Only `eval:agent` in this table makes live calls.
 
 | Command | What it proves | Cloud calls |
 | --- | --- | --- |
@@ -866,20 +885,33 @@ Promptfoo is the primary evaluator in this cookbook. The cookbook does not
 create OpenAI Evals. OpenAI Traces is an optional observability view for the
 agent runs, not a scoring service.
 
+If you already ran [the Python evaluation](#evaluate-fresh-responses-from-the-local-agent), inspect its report. Each new `eval:agent` run generates fresh responses and can incur additional charges.
+
+If you are in `notebooks`, run `cd ..` to reach the project root. For a new evaluation with npm, make sure you have [local agent credentials](#standard-local-agent-path) and an [active AWS session](#5-sign-in-to-aws-and-run-the-preflight). Validate the configuration if you skipped the offline walkthrough.
+
 ```bash
-cd runtime-agent
-npm run eval:agent:validate
-
-AWS_PROFILE=agentcore-dev \
-PROMPTFOO_AGENT_EVALUATION_CASE_IDS=upcoming-status \
-RUN_PROMPTFOO_AGENT_EVALUATION=1 npm run eval:agent
-
-AWS_PROFILE=agentcore-dev \
-RUN_PROMPTFOO_AGENT_EVALUATION=1 npm run eval:agent
+npm --prefix runtime-agent run eval:agent:validate
 ```
 
-The first live command runs one lower-cost case; the second runs all tagged
-canonical cases. Promptfoo receives the complete request, actual response,
+Choose **one** of the following commands from the project root. Replace `agentcore-dev` with your profile and leave the evaluation guard disabled in `.env`.
+
+To run only the upcoming-status case, use this command.
+
+```bash
+AWS_PROFILE=agentcore-dev \
+PROMPTFOO_AGENT_EVALUATION_CASE_IDS=upcoming-status \
+RUN_PROMPTFOO_AGENT_EVALUATION=1 npm --prefix runtime-agent run eval:agent
+```
+
+To run all three cases, clear the case filter for this invocation.
+
+```bash
+AWS_PROFILE=agentcore-dev \
+PROMPTFOO_AGENT_EVALUATION_CASE_IDS= \
+RUN_PROMPTFOO_AGENT_EVALUATION=1 npm --prefix runtime-agent run eval:agent
+```
+
+Promptfoo receives the complete request, actual response,
 expected response, assertions, and expected tool behavior directly. Normal
 OpenAI and AWS trace exports retain the privacy defaults from step 4.
 
@@ -953,7 +985,7 @@ The synchronous on-demand API returns scores and the runner saves a redacted
 local JSON report. It does not create a persistent AWS evaluation-run resource
 or console URL. The associated sessions and traces appear in CloudWatch.
 
-See [AWS evaluation details](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-evaluation.md) for wait controls,
+See [AWS evaluation details](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-evaluation.md) for wait controls,
 troubleshooting, and evidence handling.
 
 ## 10. Everyday operation
@@ -1003,7 +1035,7 @@ project and is not the Bedrock or tunnel key.
 Send the denied AWS action, Region, service name
 `chatgpt-agentcore-cookbook-local`, and approximate time to the AWS access
 team. Reference the local telemetry row in the permission matrix and
-[AWS IAM details](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-iam.md).
+[AWS IAM details](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-iam.md).
 
 ### Existing Runtime invocation is denied
 
@@ -1086,16 +1118,9 @@ Stop only a process you recognize.
 
 ## Developer checks
 
-The [flight walkthrough](#run-the-example-locally) starts at the root of the Cookbook checkout and changes into `notebooks`. Run the following checks from the project root.
+Use the [flight walkthrough](#run-the-example-locally) for a quick local check. To run the full test suite after a change, start in the project root with the dependencies from step 3 installed. The suite repeats the adapter and evaluation checks from the walkthrough. Node.js 26 runs the TypeScript evaluation scripts directly.
 
-```bash
-uv run --project runtime-agent --locked --extra dev python runtime-agent/flight_demo.py
-```
-
-Node.js 26 runs the TypeScript evaluation scripts directly. From the project
-directory, run these credential-free checks after installing the dependencies
-in step 3. The offline Promptfoo run should pass all 15 fixtures, including
-the cases that expect the contract to reject an invalid response.
+The offline Promptfoo run should pass all 15 fixtures, including the cases that expect the contract to reject an invalid response.
 
 ```bash
 cd runtime-agent
@@ -1132,7 +1157,7 @@ telemetry delivery. Complete the live steps to verify your configured model,
 Runtime, or ChatGPT connection.
 
 To adapt the example, replace the sample functions in
-[runtime-agent/tools.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/tools.py) with read-only calls to your
+[runtime-agent/tools.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/runtime-agent/tools.py) with read-only calls to your
 service. Update the Python and MCP schemas, widget, and evaluation cases
 together, then rerun the checks. Keep credentials outside the widget and source
 tree, and choose hosting and tracing settings with your platform team. Stop
@@ -1140,10 +1165,10 @@ the MCP server and tunnel client with `Ctrl+C` when you finish testing.
 
 ## References
 
-- [Architecture and trust boundaries](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/openai-agentkit-cookbook.md)
-- [Existing AgentCore Runtime](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/existing-agentcore-runtime.md)
-- [AWS AgentCore Evaluations](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-evaluation.md)
-- [AWS IAM policy shapes](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-iam.md)
+- [Architecture and trust boundaries](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/openai-agentkit-cookbook.md)
+- [Existing AgentCore Runtime](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/existing-agentcore-runtime.md)
+- [AWS AgentCore Evaluations](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-evaluation.md)
+- [AWS IAM policy shapes](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-iam.md)
 - [Flight walkthrough](#run-the-example-locally)
 - [OpenAI Secure MCP Tunnels](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels)
 - [OpenAI Platform project roles](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform)

@@ -10,7 +10,7 @@ The [OpenAI Evals API and dashboard shut down on November 30, 2026](https://deve
 
 ## Recover a small evaluation
 
-The [migration example](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evaluation/promptfoo_migration) includes an [inventory](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evaluation/promptfoo_migration/verify.py) with three fictional requests and one exact match grader. Each case has a stable ID.
+The [migration example](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/evaluation/promptfoo_migration) includes an [inventory](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/evaluation/promptfoo_migration/verify.py) with three fictional requests and one exact match grader. Each case has a stable ID.
 
 | ID | Request | Expected | Saved answer | Saved grade |
 | --- | --- | --- | --- | --- |

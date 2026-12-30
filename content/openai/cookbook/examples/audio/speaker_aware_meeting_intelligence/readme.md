@@ -17,7 +17,7 @@ uv run --no-env-file --python 3.14 --locked python brief.py --out outputs/demo
 
 Open `outputs/demo/brief.json`. Look for the action on turn 5. Speaker `S1` says “I will send a prototype” at 55.1 seconds. Speaker `S2` asks for a feature in the previous turn. A request and a promise can sound similar in a summary. Only the promise belongs on the action list.
 
-From the sample directory, run `uv run --no-env-file --python 3.14 --locked python`. Read the same [synthetic transcript](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/speaker_aware_meeting_intelligence/sample/demo.json) as the script and number the turns from 1.
+From the sample directory, run `uv run --no-env-file --python 3.14 --locked python`. Read the same [synthetic transcript](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/audio/speaker_aware_meeting_intelligence/sample/demo.json) as the script and number the turns from 1.
 
 ```python
 from brief import DEMO, read_transcript
@@ -59,7 +59,7 @@ Turn 5 S1 55.1 70.3
 
 ## Look up evidence by turn number
 
-In [brief.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/speaker_aware_meeting_intelligence/sample/brief.py), the model supplies a category, a short note, and a turn number. The code checks that number before indexing the transcript. Turn 0 would otherwise select the last speaker in Python.
+In [brief.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/audio/speaker_aware_meeting_intelligence/sample/brief.py), the model supplies a category, a short note, and a turn number. The code checks that number before indexing the transcript. Turn 0 would otherwise select the last speaker in Python.
 
 The guard in `cite()` also rejects empty notes.
 
@@ -97,7 +97,7 @@ Turn 4 mentions the CRM, but S2 never offers to send the prototype. The check ac
 
 Install [FFmpeg](https://ffmpeg.org/download.html) on your `PATH` and set `OPENAI_API_KEY` in your environment. Use a project with access to `gpt-6.3-astra`. Start from the same sample directory. Use fresh output directories for each run.
 
-This step sends a [16-second AMI Meeting Corpus clip](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/diarization/sample/samples/ami/ATTRIBUTION.md) and short replays to the Responses API. It can make up to five paid requests. Only use recordings you have permission to process. Keep the audio, response traces, transcripts, and notes private. The audio step runs before any text masking. After review and retries, remove the output directories you created in both samples. Deleting the brief alone leaves the unmasked transcript, replays, and response traces on disk.
+This step sends a [16-second AMI Meeting Corpus clip](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/audio/diarization/sample/samples/ami/ATTRIBUTION.md) and short replays to the Responses API. It can make up to five paid requests. Only use recordings you have permission to process. Keep the audio, response traces, transcripts, and notes private. The audio step runs before any text masking. After review and retries, remove the output directories you created in both samples. Deleting the brief alone leaves the unmasked transcript, replays, and response traces on disk.
 
 ```bash
 cd ../../diarization/sample
@@ -106,7 +106,7 @@ uv run --no-env-file --python 3.14 --locked python diarize.py samples/ami/IS1009
 
 Check `outputs/meeting/transcript.json` for a completed run and a discussion about remote controls. Listen for overlapping speech. Compare the transcript with the recording and remove sensitive details before sending the text. The example masks common email and US phone patterns. It can miss other contact details and names.
 
-In [`extract()`](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/speaker_aware_meeting_intelligence/sample/brief.py), the model receives only the numbered dialogue. The application keeps the timestamps so it can look them up when the brief comes back.
+In [`extract()`](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/audio/speaker_aware_meeting_intelligence/sample/brief.py), the model receives only the numbered dialogue. The application keeps the timestamps so it can look them up when the brief comes back.
 
 ```python
 def extract(segments: list[Segment]) -> Brief:
@@ -142,4 +142,4 @@ Open `outputs/ami/brief.json`. Check whether the topic matches the conversation.
 
 If the summary fails, stay in the meeting sample directory. Rerun only `brief.py` with the same transcript and a new `--out` directory. You can close the terminal between steps. The script reads the saved JSON and has no audio upload path.
 
-Every brief has `status` set to `review_required`. Before passing a note to a colleague, check the source file hash, the speaker, the timestamp, and whether the words support the claim. The [sample README](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/speaker_aware_meeting_intelligence/sample/README.md) covers the input format and how to evaluate actions and missed promises.
+Every brief has `status` set to `review_required`. Before passing a note to a colleague, check the source file hash, the speaker, the timestamp, and whether the words support the claim. The [sample README](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/audio/speaker_aware_meeting_intelligence/sample/README.md) covers the input format and how to evaluate actions and missed promises.

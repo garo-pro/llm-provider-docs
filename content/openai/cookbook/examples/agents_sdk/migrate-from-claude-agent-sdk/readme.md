@@ -4,7 +4,7 @@
 
 A travel assistant recommends a refundable $642 flight. After a migration, it recommends the same flight. How do you know it still checked the travel policy?
 
-The [Python example](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/migrate-from-claude-agent-sdk/flight_migration.py) verifies both tool calls and the final decision. Then it exercises a separate task that needs your approval. You can run the policy checks without a key and test the migrated agent with the OpenAI API. No real tickets, airline accounts or payment systems are involved.
+The [Python example](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/migrate-from-claude-agent-sdk/flight_migration.py) verifies both tool calls and the final decision. Then it exercises a separate task that needs your approval. You can run the policy checks without a key and test the migrated agent with the OpenAI API. No real tickets, airline accounts or payment systems are involved.
 
 ## Define what must stay the same
 
@@ -105,7 +105,7 @@ The app passed this server to `ClaudeAgentOptions` under the name `travel`. Its 
 
 ## Port the tools and the agent loop
 
-Move the business rules first. The [migrated example](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/migrate-from-claude-agent-sdk/flight_migration.py) keeps the route, date and budget in the host application. It exposes two functions without arguments. The model can request fares or a policy check. It cannot pass a higher budget to the policy function.
+Move the business rules first. The [migrated example](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/migrate-from-claude-agent-sdk/flight_migration.py) keeps the route, date and budget in the host application. It exposes two functions without arguments. The model can request fares or a policy check. It cannot pass a higher budget to the policy function.
 
 | In the original flight app | In the [OpenAI Agents SDK](https://developers.openai.com/api/docs/guides/agents/quickstart) | What to verify |
 | --- | --- | --- |
@@ -247,7 +247,7 @@ For a workflow that needs to execute code, the host can keep credentials and app
 
 ## Test the migration
 
-The [tests](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/migrate-from-claude-agent-sdk/test_flight_migration.py) use the SDK runner and scripted model responses. They exercise tool selection and ordering, budget boundaries, escalation, approval and rejection, missing input, and malformed or repeated requests without an API key.
+The [tests](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/migrate-from-claude-agent-sdk/test_flight_migration.py) use the SDK runner and scripted model responses. They exercise tool selection and ordering, budget boundaries, escalation, approval and rejection, missing input, and malformed or repeated requests without an API key.
 
 ```bash
 uv run --no-env-file --python 3.14 --locked python -m unittest discover -s . -p test_flight_migration.py -v

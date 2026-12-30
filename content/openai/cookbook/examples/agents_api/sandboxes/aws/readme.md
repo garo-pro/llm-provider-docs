@@ -4,7 +4,7 @@
 
 Use [AWS Lambda MicroVMs](https://docs.aws.amazon.com/lambda/latest/dg/microvms-getting-started.html) to run your agent's tools in your AWS account. OpenAI runs the agent harness; each MicroVM runs `codex exec-server` and holds the session's workspace files.
 
-Build an image, then run the [application-managed](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/sandboxes/aws/application_managed/README.md) or [webhook-managed](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/sandboxes/aws/webhook_managed/README.md) example. Both use the same image and credentials.
+Build an image, then run the [application-managed](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_api/sandboxes/aws/application_managed/README.md) or [webhook-managed](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_api/sandboxes/aws/webhook_managed/README.md) example. Both use the same image and credentials.
 
 Each example asks the agent to write `hello.txt`, then downloads and checks it. Use `--suspend-resume` to verify the file survives between turns.
 

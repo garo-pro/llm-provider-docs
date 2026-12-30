@@ -4,20 +4,18 @@
 
 If your project's costs changed yesterday, start with two questions. Did the number of tokens change? Which line items contributed to the total?
 
-The [Python example](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/completions_usage_api/report.py) reads [completions usage](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/completions) and [costs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/costs) over the same two complete UTC days. The usage endpoint reports activity. The costs endpoint reports charges and credits that can include services beyond completions. Keep the two measurements separate when you build a dashboard.
+The [Python example](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/completions_usage_api/report.py) reads [completions usage](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/completions) and [costs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/costs) over the same two complete UTC days. The usage endpoint reports activity. The costs endpoint reports charges and credits that can include services beyond completions. Keep the two measurements separate when you build a dashboard.
 
 ## Inspect a small report
 
-### Start offline
-
-Start in a Cookbook checkout with Python 3.14 and [uv](https://docs.astral.sh/uv/). You can run this command without a key. The first run installs the pinned Python SDK and reads `sample.json`.
+From the root of a Cookbook checkout, run the [usage report](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/completions_usage_api) with Python 3.14 and [uv](https://docs.astral.sh/uv/). The first run installs the pinned Python SDK and reads `sample.json`. You don't need a key.
 
 ```bash
 cd examples/completions_usage_api
 uv run --no-env-file --python 3.14 --locked python report.py
 ```
 
-The [synthetic fixture](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/completions_usage_api/sample.json) contains two models and a credit. Its daily totals are easy to check by hand.
+The [synthetic fixture](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/completions_usage_api/sample.json) contains two models and a credit. Its daily totals are easy to check by hand.
 
 | UTC day | Input tokens | Output tokens | USD |
 | --- | ---: | ---: | ---: |
@@ -47,7 +45,7 @@ for model, count in report["requests_by_model"].items():
     print(f"{model}  {'#' * count:<6}  {count}")
 ```
 
-The report also groups requests by model. Each mark represents one request across the two days, for seven requests in total. The labels and prices are fictional.
+Each mark represents one request across the two days, for seven requests in total. The labels and prices are fictional.
 
 ```text
 example-a  ######  6
@@ -140,9 +138,7 @@ An empty `results` list inside a bucket is valid. A missing bucket or a failed s
 
 ## Verify the live requests
 
-### Check pagination against the API
-
-Use an organization Admin API key as described in the [Admin APIs guide](https://developers.openai.com/api/docs/guides/admin-apis). An organization owner can create an [Admin API key](https://platform.openai.com/settings/organization/admin-keys). The key grants sensitive permissions. Set `OPENAI_ADMIN_KEY` through your secret manager in a trusted local environment. Keep the key out of your checkout, logs, client applications, and CI.
+To check pagination against the API, use an organization Admin API key as described in the [Admin APIs guide](https://developers.openai.com/api/docs/guides/admin-apis). An organization owner can create an [Admin API key](https://platform.openai.com/settings/organization/admin-keys). The key grants sensitive permissions. Set `OPENAI_ADMIN_KEY` through your secret manager in a trusted local environment. Keep the key out of your checkout, logs, client applications, and CI.
 
 This command makes four read-only requests using a fictitious model and cost line item. It makes no model calls and creates no remote resources. It checks for empty results on both days and prints the report only after both pages from each endpoint pass validation.
 
@@ -150,7 +146,7 @@ This command makes four read-only requests using a fictitious model and cost lin
 uv run --no-env-file --python 3.14 --locked python report.py --live
 ```
 
-Look for `"source": "synthetic filters"`, two days with zero tokens, and `"total_usd": "0"`. A total of zero confirms the filtered test completed. An empty result under these filters says nothing about your actual bill. To inspect real data, [read one authorized project](#read-one-authorized-project). Otherwise, remove the credential from your shell when finished.
+Look for `"source": "synthetic filters"`, two days with zero tokens, and `"total_usd": "0"`. A total of zero confirms the filtered test completed. An empty result under these filters says nothing about your actual bill. To inspect real data, [read one authorized project](#read-one-authorized-project). Otherwise, remove the key from your shell and revoke any temporary key you created.
 
 ### Read one authorized project
 
@@ -164,9 +160,7 @@ Look for `"source": "project"` in the output. If a request fails or a page is in
 
 ## Build a dashboard
 
-### Visualize usage and costs
-
-To plot the synthetic data offline, start a new Python session with Matplotlib. The first run downloads the plotting library. The report itself needs only the dependencies in the example.
+To plot the synthetic data offline, start a new Python session with Matplotlib from the example directory. The first run downloads the plotting library. The report itself needs only the dependencies in the example.
 
 ```bash
 uv run --no-env-file --python 3.14 --locked --with matplotlib python
@@ -219,7 +213,7 @@ Use the costs report for dollar amounts. A request share chart tells you how fre
 
 ## Run offline tests and lint
 
-Run these checks from `examples/completions_usage_api`. They need no credentials.
+Exit Python and run these checks from `examples/completions_usage_api`. They need no credentials.
 
 ```bash
 uv run --no-env-file --python 3.14 --locked python -m unittest discover -s tests -v
@@ -227,6 +221,4 @@ uv run --no-env-file --project ../../ci --locked ruff check --select E4,E7,E9,F,
 uv run --no-env-file --project ../../ci --locked ruff format --check .
 ```
 
-## Maintenance
-
-This example is a candidate for ongoing maintenance. A maintainer and review date are still pending. Repeat the offline tests and the filtered live check whenever the Python SDK or either API's pagination contract changes.
+Repeat the offline tests and the filtered live check whenever the Python SDK or either API's pagination contract changes.
