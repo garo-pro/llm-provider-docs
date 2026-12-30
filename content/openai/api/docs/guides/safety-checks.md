@@ -96,11 +96,11 @@ ResponseCreateParams params =
         .safetyIdentifier("user_1234")
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -213,8 +213,8 @@ ChatCompletionCreateParams params =
         .safetyIdentifier("user_1234")
         .build();
 
-client.chat().completions().create(params).choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+client.chat().completions().create(params).choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ```
 

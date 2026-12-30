@@ -6,7 +6,7 @@ Use [AWS Lambda MicroVMs](https://docs.aws.amazon.com/lambda/latest/dg/microvms-
 
 By default, the examples use one MicroVM for one turn. Prepare a reusable image, then launch it from your application or an OpenAI webhook. Both paths use the same image and credentials. Choose one provisioning owner per session.
 
-Try the [AWS Cookbook examples](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/sandboxes/aws) for application-managed and webhook-managed sandboxes.
+Try the [AWS Cookbook examples](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/sandboxes/aws) for application-managed and webhook-managed sandboxes.
 
 ## How it works
 

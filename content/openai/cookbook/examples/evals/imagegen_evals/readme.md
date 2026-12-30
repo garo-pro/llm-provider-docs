@@ -10,7 +10,7 @@ A bakery asks you to replace **FIELD** with **BUTTER** in its logo. The edit get
 
 The original PNG has a transparent background. The edit adds a solid black background. Compare the lettering under the loaf, too. The [original evaluation](https://github.com/openai/openai-cookbook/blob/70ddb44b10ae224e8ae03e4c8a046c41957a7462/examples/multimodal/image_evals.ipynb) gave the edit 5 out of 5 for changing the word and 0 for preserving the rest of the image. The example images and recorded scores below come from that historical GPT Image 1.5 run. The live commands below use newer models.
 
-Use separate checks for the requested change and for everything that should stay the same. This walkthrough applies that idea to four cases. The [Python sample](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/evals/imagegen_evals) runs the [Images API](https://developers.openai.com/api/docs/guides/image-generation), sends each candidate to a vision model and computes the final verdict in Python.
+Use separate checks for the requested change and for everything that should stay the same. This walkthrough applies that idea to four cases. The [Python sample](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/imagegen_evals) runs the [Images API](https://developers.openai.com/api/docs/guides/image-generation), sends each candidate to a vision model and computes the final verdict in Python.
 
 ## 1. Define what would make an image unusable
 
@@ -23,7 +23,7 @@ Write the requirements before you look at any outputs. For generation, the judge
 | Jacket try-on | Compare the edited person with the original and the jacket with its reference. | 3 of 5 for facial similarity, garment fidelity and preservation of body shape. |
 | Bakery logo | Check the word replacement and inspect the rest of the logo for unintended changes. | 4 of 5 for edit accuracy, preservation outside the edit and style consistency. |
 
-The [grader](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/evals/imagegen_evals/vision_harness/graders.py) requests a structured result with one field per metric and an explanation. Even scores of 5, 2 and 5 would fail the logo check. The average of 4 would hide the failed preservation check. Apply thresholds before you aggregate scores.
+The [grader](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/imagegen_evals/vision_harness/graders.py) requests a structured result with one field per metric and an explanation. Even scores of 5, 2 and 5 would fail the logo check. The average of 4 would hide the failed preservation check. Apply thresholds before you aggregate scores.
 
 ## 2. Run the four cases
 
@@ -82,7 +82,7 @@ Each row describes one image. `results.csv` stores lists and dictionaries as JSO
 
 ### Choose a smaller run
 
-- Pick a case from [generation](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/evals/imagegen_evals/generation_harness/README.md) or [editing](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/evals/imagegen_evals/editing_harness/README.md) with `--cases`. Omit the flag to run both cases in that harness. Use `--run-ocr` only when the selection includes the coffee flyer.
+- Pick a case from [generation](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/imagegen_evals/generation_harness/README.md) or [editing](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/imagegen_evals/editing_harness/README.md) with `--cases`. Omit the flag to run both cases in that harness. Use `--run-ocr` only when the selection includes the coffee flyer.
 - Use `--model` and `--judge-model` to override the defaults. Change one variable at a time.
 - `--num-images` defaults to 1 per case. This sample accepts 1 through 10, subject to model limits. Each additional image adds a grade and, for flyers with `--run-ocr`, a transcription.
 - Set `--results-dir` for a different output root. Give `--run-name` a new name with up to 80 letters, digits, underscores or hyphens, starting with a letter or digit.
@@ -101,7 +101,7 @@ The checkout passed both hard checks. The judge gave both layout and controls 5 
 
 **Flyer.** The visual judge passed the original flyer, but the transcription returned `20% OFF - Mon-Thu` where the prompt required `20% OFF • Mon–Thu`. The old report kept a passing verdict. Check the pixels yourself to distinguish a transcription mistake from incorrect artwork.
 
-The current [generation script](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/evals/imagegen_evals/generation_harness/run_imagegen_evals.py) asks for the hyphenated offer and uses the same list for the prompt and the copy check. With `--run-ocr`, a separate vision call transcribes the text. Python compares the lines, including repeated lines and punctuation. A mismatch now fails the image even when the visual judge likes it.
+The current [generation script](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/imagegen_evals/generation_harness/run_imagegen_evals.py) asks for the hyphenated offer and uses the same list for the prompt and the copy check. With `--run-ocr`, a separate vision call transcribes the text. Python compares the lines, including repeated lines and punctuation. A mismatch now fails the image even when the visual judge likes it.
 
 To reproduce that one difference in Python, count whole lines. Counting preserves duplicates even if the lines arrive in a different order.
 
@@ -131,7 +131,7 @@ Extra ['20% OFF - Mon-Thu']
 
 The recorded scores were 5 for facial similarity, 4 for outfit fidelity and 4 for body shape preservation. All three cleared the minimum of 3.
 
-**Logo.** Compare the new word with the request, then inspect the wheat icon, remaining lettering and spacing against the source. The [editing script](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/evals/imagegen_evals/editing_harness/run_imagegen_evals.py) keeps the case ID `logo_year_edit`. Add `--cases logo_year_edit` to rerun only that case.
+**Logo.** Compare the new word with the request, then inspect the wheat icon, remaining lettering and spacing against the source. The [editing script](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/evals/imagegen_evals/editing_harness/run_imagegen_evals.py) keeps the case ID `logo_year_edit`. Add `--cases logo_year_edit` to rerun only that case.
 
 ## 4. Check the judge before comparing models
 

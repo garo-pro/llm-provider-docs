@@ -118,7 +118,7 @@ var response =
                     List.of(ModerationMultiModalInput.ofImageUrl(image)))
                 .build());
 
-var scores = response.results().get(0).categoryScores()._allProperties();
+var scores = response.resultsOrThrow().get(0).categoryScoresOrThrow()._allProperties();
 System.out.println(ObjectMappers.jsonMapper().writeValueAsString(scores));
 ```
 

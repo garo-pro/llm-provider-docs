@@ -46,7 +46,7 @@ python -m delivery.runner --reference --out runs/blossom-reference
 
 The customer asks about an order, reports a broken lamp, and accepts a replacement. Look for `"pass": true` in the terminal. In `runs/blossom-reference/reference.json`, check that `create_replacement` returned `RP001` as the `replacement_id` and that `effects` lists exactly one replacement.
 
-Check the [store procedure](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/sop_voice_workflows/delivery/SOP.md), [voice prompt](https://developers.openai.com/cookbook/assets/examples/audio/sop_voice_workflows/delivery/live_prompt.txt), [backend prompt](https://developers.openai.com/cookbook/assets/examples/audio/sop_voice_workflows/delivery/backend_prompt.txt), and [five tools](https://developers.openai.com/cookbook/assets/examples/audio/sop_voice_workflows/delivery/tools.json) to see what controls that decision.
+Check the [store procedure](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/sop_voice_workflows/delivery/SOP.md), [voice prompt](https://developers.openai.com/cookbook/assets/examples/audio/sop_voice_workflows/delivery/live_prompt.txt), [backend prompt](https://developers.openai.com/cookbook/assets/examples/audio/sop_voice_workflows/delivery/backend_prompt.txt), and [five tools](https://developers.openai.com/cookbook/assets/examples/audio/sop_voice_workflows/delivery/tools.json) to see what controls that decision.
 
 You can [inspect both configurations offline](#inspect-the-configurations-offline) or [test Blossom’s backend with text](#choosing-a-backend-for-blossom).
 
@@ -71,7 +71,7 @@ When you see “Connected. Speak now,” try “My desk lamp arrived with a crac
 python -m interview_app --mic --output runs/interview-01
 ```
 
-Give your fictional day and shift, listen to the summary, then confirm it if correct. Compare `tool-executions.json` with the final record. The [controller](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/sop_voice_workflows/interview_app/live.py) can start work from a handoff, a [Decisions trigger](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/sop_voice_workflows/interview_app/meaning.py), or a timeout. A late handoff can reuse work already in progress.
+Give your fictional day and shift, listen to the summary, then confirm it if correct. Compare `tool-executions.json` with the final record. The [controller](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/sop_voice_workflows/interview_app/live.py) can start work from a handoff, a [Decisions trigger](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/sop_voice_workflows/interview_app/meaning.py), or a timeout. A late handoff can reuse work already in progress.
 
 ## Example 1: Blossom Store
 
@@ -255,7 +255,7 @@ Open `runs/blossom-terra/status_to_damage__gpt-6.1-terra__1.json`. Check `grade.
 
 If you pass your own file with `--cases`, give each case a unique ID, ignoring case. Start with an ASCII letter or digit and use up to 128 ASCII letters, digits, underscores, or hyphens. Pass each model once and use `--repeats` for multiple trials.
 
-You can also [run the case with both backends](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/sop_voice_workflows/delivery/REPORT.md#try-the-same-case). The [benchmark](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/sop_voice_workflows/delivery/REPORT.md) documents earlier runs.
+You can also [run the case with both backends](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/sop_voice_workflows/delivery/REPORT.md#try-the-same-case). The [benchmark](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/sop_voice_workflows/delivery/REPORT.md) documents earlier runs.
 
 ## Example 2: Structured interviewing
 
@@ -421,7 +421,7 @@ For either call, check `receipt.json` for session completion and listen to `outp
 
 ## Inspect the recorded calls
 
-Open a timeline from your local clone and select a timestamp to hear the corresponding [WebM recording](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/audio/sop_voice_workflows/recordings/). Expand an event for a short summary. The [broken-lamp walkthrough](#listen-to-the-broken-lamp-call) also shows the arguments and results for the broken-lamp call.
+Open a timeline from your local clone and select a timestamp to hear the corresponding [WebM recording](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/sop_voice_workflows/recordings/). Expand an event for a short summary. The [broken-lamp walkthrough](#listen-to-the-broken-lamp-call) also shows the arguments and results for the broken-lamp call.
 
 - [Broken lamp](https://developers.openai.com/cookbook/assets/examples/audio/sop_voice_workflows/recordings/broken-lamp.html) shows a tracking request that becomes a damage report.
 - [Monday interview](https://developers.openai.com/cookbook/assets/examples/audio/sop_voice_workflows/recordings/interview-multi-answer.html) shows one reply answering two questions.

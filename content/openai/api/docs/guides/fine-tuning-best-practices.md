@@ -155,7 +155,7 @@ var job =
                         .build())
                 .build());
 
-System.out.println(job.id());
+System.out.println(job.idOrThrow());
 ```
 
 ```csharp

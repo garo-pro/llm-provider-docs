@@ -219,11 +219,11 @@ public class Main {
         ResponseCreateParams.builder().input("Say this is a test").model("gpt-6.3-astra").build();
 
     Response response = client.responses().create(params);
-    response.output().stream()
+    response.outputOrThrow().stream()
         .flatMap(item -> item.message().stream())
-        .flatMap(message -> message.content().stream())
+        .flatMap(message -> message.contentOrThrow().stream())
         .flatMap(content -> content.outputText().stream())
-        .forEach(outputText -> System.out.println(outputText.text()));
+        .forEach(outputText -> System.out.println(outputText.textOrThrow()));
   }
 }
 ```
@@ -492,11 +492,11 @@ ResponseCreateParams params =
         .inputOfResponse(List.of(imageInput))
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -723,11 +723,11 @@ ResponseCreateParams params =
                         .build())))
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -968,15 +968,17 @@ var response =
                             ResponseInputItem.Message.builder()
                                 .role(ResponseInputItem.Message.Role.USER)
                                 .addContent(
-                                    ResponseInputFile.builder().fileId(file.id()).build())
+                                    ResponseInputFile.builder()
+                                        .fileId(file.idOrThrow())
+                                        .build())
                                 .addInputTextContent("What is the first dragon in the book?")
                                 .build())))
                 .build());
-response.output().stream()
+response.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -1164,11 +1166,11 @@ ResponseCreateParams params =
         .addTool(WebSearchTool.builder().type(WebSearchTool.Type.WEB_SEARCH).build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -1304,11 +1306,11 @@ ResponseCreateParams params =
         .addFileSearchTool(List.of(vectorStoreId))
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -1439,11 +1441,11 @@ ResponseCreateParams params =
             Tool.CodeInterpreter.Container.CodeInterpreterToolAuto.builder().build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -1666,7 +1668,7 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().forEach(System.out::println);
+client.responses().create(params).outputOrThrow().forEach(System.out::println);
 ```
 
 ```csharp
@@ -1921,11 +1923,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp

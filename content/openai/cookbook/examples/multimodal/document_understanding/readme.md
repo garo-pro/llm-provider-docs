@@ -26,17 +26,17 @@ uv run --no-env-file --python 3.14 --locked python -m unittest discover -v
 
 ### Test locally
 
-Look for `OK`. The tests decode the actual images and use scripted replies for the model calls. [test_documents.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/multimodal/document_understanding/test_documents.py) also covers incomplete responses, invalid boxes, and cleanup when a request fails.
+Look for `OK`. The tests decode the actual images and use scripted replies for the model calls. [test_documents.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/multimodal/document_understanding/test_documents.py) also covers incomplete responses, invalid boxes, and cleanup when a request fails.
 
 For a paid run, set `OPENAI_API_KEY` and follow the [live setup and cleanup steps](#run-the-live-example). The sample uses `gpt-6.3-astra` and requires access to image inputs, structured outputs, files and containers.
 
 ## Read handwriting and transcribe a heading
 
-[regions.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/multimodal/document_understanding/regions.py) checks the source image's digest before applying a fixed crop. It re-encodes the property section in memory, leaving out the contact fields and original file metadata. For a different form, review the layout and the pixels you plan to send before changing the digest.
+[regions.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/multimodal/document_understanding/regions.py) checks the source image's digest before applying a fixed crop. It re-encodes the property section in memory, leaving out the contact fields and original file metadata. For a different form, review the layout and the pixels you plan to send before changing the digest.
 
 ![Property section with neighboring handwritten Square Footage and Year of Construction fields](https://developers.openai.com/cookbook/assets/examples/multimodal/images/property-section.png)
 
-[read_documents.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/multimodal/document_understanding/read_documents.py) asks for the square footage and construction year as integers. The [property section](https://developers.openai.com/cookbook/assets/examples/multimodal/images/property-section.png) shows 1,200 square feet and the year 2005. The script uses [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) to enforce the response shape. It checks the values separately.
+[read_documents.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/multimodal/document_understanding/read_documents.py) asks for the square footage and construction year as integers. The [property section](https://developers.openai.com/cookbook/assets/examples/multimodal/images/property-section.png) shows 1,200 square feet and the year 2005. The script uses [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) to enforce the response shape. It checks the values separately.
 
 The `read` helper sends the text and image together with `detail="original"`. This excerpt from the paid run limits the answer to the two fields in `Property`.
 
@@ -92,7 +92,7 @@ chart = read(
 
 ![Tournament brackets with the final matchups in the center of each half](https://developers.openai.com/cookbook/assets/examples/multimodal/images/bracket.png)
 
-In the [tournament bracket](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/multimodal/images/bracket.png), use the championship boxes in the center of each half. Ask for team names without scores or seeds. The script checks both winners and both runners-up.
+In the [tournament bracket](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/multimodal/images/bracket.png), use the championship boxes in the center of each half. Ask for team names without scores or seeds. The script checks both winners and both runners-up.
 
 | Bracket | Champion | Runner-up |
 | --- | --- | --- |
@@ -107,7 +107,7 @@ In the [tournament bracket](https://github.com/openai/openai-cookbook/blob/789c7
 4. Reject duplicate labels, reversed boxes, and boxes that miss the known reference points or fall outside the expected size range. Add a small margin around the year and send the crop without the first answer.
 5. Compare the two reads with the reference year. Agreement alone can hide a repeated mistake.
 
-If you already have reviewed coordinates, pass them to `crop_year` directly. The [offline test](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/multimodal/document_understanding/test_documents.py) demonstrates this path without a container. For unfamiliar layouts, collect your own reference boxes and route uncertain cases to a person before using the values.
+If you already have reviewed coordinates, pass them to `crop_year` directly. The [offline test](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/multimodal/document_understanding/test_documents.py) demonstrates this path without a container. For unfamiliar layouts, collect your own reference boxes and route uncertain cases to a person before using the values.
 
 From the sample directory, start `uv run --no-env-file --python 3.14 --locked python`. Use the two boxes from the test to reproduce the crop locally. These coordinates apply to the 1,570 by 265 pixel property section above.
 
@@ -169,6 +169,6 @@ uv run --no-env-file --python 3.14 --locked python read_documents.py --live
 
 A successful run prints seven JSON objects inside one result. Look for `2005` in both `Property` and `Year`. The bedrooms measure 168 and 96 square feet. The two boxes and chart estimates can vary.
 
-If the checks fail, inspect the indicated source image and the relevant prompt in [read_documents.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/multimodal/document_understanding/read_documents.py). Keep the reference checks independent of model output. The image digests, crop and reference points in [regions.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/multimodal/document_understanding/regions.py) apply only to these fixtures. Review new inputs for sensitive information before adapting this code.
+If the checks fail, inspect the indicated source image and the relevant prompt in [read_documents.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/multimodal/document_understanding/read_documents.py). Keep the reference checks independent of model output. The image digests, crop and reference points in [regions.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/multimodal/document_understanding/regions.py) apply only to these fixtures. Review new inputs for sensitive information before adapting this code.
 
 The sample awaits a maintainer and a review date. Rerun both checks after changing a model, dependency, input image, or tool configuration.

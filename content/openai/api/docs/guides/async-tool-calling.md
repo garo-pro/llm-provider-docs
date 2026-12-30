@@ -365,19 +365,19 @@ Response response =
                     "Check the demo weather in Paris. Meanwhile, list three essentials for any city trip.")
                 .build());
 ResponseFunctionToolCall call =
-    response.output().stream()
+    response.outputOrThrow().stream()
         .flatMap(item -> item.functionCall().stream())
-        .filter(item -> item.name().equals("get_weather"))
+        .filter(item -> item.nameOrThrow().equals("get_weather"))
         .findFirst()
         .orElseThrow(
             () -> new IllegalStateException("The response did not include a weather call."));
 WeatherArguments arguments = call.arguments(WeatherArguments.class);
-String latestResponseId = response.id();
+String latestResponseId = response.idOrThrow();
 WeatherSnapshot result;
 if (call.async().orElse(false)) {
   CompletableFuture<WeatherSnapshot> job =
       CompletableFuture.supplyAsync(() -> getWeather(arguments.city()));
-  System.out.println(response.output());
+  System.out.println(response.outputOrThrow());
   // Independent work or conversation turns can happen here.
   // Update latestResponseId after each continuation.
   result = job.join();
@@ -397,15 +397,15 @@ response =
                     List.of(
                         ResponseInputItem.ofFunctionCallOutput(
                             ResponseInputItem.FunctionCallOutput.builder()
-                                .callId(call.callId())
+                                .callId(call.callIdOrThrow())
                                 .output(new ObjectMapper().writeValueAsString(result))
                                 .build())))
                 .build());
-response.output().stream()
+response.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```ruby

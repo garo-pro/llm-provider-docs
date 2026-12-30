@@ -552,16 +552,16 @@ static void handleEvent(RealtimeServerEvent event) {
       .responseDone()
       .ifPresent(
           done -> {
-            if (!done.response()
+            if (!done.responseOrThrow()
                 .status()
                 .filter(RealtimeResponse.Status.COMPLETED::equals)
                 .isPresent())
               throw new IllegalStateException(
                   "Response ended with status "
-                      + done.response().status()
+                      + done.responseOrThrow().status()
                       + ": "
-                      + done.response().statusDetails());
-            System.out.println(done.response().output());
+                      + done.responseOrThrow().statusDetails());
+            System.out.println(done.responseOrThrow().output());
           });
 }
 ```
@@ -1365,7 +1365,7 @@ import com.openai.helpers.RealtimeWebSocketOptions;
 import com.openai.models.realtime.*;
 
 static void handleEvent(RealtimeServerEvent event) {
-  event.responseOutputAudioDelta().ifPresent(delta -> System.out.println(delta.delta()));
+  event.responseOutputAudioDelta().ifPresent(delta -> System.out.println(delta.deltaOrThrow()));
 }
 ```
 
@@ -1529,7 +1529,7 @@ while (true) {
   if (event.error().isPresent())
     throw new IllegalStateException(event.error().orElseThrow().toString());
   if (event.responseDone().isPresent()) {
-    var response = event.responseDone().orElseThrow().response();
+    var response = event.responseDone().orElseThrow().responseOrThrow();
     if (!response.status().filter(RealtimeResponse.Status.COMPLETED::equals).isPresent())
       throw new IllegalStateException("Response did not complete: " + response.status());
     break;
@@ -1823,10 +1823,10 @@ import com.openai.models.realtime.*;
 
 static boolean handleEvent(RealtimeServerEvent event) {
   if (event.responseDone().isEmpty()) return false;
-  var response = event.responseDone().orElseThrow().response();
+  var response = event.responseDone().orElseThrow().responseOrThrow();
   if (!response
       .metadata()
-      .map(m -> m._additionalProperties().get("topic"))
+      .map(m -> m._allProperties().get("topic"))
       .flatMap(JsonValue::asString)
       .filter("classification"::equals)
       .isPresent()) return false;

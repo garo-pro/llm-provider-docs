@@ -170,23 +170,23 @@ var moderation =
             () -> new IllegalStateException("The response did not include moderation results"));
 List<Boolean> flags = new ArrayList<>();
 
-var input = moderation.input();
+var input = moderation.inputOrThrow();
 if (input.isError()) {
-  throw new IllegalStateException(input.asError().message());
+  throw new IllegalStateException(input.asError().messageOrThrow());
 }
 if (!input.isModerationResult()) {
   throw new IllegalStateException("Missing input moderation flag");
 }
-flags.add(input.asModerationResult().flagged());
+flags.add(input.asModerationResult().flaggedOrThrow());
 
-var output = moderation.output();
+var output = moderation.outputOrThrow();
 if (output.isError()) {
-  throw new IllegalStateException(output.asError().message());
+  throw new IllegalStateException(output.asError().messageOrThrow());
 }
 if (!output.isModerationResult()) {
   throw new IllegalStateException("Missing output moderation flag");
 }
-flags.add(output.asModerationResult().flagged());
+flags.add(output.asModerationResult().flaggedOrThrow());
 
 flags.forEach(System.out::println);
 ```
@@ -298,7 +298,7 @@ var moderation =
                 .input("Text to classify goes here.")
                 .build());
 
-System.out.println(moderation.results().get(0).flagged());
+System.out.println(moderation.resultsOrThrow().get(0).flaggedOrThrow());
 ```
 
 ```csharp
@@ -462,7 +462,7 @@ var moderation =
                                 .build())))
                 .build());
 
-System.out.println(moderation.results().get(0).flagged());
+System.out.println(moderation.resultsOrThrow().get(0).flaggedOrThrow());
 ```
 
 ```csharp

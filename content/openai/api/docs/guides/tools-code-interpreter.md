@@ -123,7 +123,7 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().forEach(System.out::println);
+client.responses().create(params).outputOrThrow().forEach(System.out::println);
 ```
 
 ```ruby
@@ -295,14 +295,14 @@ var response =
                 .model("gpt-6.3-astra")
                 .input("Calculate 4 * 3.82, then take the square root twice.")
                 .toolChoice(ToolChoiceOptions.REQUIRED)
-                .addCodeInterpreterTool(container.id())
+                .addCodeInterpreterTool(container.idOrThrow())
                 .build());
 
-response.output().stream()
+response.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp

@@ -4,7 +4,7 @@
 
 A transcript can spell *Lakshmi* correctly while the speaker pronounces the last syllable like “my.” To test a fix, keep the sentence and voice fixed, change one pronunciation instruction, and listen to the two readings in a random order.
 
-Listen to the Hindi, Spanish and Arabic recordings below without an API key. You can also [open the HTML files offline](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/audio_understanding_voice_tuning/README.md#quick-start) or [run the local Vite player](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/audio_understanding_voice_tuning/README.md#run-the-local-listening-app) to switch between Hindi and Arabic in one window.
+Listen to the Hindi, Spanish and Arabic recordings below without an API key. You can also [open the HTML files offline](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/audio_understanding_voice_tuning/README.md#quick-start) or [run the local Vite player](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/audio_understanding_voice_tuning/README.md#run-the-local-listening-app) to switch between Hindi and Arabic in one window.
 
 ## Check the saved results
 
@@ -73,7 +73,7 @@ Look for `report.json` in the same directory.
 - **A cue passed validation.** Listen to `after.wav`. The evaluator gets two clips labeled A and B without knowing which is the retry. Use `assignment` to map its preferences back to the recordings. Check for new issues as well as improvements.
 - **The run stopped early.** A failed transcription, invalid assessment or connection error can leave audio without a final report. Preserve those files for diagnosis and choose a fresh output folder for another run.
 
-Keep local audio, transcripts and prompts private. Use only recordings you have permission to process. The [setup instructions](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/audio_understanding_voice_tuning/README.md#run-one-live-trial) explain model overrides, dependencies and credential handling.
+Keep local audio, transcripts and prompts private. Use only recordings you have permission to process. The [setup instructions](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/audio_understanding_voice_tuning/README.md#run-one-live-trial) explain model overrides, dependencies and credential handling.
 
 ## Compare voices and prompts
 
@@ -104,7 +104,7 @@ stress long-en-first 25
 stress long-ar-first 25
 ```
 
-Each configuration has two six-turn development cases, two eight-turn held-out cases and two 25-turn stress cases per repeat. To [run the comparison](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/audio_understanding_voice_tuning/README.md#plan-a-conversation-comparison), work in stages.
+Each configuration has two six-turn development cases, two eight-turn held-out cases and two 25-turn stress cases per repeat. To [run the comparison](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/audio_understanding_voice_tuning/README.md#plan-a-conversation-comparison), work in stages.
 
 1. **Freeze the inputs.** Record each caller line once, check its meaning and reuse that audio for every candidate. Listen to a few representative conversations with another reviewer to calibrate your rubric.
 2. **Change one control.** Put language selection, fact delivery and interruption behavior in the system prompt. Test delivery or accent changes on the same voice first. If you try a new voice description, preserve the original voice and the exact creation inputs.
@@ -127,7 +127,7 @@ Naturalness rated / planned        11 / 12           0 / 12
 
 The baseline answered once in the wrong language. Even a natural-sounding reply in that language can't tell you how the voice sounds in the requested language. That leaves 11 replies to rate for naturalness.
 
-To reproduce the candidate column, continue in the same Python session. Pass the two development calls to [`scorecard`](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/audio_understanding_voice_tuning/conversation_eval.py) with every recording pending review and no grades.
+To reproduce the candidate column, continue in the same Python session. Pass the two development calls to [`scorecard`](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/audio_understanding_voice_tuning/conversation_eval.py) with every recording pending review and no grades.
 
 ```python
 from conversation_eval import scorecard

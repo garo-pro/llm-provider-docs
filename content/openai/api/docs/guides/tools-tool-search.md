@@ -288,7 +288,7 @@ ResponseCreateParams params =
         .addTool(ToolSearchTool.builder().execution(ToolSearchTool.Execution.SERVER).build())
         .build();
 
-client.responses().create(params).output().forEach(System.out::println);
+client.responses().create(params).outputOrThrow().forEach(System.out::println);
 ```
 
 ```ruby
@@ -664,7 +664,7 @@ ResponseCreateParams searchRequest =
 
 var search = client.responses().create(searchRequest);
 var searchCall =
-    search.output().stream()
+    search.outputOrThrow().stream()
         .flatMap(item -> item.toolSearchCall().stream())
         .findFirst()
         .orElseThrow(() -> new IllegalStateException("No tool search call returned"));
@@ -699,16 +699,17 @@ var response =
         .create(
             ResponseCreateParams.builder()
                 .model("gpt-6.3-astra")
-                .previousResponseId(search.id())
+                .previousResponseId(search.idOrThrow())
                 .inputOfResponse(List.of(ResponseInputItem.ofToolSearchOutput(searchOutput)))
                 .build());
 
 var loadedCalls =
-    response.output().stream().flatMap(item -> item.functionCall().stream()).toList();
+    response.outputOrThrow().stream().flatMap(item -> item.functionCall().stream()).toList();
 if (loadedCalls.isEmpty()) {
   throw new IllegalStateException("No loaded function call returned");
 }
-loadedCalls.forEach(call -> System.out.println(call.name() + "(" + call.arguments() + ")"));
+loadedCalls.forEach(
+    call -> System.out.println(call.nameOrThrow() + "(" + call.argumentsOrThrow() + ")"));
 ```
 
 ```ruby

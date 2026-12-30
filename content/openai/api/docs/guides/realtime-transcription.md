@@ -718,26 +718,29 @@ try (http;
     if (event.error().isPresent())
       throw new IllegalStateException(event.error().orElseThrow().toString());
     if (event.inputAudioBufferCommitted().isPresent()) {
-      itemId = event.inputAudioBufferCommitted().orElseThrow().itemId();
+      itemId = event.inputAudioBufferCommitted().orElseThrow().itemIdOrThrow();
       for (var pending : pendingDeltas) {
         var delta = pending.conversationItemInputAudioTranscriptionDelta().orElseThrow();
-        if (delta.itemId().equals(itemId))
+        if (delta.itemIdOrThrow().equals(itemId))
           System.err.println(
-              "Partial transcript (" + delta.itemId() + "): " + delta.delta().orElse(""));
+              "Partial transcript ("
+                  + delta.itemIdOrThrow()
+                  + "): "
+                  + delta.delta().orElse(""));
       }
       pendingDeltas.clear();
     }
     if (event.conversationItemInputAudioTranscriptionDelta().isPresent()) {
       var delta = event.conversationItemInputAudioTranscriptionDelta().orElseThrow();
       if (itemId == null) pendingDeltas.add(event);
-      else if (delta.itemId().equals(itemId))
+      else if (delta.itemIdOrThrow().equals(itemId))
         System.err.println(
-            "Partial transcript (" + delta.itemId() + "): " + delta.delta().orElse(""));
+            "Partial transcript (" + delta.itemIdOrThrow() + "): " + delta.delta().orElse(""));
     }
     if (event.conversationItemInputAudioTranscriptionCompleted().isPresent()) {
       var completed = event.conversationItemInputAudioTranscriptionCompleted().orElseThrow();
-      if (completed.itemId().equals(itemId)) {
-        System.out.println("Final transcript: " + completed.transcript());
+      if (completed.itemIdOrThrow().equals(itemId)) {
+        System.out.println("Final transcript: " + completed.transcriptOrThrow());
         break;
       }
     }
@@ -745,7 +748,7 @@ try (http;
         && event
             .conversationItemInputAudioTranscriptionFailed()
             .orElseThrow()
-            .itemId()
+            .itemIdOrThrow()
             .equals(itemId)) throw new IllegalStateException("Transcription failed");
   }
 }
@@ -1240,20 +1243,20 @@ public final class RealtimeRealtimeTranscriptionMicrophoneExample {
         var event = receive(connection, deadline);
         if (event.inputAudioBufferCommitted().isPresent()) {
           if (itemID != null) throw new IllegalStateException("Duplicate audio commit receipt");
-          itemID = event.inputAudioBufferCommitted().orElseThrow().itemId();
+          itemID = event.inputAudioBufferCommitted().orElseThrow().itemIdOrThrow();
           if (itemID.isBlank()) throw new IllegalStateException("Missing committed item ID");
         }
         if (event.conversationItemInputAudioTranscriptionFailed().isPresent()) {
           var failed = event.conversationItemInputAudioTranscriptionFailed().orElseThrow();
-          if (itemID != null && itemID.equals(failed.itemId()))
+          if (itemID != null && itemID.equals(failed.itemIdOrThrow()))
             throw new IllegalStateException("Microphone transcription failed");
         }
         if (event.conversationItemInputAudioTranscriptionCompleted().isPresent()) {
           var completed = event.conversationItemInputAudioTranscriptionCompleted().orElseThrow();
-          if (itemID != null && itemID.equals(completed.itemId())) {
-            if (completed.contentIndex() != 0 || completed.transcript().isBlank())
+          if (itemID != null && itemID.equals(completed.itemIdOrThrow())) {
+            if (completed.contentIndexOrThrow() != 0 || completed.transcriptOrThrow().isBlank())
               throw new IllegalStateException("Missing microphone transcript");
-            System.out.println(completed.transcript());
+            System.out.println(completed.transcriptOrThrow());
             return;
           }
         }

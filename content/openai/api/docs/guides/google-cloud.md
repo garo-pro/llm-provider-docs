@@ -178,11 +178,11 @@ public final class GoogleCloudCreateResponseFromEnvironment {
                       .store(false)
                       .build());
       String text =
-          response.output().stream()
+          response.outputOrThrow().stream()
               .flatMap(item -> item.message().stream())
-              .flatMap(message -> message.content().stream())
+              .flatMap(message -> message.contentOrThrow().stream())
               .flatMap(content -> content.outputText().stream())
-              .map(outputText -> outputText.text())
+              .map(outputText -> outputText.textOrThrow())
               .collect(Collectors.joining());
       System.out.println(text);
     } finally {

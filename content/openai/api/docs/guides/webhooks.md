@@ -261,7 +261,7 @@ public final class WebhookServerVerificationExample {
     System.err.println("Webhook server is running on http://127.0.0.1:8000/webhook");
   }
 
-  // Java 17; OpenAI Java SDK 4.105.0. Register this handler at /webhook in your HTTP app.
+  // Java 17; OpenAI Java SDK 5.0.0. Register this handler at /webhook in your HTTP app.
   // Supply a client configured from OPENAI_API_KEY and OPENAI_WEBHOOK_SECRET, with a
   // bounded request timeout. Configure a reachable HTTPS webhook destination in your project.
   // Pass the original request body without JSON middleware or other transformations.
@@ -293,7 +293,7 @@ public final class WebhookServerVerificationExample {
                   .unwrap(
                       WebhookVerificationParams.builder().payload(body).headers(headers).build());
           if (event.isResponseCompleted()) {
-            responseId = event.asResponseCompleted().data().id();
+            responseId = event.asResponseCompleted().dataOrThrow().idOrThrow();
             if (responseId.isBlank()) {
               exchange.sendResponseHeaders(400, -1);
               return;
@@ -312,11 +312,11 @@ public final class WebhookServerVerificationExample {
           try {
             var response = client.responses().retrieve(responseId);
             StringBuilder output = new StringBuilder();
-            for (var item : response.output()) {
+            for (var item : response.outputOrThrow()) {
               if (item.isMessage()) {
-                for (var content : item.asMessage().content()) {
+                for (var content : item.asMessage().contentOrThrow()) {
                   if (content.isOutputText()) {
-                    output.append(content.asOutputText().text());
+                    output.append(content.asOutputText().textOrThrow());
                   }
                 }
               }

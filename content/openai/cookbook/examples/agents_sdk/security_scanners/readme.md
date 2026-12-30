@@ -10,7 +10,7 @@ Use the [Agents SDK](https://developers.openai.com/api/docs/guides/agents/guardr
 
 ## Run both scanners offline
 
-Use Python 3.14, [uv](https://docs.astral.sh/uv/), and a local checkout of the [Cookbook](https://github.com/openai/openai-cookbook). On macOS or Linux, start at the root of the checkout. Keep the [runner](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/security_scanners/review.py), [evidence module](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/security_scanners/evidence.py), [project file](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/security_scanners/pyproject.toml) and [lockfile](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/security_scanners/uv.lock) together.
+Use Python 3.14, [uv](https://docs.astral.sh/uv/), and a local checkout of the [Cookbook](https://github.com/openai/openai-cookbook). On macOS or Linux, start at the root of the checkout. Keep the [runner](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/security_scanners/review.py) and [evidence module](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/security_scanners/evidence.py) together in the [example directory](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/security_scanners).
 
 ```bash
 cd examples/agents_sdk/security_scanners
@@ -109,7 +109,7 @@ uv run --no-env-file --project ../../../ci --locked ruff check --select E4,E7,E9
 uv run --no-env-file --project ../../../ci --locked ruff format --check .
 ```
 
-The [offline example](#run-both-scanners-offline) runs both scanners on the same short text fixture. Expect four alerts, two observations on one call, no model, and no suggested task. The [tests](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_sdk/security_scanners/test_review.py) include scanner failures, digest drift, invalid references, reviewer disagreement, credential isolation and the real local scanner commands.
+The [offline example](#run-both-scanners-offline) runs both scanners on the same short text fixture. Expect four alerts, two observations on one call, no model, and no suggested task. The [tests](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_sdk/security_scanners/test_review.py) include scanner failures, digest drift, invalid references, reviewer disagreement, credential isolation and the real local scanner commands.
 
 ## Maintain the example
 

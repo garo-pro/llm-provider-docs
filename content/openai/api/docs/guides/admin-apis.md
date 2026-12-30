@@ -20,6 +20,8 @@ Support for Admin APIs was added in these SDK versions, which may require updati
 - Ruby: `0.61.0`
 - Java: `4.34.0`
 
+For the Java examples on this page, use the Maven dependency `com.openai:openai-java:5.0.0`.
+
 Set `OPENAI_ADMIN_KEY`, then initialize the SDK for your language.
 
 Set up the SDK with an Admin API key
@@ -140,7 +142,7 @@ ProjectModelPermissions modelPermissions =
                 .modelIds(List.of("gpt-6-luna", "gpt-6.2-sol"))
                 .build());
 
-System.out.println(modelPermissions.mode());
+System.out.println(modelPermissions.modeOrThrow());
 ```
 
 ```ruby
@@ -258,7 +260,7 @@ ProjectSpendAlert spendAlert =
                 .thresholdAmount(50000L)
                 .build());
 
-System.out.println(spendAlert.id());
+System.out.println(spendAlert.idOrThrow());
 ```
 
 ```ruby
@@ -335,7 +337,7 @@ ProjectDataRetention dataRetention =
                 .retentionType(DataRetentionUpdateParams.RetentionType.ORGANIZATION_DEFAULT)
                 .build());
 
-System.out.println(dataRetention.type());
+System.out.println(dataRetention.typeOrThrow());
 ```
 
 ```ruby
@@ -401,7 +403,7 @@ Invite invite =
                 .role(InviteCreateParams.Role.READER)
                 .build());
 
-System.out.println(invite.id());
+System.out.println(invite.idOrThrow());
 ```
 
 ```ruby
@@ -458,7 +460,7 @@ var page =
         .auditLogs()
         .list(AuditLogListParams.builder().limit(10L).build());
 
-page.data().forEach(auditLog -> System.out.println(auditLog.id()));
+page.dataOrThrow().forEach(auditLog -> System.out.println(auditLog.idOrThrow()));
 ```
 
 ```ruby

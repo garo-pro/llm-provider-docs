@@ -90,11 +90,11 @@ ResponseCreateParams params =
         .addTool(WebSearchTool.builder().type(WebSearchTool.Type.WEB_SEARCH).build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -310,11 +310,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -536,11 +536,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```ruby
@@ -734,17 +734,18 @@ ResponseCreateParams params =
         .build();
 
 var response = client.responses().create(params);
-response.output().stream()
+response.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
-response.output().stream()
+    .forEach(text -> System.out.println(text.textOrThrow()));
+response.outputOrThrow().stream()
     .flatMap(item -> item.webSearchCall().stream())
-    .flatMap(call -> call.action().search().stream())
-    .flatMap(action -> action.sources().stream())
+    .flatMap(call -> call.action().stream())
+    .flatMap(action -> action.search().stream())
+    .flatMap(search -> search.sources().stream())
     .flatMap(List::stream)
-    .forEach(source -> System.out.println(source.url()));
+    .forEach(source -> System.out.println(source.urlOrThrow()));
 ```
 
 ```ruby
@@ -953,9 +954,9 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.webSearchCall().stream())
-    .map(call -> call._additionalProperties().get("results"))
+    .map(call -> call._allProperties().get("results"))
     .filter(java.util.Objects::nonNull)
     .forEach(System.out::println);
 ```
@@ -1158,11 +1159,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -1338,11 +1339,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```ruby

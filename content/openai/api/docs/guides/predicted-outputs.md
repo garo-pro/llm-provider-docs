@@ -191,8 +191,8 @@ ChatCompletionCreateParams params =
         .store(true)
         .build();
 
-client.chat().completions().create(params).choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+client.chat().completions().create(params).choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ```
 
@@ -494,8 +494,8 @@ ChatCompletionCreateParams params =
 try (StreamResponse<ChatCompletionChunk> stream =
     client.chat().completions().createStreaming(params)) {
   stream.stream()
-      .flatMap(chunk -> chunk.choices().stream())
-      .flatMap(choice -> choice.delta().content().stream())
+      .flatMap(chunk -> chunk.choicesOrThrow().stream())
+      .flatMap(choice -> choice.deltaOrThrow().content().stream())
       .forEach(System.out::print);
 }
 ```

@@ -140,11 +140,11 @@ ResponseCreateParams params =
             FunctionShellTool.builder().environment(ContainerAuto.builder().build()).build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```ruby
@@ -276,7 +276,7 @@ var container =
                         .build())
                 .build());
 
-System.out.println(container.id());
+System.out.println(container.idOrThrow());
 ```
 
 ```csharp
@@ -418,11 +418,11 @@ ResponseCreateParams params =
         .addTool(FunctionShellTool.builder().containerReferenceEnvironment(containerId).build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```ruby
@@ -565,7 +565,7 @@ var container =
                         .build())
                 .build());
 
-System.out.println(container.id());
+System.out.println(container.idOrThrow());
 ```
 
 ```ruby
@@ -758,11 +758,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```ruby
@@ -1492,11 +1492,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```ruby
@@ -1653,11 +1653,11 @@ ResponseCreateParams params =
         .addTool(FunctionShellTool.builder().containerReferenceEnvironment(containerId).build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```ruby
@@ -1804,9 +1804,9 @@ ResponseCreateParams params =
                 List.of(Map.of("type", "shell", "environment", Map.of("type", "local")))))
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.shellCall().stream())
-    .flatMap(call -> call.action().commands().stream())
+    .flatMap(call -> call.actionOrThrow().commandsOrThrow().stream())
     .forEach(System.out::println);
 ```
 

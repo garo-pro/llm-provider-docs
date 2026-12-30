@@ -159,7 +159,7 @@ Install the Ruby dependencies with `gem install openai async-websocket base64`. 
 
 
 
-Before running this example, add the Maven dependency `com.openai:openai-java:4.119.0`.
+Before running this example, add the Maven dependency `com.openai:openai-java:5.0.0`.
 
 
 
@@ -559,12 +559,14 @@ static void listen(TranslationConnection connection) {
       throw new IllegalStateException(event.error().orElseThrow().toString());
     if (event.sessionCreated().isPresent()) System.out.println("session.created");
     if (event.sessionUpdated().isPresent()) System.out.println("session.updated");
-    event.sessionOutputTranscriptDelta().ifPresent(delta -> System.out.print(delta.delta()));
+    event
+        .sessionOutputTranscriptDelta()
+        .ifPresent(delta -> System.out.print(delta.deltaOrThrow()));
     event
         .sessionOutputAudioDelta()
         .ifPresent(
             delta -> {
-              byte[] pcm = Base64.getDecoder().decode(delta.delta());
+              byte[] pcm = Base64.getDecoder().decode(delta.deltaOrThrow());
               // Feed pcm to your application's 24 kHz audio player.
               System.err.println("Received audio bytes: " + pcm.length);
             });

@@ -74,11 +74,11 @@ public class Main {
         ResponseCreateParams.builder().input("Say this is a test").model("gpt-6.3-astra").build();
 
     Response response = client.responses().create(params);
-    response.output().stream()
+    response.outputOrThrow().stream()
         .flatMap(item -> item.message().stream())
-        .flatMap(message -> message.content().stream())
+        .flatMap(message -> message.contentOrThrow().stream())
         .flatMap(content -> content.outputText().stream())
-        .forEach(outputText -> System.out.println(outputText.text()));
+        .forEach(outputText -> System.out.println(outputText.textOrThrow()));
   }
 }
 ```
@@ -263,11 +263,11 @@ ResponseCreateParams params =
         .reasoning(Reasoning.builder().effort(ReasoningEffort.LOW).build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -438,11 +438,11 @@ ResponseCreateParams params =
         .reasoning(Reasoning.builder().effort(ReasoningEffort.LOW).build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp

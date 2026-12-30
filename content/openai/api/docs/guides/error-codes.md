@@ -512,11 +512,11 @@ try {
           .create(
               ResponseCreateParams.builder().model("gpt-6.3-astra").input("Say hello.").build());
 
-  response.output().stream()
+  response.outputOrThrow().stream()
       .flatMap(item -> item.message().stream())
-      .flatMap(message -> message.content().stream())
+      .flatMap(message -> message.contentOrThrow().stream())
       .flatMap(content -> content.outputText().stream())
-      .forEach(text -> System.out.println(text.text()));
+      .forEach(text -> System.out.println(text.textOrThrow()));
 } catch (OpenAIServiceException error) {
   System.err.println(error.getMessage());
 }

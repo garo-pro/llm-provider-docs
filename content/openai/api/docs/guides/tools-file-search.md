@@ -147,7 +147,7 @@ var file =
                 .purpose(FilePurpose.USER_DATA)
                 .build());
 
-System.out.println(file.id());
+System.out.println(file.idOrThrow());
 ```
 
 ```csharp
@@ -221,7 +221,7 @@ var store =
         .vectorStores()
         .create(VectorStoreCreateParams.builder().name("Product docs").build());
 
-System.out.println(store.id());
+System.out.println(store.idOrThrow());
 ```
 
 ```csharp
@@ -302,7 +302,7 @@ var file =
         .files()
         .create(vectorStoreId, FileCreateParams.builder().fileId(fileId).build());
 
-System.out.println(file.id());
+System.out.println(file.idOrThrow());
 ```
 
 ```ruby
@@ -367,7 +367,7 @@ import com.openai.client.okhttp.OpenAIOkHttpClient;
 
 String vectorStoreId = "<vector_store_id>";
 
-System.out.println(client.vectorStores().files().list(vectorStoreId).data());
+System.out.println(client.vectorStores().files().list(vectorStoreId).dataOrThrow());
 ```
 
 ```csharp
@@ -470,11 +470,11 @@ ResponseCreateParams params =
         .addFileSearchTool(List.of(vectorStoreId))
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -662,11 +662,11 @@ ResponseCreateParams params =
             FileSearchTool.builder().addVectorStoreId(vectorStoreId).maxNumResults(2).build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -800,7 +800,7 @@ ResponseCreateParams params =
         .addFileSearchTool(List.of(vectorStoreId))
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.fileSearchCall().stream())
     .flatMap(call -> call.results().stream())
     .flatMap(List::stream)
@@ -973,11 +973,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp

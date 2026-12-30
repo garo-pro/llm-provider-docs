@@ -137,8 +137,8 @@ ChatCompletionCreateParams params =
         .safetyIdentifier("user_1234")
         .build();
 
-client.chat().completions().create(params).choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+client.chat().completions().create(params).choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ```
 

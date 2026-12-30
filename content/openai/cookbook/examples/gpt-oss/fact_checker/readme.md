@@ -6,7 +6,7 @@ Break an article into checkable claims, look for independent evidence and review
 
 ## Run the example locally
 
-Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/gpt-oss/fact_check.py).
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/gpt-oss/fact_check.py).
 
 ```bash
 cd examples/gpt-oss

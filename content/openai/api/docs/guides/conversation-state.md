@@ -114,11 +114,11 @@ ResponseCreateParams params =
                         .build())))
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -328,12 +328,12 @@ var first =
                 .inputOfResponse(history)
                 .store(false)
                 .build());
-first.output().stream()
+first.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
-first.output().stream()
+    .forEach(text -> System.out.println(text.textOrThrow()));
+first.outputOrThrow().stream()
     .map(item -> JsonValue.from(item).convert(ResponseInputItem.class))
     .forEach(history::add);
 history.add(
@@ -351,12 +351,12 @@ client
             .inputOfResponse(history)
             .store(false)
             .build())
-    .output()
+    .outputOrThrow()
     .stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -468,7 +468,7 @@ import com.openai.client.okhttp.OpenAIOkHttpClient;
 
 var conversation = client.conversations().create();
 
-System.out.println(conversation.id());
+System.out.println(conversation.idOrThrow());
 ```
 
 ```csharp
@@ -537,15 +537,15 @@ var response =
         .create(
             ResponseCreateParams.builder()
                 .model("gpt-6.3-astra")
-                .conversation(conversation.id())
+                .conversation(conversation.idOrThrow())
                 .input("What are the five Ds of dodgeball?")
                 .build());
 
-response.output().stream()
+response.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -672,11 +672,11 @@ var first =
         .create(
             ResponseCreateParams.builder().model("gpt-6.3-astra").input("Tell me a joke.").build());
 
-first.output().stream()
+first.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 
 var second =
     client
@@ -685,13 +685,13 @@ var second =
             ResponseCreateParams.builder()
                 .model("gpt-6.3-astra")
                 .input("Explain why this is funny.")
-                .previousResponseId(first.id())
+                .previousResponseId(first.idOrThrow())
                 .build());
-second.output().stream()
+second.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp

@@ -136,8 +136,8 @@ ChatCompletionCreateParams params =
         .model("gpt-6.3-astra")
         .addUserMessage("Write a one-sentence bedtime story about a unicorn.")
         .build();
-client.chat().completions().create(params).choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+client.chat().completions().create(params).choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ```
 
@@ -229,11 +229,11 @@ ResponseCreateParams params =
         .model("gpt-6.3-astra")
         .input("Write a one-sentence bedtime story about a unicorn.")
         .build();
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -438,8 +438,8 @@ var completion =
                 .addSystemMessage("You are a helpful assistant.")
                 .addUserMessage("Hello!")
                 .build());
-completion.choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+completion.choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 
 var response =
@@ -461,11 +461,11 @@ var response =
                                 .content("Hello!")
                                 .build())))
                 .build());
-response.output().stream()
+response.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -626,8 +626,8 @@ ChatCompletionCreateParams params =
         .addUserMessage("Hello!")
         .build();
 
-client.chat().completions().create(params).choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+client.chat().completions().create(params).choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ```
 
@@ -757,11 +757,11 @@ ResponseCreateParams params =
         .instructions("You are a helpful assistant.")
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -924,11 +924,12 @@ var second =
         .completions()
         .create(
             params.toBuilder()
-                .addAssistantMessage(first.choices().get(0).message().content().orElseThrow())
+                .addAssistantMessage(
+                    first.choicesOrThrow().get(0).messageOrThrow().content().orElseThrow())
                 .addUserMessage("And its population?")
                 .build());
-second.choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+second.choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ```
 
@@ -1115,7 +1116,7 @@ var first =
         .responses()
         .create(
             ResponseCreateParams.builder().model("gpt-6.3-astra").inputOfResponse(history).build());
-first.output().stream()
+first.outputOrThrow().stream()
     .map(item -> JsonValue.from(item).convert(ResponseInputItem.class))
     .forEach(history::add);
 history.add(
@@ -1128,12 +1129,12 @@ history.add(
 client
     .responses()
     .create(ResponseCreateParams.builder().model("gpt-6.3-astra").inputOfResponse(history).build())
-    .output()
+    .outputOrThrow()
     .stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -1275,14 +1276,14 @@ var second =
             ResponseCreateParams.builder()
                 .model("gpt-6.3-astra")
                 .input("And its population?")
-                .previousResponseId(first.id())
+                .previousResponseId(first.idOrThrow())
                 .store(true)
                 .build());
-second.output().stream()
+second.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -1576,8 +1577,8 @@ ChatCompletionCreateParams params =
                             false)))))
         .build();
 
-client.chat().completions().create(params).choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+client.chat().completions().create(params).choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ```
 
@@ -1846,11 +1847,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -2123,8 +2124,8 @@ ChatCompletionCreateParams params =
                 .build())
         .build();
 
-client.chat().completions().create(params).choices().stream()
-    .map(choice -> choice.message())
+client.chat().completions().create(params).choicesOrThrow().stream()
+    .map(choice -> choice.messageOrThrow())
     .forEach(System.out::println);
 ```
 
@@ -2307,11 +2308,11 @@ ResponseCreateParams params =
         .addTool(WebSearchTool.builder().type(WebSearchTool.Type.WEB_SEARCH).build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp

@@ -544,7 +544,7 @@ try (http;
       throw new IllegalStateException(event.error().orElseThrow().toString());
     if (event.sessionUpdated().isPresent()) {
       var session =
-          event.sessionUpdated().orElseThrow().session().realtimeSessionCreateRequest();
+          event.sessionUpdated().orElseThrow().sessionOrThrow().realtimeSessionCreateRequest();
       if (session.isEmpty()
           || !session
               .orElseThrow()

@@ -146,7 +146,7 @@ ResponseCreateParams params =
         .build();
 
 String imageResult =
-    client.responses().create(params).output().stream()
+    client.responses().create(params).outputOrThrow().stream()
         .flatMap(item -> item.imageGenerationCall().stream())
         .flatMap(call -> call.result().stream())
         .findFirst()
@@ -367,11 +367,11 @@ ResponseCreateParams params =
         .inputOfResponse(List.of(imageInput))
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -622,11 +622,11 @@ ResponseCreateParams params =
         .inputOfResponse(List.of(imageInput))
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -883,15 +883,15 @@ var response =
                                 .addContent(
                                     ResponseInputImage.builder()
                                         .detail(ResponseInputImage.Detail.AUTO)
-                                        .fileId(file.id())
+                                        .fileId(file.idOrThrow())
                                         .build())
                                 .build())))
                 .build());
-response.output().stream()
+response.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp

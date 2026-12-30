@@ -112,9 +112,9 @@ func main() {
 import com.openai.models.safety.alerts.SafetyAlert;
 
 SafetyAlert alert = client.safety().alerts().retrieve("alert_0123456789abcdef0123456789abcdef");
-System.out.println(alert.errorType());
+System.out.println(alert.errorTypeOrThrow());
 alert.reason().ifPresent(System.out::println);
-System.out.println(alert.requestPaused());
+System.out.println(alert.requestPausedOrThrow());
 ```
 
 ```ruby

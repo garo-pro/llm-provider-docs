@@ -684,39 +684,43 @@ while (true) {
     throw new IllegalStateException("Response ended with status " + response.status());
   }
   // Preserve every replayable output item, including program and reasoning items.
-  response.output().stream()
+  response.outputOrThrow().stream()
       .map(item -> JsonValue.from(item).convert(ResponseInputItem.class))
       .forEach(input::add);
-  var calls = response.output().stream().flatMap(item -> item.functionCall().stream()).toList();
+  var calls =
+      response.outputOrThrow().stream().flatMap(item -> item.functionCall().stream()).toList();
   if (calls.isEmpty()) {
-    var messages = response.output().stream().flatMap(item -> item.message().stream()).toList();
+    var messages =
+        response.outputOrThrow().stream().flatMap(item -> item.message().stream()).toList();
     if (!messages.isEmpty()) {
       messages.forEach(
           message ->
               message
-                  .content()
+                  .contentOrThrow()
                   .forEach(
                       content -> {
-                        content.outputText().ifPresent(text -> System.out.println(text.text()));
+                        content
+                            .outputText()
+                            .ifPresent(text -> System.out.println(text.textOrThrow()));
                         content
                             .refusal()
-                            .ifPresent(refusal -> System.out.println(refusal.refusal()));
+                            .ifPresent(refusal -> System.out.println(refusal.refusalOrThrow()));
                       }));
       break;
     }
     continue;
   }
   for (var call : calls) {
-    String sku = json.readTree(call.arguments()).get("sku").asText();
+    String sku = json.readTree(call.argumentsOrThrow()).get("sku").asText();
     var result =
-        switch (call.name()) {
+        switch (call.nameOrThrow()) {
           case "get_inventory" -> Map.of("sku", sku, "available_units", 42);
           case "get_demand" -> Map.of("sku", sku, "requested_units", 31);
-          default -> throw new IllegalArgumentException("Unknown tool: " + call.name());
+          default -> throw new IllegalArgumentException("Unknown tool: " + call.nameOrThrow());
         };
     var output =
         ResponseInputItem.FunctionCallOutput.builder()
-            .callId(call.callId())
+            .callId(call.callIdOrThrow())
             .output(json.writeValueAsString(result));
     // Preserve caller so the runtime can resume the correct program.
     call.caller()

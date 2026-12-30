@@ -627,7 +627,7 @@ ChatCompletionCreateParams params =
 var completion = client.chat().completions().create(params);
 var usage =
     completion.usage().orElseThrow(() -> new IllegalStateException("No usage returned"));
-System.out.println(usage.promptTokens() + " prompt tokens used.");
+System.out.println(usage.promptTokensOrThrow() + " prompt tokens used.");
 ```
 
 ```ruby

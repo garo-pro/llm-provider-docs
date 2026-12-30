@@ -207,11 +207,11 @@ public final class DataResidencyPerRequestRegionalProcessingExample {
   }
 
   static String outputText(Response response) {
-    return response.output().stream()
+    return response.outputOrThrow().stream()
         .filter(item -> item.isMessage())
-        .flatMap(item -> item.asMessage().content().stream())
+        .flatMap(item -> item.asMessage().contentOrThrow().stream())
         .filter(content -> content.isOutputText())
-        .map(content -> content.asOutputText().text())
+        .map(content -> content.asOutputText().textOrThrow())
         .collect(Collectors.joining());
   }
 

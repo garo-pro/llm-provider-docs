@@ -68,7 +68,7 @@ var completion =
                 .model("gpt-3.5-turbo-instruct")
                 .prompt("Write a tagline for an ice cream shop.")
                 .build());
-completion.choices().forEach(choice -> System.out.println(choice.text()));
+completion.choicesOrThrow().forEach(choice -> System.out.println(choice.textOrThrow()));
 ```
 
 ```ruby

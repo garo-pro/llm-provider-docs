@@ -300,8 +300,8 @@ ChatCompletionCreateParams params =
             "Task, Goal, or Current Prompt:\nWrite a concise product launch announcement.")
         .build();
 
-client.chat().completions().create(params).choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+client.chat().completions().create(params).choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ````
 
@@ -680,8 +680,8 @@ ChatCompletionCreateParams params =
                 + "Create a friendly voice assistant for a bike shop.")
         .build();
 
-client.chat().completions().create(params).choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+client.chat().completions().create(params).choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ```
 
@@ -1156,8 +1156,8 @@ ChatCompletionCreateParams params =
             "Task, Goal, or Current Prompt:\nMake this product launch announcement clearer and more concise.")
         .build();
 
-client.chat().completions().create(params).choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+client.chat().completions().create(params).choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ````
 
@@ -1651,8 +1651,8 @@ ChatCompletionCreateParams params =
             "Task, Goal, or Current Prompt:\nMake this voice assistant prompt warmer and more direct.")
         .build();
 
-client.chat().completions().create(params).choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+client.chat().completions().create(params).choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ```
 
@@ -3045,8 +3045,8 @@ ChatCompletionCreateParams params =
             JsonValue.from(Map.of("type", "json_schema", "json_schema", metaSchema)))
         .build();
 
-client.chat().completions().create(params).choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+client.chat().completions().create(params).choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ```
 
@@ -4627,8 +4627,8 @@ ChatCompletionCreateParams params =
                     Map.of("name", "function-metaschema", "schema", functionSchema))))
         .build();
 
-client.chat().completions().create(params).choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+client.chat().completions().create(params).choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ```
 

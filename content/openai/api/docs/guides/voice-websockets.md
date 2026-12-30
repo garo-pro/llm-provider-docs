@@ -847,7 +847,7 @@ OpenAI SDK (Java)
 
     
 
-      Use `com.openai:openai-java:4.75.1`.
+      Use `com.openai:openai-java:5.0.0`.
     
 
     Connect with the OpenAI SDK (Java)

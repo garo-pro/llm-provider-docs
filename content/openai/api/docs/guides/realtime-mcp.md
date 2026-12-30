@@ -966,10 +966,12 @@ while (true) {
   event
       .mcpListToolsInProgress()
       .ifPresent(
-          value -> System.out.println("Listing MCP tools for item: " + value.itemId()));
+          value ->
+              System.out.println("Listing MCP tools for item: " + value.itemIdOrThrow()));
   if (event.mcpListToolsCompleted().isPresent()) {
     System.out.println(
-        "MCP tools ready for item: " + event.mcpListToolsCompleted().orElseThrow().itemId());
+        "MCP tools ready for item: "
+            + event.mcpListToolsCompleted().orElseThrow().itemIdOrThrow());
     connection.send(
         RealtimeClientEvent.ofResponseCreate(
             ResponseCreateEvent.builder()
@@ -997,71 +999,74 @@ while (true) {
       .conversationItemDone()
       .ifPresent(
           done -> {
-            done.item()
+            done.itemOrThrow()
                 .mcpListTools()
                 .ifPresent(
                     item ->
                         System.out.println(
                             "MCP tools ready on "
-                                + item.serverLabel()
+                                + item.serverLabelOrThrow()
                                 + ": "
-                                + item.tools().stream()
-                                    .map(tool -> tool.name())
+                                + item.toolsOrThrow().stream()
+                                    .map(tool -> tool.nameOrThrow())
                                     .collect(java.util.stream.Collectors.joining(", "))));
-            done.item()
+            done.itemOrThrow()
                 .mcpApprovalRequest()
                 .ifPresent(
                     item ->
                         System.out.println(
                             "Approval required for: "
-                                + item.name()
+                                + item.nameOrThrow()
                                 + " "
-                                + item.arguments()));
+                                + item.argumentsOrThrow()));
           });
   event
       .responseMcpCallArgumentsDone()
       .ifPresent(
-          value -> System.out.println("Final MCP call arguments: " + value.arguments()));
+          value ->
+              System.out.println("Final MCP call arguments: " + value.argumentsOrThrow()));
   event
       .responseMcpCallInProgress()
-      .ifPresent(value -> System.out.println("Running MCP tool for item: " + value.itemId()));
+      .ifPresent(
+          value -> System.out.println("Running MCP tool for item: " + value.itemIdOrThrow()));
   event
       .responseMcpCallCompleted()
-      .ifPresent(value -> System.out.println("MCP tool call completed: " + value.itemId()));
+      .ifPresent(
+          value -> System.out.println("MCP tool call completed: " + value.itemIdOrThrow()));
   event
       .responseOutputItemDone()
       .ifPresent(
           done -> {
-            done.item()
+            done.itemOrThrow()
                 .mcpCall()
                 .ifPresent(
                     call -> {
-                      if (call.id().isBlank()
+                      if (call.idOrThrow().isBlank()
                           || call.error().isPresent()
                           || call.output().filter(output -> !output.isBlank()).isEmpty())
                         throw new IllegalStateException("MCP tool call failed");
-                      if (!completedCalls.add(call.id()))
+                      if (!completedCalls.add(call.idOrThrow()))
                         throw new IllegalStateException("Duplicate MCP result");
                       System.out.println(
                           "MCP output from "
-                              + call.serverLabel()
+                              + call.serverLabelOrThrow()
                               + "."
-                              + call.name()
+                              + call.nameOrThrow()
                               + ": "
                               + call.output().orElseThrow());
                     });
-            done.item()
+            done.itemOrThrow()
                 .realtimeConversationItemAssistantMessage()
                 .ifPresent(
                     item ->
                         System.out.println(
                             "Assistant: "
-                                + item.content().stream()
+                                + item.contentOrThrow().stream()
                                     .map(content -> content.text().orElse(""))
                                     .collect(java.util.stream.Collectors.joining())));
           });
   if (event.responseDone().isPresent()) {
-    var response = event.responseDone().orElseThrow().response();
+    var response = event.responseDone().orElseThrow().responseOrThrow();
     if (responseCompleted
         || !response.status().filter(RealtimeResponse.Status.COMPLETED::equals).isPresent())
       throw new IllegalStateException("Realtime response did not complete");
@@ -1069,7 +1074,7 @@ while (true) {
       item.mcpCall()
           .ifPresent(
               call -> {
-                if (call.id().isBlank() || !expectedCalls.add(call.id()))
+                if (call.idOrThrow().isBlank() || !expectedCalls.add(call.idOrThrow()))
                   throw new IllegalStateException("Invalid MCP call identity");
               });
     if (expectedCalls.isEmpty())

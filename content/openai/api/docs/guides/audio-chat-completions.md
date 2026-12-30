@@ -127,10 +127,11 @@ ChatCompletionCreateParams params =
         .store(false)
         .build();
 
-var message = client.chat().completions().create(params).choices().get(0).message();
+var message =
+    client.chat().completions().create(params).choicesOrThrow().get(0).messageOrThrow();
 var audio =
     message.audio().orElseThrow(() -> new IllegalStateException("No audio output returned"));
-Files.write(Path.of("dog.wav"), Base64.getDecoder().decode(audio.data()));
+Files.write(Path.of("dog.wav"), Base64.getDecoder().decode(audio.dataOrThrow()));
 message.content().ifPresent(System.out::println);
 ```
 
@@ -373,8 +374,8 @@ ChatCompletionCreateParams params =
         .store(false)
         .build();
 
-client.chat().completions().create(params).choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+client.chat().completions().create(params).choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ```
 

@@ -10,7 +10,7 @@ Use the [Decisions API](https://developers.openai.com/api/docs/guides/decisions)
 
 ![Approved navy backpack with a single front pocket](https://developers.openai.com/cookbook/assets/examples/decisions/product_content_review/images/backpack_reference.png)
 
-The [catalog and cases](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/decisions/product_content_review/cases.json) specify the product color, front pocket configuration, approved images, and allowed campaign changes. In [review.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/decisions/product_content_review/review.py), the shared `input` contains the relevant record and the approved reference image.
+The [catalog and cases](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/decisions/product_content_review/cases.json) specify the product color, front pocket configuration, approved images, and allowed campaign changes. In [review.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/decisions/product_content_review/review.py), the shared `input` contains the relevant record and the approved reference image.
 
 For listings, the submitted photo follows the reference in `input`. Both questions judge the second image without attaching another copy to each question. For campaigns, each question includes the submitted creative in its `instructions` alongside the criterion to check.
 
@@ -104,7 +104,7 @@ Look for `"source": "fixture"` and one of three actions (`editor_review`, `inspe
 
 The script recommends inspection if either answer indicates a mismatch. Otherwise, it recommends routine editor review only when each expected question has exactly one matching answer. A refusal, duplicate, missing answer or unclear detail prevents routine advancement. The script prints its recommendation. It never contacts anyone or publishes an asset.
 
-[`next_step()`](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/decisions/product_content_review/review.py) turns the two answers into one action.
+[`next_step()`](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/decisions/product_content_review/review.py) turns the two answers into one action.
 
 ```python
 def next_step(answers, checks):
@@ -142,7 +142,7 @@ Cases 07 and 09 take the same route. Keep the named answers so the editor can se
 
 Set `OPENAI_API_KEY` in your environment for a project with access to the Decisions API. A complete live run sends nine paid requests to `gpt-6-luna` using the bundled fictional records and images. It creates no remote files to remove.
 
-The script checks the hashes of the [records](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/decisions/product_content_review/cases.json) and the [image manifest](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/decisions/product_content_review/images/provenance.json) before the first request. It then verifies each case’s PNGs before sending that case. If a file has changed, restore the bundled copy. Earlier requests may still incur charges, and each run starts at case 01.
+The script checks the hashes of the [records](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/decisions/product_content_review/cases.json) and the [image manifest](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/decisions/product_content_review/images/provenance.json) before the first request. It then verifies each case’s PNGs before sending that case. If a file has changed, restore the bundled copy. Earlier requests may still incur charges, and each run starts at case 01.
 
 ```bash
 uv run --no-env-file --python 3.14 --locked python review.py --live
@@ -155,13 +155,13 @@ payload = request(data, case, hashes)
 response = client.decisions.create(**payload)
 ```
 
-Look for `"source": "model"` in the JSON output. Compare the actions with the table and the named choices with the offline output. Only live results include model confidence values. For any disagreement, compare the [submitted images](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/decisions/product_content_review/images) with the reference.
+Look for `"source": "model"` in the JSON output. Compare the actions with the table and the named choices with the offline output. Only live results include model confidence values. For any disagreement, compare the [submitted images](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/decisions/product_content_review/images) with the reference.
 
 Case 08 shows why the distinction matters. In the [recorded November 2026 response](https://github.com/openai/openai-cookbook/blob/a4c3c4697537f1640e84d48a6394825df6cb6577/examples/decisions/product_content_review/images/screenshots/case_08.png), the model marked both the backpack and the disclosure as `mismatch`. The question wording has since changed. The current fixture expects `match` for the product and `insufficient_evidence` for the disclosure. Compare the blurred strip in case 08 with the blank area in case 07. Which image lets you conclude that the disclosure is missing?
 
 ![Recorded November 2026 result for case 08 with two mismatch answers and an instruction to inspect the mismatch](https://developers.openai.com/cookbook/assets/examples/decisions/product_content_review/images/screenshots/case_08.png)
 
-A confidence value alone can't tell you whether the text is legible. The [tests](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/decisions/product_content_review/test_product_content_review.py) show how malformed results affect routing.
+A confidence value alone can't tell you whether the text is legible. The [tests](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/decisions/product_content_review/test_product_content_review.py) show how malformed results affect routing.
 
 ## Test and lint
 

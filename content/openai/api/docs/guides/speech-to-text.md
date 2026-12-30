@@ -100,7 +100,7 @@ var result =
                 .model("gpt-transcribe")
                 .build());
 
-System.out.println(result.asTranscription().text());
+System.out.println(result.asTranscription().textOrThrow());
 ```
 
 ```csharp
@@ -269,7 +269,7 @@ var result =
                 .putAdditionalBodyProperty("languages", JsonValue.from(List.of("en", "fr")))
                 .build());
 
-System.out.println(result.asTranscription().text());
+System.out.println(result.asTranscription().textOrThrow());
 ```
 
 ```ruby
@@ -470,16 +470,16 @@ TranscriptionDiarized diarized =
     result.isDiarized()
         ? result.asDiarized()
         : new JsonMapper()
-            .readValue(result.asTranscription().text(), TranscriptionDiarized.class);
-for (var segment : diarized.segments()) {
+            .readValue(result.asTranscription().textOrThrow(), TranscriptionDiarized.class);
+for (var segment : diarized.segmentsOrThrow()) {
   System.out.println(
-      segment.speaker()
+      segment.speakerOrThrow()
           + ": "
-          + segment.text()
+          + segment.textOrThrow()
           + " ("
-          + segment.start()
+          + segment.startOrThrow()
           + "-"
-          + segment.end()
+          + segment.endOrThrow()
           + ")");
 }
 ```
@@ -666,7 +666,9 @@ result
     .words()
     .orElseThrow()
     .forEach(
-        word -> System.out.println(word.word() + ": " + word.start() + " - " + word.end()));
+        word ->
+            System.out.println(
+                word.wordOrThrow() + ": " + word.startOrThrow() + " - " + word.endOrThrow()));
 ```
 
 ```csharp
@@ -1555,10 +1557,10 @@ var completion =
                 .model("gpt-6-luna")
                 .store(true)
                 .addSystemMessage(systemPrompt)
-                .addUserMessage(result.asTranscription().text())
+                .addUserMessage(result.asTranscription().textOrThrow())
                 .build());
-completion.choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+completion.choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ```
 

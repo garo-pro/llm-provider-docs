@@ -12,7 +12,7 @@ A skill is a directory of instructions, scripts, and supporting files for a repe
 
 Use application instructions for rules that apply to every task, such as which data the assistant may use. Enable a tool for the capability the model needs, such as running a command. Give the skill a narrow job and package the files it needs to do that job.
 
-The [CSV example](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/csv_insights_skill) puts three files under one top-level folder in the ZIP.
+The [CSV example](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/csv_insights_skill) puts three files under one top-level folder in the ZIP.
 
 ```text
 csv-insights/
@@ -24,7 +24,7 @@ csv-insights/
 
 ### SKILL.md frontmatter
 
-The name and description in [SKILL.md](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/csv_insights_skill/SKILL.md) tell the model when to use the skill. The body explains how to run the script and when to expect a histogram. Keep the description specific enough to distinguish the skill from other ways to analyze a spreadsheet.
+The name and description in [SKILL.md](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/csv_insights_skill/SKILL.md) tell the model when to use the skill. The body explains how to run the script and when to expect a histogram. Keep the description specific enough to distinguish the skill from other ways to analyze a spreadsheet.
 
 ## Establish the expected result
 
@@ -48,7 +48,7 @@ quantity
 
 For more than ten distinct values, the histogram groups them into ten intervals. Each bar stops at 40 marks. The count in parentheses gives the exact frequency.
 
-[demo.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/csv_insights_skill/demo.py) builds a ZIP in memory and skips the API by default. It names each file explicitly so local results, credentials, and tests stay out of the archive. Before uploading, review [SKILL.md](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/csv_insights_skill/SKILL.md), [run.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/csv_insights_skill/run.py), and [the sample](https://developers.openai.com/cookbook/assets/examples/csv_insights_skill/assets/example.csv). Only run code you trust.
+[demo.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/csv_insights_skill/demo.py) builds a ZIP in memory and skips the API by default. It names each file explicitly so local results, credentials, and tests stay out of the archive. Before uploading, review [SKILL.md](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/csv_insights_skill/SKILL.md), [run.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/csv_insights_skill/run.py), and [the sample](https://developers.openai.com/cookbook/assets/examples/csv_insights_skill/assets/example.csv). Only run code you trust.
 
 ```text
 Packaged in memory: SKILL.md, run.py, assets/example.csv

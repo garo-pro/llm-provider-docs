@@ -4,7 +4,7 @@
 
 Start with two questions. Do you have the entire recording? When does your application need the first words?
 
-A meeting recorder can upload a finished file and still display text as it arrives. A captioning app needs to send audio while someone is speaking. The [Python example](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/audio/transcription_migration) compares both approaches on the same short recording.
+A meeting recorder can upload a finished file and still display text as it arrives. A captioning app needs to send audio while someone is speaking. The [Python example](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/transcription_migration) compares both approaches on the same short recording.
 
 ## Choose a migration path
 
@@ -48,7 +48,7 @@ The comparison has a 90-second timeout. If a request fails, the program exits wi
 
 ## Migrate file uploads
 
-Keep `POST /v1/audio/transcriptions`. In [`transcribe_file`](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/transcription_migration/transcribe.py), the same SDK call handles both file modes.
+Keep `POST /v1/audio/transcriptions`. In [`transcribe_file`](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/transcription_migration/transcribe.py), the same SDK call handles both file modes.
 
 1. Replace the old model ID with `gpt-transcribe` and request JSON.
 2. Replace the old single `language` hint with `languages`, such as `["en", "fr"]` for a bilingual conversation. Send only one of these fields. The sample uses `["en"]`.
@@ -95,7 +95,7 @@ async def transcribe_file(client, wav, *, stream):
     raise RuntimeError("File stream ended before the final transcript.")
 ```
 
-In the [streaming test](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/transcription_migration/test_transcribe.py), the only delta says `draft` and the final event says `final`. The sample returns this result.
+In the [streaming test](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/transcription_migration/test_transcribe.py), the only delta says `draft` and the final event says `final`. The sample returns this result.
 
 ```json
 {"text": "final", "languages": [], "deltas": 1}
@@ -204,7 +204,7 @@ Compare old and new results against human transcripts on recordings you have per
 
 ## Check the example offline
 
-The only direct runtime dependency is `openai[realtime]`, which includes WebSocket support. The `--locked` commands use the version in [uv.lock](https://developers.openai.com/cookbook/examples/audio/transcription_migration/uv.lock). Run these checks from the example directory without an API key.
+The only direct runtime dependency is `openai[realtime]`, which includes WebSocket support. Run these checks from the example directory without an API key.
 
 ```bash
 uv run --no-env-file --python 3.14 --locked python -m unittest discover -s . -p test_transcribe.py -v

@@ -105,19 +105,21 @@ var file =
         .vectorStores()
         .files()
         .create(
-            store.id(),
+            store.idOrThrow(),
             com.openai.models.vectorstores.files.FileCreateParams.builder()
-                .fileId(uploaded.id())
+                .fileId(uploaded.idOrThrow())
                 .build());
-while (file.status().equals(VectorStoreFile.Status.IN_PROGRESS)) {
+while (file.statusOrThrow().equals(VectorStoreFile.Status.IN_PROGRESS)) {
   Thread.sleep(1000);
   file =
       client
           .vectorStores()
           .files()
-          .retrieve(file.id(), FileRetrieveParams.builder().vectorStoreId(store.id()).build());
+          .retrieve(
+              file.idOrThrow(),
+              FileRetrieveParams.builder().vectorStoreId(store.idOrThrow()).build());
 }
-System.out.println(store.id());
+System.out.println(store.idOrThrow());
 ```
 
 ```ruby
@@ -196,7 +198,7 @@ var results =
             vectorStoreId,
             VectorStoreSearchParams.builder().query("What is the return policy?").build());
 
-System.out.println(results.data());
+System.out.println(results.dataOrThrow());
 ```
 
 ```ruby
@@ -286,7 +288,7 @@ var results =
                 .query("How many woodchucks are allowed per passenger?")
                 .build());
 
-System.out.println(results.data());
+System.out.println(results.dataOrThrow());
 ```
 
 ```ruby
@@ -605,7 +607,7 @@ var store =
         .create(
             VectorStoreCreateParams.builder().name("Support FAQ").addFileId(fileId).build());
 
-System.out.println(store.id());
+System.out.println(store.idOrThrow());
 ```
 
 ```csharp
@@ -679,7 +681,7 @@ import com.openai.client.okhttp.OpenAIOkHttpClient;
 
 String vectorStoreId = "vs_123";
 
-System.out.println(client.vectorStores().retrieve(vectorStoreId).id());
+System.out.println(client.vectorStores().retrieve(vectorStoreId).idOrThrow());
 ```
 
 ```csharp
@@ -759,7 +761,7 @@ var store =
             vectorStoreId,
             VectorStoreUpdateParams.builder().name("Updated knowledge base").build());
 
-System.out.println(store.name());
+System.out.println(store.nameOrThrow());
 ```
 
 ```csharp
@@ -829,7 +831,7 @@ import com.openai.client.okhttp.OpenAIOkHttpClient;
 
 String vectorStoreId = "vs_123";
 
-System.out.println(client.vectorStores().delete(vectorStoreId).deleted());
+System.out.println(client.vectorStores().delete(vectorStoreId).deletedOrThrow());
 ```
 
 ```csharp
@@ -892,7 +894,7 @@ func main() {
 import com.openai.client.OpenAIClient;
 import com.openai.client.okhttp.OpenAIOkHttpClient;
 
-System.out.println(client.vectorStores().list().data());
+System.out.println(client.vectorStores().list().dataOrThrow());
 ```
 
 ```csharp
@@ -984,7 +986,7 @@ var file =
         .files()
         .create(vectorStoreId, FileCreateParams.builder().fileId(fileId).build());
 
-System.out.println(file.id());
+System.out.println(file.idOrThrow());
 ```
 
 ```ruby
@@ -1076,18 +1078,19 @@ var file =
         .create(
             vectorStoreId,
             com.openai.models.vectorstores.files.FileCreateParams.builder()
-                .fileId(uploaded.id())
+                .fileId(uploaded.idOrThrow())
                 .build());
-while (file.status().equals(VectorStoreFile.Status.IN_PROGRESS)) {
+while (file.statusOrThrow().equals(VectorStoreFile.Status.IN_PROGRESS)) {
   Thread.sleep(1000);
   file =
       client
           .vectorStores()
           .files()
           .retrieve(
-              file.id(), FileRetrieveParams.builder().vectorStoreId(vectorStoreId).build());
+              file.idOrThrow(),
+              FileRetrieveParams.builder().vectorStoreId(vectorStoreId).build());
 }
-System.out.println(file.id());
+System.out.println(file.idOrThrow());
 ```
 
 ```ruby
@@ -1164,7 +1167,7 @@ System.out.println(
             com.openai.models.vectorstores.files.FileRetrieveParams.builder()
                 .vectorStoreId(vectorStoreId)
                 .build())
-        .id());
+        .idOrThrow());
 ```
 
 ```csharp
@@ -1258,7 +1261,7 @@ var file =
                         .build())
                 .build());
 
-System.out.println(file.id());
+System.out.println(file.idOrThrow());
 ```
 
 ```csharp
@@ -1341,7 +1344,7 @@ System.out.println(
             com.openai.models.vectorstores.files.FileDeleteParams.builder()
                 .vectorStoreId(vectorStoreId)
                 .build())
-        .deleted());
+        .deletedOrThrow());
 ```
 
 ```csharp
@@ -1408,7 +1411,7 @@ import com.openai.client.okhttp.OpenAIOkHttpClient;
 
 String vectorStoreId = "vs_123";
 
-System.out.println(client.vectorStores().files().list(vectorStoreId).data());
+System.out.println(client.vectorStores().files().list(vectorStoreId).dataOrThrow());
 ```
 
 ```csharp
@@ -1557,17 +1560,17 @@ var batch =
         .create(
             vectorStoreId,
             FileBatchCreateParams.builder().addFile(first).addFile(second).build());
-while (batch.status().equals(VectorStoreFileBatch.Status.IN_PROGRESS)) {
+while (batch.statusOrThrow().equals(VectorStoreFileBatch.Status.IN_PROGRESS)) {
   Thread.sleep(1000);
   batch =
       client
           .vectorStores()
           .fileBatches()
           .retrieve(
-              batch.id(),
+              batch.idOrThrow(),
               FileBatchRetrieveParams.builder().vectorStoreId(vectorStoreId).build());
 }
-System.out.println(batch.status());
+System.out.println(batch.statusOrThrow());
 ```
 
 ```ruby
@@ -1669,7 +1672,7 @@ System.out.println(
             com.openai.models.vectorstores.filebatches.FileBatchRetrieveParams.builder()
                 .vectorStoreId(vectorStoreId)
                 .build())
-        .status());
+        .statusOrThrow());
 ```
 
 ```csharp
@@ -1753,7 +1756,7 @@ System.out.println(
             com.openai.models.vectorstores.filebatches.FileBatchCancelParams.builder()
                 .vectorStoreId(vectorStoreId)
                 .build())
-        .status());
+        .statusOrThrow());
 ```
 
 ```csharp
@@ -1836,7 +1839,7 @@ System.out.println(
             com.openai.models.vectorstores.filebatches.FileBatchListFilesParams.builder()
                 .vectorStoreId(vectorStoreId)
                 .build())
-        .data());
+        .dataOrThrow());
 ```
 
 ```csharp
@@ -1949,7 +1952,7 @@ var file =
                         .build())
                 .build());
 
-System.out.println(file.id());
+System.out.println(file.idOrThrow());
 ```
 
 ```ruby
@@ -2178,7 +2181,7 @@ var results =
             vectorStoreId,
             VectorStoreSearchParams.builder().query("What is the return policy?").build());
 
-System.out.println(results.data());
+System.out.println(results.dataOrThrow());
 ```
 
 ```ruby
@@ -2258,12 +2261,12 @@ static String formatResults(List<VectorStoreSearchResponse> results) {
   for (var result : results) {
     formatted
         .append("<result file_id='")
-        .append(result.fileId())
+        .append(result.fileIdOrThrow())
         .append("' file_name='")
-        .append(result.filename())
+        .append(result.filenameOrThrow())
         .append("'>");
-    for (var part : result.content()) {
-      formatted.append("<content>").append(part.text()).append("</content>");
+    for (var part : result.contentOrThrow()) {
+      formatted.append("<content>").append(part.textOrThrow()).append("</content>");
     }
     formatted.append("</result>");
   }
@@ -2456,16 +2459,16 @@ var results =
         .vectorStores()
         .search(vectorStoreId, VectorStoreSearchParams.builder().query(query).build());
 String sources =
-    results.data().stream()
+    results.dataOrThrow().stream()
         .map(
             result ->
                 "<result file_id='"
-                    + result.fileId()
+                    + result.fileIdOrThrow()
                     + "' file_name='"
-                    + result.filename()
+                    + result.filenameOrThrow()
                     + "'>"
-                    + result.content().stream()
-                        .map(content -> "<content>" + content.text() + "</content>")
+                    + result.contentOrThrow().stream()
+                        .map(content -> "<content>" + content.textOrThrow() + "</content>")
                         .collect(Collectors.joining())
                     + "</result>")
         .collect(Collectors.joining());
@@ -2483,8 +2486,8 @@ var completion =
                     "Sources: <sources>" + sources + "</sources>\n\nQuery: " + query)
                 .build());
 
-completion.choices().stream()
-    .flatMap(choice -> choice.message().content().stream())
+completion.choicesOrThrow().stream()
+    .flatMap(choice -> choice.messageOrThrow().content().stream())
     .forEach(System.out::println);
 ```
 

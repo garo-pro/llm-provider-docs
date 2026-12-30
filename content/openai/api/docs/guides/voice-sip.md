@@ -827,7 +827,8 @@ public final class RealtimeSipRealtimeApiWebhookExample {
               reply(exchange, 200, "OK");
               return;
             }
-            String callID = event.realtimeCallIncoming().orElseThrow().data().callId();
+            String callID =
+                event.realtimeCallIncoming().orElseThrow().dataOrThrow().callIdOrThrow();
             CompletableFuture<Void> attempt;
             synchronized (accepted) {
               attempt = accepted.get(callID);
@@ -921,7 +922,7 @@ public final class RealtimeSipRealtimeApiWebhookExample {
                 .get(Math.max(0, deadline - System.nanoTime()), TimeUnit.NANOSECONDS);
         if (event.error().isPresent()) throw new IllegalStateException("Realtime greeting failed");
         if (event.responseDone().isPresent()) {
-          var response = event.responseDone().orElseThrow().response();
+          var response = event.responseDone().orElseThrow().responseOrThrow();
           if (!response.status().filter(RealtimeResponse.Status.COMPLETED::equals).isPresent())
             throw new IllegalStateException("Greeting did not complete");
           System.out.println("Call greeting completed");

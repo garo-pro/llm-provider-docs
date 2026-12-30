@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-29T18:23:26.275074Z",
+    "fetch_date": "2026-12-30T07:28:14.279570Z",
     "section": "all"
   },
   "items": [
@@ -25741,8 +25741,8 @@
       "url": "https://claude.com/docs/cowork/changelog",
       "status": "success",
       "path": "anthropic/claude/cowork/changelog.md",
-      "sha256": "b7f8eee323f9ea0b5baaa1f813e6f8c415c2ff5d48a09fe5fcc1309518251a4c",
-      "size": 434080
+      "sha256": "02da6ba6fbc6604f2eef9dfd51cce70e1c1fb391074bcdeb0b08d255b55ba1b8",
+      "size": 444070
     },
     {
       "url": "https://claude.com/docs/cowork/get-started-legacy",
@@ -25762,22 +25762,22 @@
       "url": "https://claude.com/docs/cowork/guide/network-access",
       "status": "success",
       "path": "anthropic/claude/cowork/guide/network-access.md",
-      "sha256": "ddcd75dc796fd06514bd448cd66aa4fc2a487ae8bb5a4c5aace2ccf284f5ca83",
-      "size": 6364
+      "sha256": "90f5968298b5abc2489d1d11830a3f23fc9a76efdfcdfdf1c99d27f85c87c93f",
+      "size": 7202
     },
     {
       "url": "https://claude.com/docs/cowork/guide/plugins",
       "status": "success",
       "path": "anthropic/claude/cowork/guide/plugins.md",
-      "sha256": "e0a4a9f28c0efae08e62543da445877eaec4a1b16e66c64fbbd707a292a75625",
-      "size": 5989
+      "sha256": "9c401fa30930a97884319a749dfb3924dc762c8807206336c7ba2e1beb1d78d5",
+      "size": 6133
     },
     {
       "url": "https://claude.com/docs/cowork/guide/projects",
       "status": "success",
       "path": "anthropic/claude/cowork/guide/projects.md",
-      "sha256": "5c619392ffd0ae4ef13543cc165fcc054a25e6d6608b6a4e79c52a40eb928cad",
-      "size": 11466
+      "sha256": "25db842c92a562baad80c0dd0a30f99263068decaf00127d529285cb0d0650d7",
+      "size": 13162
     },
     {
       "url": "https://claude.com/docs/cowork/guide/renamed-folders",
@@ -26511,8 +26511,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/bootstrap",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/bootstrap.md",
-      "sha256": "5363b252a5bc2f56cc0b3249d298da24ce4ea0006841aedad07c660782ad8afd",
-      "size": 47311
+      "sha256": "593038fcf4eb2b8ddbec013a4500c233e5ff5babb669697739b8a30ee2868672",
+      "size": 47542
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/browser",
@@ -26602,15 +26602,15 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/configuration",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/configuration.md",
-      "sha256": "6ec9226a5100575f5564e0269ba31403e973b58a6506ea5ffa5bb03068a9cf10",
-      "size": 243373
+      "sha256": "33726c5ebcc3e0bcc1ce8482f5d57c42a3201fa33835033c0216aa8d1bf24e56",
+      "size": 251383
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/configuration-changelog",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/configuration-changelog.md",
-      "sha256": "449e17751593be2e8e70343e0a7448c0f5eb708edf640db7554b99b65286b5a9",
-      "size": 113068
+      "sha256": "682d68109e37670ca790b2cb8eeaad369073d6ae6800b9cfe4daf1bf7e00d918",
+      "size": 116105
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/configuration-format",
@@ -26721,8 +26721,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/firewall",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/firewall.md",
-      "sha256": "ba2368bf629827945ff7bc832355501c386a6e8a23b73b7b98db669199ee4cb4",
-      "size": 20163
+      "sha256": "265c5e1c87914a36a37bf3034065123cddb4d692a20220e05f52de1bda979a9e",
+      "size": 20175
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/foundry",
@@ -26917,8 +26917,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/overview",
       "status": "success",
       "path": "anthropic/claude/third-party/claude-desktop/overview.md",
-      "sha256": "38038cb34d51f93ad4661e352e892c57692f2b65a87bce08014bb9c3ba3d875f",
-      "size": 17541
+      "sha256": "9d729c5832f497a386a49a276bd88a82a6501798e1081156595a61b38d6d6941",
+      "size": 18494
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/plugin-marketplaces",
@@ -36304,8 +36304,8 @@
       "url": "https://developers.openai.com/blog",
       "status": "success",
       "path": "openai/blog.md",
-      "sha256": "18a16a73501a4f607e93467481294801188d3e52e7a7046b87b2a512d86ee44b",
-      "size": 10109
+      "sha256": "ca2fe12b04402d37f52c3bea172519118f1e74c98b7b6a476a6b970e79a0cfc9",
+      "size": 10286
     },
     {
       "url": "https://developers.openai.com/tracks",
@@ -38607,7 +38607,7 @@
       "url": "https://developers.openai.com/api/training/gpt-live",
       "status": "success",
       "path": "openai/api/training/gpt-live.md",
-      "sha256": "de73a673c6e48037e16f4bbed9a1bc94e8c7b410cac3cd4e3603923402b6876c",
+      "sha256": "23403160ccb52e3b6f6d1776792d06efe8c762ad5aaab0ac319adc8b7509d079",
       "size": 217074
     },
     {
@@ -38670,15 +38670,15 @@
       "url": "https://developers.openai.com/api/docs/libraries",
       "status": "success",
       "path": "openai/api/docs/libraries.md",
-      "sha256": "0de9d0e15d8c9655cd657a3dd53d46e6fb08b45cc6f156086aa72bea7de6ff96",
-      "size": 12576
+      "sha256": "9ac5539b274e6174099a7c2d9b37f6787e3b6d89482b5bc20f77c5f61025eb22",
+      "size": 12597
     },
     {
       "url": "https://developers.openai.com/api/docs/quickstart",
       "status": "success",
       "path": "openai/api/docs/quickstart.md",
-      "sha256": "19995a8245d68847fd36146997534a78ab68fe955be829a67bb71cfe8727e04a",
-      "size": 56045
+      "sha256": "2fe608a6f4ff7ef4e95c1beabbcac29b8121e69e878bd2a18268fc4141defbfc",
+      "size": 56309
     },
     {
       "url": "https://developers.openai.com/api/docs/mcp",
@@ -42933,15 +42933,15 @@
       "url": "https://developers.openai.com/api/docs/guides/text",
       "status": "success",
       "path": "openai/api/docs/guides/text.md",
-      "sha256": "a14a8ae572a0062ff6296827f8bf593dd59a9065cc0da400fce6f5215eab1ca4",
-      "size": 19312
+      "sha256": "6dae433bbc3be3e7e0c0d3d3d015daeb60bef24bd2f899de2c4de3229887b926",
+      "size": 19375
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling",
       "status": "success",
       "path": "openai/api/docs/guides/tools-programmatic-tool-calling.md",
-      "sha256": "875b7a26e3f58dfe457ffca570c992572af8a7871a700c7501032622145e8b90",
-      "size": 36390
+      "sha256": "2aea6ce8952e4190bd91469ff153f5373ff3bcafb5d71805b31b2afeee295f00",
+      "size": 36532
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/csam-guidance",
@@ -42968,8 +42968,8 @@
       "url": "https://developers.openai.com/api/docs/guides/tools-apply-patch",
       "status": "success",
       "path": "openai/api/docs/guides/tools-apply-patch.md",
-      "sha256": "dbb36f0d2c2736bd2a6ca3a3a740a1bc8603e6265a83f6a3a5abb9c3ffd3e6dc",
-      "size": 30710
+      "sha256": "4b13c9f5fc43c041f3e452d9dbcdfc003886d5f3ea10617b9d048135e69c6fd9",
+      "size": 30738
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/psp-decryption",
@@ -42996,15 +42996,15 @@
       "url": "https://developers.openai.com/api/docs/guides/realtime-transcription",
       "status": "success",
       "path": "openai/api/docs/guides/realtime-transcription.md",
-      "sha256": "7fdd0add71e3f6c84fc5a8292435dff0b892314a69304c9e7d9a5770732f0015",
-      "size": 71414
+      "sha256": "dcb62d64795cc88c7b8db2c6b7f1591eed9c0d640d2a0c725faadb524140dfb7",
+      "size": 71566
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/tools-computer-use",
       "status": "success",
       "path": "openai/api/docs/guides/tools-computer-use.md",
-      "sha256": "ff566351d2a7bc3430d84fb263c1a84668d8fb6c7359555ed7f7ee1ef233e735",
-      "size": 76817
+      "sha256": "27b208382973fcd39a768d6463349254084a8b2d6e53b792745322454b4cb790",
+      "size": 76880
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/realtime-webrtc-warp",
@@ -43038,8 +43038,8 @@
       "url": "https://developers.openai.com/api/docs/guides/realtime-translation",
       "status": "success",
       "path": "openai/api/docs/guides/realtime-translation.md",
-      "sha256": "9b99da3b801cbb535ac4ca9b87b79d259b579f322d6d8250102c14277b5fe8bb",
-      "size": 27348
+      "sha256": "f5773074883828f5ff30087deeb06e562252070204d8da864b12647f5942ea5e",
+      "size": 27378
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/code-generation",
@@ -43066,22 +43066,22 @@
       "url": "https://developers.openai.com/api/docs/guides/voice-server-controls",
       "status": "success",
       "path": "openai/api/docs/guides/voice-server-controls.md",
-      "sha256": "6fbc3e8633ef4d30f3bb1625aa89e9e108049683a25f9a081ffcd5e4aef02f1b",
-      "size": 35136
+      "sha256": "79bac1aeeb63a230bccc7bbc7899773a690f206e4a0842e16ca253ac00597419",
+      "size": 35143
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/conversation-state",
       "status": "success",
       "path": "openai/api/docs/guides/conversation-state.md",
-      "sha256": "bb9e0002fbd50c93cae4f60455050710aaa43068c85e3c220ef79338683f55f1",
-      "size": 26325
+      "sha256": "5a0a0f40e9d6c0aff338487effd4833228f1576693a11a357f553a2a61c3d0c8",
+      "size": 26479
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/tools-computer-use-integration",
       "status": "success",
       "path": "openai/api/docs/guides/tools-computer-use-integration.md",
-      "sha256": "85ea21ba0d2f393fb491053be7c5e75b5a36990a8cd8b5ac20aaa1ea8103dd31",
-      "size": 192023
+      "sha256": "1aad4794fa2e6defede407c45e29ee4070f87c71dc7535c7c4950b673dbc5ede",
+      "size": 192030
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/voice-prompting",
@@ -43122,8 +43122,8 @@
       "url": "https://developers.openai.com/api/docs/guides/safety-checks",
       "status": "success",
       "path": "openai/api/docs/guides/safety-checks.md",
-      "sha256": "a25629c878160c000c94024b90f76b186d95b5b34f15515953aeeed0734cf906",
-      "size": 11337
+      "sha256": "9c79c0cea8ddac4e4828264c5420af072f3e03bc445c4b4f7bea909f8db4848a",
+      "size": 11372
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/your-data",
@@ -43136,15 +43136,15 @@
       "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
       "status": "success",
       "path": "openai/api/docs/guides/tools-file-search.md",
-      "sha256": "3edccacf5b17c0e5f59f08095c3133731d9c0896b3c2e09596f70ee493421c8e",
-      "size": 30444
+      "sha256": "2450ec512bb0abfa115aa3d8ff405714829f02a6cb1d59cd87ae47c4e0649bd6",
+      "size": 30542
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/csam-classifier",
       "status": "success",
       "path": "openai/api/docs/guides/csam-classifier.md",
-      "sha256": "25c21ea8df8eabf87528d88deddc1027435d2ab4f378dc87c5d3fec4f64866db",
-      "size": 8883
+      "sha256": "3ba2fae90ded3e55ac656a7bc4b536fdbf39f4b580be2b1c33e65f6f7a3d5ae7",
+      "size": 8897
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/deployment-checklist",
@@ -43171,8 +43171,8 @@
       "url": "https://developers.openai.com/api/docs/guides/realtime-conversations",
       "status": "success",
       "path": "openai/api/docs/guides/realtime-conversations.md",
-      "sha256": "7688fccf296abca52641ba148dc6033c925d1d3b824e22793a1ad419e6cd4683",
-      "size": 103594
+      "sha256": "2cabf925d9721bad0c3babc927bd2e95e61d07bc32fc774cc83b7b158e648783",
+      "size": 103636
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/latest-model",
@@ -43199,8 +43199,8 @@
       "url": "https://developers.openai.com/api/docs/guides/tools-skills",
       "status": "success",
       "path": "openai/api/docs/guides/tools-skills.md",
-      "sha256": "9d7d6828bfe010293508b2d2b5a1d70fa9d910dd93bc748ec75e54eab28d16bc",
-      "size": 27406
+      "sha256": "7b044be718d4819511a34437f636662de9a3d81172351257c2023d01c85a0da8",
+      "size": 27448
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/secure-mcp-tunnels",
@@ -43213,8 +43213,8 @@
       "url": "https://developers.openai.com/api/docs/guides/realtime-mcp",
       "status": "success",
       "path": "openai/api/docs/guides/realtime-mcp.md",
-      "sha256": "db3db40c8c82bd0c0cc275ca97ee153037a47c45c1922e15a869ad12199abcc6",
-      "size": 62727
+      "sha256": "31e4b33652444e8b43f894e0abb44a06529a24c237adb827baabfe5a4348e9cb",
+      "size": 62943
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/prompting",
@@ -43241,8 +43241,8 @@
       "url": "https://developers.openai.com/api/docs/guides/webhooks",
       "status": "success",
       "path": "openai/api/docs/guides/webhooks.md",
-      "sha256": "6bb9f59868382502cfb4767cc257cee4ac8d91d7429f2c66eb6a218adf1b3c22",
-      "size": 25388
+      "sha256": "f4879cc4e7d2f8a39f936a7164f000fe099c97a2627408b220128d0a9c64c660",
+      "size": 25421
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/chatkit-widgets",
@@ -43255,8 +43255,8 @@
       "url": "https://developers.openai.com/api/docs/guides/tools-connectors-mcp",
       "status": "success",
       "path": "openai/api/docs/guides/tools-connectors-mcp.md",
-      "sha256": "4d8014b137010ed1285450e608caf5c82b04936f70cc074a697288c196847165",
-      "size": 65281
+      "sha256": "8b60e26dea000db61e8ea7e3afceea2f19c0b354d8e0b9b8ad3e569626ddac6f",
+      "size": 65428
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/promptfoo-reports",
@@ -43283,8 +43283,8 @@
       "url": "https://developers.openai.com/api/docs/guides/function-calling",
       "status": "success",
       "path": "openai/api/docs/guides/function-calling.md",
-      "sha256": "a7cb267676e0472749a65901d9873ae1cccab3d0eb04ed00a37d8d33c0fd918a",
-      "size": 86156
+      "sha256": "0a565055a3af4eeed52a78112c2c6c96341cc97f3f1a77c654169eeaf27cacbb",
+      "size": 86357
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/websocket-mode",
@@ -43332,15 +43332,15 @@
       "url": "https://developers.openai.com/api/docs/guides/speech-to-text",
       "status": "success",
       "path": "openai/api/docs/guides/speech-to-text.md",
-      "sha256": "ada35f2210986acdbcba881b59385827464b4ad1289c2cd52ea60541ddcd6fae",
-      "size": 51298
+      "sha256": "ea88a2371522a05780854723a202a3f2495c6f26c077bc3f2240bd1cb37cd602",
+      "size": 51425
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/admin-apis",
       "status": "success",
       "path": "openai/api/docs/guides/admin-apis.md",
-      "sha256": "a9b9e68beb0b6e1bb5ce766906b77ff48440814fa29a52433e5877a93735e000",
-      "size": 13942
+      "sha256": "74e243a43c1dda8776aa30cab1afa7d5d4de18deed5921c6a084d4e327b64868",
+      "size": 14078
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/java-sdk-migration",
@@ -43374,15 +43374,15 @@
       "url": "https://developers.openai.com/api/docs/guides/image-generation",
       "status": "success",
       "path": "openai/api/docs/guides/image-generation.md",
-      "sha256": "fc3aae9f5ef7e2c2c8518eb06733e26f15d5c98b9edcc9d24bb315e406fbe153",
-      "size": 149012
+      "sha256": "e273d6e544070c55080ead4d95f02de120eec446da395680040311506cc80af5",
+      "size": 149304
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/moderation",
       "status": "success",
       "path": "openai/api/docs/guides/moderation.md",
-      "sha256": "5dc2869f68f2c9a22c1d3c93a3fce6971797635e51c5a65777e99d3a389580b5",
-      "size": 24062
+      "sha256": "182dbf4c21459bd782e13d5e724340515ed9d3307300bbc8c09b8025dc14a235",
+      "size": 24132
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/responses-multi-agent",
@@ -43395,22 +43395,22 @@
       "url": "https://developers.openai.com/api/docs/guides/rate-limits",
       "status": "success",
       "path": "openai/api/docs/guides/rate-limits.md",
-      "sha256": "22758a641b8f62d4b4aeef870760d185cfea0eaa9202a2816b91d1b955f0f905",
-      "size": 34840
+      "sha256": "19f83dfc9e5e937b01bf2b917377f1f12e3a99cd9e17f3ee5eed1a2909c332ae",
+      "size": 34861
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
       "status": "success",
       "path": "openai/api/docs/guides/prompt-engineering.md",
-      "sha256": "887bf0643858a11d8b44af0572f41a0f7d66afcc152e309b5039df1b5b363bf5",
-      "size": 36755
+      "sha256": "c6346dee048d95b8a2c1e71cb114d7198b8b64f8d20338dac3b03fc06ba18f0d",
+      "size": 36839
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/prompt-generation",
       "status": "success",
       "path": "openai/api/docs/guides/prompt-generation.md",
-      "sha256": "f5a85f67e4479cc6f178a3f8c3d81ea225a9e04c29089298f31df5bdafaff9dc",
-      "size": 220428
+      "sha256": "52c8cd511db5bd9cfded76932d1be6139dccbf2a240e5813550d11f0c54e007e",
+      "size": 220512
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/latency-optimization",
@@ -43423,8 +43423,8 @@
       "url": "https://developers.openai.com/api/docs/guides/voice-sip",
       "status": "success",
       "path": "openai/api/docs/guides/voice-sip.md",
-      "sha256": "6d70244c0265c08a863dd1060af1eb914a0650f4bd2edb7a78282c9a2d506fc2",
-      "size": 44580
+      "sha256": "546986375a07be36d10c3ed9b48e7a97039dd422d08cf220a3f9b04bd1692738",
+      "size": 44617
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/model-selection",
@@ -43437,8 +43437,8 @@
       "url": "https://developers.openai.com/api/docs/guides/predicted-outputs",
       "status": "success",
       "path": "openai/api/docs/guides/predicted-outputs.md",
-      "sha256": "9df7d2324c29be2930d72dff2ec033a3db1ad1aa487c6c68c35b3ada91eaac71",
-      "size": 18789
+      "sha256": "1580593c49f6ae0e94480448275ac34ece37618fa635fdb726aac96fb6a327c1",
+      "size": 18817
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/custom-chatkit",
@@ -43472,8 +43472,8 @@
       "url": "https://developers.openai.com/api/docs/guides/tools-image-generation",
       "status": "success",
       "path": "openai/api/docs/guides/tools-image-generation.md",
-      "sha256": "dd4ebc2b8851f43111de44ea4b3087d732f36ecba6fd80005e11705c33b549c0",
-      "size": 40222
+      "sha256": "55492cac99e71c68d165de2a111b4ab296d87ef723d4fa3fcc2bed6fa8adbc3a",
+      "size": 40444
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/citation-formatting",
@@ -43493,15 +43493,15 @@
       "url": "https://developers.openai.com/api/docs/guides/voice-websockets",
       "status": "success",
       "path": "openai/api/docs/guides/voice-websockets.md",
-      "sha256": "a1e1680042a6afd63cec58b963882e4b9ca7c0c04e8cdea6ce442085f0c6c9cc",
-      "size": 38597
+      "sha256": "079698da7f7335cf7b99c07bee23516a0aeed5c71777418bc9a0ef362a7edd57",
+      "size": 38596
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/tools",
       "status": "success",
       "path": "openai/api/docs/guides/tools.md",
-      "sha256": "8ba48e0d43479401c01925760e57cba70d123a5cea9cfef90fa135f383072cbd",
-      "size": 34004
+      "sha256": "27e702c42ec7d9473d7fd56881a4fb37b9d04a3b3b13b66ef71f7ce0e98d9337",
+      "size": 34081
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/daybreak",
@@ -43514,8 +43514,8 @@
       "url": "https://developers.openai.com/api/docs/guides/tools-shell",
       "status": "success",
       "path": "openai/api/docs/guides/tools-shell.md",
-      "sha256": "3707314a21b5596141e41c9ac14c61c71dc5d761351f558ac1a3284dc93b1128",
-      "size": 72990
+      "sha256": "fb5a80ab98794eb12675a4316ac959782be9d946f2dffba32d41a3e0f34bfc69",
+      "size": 73130
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/chatgpt-api-credits",
@@ -43549,8 +43549,8 @@
       "url": "https://developers.openai.com/api/docs/guides/fast-mode",
       "status": "success",
       "path": "openai/api/docs/guides/fast-mode.md",
-      "sha256": "8fefec79d0100b93e4014be33c54419f28f97021da1755afeb3ce4296cd0256a",
-      "size": 9825
+      "sha256": "dbabcf87a2c4dc7abebb9f5f818afb198829581c294c79fdaafad5cefe926228",
+      "size": 9846
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/cost-optimization",
@@ -43612,8 +43612,8 @@
       "url": "https://developers.openai.com/api/docs/guides/tools-tool-search",
       "status": "success",
       "path": "openai/api/docs/guides/tools-tool-search.md",
-      "sha256": "96cc3b05c6a7c4668010d7329f7fd59c2726fc4f369acb2ccd5250c3d6b2e3ce",
-      "size": 39868
+      "sha256": "9af1b5d5a8a391f3c6062e0ae2cfef6fcf330a2c95d05cfc6136ede803a00018",
+      "size": 39915
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/frontend-prompt",
@@ -43626,15 +43626,15 @@
       "url": "https://developers.openai.com/api/docs/guides/error-codes",
       "status": "success",
       "path": "openai/api/docs/guides/error-codes.md",
-      "sha256": "5d5b5bbeebc798f80599f0d04bc329fd13d6edf9399ea7801877b2b2b1b0ded7",
-      "size": 41418
+      "sha256": "520b2d8b7ce7826c703b32036ba910025fcc4da9d089f4c02bd4648c7b0d1a6d",
+      "size": 41439
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/safety-best-practices",
       "status": "success",
       "path": "openai/api/docs/guides/safety-best-practices.md",
-      "sha256": "2cdbeffce2edf10fbcbf3af0a9fea5825d08aacb974324c8fb6720393b84bcac",
-      "size": 10726
+      "sha256": "2b084bb01ea9d0fce9acfbe350a4aaa48b46d18769c215c294241684b12f9689",
+      "size": 10740
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
@@ -43675,8 +43675,8 @@
       "url": "https://developers.openai.com/api/docs/guides/audio-chat-completions",
       "status": "success",
       "path": "openai/api/docs/guides/audio-chat-completions.md",
-      "sha256": "8193a7380d7333829ae8cc8563390920c38f84f45e71938de66216ff714a5002",
-      "size": 13822
+      "sha256": "4635165e1b32b536941ff84a52ba2c2592e1d5e53fa5379b81695e20b9a307a3",
+      "size": 13861
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/external-models",
@@ -43696,8 +43696,8 @@
       "url": "https://developers.openai.com/api/docs/guides/retrieval",
       "status": "success",
       "path": "openai/api/docs/guides/retrieval.md",
-      "sha256": "2792925e1dbafb71e786681ee4a284494b5e6469902be2a694821012630687da",
-      "size": 62396
+      "sha256": "7f14839623af1095c837174e56f8796f3caac96237ac6dd4532f73b704fc2965",
+      "size": 62726
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy",
@@ -43717,22 +43717,22 @@
       "url": "https://developers.openai.com/api/docs/guides/completions",
       "status": "success",
       "path": "openai/api/docs/guides/completions.md",
-      "sha256": "4c3c72a44edf86686dfd8ac71a773356cdcc0c2d94eb0bd57427f31076893173",
-      "size": 10973
+      "sha256": "b968bf94cd90160a04dcde19d68dac6d53c6632be1ebd4ae07f5aef40705a419",
+      "size": 10987
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/google-cloud",
       "status": "success",
       "path": "openai/api/docs/guides/google-cloud.md",
-      "sha256": "08eb8fab21e35d2360e88f8cffd6415c2e2d4948d12a41a8f44725eaa3f44b17",
-      "size": 14348
+      "sha256": "5d86580324c4d1d26f19479aa847268284cec596f588ddbd38d4311648546251",
+      "size": 14369
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/images-vision",
       "status": "success",
       "path": "openai/api/docs/guides/images-vision.md",
-      "sha256": "df97d44cd831714ccb8cd5e5e34bcbad037e89b24fba5d8867a018917ba02c85",
-      "size": 43042
+      "sha256": "f4c36cb80ca574ad0c54307e1d3719e09ace250a8ddee03a225dd3439f2fa71c",
+      "size": 43119
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/prompt-optimizer",
@@ -43787,8 +43787,8 @@
       "url": "https://developers.openai.com/api/docs/guides/async-tool-calling",
       "status": "success",
       "path": "openai/api/docs/guides/async-tool-calling.md",
-      "sha256": "e65c1be78ca58461359ca159b4630f25fa19ba86c106562bc589f2d6017f4ede",
-      "size": 24274
+      "sha256": "6132775f9dbeb5c93abe4c1d2b9a0a7e7665550b88e1729a77d1e8a363f3f9dd",
+      "size": 24330
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/ultrafast-mode",
@@ -43801,15 +43801,15 @@
       "url": "https://developers.openai.com/api/docs/guides/advanced-usage",
       "status": "success",
       "path": "openai/api/docs/guides/advanced-usage.md",
-      "sha256": "25d9ea939f45d237cf8a01a3bab6098d9639d93e5ccc2b81cff32cdb822ab821",
-      "size": 26030
+      "sha256": "068855bcfc6fc94c54d7575e20009216b7edf9d82e68fd6997cb7e94c5023abd",
+      "size": 26037
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/flex-processing",
       "status": "success",
       "path": "openai/api/docs/guides/flex-processing.md",
-      "sha256": "82a56e429321076191109861900e56fbfa88e7531b13152e71c0f98b90499952",
-      "size": 7385
+      "sha256": "2222a8eada698b181c1706a9b8b97ad296ac69814212c8a1437c5778b6b1769e",
+      "size": 7406
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/image-cost-calculator",
@@ -43822,8 +43822,8 @@
       "url": "https://developers.openai.com/api/docs/guides/fine-tuning-best-practices",
       "status": "success",
       "path": "openai/api/docs/guides/fine-tuning-best-practices.md",
-      "sha256": "d224085d5d8295cdf28a525061475f77b996befa3a098a73e53707be4d0c0d9b",
-      "size": 12663
+      "sha256": "495df4fd8dfba749ad2b5ee31cf77af90e6003f55b7980ad53c52a47c358a469",
+      "size": 12670
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/amazon-bedrock",
@@ -43871,8 +43871,8 @@
       "url": "https://developers.openai.com/api/docs/guides/data-residency",
       "status": "success",
       "path": "openai/api/docs/guides/data-residency.md",
-      "sha256": "6ddb867e93a1d7d9fc370febe994c7d38e8e029c1461ceae2427ab596bce4719",
-      "size": 78229
+      "sha256": "17f1ceb89b1701c45c48f5d2ed89be8a33929fe11905160135a0615a39146aab",
+      "size": 78250
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/chatkit-themes",
@@ -43892,15 +43892,15 @@
       "url": "https://developers.openai.com/api/docs/guides/tools-code-interpreter",
       "status": "success",
       "path": "openai/api/docs/guides/tools-code-interpreter.md",
-      "sha256": "59d027945106f5c7f47df297358a05d4160a24e745f92456ed54079c777c3b66",
-      "size": 20042
+      "sha256": "4bca5753251c4257b099c2b0f6b6f66a1bfe65a1bf8670165a16970d6eb14bd4",
+      "size": 20077
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/tools-web-search",
       "status": "success",
       "path": "openai/api/docs/guides/tools-web-search.md",
-      "sha256": "b5c7d9d0d5cecd8c82941b9c58a3f6ce68430349405c578bb2a1c780025f394e",
-      "size": 48328
+      "sha256": "1ef3d55c6872a7f46e2a5721af7a3388aa90516af2c1e816768adf9c115501c0",
+      "size": 48508
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/voice-agents",
@@ -43920,8 +43920,8 @@
       "url": "https://developers.openai.com/api/docs/guides/migrate-to-responses",
       "status": "success",
       "path": "openai/api/docs/guides/migrate-to-responses.md",
-      "sha256": "15d8de1a70b1cd683a3872a3ab7a0ee044c575ea301889ca0b095ae87a3088e8",
-      "size": 70763
+      "sha256": "2aeb44bac9b311cd1e28da00e232d99b5dcf88e4ddb6a08a98521c1be83754cb",
+      "size": 71043
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers",
@@ -43941,8 +43941,8 @@
       "url": "https://developers.openai.com/api/docs/guides/file-inputs",
       "status": "success",
       "path": "openai/api/docs/guides/file-inputs.md",
-      "sha256": "c600b0aba025fbaa9bf23fceede0b7f71bfc8648d52b9a926532d4687b1a6fca",
-      "size": 42574
+      "sha256": "fed308f4bdd8f00dd2e56d8bbaeb1a1c959d85222566830b75b4ba68063f142e",
+      "size": 42726
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/chatkit",
@@ -44165,8 +44165,8 @@
       "url": "https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object",
       "status": "success",
       "path": "openai/api/docs/guides/prompting/migrate-from-prompt-object.md",
-      "sha256": "ae923dc810b1b4688af1b8606a0de0d8f972928c52b261ce9e1caeff0e73ce50",
-      "size": 16185
+      "sha256": "6736cd6610d93f3504e52c24be6b907b01ae764bcbc196441d0ff5fd6e2dd190",
+      "size": 16248
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/architecture",
@@ -44221,7 +44221,7 @@
       "url": "https://developers.openai.com/api/docs/guides/agents-api/overview",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/overview.md",
-      "sha256": "a3d27d7e9437f4eec4eb0eef4791091c628a4953a08d88150a6364ef88ee4aa6",
+      "sha256": "cd26a9a4198827db5d477fd9aa4cb1f075333f22cdcda87c357c9233f149f84d",
       "size": 15682
     },
     {
@@ -44242,8 +44242,8 @@
       "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/kubernetes",
       "status": "success",
       "path": "openai/api/docs/guides/workload-identity-federation/kubernetes.md",
-      "sha256": "1f983117b7066acbe0a1b23e5fa0f1ee1f3965609461d0f2f353d8b9682d1107",
-      "size": 25614
+      "sha256": "8f6ded0fc07ade3d704b68a597ec3821d13d69937868cda3200a38374c22cce1",
+      "size": 25635
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/federation-rules",
@@ -44256,8 +44256,8 @@
       "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/idira",
       "status": "success",
       "path": "openai/api/docs/guides/workload-identity-federation/idira.md",
-      "sha256": "c0c01e7a6fa69ec673d3e96531a30df967d0525b7b4aad1bbd6bd505bcbaf278",
-      "size": 27802
+      "sha256": "d8edf90a2f3c6b8028411bb6bc421f4d2be96b0f5944be9869b6ef415355f662",
+      "size": 27823
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/oracle-cloud",
@@ -44277,36 +44277,36 @@
       "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/aws",
       "status": "success",
       "path": "openai/api/docs/guides/workload-identity-federation/aws.md",
-      "sha256": "0279e69c31419914e1033e058d1f498d42a53c1846fcc563d523b72b8914be84",
-      "size": 51972
+      "sha256": "74252080777bc33fbddb813e8a2608fae4e5994cda74f8bf8ac46a3c36d97464",
+      "size": 51993
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/spiffe",
       "status": "success",
       "path": "openai/api/docs/guides/workload-identity-federation/spiffe.md",
-      "sha256": "bfd5e457c04a59005f5039b9e537cbd1cdbd712938b664d32a2ed2e3eeb19cc8",
-      "size": 28923
+      "sha256": "5b1d8faabbbeec95e2c47855a6e1ff5f411a0851f44c233abe02ea2d7046527c",
+      "size": 28944
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/google-cloud",
       "status": "success",
       "path": "openai/api/docs/guides/workload-identity-federation/google-cloud.md",
-      "sha256": "93efcd70157f86a63a60a3ad64727bdc18b72b9393c9c490872c0202048e82af",
-      "size": 52344
+      "sha256": "43b4410f898b3f427642eb3d569bdd4d1cb73d8cb51c940103d3557c919ef9d6",
+      "size": 52386
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/microsoft-azure",
       "status": "success",
       "path": "openai/api/docs/guides/workload-identity-federation/microsoft-azure.md",
-      "sha256": "78e575a7b50075523c4a51b74d3500fea5af008929476cc44d832494b4eab959",
-      "size": 56050
+      "sha256": "8b6361814ba0d87c640d9a8b329cfe20ad00c7c68906c5c599e848b2f22a677d",
+      "size": 56092
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation/github-actions",
       "status": "success",
       "path": "openai/api/docs/guides/workload-identity-federation/github-actions.md",
-      "sha256": "f10520298b86028da3ed2b9d8aed6bc6fdc581af85f3b1eb89654b3f9b9ae5b0",
-      "size": 32554
+      "sha256": "32ecae6f383f8f50da33280c76fa5395a08ddca919178d20c0bb04d65a2ac7dc",
+      "size": 32575
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity",
@@ -44326,8 +44326,8 @@
       "url": "https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring",
       "status": "success",
       "path": "openai/api/docs/guides/safety-checks/misalignment-monitoring.md",
-      "sha256": "54f430b16d4fed16f158d748b34d72efcd760f2a89c9531760e10d1c14a39a4d",
-      "size": 7854
+      "sha256": "6bef5ff8f45d5bb132a1ab35add258e9ebdffd60c040052e898f21e9f082810e",
+      "size": 7868
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder",
@@ -44459,7 +44459,7 @@
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/lifecycle.md",
-      "sha256": "381ecd5de4228ed2e489a40f452e356e6fa376cbce12eb096df11fb20772bbe9",
+      "sha256": "bbb2ee0c28b3ff927468464738d91a205d09d588f20e1cbbf87a6881efb48f8f",
       "size": 6747
     },
     {
@@ -44494,70 +44494,70 @@
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/cloudflare",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/cloudflare.md",
-      "sha256": "b24c34dc5b7f691818d0bfc5a9a81142ac4c21a1ea7c3f1f9ac897ecbdf6a186",
+      "sha256": "8386ab9208c2d166c17af430669074bc5639f09c0a3482c0a93288556773ee77",
       "size": 13688
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/daytona",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/daytona.md",
-      "sha256": "47cf29c09587c49c37f61a28d539561fd90f174204327d4c39389e2a566e5fd5",
+      "sha256": "65c0e70e0c389954b7b35d7800caa378569dbf510895585dde9b9db76bb95b31",
       "size": 4357
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/digitalocean",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/digitalocean.md",
-      "sha256": "eb87f56fb0b90988fef513d854a444fe0ded7ff54207593eecae1d77d4d93e77",
+      "sha256": "4da64911198c3c6f09298abdf929289f52442393185ac3d81b032dcae97556e7",
       "size": 10928
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/e2b",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/e2b.md",
-      "sha256": "026d0ed6b371c262c3a8cfdf62bd991985cacf60f357507c3ce76c911deaca7c",
+      "sha256": "cfcb0964b9787c3b967c0747bae29a5074f3defe4f01bc7f56e5c85a19d05087",
       "size": 3136
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/databricks",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/databricks.md",
-      "sha256": "73f9a093632ba796b0217a843ce511d16f69f5a8dac18797485b2ad79d869f1e",
+      "sha256": "b8de1c8b2bd80f184b7687bcc0dfdd3b191a32adf12e0502ffbfa5e807e7b8e1",
       "size": 2323
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/oci",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/oci.md",
-      "sha256": "87bd16082d13033d05ac36f46883d23474b78e38ec4fbf5af1a92ad7befc0366",
+      "sha256": "b6e2ca9ec5774f9322deaeaa3f65a48f84f61a5e3a2df20a873f05a5547c0118",
       "size": 5692
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/blaxel",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/blaxel.md",
-      "sha256": "4beb35d22735c19c238500fbd30fbde7eeba8944981b3eb66eba8c22384d090f",
+      "sha256": "ea8f2e2a518a4a548b4e58f34fb336c63a09611293e2e9c093fa9fef85a823f0",
       "size": 4095
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/aws",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/aws.md",
-      "sha256": "05fe1cdd48c3f845ad773e33c937ab5bead10e1cf422fb9043a4026865fd47cd",
+      "sha256": "a0792624283cdd0c698c04408cbebbabdc66096be63e2a8b5c5682a64b0f364a",
       "size": 16373
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/modal",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/modal.md",
-      "sha256": "d1d7d7872ef7892b56266c8abfc20afdb12fab73b74108c1a95fd9f78f0e2eb4",
+      "sha256": "1eff43527ea95b8b94da958415906c2556c09570710238ce41e59123333054b4",
       "size": 2762
     },
     {
       "url": "https://developers.openai.com/api/docs/guides/agents-api/environments/providers/vercel",
       "status": "success",
       "path": "openai/api/docs/guides/agents-api/environments/providers/vercel.md",
-      "sha256": "ecf17d06d017bccd8244c2dbaf1d5ab5d34d78224dfaafe12069abd00a4cd63e",
+      "sha256": "aa27a8384d256b257d59a509fe6791c02a62448c6c89428c70155c815d111ec3",
       "size": 3060
     },
     {
@@ -44676,7 +44676,7 @@
       "url": "https://developers.openai.com/api/training/gpt-live/8-evaluating-gpt-live",
       "status": "success",
       "path": "openai/api/training/gpt-live/8-evaluating-gpt-live.md",
-      "sha256": "67b2c1603c9b673e74c4ce27001125679c620fd61d65a8001334ef546733270d",
+      "sha256": "f1f1915342a0233025f9aec8c1097859e56c497f1652448e6b87106df49db280",
       "size": 10628
     },
     {
@@ -46643,7 +46643,7 @@
       "url": "https://developers.openai.com/cookbook/examples/csv_insights_skill/readme",
       "status": "success",
       "path": "openai/cookbook/examples/csv_insights_skill/readme.md",
-      "sha256": "0034b1dae4414e77f4af13b2fe37d9e41a679a6958b1c5eb55bb71f87204309e",
+      "sha256": "f68cc761507582e13b441527a26133c2259067b68da442ff850d8fe496034d56",
       "size": 7898
     },
     {
@@ -46783,14 +46783,14 @@
       "url": "https://developers.openai.com/cookbook/examples/agent_optimization/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agent_optimization/readme.md",
-      "sha256": "20ec41773e7b3665a1e54458abd323cc8477d534579a72745d72dbb4c079c935",
+      "sha256": "553bb8460a1a0ac3802558007526e9f5156e1e1b1539aa17da5e1bbd5cc00493",
       "size": 12080
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/completions_usage_api/readme",
       "status": "success",
       "path": "openai/cookbook/examples/completions_usage_api/readme.md",
-      "sha256": "fdcdabfe081dd0c1fa912c677c83d946696d43f4383ebbc5ba0fcfa1cf4a82a4",
+      "sha256": "ef345de40b56552f494d7fde0105cbe3e03c95c8b0f4deb6712370c09991585b",
       "size": 12239
     },
     {
@@ -46993,7 +46993,7 @@
       "url": "https://developers.openai.com/cookbook/examples/gpt_live_guardrails/readme",
       "status": "success",
       "path": "openai/cookbook/examples/gpt_live_guardrails/readme.md",
-      "sha256": "59829cb5cadf441d7b7097665c191418527d16958ee545c0d21ee2a742f1e9ef",
+      "sha256": "76da36258a0242497890a048b2b0cc3c152e3c974113ae178edd192d8026ef1a",
       "size": 19408
     },
     {
@@ -47014,7 +47014,7 @@
       "url": "https://developers.openai.com/cookbook/examples/harmony_response_format/readme",
       "status": "success",
       "path": "openai/cookbook/examples/harmony_response_format/readme.md",
-      "sha256": "4e4f1725619cac6eba9cc2a70666d966a99568a15aa712cee94e60a60b0fa5a2",
+      "sha256": "c36c6b32bc6c7ae152558ebd9f7f80f72d32c6500aaf6ee5431c0b795447d977",
       "size": 23512
     },
     {
@@ -47084,21 +47084,21 @@
       "url": "https://developers.openai.com/cookbook/examples/responses/run_budget/readme",
       "status": "success",
       "path": "openai/cookbook/examples/responses/run_budget/readme.md",
-      "sha256": "3e12cda6de80c54786abfdbf375dd6a565fff425895c7597b6c8b96d9690b645",
+      "sha256": "ac7120482048445bbde039f562069d3d04bda47365868b416243125500e61cd3",
       "size": 11259
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/gpt-oss/fact_checker/readme",
       "status": "success",
       "path": "openai/cookbook/examples/gpt-oss/fact_checker/readme.md",
-      "sha256": "fb87069eb0a5f5d2a24a658b2db28c2ce62cb381c3c15376db17b2c4784b7519",
+      "sha256": "a48dff375b648128f2a924f55970e8d39b26b3a018ceff49bb7e269499b832b3",
       "size": 4827
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/gpt-oss/fine_tuning/readme",
       "status": "success",
       "path": "openai/cookbook/examples/gpt-oss/fine_tuning/readme.md",
-      "sha256": "b471e7246435e3075565150e7a7d0e3840352d66cd601374a19a51e27d4961c1",
+      "sha256": "61a7edd8c4be2769095b77967425bb33ebc4bd43970f4f20d576f32221c6379c",
       "size": 7849
     },
     {
@@ -47112,28 +47112,28 @@
       "url": "https://developers.openai.com/cookbook/examples/evals/realtime_evals/readme",
       "status": "success",
       "path": "openai/cookbook/examples/evals/realtime_evals/readme.md",
-      "sha256": "a53cb767689f5423719c8c5e8ae897dfa13a37ceb4bbf68285efc4380f83ead0",
+      "sha256": "dd8882a62ad4632991a8fff814e872838ed5fadbb35cec0f317cd5e92fdec70f",
       "size": 18091
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/evals/imagegen_evals/readme",
       "status": "success",
       "path": "openai/cookbook/examples/evals/imagegen_evals/readme.md",
-      "sha256": "cdfd17468c18758237e2e89d7ac2bacd4b49cc8116a4c43ce41ffd75d2b55df5",
+      "sha256": "df4384679dfe011f5a3c72cc39549fdec5b70670bb70b7de629e5cb021460740",
       "size": 11587
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/context_personalization/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/context_personalization/readme.md",
-      "sha256": "93dcbabc522ae1aca60369512d623d31e09f0fa5a85b6b8ee4c624e7ec7c0665",
+      "sha256": "bd457752ff0a47599b53e227e4b3106512a5dc696f8785098691b0a7a7f570fa",
       "size": 9436
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/computer_use_with_daytona/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/computer_use_with_daytona/readme.md",
-      "sha256": "f0c61c4f54b6312f5aa53060e8e9bc383775089aad092f336a1868bd7f9b6bc4",
+      "sha256": "56a02950477f9285873f6667d76ddffd4e57ceedf7fa07e1d5f83c3fb10d9155",
       "size": 9220
     },
     {
@@ -47147,70 +47147,70 @@
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/migrate-from-claude-agent-sdk/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/migrate-from-claude-agent-sdk/readme.md",
-      "sha256": "8e896557031c36da93ee532de5123e59739a9adf91b1263d8787065a6808909d",
+      "sha256": "737a995724096f157f59d0387153c20c6358e321ac31a020a3dc50eefdf27498",
       "size": 13898
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/deployment_manager/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/deployment_manager/readme.md",
-      "sha256": "0070bd6fca9f7493e304b00fed5f09861cf0bfa830dc0182a269c2fa5a74b305",
+      "sha256": "e7efb3b81aa1e9dfd5b60770ab919cc4183c5560e6c9a415cc9b5a922b0d1793",
       "size": 11163
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/session_memory/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/session_memory/readme.md",
-      "sha256": "8164c43eda371a9fba020488c6d27c233d1afa50e96a4bf49f0a9554a61f13e8",
-      "size": 11505
+      "sha256": "52a1c6aadd63daeaf01c47f841d4d50232f0dcceee0c091ceff8183650d74252",
+      "size": 11334
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/tool_recovery/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/tool_recovery/readme.md",
-      "sha256": "f703903b6e2a877eae89ae71f81a7724b6eb39555df724a347013e13e74cb3f3",
+      "sha256": "be6ecf53bf3d9fcae100c81f8c63384222b12d17c6a92a766a44acc8b960c68a",
       "size": 6421
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/evidence_review/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/evidence_review/readme.md",
-      "sha256": "cbe10bd86cbf664e6d5f28ce9b230c11057b15ac61b6dafc861b3c711ca7d757",
-      "size": 8229
+      "sha256": "8d0fda4148e5b3cf1d3bf59da5e6ca708c8a4ac6429d4c0d5fe7b8d6c9d41c66",
+      "size": 8278
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/agent_improvement/readme.md",
-      "sha256": "fefbd66306b56474525ea088f04e0333d25287d66f4b7993d46acba4b8dbd8d8",
+      "sha256": "9ddeb2645b93089e0b4d6470bd367e629478698a22ed60e6ffeb0b291b2c13d8",
       "size": 11018
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/security_scanners/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/security_scanners/readme.md",
-      "sha256": "5f736a6a9527921732f4fdd6517d64411ce86e69937abea0ee391d6078bd058c",
-      "size": 9476
+      "sha256": "56ccde8cdf67ae49bc04e1090645949b6a80c6c45a0587d608a9b8ac08b21178",
+      "size": 9325
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/sandboxed-code-migration/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/sandboxed-code-migration/readme.md",
-      "sha256": "05650568db35a73a99fbfb8c2da5b0412d89a464755f1c94756dae0565f5e8b8",
-      "size": 9435
+      "sha256": "7cc2d726ee96ed7ec5091e4dfc198bc401493e05f11b69485d3b84ae0ad0f78c",
+      "size": 9446
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/guides/agent_prompt_comparison/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/agent_improvement/guides/agent_prompt_comparison/readme.md",
-      "sha256": "2085706826e1cd46fa3a12392c8bd0864d3398eaf4b5311607655c23cb19a877",
+      "sha256": "1d2efcea8565c56227db9d92a5ba093f20983316907e6bf01009c2edf380133d",
       "size": 7366
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement/guides/agent_improvement_loop/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_sdk/agent_improvement/guides/agent_improvement_loop/readme.md",
-      "sha256": "bc578174be32d7dca497b3bb7a33064c681057f2b50acf769ba07b5bf2cf4b71",
+      "sha256": "96b3ac68882acec7f3f6c12dc2975f69e5cc93a7daa9ff5f06066071029a755d",
       "size": 32443
     },
     {
@@ -47287,8 +47287,8 @@
       "url": "https://developers.openai.com/cookbook/examples/evaluation/promptfoo_migration/readme",
       "status": "success",
       "path": "openai/cookbook/examples/evaluation/promptfoo_migration/readme.md",
-      "sha256": "cb917b49aec57d4f50c18047c716a585491377df0083c52971e07afd3fb6f0fd",
-      "size": 6755
+      "sha256": "d36e220eddeaeb99c236793975f8e451a5b2e2b9d9158c550dd8acf234ec3d2d",
+      "size": 6236
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/chatgpt/chatgpt_prompt_guide/readme",
@@ -47301,7 +47301,7 @@
       "url": "https://developers.openai.com/cookbook/examples/chatgpt/workspace_agents/readme",
       "status": "success",
       "path": "openai/cookbook/examples/chatgpt/workspace_agents/readme.md",
-      "sha256": "27ae4247b1cd06036e7ead175e8b0290d1c79639011ea402165ca0ea3bf50ec5",
+      "sha256": "a4858cb59c3d7fa1c86b8124c4b610c6f434613957460c053e0007db492f034c",
       "size": 18988
     },
     {
@@ -47511,14 +47511,14 @@
       "url": "https://developers.openai.com/cookbook/examples/chatgpt/daily_usage_limits/readme",
       "status": "success",
       "path": "openai/cookbook/examples/chatgpt/daily_usage_limits/readme.md",
-      "sha256": "511a96b9df8e9145947a3342f79f0da20428b9214e3fc9fb0b0b8be85c384625",
+      "sha256": "e7fcac2e822ee81b8407b306426e4a87feae552ef47dc094397be40d2f6f84b5",
       "size": 14414
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/chatgpt/sharepoint_site_access/readme",
       "status": "success",
       "path": "openai/cookbook/examples/chatgpt/sharepoint_site_access/readme.md",
-      "sha256": "0a8ab55b4aa7839cd1885c8bdc5be2b5ca5490ae80cdab89f65899c037d5a1fe",
+      "sha256": "4a272552870bcbb39c7fa5a4661bfe8440a241432bb765891a002647fbce3f52",
       "size": 8805
     },
     {
@@ -47546,56 +47546,56 @@
       "url": "https://developers.openai.com/cookbook/examples/decisions/product_content_review/readme",
       "status": "success",
       "path": "openai/cookbook/examples/decisions/product_content_review/readme.md",
-      "sha256": "ab536adb31a45676d6f9740ebf28150ba774995e1dc17e91d246ecb7b3d69f4b",
+      "sha256": "029cbcf4db447466c4c545c381e75b84b9b889d119f6da80fc918cadc9eadf6a",
       "size": 11846
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/audio/transcription_migration/readme",
       "status": "success",
       "path": "openai/cookbook/examples/audio/transcription_migration/readme.md",
-      "sha256": "d719f5802bc8c38299bda4bc6871ba7c109e7139083d8e842489909c212a2b9b",
-      "size": 13241
+      "sha256": "ff5146ab68b00995f698643bd6e587328f077e4208ce682973bb033b325e22dc",
+      "size": 13100
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/audio/speaker_aware_meeting_intelligence/readme",
       "status": "success",
       "path": "openai/cookbook/examples/audio/speaker_aware_meeting_intelligence/readme.md",
-      "sha256": "1f7e1d65620ac8c77f74f338501868236c773670672673d629b7ff75b3eb92cd",
+      "sha256": "288a5591afdc13ddccf9c32249fd068177522d691151e4c82d8cfc410a7f064a",
       "size": 8682
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/audio/diarization/readme",
       "status": "success",
       "path": "openai/cookbook/examples/audio/diarization/readme.md",
-      "sha256": "0e95297a3d117988fbd4e4d1546e31bb078b558de08593ad785c29c75034e5cd",
+      "sha256": "1fc4e19bec01948c3956efefb427934f5ba813ce3eb138605d0b2357b65b08e8",
       "size": 10348
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/audio/sop_voice_workflows/readme",
       "status": "success",
       "path": "openai/cookbook/examples/audio/sop_voice_workflows/readme.md",
-      "sha256": "b00233e8915b601c8ef57e82aff853d60f288def3d8f7c806b1e87d1f2edf3c2",
+      "sha256": "1d7c63c2e705f1554e5bd8be6aef7d5174a2892ecf92a4e8202d4547e5af18c6",
       "size": 40931
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/audio/duplex_voice_agent_evaluation/readme",
       "status": "success",
       "path": "openai/cookbook/examples/audio/duplex_voice_agent_evaluation/readme.md",
-      "sha256": "f2cd833d9399a76731a7b381129410fbfc1fed81d93c7b1191e844a1fb89faee",
+      "sha256": "6620359c7053f7805311044691499a0c1b955d8ed1d32ec7110b172752d88636",
       "size": 98826
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning/guides/voice-tuning/readme",
       "status": "success",
       "path": "openai/cookbook/examples/audio/audio_understanding_voice_tuning/guides/voice-tuning/readme.md",
-      "sha256": "ed54907ae00edbe8f85f6fe01edf1af331763d7160225682cdeed346c39dcdd1",
+      "sha256": "284493715e60c9f1f34514391973e17aebf21c23b3a1a2a8a7f4593c39ae366c",
       "size": 12303
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/audio/audio_understanding_voice_tuning/guides/conversation-evaluation/readme",
       "status": "success",
       "path": "openai/cookbook/examples/audio/audio_understanding_voice_tuning/guides/conversation-evaluation/readme.md",
-      "sha256": "44763892e6f7d5ba242261ce5447971fed6618067c9d0ee563f97b7397a91455",
+      "sha256": "f1dcd9f5a9542dba30d082f63d4f00c397f17c5d3a7007300e8efa4d91b1e212",
       "size": 31652
     },
     {
@@ -47987,15 +47987,15 @@
       "url": "https://developers.openai.com/cookbook/examples/vector_databases/oracle_db/deep_research_openai_agents/readme",
       "status": "success",
       "path": "openai/cookbook/examples/vector_databases/oracle_db/deep_research_openai_agents/readme.md",
-      "sha256": "237f3716c0324319da2fb20a8d8c3bcf74f3c080934d88b6465b8dccc74f19df",
+      "sha256": "180c41cbea66fe315f955a1f9d8cb6272352bc3e7933d00ae7be4fdf0eee13ac",
       "size": 15937
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/readme",
       "status": "success",
       "path": "openai/cookbook/examples/partners/harness_aware_plugin_evals/readme.md",
-      "sha256": "9766643828986fd660896feaa0fc4572a6db7fe3589510fd9ad8328ead7b3ac1",
-      "size": 13582
+      "sha256": "d794c9a7c6b94ced38a61a1519578dd79a2b0d7d046c2c985a25bf3feb5c42f0",
+      "size": 13573
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/partners/self_evolving_agents/autonomous_agent_retraining",
@@ -48008,7 +48008,7 @@
       "url": "https://developers.openai.com/cookbook/examples/partners/macro_evals_for_agentic_systems/readme",
       "status": "success",
       "path": "openai/cookbook/examples/partners/macro_evals_for_agentic_systems/readme.md",
-      "sha256": "46b8aabb541cf017802e4ea3a078c98fcdb89b13428a97d95277a22dc43ccb32",
+      "sha256": "4a5668b693becb5eae9a340f49a018b42b0679ed95fe834a9637b71393e1545b",
       "size": 10712
     },
     {
@@ -48036,8 +48036,8 @@
       "url": "https://developers.openai.com/cookbook/examples/partners/temporal_agents_with_knowledge_graphs/readme",
       "status": "success",
       "path": "openai/cookbook/examples/partners/temporal_agents_with_knowledge_graphs/readme.md",
-      "sha256": "2d436ced0ec0f16adae1059b6d8e94c0d6713e4ab6f2a9bfafc044753defa428",
-      "size": 13351
+      "sha256": "2184c9172c2e4e2a2722712fd1b80d079e2fe0576b7f83b3a2bd84df27d14602",
+      "size": 13347
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/partners/model_selection_guide/model_selection_guide",
@@ -48050,154 +48050,154 @@
       "url": "https://developers.openai.com/cookbook/examples/partners/schemaflow_design_guide/readme",
       "status": "success",
       "path": "openai/cookbook/examples/partners/schemaflow_design_guide/readme.md",
-      "sha256": "c8f4a7a86d3e7667a8845752bbc8c1418f5806e3b4a851f8b835b11123927e98",
-      "size": 12868
+      "sha256": "b364a4baa9af1e40152720a2230c57b08c3f7c1c35c4000c91839a4752c7703b",
+      "size": 13018
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/partners/aws/evidence_grounded_aml_agent_with_bedrock/readme",
       "status": "success",
       "path": "openai/cookbook/examples/partners/aws/evidence_grounded_aml_agent_with_bedrock/readme.md",
-      "sha256": "ebf0793c26d0db31ff1ac76ab39897258bfd4b404a0c671f4a96f760fbac8783",
+      "sha256": "606312fbbe4af654a73ba7ae8fed2af2491e8546763fccacbf8a1c7786db8f79",
       "size": 12175
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/partners/aws/chatgpt_agents_sdk_aws_agentcore_cookbook/readme",
       "status": "success",
       "path": "openai/cookbook/examples/partners/aws/chatgpt_agents_sdk_aws_agentcore_cookbook/readme.md",
-      "sha256": "44c9919af30e18f461c02bb8e6e9ba22189ece487c21c665f8cb0eb2beeb6098",
-      "size": 61642
+      "sha256": "3cd8286303a99de3e34f507b109d4383f7b9d37f6a9a647977aa72d11d065055",
+      "size": 62240
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/partners/aws/openai_models_with_amazon_bedrock/readme",
       "status": "success",
       "path": "openai/cookbook/examples/partners/aws/openai_models_with_amazon_bedrock/readme.md",
-      "sha256": "13d7f55347756bb47c99aeeaabe52bd8ad70e2a9106576174e1241772e40b4b6",
+      "sha256": "412d5e75b35d480ca2d69475b56d4df86e1910b9fb0e6dbd45e9527477b97e5f",
       "size": 24638
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/partners/aws/policy_to_review_prior_authorization_agents_sdk_agentcore/readme",
       "status": "success",
       "path": "openai/cookbook/examples/partners/aws/policy_to_review_prior_authorization_agents_sdk_agentcore/readme.md",
-      "sha256": "c647ce52482225afe19bd17e5e9965a6c1ca1a7cb01849a437ceafa311ec5f97",
+      "sha256": "0ae73db5c4cd83b72dee462fad97ef74c68df48363072f050ede7d1de9edf884",
       "size": 19636
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/partners/aws/controlled_agentic_commerce_with_agentcore_payments/readme",
       "status": "success",
       "path": "openai/cookbook/examples/partners/aws/controlled_agentic_commerce_with_agentcore_payments/readme.md",
-      "sha256": "7c427fbf1171c7961adfc0e3ce980fec5545f37d6da3147d50bb4e707302481a",
-      "size": 26391
+      "sha256": "211a1fe8ae9c32e30902857061479f0502e63d56b2d018157d98c25a13247281",
+      "size": 26364
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/prompting/personalities/readme",
       "status": "success",
       "path": "openai/cookbook/examples/prompting/personalities/readme.md",
-      "sha256": "5b7445f419b9067d6cb85da4807091f6029a679437181c71f8f2badfe4f80a32",
-      "size": 7296
+      "sha256": "8557b75ddcb845b9a5e345f652c91368bf47ceb6ff1fe924d286f09f20d18c6d",
+      "size": 7326
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/voice_solutions/realtime_translation_guide/readme",
       "status": "success",
       "path": "openai/cookbook/examples/voice_solutions/realtime_translation_guide/readme.md",
-      "sha256": "5e6b461fc016a574ae8f8388fa5e301fa0bb149a296bc1b84fb29604b08786e8",
+      "sha256": "c17e07e20178f5bcd0aa97dc6470cc394758cfa6482ad9add571174e5e3ea0cf",
       "size": 32614
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_api/migrate-from-claude-managed-agents/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_api/migrate-from-claude-managed-agents/readme.md",
-      "sha256": "f91a188cebc9b6317b95207c1d692a4d0f733a6c27c52bd61658eec52630df51",
+      "sha256": "fcdda4ce5f1f9114dea6c2c3d9832699c01cc9e931a25b8bc643d452f17e5e46",
       "size": 16546
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_api/apps/sev_bot/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_api/apps/sev_bot/readme.md",
-      "sha256": "a55f88f2c670b45202451f53195f42b92bde89d722af3bd4403ba9d2a16b10fe",
+      "sha256": "b6f5f96322953ccb68146cf831c20da0fe691dbb04491ccffde02725be672fda",
       "size": 20233
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_api/apps/slack_bot/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_api/apps/slack_bot/readme.md",
-      "sha256": "9191a438399f6d7edcb19bc976069f15f22be84f7a43969f30bc0ef4ed2f8a69",
+      "sha256": "b8b3f834b698a10746a0af5d4c7073388faf69f510d727113cfac469dbebf266",
       "size": 14188
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_api/apps/data_analyst/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_api/apps/data_analyst/readme.md",
-      "sha256": "3cbd47ac181230527026ff892897ac540f92eb3e8eee07a15305151ebc196316",
+      "sha256": "67e39ddb48c81c841f56e0554cbd451db5c3a60994e1f718c65a33116bb43eca",
       "size": 12131
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_api/sandboxes/aws/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_api/sandboxes/aws/readme.md",
-      "sha256": "a960e4b3d8e7b5fa9a2494820243785ad73ab99e9c6ac5e3db520e738cec5f84",
+      "sha256": "99f83b4e3201d0b963f91dd9be7ee90e09ac11bfa77dbfae5877a29c07f10169",
       "size": 14770
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_api/sandboxes/databricks/readme",
       "status": "success",
       "path": "openai/cookbook/examples/agents_api/sandboxes/databricks/readme.md",
-      "sha256": "62e5fb61b190213080463c730aaf5b1212b6921cf9703da99b93560c0abba38c",
+      "sha256": "cba12c56fa6d51e3eae3ebd0fc05b4c31cf1817dcaa8e3887eb9d2bbaf85bd73",
       "size": 8312
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/multimodal/floorplan/readme",
       "status": "success",
       "path": "openai/cookbook/examples/multimodal/floorplan/readme.md",
-      "sha256": "372b31d418057c6458074a54eb8afdcc4b2e5dc92550c7229a0138d970eccea3",
+      "sha256": "f41c338ea9158c00c42b13042f7f2c1526c81303428b7cf6660efb366e1001dd",
       "size": 9026
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/multimodal/document_understanding/readme",
       "status": "success",
       "path": "openai/cookbook/examples/multimodal/document_understanding/readme.md",
-      "sha256": "97e3daabce5dd92bfc8afaa152e568a431577547f28eae64f4edce5911b98705",
+      "sha256": "0c172055afe9d4ea5beeb22133f4a90bfe9235ed130e7a43f1433097b9c7e544",
       "size": 11915
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/multimodal/transparent_assets/readme",
       "status": "success",
       "path": "openai/cookbook/examples/multimodal/transparent_assets/readme.md",
-      "sha256": "f52e6db3b4e1c8120c9286f9ed9135cf712ba3d215d6621f244a09fb74608c72",
-      "size": 14537
+      "sha256": "557eb136c7119120a270dfd757488c2420278bf493fb4e160324a1e5d8a5bafc",
+      "size": 14532
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/codex/goals/readme",
       "status": "success",
       "path": "openai/cookbook/examples/codex/goals/readme.md",
-      "sha256": "1250ed385d3aab01ec594b215a0df9f5ea6ef38ccc345ee23d557ec648836203",
+      "sha256": "7762ee040e1fab58577fd47f2ef34ac41ee3c8251d9ae8a540fcc42ebf8fa819",
       "size": 8831
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/codex/iterative_repair/readme",
       "status": "success",
       "path": "openai/cookbook/examples/codex/iterative_repair/readme.md",
-      "sha256": "86807fe11b2f8e6dc182f68270fe7c960a81552edd9200825cafba76ad933877",
+      "sha256": "55984733ba817e7d1fa01e7e4ccd0f1353fdb5adedcd6aa5ff28173f5da3575f",
       "size": 9892
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/codex/reporting_parity/readme",
       "status": "success",
       "path": "openai/cookbook/examples/codex/reporting_parity/readme.md",
-      "sha256": "f89ee9e0b9769f8420f40dcf8c84409f92490eedc53e40aebd2e2bc8d72ce6e8",
+      "sha256": "2f975d74945cf667281ab3386e7c1fe86c71fdef929e65c3fb0592b6d8d0586e",
       "size": 12914
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/codex/prompting/readme",
       "status": "success",
       "path": "openai/cookbook/examples/codex/prompting/readme.md",
-      "sha256": "75313983ff9216c8ad816b08e8b0c682248c55cf339e04a3ecad3f63e8128c9a",
-      "size": 13022
+      "sha256": "bdb755010b05ef8528c03001bac6f2a26cce0757734a8d22189fca573703a6fd",
+      "size": 12554
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/codex/workflow_review/readme",
       "status": "success",
       "path": "openai/cookbook/examples/codex/workflow_review/readme.md",
-      "sha256": "fe8aa028d4e8c84603c9c459e464d738ca1938da2f635022d170375325c90b9a",
+      "sha256": "233ab195c2327030cc134e233e13cbd4d0a954e3f53383cf11a5562aef0f1942",
       "size": 49150
     },
     {
@@ -56909,6 +56909,20 @@
       "size": 170
     },
     {
+      "url": "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better",
+      "status": "success",
+      "path": "openai/blog/how-to-make-your-3d-worlds-sound-better.md",
+      "sha256": "914229b29b49dc10f4434943dc356f28dc256ebc49a1e9dd3382de71bd991d91",
+      "size": 12310
+    },
+    {
+      "url": "https://developers.openai.com/blog/topic/audio-codex",
+      "status": "success",
+      "path": "openai/blog/topic/audio-codex.md",
+      "sha256": "b6a1a62e70faa377697504097aa4167d1386685e62a8018370496b039ad37bb1",
+      "size": 334
+    },
+    {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/.codex/skills/docs-editor/SKILL.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/.codex/skills/docs-editor/SKILL.md",
@@ -56919,8 +56933,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/.codex/skills/docs-editor/resources/style-guide.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/.codex/skills/docs-editor/resources/style-guide.md",
-      "sha256": "a3f7ec57a7aac9f997e6ca9a872661c980ea11448240a5e51d574555b984571f",
-      "size": 4801
+      "sha256": "efa8a524dbd7d768fff83ff4a8ac11d7099050c405e57e5f829c077e896a8170",
+      "size": 5052
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/.github/model-checks.md",
@@ -56947,15 +56961,15 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/AGENTS.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/AGENTS.md",
-      "sha256": "950d6fca26c315419166671b0f3960329f1884dd7467d913bedcf3aa8a55104c",
-      "size": 10169
+      "sha256": "ee72d36f9e1336ab517e21cd27bcff3555ed628691b795d39fee033b9731e5e3",
+      "size": 10429
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/CONTRIBUTING.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/CONTRIBUTING.md",
-      "sha256": "42e953d5fbf27d3525dd432932fe0bb7b2f7e7ca8becd1a763cbbda6a79c670d",
-      "size": 16300
+      "sha256": "b2d052aae00b5ca857fb302559a2720f69e82484bfacffe1a6e0274d6812d962",
+      "size": 16677
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/README.md",
@@ -57500,8 +57514,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_sdk/evidence_review/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_sdk/evidence_review/README.md",
-      "sha256": "70d324041f432258fd94f13cc0dc8c5c53c7b77234475c6ab44da7e5c0d087d1",
-      "size": 7723
+      "sha256": "bdb920da69b0db94f7b85b62cd38c3346a1505ed8f04ca4d7b95aaf822418446",
+      "size": 7809
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_sdk/migrate-from-claude-agent-sdk/README.md",
@@ -57514,8 +57528,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_sdk/sandboxed-code-migration/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_sdk/sandboxed-code-migration/README.md",
-      "sha256": "e446ae715f020489bf161eff81c3f7412de6b6f2206528b9bad3b5cc7a6017b9",
-      "size": 8897
+      "sha256": "889672de84a64fa5ba0ec9f82b4e15c2eacecdad49b57918b90a31c651b3caae",
+      "size": 8908
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_sdk/sandboxed-code-migration/migration_agent/AGENTS.md",
@@ -57563,8 +57577,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_sdk/security_scanners/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_sdk/security_scanners/README.md",
-      "sha256": "b0a297e5c8db2940e3163a3ad4d1d686a8962ffaf923459ec2c0c13bc05f42b1",
-      "size": 9047
+      "sha256": "432dd3e695cce7bdbcea8c49cb6a98c88e1fd9f31c10111e670603fae2a3b5f8",
+      "size": 8932
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_sdk/security_scanners_with_agents_sdk.md",
@@ -57584,8 +57598,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_sdk/session_memory/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/agents_sdk/session_memory/README.md",
-      "sha256": "152dc781d1ffb02958b580302a656e1ff63908a09fe00989a6478dc87d2d5b7c",
-      "size": 11164
+      "sha256": "7f36f8c1b77d32f51f520493413b78bf6bd458988c5f8c49e52a219cec8262fb",
+      "size": 10993
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/agents_sdk/tool_recovery/README.md",
@@ -57836,8 +57850,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/audio/transcription_migration/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/audio/transcription_migration/README.md",
-      "sha256": "ba858e3b34e3ff2d05c794b7fbf8ee53ffd0b92924685835289717fcb14837d2",
-      "size": 12840
+      "sha256": "40759afdd06e389e2d2e05b81060edd763eb204d5b1b28d8fe1833d519fd8e8e",
+      "size": 12775
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/audio/voice_agent_evaluation.md",
@@ -58032,8 +58046,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/codex/prompting/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/codex/prompting/README.md",
-      "sha256": "09831ea4782ae079a1f3076aa29f34ab59b33e8f938d43e32d7bf89b920dfa1c",
-      "size": 12433
+      "sha256": "c56b15d491597b4a7bcdbc35eee0318ec9fc1d210831d7a7caee50d9839cbab4",
+      "size": 12099
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/codex/reporting_parity/README.md",
@@ -58200,8 +58214,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/evaluation/promptfoo_migration/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/evaluation/promptfoo_migration/README.md",
-      "sha256": "a8d4e835027e525b6a889660b9ff94a7117bd0d089553c2be24404894683256e",
-      "size": 6560
+      "sha256": "b344263b3aa1100ccb65c7f49389a41662ce05cbff80379d4f68b75739228f13",
+      "size": 6005
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/gpt-oss/fact_checker/README.md",
@@ -58291,8 +58305,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/multimodal/transparent_assets/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/multimodal/transparent_assets/README.md",
-      "sha256": "572276f9d5e036633ced148c317008627b46d6fa1b48d0432e6268fb9c7e5ec1",
-      "size": 12883
+      "sha256": "68bc8efaf627e097b31a66f55aebc3408cabcb4504e9dbce4c98a947ed4d1881",
+      "size": 12878
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/parallel_requests/README.md",
@@ -58305,8 +58319,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/README.md",
-      "sha256": "0e03db69c1d86f7860eb887455104b8cfc44fc5f1bbdb5c8c9d1dd15b0ecc303",
-      "size": 55767
+      "sha256": "9fe23bd324c71fc23e36b5657b73885ffb6aacd881d93d9edf188898b22ee69c",
+      "size": 56329
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/partners/AWS/chatgpt_agents_sdk_aws_agentcore_cookbook/docs/aws-evaluation.md",
@@ -58354,8 +58368,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/partners/AWS/controlled_agentic_commerce_with_agentcore_payments/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/partners/AWS/controlled_agentic_commerce_with_agentcore_payments/README.md",
-      "sha256": "4544fc57addd8cee620ba064e8dff86b5efcd8ba72c34ce19a5cddeef2cb1e94",
-      "size": 25736
+      "sha256": "245dbade314bec187ba0a798e75948ea151ee9bf9e54941ea3df8fc12105c589",
+      "size": 25709
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/partners/AWS/controlled_agentic_commerce_with_agentcore_payments/controlled_agentic_commerce.md",
@@ -58417,8 +58431,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/partners/harness_aware_plugin_evals/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/partners/harness_aware_plugin_evals/README.md",
-      "sha256": "6f4503c1214ec5e2a2e1279f21d4a159f4bdf3ec86a2ec0e42a03b1da9ffbf28",
-      "size": 12325
+      "sha256": "cf06e28ff96b386bd981dcad7f2ff313756bf7512f64386fd8dcc77cc3506a03",
+      "size": 12316
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/partners/harness_aware_plugin_evals/harness_aware_plugin_evals.md",
@@ -58452,8 +58466,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/partners/schemaflow_design_guide/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/partners/schemaflow_design_guide/README.md",
-      "sha256": "76f9de7bf0a0c8b4ab8f0a6cf08fbce52f7617e53ba28a457f7d62b42561bf3b",
-      "size": 12291
+      "sha256": "d7f6843e0e274fc156690f1b0ebcac87da8d04b0527e16a8c367115d1992b688",
+      "size": 12405
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/partners/schemaflow_design_guide/schemaflow_cookbook.md",
@@ -58466,8 +58480,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/partners/temporal_agents_with_knowledge_graphs/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/partners/temporal_agents_with_knowledge_graphs/README.md",
-      "sha256": "3e4e3d810bcc72df4508161f9401df8bc76d05f08ddc9c1defe44d0a0ce9cae1",
-      "size": 12759
+      "sha256": "e86b22051c85a662924473542621e6cfbdffd64761477df0e67ee5bfaccba0ea",
+      "size": 12755
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/partners/temporal_agents_with_knowledge_graphs/temporal_agents.md",
@@ -58480,8 +58494,8 @@
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/prompting/personalities/README.md",
       "status": "success",
       "path": "openai/github/openai-cookbook/examples/prompting/personalities/README.md",
-      "sha256": "acdb4279096214317854d5f691e127b48d4e4b9717e13b53f482e8358a0da4fb",
-      "size": 6993
+      "sha256": "f20d87391940881dac6c7ab57d1b6f9ebda234b634a3c9c876d9fde9cda4ebbe",
+      "size": 7023
     },
     {
       "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/examples/prompting/prompt_personalities.md",
@@ -62810,8 +62824,8 @@
     }
   ],
   "summary": {
-    "total": 9321,
-    "downloaded": 8505,
+    "total": 9323,
+    "downloaded": 8507,
     "skipped": 0,
     "failed": 3,
     "dead": 813,

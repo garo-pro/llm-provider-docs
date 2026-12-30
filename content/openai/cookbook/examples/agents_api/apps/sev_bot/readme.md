@@ -38,7 +38,7 @@ cp examples/agents_api/apps/sev_bot/.env.example examples/agents_api/apps/sev_bo
 docker build -t agent-api-sev-sandbox:latest examples/agents_api/apps/sev_bot
 ```
 
-Create the Slack app from [`slack-app-manifest.yaml`](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/sev_bot/slack-app-manifest.yaml). Replace `https://your-app.example` with your application's HTTPS address, install the app, and invite it to `#oncall`.
+Create the Slack app from [`slack-app-manifest.yaml`](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/apps/sev_bot/slack-app-manifest.yaml). Replace `https://your-app.example` with your application's HTTPS address, install the app, and invite it to `#oncall`.
 
 Add `OPENAI_API_KEY`, `OPENAI_EXECUTOR_API_KEY`, `SLACK_BOT_TOKEN`, and `SLACK_SIGNING_SECRET` to `examples/agents_api/apps/sev_bot/.env`. Use OpenAI keys with the same owner, organization, and project.
 
@@ -48,7 +48,7 @@ Each incident gets a self-hosted sandbox running `codex exec-server`. The app pa
 
 To create an executor key with the required permission, open [Agents > Environments > Keys](https://platform.openai.com/agents?tab=environments&environment_view=keys) and select **Create**.
 
-The app mounts [`runbooks/`](https://github.com/openai/openai-cookbook/tree/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/sev_bot/runbooks) read-only at `/workspace/runbooks`. The agent reads `checkout-api.md` for mitigation steps and recovery checks. Add a runbook named after each service when connecting your own incidents.
+The app mounts [`runbooks/`](https://github.com/openai/openai-cookbook/tree/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/apps/sev_bot/runbooks) read-only at `/workspace/runbooks`. The agent reads `checkout-api.md` for mitigation steps and recovery checks. Add a runbook named after each service when connecting your own incidents.
 
 ## Connect Agents API approval webhooks
 
@@ -109,8 +109,8 @@ To inspect a real repository, configure GitHub MCP below.
 
 ## Follow the implementation
 
-These excerpts show the incident flow in [main.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/sev_bot/main.py), [alerts.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/sev_bot/alerts.py),
-and [agent.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/sev_bot/agent.py). Run the receiver above for the complete signature checks,
+These excerpts show the incident flow in [main.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/apps/sev_bot/main.py), [alerts.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/apps/sev_bot/alerts.py),
+and [agent.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/apps/sev_bot/agent.py). Run the receiver above for the complete signature checks,
 deduplication, approval handling, and cleanup.
 
 ### 1. Turn an alert into one investigation
@@ -237,7 +237,7 @@ What should we check after the rollback?
 ```
 
 When a resolved alert arrives, the app saves the report through
-[memory.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/sev_bot/memory.py), posts a final update, and closes the runtime. The next
+[memory.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/apps/sev_bot/memory.py), posts a final update, and closes the runtime. The next
 incident can find that report through `recall_incidents`.
 
 Cleanup must attempt both resources even if one operation fails:
@@ -297,7 +297,7 @@ The example parses these provider payloads but does not verify their native sign
 
 ## Use AWS skills
 
-The [Dockerfile](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/sev_bot/Dockerfile) installs the Codex CLI and all [AWS Agent Toolkit skills](https://github.com/aws/agent-toolkit-for-aws/tree/main/skills) during the image build. From `/workspace`, it runs:
+The [Dockerfile](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/apps/sev_bot/Dockerfile) installs the Codex CLI and all [AWS Agent Toolkit skills](https://github.com/aws/agent-toolkit-for-aws/tree/main/skills) during the image build. From `/workspace`, it runs:
 
 ```bash
 npx --yes skills add aws/agent-toolkit-for-aws/skills \
@@ -363,9 +363,9 @@ Only the first two have automatic handlers. The webhook and Slack callback compl
 
 ## Files
 
-- [main.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/sev_bot/main.py): Webhook routes and application startup.
-- [agent.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/sev_bot/agent.py): Incident investigation, approval, resolution, and cleanup.
-- [alerts.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/sev_bot/alerts.py): Alert normalization and background task scheduling.
-- [tools.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/sev_bot/tools.py): Service evidence and GitHub/AWS MCP tools.
-- [slack.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/sev_bot/slack.py): Slack messages, buttons, and callback verification.
-- [memory.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/agents_api/apps/sev_bot/memory.py): Incident history loading, search, and atomic saves.
+- [main.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/apps/sev_bot/main.py): Webhook routes and application startup.
+- [agent.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/apps/sev_bot/agent.py): Incident investigation, approval, resolution, and cleanup.
+- [alerts.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/apps/sev_bot/alerts.py): Alert normalization and background task scheduling.
+- [tools.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/apps/sev_bot/tools.py): Service evidence and GitHub/AWS MCP tools.
+- [slack.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/apps/sev_bot/slack.py): Slack messages, buttons, and callback verification.
+- [memory.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/agents_api/apps/sev_bot/memory.py): Incident history loading, search, and atomic saves.

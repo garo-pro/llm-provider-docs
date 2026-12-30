@@ -6073,7 +6073,7 @@ ResponseCreateParams params =
                         "browser"))))
         .build();
 
-client.responses().create(params).output().forEach(System.out::println);
+client.responses().create(params).outputOrThrow().forEach(System.out::println);
 ```
 
 ```ruby

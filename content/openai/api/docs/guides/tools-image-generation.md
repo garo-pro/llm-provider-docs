@@ -137,7 +137,7 @@ ResponseCreateParams params =
         .build();
 
 var image =
-    client.responses().create(params).output().stream()
+    client.responses().create(params).outputOrThrow().stream()
         .flatMap(item -> item.imageGenerationCall().stream())
         .findFirst()
         .orElseThrow(() -> new IllegalStateException("No image generation call returned"));
@@ -425,7 +425,7 @@ var first =
                 .addTool(Tool.ImageGeneration.builder().build())
                 .build());
 var firstImage =
-    first.output().stream()
+    first.outputOrThrow().stream()
         .flatMap(item -> item.imageGenerationCall().stream())
         .findFirst()
         .orElseThrow(() -> new IllegalStateException("No image generation call returned"));
@@ -444,11 +444,11 @@ var second =
             ResponseCreateParams.builder()
                 .model("gpt-6.3-astra")
                 .input("Now make it look realistic.")
-                .previousResponseId(first.id())
+                .previousResponseId(first.idOrThrow())
                 .addTool(Tool.ImageGeneration.builder().build())
                 .build());
 var secondImage =
-    second.output().stream()
+    second.outputOrThrow().stream()
         .flatMap(item -> item.imageGenerationCall().stream())
         .findFirst()
         .orElseThrow(
@@ -769,7 +769,7 @@ var first =
                 .addTool(Tool.ImageGeneration.builder().build())
                 .build());
 var firstImage =
-    first.output().stream()
+    first.outputOrThrow().stream()
         .flatMap(item -> item.imageGenerationCall().stream())
         .findFirst()
         .orElseThrow(() -> new IllegalStateException("No image generation call returned"));
@@ -795,12 +795,16 @@ var second =
                                 .addInputTextContent("Now make it look realistic.")
                                 .build()),
                         JsonValue.from(
-                                Map.of("type", "image_generation_call", "id", firstImage.id()))
+                                Map.of(
+                                    "type",
+                                    "image_generation_call",
+                                    "id",
+                                    firstImage.idOrThrow()))
                             .convert(ResponseInputItem.class)))
                 .addTool(Tool.ImageGeneration.builder().build())
                 .build());
 var secondImage =
-    second.output().stream()
+    second.outputOrThrow().stream()
         .flatMap(item -> item.imageGenerationCall().stream())
         .findFirst()
         .orElseThrow(
@@ -1074,12 +1078,12 @@ try (StreamResponse<ResponseStreamEvent> stream = client.responses().createStrea
     if (event.imageGenerationCallPartialImage().isPresent()) {
       var partial = event.imageGenerationCallPartialImage().orElseThrow();
       Files.write(
-          Path.of("river-partial-" + partial.partialImageIndex() + ".png"),
-          Base64.getDecoder().decode(partial.partialImageB64()));
+          Path.of("river-partial-" + partial.partialImageIndexOrThrow() + ".png"),
+          Base64.getDecoder().decode(partial.partialImageB64OrThrow()));
     }
     if (event.completed().isPresent()) {
       var image =
-          event.completed().orElseThrow().response().output().stream()
+          event.completed().orElseThrow().responseOrThrow().outputOrThrow().stream()
               .flatMap(item -> item.imageGenerationCall().stream())
               .findFirst()
               .orElseThrow(() -> new IllegalStateException("No generated image returned"));

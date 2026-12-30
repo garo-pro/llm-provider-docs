@@ -6,7 +6,7 @@ When two people talk at once, a transcript can get the words right and still ass
 
 ![A speaker returns with the same label, and two people speak at once between 4 and 5 seconds.](https://developers.openai.com/cookbook/assets/examples/audio/diarization/assets/diarization.webp)
 
-This example includes four eight-minute recordings and a 16-second clip from the [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/). The [recording inventory](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/diarization/sample/samples/ami/README.md) lists the sources and human reference annotations. The model receives audio and instructions. Only the local evaluator reads the reference.
+This example includes four eight-minute recordings and a 16-second clip from the [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/). The [recording inventory](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/diarization/sample/samples/ami/README.md) lists the sources and human reference annotations. The model receives audio and instructions. Only the local evaluator reads the reference.
 
 ## Inspect the scores offline
 
@@ -35,12 +35,12 @@ Look for `complete` and `outputs/ami-worked-example/transcript.json`. A successf
 
 ![The app sends the audio, runs requested tools and returns evidence before saving the transcript.](https://developers.openai.com/cookbook/assets/examples/audio/diarization/assets/harness.webp)
 
-1. [diarize.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/diarization/sample/diarize.py) converts the recording to mono 16 kHz PCM WAV. For each window, it sends the WAV as an `input_audio` data URL alongside the transcription prompt. The first response includes anonymous speaker labels, timestamps in seconds, and text.
-2. The application saves the draft and asks the model to replay an uncertain span. [audio_tools.py](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/diarization/sample/audio_tools.py) checks the source, times, gain, and speed. A clip played at half speed still counts against the replay budget in seconds of source audio.
+1. [diarize.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/diarization/sample/diarize.py) converts the recording to mono 16 kHz PCM WAV. For each window, it sends the WAV as an `input_audio` data URL alongside the transcription prompt. The first response includes anonymous speaker labels, timestamps in seconds, and text.
+2. The application saves the draft and asks the model to replay an uncertain span. [audio_tools.py](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/diarization/sample/audio_tools.py) checks the source, times, gain, and speed. A clip played at half speed still counts against the replay budget in seconds of source audio.
 3. The application sends the tool result with the matching call ID and attaches the actual WAV in a separate message. It keeps the model's output items in the conversation. When the next response arrives, the application writes the hashes of the clips it sent to the local `window-000/trace.jsonl` file.
 4. The model can ask for more evidence or return a revised transcript. The application validates speaker IDs, nonempty text and intervals inside the window. It allows overlapping speech. A failed review exits with an error and retains any usable partial transcript.
 
-The [sample README](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/diarization/sample/README.md) explains how to enable optional local voice activity detection, speaker comparison and word alignment. Their outputs are suggestions. The model decides which changes to make.
+The [sample README](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/diarization/sample/README.md) explains how to enable optional local voice activity detection, speaker comparison and word alignment. Their outputs are suggestions. The model decides which changes to make.
 
 ### Keep speakers consistent across windows
 
@@ -48,7 +48,7 @@ For a longer file, the application processes up to four minutes at a time by def
 
 ## Compare the draft with the human reference
 
-Run the [evaluator](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/diarization/sample/evaluate.py) on the same 16 seconds. It makes no model requests.
+Run the [evaluator](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/diarization/sample/evaluate.py) on the same 16 seconds. It makes no model requests.
 
 ```bash
 uv run --no-env-file --python 3.14 --locked --group eval python evaluate.py --run outputs/ami-worked-example --reference samples/ami/IS1009a-06m59s-07m15s.reference.json --audio samples/ami/IS1009a-06m59s-07m15s.wav --out outputs/ami-worked-example-review
@@ -74,11 +74,11 @@ The strict score includes the boundaries. The second score excludes 250 millisec
 
 This earlier run used the longer recording. The tables show the first 16 seconds of its second four-minute window, starting at 06:59 in the original meeting. Timestamps start at zero for this window. Running the short clip alone omits the earlier voice examples, so your predictions can differ.
 
-[Listen to the excerpt](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/diarization/sample/samples/ami/IS1009a-06m59s-07m15s.wav) and inspect the [initial transcript](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/diarization/assets/worked-window-initial.json) and [final transcript](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/diarization/assets/worked-window-final.json).
+[Listen to the excerpt](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/diarization/sample/samples/ami/IS1009a-06m59s-07m15s.wav) and inspect the [initial transcript](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/diarization/assets/worked-window-initial.json) and [final transcript](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/diarization/assets/worked-window-final.json).
 
 <audio controls preload="metadata" src="/cookbook/assets/examples/audio/diarization/assets/is1009a-worked-example.wav" aria-label="AMI IS1009a meeting excerpt, 16 seconds"></audio>
 
-The AMI Consortium created the recording and released it under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The excerpt preserves the original PCM samples. See the [attribution](https://github.com/openai/openai-cookbook/blob/789c7263473bf231b30382c397448c77072c52cc/examples/audio/diarization/assets/AMI-ATTRIBUTION.txt).
+The AMI Consortium created the recording and released it under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The excerpt preserves the original PCM samples. See the [attribution](https://github.com/openai/openai-cookbook/blob/c6dd79e761bb205199be524ae3247336d445f2f8/examples/audio/diarization/assets/AMI-ATTRIBUTION.txt).
 
 ### Initial transcript
 
