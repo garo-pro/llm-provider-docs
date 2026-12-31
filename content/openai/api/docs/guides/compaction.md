@@ -251,7 +251,7 @@ ResponseCreateParams params =
         .build();
 
 var response = client.responses().create(params);
-response.output().stream()
+response.outputOrThrow().stream()
     .map(item -> JsonValue.from(item).convert(ResponseInputItem.class))
     .forEach(conversation::add);
 conversation.add(
@@ -264,12 +264,12 @@ conversation.add(
 client
     .responses()
     .create(params.toBuilder().inputOfResponse(conversation).build())
-    .output()
+    .outputOrThrow()
     .stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```ruby
@@ -606,7 +606,7 @@ var compacted =
                 .store(false)
                 .build());
 var input = new ArrayList<ResponseInputItem>();
-for (var item : compacted.output())
+for (var item : compacted.outputOrThrow())
   input.add(JsonValue.from(item).convert(ResponseInputItem.class));
 input.add(
     ResponseInputItem.ofConfigurationUpdate(
@@ -631,11 +631,11 @@ var response =
                 .inputOfResponse(input)
                 .store(false)
                 .build());
-response.output().stream()
+response.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(value -> System.out.println(value.text()));
+    .forEach(value -> System.out.println(value.textOrThrow()));
 ```
 
 ```ruby
@@ -904,7 +904,7 @@ var compacted =
                 .input("Plan a trip to Kyoto.")
                 .build());
 var input = new ArrayList<ResponseInputItem>();
-for (var item : compacted.output()) {
+for (var item : compacted.outputOrThrow()) {
   input.add(JsonValue.from(item).convert(ResponseInputItem.class));
 }
 input.add(
@@ -922,12 +922,12 @@ client
             .inputOfResponse(input)
             .store(false)
             .build())
-    .output()
+    .outputOrThrow()
     .stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```ruby
@@ -1179,7 +1179,7 @@ static Response compactAndContinue(
                   .inputOfResponseInputItems(input)
                   .build());
   var nextInput = new ArrayList<ResponseInputItem>();
-  for (var item : compacted.output()) {
+  for (var item : compacted.outputOrThrow()) {
     nextInput.add(JsonValue.from(item).convert(ResponseInputItem.class));
   }
   if (hasUpdate) nextInput.add(ResponseInputItem.ofConfigurationUpdate(latest.build()));

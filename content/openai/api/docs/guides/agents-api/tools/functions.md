@@ -143,8 +143,8 @@ var json = new JsonMapper();
 
 var result =
     AgentSessionInputParam.AgentSessionInputToolResult.builder()
-        .turnId(action.turnId())
-        .callId(action.callId());
+        .turnId(action.turnIdOrThrow())
+        .callId(action.callIdOrThrow());
 var arguments = json.valueToTree(action._arguments());
 
 boolean found = arguments.path("customer_id").asText().equals("123");

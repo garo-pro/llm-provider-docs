@@ -321,11 +321,11 @@ var decision =
                         .build())
                 .build());
 
-var answer = decision.answers().get(0);
+var answer = decision.answersOrThrow().get(0);
 if (answer.isRefusal()) {
   System.out.println("Refused: " + answer.asRefusal().name().orElse("visible_damage"));
 } else {
-  System.out.println(answer.asPredicate().probability());
+  System.out.println(answer.asPredicate().probabilityOrThrow());
 }
 ```
 
@@ -664,14 +664,14 @@ var decision =
                         .build())
                 .build());
 
-var answer = decision.answers().get(0);
+var answer = decision.answersOrThrow().get(0);
 if (answer.isRefusal()) {
   System.out.println("Refused: " + answer.asRefusal().name().orElse("department"));
 } else {
   var choice = answer.asChoice();
-  System.out.println(choice.choice().asString());
-  System.out.println(choice.probabilities());
-  System.out.println(choice.confidence());
+  System.out.println(choice.choiceOrThrow().asString());
+  System.out.println(choice.probabilitiesOrThrow());
+  System.out.println(choice.confidenceOrThrow());
 }
 ```
 
@@ -958,14 +958,14 @@ var decision =
                         .build())
                 .build());
 
-var answer = decision.answers().get(0);
+var answer = decision.answersOrThrow().get(0);
 if (answer.isRefusal()) {
   System.out.println("Refused: " + answer.asRefusal().name().orElse("severity"));
 } else {
   var score = answer.asScore();
-  System.out.println(score.score());
-  System.out.println(score.probabilities());
-  System.out.println(score.confidence());
+  System.out.println(score.scoreOrThrow());
+  System.out.println(score.probabilitiesOrThrow());
+  System.out.println(score.confidenceOrThrow());
 }
 ```
 

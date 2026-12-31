@@ -10,7 +10,7 @@ Use the [OpenAI Agents SDK](https://developers.openai.com/api/docs/guides/agents
 
 Use [uv](https://docs.astral.sh/uv/) and Python 3.14 to run the offline tests. The first run installs dependencies. The tests use a scripted model with the real SDK runner, so you can try the workflow without an API key.
 
-If you already have a Cookbook checkout, open [`context_personalization`](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/context_personalization) under `examples/agents_sdk` and run only the last command below. For a new checkout, use Git and run all three commands.
+If you already have a Cookbook checkout, open [`context_personalization`](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/context_personalization) under `examples/agents_sdk` and run only the last command below. For a new checkout, use Git and run all three commands.
 
 ```bash
 git clone --depth 1 https://github.com/openai/openai-cookbook.git
@@ -50,7 +50,7 @@ Keep the trip separate from the profile. That way, you can drop temporary choice
 
 ## Decide what the agent sees
 
-Open [concierge.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/context_personalization/concierge.py) and follow `demo()`. The sample keeps a small profile in memory across trips in the same process. It starts empty each time you run the script.
+Open [concierge.py](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/context_personalization/concierge.py) and follow `demo()`. The sample keeps a small profile in memory across trips in the same process. It starts empty each time you run the script.
 
 1. **Set the defaults.** The application creates a `Traveler` and records two explicit settings, an aisle seat and a standard meal. `Preferences` limits each field to known choices or `None`.
 2. **Apply a temporary change.** A `Trip` carries its own overrides. Before each request, `with_updates()` copies the saved values and replaces only the fields specified for that trip. The original profile stays intact.
@@ -151,7 +151,7 @@ Lima {'seat': None, 'meal': None}
 
 Try changing the Paris override in `demo()` and running the offline tests again. The test checks the defaults sent to the model on each trip, so it can catch an incorrect input even if the scripted model returns the expected answer.
 
-The [tests](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/context_personalization/test_concierge.py) also cover malformed responses, attempts to change saved choices through a prompt, corrections, and separate traveler profiles. A valid suggestion can still be wrong. Confirm any consequential action with the traveler.
+The [tests](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/context_personalization/test_concierge.py) also cover malformed responses, attempts to change saved choices through a prompt, corrections, and separate traveler profiles. A valid suggestion can still be wrong. Confirm any consequential action with the traveler.
 
 For a persistent service, look up the profile using the authenticated account on the server. Keep one traveler's data out of another's session. Give people a way to inspect, correct and delete saved preferences. Define how deletion works for existing sessions, backups and logs. This demo disables SDK tracing and sets `store=False` for model responses. It does not implement a database, authentication or a retention policy.
 

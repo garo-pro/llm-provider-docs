@@ -35,7 +35,7 @@ The last two searches both returned an empty list. Only the customer’s Air fil
 
 ## 2. Keep the customer's choices separate from guesses
 
-In [order_search.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/tool_recovery/order_search.py), the same carrier goes into a different field depending on who chose it.
+In [order_search.py](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/tool_recovery/order_search.py), the same carrier goes into a different field depending on who chose it.
 
 ```python
 from order_search import Search
@@ -69,7 +69,7 @@ In `check_orders`, the agent requires a tool call and disables parallel calls. A
 
 The application reads the Python `Result` from `ToolCallOutputItem`. It requires exactly one invocation and one typed result, so model-generated text can't stand in for a search.
 
-Run the [offline tests](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/tool_recovery/test_order_search.py) from the same directory. They check the three demo results, mixed-account responses, cancellation, and attempts to bypass the tool.
+Run the [offline tests](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/tool_recovery/test_order_search.py) from the same directory. They check the three demo results, mixed-account responses, cancellation, and attempts to bypass the tool.
 
 ```bash
 uv run --no-env-file --python 3.14 --locked python -m unittest discover -s . -p test_order_search.py -v

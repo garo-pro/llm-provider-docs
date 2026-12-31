@@ -400,7 +400,7 @@ var turn =
         .retrieve(
             TurnRetrieveParams.builder()
                 .sessionId(sessionId)
-                .turnId(command.turnId())
+                .turnId(command.turnIdOrThrow())
                 .build());
 System.out.println(turn.subagentId());
 ```

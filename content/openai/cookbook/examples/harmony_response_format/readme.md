@@ -30,7 +30,7 @@ An assistant message also has a channel. Check the channel and recipient togethe
 
 ## Harmony renderer library
 
-Try the [Python example](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/harmony_response_format) to see which tokens belong to the prompt and which belong to the completion. It uses the official [Harmony library](https://github.com/openai/harmony) to render a weather request and parse a tool call and a final answer. The replies and temperature are fixed so you can check the exact result without model weights, a GPU or an API key. The script never contacts a weather service.
+Try the [Python example](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/harmony_response_format) to see which tokens belong to the prompt and which belong to the completion. It uses the official [Harmony library](https://github.com/openai/harmony) to render a weather request and parse a tool call and a final answer. The replies and temperature are fixed so you can check the exact result without model weights, a GPU or an API key. The script never contacts a weather service.
 
 From a Cookbook checkout, use [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python 3.11 through 3.14. In PowerShell, use `.\.venv\Scripts\Activate.ps1` in place of the `source` command below.
 
@@ -47,7 +47,7 @@ python weather.py
 
 The script prints `The temperature in Tokyo is 20 degrees Celsius.` only after both parsers agree on the tool call and the answer.
 
-In [weather.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/harmony_response_format/weather.py), `weather_prompt` defines the weather function and asks for the temperature in Tokyo. Follow the call through `completion_tokens` and `parse_completion`.
+In [weather.py](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/harmony_response_format/weather.py), `weather_prompt` defines the weather function and asks for the temperature in Tokyo. Follow the call through `completion_tokens` and `parse_completion`.
 
 1. `render_conversation_for_completion` ends the prompt with `<|start|>assistant`. A model would start generating after that prefix.
 2. The example uses `render_conversation_for_training` to create a complete sequence from a known reply. It checks the prompt prefix and removes it to get just the new tokens. With a running model, use its generated tokens instead.

@@ -181,7 +181,7 @@ var credential =
                         .token(accessToken)
                         .build())
                 .build());
-System.out.println(credential.id());
+System.out.println(credential.idOrThrow());
 ```
 
 ```ruby
@@ -309,7 +309,7 @@ var session =
                         + "merge_base=MERGE_BASE_SHA, base_tip=BASE_TIP_SHA,\n"
                         + "head=HEAD_SHA, changed_files=1")
                 .build());
-System.out.println(session.id());
+System.out.println(session.idOrThrow());
 ```
 
 ```ruby

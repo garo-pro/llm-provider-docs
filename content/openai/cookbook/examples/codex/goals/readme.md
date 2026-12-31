@@ -22,11 +22,11 @@ If the benchmark is unavailable, ask Codex to name the missing input and say whi
 
 ## Run a goal you can verify
 
-The [exercise](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/codex/goals) uses fixed, synthetic results for four checkout configurations. Your task is to find the **smallest worker count** with p95 latency strictly below 120 ms and no failed correctness tests. The script supplies the measurements. You don't need to run a service or share a real customer workload.
+The [exercise](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/codex/goals) uses fixed, synthetic results for four checkout configurations. Your task is to find the **smallest worker count** with p95 latency strictly below 120 ms and no failed correctness tests. The script supplies the measurements. You don't need to run a service or share a real customer workload.
 
 ### Generate the goal
 
-From the root of a Cookbook checkout, run [checkout.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/codex/goals/checkout.py) with Python 3.14. The script and tests use only the standard library and need no API key or notebook.
+From the root of a Cookbook checkout, run [checkout.py](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/codex/goals/checkout.py) with Python 3.14. The script and tests use only the standard library and need no API key or notebook.
 
 The script prints a single `/goal` command with 80 synthetic request times and each configuration's failed test count. It doesn't start Codex.
 

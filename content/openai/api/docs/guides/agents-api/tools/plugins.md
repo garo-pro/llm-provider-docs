@@ -141,7 +141,7 @@ var result =
                         .capabilityDirectories(List.of("/workspace/plugins/docs-helper"))
                         .build())
                 .build());
-System.out.println(result.id());
+System.out.println(result.idOrThrow());
 ```
 
 ```ruby
@@ -485,7 +485,7 @@ static String uploadPlugin(OpenAIClient client, Path pluginDirectory) throws Exc
                                   .build())
                           .build())
                   .build());
-  return session.id();
+  return session.idOrThrow();
 }
 ```
 

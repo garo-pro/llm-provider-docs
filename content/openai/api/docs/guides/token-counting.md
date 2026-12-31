@@ -92,7 +92,7 @@ var count =
                 .input("Tell me a joke.")
                 .build());
 
-System.out.println(count.inputTokens());
+System.out.println(count.inputTokensOrThrow());
 ```
 
 ```ruby
@@ -227,7 +227,7 @@ var count =
                                 .build())))
                 .build());
 
-System.out.println(count.inputTokens());
+System.out.println(count.inputTokensOrThrow());
 ```
 
 ```ruby
@@ -359,7 +359,7 @@ var count =
                 .instructions("You are a helpful assistant that explains concepts simply.")
                 .build());
 
-System.out.println(count.inputTokens());
+System.out.println(count.inputTokensOrThrow());
 ```
 
 ```ruby
@@ -516,7 +516,7 @@ var count =
                                 .build())))
                 .build());
 
-System.out.println(count.inputTokens());
+System.out.println(count.inputTokensOrThrow());
 ```
 
 ```ruby
@@ -710,7 +710,7 @@ var count =
                         .build())
                 .build());
 
-System.out.println(count.inputTokens());
+System.out.println(count.inputTokensOrThrow());
 ```
 
 ```ruby

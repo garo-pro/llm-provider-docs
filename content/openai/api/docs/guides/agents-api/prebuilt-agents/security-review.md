@@ -181,7 +181,7 @@ var credential =
                         .token(accessToken)
                         .build())
                 .build());
-System.out.println(credential.id());
+System.out.println(credential.idOrThrow());
 ```
 
 ```ruby
@@ -300,7 +300,7 @@ var session =
                     "Review OWNER/REPO PR #123 for security regressions.\n"
                         + "merge_base=MERGE_BASE_SHA, head=HEAD_SHA.")
                 .build());
-System.out.println(session.id());
+System.out.println(session.idOrThrow());
 ```
 
 ```ruby

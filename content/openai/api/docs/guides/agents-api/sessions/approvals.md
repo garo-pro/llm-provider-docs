@@ -258,7 +258,7 @@ var session =
                 .review(SessionCreateParams.Review.AUTO_REVIEW)
                 .input("Run npm install in /workspace.")
                 .build());
-System.out.println(session.id());
+System.out.println(session.idOrThrow());
 ```
 
 ```ruby
@@ -347,7 +347,7 @@ var updatedSession =
                 .sessionId("sess_123")
                 .review(SessionUpdateParams.Review.NONE)
                 .build());
-System.out.println(updatedSession.id());
+System.out.println(updatedSession.idOrThrow());
 ```
 
 ```ruby

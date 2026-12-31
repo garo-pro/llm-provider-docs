@@ -4,18 +4,18 @@
 
 If your project's costs changed yesterday, start with two questions. Did the number of tokens change? Which line items contributed to the total?
 
-The [Python example](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/completions_usage_api/report.py) reads [completions usage](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/completions) and [costs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/costs) over the same two complete UTC days. The usage endpoint reports activity. The costs endpoint reports charges and credits that can include services beyond completions. Keep the two measurements separate when you build a dashboard.
+The [Python example](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/completions_usage_api/report.py) reads [completions usage](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/completions) and [costs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/methods/costs) over the same two complete UTC days. The usage endpoint reports activity. The costs endpoint reports charges and credits that can include services beyond completions. Keep the two measurements separate when you build a dashboard.
 
 ## Inspect a small report
 
-From the root of a Cookbook checkout, run the [usage report](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/completions_usage_api) with Python 3.14 and [uv](https://docs.astral.sh/uv/). The first run installs the pinned Python SDK and reads `sample.json`. You don't need a key.
+From the root of a Cookbook checkout, run the [usage report](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/completions_usage_api) with Python 3.14 and [uv](https://docs.astral.sh/uv/). The first run installs the pinned Python SDK and reads `sample.json`. You don't need a key.
 
 ```bash
 cd examples/completions_usage_api
 uv run --no-env-file --python 3.14 --locked python report.py
 ```
 
-The [synthetic fixture](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/completions_usage_api/sample.json) contains two models and a credit. Its daily totals are easy to check by hand.
+The [synthetic fixture](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/completions_usage_api/sample.json) contains two models and a credit. Its daily totals are easy to check by hand.
 
 | UTC day | Input tokens | Output tokens | USD |
 | --- | ---: | ---: | ---: |

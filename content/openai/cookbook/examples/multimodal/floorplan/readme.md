@@ -20,7 +20,7 @@ Measure each desk's northwest corner in whole feet from the study's northwest co
 
 ## Check a known answer first
 
-From the root of a Cookbook checkout with Python 3.14 and [uv](https://docs.astral.sh/uv/), run the [Python example](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/multimodal/floorplan/evaluate.py). The first run installs the locked packages and scores a fixed proposal without an API key.
+From the root of a Cookbook checkout with Python 3.14 and [uv](https://docs.astral.sh/uv/), run the [Python example](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/multimodal/floorplan/evaluate.py). The first run installs the locked packages and scores a fixed proposal without an API key.
 
 ```bash
 cd examples/multimodal/floorplan
@@ -38,7 +38,7 @@ Try changing the second desk's position in the fixture. Each of these changes te
 | (2, 4) | `desk_b_clearance` | The desk intrudes into the reserved strip. |
 | (3, 2) | Pass | The desks share an edge along y = 2. |
 
-The [tests](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/multimodal/floorplan/test_evaluate.py) include a proposal that misreads the room as larger than it is. Always check placement against the reference dimensions. Using the proposed width to score the proposal would let the model make space for an extra desk by moving a wall.
+The [tests](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/multimodal/floorplan/test_evaluate.py) include a proposal that misreads the room as larger than it is. Always check placement against the reference dimensions. Using the proposed width to score the proposal would let the model make space for an extra desk by moving a wall.
 
 ## Ask the model for a layout
 

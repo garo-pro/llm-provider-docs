@@ -28,8 +28,8 @@ Explore complete applications:
 - [Incident response agent](https://developers.openai.com/cookbook/examples/agents_api/apps/sev_bot/readme): investigate alerts and request approval for recovery actions.
 - [Slack bot](https://developers.openai.com/cookbook/examples/agents_api/apps/slack_bot/readme): investigate requests using connected workplace tools.
 - [Data analyst](https://developers.openai.com/cookbook/examples/agents_api/apps/data_analyst/readme): answer warehouse questions with read-only SQL.
-- Use the [GitHub issue investigator](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_api/apps/github_issues) to reproduce reported bugs and share findings on GitHub.
-- Use the [document reviewer](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_api/apps/document_review) to review documents with policy skills and specialist agents.
+- Use the [GitHub issue investigator](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_api/apps/github_issues) to reproduce reported bugs and share findings on GitHub.
+- Use the [document reviewer](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_api/apps/document_review) to review documents with policy skills and specialist agents.
 
 ## Core concepts
 
@@ -245,7 +245,7 @@ var session =
                     "Research how to connect an MCP server to an OpenAI agent, check for recent"
                         + " updates, and summarize the recommended setup.")
                 .build());
-System.out.println(session.id());
+System.out.println(session.idOrThrow());
 ```
 
 ```ruby

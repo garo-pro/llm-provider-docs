@@ -92,7 +92,7 @@ historyStoreID := history.ID
 ```
 
 ```java
-String historyStoreId = agents.historyStores().create().id();
+String historyStoreId = agents.historyStores().create().idOrThrow();
 ```
 
 ```ruby
@@ -127,7 +127,7 @@ memoryStoreID := memory.ID
 ```
 
 ```java
-String memoryStoreId = agents.memoryStores().create().id();
+String memoryStoreId = agents.memoryStores().create().idOrThrow();
 ```
 
 ```ruby
@@ -680,7 +680,7 @@ var current =
         .memoryStores()
         .notes()
         .retrieve(noteId, NoteRetrieveParams.builder().storeId(memoryStoreId).build());
-long revision = current.revision();
+long revision = current.revisionOrThrow();
 ```
 
 ```ruby
@@ -750,7 +750,7 @@ var updated =
                 .content("Use metric units and Celsius.")
                 .expectedRevision(revision)
                 .build());
-revision = updated.revision();
+revision = updated.revisionOrThrow();
 ```
 
 ```ruby

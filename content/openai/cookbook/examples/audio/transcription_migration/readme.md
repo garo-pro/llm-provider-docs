@@ -4,7 +4,7 @@
 
 Start with two questions. Do you have the entire recording? When does your application need the first words?
 
-A meeting recorder can upload a finished file and still display text as it arrives. A captioning app needs to send audio while someone is speaking. The [Python example](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/audio/transcription_migration) compares both approaches on the same short recording.
+A meeting recorder can upload a finished file and still display text as it arrives. A captioning app needs to send audio while someone is speaking. The [Python example](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/audio/transcription_migration) compares both approaches on the same short recording.
 
 ## Choose a migration path
 
@@ -48,7 +48,7 @@ The comparison has a 90-second timeout. If a request fails, the program exits wi
 
 ## Migrate file uploads
 
-Keep `POST /v1/audio/transcriptions`. In [`transcribe_file`](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/audio/transcription_migration/transcribe.py), the same SDK call handles both file modes.
+Keep `POST /v1/audio/transcriptions`. In [`transcribe_file`](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/audio/transcription_migration/transcribe.py), the same SDK call handles both file modes.
 
 1. Replace the old model ID with `gpt-transcribe` and request JSON.
 2. Replace the old single `language` hint with `languages`, such as `["en", "fr"]` for a bilingual conversation. Send only one of these fields. The sample uses `["en"]`.
@@ -95,7 +95,7 @@ async def transcribe_file(client, wav, *, stream):
     raise RuntimeError("File stream ended before the final transcript.")
 ```
 
-In the [streaming test](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/audio/transcription_migration/test_transcribe.py), the only delta says `draft` and the final event says `final`. The sample returns this result.
+In the [streaming test](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/audio/transcription_migration/test_transcribe.py), the only delta says `draft` and the final event says `final`. The sample returns this result.
 
 ```json
 {"text": "final", "languages": [], "deltas": 1}

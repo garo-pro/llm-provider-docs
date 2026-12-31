@@ -10,7 +10,7 @@ The next draft could cost up to $0.0146. The remaining cent won't cover it. To m
 
 ## Run offline
 
-From the root of an [OpenAI Cookbook checkout](https://github.com/openai/openai-cookbook), run the [Python controller](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/responses/run_budget/controller.py) with a current version of [uv](https://docs.astral.sh/uv/). The first run may download Python 3.14 and the locked dependencies. The example replays a fictional reply and usage data. It needs no API key and sends nothing to a customer.
+From the root of an [OpenAI Cookbook checkout](https://github.com/openai/openai-cookbook), run the [Python controller](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/responses/run_budget/controller.py) with a current version of [uv](https://docs.astral.sh/uv/). The first run may download Python 3.14 and the locked dependencies. The example replays a fictional reply and usage data. It needs no API key and sends nothing to a customer.
 
 ```bash
 cd examples/responses/run_budget
@@ -21,7 +21,7 @@ Look for `"second_request": "blocked"`. The controller reserved $0.0146 for the 
 
 ![The first draft leaves one cent, less than the $0.0146 required for another reservation.](https://developers.openai.com/cookbook/assets/images/per_run_spending_controller/support_ticket.svg)
 
-Now give the ticket exactly enough for the first draft's cost plus the next reservation. Stay in [`examples/responses/run_budget`](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/responses/run_budget).
+Now give the ticket exactly enough for the first draft's cost plus the next reservation. Stay in [`examples/responses/run_budget`](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/responses/run_budget).
 
 ```bash
 uv run --no-env-file --python 3.14 --locked python controller.py --budget-usd 0.0246
@@ -132,7 +132,7 @@ The two drafts have identical inputs, so the controller can reuse the count. If 
 If a request times out, the model may still finish it. Releasing its reservation immediately could let a retry spend the same money again.
 
 - **Known cost.** Validate the model, service tier and usage, then settle the reservation. If the response is incomplete or contains no reply text, record the known cost and stop the run.
-- **Unknown cost.** Keep the reservation pending, block new requests and reconcile usage before retrying. The [concurrency test](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/responses/run_budget/test_controller.py) shows how another request already in flight can still settle.
+- **Unknown cost.** Keep the reservation pending, block new requests and reconcile usage before retrying. The [concurrency test](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/responses/run_budget/test_controller.py) shows how another request already in flight can still settle.
 
 ## Limits and other costs
 

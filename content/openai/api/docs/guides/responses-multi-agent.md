@@ -185,20 +185,23 @@ static String reviewPullRequest(OpenAIClient client, String diff) {
                           .build())
                   .addBeta(ResponseCreateParams.Beta.of("responses_multi_agent=v1"))
                   .build());
-  return response.output().stream()
+  return response.outputOrThrow().stream()
       .flatMap(item -> item.message().stream())
       .filter(
           message ->
-              message.agent().map(agent -> agent.agentName().equals("/root")).orElse(false))
+              message
+                  .agent()
+                  .map(agent -> agent.agentNameOrThrow().equals("/root"))
+                  .orElse(false))
       .filter(
           message ->
               message
                   .phase()
                   .filter(BetaResponseOutputMessage.Phase.FINAL_ANSWER::equals)
                   .isPresent())
-      .flatMap(message -> message.content().stream())
+      .flatMap(message -> message.contentOrThrow().stream())
       .flatMap(content -> content.outputText().stream())
-      .map(text -> text.text())
+      .map(text -> text.textOrThrow())
       .collect(java.util.stream.Collectors.joining());
 }
 ```
@@ -761,33 +764,33 @@ public final class ResponsesMultiAgentHttpStreamingExample {
       var event = events.next();
       if (event.isResponseOutputItemAdded()) {
         var added = event.asResponseOutputItemAdded();
-        JsonNode item = ObjectMappers.jsonMapper().valueToTree(added.item());
+        JsonNode item = ObjectMappers.jsonMapper().valueToTree(added.itemOrThrow());
         itemAgents.put(
             item.path("id").asText(),
             added
                 .agent()
-                .map(agent -> agent.agentName())
+                .map(agent -> agent.agentNameOrThrow())
                 .orElseGet(() -> item.path("agent").path("agent_name").asText(ROOT)));
       } else if (event.isResponseOutputTextDelta()) {
         var delta = event.asResponseOutputTextDelta();
         String agent =
             delta
                 .agent()
-                .map(owner -> owner.agentName())
-                .orElseGet(() -> itemAgents.getOrDefault(delta.itemId(), ROOT));
+                .map(owner -> owner.agentNameOrThrow())
+                .orElseGet(() -> itemAgents.getOrDefault(delta.itemIdOrThrow(), ROOT));
         if (agent.equals(ROOT)) {
-          output.print(delta.delta());
+          output.print(delta.deltaOrThrow());
           output.flush();
         } else {
-          diagnostics.print("[" + agent + "] " + delta.delta());
+          diagnostics.print("[" + agent + "] " + delta.deltaOrThrow());
           diagnostics.flush();
         }
       } else if (event.isResponseCompleted()) {
         if (completedOutput != null) {
           throw new IllegalStateException("Stream completed more than once");
         }
-        var response = event.asResponseCompleted().response();
-        completedOutput = response.output();
+        var response = event.asResponseCompleted().responseOrThrow();
+        completedOutput = response.outputOrThrow();
         diagnostics.println("\nUsage " + response.usage());
       } else if (event.isError() || event.isResponseFailed() || event.isResponseIncomplete()) {
         throw new IllegalStateException("Response stream failed or did not complete");
@@ -813,8 +816,8 @@ public final class ResponsesMultiAgentHttpStreamingExample {
         history.add(
             BetaResponseInputItem.ofFunctionCallOutput(
                 BetaResponseInputItem.FunctionCallOutput.builder()
-                    .callId(call.callId())
-                    .output(processToolCall(call.name(), call.arguments()))
+                    .callId(call.callIdOrThrow())
+                    .output(processToolCall(call.nameOrThrow(), call.argumentsOrThrow()))
                     .build()));
         pending = true;
       }
@@ -1544,15 +1547,18 @@ try (var connection =
           || event.responseIncomplete().isPresent())
         throw new IllegalStateException("Multi-agent response failed: " + event);
       if (event.responseCreated().isPresent())
-        responseId = event.responseCreated().orElseThrow().response().id();
+        responseId = event.responseCreated().orElseThrow().responseOrThrow().idOrThrow();
       if (event.responseOutputItemDone().isPresent()) {
-        var item = event.responseOutputItemDone().orElseThrow().item();
+        var item = event.responseOutputItemDone().orElseThrow().itemOrThrow();
         if (item.functionCall().isPresent()) {
           var call = item.functionCall().orElseThrow();
-          if (responseId == null || !call.name().equals("get_proposal"))
+          if (responseId == null || !call.nameOrThrow().equals("get_proposal"))
             throw new IllegalStateException("Unexpected function call");
           String proposal =
-              ObjectMappers.jsonMapper().readTree(call.arguments()).path("proposal").asText();
+              ObjectMappers.jsonMapper()
+                  .readTree(call.argumentsOrThrow())
+                  .path("proposal")
+                  .asText();
           if (!proposal.equals("alpha") && !proposal.equals("beta"))
             throw new IllegalArgumentException("Unknown proposal");
           String result =
@@ -1569,7 +1575,7 @@ try (var connection =
                       .responseId(responseId)
                       .addInput(
                           BetaResponseInputItem.FunctionCallOutput.builder()
-                              .callId(call.callId())
+                              .callId(call.callIdOrThrow())
                               .output(result)
                               .build())
                       .build()));
@@ -1581,35 +1587,38 @@ try (var connection =
         var failed = event.responseInjectFailed().orElseThrow();
         pending--;
         if (!failed
-            .error()
-            .code()
+            .errorOrThrow()
+            .codeOrThrow()
             .equals(BetaResponseInjectFailedEvent.Error.Code.RESPONSE_ALREADY_COMPLETED))
-          throw new IllegalStateException("Injection failed: " + failed.error());
-        retryInput.addAll(failed.input());
+          throw new IllegalStateException("Injection failed: " + failed.errorOrThrow());
+        retryInput.addAll(failed.inputOrThrow());
       }
       if (pending < 0) throw new IllegalStateException("Unexpected injection acknowledgement");
       if (event.responseCompleted().isPresent())
-        completed = event.responseCompleted().orElseThrow().response();
+        completed = event.responseCompleted().orElseThrow().responseOrThrow();
     }
     if (!retryInput.isEmpty()) {
       input = retryInput;
-      previousResponseId = completed.id();
+      previousResponseId = completed.idOrThrow();
       continue;
     }
-    completed.output().stream()
+    completed.outputOrThrow().stream()
         .flatMap(item -> item.message().stream())
         .filter(
             message ->
-                message.agent().map(agent -> agent.agentName().equals("/root")).orElse(false))
+                message
+                    .agent()
+                    .map(agent -> agent.agentNameOrThrow().equals("/root"))
+                    .orElse(false))
         .filter(
             message ->
                 message
                     .phase()
                     .filter(BetaResponseOutputMessage.Phase.FINAL_ANSWER::equals)
                     .isPresent())
-        .flatMap(message -> message.content().stream())
+        .flatMap(message -> message.contentOrThrow().stream())
         .flatMap(content -> content.outputText().stream())
-        .forEach(text -> System.out.print(text.text()));
+        .forEach(text -> System.out.print(text.textOrThrow()));
     System.out.println();
     break;
   }

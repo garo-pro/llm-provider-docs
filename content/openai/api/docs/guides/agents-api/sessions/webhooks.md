@@ -259,7 +259,7 @@ server.createContext(
                   .agents()
                   .sessions()
                   .retrieve(event.path("data").path("id").asText());
-          System.out.println("session idle event: " + session.id());
+          System.out.println("session idle event: " + session.idOrThrow());
         } else {
           System.out.println(
               "session event: "

@@ -193,7 +193,7 @@ var session =
                                 .build())
                         .build())
                 .build());
-System.out.println("Session ID: " + session.id());
+System.out.println("Session ID: " + session.idOrThrow());
 ```
 
 ```ruby
@@ -428,10 +428,11 @@ static void respondToOriginApproval(
     BufferedReader approvals)
     throws IOException {
   var result =
-      AgentSessionInputComputerUseApprovalRequestResult.builder().requestId(approval.requestId());
-  if (approval.request().browserOriginAccess().isPresent()) {
-    var request = approval.request().browserOriginAccess().get();
-    System.out.printf("Origin: %s%n", request.origin());
+      AgentSessionInputComputerUseApprovalRequestResult.builder()
+          .requestId(approval.requestIdOrThrow());
+  if (approval.requestOrThrow().browserOriginAccess().isPresent()) {
+    var request = approval.requestOrThrow().browserOriginAccess().get();
+    System.out.printf("Origin: %s%n", request.originOrThrow());
     System.out.printf("Reason: %s%n", request.reason().orElse("Not supplied"));
     String decision;
     while (true) {
@@ -448,7 +449,7 @@ static void respondToOriginApproval(
         AgentBrowserOriginAccessParam.builder()
             .decision(AgentBrowserOriginAccessParam.Decision.of(decision))
             .build());
-  } else if (approval.request().browserAuthentication().isPresent()) {
+  } else if (approval.requestOrThrow().browserAuthentication().isPresent()) {
     System.out.printf("Sign-in is outside this public-page task; cancelling the request.%n");
     result.response(AgentBrowserAuthenticationCancelParam.builder().build());
   } else {
@@ -825,7 +826,8 @@ eventLoop:
 var approvals = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
 byte[] lastScreenshot = null;
 var handledRequests = new HashSet<String>();
-try (var events = client.beta().agents().sessions().events().streamStreaming(session.id())) {
+try (var events =
+    client.beta().agents().sessions().events().streamStreaming(session.idOrThrow())) {
   client
       .beta()
       .agents()
@@ -833,7 +835,7 @@ try (var events = client.beta().agents().sessions().events().streamStreaming(ses
       .events()
       .create(
           EventCreateParams.builder()
-              .sessionId(session.id())
+              .sessionId(session.idOrThrow())
               .addEvent(
                   AgentSessionInputParam.AgentSessionInputMessage.builder()
                       .addInput(
@@ -850,40 +852,46 @@ try (var events = client.beta().agents().sessions().events().streamStreaming(ses
   while (iterator.hasNext()) {
     var event = iterator.next();
     if (event.requiresAction().isPresent()) {
-      var current = client.beta().agents().sessions().retrieve(session.id());
-      for (var action : current.requiredActions()) {
+      var current = client.beta().agents().sessions().retrieve(session.idOrThrow());
+      for (var action : current.requiredActionsOrThrow()) {
         if (action.computerUseApprovalRequest().isEmpty()) continue;
         var approval = action.computerUseApprovalRequest().get();
-        if (!handledRequests.contains(approval.requestId())) {
-          respondToOriginApproval(client, session.id(), approval, approvals);
-          handledRequests.add(approval.requestId());
+        if (!handledRequests.contains(approval.requestIdOrThrow())) {
+          respondToOriginApproval(client, session.idOrThrow(), approval, approvals);
+          handledRequests.add(approval.requestIdOrThrow());
         }
       }
     }
     // Preserve streamed screenshots; retrieved history may omit image bytes.
     if (event.turnItemDone().isPresent()
-        && event.turnItemDone().get().item().computerUseCall().isPresent()) {
-      var activity = event.turnItemDone().get().item().computerUseCall().get();
+        && event.turnItemDone().get().itemOrThrow().computerUseCall().isPresent()) {
+      var activity = event.turnItemDone().get().itemOrThrow().computerUseCall().get();
       var output = activity.output();
       if (output.isPresent()) {
-        String imageUrl = output.get().imageUrl();
+        String imageUrl = output.get().imageUrlOrThrow();
         String prefix = "data:image/jpeg;base64,";
         if (imageUrl.startsWith(prefix)) {
           lastScreenshot = Base64.getDecoder().decode(imageUrl.substring(prefix.length()));
         }
       }
     }
-    event.turnOutputTextDone().ifPresent(text -> System.out.println(text.text()));
-    if (event.turnCompleted().filter(e -> e.turn().subagentId().isEmpty()).isPresent()) {
+    event.turnOutputTextDone().ifPresent(text -> System.out.println(text.textOrThrow()));
+    if (event
+        .turnCompleted()
+        .filter(e -> e.turnOrThrow().subagentId().isEmpty())
+        .isPresent()) {
       completed = true;
       break;
     }
-    if (event.turnFailed().filter(e -> e.turn().subagentId().isEmpty()).isPresent()
-        || event.turnCancelled().filter(e -> e.turn().subagentId().isEmpty()).isPresent()) {
+    if (event.turnFailed().filter(e -> e.turnOrThrow().subagentId().isEmpty()).isPresent()
+        || event
+            .turnCancelled()
+            .filter(e -> e.turnOrThrow().subagentId().isEmpty())
+            .isPresent()) {
       throw new IllegalStateException("Browser task failed or was cancelled.");
     }
     if (event.error().isPresent()) {
-      throw new IllegalStateException(event.error().get().error().message());
+      throw new IllegalStateException(event.error().get().errorOrThrow().messageOrThrow());
     }
     if (event.failed().isPresent() || event.environmentFailed().isPresent()) {
       throw new IllegalStateException("The browser session failed.");
@@ -1134,14 +1142,15 @@ var items =
         .items()
         .list(
             ItemListParams.builder()
-                .sessionId(session.id())
+                .sessionId(session.idOrThrow())
                 .order(ItemListParams.Order.ASC)
                 .limit(100L)
                 .build());
 for (var item : items.autoPager()) {
   if (item.computerUseCall().isEmpty()) continue;
   var activity = item.computerUseCall().get();
-  System.out.println(activity.title().orElse("Browser activity") + " " + activity.status());
+  System.out.println(
+      activity.title().orElse("Browser activity") + " " + activity.statusOrThrow());
 }
 if (lastScreenshot != null) {
   var screenshotPath = Files.createTempFile("browser-screenshot-", ".jpg");
@@ -1860,10 +1869,11 @@ static void respondToComputerUseApproval(
   if (console == null)
     throw new IllegalStateException("Run this example in an interactive terminal.");
   var result =
-      AgentSessionInputComputerUseApprovalRequestResult.builder().requestId(approval.requestId());
-  if (approval.request().browserOriginAccess().isPresent()) {
-    var request = approval.request().browserOriginAccess().get();
-    console.printf("Origin: %s%n", request.origin());
+      AgentSessionInputComputerUseApprovalRequestResult.builder()
+          .requestId(approval.requestIdOrThrow());
+  if (approval.requestOrThrow().browserOriginAccess().isPresent()) {
+    var request = approval.requestOrThrow().browserOriginAccess().get();
+    console.printf("Origin: %s%n", request.originOrThrow());
     console.printf("Reason: %s%n", request.reason().orElse("Not supplied"));
     String decision;
     while (true) {
@@ -1879,27 +1889,27 @@ static void respondToComputerUseApproval(
         AgentBrowserOriginAccessParam.builder()
             .decision(AgentBrowserOriginAccessParam.Decision.of(decision))
             .build());
-  } else if (approval.request().browserAuthentication().isPresent()) {
-    var challenge = approval.request().browserAuthentication().get();
+  } else if (approval.requestOrThrow().browserAuthentication().isPresent()) {
+    var challenge = approval.requestOrThrow().browserAuthentication().get();
     console.printf("%s%n", challenge.reason().orElse("The agent needs you to sign in."));
     console.printf(
         "Credential origin: %s%n", challenge.credentialOrigin().orElse("Not supplied"));
     String consent = console.readLine("Have you verified the sign-in destination? [y/N] ");
     if (consent == null
         || !List.of("y", "yes").contains(consent.strip().toLowerCase(java.util.Locale.ROOT))) {
-      cancelAuthentication(client, sessionId, approval.requestId());
+      cancelAuthentication(client, sessionId, approval.requestIdOrThrow());
       return;
     }
     var response = AgentBrowserAuthenticationSubmitParam.builder().fields(List.of());
-    var activeFields = challenge.fields();
-    if (!challenge.options().isEmpty()) {
-      for (int i = 0; i < challenge.options().size(); i++) {
-        console.printf("%d. %s%n", i + 1, challenge.options().get(i).label());
+    var activeFields = challenge.fieldsOrThrow();
+    if (!challenge.optionsOrThrow().isEmpty()) {
+      for (int i = 0; i < challenge.optionsOrThrow().size(); i++) {
+        console.printf("%d. %s%n", i + 1, challenge.optionsOrThrow().get(i).labelOrThrow());
       }
       while (true) {
         String choice = console.readLine("Choose a sign-in method, or enter cancel: ");
         if (choice == null || choice.strip().equalsIgnoreCase("cancel")) {
-          cancelAuthentication(client, sessionId, approval.requestId());
+          cancelAuthentication(client, sessionId, approval.requestIdOrThrow());
           return;
         }
         int index;
@@ -1909,15 +1919,15 @@ static void respondToComputerUseApproval(
           console.printf("Enter a method number from the list, or cancel.%n");
           continue;
         }
-        if (index < 0 || index >= challenge.options().size()) {
+        if (index < 0 || index >= challenge.optionsOrThrow().size()) {
           console.printf("Enter a method number from the list, or cancel.%n");
           continue;
         }
-        var option = challenge.options().get(index);
-        response.selectedOption(option.id());
+        var option = challenge.optionsOrThrow().get(index);
+        response.selectedOption(option.idOrThrow());
         activeFields =
-            challenge.fields().stream()
-                .filter(field -> option.fieldIds().contains(field.id()))
+            challenge.fieldsOrThrow().stream()
+                .filter(field -> option.fieldIdsOrThrow().contains(field.idOrThrow()))
                 .toList();
         break;
       }
@@ -1928,43 +1938,44 @@ static void respondToComputerUseApproval(
         while (true) {
           String choice =
               console.readLine(
-                  field.required()
+                  field.requiredOrThrow()
                       ? "%s [enter/cancel; default enter]: "
                       : "%s [enter/skip/cancel; default skip]: ",
-                  field.label());
+                  field.labelOrThrow());
           if (choice == null || choice.strip().equalsIgnoreCase("cancel")) {
-            cancelAuthentication(client, sessionId, approval.requestId());
+            cancelAuthentication(client, sessionId, approval.requestIdOrThrow());
             return;
           }
           choice = choice.strip().toLowerCase(java.util.Locale.ROOT);
-          if (choice.isEmpty()) choice = field.required() ? "enter" : "skip";
-          if (choice.equals("skip") && !field.required()) break;
+          if (choice.isEmpty()) choice = field.requiredOrThrow() ? "enter" : "skip";
+          if (choice.equals("skip") && !field.requiredOrThrow()) break;
           if (!choice.equals("enter")) {
             console.printf("Choose one of the displayed options.%n");
             continue;
           }
-          char[] characters = console.readPassword("%s: ", field.label());
+          char[] characters = console.readPassword("%s: ", field.labelOrThrow());
           if (characters == null) {
-            cancelAuthentication(client, sessionId, approval.requestId());
+            cancelAuthentication(client, sessionId, approval.requestIdOrThrow());
             return;
           }
           String value = new String(characters);
           Arrays.fill(characters, '\0');
           if (value.isEmpty()) {
-            if (!field.required()) break;
+            if (!field.requiredOrThrow()) break;
             console.printf("This field is required.%n");
             continue;
           }
           response.addField(
               AgentBrowserAuthenticationSubmitParam.Field.builder()
-                  .fieldId(field.id())
+                  .fieldId(field.idOrThrow())
                   .value(value)
                   .build());
           fieldsSubmitted++;
           break;
         }
       }
-      if (!challenge.options().isEmpty() || activeFields.isEmpty() || fieldsSubmitted > 0) break;
+      if (!challenge.optionsOrThrow().isEmpty() || activeFields.isEmpty() || fieldsSubmitted > 0)
+        break;
       console.printf("Enter at least one field to submit this form, or cancel.%n");
     }
     result.response(response.build());
@@ -2470,10 +2481,11 @@ var session =
                                 .build())
                         .build())
                 .build());
-System.out.println("Session ID: " + session.id());
+System.out.println("Session ID: " + session.idOrThrow());
 var handledRequests = new HashSet<String>();
 try {
-  try (var events = client.beta().agents().sessions().events().streamStreaming(session.id())) {
+  try (var events =
+      client.beta().agents().sessions().events().streamStreaming(session.idOrThrow())) {
     client
         .beta()
         .agents()
@@ -2481,7 +2493,7 @@ try {
         .events()
         .create(
             EventCreateParams.builder()
-                .sessionId(session.id())
+                .sessionId(session.idOrThrow())
                 .addEvent(
                     AgentSessionInputParam.AgentSessionInputMessage.builder()
                         .addInput(
@@ -2500,27 +2512,33 @@ try {
     while (iterator.hasNext()) {
       var event = iterator.next();
       if (event.requiresAction().isPresent()) {
-        var current = client.beta().agents().sessions().retrieve(session.id());
-        for (var action : current.requiredActions()) {
+        var current = client.beta().agents().sessions().retrieve(session.idOrThrow());
+        for (var action : current.requiredActionsOrThrow()) {
           if (action.computerUseApprovalRequest().isEmpty()) continue;
           var approval = action.computerUseApprovalRequest().get();
-          if (!handledRequests.contains(approval.requestId())) {
-            respondToComputerUseApproval(client, session.id(), approval);
-            handledRequests.add(approval.requestId());
+          if (!handledRequests.contains(approval.requestIdOrThrow())) {
+            respondToComputerUseApproval(client, session.idOrThrow(), approval);
+            handledRequests.add(approval.requestIdOrThrow());
           }
         }
       }
-      event.turnOutputTextDone().ifPresent(text -> System.out.println(text.text()));
-      if (event.turnCompleted().filter(e -> e.turn().subagentId().isEmpty()).isPresent()) {
+      event.turnOutputTextDone().ifPresent(text -> System.out.println(text.textOrThrow()));
+      if (event
+          .turnCompleted()
+          .filter(e -> e.turnOrThrow().subagentId().isEmpty())
+          .isPresent()) {
         completed = true;
         break;
       }
-      if (event.turnFailed().filter(e -> e.turn().subagentId().isEmpty()).isPresent()
-          || event.turnCancelled().filter(e -> e.turn().subagentId().isEmpty()).isPresent()) {
+      if (event.turnFailed().filter(e -> e.turnOrThrow().subagentId().isEmpty()).isPresent()
+          || event
+              .turnCancelled()
+              .filter(e -> e.turnOrThrow().subagentId().isEmpty())
+              .isPresent()) {
         throw new IllegalStateException("Browser task failed or was cancelled.");
       }
       if (event.error().isPresent()) {
-        throw new IllegalStateException(event.error().get().error().message());
+        throw new IllegalStateException(event.error().get().errorOrThrow().messageOrThrow());
       }
       if (event.failed().isPresent() || event.environmentFailed().isPresent()) {
         throw new IllegalStateException("The browser session failed.");
@@ -2533,10 +2551,10 @@ try {
     System.err.printf(
         "Session %s was kept. Retrieve it and check pending actions before sending anything"
             + " again.%n",
-        session.id());
+        session.idOrThrow());
     throw error;
   }
-  client.beta().agents().sessions().delete(session.id());
+  client.beta().agents().sessions().delete(session.idOrThrow());
 } finally {
   client.close();
 }
@@ -2761,7 +2779,7 @@ defer func() {
 ```
 
 ```java
-client.beta().agents().sessions().delete(session.id());
+client.beta().agents().sessions().delete(session.idOrThrow());
 ```
 
 ```ruby

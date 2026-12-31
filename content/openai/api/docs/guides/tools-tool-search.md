@@ -1088,7 +1088,7 @@ var result =
                 .environmentNone()
                 .input("Look up account 42.")
                 .build());
-System.out.println(result.id());
+System.out.println(result.idOrThrow());
 ```
 
 ```ruby

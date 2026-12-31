@@ -177,7 +177,7 @@ Add the OpenAI Java SDK to your project's `pom.xml`.
 <dependency>
   <groupId>com.openai</groupId>
   <artifactId>openai-java</artifactId>
-  <version>5.12.1</version>
+  <version>5.13.0</version>
 </dependency>
 ```
 

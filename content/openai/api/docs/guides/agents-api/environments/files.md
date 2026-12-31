@@ -198,12 +198,13 @@ static void downloadArtifact(
   var artifacts = client.beta().agents().sessions().artifacts();
   for (var artifact :
       artifacts.list(ArtifactListParams.builder().sessionId(sessionId).build()).autoPager()) {
-    if (!artifact.turnId().equals(turnId) || !artifact.path().equals(path)) continue;
+    if (!artifact.turnIdOrThrow().equals(turnId) || !artifact.pathOrThrow().equals(path))
+      continue;
     try (var content =
         artifacts.content(
             ArtifactContentParams.builder()
                 .sessionId(sessionId)
-                .artifactId(artifact.id())
+                .artifactId(artifact.idOrThrow())
                 .build())) {
       Files.copy(content.body(), destination, StandardCopyOption.REPLACE_EXISTING);
     }

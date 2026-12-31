@@ -8,7 +8,7 @@ This exercise uses the [Responses API](https://developers.openai.com/api/docs/gu
 
 ## Start with one question
 
-The [Python example](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/prompting/personalities/compare.py) uses this fictional policy and question.
+The [Python example](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/prompting/personalities/compare.py) uses this fictional policy and question.
 
 > Our fictional travel policy says meals are reimbursed up to $75 per day and require itemized receipts. My only meal today cost $82. How much can I claim, what should I submit, and when will I be paid?
 
@@ -44,14 +44,14 @@ In this excerpt, `client` is the OpenAI client and `style` is one entry from the
 
 ### Preview without API access
 
-Use Python 3.14 and [uv](https://docs.astral.sh/uv/) to preview the question and prompts without an API key. Run the [personality comparison](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/prompting/personalities) from the root of a Cookbook checkout. The first run may download packages. The script uses the OpenAI Python SDK and the standard library.
+Use Python 3.14 and [uv](https://docs.astral.sh/uv/) to preview the question and prompts without an API key. Run the [personality comparison](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/prompting/personalities) from the root of a Cookbook checkout. The first run may download packages. The script uses the OpenAI Python SDK and the standard library.
 
 ```bash
 cd examples/prompting/personalities
 uv run --no-env-file --python 3.14 --locked python compare.py
 ```
 
-The preview prints the input, shared instructions and style prompts. To check that only the instructions vary across requests, run the [offline tests](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/prompting/personalities/test_compare.py) from the same directory. They use a fake client. Look for `OK` at the end of the test run.
+The preview prints the input, shared instructions and style prompts. To check that only the instructions vary across requests, run the [offline tests](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/prompting/personalities/test_compare.py) from the same directory. They use a fake client. Look for `OK` at the end of the test run.
 
 ```bash
 uv run --no-env-file --python 3.14 --locked python -m unittest discover -s . -p test_compare.py -v

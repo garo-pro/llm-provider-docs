@@ -368,14 +368,14 @@ while (response.status().filter(ResponseStatus.QUEUED::equals).isPresent()
     || response.status().filter(ResponseStatus.IN_PROGRESS::equals).isPresent()) {
   System.out.println("Current status: " + response.status().orElseThrow());
   Thread.sleep(1000);
-  response = client.responses().retrieve(response.id());
+  response = client.responses().retrieve(response.idOrThrow());
 }
 System.out.println("Final status: " + response.status().orElseThrow());
-response.output().stream()
+response.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -714,7 +714,7 @@ try (StreamResponse<ResponseStreamEvent> stream =
                 .created()
                 .ifPresent(
                     created -> {
-                      responseId.set(created.response().id());
+                      responseId.set(created.responseOrThrow().idOrThrow());
                       System.out.println("response.created");
                     });
             event
@@ -765,7 +765,9 @@ if (!streamCompleted.get()) {
                   || event.error().isPresent()) {
                 throw new IllegalStateException("Resumed response did not complete");
               }
-              event.outputTextDelta().ifPresent(delta -> System.out.println(delta.delta()));
+              event
+                  .outputTextDelta()
+                  .ifPresent(delta -> System.out.println(delta.deltaOrThrow()));
               event.completed().ifPresent(completed -> streamCompleted.set(true));
             });
   }

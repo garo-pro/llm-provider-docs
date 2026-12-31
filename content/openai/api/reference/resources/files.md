@@ -35,13 +35,12 @@ total. There is no organization-wide storage limit. Uploads to this
 endpoint are rate-limited to 1,000 requests per minute per authenticated
 user.
 
-- The Assistants API supports files up to 2 million tokens and of specific
-  file types. See the [Assistants Tools guide](/api/docs/guides/tools) for
-  details.
-- The Fine-tuning API only supports `.jsonl` files. The input also has
-  certain required formats for fine-tuning
-  [chat](/api/docs/guides/supervised-fine-tuning#formatting-your-data) or
-  [completions](/api/docs/guides/supervised-fine-tuning#formatting-your-data) models.
+- To use a PDF as [file input](/api/docs/guides/file-inputs) in the
+  Responses API, set `purpose` to `user_data`. Pass the returned `id` as
+  the `file_id` of an `input_file` content item.
+  By default, `user_data` files persist until deleted. Set `expires_after`
+  to delete the file automatically after a specified interval.
+- Uploads with the legacy `fine-tune` purpose require a `.jsonl` file.
 - The Batch API only supports `.jsonl` files up to 200 MB in size. The input
   also has a specific required
   [format](/api/docs/guides/batch#1-prepare-your-batch-file).
@@ -65,14 +64,9 @@ Content type: `multipart/form-data`
 
 - `purpose: "assistants" or "batch" or "fine-tune" or 3 more`
 
-  The intended purpose of the uploaded file. One of:
-
-  - `assistants`: Used in the Assistants API
-  - `batch`: Used in the Batch API
-  - `fine-tune`: Used for fine-tuning
-  - `vision`: Images used for vision fine-tuning
-  - `user_data`: Flexible file type for any purpose
-  - `evals`: Used for eval data sets
+  The intended purpose of the uploaded file. Use `user_data` for
+  [file inputs](/api/docs/guides/file-inputs) and `batch` for
+  [Batch API](/api/docs/guides/batch) input files.
 
   - `"assistants"`
 
@@ -179,8 +173,8 @@ Content type: `multipart/form-data`
 ```http
 curl https://api.openai.com/v1/files \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -F purpose="fine-tune" \
-  -F file="@mydata.jsonl" \
+  -F purpose="user_data" \
+  -F file="@salesOverview.pdf" \
   -F 'expires_after[anchor]=created_at' \
   -F 'expires_after[seconds]=2592000'
 ```
@@ -194,8 +188,8 @@ curl https://api.openai.com/v1/files \
   "bytes": 120000,
   "created_at": 1677610602,
   "expires_at": 1680202602,
-  "filename": "mydata.jsonl",
-  "purpose": "fine-tune",
+  "filename": "salesOverview.pdf",
+  "purpose": "user_data",
   "status": "processed"
 }
 ```
@@ -364,11 +358,11 @@ curl https://api.openai.com/v1/files \
     {
       "id": "file-abc123",
       "object": "file",
-      "bytes": 175,
-      "created_at": 1613677385,
-      "expires_at": 1677614202,
+      "bytes": 120000,
+      "created_at": 1677610602,
+      "expires_at": 1680202602,
       "filename": "salesOverview.pdf",
-      "purpose": "assistants",
+      "purpose": "user_data",
       "status": "processed"
     },
     {
@@ -488,8 +482,8 @@ curl https://api.openai.com/v1/files/file-abc123 \
   "bytes": 120000,
   "created_at": 1677610602,
   "expires_at": 1680202602,
-  "filename": "mydata.jsonl",
-  "purpose": "fine-tune",
+  "filename": "salesOverview.pdf",
+  "purpose": "user_data",
   "status": "processed"
 }
 ```

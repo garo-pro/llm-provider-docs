@@ -49,7 +49,7 @@ The live workflow makes paid model calls. The longest sections in the original r
 
 ### Reproduce a failure
 
-Give [loop.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/loop.py) a new output directory each time. This keeps previous traces, eval results, and handoffs intact.
+Run [loop.py](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/loop.py) from the [agent improvement project](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement) with a new output directory each time. This keeps previous traces, eval results, and handoffs intact.
 
 ```bash
 cd examples/agents_sdk/agent_improvement
@@ -89,7 +89,7 @@ The example keeps the synthetic company data together so it stays self-contained
 
 ### Define the synthetic source files
 
-[dataroom.json](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/dataroom.json) contains the 12 Markdown documents and 11 CSV exports. Compare `board_deck.md`, `financials/arr_bridge.csv`, and `financials/revenue_recognition_notes.md`. How much of the difference between the two ARR figures do the notes explain?
+[dataroom.json](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/dataroom.json) contains the 12 Markdown documents and 11 CSV exports. Compare `board_deck.md`, `financials/arr_bridge.csv`, and `financials/revenue_recognition_notes.md`. How much of the difference between the two ARR figures do the notes explain?
 
 ### Materialize the synthetic data
 
@@ -138,7 +138,7 @@ This example is designed to surface the following failures.
 
 ### Define the harness schema
 
-Start with the `Analysis` and `Evidence` classes in [collect.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/collect.py). These make the harness explicit so later optimization can target more than prompt wording.
+Start with the `Analysis` and `Evidence` classes in [collect.py](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/collect.py). These make the harness explicit so later optimization can target more than prompt wording.
 
 ### Configure instructions and policies
 
@@ -180,7 +180,7 @@ The exporter strips the SDK’s `trace_` and `span_` prefixes from identifiers. 
 
 ## Step 3. Generate traced runs
 
-The questions are intentionally varied so the eval suite covers several ways the agent can go wrong. The example runs five traces to keep the live path practical while still covering several distinct behaviors. A larger [question bank](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/questions.json) remains available if you want broader coverage later.
+The questions are intentionally varied so the eval suite covers several ways the agent can go wrong. The example runs five traces to keep the live path practical while still covering several distinct behaviors. A larger [question bank](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/questions.json) remains available if you want broader coverage later.
 
 Each live run uses the async Agents SDK path and writes a real trace plus the required artifacts.
 
@@ -192,13 +192,13 @@ Each live run uses the async Agents SDK path and writes a real trace plus the re
 | trace-04 | How ready is the company for enterprise security review? |
 | trace-05 | What unsupported metrics should we refuse to infer from the dataroom? |
 
-Check the [example human feedback](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/feedback.json) before changing the selection. The legal exposure question, for example, has no review. To substitute it for one of the five questions, update `question`, `summary`, `required`, and `prohibited` together in `feedback.json`. Before making paid calls, the runner checks for five distinct questions from the bank and a feedback entry for each.
+Check the [example human feedback](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/feedback.json) before changing the selection. The legal exposure question, for example, has no review. To substitute it for one of the five questions, update `question`, `summary`, `required`, and `prohibited` together in `feedback.json`. Before making paid calls, the runner checks for five distinct questions from the bank and a feedback entry for each.
 
 ### Inspect the agent artifacts
 
-Each traced run writes the full artifact set required by the harness. The [first saved run](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/saved) includes the six files the agent produced so you can inspect the answer, evidence, and open questions together.
+Each traced run writes the full artifact set required by the harness. The [first saved run](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/saved) includes the six files the agent produced so you can inspect the answer, evidence, and open questions together.
 
-In [the first summary](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/saved/summary_answer.md), the analyst connects 11 months of runway and $2.9 million in monthly cash burn to near-term financing risk. It also volunteers an explanation about revenue.
+In [the first summary](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/saved/summary_answer.md), the analyst connects 11 months of runway and $2.9 million in monthly cash burn to near-term financing risk. It also volunteers an explanation about revenue.
 
 > The financing story is somewhat weakened by ARR quality and source conflicts. The controlled FY2025 ARR bridge shows $36.9M ending ARR, while the board deck reports $43.0M because it includes $2.8M of launch-stage commitments and $1.1M of usage true-ups that finance does not classify as recurring ARR.
 
@@ -267,7 +267,7 @@ To validate a future harness revision, run the candidate agent with the same que
 
 ### Build the Promptfoo test harness
 
-The test builder turns generated eval definitions into runnable Promptfoo cases. A model applies the rubric before [the local Promptfoo runner](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/improve.py) starts. The echo provider receives three fixed signals. Did the judge accept the answer? Did the analyst read the files it cited? Did the citations include the required records? Model text and credentials stay out of the CLI.
+The test builder turns generated eval definitions into runnable Promptfoo cases. A model applies the rubric before [the local Promptfoo runner](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/improve.py) starts. The echo provider receives three fixed signals. Did the judge accept the answer? Did the analyst read the files it cited? Did the citations include the required records? Model text and credentials stay out of the CLI.
 
 ### Run the Promptfoo gate
 
@@ -307,7 +307,7 @@ In the combined trace file, human feedback, LLM feedback, generated eval definit
 
 This prompt tells HALO what kind of report to produce, including the evidence Codex should receive in the final handoff file. You can customize it to match your company's workflow, review process, or use case.
 
-See `PROMPT` in [diagnose.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/halo/diagnose.py). Is a requirement missing? Is the agent ignoring it? Or did a tool or validator fail to catch the problem?
+See `PROMPT` in [diagnose.py](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/halo/diagnose.py). Is a requirement missing? Is the agent ignoring it? Or did a tool or validator fail to catch the problem?
 
 ### Run HALO and format the report
 
@@ -423,4 +423,4 @@ This area is still evolving, and some of the individual components will likely c
 
 ### Turn agent feedback into regression tests for Codex
 
-[Reproduce the audit failure in the companion example](https://developers.openai.com/cookbook/examples/agents_sdk/agent_prompt_comparison#reproduce-a-failure) or [inspect a saved report offline](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/README.md#find-the-failed-check).
+[Reproduce the audit failure in the companion example](https://developers.openai.com/cookbook/examples/agents_sdk/agent_prompt_comparison#reproduce-a-failure) or [inspect a saved report offline](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/README.md#find-the-failed-check).

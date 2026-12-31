@@ -114,11 +114,11 @@ ResponseCreateParams params =
         .reasoning(Reasoning.builder().effort(ReasoningEffort.LOW).build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -435,11 +435,11 @@ if (response.status().filter(ResponseStatus.INCOMPLETE::equals).isPresent()
         .filter(Response.IncompleteDetails.Reason.MAX_OUTPUT_TOKENS::equals)
         .isPresent()) {
   System.out.println("Ran out of tokens");
-  response.output().stream()
+  response.outputOrThrow().stream()
       .flatMap(item -> item.message().stream())
-      .flatMap(message -> message.content().stream())
+      .flatMap(message -> message.contentOrThrow().stream())
       .flatMap(content -> content.outputText().stream())
-      .forEach(text -> System.out.println("Partial output: " + text.text()));
+      .forEach(text -> System.out.println("Partial output: " + text.textOrThrow()));
 }
 ```
 
@@ -667,17 +667,17 @@ var second =
             ResponseCreateParams.builder()
                 .model("gpt-6.1-sol")
                 .input("Now patch the bug and explain the change.")
-                .previousResponseId(first.id())
+                .previousResponseId(first.idOrThrow())
                 .reasoning(
                     Reasoning.builder()
                         .putAdditionalProperty("context", JsonValue.from("all_turns"))
                         .build())
                 .build());
-second.output().stream()
+second.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -916,7 +916,7 @@ var first =
                         .putAdditionalProperty("context", JsonValue.from("current_turn"))
                         .build())
                 .build());
-first.output().stream()
+first.outputOrThrow().stream()
     .map(item -> JsonValue.from(item).convert(ResponseInputItem.class))
     .forEach(history::add);
 history.add(
@@ -938,12 +938,12 @@ client
                     .putAdditionalProperty("context", JsonValue.from("all_turns"))
                     .build())
             .build())
-    .output()
+    .outputOrThrow()
     .stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -1166,7 +1166,7 @@ Response response =
         .create(
             ResponseCreateParams.builder()
                 .model("gpt-6-astra")
-                .previousResponseId(first.id())
+                .previousResponseId(first.idOrThrow())
                 // Keep the original request-level setting; the item updates the conversation.
                 .reasoning(Reasoning.builder().effort(ReasoningEffort.LOW).build())
                 .inputOfResponse(
@@ -1185,11 +1185,11 @@ Response response =
                                     "Analyze the failure modes and propose rollback steps.")
                                 .build())))
                 .build());
-response.output().stream()
+response.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```ruby
@@ -1594,11 +1594,11 @@ ResponseCreateParams params =
                         .build())))
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```ruby
@@ -1809,11 +1809,11 @@ String prompt =
 ResponseCreateParams params =
     ResponseCreateParams.builder().model("gpt-6.3-astra").input(prompt).build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 
@@ -2009,11 +2009,11 @@ String prompt =
 ResponseCreateParams params =
     ResponseCreateParams.builder().model("gpt-6.3-astra").input(prompt).build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 
@@ -2163,11 +2163,11 @@ String prompt =
 ResponseCreateParams params =
     ResponseCreateParams.builder().model("gpt-6.3-astra").input(prompt).build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 

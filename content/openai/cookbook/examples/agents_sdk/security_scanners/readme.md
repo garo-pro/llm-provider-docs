@@ -10,7 +10,7 @@ Use the [Agents SDK](https://developers.openai.com/api/docs/guides/agents/guardr
 
 ## Run both scanners offline
 
-Use Python 3.14, [uv](https://docs.astral.sh/uv/), and a local checkout of the [Cookbook](https://github.com/openai/openai-cookbook). On macOS or Linux, start at the root of the checkout. Keep the [runner](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/security_scanners/review.py) and [evidence module](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/security_scanners/evidence.py) together in the [example directory](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/security_scanners).
+Use Python 3.14, [uv](https://docs.astral.sh/uv/), and a local checkout of the [Cookbook](https://github.com/openai/openai-cookbook). On macOS or Linux, start at the root of the checkout. Keep the [runner](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/security_scanners/review.py) and [evidence module](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/security_scanners/evidence.py) together in the [example directory](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/security_scanners).
 
 ```bash
 cd examples/agents_sdk/security_scanners
@@ -108,7 +108,7 @@ uv run --no-env-file --project ../../../ci --locked ruff check --select E4,E7,E9
 uv run --no-env-file --project ../../../ci --locked ruff format --check .
 ```
 
-Look for `OK` at the end of the test run. The [tests](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/security_scanners/test_review.py) include scanner failures, digest drift, invalid references, reviewer disagreement, credential isolation and the real local scanner commands.
+Look for `OK` at the end of the test run. The [tests](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/security_scanners/test_review.py) include scanner failures, digest drift, invalid references, reviewer disagreement, credential isolation and the real local scanner commands.
 
 ## Maintain the example
 

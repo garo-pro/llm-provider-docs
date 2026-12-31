@@ -181,7 +181,7 @@ var credential =
                         .token(accessToken)
                         .build())
                 .build());
-System.out.println(credential.id());
+System.out.println(credential.idOrThrow());
 ```
 
 ```ruby
@@ -300,7 +300,7 @@ var session =
                     "Diagnose GitHub Actions run ID 123456789 in OWNER/REPO."
                         + " Compare the failures with earlier runs of the same workflow.")
                 .build());
-System.out.println(session.id());
+System.out.println(session.idOrThrow());
 ```
 
 ```ruby

@@ -341,7 +341,7 @@ try (var events =
         .sessions()
         .createStreaming(
             SessionCreateParams.builder()
-                .agentId(agent.id())
+                .agentId(agent.idOrThrow())
                 .environmentNone()
                 .input(
                     "I am meeting with Pied Piper (example.com) about our customer-support software at "
@@ -466,16 +466,16 @@ if item.Type == "function_call" && item.Name == "request_user_input_async" {
 ```
 
 ```java
-event.created().ifPresent(created -> sessionId = created.session().id());
+event.created().ifPresent(created -> sessionId = created.sessionOrThrow().idOrThrow());
 if (event.turnItemDone().isPresent()) {
-  var item = event.turnItemDone().get().item();
+  var item = event.turnItemDone().get().itemOrThrow();
   if (item.functionCall().isPresent()) {
     var call = item.functionCall().get();
-    String key = call.turnId() + ":" + call.callId();
-    if (call.name().equals("request_user_input_async") && seenCalls.add(key)) {
+    String key = call.turnIdOrThrow() + ":" + call.callIdOrThrow();
+    if (call.nameOrThrow().equals("request_user_input_async") && seenCalls.add(key)) {
       // Collect the reply on another thread while consuming session events.
       replyWorker.submit(
-          () -> collectReply(event.turnItemDone().get().sessionId(), call));
+          () -> collectReply(event.turnItemDone().get().sessionIdOrThrow(), call));
     }
   }
 }
@@ -638,8 +638,8 @@ private void returnResult(String sessionId, AgentFunctionCallItem call, String a
               .sessionId(sessionId)
               .addEvent(
                   AgentSessionInputParam.AgentSessionInputToolResult.builder()
-                      .turnId(call.turnId())
-                      .callId(call.callId())
+                      .turnId(call.turnIdOrThrow())
+                      .callId(call.callIdOrThrow())
                       .success(true)
                       .output(new JsonMapper().writeValueAsString(result))
                       .build())
@@ -786,12 +786,12 @@ private String retrieveAnswer(String sessionId, String turnId) {
   for (var item : items.autoPager()) {
     if (item.message().isEmpty()) continue;
     var message = item.message().get();
-    if (message.role().toString().equals("assistant")
-        && message.status().toString().equals("completed")
+    if (message.roleOrThrow().toString().equals("assistant")
+        && message.statusOrThrow().toString().equals("completed")
         && message.phase().map(phase -> phase.toString().equals("final_answer")).orElse(false)) {
-      return message.content().stream()
+      return message.contentOrThrow().stream()
           .flatMap(part -> part.outputText().stream())
-          .map(part -> part.text())
+          .map(part -> part.textOrThrow())
           .collect(Collectors.joining("\n"));
     }
   }
@@ -1781,7 +1781,7 @@ public final class MeetingPreparation {
                                       .build())
                               .build())
                       .build());
-      agentId = agent.id();
+      agentId = agent.idOrThrow();
       if (expired.get()) return;
       try (var events =
           client
@@ -1790,7 +1790,7 @@ public final class MeetingPreparation {
               .sessions()
               .createStreaming(
                   SessionCreateParams.builder()
-                      .agentId(agent.id())
+                      .agentId(agent.idOrThrow())
                       .environmentNone()
                       .input(
                           "I am meeting with Pied Piper (example.com) about our customer-support software at "
@@ -1814,23 +1814,23 @@ public final class MeetingPreparation {
         var iterator = events.stream().iterator();
         while (!expired.get() && iterator.hasNext()) {
           var event = iterator.next();
-          event.created().ifPresent(created -> sessionId = created.session().id());
+          event.created().ifPresent(created -> sessionId = created.sessionOrThrow().idOrThrow());
           if (event.turnItemDone().isPresent()) {
-            var item = event.turnItemDone().get().item();
+            var item = event.turnItemDone().get().itemOrThrow();
             if (item.functionCall().isPresent()) {
               var call = item.functionCall().get();
-              String key = call.turnId() + ":" + call.callId();
-              if (call.name().equals("request_user_input_async") && seenCalls.add(key)) {
+              String key = call.turnIdOrThrow() + ":" + call.callIdOrThrow();
+              if (call.nameOrThrow().equals("request_user_input_async") && seenCalls.add(key)) {
                 // Collect the reply on another thread while consuming session events.
                 replyWorker.submit(
-                    () -> collectReply(event.turnItemDone().get().sessionId(), call));
+                    () -> collectReply(event.turnItemDone().get().sessionIdOrThrow(), call));
               }
             }
           }
           event
               .turnItemDone()
-              .flatMap(done -> done.item().message())
-              .filter(message -> message.status().toString().equals("completed"))
+              .flatMap(done -> done.itemOrThrow().message())
+              .filter(message -> message.statusOrThrow().toString().equals("completed"))
               .filter(
                   message ->
                       message
@@ -1840,14 +1840,15 @@ public final class MeetingPreparation {
               .ifPresent(
                   message ->
                       finalAnswer =
-                          message.content().stream()
-                              .map(part -> part.text())
+                          message.contentOrThrow().stream()
+                              .map(part -> part.textOrThrow())
                               .collect(Collectors.joining("\n")));
           if (event.turnCompleted().isPresent()) {
             active.set(false);
             replyWorker.shutdownNow();
             var completed = event.turnCompleted().get();
-            finalAnswer = retrieveAnswer(completed.sessionId(), completed.turn().id());
+            finalAnswer =
+                retrieveAnswer(completed.sessionIdOrThrow(), completed.turnOrThrow().idOrThrow());
             deliver(finalAnswer);
             break;
           }
@@ -1904,7 +1905,7 @@ public final class MeetingPreparation {
 
   private void collectReply(String sessionId, AgentFunctionCallItem call) {
     try {
-      var question = call._arguments().convert(Question.class);
+      var question = call.argumentsOrThrow().convert(Question.class);
       System.err.println(question.question());
       if (question.choices() != null) System.err.println(String.join(" / ", question.choices()));
       long remaining = Math.max(0, Duration.between(Instant.now(), replyCutoff).toMillis());
@@ -1937,8 +1938,8 @@ public final class MeetingPreparation {
                 .sessionId(sessionId)
                 .addEvent(
                     AgentSessionInputParam.AgentSessionInputToolResult.builder()
-                        .turnId(call.turnId())
-                        .callId(call.callId())
+                        .turnId(call.turnIdOrThrow())
+                        .callId(call.callIdOrThrow())
                         .success(true)
                         .output(new JsonMapper().writeValueAsString(result))
                         .build())
@@ -1963,12 +1964,12 @@ public final class MeetingPreparation {
     for (var item : items.autoPager()) {
       if (item.message().isEmpty()) continue;
       var message = item.message().get();
-      if (message.role().toString().equals("assistant")
-          && message.status().toString().equals("completed")
+      if (message.roleOrThrow().toString().equals("assistant")
+          && message.statusOrThrow().toString().equals("completed")
           && message.phase().map(phase -> phase.toString().equals("final_answer")).orElse(false)) {
-        return message.content().stream()
+        return message.contentOrThrow().stream()
             .flatMap(part -> part.outputText().stream())
-            .map(part -> part.text())
+            .map(part -> part.textOrThrow())
             .collect(Collectors.joining("\n"));
       }
     }
@@ -2962,7 +2963,7 @@ private void collectReply(ResponseFunctionToolCall call) {
     readyResults.add(
         ResponseInputItem.ofFunctionCallOutput(
             ResponseInputItem.FunctionCallOutput.builder()
-                .callId(call.callId())
+                .callId(call.callIdOrThrow())
                 .output(new JsonMapper().writeValueAsString(result))
                 .build()));
   } catch (InterruptedException ignored) {
@@ -3266,14 +3267,16 @@ private String consumeEvents(AsyncStreamResponse<ResponseStreamEvent> stream) {
       new AsyncStreamResponse.Handler<>() {
         @Override
         public void onNext(ResponseStreamEvent event) {
-          event.created().ifPresent(created -> responseIds.add(created.response().id()));
+          event
+              .created()
+              .ifPresent(created -> responseIds.add(created.responseOrThrow().idOrThrow()));
           event
               .outputItemDone()
-              .flatMap(done -> done.item().functionCall())
+              .flatMap(done -> done.itemOrThrow().functionCall())
               .ifPresent(
                   call -> {
-                    if (call.name().equals("request_user_input_async")
-                        && seenCalls.add(call.callId())) {
+                    if (call.nameOrThrow().equals("request_user_input_async")
+                        && seenCalls.add(call.callIdOrThrow())) {
                       // Collect the reply separately while this handler consumes events.
                       replyWorker.submit(() -> collectReply(call));
                     }
@@ -3282,20 +3285,21 @@ private String consumeEvents(AsyncStreamResponse<ResponseStreamEvent> stream) {
               .completed()
               .ifPresent(
                   completed -> {
-                    latestResponseId = completed.response().id();
+                    latestResponseId = completed.responseOrThrow().idOrThrow();
                     String answer =
-                        completed.response().output().stream()
+                        completed.responseOrThrow().outputOrThrow().stream()
                             .flatMap(item -> item.message().stream())
-                            .filter(message -> message.status().toString().equals("completed"))
+                            .filter(
+                                message -> message.statusOrThrow().toString().equals("completed"))
                             .filter(
                                 message ->
                                     !message
                                         .phase()
                                         .map(phase -> phase.toString().equals("commentary"))
                                         .orElse(false))
-                            .flatMap(message -> message.content().stream())
+                            .flatMap(message -> message.contentOrThrow().stream())
                             .flatMap(content -> content.outputText().stream())
-                            .map(text -> text.text())
+                            .map(text -> text.textOrThrow())
                             .collect(Collectors.joining("\n"));
                     if (!answer.isBlank()) finalAnswer = answer;
                     answerReady.complete(answer);

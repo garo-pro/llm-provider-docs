@@ -14,7 +14,7 @@ Databricks Sandbox is in beta. Check that your workspace is in a [supported regi
 
 ## Run the example
 
-From the root of the [OpenAI Cookbook repository](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_api/sandboxes/databricks), run the example with `uv` and Python 3.11 or later. Choose an unused sandbox ID because the example deletes the sandbox during cleanup.
+From the root of the [OpenAI Cookbook repository](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_api/sandboxes/databricks), run the example with `uv` and Python 3.11 or later. Choose an unused sandbox ID because the example deletes the sandbox during cleanup.
 
 ```bash
 uv run examples/agents_api/sandboxes/databricks/application_managed/main.py \

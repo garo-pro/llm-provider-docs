@@ -12,11 +12,11 @@ The same pattern works for any task you'd describe as "open an app, navigate som
 
 Below you can watch an agent drive the sandbox to fill out a multi-section form.
 
-[Watch the original form-filling recording](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/computer_use_with_daytona/registration.mp4).
+[Watch the original form-filling recording](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/computer_use_with_daytona/registration.mp4).
 
 ## Run the example locally
 
-Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/computer_use_with_daytona/register.py).
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, run the [Python example](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/computer_use_with_daytona/register.py).
 
 ```bash
 cd examples/agents_sdk/computer_use_with_daytona

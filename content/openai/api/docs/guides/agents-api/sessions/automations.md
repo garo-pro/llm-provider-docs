@@ -348,7 +348,7 @@ var session =
                 .input(
                     "Every day at 10 AM in America/New_York, review the goals we discuss here and suggest the next actions I could take.")
                 .build());
-System.out.println(session.id());
+System.out.println(session.idOrThrow());
 ```
 
 ```ruby
@@ -449,7 +449,11 @@ var invocations =
         .list(InvocationListParams.builder().automationId("auto_123").build());
 for (var invocation : invocations.autoPager()) {
   System.out.println(
-      invocation.id() + " " + invocation.status() + " " + invocation.sessionId().orElse(""));
+      invocation.idOrThrow()
+          + " "
+          + invocation.statusOrThrow()
+          + " "
+          + invocation.sessionId().orElse(""));
 }
 ```
 
@@ -2019,7 +2023,7 @@ var session =
                 .input(
                     "Every day at 10 AM in America/New_York, review the goals we discuss here and suggest the next actions I could take.")
                 .build());
-System.out.println(session.id());
+System.out.println(session.idOrThrow());
 ```
 
 ```ruby
@@ -2296,7 +2300,11 @@ var invocations =
         .list(InvocationListParams.builder().automationId("auto_123").build());
 for (var invocation : invocations.autoPager()) {
   System.out.println(
-      invocation.id() + " " + invocation.status() + " " + invocation.sessionId().orElse(""));
+      invocation.idOrThrow()
+          + " "
+          + invocation.statusOrThrow()
+          + " "
+          + invocation.sessionId().orElse(""));
 }
 ```
 

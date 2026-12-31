@@ -14,7 +14,7 @@ Use the [OpenAI Agents SDK](https://developers.openai.com/api/docs/guides/agents
 
 ## Inspect a review without an API key
 
-Use Python 3.14 and [uv](https://docs.astral.sh/uv/). Start the [evidence review example](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/evidence_review) at the root of a Cookbook checkout. The first run installs the dependencies. Use a fresh output directory for each command. These commands use a fixed preference and a sample memo. They run the citation checks locally and skip model calls and compaction.
+Use Python 3.14 and [uv](https://docs.astral.sh/uv/). Start the [evidence review example](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/evidence_review) at the root of a Cookbook checkout. The first run installs the dependencies. Use a fresh output directory for each command. These commands use a fixed preference and a sample memo. They run the citation checks locally and skip model calls and compaction.
 
 ```bash
 cd examples/agents_sdk/evidence_review
@@ -22,7 +22,7 @@ uv run --no-env-file --python 3.14 --locked python evidence_review.py remember -
 uv run --no-env-file --python 3.14 --locked python evidence_review.py review --preference outputs/offline-layout/preference.json --out outputs/offline-case
 ```
 
-Open `outputs/offline-case/review.json`. The [sample memo](https://developers.openai.com/cookbook/assets/examples/agents_sdk/evidence_review/example_memo.json) has five citations and lists `open_question` first. Compare its quote with `ACME-B2-001` in [documents.json](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/evidence_review/documents.json). Internal Audit asked for confirmation. The document gives no answer. The expected value for `subsequent_review` is `unknown`.
+Open `outputs/offline-case/review.json`. The [sample memo](https://developers.openai.com/cookbook/assets/examples/agents_sdk/evidence_review/example_memo.json) has five citations and lists `open_question` first. Compare its quote with `ACME-B2-001` in [documents.json](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/evidence_review/documents.json). Internal Audit asked for confirmation. The document gives no answer. The expected value for `subsequent_review` is `unknown`.
 
 To check the approval status at release, start `uv run --no-env-file --python 3.14 --locked python` in the same directory. Compare the memo's clarification with the original approval thread.
 
@@ -74,7 +74,7 @@ Start a separate process with the reviewed preference. The next command makes th
 uv run --no-env-file --python 3.14 --locked python evidence_review.py review --live --preference outputs/layout/preference.json --out outputs/case
 ```
 
-In [evidence_review.py](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/evidence_review/evidence_review.py), the first call reviews the payment policy and exception note. The second adds the audit request and the approval thread. The code then forces a checkpoint in the same session.
+In [evidence_review.py](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/evidence_review/evidence_review.py), the first call reviews the payment policy and exception note. The second adds the audit request and the approval thread. The code then forces a checkpoint in the same session.
 
 ```python
 before = await session.get_items()
@@ -84,7 +84,7 @@ after = await session.get_items()
 
 The sample disables automatic triggers so you can observe one checkpoint on a small fixture. It checks for an encrypted compaction item before sending the remediation plan in the final turn. The SDK can retain earlier user messages. The item counts in `checkpoint` tell you about the shape of the history. Measure token usage separately when evaluating savings.
 
-Compare the `null` checkpoint in the offline memo with the result of `test_compact_before_final_batch` in [the offline tests](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/evidence_review/test_evidence_review.py). The test runs the SDK with scripted replies.
+Compare the `null` checkpoint in the offline memo with the result of `test_compact_before_final_batch` in [the offline tests](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/evidence_review/test_evidence_review.py). The test runs the SDK with scripted replies.
 
 ```json
 {"items_before": 4, "items_after": 1}

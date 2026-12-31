@@ -345,7 +345,7 @@ var agent =
                                 .build())
                         .build())
                 .build());
-System.out.println(agent.id());
+System.out.println(agent.idOrThrow());
 ```
 
 ```ruby

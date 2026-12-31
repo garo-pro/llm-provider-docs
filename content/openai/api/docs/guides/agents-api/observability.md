@@ -408,7 +408,7 @@ static Turn findTurn(OpenAIClient client, String sessionId, String turnId) {
   var turns =
       sessions.turns().list(TurnListParams.builder().sessionId(sessionId).limit(100L).build());
   for (var turn : turns.autoPager()) {
-    if (turn.id().equals(turnId)) {
+    if (turn.idOrThrow().equals(turnId)) {
       return sessions
           .turns()
           .retrieve(TurnRetrieveParams.builder().sessionId(sessionId).turnId(turnId).build());
@@ -426,11 +426,11 @@ static Turn findTurn(OpenAIClient client, String sessionId, String turnId) {
             .list(
                 com.openai.models.beta.agents.sessions.subagents.turns.TurnListParams.builder()
                     .sessionId(sessionId)
-                    .subagentId(subagent.id())
+                    .subagentId(subagent.idOrThrow())
                     .limit(100L)
                     .build());
     for (var turn : childTurns.autoPager()) {
-      if (turn.id().equals(turnId)) {
+      if (turn.idOrThrow().equals(turnId)) {
         return sessions
             .subagents()
             .turns()
@@ -438,7 +438,7 @@ static Turn findTurn(OpenAIClient client, String sessionId, String turnId) {
                 com.openai.models.beta.agents.sessions.subagents.turns.TurnRetrieveParams
                     .builder()
                     .sessionId(sessionId)
-                    .subagentId(subagent.id())
+                    .subagentId(subagent.idOrThrow())
                     .turnId(turnId)
                     .build());
       }

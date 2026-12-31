@@ -180,11 +180,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -553,11 +553,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -951,11 +951,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -1383,11 +1383,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -1873,11 +1873,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -2283,11 +2283,11 @@ ResponseCreateParams params =
                 .build())
         .build();
 
-client.responses().create(params).output().stream()
+client.responses().create(params).outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```csharp
@@ -2751,20 +2751,20 @@ if (response.status().filter(ResponseStatus.INCOMPLETE::equals).isPresent()) {
 }
 
 var content =
-    response.output().stream()
+    response.outputOrThrow().stream()
         .flatMap(item -> item.message().stream())
-        .flatMap(message -> message.content().stream())
+        .flatMap(message -> message.contentOrThrow().stream())
         .findFirst()
         .orElseThrow(() -> new IllegalStateException("No response content"));
 
 if (content.refusal().isPresent()) {
-  System.out.println(content.refusal().orElseThrow().refusal());
+  System.out.println(content.refusal().orElseThrow().refusalOrThrow());
 } else {
   System.out.println(
       content
           .outputText()
           .orElseThrow(() -> new IllegalStateException("No response content"))
-          .text());
+          .textOrThrow());
 }
 ```
 
@@ -3122,7 +3122,7 @@ var second =
         .create(
             ResponseCreateParams.builder()
                 .model(model)
-                .previousResponseId(first.id())
+                .previousResponseId(first.idOrThrow())
                 .inputOfResponse(
                     List.of(
                         ResponseInputItem.ofConfigurationUpdate(update),
@@ -3131,14 +3131,14 @@ var second =
 if (!ResponseStatus.COMPLETED.equals(second.status().orElse(null))) {
   return;
 }
-second.output().stream()
+second.outputOrThrow().stream()
     .flatMap(item -> item.message().stream())
     .filter(
         message ->
             message.phase().map(ResponseOutputMessage.Phase.FINAL_ANSWER::equals).orElse(true))
-    .flatMap(message -> message.content().stream())
+    .flatMap(message -> message.contentOrThrow().stream())
     .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
+    .forEach(text -> System.out.println(text.textOrThrow()));
 ```
 
 ```ruby
@@ -3434,13 +3434,13 @@ ResponseCreateParams params =
         .build();
 
 var response = client.responses().create(params);
-for (var output : response.output()) {
+for (var output : response.outputOrThrow()) {
   if (output.message().isEmpty()) continue;
-  for (var content : output.message().orElseThrow().content()) {
+  for (var content : output.message().orElseThrow().contentOrThrow()) {
     if (content.refusal().isPresent()) {
-      System.out.println(content.refusal().orElseThrow().refusal());
+      System.out.println(content.refusal().orElseThrow().refusalOrThrow());
     } else {
-      content.outputText().ifPresent(text -> System.out.println(text.text()));
+      content.outputText().ifPresent(text -> System.out.println(text.textOrThrow()));
     }
   }
 }
@@ -3884,15 +3884,15 @@ try (StreamResponse<ResponseStreamEvent> stream = client.responses().createStrea
   stream.stream()
       .forEach(
           event -> {
-            event.outputTextDelta().ifPresent(delta -> System.out.print(delta.delta()));
-            event.refusalDelta().ifPresent(refusal -> System.out.print(refusal.delta()));
-            event.error().ifPresent(error -> System.out.println(error.message()));
+            event.outputTextDelta().ifPresent(delta -> System.out.print(delta.deltaOrThrow()));
+            event.refusalDelta().ifPresent(refusal -> System.out.print(refusal.deltaOrThrow()));
+            event.error().ifPresent(error -> System.out.println(error.messageOrThrow()));
             event
                 .completed()
                 .ifPresent(
                     completed -> {
                       System.out.println("Completed");
-                      System.out.println(completed.response());
+                      System.out.println(completed.responseOrThrow());
                     });
           });
 }
@@ -4930,15 +4930,15 @@ try {
     return;
   }
 
-  for (var output : response.output()) {
+  for (var output : response.outputOrThrow()) {
     if (output.message().isEmpty()) continue;
-    for (var content : output.message().orElseThrow().content()) {
+    for (var content : output.message().orElseThrow().contentOrThrow()) {
       if (content.refusal().isPresent()) {
-        System.out.println(content.refusal().orElseThrow().refusal());
+        System.out.println(content.refusal().orElseThrow().refusalOrThrow());
         return;
       }
       if (response.status().filter(ResponseStatus.COMPLETED::equals).isPresent()) {
-        content.outputText().ifPresent(text -> System.out.println(text.text()));
+        content.outputText().ifPresent(text -> System.out.println(text.textOrThrow()));
       }
     }
   }

@@ -8,14 +8,14 @@ To discover what to test, follow the [agent improvement loop](https://developers
 
 ## Find the failed check
 
-From an [OpenAI Cookbook checkout](https://github.com/openai/openai-cookbook), run the [replay script](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/replay.py).
+From an [OpenAI Cookbook checkout](https://github.com/openai/openai-cookbook), run the [replay script](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/replay.py).
 
 ```bash
 cd examples/agents_sdk/agent_improvement
 python3 replay.py
 ```
 
-The [saved example](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/demo.json) has two checks. One passed. In the other, the agent claimed an audit had finished. Look for `audit-status`, trace `demo-2`, and the grader's explanation. Ask the agent to cite the audit stage before claiming completion, then compare the same checks after the change.
+The [saved example](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/demo.json) has two checks. One passed. In the other, the agent claimed an audit had finished. Look for `audit-status`, trace `demo-2`, and the grader's explanation. Ask the agent to cite the audit stage before claiming completion, then compare the same checks after the change.
 
 ## Audit the edits you held back
 
@@ -63,7 +63,7 @@ Wesley Pasfield's [proposal in #3470](https://github.com/openai/openai-cookbook/
 
 ## Inspect a new run
 
-Return to the [agent improvement directory](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement) for the rest of this guide. If you already ran the [prompt comparison](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/guides/agent_prompt_comparison/README.md), skip the commands below and inspect its report with `python3 replay.py outputs/demo/report.json`.
+Return to the [agent improvement directory](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement) for the rest of this guide. If you already ran the [prompt comparison](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/guides/agent_prompt_comparison/README.md), skip the commands below and inspect its report with `python3 replay.py outputs/demo/report.json`.
 
 For a new run, use Python 3.14, [uv](https://docs.astral.sh/uv/), and Node.js 24.x starting at 24.15 with npm. The demo grades fixed answers locally with the locked Promptfoo CLI. Each run needs a new output directory. If you change the path after `--out`, use that path for the report and handoff too.
 
@@ -94,7 +94,7 @@ Look for ten results. In the directory containing the report, match each trace I
 
 ## Inspect a trace-driven improvement loop
 
-Use Python 3.12 and [uv](https://docs.astral.sh/uv/) to inspect the [published notebook’s saved results](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/agents_sdk/agent_improvement_loop.ipynb). If you already exported the traces in the [improvement loop](https://github.com/openai/openai-cookbook/blob/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/guides/agent_improvement_loop/README.md), skip the first command and pass that directory (by default, `outputs/saved`) to `halo/diagnose.py`.
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/) to inspect the [published notebook’s saved results](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/examples/agents_sdk/agent_improvement_loop.ipynb). If you already exported the traces in the [improvement loop](https://github.com/openai/openai-cookbook/blob/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/guides/agent_improvement_loop/README.md), skip the first command and pass that directory (by default, `outputs/saved`) to `halo/diagnose.py`.
 
 For a fresh export, run both commands. If you change the output directory, use the new path in both commands.
 
@@ -103,7 +103,7 @@ python3 loop.py --out outputs/replay/saved
 uv run --project halo --python 3.12 --locked --no-env-file python halo/diagnose.py outputs/replay/saved
 ```
 
-Look for five passing grades and an unexplained $2.2 million. The second command installs HALO separately and checks its index without calling a model. The five case records contain the published answer excerpts, feedback, generated expectations, examples and grades. Only the first trace had a displayed model critique and six saved artifacts. Inspect those in [saved](https://github.com/openai/openai-cookbook/tree/79e93a89fe82bcbd3273d01d562bfad3c8277394/examples/agents_sdk/agent_improvement/saved). The historical handoff contains the published recommendations and evidence summary. This replay cannot recover the original SDK spans.
+Look for five passing grades and an unexplained $2.2 million. The second command installs HALO separately and checks its index without calling a model. The five case records contain the published answer excerpts, feedback, generated expectations, examples and grades. Only the first trace had a displayed model critique and six saved artifacts. Inspect those in [saved](https://github.com/openai/openai-cookbook/tree/8ec11bf2d4377382ce3b6e9ccb51209c19a794cb/examples/agents_sdk/agent_improvement/saved). The historical handoff contains the published recommendations and evidence summary. This replay cannot recover the original SDK spans.
 
 For fresh traces and a new diagnosis, follow the [paid run instructions](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop#generate-a-new-run). The collector uses the same locked Promptfoo installation as the comparison. HALO uses a separate Python 3.12 environment because it pins older SDK versions. Only the exported JSONL file crosses between the two environments.
 

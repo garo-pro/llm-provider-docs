@@ -122,11 +122,11 @@ curl https://api.openai.com/v1/files \
     {
       "id": "file-abc123",
       "object": "file",
-      "bytes": 175,
-      "created_at": 1613677385,
-      "expires_at": 1677614202,
+      "bytes": 120000,
+      "created_at": 1677610602,
+      "expires_at": 1680202602,
       "filename": "salesOverview.pdf",
-      "purpose": "assistants",
+      "purpose": "user_data",
       "status": "processed"
     },
     {
